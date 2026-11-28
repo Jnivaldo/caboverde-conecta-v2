@@ -6,13 +6,13 @@ type PushStatus = "checking" | "off" | "enabled" | "blocked" | "unsupported" | "
 
 const publicKey = import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined;
 
-function applicationServerKey(value: string): Uint8Array {
+function applicationServerKey(value: string): ArrayBuffer {
   const normalized = value.replace(/-/g, "+").replace(/_/g, "/");
   const padded = normalized + "=".repeat((4 - (normalized.length % 4)) % 4);
   const raw = window.atob(padded);
   const bytes = new Uint8Array(raw.length);
   for (let i = 0; i < raw.length; i += 1) bytes[i] = raw.charCodeAt(i);
-  return bytes;
+  return bytes.buffer as ArrayBuffer;
 }
 
 export default function PushNotificationControl({ userId }: Props) {
