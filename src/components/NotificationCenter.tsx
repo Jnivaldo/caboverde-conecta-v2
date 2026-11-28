@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { supabase } from "../lib/supabase";
+import PushNotificationControl from "./PushNotificationControl";
 
 type NotificationRow = {
   id: string;
@@ -190,6 +191,7 @@ export default function NotificationCenter({ userId, onNavigate }: Props) {
               <button type="button" aria-label="Fechar notificações" onClick={() => setOpen(false)} style={{ border: "1px solid rgba(181,195,216,.2)", borderRadius: 7, background: "#18263D", color: "#E2E8F0", padding: ".2rem .48rem", cursor: "pointer" }}>×</button>
             </div>
           </div>
+          {userId && <div style={{ padding: ".65rem .8rem", borderBottom: "1px solid rgba(181,195,216,.12)" }}><PushNotificationControl userId={userId} /></div>}
           {!userId ? (
             <div style={{ padding: "1.2rem", color: "#B5C3D8", fontSize: ".84rem" }}>Entre na sua conta para receber avisos sobre os seus anúncios e pedidos.</div>
           ) : loading && items.length === 0 ? (
