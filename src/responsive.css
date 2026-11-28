@@ -646,7 +646,7 @@ main article.listing-card-featured .listing-featured-badge {
     width: max-content !important;
     min-width: max-content !important;
     gap: .45rem !important;
-    animation: conecta-nav-single-pass 16s linear infinite alternate !important;
+    animation: conecta-nav-single-pass 10s linear infinite alternate !important;
     will-change: transform;
   }
   header nav.mobile-nav-marquee > .mobile-nav-marquee-track > button {
