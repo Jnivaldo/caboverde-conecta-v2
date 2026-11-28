@@ -1080,7 +1080,7 @@ export default function App() {
                 width: max-content !important;
                 align-items: center;
                 gap: .45rem;
-                animation: conecta-nav-single-pass 16s linear infinite alternate;
+                animation: conecta-nav-single-pass 10s linear infinite alternate;
                 will-change: transform;
               }
               .mobile-nav-marquee-track > button {
