@@ -19,7 +19,7 @@ self.addEventListener("push", (event) => {
     icon: "/Logo%20caboverdeconecta.png",
     badge: "/Logo%20caboverdeconecta.png",
     data: { url: payload.url || "/" },
-    tag: payload.tag || "cabo-verde-conecta",
+    tag: String(payload.id || Date.now()),
     renotify: true,
   };
   event.waitUntil(self.registration.showNotification(title, options));

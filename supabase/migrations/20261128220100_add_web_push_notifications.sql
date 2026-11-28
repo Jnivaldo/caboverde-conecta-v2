@@ -47,7 +47,7 @@ begin
   perform net.http_post(
     url := 'https://www.caboverdeconecta.com/api/push/dispatch',
     body := jsonb_build_object(
-      'notification', jsonb_build_object('title', new.title, 'body', new.message, 'url', new.target_path),
+      'notification', jsonb_build_object('id', new.id, 'title', new.title, 'body', new.message, 'url', new.target_path),
       'subscriptions', subscriptions
     ),
     headers := jsonb_build_object('Content-Type', 'application/json', 'x-conecta-push-secret', webhook_secret),
