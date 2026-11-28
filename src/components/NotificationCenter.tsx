@@ -4,7 +4,7 @@ import PushNotificationControl from "./PushNotificationControl";
 
 type NotificationRow = {
   id: string;
-  notification_type: "listing" | "procurement" | "offer" | "admin";
+  notification_type: "listing" | "procurement" | "offer" | "admin" | "payment";
   title: string;
   message: string;
   target_path: string;
@@ -23,6 +23,7 @@ const palette: Record<NotificationRow["notification_type"], string> = {
   procurement: "#38D6A0",
   offer: "#C084FC",
   admin: "#FBBF24",
+  payment: "#34D399",
 };
 
 const timeLabel = (value: string) => {
