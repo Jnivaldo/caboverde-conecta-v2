@@ -15,6 +15,18 @@ function applicationServerKey(value: string): ArrayBuffer {
   return bytes.buffer as ArrayBuffer;
 }
 
+async function getActiveServiceWorker(): Promise<ServiceWorkerRegistration> {
+  // Register on the site root so the worker controls every page of the application.
+  await navigator.serviceWorker.register("/sw.js", { scope: "/" });
+  // register() may return while the worker is still installing. PushManager.subscribe()
+  // requires an active worker, so wait for the browser's ready registration.
+  const registration = await navigator.serviceWorker.ready;
+  if (!registration.active) {
+    throw new Error("O serviço de notificações ainda está a iniciar. Aguarde alguns segundos e tente novamente.");
+  }
+  return registration;
+}
+
 export default function PushNotificationControl({ userId }: Props) {
   const [status, setStatus] = useState<PushStatus>("checking");
   const [busy, setBusy] = useState(false);
@@ -52,8 +64,8 @@ export default function PushNotificationControl({ userId }: Props) {
         return;
       }
       try {
-        const registration = await navigator.serviceWorker.getRegistration("/");
-        const subscription = await registration?.pushManager.getSubscription();
+        const registration = await getActiveServiceWorker();
+        const subscription = await registration.pushManager.getSubscription();
         if (subscription && Notification.permission === "granted") {
           await saveSubscription(subscription);
           if (active) setStatus("enabled");
@@ -74,9 +86,9 @@ export default function PushNotificationControl({ userId }: Props) {
     setBusy(true);
     setFeedback("");
     try {
+      const registration = await getActiveServiceWorker();
       if (status === "enabled") {
-        const registration = await navigator.serviceWorker.getRegistration("/");
-        const subscription = await registration?.pushManager.getSubscription();
+        const subscription = await registration.pushManager.getSubscription();
         if (subscription) {
           const endpoint = subscription.endpoint;
           await subscription.unsubscribe();
@@ -97,9 +109,13 @@ export default function PushNotificationControl({ userId }: Props) {
           : "A permissão não foi concedida.");
         return;
       }
-      const registration = await navigator.serviceWorker.register("/sw.js", { scope: "/" });
-      const existing = await registration.pushManager.getSubscription();
-      const subscription = existing ?? await registration.pushManager.subscribe({
+      // Re-check readiness immediately before subscribe to avoid the no-active-worker race.
+      const readyRegistration = await navigator.serviceWorker.ready;
+      if (!readyRegistration.active) {
+        throw new Error("O serviço de notificações ainda não está ativo. Atualize a página e tente novamente.");
+      }
+      const existing = await readyRegistration.pushManager.getSubscription();
+      const subscription = existing ?? await readyRegistration.pushManager.subscribe({
         userVisibleOnly: true,
         applicationServerKey: applicationServerKey(publicKey),
       });
