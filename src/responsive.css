@@ -624,25 +624,19 @@ main article.listing-card-featured .listing-featured-badge {
   }
 }
 
-/* CaboVerde Conecta — reforço final da marca e navegação automática em telemóveis. */
-.site-brand-title > span:nth-of-type(2) {
-  color: #38D6A0 !important;
-}
+/* CaboVerde Conecta — marca verde e navegação móvel sem itens duplicados. */
+.site-brand-title > span:nth-of-type(2) { color: #38D6A0 !important; }
 @media (max-width: 700px) {
   header nav.mobile-nav-marquee {
     display: block !important;
     width: 100% !important;
     max-width: 100% !important;
     overflow: hidden !important;
-    overflow-y: hidden !important;
     white-space: nowrap !important;
     padding: .18rem 0 .4rem !important;
     scrollbar-width: none !important;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 2%, #000 98%, transparent);
     mask-image: linear-gradient(90deg, transparent, #000 2%, #000 98%, transparent);
-  }
-  header nav.mobile-nav-marquee::-webkit-scrollbar {
-    display: none;
   }
   header nav.mobile-nav-marquee > .mobile-nav-marquee-track {
     display: flex !important;
@@ -652,7 +646,7 @@ main article.listing-card-featured .listing-featured-badge {
     width: max-content !important;
     min-width: max-content !important;
     gap: .45rem !important;
-    animation: conecta-nav-marquee 24s linear infinite !important;
+    animation: conecta-nav-single-pass 24s ease-in-out infinite alternate !important;
     will-change: transform;
   }
   header nav.mobile-nav-marquee > .mobile-nav-marquee-track > button {
@@ -667,16 +661,14 @@ main article.listing-card-featured .listing-featured-badge {
   header nav.mobile-nav-marquee:active > .mobile-nav-marquee-track {
     animation-play-state: paused !important;
   }
-  header nav.mobile-nav-marquee > .mobile-nav-marquee-track > button[aria-hidden="true"] {
-    pointer-events: none !important;
-  }
 }
-@keyframes conecta-nav-marquee {
+@keyframes conecta-nav-single-pass {
   from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  to { transform: translateX(calc(-100% + 100vw)); }
 }
 @media (prefers-reduced-motion: reduce) and (max-width: 700px) {
   header nav.mobile-nav-marquee > .mobile-nav-marquee-track {
-    animation: conecta-nav-marquee 24s linear infinite !important;
+    animation: none !important;
+    overflow-x: auto !important;
   }
 }
