@@ -670,3 +670,13 @@ main article.listing-card-featured .listing-featured-badge {
     overflow-x: auto !important;
   }
 }
+
+
+/* On phones, hide the seven marketplace filter controls and category shortcut chips.
+   Keep the desktop/tablet filtering experience unchanged. */
+@media (max-width: 700px) {
+  .listing-search-filters,
+  .listing-category-shortcuts {
+    display: none !important;
+  }
+}
