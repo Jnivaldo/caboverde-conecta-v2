@@ -1022,53 +1022,44 @@ export default function App() {
 
           <nav className="mobile-nav-marquee" aria-label="Navegação principal">
             <div className="mobile-nav-marquee-track">
-              {(() => {
-                const navItems = [
-                  { key: "account", label: "Minha Conta" },
-                  ...(authUser ? [{ key: "myListings", label: "Os Meus Anúncios" }] : []),
-                  { key: "home", label: "Início" },
-                  { key: "publish", label: "Publicar Anúncio" },
-                  { key: "requests", label: "Procuro & Ofereço" },
-                  ...(canAdmin ? [{ key: "admin", label: "Administração" }] : []),
-                ];
-                return [...navItems, ...navItems].map((item, index) => {
-                  const duplicate = index >= navItems.length;
-                  const active = tab === item.key;
-                  return (
-                    <button
-                      key={item.key + (duplicate ? "-loop" : "")}
-                      type="button"
-                      tabIndex={duplicate ? -1 : 0}
-                      aria-hidden={duplicate ? true : undefined}
-                      className={item.key === "account" ? "account-nav-button" : undefined}
-                      aria-current={!duplicate && active ? "page" : undefined}
-                      onClick={() => {
-                        if (duplicate) return;
-                        if (item.key === "myListings") {
-                          setTab("account");
-                          window.setTimeout(() => document.getElementById("my-listings")?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
-                        } else {
-                          setTab(item.key as typeof tab);
-                        }
-                      }}
-                      style={{
-                        padding: "0.5rem 0.9rem",
-                        borderRadius: 10,
-                        border: active
-                          ? "1px solid rgba(96,165,250,0.65)"
-                          : "1px solid rgba(181,195,216,0.18)",
-                        backgroundColor: active ? "#2563EB" : "#151F33",
-                        color: "#F8FAFC",
-                        cursor: "pointer",
-                        fontWeight: 600,
-                        fontSize: "0.85rem",
-                      }}
-                    >
-                      {item.label}
-                    </button>
-                  );
-                });
-              })()}
+              {[
+                { key: "account", label: "Minha Conta" },
+                ...(authUser ? [{ key: "myListings", label: "Os Meus Anúncios" }] : []),
+                { key: "home", label: "Início" },
+                { key: "publish", label: "Publicar Anúncio" },
+                { key: "requests", label: "Procuro & Ofereço" },
+                ...(canAdmin ? [{ key: "admin", label: "Administração" }] : []),
+              ].map((item) => {
+                const active = tab === item.key;
+                return (
+                  <button
+                    key={item.key}
+                    type="button"
+                    className={item.key === "account" ? "account-nav-button" : undefined}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => {
+                      if (item.key === "myListings") {
+                        setTab("account");
+                        window.setTimeout(() => document.getElementById("my-listings")?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+                      } else {
+                        setTab(item.key as typeof tab);
+                      }
+                    }}
+                    style={{
+                      padding: "0.5rem 0.9rem",
+                      borderRadius: 10,
+                      border: active ? "1px solid rgba(96,165,250,0.65)" : "1px solid rgba(181,195,216,0.18)",
+                      backgroundColor: active ? "#2563EB" : "#151F33",
+                      color: "#F8FAFC",
+                      cursor: "pointer",
+                      fontWeight: 600,
+                      fontSize: "0.85rem",
+                    }}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
             </div>
           </nav>
           <style>{`
@@ -1077,40 +1068,37 @@ export default function App() {
               header nav.mobile-nav-marquee {
                 display: block !important;
                 width: 100%;
-                overflow-x: auto;
-                overflow-y: hidden;
+                overflow: hidden;
                 white-space: nowrap;
-                scrollbar-width: thin;
-                -webkit-overflow-scrolling: touch;
                 padding: .18rem 0 .35rem;
                 -webkit-mask-image: linear-gradient(90deg, transparent, #000 2%, #000 98%, transparent);
                 mask-image: linear-gradient(90deg, transparent, #000 2%, #000 98%, transparent);
               }
               .mobile-nav-marquee-track {
-                display: flex;
-                width: max-content;
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                width: max-content !important;
                 align-items: center;
                 gap: .45rem;
-                animation: conecta-nav-marquee 26s linear infinite;
+                animation: conecta-nav-single-pass 24s ease-in-out infinite alternate;
                 will-change: transform;
               }
-              .mobile-nav-marquee:hover .mobile-nav-marquee-track,
-              .mobile-nav-marquee:focus-within .mobile-nav-marquee-track,
-              .mobile-nav-marquee:active .mobile-nav-marquee-track {
+              .mobile-nav-marquee-track > button {
+                flex: 0 0 auto !important;
+                width: auto !important;
+                white-space: nowrap !important;
+              }
+              header nav.mobile-nav-marquee:hover .mobile-nav-marquee-track,
+              header nav.mobile-nav-marquee:focus-within .mobile-nav-marquee-track,
+              header nav.mobile-nav-marquee:active .mobile-nav-marquee-track {
                 animation-play-state: paused;
               }
-              .mobile-nav-marquee-track > button[aria-hidden="true"] {
-                pointer-events: none;
-              }
-              @keyframes conecta-nav-marquee {
+              @keyframes conecta-nav-single-pass {
                 from { transform: translateX(0); }
-                to { transform: translateX(-50%); }
+                to { transform: translateX(calc(-100% + 100vw)); }
               }
             }
-            /* Cor da marca aplicada também sobre regras globais do tema. */
-            .site-brand-title > span:nth-child(2) {
-              color: #38D6A0 !important;
-            }
+            .site-brand-title > span:nth-child(2) { color: #38D6A0 !important; }
           `}</style>
           <div className="header-utility-group" style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: ".5rem", flex: "0 0 auto", minWidth: 0, position: "relative", zIndex: 50 }}>
             <button
