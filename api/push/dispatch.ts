@@ -1,5 +1,4 @@
 import webpush from "web-push";
-import { timingSafeEqual } from "node:crypto";
 
 type PushSubscriptionPayload = {
   endpoint: string;
@@ -18,15 +17,18 @@ type PushResponse = {
 };
 
 function safeEqual(a: string, b: string): boolean {
-  const left = Buffer.from(a);
-  const right = Buffer.from(b);
-  return left.length === right.length && timingSafeEqual(left, right);
+  if (a.length !== b.length) return false;
+  let difference = 0;
+  for (let i = 0; i < a.length; i += 1) difference |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return difference === 0;
 }
+
+const runtimeEnv = (globalThis as any).process?.env ?? {};
 
 export default async function handler(req: PushRequest, res: PushResponse) {
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
-  const expected = process.env.CONECTA_PUSH_WEBHOOK_SECRET;
+  const expected = runtimeEnv.CONECTA_PUSH_WEBHOOK_SECRET;
   const providedHeader = req.headers["x-conecta-push-secret"];
   const provided = Array.isArray(providedHeader) ? providedHeader[0] : providedHeader;
   if (!expected || !provided || !safeEqual(expected, provided)) {
@@ -44,9 +46,9 @@ export default async function handler(req: PushRequest, res: PushResponse) {
   if (subscriptions.length === 0) return res.status(200).json({ sent: 0, failed: 0 });
   if (subscriptions.length > 100) return res.status(413).json({ error: "Too many subscriptions" });
 
-  const publicKey = process.env.VAPID_PUBLIC_KEY;
-  const privateKey = process.env.VAPID_PRIVATE_KEY;
-  const subject = process.env.VAPID_SUBJECT || "mailto:jnivaldoliveira@gmail.com";
+  const publicKey = runtimeEnv.VAPID_PUBLIC_KEY;
+  const privateKey = runtimeEnv.VAPID_PRIVATE_KEY;
+  const subject = runtimeEnv.VAPID_SUBJECT || "mailto:jnivaldoliveira@gmail.com";
   if (!publicKey || !privateKey) return res.status(503).json({ error: "Push service is not configured" });
 
   try {
