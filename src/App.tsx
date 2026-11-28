@@ -1080,7 +1080,7 @@ export default function App() {
                 width: max-content !important;
                 align-items: center;
                 gap: .45rem;
-                animation: conecta-nav-single-pass 24s ease-in-out infinite alternate;
+                animation: conecta-nav-single-pass 16s linear infinite alternate;
                 will-change: transform;
               }
               .mobile-nav-marquee-track > button {
@@ -1088,9 +1088,7 @@ export default function App() {
                 width: auto !important;
                 white-space: nowrap !important;
               }
-              header nav.mobile-nav-marquee:hover .mobile-nav-marquee-track,
-              header nav.mobile-nav-marquee:focus-within .mobile-nav-marquee-track,
-              header nav.mobile-nav-marquee:active .mobile-nav-marquee-track {
+              header nav.mobile-nav-marquee:hover .mobile-nav-marquee-track {
                 animation-play-state: paused;
               }
               @keyframes conecta-nav-single-pass {
