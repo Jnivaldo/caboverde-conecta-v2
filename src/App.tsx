@@ -1360,7 +1360,7 @@ export default function App() {
               </button>
             </div>
 
-            <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "1.65rem" }}>
+            <div className="marketplace-category-rail" aria-label="Categorias do Marketplace">
               {availableCategories.map((cat) => {
                 const selected = category === cat;
                 return (
