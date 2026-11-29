@@ -1850,7 +1850,7 @@ export default function App() {
                         )}
                       </div>
                       <div style={{ flex: 1, minWidth: 190 }}>
-                        <strong style={{ fontSize: "1rem" }}>{item.id} · {item.title}</strong>
+                        <strong style={{ fontSize: "1rem" }}>{item.title}</strong>
                         <div style={{ fontSize: "0.84rem", color: "#B5C3D8", marginTop: "0.2rem" }}>
                           {item.category} ({item.subcategory}) · {item.municipality}, {item.island} ·{" "}
                           <span style={{ color: "#38D6A0", fontWeight: 600 }}>{item.price}</span>
