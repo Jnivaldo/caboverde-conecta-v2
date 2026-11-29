@@ -24,6 +24,7 @@ import {
 } from "./data/listingRepository";
 import { countListingsByStatus, getPreviewListingsByEmail } from "./data/listingManagement";
 import { applyListingEdit, validateListingEdit, type EditableListingFields } from "./data/listingEditPolicy";
+import AdminErrorBoundary from "./components/AdminErrorBoundary";
 
 import { getSearchMatch, getRelatedSearchReason } from "./lib/smartSearch";
 
@@ -1960,6 +1961,7 @@ export default function App() {
 
         {tab === "admin" && (
           <section style={panelStyle}>
+            <AdminErrorBoundary title="O painel administrativo encontrou um erro ao carregar.">
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><FinancePanel canAdmin={canAdmin} /></React.Suspense>
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><MonetizationPanel canAdmin={canAdmin} /></React.Suspense>
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><ListingPaymentsPanel userId={authUser?.id ?? null} listings={accountListings} canAdmin={canAdmin} onPaymentReviewed={(listingId) => {
@@ -2070,6 +2072,7 @@ export default function App() {
                 ))}
               </ul>
             </div>
+            </AdminErrorBoundary>
           </section>
         )}
       </main>
