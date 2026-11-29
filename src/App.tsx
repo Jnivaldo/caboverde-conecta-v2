@@ -247,6 +247,7 @@ export default function App() {
   const [listings, setListings] = useState<Listing[]>(INITIAL_LISTINGS);
   const [featuredPromotions, setFeaturedPromotions] = useState<Array<{ id: string; listing_id: string; owner_id: string; amount_cve: number; duration_days: number; status: string; bank?: "BCA" | "BCN" | null; payment_code?: string | null; payment_reference: string | null; admin_note: string | null; created_at: string; featured_until: string | null }>>([]);
   const [featuredPromotionBusy, setFeaturedPromotionBusy] = useState<string | null>(null);
+  const [featuredActionFeedback, setFeaturedActionFeedback] = useState<{ listingId: string; message: string } | null>(null);
   const [featuredBank, setFeaturedBank] = useState<"BCA" | "BCN">("BCA");
   const [featuredSchemaAvailable, setFeaturedSchemaAvailable] = useState(false);
   const [auditLogs, setAuditLogs] = useState<string[]>([]);
@@ -900,26 +901,26 @@ export default function App() {
 
   async function toggleListingFeatured(item: Listing) {
     if (!authUser) {
-      setFeedback("A sua sessão expirou. Entre novamente para destacar anúncios.");
+      setFeaturedActionFeedback({ listingId: item.id, message: "A sua sessão expirou. Entre novamente para destacar anúncios." });
       return;
     }
     if (!canAdmin) {
-      setFeedback("A sua conta não está a ser reconhecida como administradora. Atualize a página e entre novamente.");
+      setFeaturedActionFeedback({ listingId: item.id, message: "A sua conta não está a ser reconhecida como administradora. Atualize a página e entre novamente." });
       return;
     }
     if (!featuredSchemaAvailable) {
-      setFeedback("As colunas de destaque não foram reconhecidas. Atualize a página; se o problema continuar, contacte o suporte.");
+      setFeaturedActionFeedback({ listingId: item.id, message: "As colunas de destaque não foram reconhecidas. Atualize a página; se o problema continuar, contacte o suporte." });
       return;
     }
     if (item.listingStatus !== "published") {
-      setFeedback("Só é possível destacar anúncios publicados.");
+      setFeaturedActionFeedback({ listingId: item.id, message: "Só é possível destacar anúncios publicados." });
       return;
     }
 
     const nextFeatured = !item.isFeatured;
     const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
     setFeaturedPromotionBusy(item.id);
-    setFeedback(nextFeatured ? "A ativar o destaque premium…" : "A remover o destaque premium…");
+    setFeaturedActionFeedback({ listingId: item.id, message: nextFeatured ? "Pedido recebido: a ativar o destaque premium…" : "Pedido recebido: a remover o destaque premium…" });
     try {
       const { data, error } = await supabase
         .from("listings")
@@ -929,7 +930,7 @@ export default function App() {
         .maybeSingle();
 
       if (error || !data) {
-        setFeedback("Não foi possível atualizar o destaque: " + (error?.message || "nenhum registo foi atualizado. Verifique as permissões e a sessão."));
+        setFeaturedActionFeedback({ listingId: item.id, message: "Não foi possível atualizar o destaque: " + (error?.message || "nenhum registo foi atualizado. Verifique as permissões e a sessão.") });
         return;
       }
 
@@ -938,9 +939,9 @@ export default function App() {
       ));
       const action = nextFeatured ? "recebeu destaque premium" : "perdeu o destaque premium";
       addAudit(`Anúncio ${item.id} ${action} por ${authUser.email || "administrador"}.`);
-      setFeedback(nextFeatured ? "Destaque premium ativado durante 30 dias." : "Destaque premium removido.");
+      setFeaturedActionFeedback({ listingId: item.id, message: nextFeatured ? "Destaque premium ativado durante 30 dias." : "Destaque premium removido." });
     } catch (error) {
-      setFeedback("Ocorreu um erro inesperado ao atualizar o destaque: " + (error instanceof Error ? error.message : String(error)));
+      setFeaturedActionFeedback({ listingId: item.id, message: "Ocorreu um erro inesperado ao atualizar o destaque: " + (error instanceof Error ? error.message : String(error)) });
     } finally {
       setFeaturedPromotionBusy(null);
     }
@@ -2044,6 +2045,9 @@ export default function App() {
                     >
                       {featuredPromotionBusy === item.id ? "A processar…" : item.isFeatured ? "Retirar destaque premium" : "Destacar anúncio"}
                     </button>
+                    {featuredActionFeedback?.listingId === item.id && <div role="status" aria-live="polite" style={{ flexBasis: "100%", padding: "0.65rem 0.8rem", borderRadius: 8, border: "1px solid rgba(253,230,138,.45)", background: "rgba(120,85,10,.18)", color: "#FDE68A", fontSize: ".84rem", lineHeight: 1.45 }}>{featuredActionFeedback.message}</div>}
+                    {!featuredSchemaAvailable && <span style={{ flexBasis: "100%", color: "#FCA5A5", fontSize: ".8rem" }}>Destaque indisponível: as colunas de destaque não foram reconhecidas.</span>}
+                    {item.listingStatus !== "published" && <span style={{ flexBasis: "100%", color: "#FCA5A5", fontSize: ".8rem" }}>Este anúncio não está publicado; só anúncios publicados podem receber destaque.</span>}
                     <button
                       type="button"
                       onClick={() => updatePaymentAndListing(item.id, "confirmed", "published")}
