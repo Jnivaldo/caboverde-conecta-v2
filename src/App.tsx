@@ -1004,8 +1004,8 @@ export default function App() {
         >
           <div className="site-brand" style={{ display: "flex", alignItems: "center", gap: "0.85rem", minWidth: 0 }}>
             <img
-              src="https://raw.githubusercontent.com/Jnivaldo/caboverde-conecta-v2/main/Logo%20caboverdeconecta.png"
-              alt="Logótipo CaboVerde Conecta"
+              src="/logo-principal.svg"
+              alt="Símbolo CaboVerde Conecta"
               width="88"
               height="88"
               style={{ width: "clamp(64px, 12vw, 88px)", height: "clamp(64px, 12vw, 88px)", objectFit: "contain", flex: "0 0 auto" }}
@@ -2068,8 +2068,8 @@ export default function App() {
         <div style={{ maxWidth: 1200, margin: "0 auto", display: "grid", gridTemplateColumns: "minmax(0,1.2fr) repeat(3,minmax(0,1fr))", gap: "2rem", alignItems: "start" }}>
           <div style={{ display: "flex", alignItems: "flex-start", gap: "1rem", minWidth: 0 }}>
             <img
-              src="https://raw.githubusercontent.com/Jnivaldo/caboverde-conecta-v2/main/Logo%20caboverdeconecta.png"
-              alt="Logótipo CaboVerde Conecta"
+              src="/logo-principal.svg"
+              alt="Símbolo CaboVerde Conecta"
               width="92"
               height="92"
               loading="lazy"
