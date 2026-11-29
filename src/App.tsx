@@ -839,31 +839,48 @@ export default function App() {
     nextListing: ListingStatus,
     moderationNote?: string
   ) {
-    if (!authUser || !canAdmin) return;
-    const { error } = await supabase.from("listings").update({
+    if (!authUser) {
+      setFeedback("A sessão expirou. Entre novamente para administrar anúncios.");
+      return;
+    }
+    if (!canAdmin) {
+      setFeedback("A sua sessão não tem autorização administrativa. Atualize a página e entre novamente.");
+      return;
+    }
+    setFeedback("A processar aprovação do anúncio…");
+    const { data, error } = await supabase.from("listings").update({
       payment_status: nextPayment,
       listing_status: nextListing,
       ...(moderationNote ? { moderation_note: moderationNote } : {}),
-    }).eq("id", id);
+    }).eq("id", id).select("id, payment_status, listing_status, moderation_note").maybeSingle();
     if (error) {
-      setFeedback("Ação administrativa não concluída: " + error.message);
+      setFeedback("Não foi possível aprovar/publicar: " + error.message);
+      return;
+    }
+    if (!data) {
+      setFeedback("Nenhum registo foi atualizado. Verifique as permissões de administrador e atualize a página.");
       return;
     }
     setListings((prev) =>
       prev.map((item) =>
         item.id === id
-          ? { ...item, paymentStatus: nextPayment, listingStatus: nextListing, moderationNote: moderationNote || item.moderationNote }
+          ? { ...item, paymentStatus: data.payment_status as PaymentStatus, listingStatus: data.listing_status as ListingStatus, moderationNote: data.moderation_note ? String(data.moderation_note) : item.moderationNote }
           : item
       )
     );
-    const action = `payment=${nextPayment}; listing=${nextListing}`;
-    await supabase.from("audit_logs").insert({
+    const action = `payment=${data.payment_status}; listing=${data.listing_status}`;
+    const { error: auditError } = await supabase.from("audit_logs").insert({
       actor_id: authUser.id,
       listing_id: id,
       action: "listing_moderation",
-      details: { payment_status: nextPayment, listing_status: nextListing, moderation_note: moderationNote || null },
+      details: { payment_status: data.payment_status, listing_status: data.listing_status, moderation_note: moderationNote || null },
     });
-    addAudit(`Ação administrativa gravada no servidor em ${id}: ${action}${moderationNote ? "; motivo: " + moderationNote : ""}.`);
+    addAudit(`Ação administrativa confirmada no servidor em ${id}: ${action}.`);
+    setFeedback(auditError
+      ? "Anúncio aprovado e publicado. Aviso: não foi possível registar a auditoria: " + auditError.message
+      : nextListing === "published"
+        ? "Aprovação concluída: anúncio publicado com sucesso."
+        : "Estado do anúncio atualizado com sucesso.");
   }
 
   function suspendListing(item: Listing) {
