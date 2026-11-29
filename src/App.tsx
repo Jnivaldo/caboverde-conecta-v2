@@ -1456,7 +1456,10 @@ export default function App() {
                           <h3>{ad.title}</h3>
                           <span className="premium-location">⌖ {ad.municipality}{ad.island ? ", " + ad.island : ""}</span>
                           <strong className="premium-price">{ad.price || "Preço sob consulta"}</strong>
-                          <button type="button" onClick={() => setSelectedListing(ad)} className="premium-details-button">Ver anúncio completo <span aria-hidden="true">→</span></button>
+                          <div className="premium-card-actions">
+                          <button type="button" onClick={() => setSelectedListing(ad)} className="premium-details-button">VER ANÚNCIOS COMPLETOS <span aria-hidden="true">→</span></button>
+                          {ad.whatsapp ? <a className="premium-whatsapp-button" href={`https://wa.me/${ad.whatsapp.replace(/\\D/g, "")}?text=${encodeURIComponent("Olá! Tenho interesse no anúncio " + ad.title + " publicado no CaboVerde Conecta.")}`} target="_blank" rel="noopener noreferrer" aria-label="Contactar anunciante via WhatsApp">WhatsApp</a> : <span className="premium-whatsapp-disabled" aria-label="Anunciante sem WhatsApp indicado">WhatsApp indisponível</span>}
+                        </div>
                         </div>
                       </article>
                           ))}
