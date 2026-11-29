@@ -37,6 +37,7 @@ export default function NotificationCenter({ userId, onNavigate }: Props) {
   const [loading, setLoading] = useState(false);
   const [feedback, setFeedback] = useState("");
   const [unreadCount, setUnreadCount] = useState(0);
+  const [deletingRead, setDeletingRead] = useState(false);
   const requestSequence = useRef(0);
   const panelRef = useRef<HTMLDivElement | null>(null);
 
@@ -144,6 +145,39 @@ export default function NotificationCenter({ userId, onNavigate }: Props) {
     }
   }
 
+  async function deleteReadNotifications() {
+    if (!userId || deletingRead) return;
+    const readCount = items.filter((item) => Boolean(item.read_at)).length;
+    if (readCount === 0) {
+      setFeedback("Não existem mensagens lidas nesta lista para eliminar.");
+      return;
+    }
+    const confirmed = window.confirm("Eliminar todas as notificações já lidas? Esta ação não pode ser anulada. As mensagens por ler serão mantidas.");
+    if (!confirmed) return;
+
+    setDeletingRead(true);
+    setFeedback("");
+    try {
+      const { data, error } = await supabase.from("user_notifications")
+        .delete()
+        .eq("user_id", userId)
+        .not("read_at", "is", null)
+        .select("id");
+      if (error) throw error;
+      const deletedIds = new Set((data ?? []).map((row) => String(row.id)));
+      setItems((current) => current.filter((item) => !deletedIds.has(item.id)));
+      setFeedback(deletedIds.size
+        ? deletedIds.size + (deletedIds.size === 1 ? " mensagem lida eliminada." : " mensagens lidas eliminadas.")
+        : "Não foi possível eliminar mensagens lidas. Verifique as permissões da conta.");
+    } catch (error) {
+      console.error("Falha ao eliminar notificações lidas:", error);
+      setFeedback("Não foi possível eliminar as mensagens lidas. Tente novamente.");
+      await loadNotifications();
+    } finally {
+      setDeletingRead(false);
+    }
+  }
+
   function openNotification(item: NotificationRow) {
     if (!item.read_at) void markRead(item.id);
     const match = item.target_path.match(/tab=(account|requests|admin)/);
@@ -187,8 +221,9 @@ export default function NotificationCenter({ userId, onNavigate }: Props) {
               <strong style={{ color: "#F8FAFC", fontSize: ".96rem" }}>Centro de notificações</strong>
               <div style={{ color: "#9FB0C8", fontSize: ".72rem", marginTop: 2 }}>{unreadCount ? unreadCount + " por ler" : "Tudo em dia"}</div>
             </div>
-            <div style={{ display: "flex", gap: ".35rem" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "flex-end", alignItems: "center", gap: ".45rem" }}>
               {unreadCount > 0 && <button type="button" onClick={() => void markAllRead()} style={{ border: 0, background: "transparent", color: "#8EC5FF", fontSize: ".72rem", fontWeight: 750, cursor: "pointer" }}>Marcar todas como lidas</button>}
+              {items.some((item) => Boolean(item.read_at)) && <button type="button" disabled={deletingRead} onClick={() => void deleteReadNotifications()} style={{ border: "1px solid rgba(248,113,113,.35)", borderRadius: 7, background: "rgba(127,29,29,.2)", color: "#FCA5A5", padding: ".3rem .48rem", fontSize: ".7rem", fontWeight: 750, cursor: deletingRead ? "wait" : "pointer", opacity: deletingRead ? .65 : 1 }}>{deletingRead ? "A eliminar…" : "Eliminar lidas"}</button>}
               <button type="button" aria-label="Fechar notificações" onClick={() => setOpen(false)} style={{ border: "1px solid rgba(181,195,216,.2)", borderRadius: 7, background: "#18263D", color: "#E2E8F0", padding: ".2rem .48rem", cursor: "pointer" }}>×</button>
             </div>
           </div>
