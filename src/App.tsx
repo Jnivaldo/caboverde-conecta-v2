@@ -899,9 +899,16 @@ export default function App() {
   }
 
   async function toggleListingFeatured(item: Listing) {
-    if (!authUser || !canAdmin) return;
+    if (!authUser) {
+      setFeedback("A sua sessão expirou. Entre novamente para destacar anúncios.");
+      return;
+    }
+    if (!canAdmin) {
+      setFeedback("A sua conta não está a ser reconhecida como administradora. Atualize a página e entre novamente.");
+      return;
+    }
     if (!featuredSchemaAvailable) {
-      setFeedback("O destaque premium está preparado, mas aguarda a ativação da migração no ambiente de teste.");
+      setFeedback("As colunas de destaque não foram reconhecidas. Atualize a página; se o problema continuar, contacte o suporte.");
       return;
     }
     if (item.listingStatus !== "published") {
@@ -910,24 +917,33 @@ export default function App() {
     }
 
     const nextFeatured = !item.isFeatured;
-    const { data, error } = await supabase
-      .from("listings")
-      .update({ is_featured: nextFeatured, featured_until: nextFeatured ? new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString() : null, ...(nextFeatured ? { expires_at: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString() } : {}) })
-      .eq("id", item.id)
-      .select("is_featured")
-      .maybeSingle();
+    const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+    setFeaturedPromotionBusy(item.id);
+    setFeedback(nextFeatured ? "A ativar o destaque premium…" : "A remover o destaque premium…");
+    try {
+      const { data, error } = await supabase
+        .from("listings")
+        .update({ is_featured: nextFeatured, featured_until: nextFeatured ? expiresAt : null, ...(nextFeatured ? { expires_at: expiresAt } : {}) })
+        .eq("id", item.id)
+        .select("id, is_featured")
+        .maybeSingle();
 
-    if (error || !data) {
-      setFeedback("Não foi possível atualizar o destaque: " + (error?.message || "anúncio não encontrado ou sem permissão."));
-      return;
+      if (error || !data) {
+        setFeedback("Não foi possível atualizar o destaque: " + (error?.message || "nenhum registo foi atualizado. Verifique as permissões e a sessão."));
+        return;
+      }
+
+      setListings((previous) => previous.map((current) =>
+        current.id === item.id ? { ...current, isFeatured: data.is_featured === true } : current
+      ));
+      const action = nextFeatured ? "recebeu destaque premium" : "perdeu o destaque premium";
+      addAudit(`Anúncio ${item.id} ${action} por ${authUser.email || "administrador"}.`);
+      setFeedback(nextFeatured ? "Destaque premium ativado durante 30 dias." : "Destaque premium removido.");
+    } catch (error) {
+      setFeedback("Ocorreu um erro inesperado ao atualizar o destaque: " + (error instanceof Error ? error.message : String(error)));
+    } finally {
+      setFeaturedPromotionBusy(null);
     }
-
-    setListings((previous) => previous.map((current) =>
-      current.id === item.id ? { ...current, isFeatured: data.is_featured === true } : current
-    ));
-    const action = nextFeatured ? "recebeu destaque premium" : "perdeu o destaque premium";
-    addAudit(`Anúncio ${item.id} ${action} por ${authUser.email || "administrador"}.`);
-    setFeedback(nextFeatured ? "Destaque premium ativado." : "Destaque premium removido.");
   }
 
   async function deleteListingAsAdmin(item: Listing) {
@@ -1982,6 +1998,7 @@ export default function App() {
             <p style={{ margin: "0 0 1.2rem", color: "#B5C3D8", fontSize: "0.92rem" }}>
               Painel ligado à base de dados partilhada. As ações de moderação são validadas pelo servidor e registadas na auditoria.
             </p>
+            {feedback && <div role="status" aria-live="polite" style={{ ...feedbackBoxStyle, marginBottom: "1rem" }}>{feedback}</div>}
 
             <div style={{ display: "grid", gap: "0.9rem", marginBottom: "1.5rem" }}>
               <section style={{ ...subCardStyle, border: "1px solid rgba(212,175,55,.42)" }}>
@@ -2020,12 +2037,12 @@ export default function App() {
                   <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginTop: "0.25rem" }}>
                     <button
                       type="button"
-                      disabled={!featuredSchemaAvailable || item.listingStatus !== "published"}
-                      title={!featuredSchemaAvailable ? "Aguarda a migração da base de dados no ambiente de teste." : item.listingStatus !== "published" ? "Só anúncios publicados podem ser destacados." : undefined}
+                      disabled={!featuredSchemaAvailable || item.listingStatus !== "published" || featuredPromotionBusy === item.id}
+                      title={!featuredSchemaAvailable ? "As colunas de destaque não foram reconhecidas." : item.listingStatus !== "published" ? "Só anúncios publicados podem ser destacados." : undefined}
                       onClick={() => void toggleListingFeatured(item)}
-                      style={{ ...actionBtnStyle("#B8860B"), opacity: !featuredSchemaAvailable || item.listingStatus !== "published" ? 0.55 : 1, cursor: !featuredSchemaAvailable || item.listingStatus !== "published" ? "not-allowed" : "pointer" }}
+                      style={{ ...actionBtnStyle("#B8860B"), opacity: !featuredSchemaAvailable || item.listingStatus !== "published" || featuredPromotionBusy === item.id ? 0.55 : 1, cursor: !featuredSchemaAvailable || item.listingStatus !== "published" || featuredPromotionBusy === item.id ? "not-allowed" : "pointer" }}
                     >
-                      {item.isFeatured ? "Retirar destaque premium" : "Destacar anúncio"}
+                      {featuredPromotionBusy === item.id ? "A processar…" : item.isFeatured ? "Retirar destaque premium" : "Destacar anúncio"}
                     </button>
                     <button
                       type="button"
