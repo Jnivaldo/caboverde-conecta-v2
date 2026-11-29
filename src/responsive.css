@@ -670,3 +670,34 @@ main article.listing-card-featured .listing-featured-badge {
     overflow-x: auto !important;
   }
 }
+
+
+/* Touch-friendly horizontal category rail: swipe with a finger on mobile. */
+.marketplace-category-rail {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: .55rem;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 0 1.65rem;
+  padding: .2rem .1rem .65rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148,163,184,.45) transparent;
+}
+.marketplace-category-rail > button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  scroll-snap-align: start;
+}
+.marketplace-category-rail::-webkit-scrollbar { height: 4px; }
+.marketplace-category-rail::-webkit-scrollbar-thumb {
+  background: rgba(148,163,184,.45);
+  border-radius: 999px;
+}
