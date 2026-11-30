@@ -191,6 +191,13 @@ export default async function handler(req: any, res: any) {
       url: canonical,
       inLanguage: "pt-CV",
       isPartOf: { "@type": "WebSite", name: "CaboVerde Conecta", url: SITE },
+      breadcrumb: {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Início", item: `${SITE}/` },
+          { "@type": "ListItem", position: 2, name: titleText },
+        ],
+      },
       mainEntity,
       ...(image ? { primaryImageOfPage: { "@type": "ImageObject", url: image } } : {}),
       ...(location ? { contentLocation: { "@type": "Place", name: location } } : {}),
