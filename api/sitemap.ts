@@ -1,3 +1,5 @@
+declare const process: { env: Record<string, string | undefined> };
+
 type SitemapListing = { id: string; created_at?: string | null; updated_at?: string | null };
 
 const escapeXml = (value: string) =>
