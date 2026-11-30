@@ -32,15 +32,15 @@ function escapeHtml(value: string): string {
 
 function setMeta(html: string, attribute: "name" | "property", key: string, content: string): string {
   const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const pattern = new RegExp(`<meta\\s+[^>]*${attribute}=["']${escapedKey}["'][^>]*>`, "i");
+  const pattern = new RegExp(`<meta\s+[^>]*${attribute}=["']${escapedKey}["'][^>]*>`, "i");
   const tag = `<meta ${attribute}="${key}" content="${escapeHtml(content)}" />`;
-  return pattern.test(html) ? html.replace(pattern, tag) : html.replace("</head>", `  ${tag}\\n</head>`);
+  return pattern.test(html) ? html.replace(pattern, tag) : html.replace("</head>", `  ${tag}\n</head>`);
 }
 
 function setCanonical(html: string, url: string): string {
   const tag = `<link rel="canonical" href="${escapeHtml(url)}" />`;
-  const pattern = /<link\\s+[^>]*rel=["']canonical["'][^>]*>/i;
-  return pattern.test(html) ? html.replace(pattern, tag) : html.replace("</head>", `  ${tag}\\n</head>`);
+  const pattern = /<link\s+[^>]*rel=["']canonical["'][^>]*>/i;
+  return pattern.test(html) ? html.replace(pattern, tag) : html.replace("</head>", `  ${tag}\n</head>`);
 }
 
 export default async function handler(req: any, res: any) {
@@ -65,7 +65,7 @@ export default async function handler(req: any, res: any) {
       listing_status: "eq.published",
       limit: "1",
     });
-    const listingResponse = await fetch(`${supabaseUrl.replace(/\\/$/, "")}/rest/v1/listings?${query.toString()}`, {
+    const listingResponse = await fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/listings?${query.toString()}`, {
       headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}`, Accept: "application/json" },
     });
     if (!listingResponse.ok) {
@@ -104,7 +104,7 @@ export default async function handler(req: any, res: any) {
     }
 
     let html = await appResponse.text();
-    html = html.replace(/<title>[^<]*<\\/title>/i, `<title>${escapeHtml(title)}</title>`);
+    html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(title)}</title>`);
     html = setMeta(html, "name", "description", description);
     html = setCanonical(html, canonical);
     html = setMeta(html, "property", "og:type", "article");
@@ -130,7 +130,7 @@ export default async function handler(req: any, res: any) {
       ...(location ? { contentLocation: { "@type": "Place", name: location } } : {}),
     };
     const jsonLd = JSON.stringify(structuredData).replace(/</g, "\\u003c");
-    html = html.replace("</head>", `  <script type="application/ld+json">${jsonLd}</script>\\n</head>`);
+    html = html.replace("</head>", `  <script type="application/ld+json">${jsonLd}</script>\n</head>`);
 
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=1800");
