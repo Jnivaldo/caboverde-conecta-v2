@@ -32,7 +32,7 @@ function escapeHtml(value: string): string {
 
 function setMeta(html: string, attribute: "name" | "property", key: string, content: string): string {
   const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const pattern = new RegExp(`<meta\s+[^>]*${attribute}=["']${escapedKey}["'][^>]*>`, "i");
+  const pattern = new RegExp(`<meta\\s+[^>]*${attribute}=["']${escapedKey}["'][^>]*>`, "i");
   const tag = `<meta ${attribute}="${key}" content="${escapeHtml(content)}" />`;
   return pattern.test(html) ? html.replace(pattern, tag) : html.replace("</head>", `  ${tag}\n</head>`);
 }
