@@ -50,6 +50,8 @@ function normalized(value: string): string {
 function buildMainEntity(listing: ListingSeoRow, title: string, description: string, url: string, image: string, location: string) {
   const category = normalized(cleanText(listing.category));
   const subcategory = cleanText(listing.subcategory);
+  const classification = normalized([cleanText(listing.category), subcategory].filter(Boolean).join(" "));
+  const fallbackTitle = category === "geral" || !category ? normalized(title) : "";
   const address = (listing.municipality || listing.island)
     ? {
         "@type": "PostalAddress",
@@ -78,7 +80,7 @@ function buildMainEntity(listing: ListingSeoRow, title: string, description: str
     ...(subcategory ? { category: subcategory } : {}),
   };
 
-  if (category.includes("imove")) {
+  if (classification.includes("imove")) {
     return {
       "@type": "RealEstateListing",
       ...common,
@@ -86,19 +88,19 @@ function buildMainEntity(listing: ListingSeoRow, title: string, description: str
       ...(offers ? { offers } : {}),
     };
   }
-  if (category.includes("viatura")) {
+  if (classification.includes("viatura")) {
     return { "@type": "Vehicle", ...common, ...(offers ? { offers } : {}) };
   }
-  if (category.includes("produto")) {
+  if (classification.includes("produto")) {
     return { "@type": "Product", ...common, ...(offers ? { offers } : {}) };
   }
-  if (category.includes("hospedagem")) {
+  if (classification.includes("hospedagem") || classification.includes("alojamento")) {
     return { "@type": "Accommodation", ...common };
   }
-  if (category.includes("profission") || category.includes("servico")) {
+  if (classification.includes("profission") || classification.includes("servico")) {
     return { "@type": "Service", ...common, ...(location ? { areaServed: { "@type": "Place", name: location } } : {}) };
   }
-  if (category.includes("empresa")) {
+  if (classification.includes("empresa") || (fallbackTitle && /\\b(restaurante|hotel|loja|oficina|empresa|supermercado|cafe|cafeteria|bar)\\b/.test(fallbackTitle))) {
     return { "@type": "LocalBusiness", ...common };
   }
   return { "@type": "Thing", ...common };
