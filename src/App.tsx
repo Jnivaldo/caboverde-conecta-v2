@@ -431,6 +431,11 @@ export default function App() {
     syncListingRoute();
     return () => window.removeEventListener("popstate", syncListingRoute);
   }, [listings]);
+  useEffect(() => {
+    if (selectedListing) {
+      document.getElementById("server-rendered-listing")?.remove();
+    }
+  }, [selectedListing]);
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
