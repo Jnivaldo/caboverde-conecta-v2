@@ -1,0 +1,142 @@
+declare const process: { env: Record<string, string | undefined> };
+
+type ListingSeoRow = {
+  id: string;
+  title?: string | null;
+  description?: string | null;
+  category?: string | null;
+  subcategory?: string | null;
+  island?: string | null;
+  municipality?: string | null;
+  price?: string | number | null;
+  image_url?: string | null;
+  listing_status?: string | null;
+  expires_at?: string | null;
+  updated_at?: string | null;
+};
+
+const SITE = "https://www.caboverdeconecta.com";
+const DEFAULT_IMAGE = "https://raw.githubusercontent.com/Jnivaldo/caboverde-conecta-v2/main/Logo%20caboverdeconecta.png";
+
+function cleanText(value: unknown): string {
+  return String(value ?? "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function escapeHtml(value: string): string {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function setMeta(html: string, attribute: "name" | "property", key: string, content: string): string {
+  const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pattern = new RegExp(`<meta\\s+[^>]*${attribute}=["']${escapedKey}["'][^>]*>`, "i");
+  const tag = `<meta ${attribute}="${key}" content="${escapeHtml(content)}" />`;
+  return pattern.test(html) ? html.replace(pattern, tag) : html.replace("</head>", `  ${tag}\\n</head>`);
+}
+
+function setCanonical(html: string, url: string): string {
+  const tag = `<link rel="canonical" href="${escapeHtml(url)}" />`;
+  const pattern = /<link\\s+[^>]*rel=["']canonical["'][^>]*>/i;
+  return pattern.test(html) ? html.replace(pattern, tag) : html.replace("</head>", `  ${tag}\\n</head>`);
+}
+
+export default async function handler(req: any, res: any) {
+  if (req.method !== "GET" && req.method !== "HEAD") {
+    res.setHeader("Allow", "GET, HEAD");
+    return res.status(405).end("Method not allowed");
+  }
+
+  const requestUrl = new URL(req.url || "/", `https://${req.headers?.host || "www.caboverdeconecta.com"}`);
+  const rawId = Array.isArray(req.query?.id) ? req.query.id[0] : req.query?.id || requestUrl.searchParams.get("id");
+  const id = typeof rawId === "string" ? rawId.trim() : "";
+  if (!id || id.length > 100) return res.status(400).end("Invalid listing ID");
+
+  const supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
+  const anonKey = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+  if (!supabaseUrl || !anonKey) return res.status(503).setHeader("Cache-Control", "no-store").end("Listing metadata temporarily unavailable");
+
+  try {
+    const query = new URLSearchParams({
+      select: "id,title,description,category,subcategory,island,municipality,price,image_url,listing_status,expires_at,updated_at",
+      id: `eq.${id}`,
+      listing_status: "eq.published",
+      limit: "1",
+    });
+    const listingResponse = await fetch(`${supabaseUrl.replace(/\\/$/, "")}/rest/v1/listings?${query.toString()}`, {
+      headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}`, Accept: "application/json" },
+    });
+    if (!listingResponse.ok) {
+      console.error("Listing SEO lookup failed:", listingResponse.status, await listingResponse.text());
+      return res.status(502).setHeader("Cache-Control", "no-store").end("Could not load listing metadata");
+    }
+
+    const rows = (await listingResponse.json()) as ListingSeoRow[];
+    const listing = rows[0];
+    if (!listing || (listing.expires_at && new Date(listing.expires_at).getTime() <= Date.now())) {
+      return res.status(404).setHeader("X-Robots-Tag", "noindex").end("Anúncio não encontrado ou indisponível");
+    }
+
+    const titleText = cleanText(listing.title) || "Anúncio";
+    const title = `${titleText} | CaboVerde Conecta`;
+    const location = [cleanText(listing.municipality), cleanText(listing.island)].filter(Boolean).join(", ");
+    const category = [cleanText(listing.category), cleanText(listing.subcategory)].filter(Boolean).join(" · ");
+    const descriptionText = cleanText(listing.description);
+    const descriptionBase = descriptionText || [titleText, category, location].filter(Boolean).join(" — ");
+    const description = (location && !descriptionBase.toLowerCase().includes(location.toLowerCase())
+      ? `${descriptionBase} Localização: ${location}.`
+      : descriptionBase).slice(0, 300);
+    const canonical = `${SITE}/anuncio/${encodeURIComponent(listing.id)}`;
+    const rawImage = cleanText(listing.image_url);
+    const image = rawImage
+      ? (rawImage.startsWith("http://") || rawImage.startsWith("https://") ? rawImage : new URL(rawImage, SITE).toString())
+      : DEFAULT_IMAGE;
+
+    const forwardedHost = String(req.headers?.host || "www.caboverdeconecta.com");
+    const forwardedProto = String(req.headers?.["x-forwarded-proto"] || "https").split(",")[0].trim();
+    const origin = `${forwardedProto}://${forwardedHost}`;
+    const appResponse = await fetch(`${origin}/`, { headers: { Accept: "text/html" } });
+    if (!appResponse.ok) {
+      console.error("Could not load app shell for listing metadata:", appResponse.status);
+      return res.status(502).setHeader("Cache-Control", "no-store").end("Could not render listing page");
+    }
+
+    let html = await appResponse.text();
+    html = html.replace(/<title>[^<]*<\\/title>/i, `<title>${escapeHtml(title)}</title>`);
+    html = setMeta(html, "name", "description", description);
+    html = setCanonical(html, canonical);
+    html = setMeta(html, "property", "og:type", "article");
+    html = setMeta(html, "property", "og:title", title);
+    html = setMeta(html, "property", "og:description", description);
+    html = setMeta(html, "property", "og:url", canonical);
+    html = setMeta(html, "property", "og:image", image);
+    html = setMeta(html, "property", "og:image:alt", titleText);
+    html = setMeta(html, "name", "twitter:card", "summary_large_image");
+    html = setMeta(html, "name", "twitter:title", title);
+    html = setMeta(html, "name", "twitter:description", description);
+    html = setMeta(html, "name", "twitter:image", image);
+
+    const structuredData = {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: titleText,
+      description,
+      url: canonical,
+      inLanguage: "pt-CV",
+      isPartOf: { "@type": "WebSite", name: "CaboVerde Conecta", url: SITE },
+      ...(image ? { primaryImageOfPage: { "@type": "ImageObject", url: image } } : {}),
+      ...(location ? { contentLocation: { "@type": "Place", name: location } } : {}),
+    };
+    const jsonLd = JSON.stringify(structuredData).replace(/</g, "\\u003c");
+    html = html.replace("</head>", `  <script type="application/ld+json">${jsonLd}</script>\\n</head>`);
+
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=1800");
+    return res.status(200).send(req.method === "HEAD" ? "" : html);
+  } catch (error) {
+    console.error("Listing SEO rendering failed:", error);
+    return res.status(500).setHeader("Cache-Control", "no-store").end("Listing page temporarily unavailable");
+  }
+}
