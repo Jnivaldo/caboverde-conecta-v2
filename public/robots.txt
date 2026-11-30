@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /conta
+Disallow: /admin
+
+Sitemap: https://www.caboverdeconecta.com/sitemap.xml
