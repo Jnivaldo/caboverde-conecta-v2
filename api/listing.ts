@@ -94,10 +94,9 @@ export default async function handler(req: any, res: any) {
       ? (rawImage.startsWith("http://") || rawImage.startsWith("https://") ? rawImage : new URL(rawImage, SITE).toString())
       : DEFAULT_IMAGE;
 
-    const forwardedHost = String(req.headers?.host || "www.caboverdeconecta.com");
-    const forwardedProto = String(req.headers?.["x-forwarded-proto"] || "https").split(",")[0].trim();
-    const origin = `${forwardedProto}://${forwardedHost}`;
-    const appResponse = await fetch(`${origin}/`, { headers: { Accept: "text/html" } });
+    // Fetch the public production app shell so protected Vercel preview authentication
+    // cannot accidentally return a Vercel login page as the listing HTML.
+    const appResponse = await fetch(`${SITE}/`, { headers: { Accept: "text/html" } });
     if (!appResponse.ok) {
       console.error("Could not load app shell for listing metadata:", appResponse.status);
       return res.status(502).setHeader("Cache-Control", "no-store").end("Could not render listing page");
