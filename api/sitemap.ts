@@ -24,7 +24,7 @@ export default async function handler(req: any, res: any) {
   });
 
   try {
-    const response = await fetch(`${supabaseUrl.replace(/\\/$/, "")}/rest/v1/listings?${query.toString()}`, {
+    const response = await fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/listings?${query.toString()}`, {
       headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` },
     });
     if (!response.ok) {
@@ -40,7 +40,7 @@ export default async function handler(req: any, res: any) {
         return `  <url><loc>https://www.caboverdeconecta.com/anuncio/${encodeURIComponent(listing.id)}</loc>${lastmod ? `<lastmod>${escapeXml(new Date(lastmod).toISOString())}</lastmod>` : ""}</url>`;
       }),
     ];
-    const xml = `<?xml version="1.0" encoding="UTF-8"?>\\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n${urls.join("\\n")}\\n</urlset>`;
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>`;
     res.setHeader("Content-Type", "application/xml; charset=utf-8");
     res.setHeader("Cache-Control", "public, s-maxage=900, stale-while-revalidate=3600");
     return res.status(200).send(req.method === "HEAD" ? "" : xml);
