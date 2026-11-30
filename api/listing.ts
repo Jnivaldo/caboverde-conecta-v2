@@ -100,7 +100,7 @@ function buildMainEntity(listing: ListingSeoRow, title: string, description: str
   if (classification.includes("profission") || classification.includes("servico")) {
     return { "@type": "Service", ...common, ...(location ? { areaServed: { "@type": "Place", name: location } } : {}) };
   }
-  if (classification.includes("empresa") || (fallbackTitle && /\\b(restaurante|hotel|loja|oficina|empresa|supermercado|cafe|cafeteria|bar)\\b/.test(fallbackTitle))) {
+  if (classification.includes("empresa") || (fallbackTitle && /\b(restaurante|hotel|loja|oficina|empresa|supermercado|cafe|cafeteria|bar)\b/.test(fallbackTitle))) {
     return { "@type": "LocalBusiness", ...common };
   }
   return { "@type": "Thing", ...common };
