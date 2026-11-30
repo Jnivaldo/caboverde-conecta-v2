@@ -16,8 +16,8 @@ self.addEventListener("push", (event) => {
   const title = payload.title || "CaboVerde Conecta";
   const options = {
     body: payload.body || "Tem uma nova notificação.",
-    icon: "/Logo%20caboverdeconecta.png",
-    badge: "/Logo%20caboverdeconecta.png",
+    icon: "/favicon.svg",
+    badge: "/favicon.svg",
     data: { url: payload.url || "/" },
     tag: String(payload.id || Date.now()),
     renotify: true,
