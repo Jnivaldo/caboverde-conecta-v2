@@ -205,6 +205,22 @@ export default async function handler(req: any, res: any) {
     const jsonLd = JSON.stringify(structuredData).replace(/</g, "\\u003c");
     html = html.replace("</head>", `  <script type="application/ld+json">${jsonLd}</script>\n</head>`);
 
+    // Put meaningful listing content in the initial HTML response. React createRoot
+    // replaces this lightweight fallback when the interactive app mounts.
+    const fallbackContent = [
+      '<main id="listing-seo-fallback" style="max-width:900px;margin:0 auto;padding:32px 20px;color:#172033;font-family:Arial,sans-serif;line-height:1.6">',
+      '<nav aria-label="Navegação"><a href="/" style="color:#1d4ed8">Início</a> / <span>Anúncio</span></nav>',
+      `<h1 style="font-size:2rem;line-height:1.2;margin:24px 0 12px">${escapeHtml(titleText)}</h1>`,
+      category ? `<p><strong>Categoria:</strong> ${escapeHtml(category)}</p>` : "",
+      location ? `<p><strong>Localização:</strong> ${escapeHtml(location)}</p>` : "",
+      `<p style="white-space:pre-wrap">${escapeHtml(descriptionText || description)}</p>`,
+      listing.price ? `<p><strong>Preço:</strong> ${escapeHtml(cleanText(listing.price))}</p>` : "",
+      image ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(titleText)}" style="display:block;width:100%;max-width:720px;height:auto;margin:24px 0;border-radius:12px" />` : "",
+      '<p><a href="/" style="color:#1d4ed8">Ver mais anúncios no CaboVerde Conecta</a></p>',
+      '</main>',
+    ].filter(Boolean).join("\\n");
+    html = html.replace('<div id="root"></div>', `<div id="root">${fallbackContent}</div>`);
+
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=1800");
     return res.status(200).send(req.method === "HEAD" ? "" : html);
