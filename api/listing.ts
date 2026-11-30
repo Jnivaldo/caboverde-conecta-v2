@@ -108,6 +108,34 @@ function buildMainEntity(listing: ListingSeoRow, title: string, description: str
   return { "@type": "Thing", ...common };
 }
 
+function buildNoScriptFallback(input: {
+  title: string;
+  description: string;
+  category: string;
+  location: string;
+  image: string;
+}): string {
+  const categoryLine = input.category
+    ? `<p><strong>Categoria:</strong> ${escapeHtml(input.category)}</p>`
+    : "";
+  const locationLine = input.location
+    ? `<p><strong>Localização:</strong> ${escapeHtml(input.location)}</p>`
+    : "";
+
+  return `<noscript>
+    <main>
+      <article>
+        <p><a href="${SITE}/">CaboVerde Conecta — Início</a></p>
+        <h1>${escapeHtml(input.title)}</h1>
+        <p>${escapeHtml(input.description)}</p>
+        ${categoryLine}
+        ${locationLine}
+        <img src="${escapeHtml(input.image)}" alt="${escapeHtml(input.title)}" loading="lazy" />
+      </article>
+    </main>
+  </noscript>`;
+}
+
 export default async function handler(req: any, res: any) {
   if (req.method !== "GET" && req.method !== "HEAD") {
     res.setHeader("Allow", "GET, HEAD");
@@ -204,6 +232,14 @@ export default async function handler(req: any, res: any) {
     };
     const jsonLd = JSON.stringify(structuredData).replace(/</g, "\\u003c");
     html = html.replace("</head>", `  <script type="application/ld+json">${jsonLd}</script>\n</head>`);
+    const noScriptFallback = buildNoScriptFallback({
+      title: titleText,
+      description,
+      category,
+      location,
+      image,
+    });
+    html = html.replace("</body>", `  ${noScriptFallback}\n</body>`);
 
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=1800");
