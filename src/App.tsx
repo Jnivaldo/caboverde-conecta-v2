@@ -242,6 +242,49 @@ function ListingDescription({ description }: { description: string }) {
 }
 
 export default function App() {
+  useEffect(() => { document.getElementById('homepage-seo-content')?.remove(); }, []);
+  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests">("home");
+  const [procurementFocus, setProcurementFocus] = useState<{ requestId: string; offerId?: string } | null>(null);
+  const [listings, setListings] = useState<Listing[]>(INITIAL_LISTINGS);
+  const [featuredPromotions, setFeaturedPromotions] = useState<Array<{ id: string; listing_id: string; owner_id: string; amount_cve: number; duration_days: number; status: string; bank?: "BCA" | "BCN" | null; payment_code?: string | null; payment_reference: string | null; admin_note: string | null; created_at: string; featured_until: string | null }>>([]);
+  const [featuredPromotionBusy, setFeaturedPromotionBusy] = useState<string | null>(null);
+  const [featuredActionFeedback, setFeaturedActionFeedback] = useState<{ listingId: string; message: string } | null>(null);
+  const [featuredBank, setFeaturedBank] = useState<"BCA" | "BCN">("BCA");
+  const [featuredSchemaAvailable, setFeaturedSchemaAvailable] = useState(false);
+  const [auditLogs, setAuditLogs] = useState<string[]>([]);
+  const [authUser, setAuthUser] = useState<User | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [canAdmin, setCanAdmin] = useState(false);
+  const [accountEmail, setAccountEmail] = useState("");
+  const [editingListingId, setEditingListingId] = useState<string | null>(null);
+  const [editDraft, setEditDraft] = useState<EditableListingFields | null>(null);
+  const [editFeedback, setEditFeedback] = useState("");
+  const [mediaFiles, setMediaFiles] = useState<File[]>([]);
+  const [mediaByListing, setMediaByListing] = useState<Record<string, { id: string; url: string; type: "image" | "video"; sort: number }[]>>({});
+
+  useEffect(() => {
+    let active = true;
+    let receivedAuthEvent = false;
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      receivedAuthEvent = true;
+      if (!active) return;
+      setAuthUser(session?.user ?? null);
+      setAuthLoading(false);
+    });
+
+    void supabase.auth.getSession().then(({ data, error }) => {
+      if (!active || receivedAuthEvent) return;
+      if (error) console.error("Falha ao recuperar sessão:", error.message);
+      setAuthUser(data.session?.user ?? null);
+      setAuthLoading(false);
+    });
+
+    return () => {
+      active = false;
+      listener.subscription.unsubscribe();
+    };
+  }, []);
+
   useEffect(() => {
     setAccountEmail(authUser?.email ?? "");
     setOwnerEmail(authUser?.email ?? "");
@@ -289,7 +332,7 @@ export default function App() {
         } else {
           const byId = new Map((publicRows ?? []).map((row) => [String(row.id), row]));
           for (const row of privateRows ?? []) byId.set(String(row.id), row);
-          listingRows = Array.from(byId.values()).sort((a, b) => String(b.created_at ?? "").localeCompare(String(a.created_at ?? "")));
+          listingRows = Array.from(byId.values()).sort((left, right) => String(right.created_at ?? "").localeCompare(String(left.created_at ?? "")));
         }
 
         const { error: featuredColumnError } = await supabase.from("listings").select("is_featured").limit(1);
@@ -298,7 +341,7 @@ export default function App() {
 
       const loadedListings = listingRows.map((row) => mapDatabaseListing(row as Record<string, unknown>));
       setListings(loadedListings);
-      const routeMatch = window.location.pathname.match(/^\/anuncio\/([^/]+)\/?$/);
+      const routeMatch = window.location.pathname.match(/^\\/anuncio\\/([^/]+)\\/?$/);
       if (routeMatch) {
         let routeId = "";
         try { routeId = decodeURIComponent(routeMatch[1]); } catch { routeId = routeMatch[1]; }
