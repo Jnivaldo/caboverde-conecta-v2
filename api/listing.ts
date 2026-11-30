@@ -43,6 +43,67 @@ function setCanonical(html: string, url: string): string {
   return pattern.test(html) ? html.replace(pattern, tag) : html.replace("</head>", `  ${tag}\n</head>`);
 }
 
+function normalized(value: string): string {
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+function buildMainEntity(listing: ListingSeoRow, title: string, description: string, url: string, image: string, location: string) {
+  const category = normalized(cleanText(listing.category));
+  const subcategory = cleanText(listing.subcategory);
+  const address = (listing.municipality || listing.island)
+    ? {
+        "@type": "PostalAddress",
+        ...(cleanText(listing.municipality) ? { addressLocality: cleanText(listing.municipality) } : {}),
+        ...(cleanText(listing.island) ? { addressRegion: cleanText(listing.island) } : {}),
+        addressCountry: "CV",
+      }
+    : undefined;
+
+  const rawPrice = cleanText(listing.price);
+  // Only publish an Offer price when the database value is unambiguously numeric.
+  // Values such as "900 contos" are intentionally omitted rather than guessed.
+  const numericPrice = /^\d+(?:[.,]\d{1,2})?$/.test(rawPrice)
+    ? Number(rawPrice.replace(",", "."))
+    : NaN;
+  const offers = Number.isFinite(numericPrice) && numericPrice > 0
+    ? { "@type": "Offer", price: numericPrice, priceCurrency: "CVE", url, availability: "https://schema.org/InStock" }
+    : undefined;
+
+  const common = {
+    name: title,
+    description,
+    url,
+    ...(image ? { image } : {}),
+    ...(address ? { address } : {}),
+    ...(subcategory ? { category: subcategory } : {}),
+  };
+
+  if (category.includes("imove")) {
+    return {
+      "@type": "RealEstateListing",
+      ...common,
+      about: { "@type": "Residence", name: title, ...(address ? { address } : {}), ...(image ? { image } : {}) },
+      ...(offers ? { offers } : {}),
+    };
+  }
+  if (category.includes("viatura")) {
+    return { "@type": "Vehicle", ...common, ...(offers ? { offers } : {}) };
+  }
+  if (category.includes("produto")) {
+    return { "@type": "Product", ...common, ...(offers ? { offers } : {}) };
+  }
+  if (category.includes("hospedagem")) {
+    return { "@type": "Accommodation", ...common };
+  }
+  if (category.includes("profission") || category.includes("servico")) {
+    return { "@type": "Service", ...common, ...(location ? { areaServed: { "@type": "Place", name: location } } : {}) };
+  }
+  if (category.includes("empresa")) {
+    return { "@type": "LocalBusiness", ...common };
+  }
+  return { "@type": "Thing", ...common };
+}
+
 export default async function handler(req: any, res: any) {
   if (req.method !== "GET" && req.method !== "HEAD") {
     res.setHeader("Allow", "GET, HEAD");
@@ -117,6 +178,7 @@ export default async function handler(req: any, res: any) {
     html = setMeta(html, "name", "twitter:description", description);
     html = setMeta(html, "name", "twitter:image", image);
 
+    const mainEntity = buildMainEntity(listing, titleText, description, canonical, image, location);
     const structuredData = {
       "@context": "https://schema.org",
       "@type": "WebPage",
@@ -125,6 +187,7 @@ export default async function handler(req: any, res: any) {
       url: canonical,
       inLanguage: "pt-CV",
       isPartOf: { "@type": "WebSite", name: "CaboVerde Conecta", url: SITE },
+      mainEntity,
       ...(image ? { primaryImageOfPage: { "@type": "ImageObject", url: image } } : {}),
       ...(location ? { contentLocation: { "@type": "Place", name: location } } : {}),
     };
