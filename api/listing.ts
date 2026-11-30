@@ -51,7 +51,9 @@ function buildMainEntity(listing: ListingSeoRow, title: string, description: str
   const category = normalized(cleanText(listing.category));
   const subcategory = cleanText(listing.subcategory);
   const classification = normalized([cleanText(listing.category), subcategory].filter(Boolean).join(" "));
-  const fallbackTitle = category === "geral" || !category ? normalized(title) : "";
+  // Use the listing title as a secondary signal when category fields are generic or inconsistent.
+  // Explicit category matches above take precedence over this fallback.
+  const fallbackTitle = normalized(title);
   const address = (listing.municipality || listing.island)
     ? {
         "@type": "PostalAddress",
