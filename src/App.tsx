@@ -290,28 +290,63 @@ export default function App() {
     setOwnerEmail(authUser?.email ?? "");
     setCanAdmin(false);
     let active = true;
+
     async function loadSharedListings() {
-      const { data, error } = await supabase
-        .from(authUser ? "listings" : "public_listings")
+      let isAdmin = false;
+      if (authUser) {
+        const { data: profile, error: profileError } = await supabase
+          .from("profiles")
+          .select("role, account_state")
+          .eq("id", authUser.id)
+          .maybeSingle();
+        if (!active) return;
+        if (profileError) {
+          console.error("Falha ao verificar o perfil da conta:", profileError.message);
+        } else {
+          isAdmin = profile?.account_state === "active" && ["master", "moderator"].includes(profile?.role ?? "");
+        }
+        setCanAdmin(isAdmin);
+      }
+
+      // Public browsing always uses the restricted public view, even for signed-in users.
+      const { data: publicRows, error: publicError } = await supabase
+        .from("public_listings")
         .select("*")
         .order("created_at", { ascending: false });
       if (!active) return;
-      if (error) {
-        console.error("Falha ao carregar anúncios do servidor:", error.message);
+      if (publicError) {
+        console.error("Falha ao carregar anúncios públicos:", publicError.message);
         return;
       }
-      const loadedListings = (data ?? []).map((row) => mapDatabaseListing(row as Record<string, unknown>));
+
+      let listingRows = publicRows ?? [];
+      if (authUser) {
+        let privateQuery = supabase.from("listings").select("*").order("created_at", { ascending: false });
+        if (!isAdmin) privateQuery = privateQuery.eq("owner_id", authUser.id);
+        const { data: privateRows, error: privateError } = await privateQuery;
+        if (!active) return;
+        if (privateError) {
+          console.error("Falha ao carregar os anúncios privados da conta:", privateError.message);
+        } else if (isAdmin) {
+          listingRows = privateRows ?? listingRows;
+        } else {
+          const byId = new Map((publicRows ?? []).map((row) => [String(row.id), row]));
+          for (const row of privateRows ?? []) byId.set(String(row.id), row);
+          listingRows = Array.from(byId.values()).sort((left, right) => String(right.created_at ?? "").localeCompare(String(left.created_at ?? "")));
+        }
+
+        const { error: featuredColumnError } = await supabase.from("listings").select("is_featured").limit(1);
+        if (active) setFeaturedSchemaAvailable(!featuredColumnError);
+      }
+
+      const loadedListings = listingRows.map((row) => mapDatabaseListing(row as Record<string, unknown>));
       setListings(loadedListings);
-      const routeMatch = window.location.pathname.match(/^\/anuncio\/([^/]+)\/?$/);
+      const routeMatch = window.location.pathname.match(new RegExp("^/anuncio/([^/]+)/?$"));
       if (routeMatch) {
         let routeId = "";
         try { routeId = decodeURIComponent(routeMatch[1]); } catch { routeId = routeMatch[1]; }
         const routeListing = loadedListings.find((item) => item.id === routeId && item.listingStatus === "published");
         if (routeListing) setSelectedListing(routeListing);
-      }
-      if (authUser) {
-        const { error: featuredColumnError } = await supabase.from("listings").select("is_featured").limit(1);
-        if (active) setFeaturedSchemaAvailable(!featuredColumnError);
       }
       if (loadedListings.length) {
         const { data: mediaRows } = await supabase.from("listing_media").select("id, listing_id, media_url, media_type, sort_order").in("listing_id", loadedListings.map((item) => item.id));
@@ -325,18 +360,8 @@ export default function App() {
         }
       }
     }
-    async function loadAccountRole() {
-      if (!authUser) return;
-      const { data, error } = await supabase
-        .from("profiles")
-        .select("role, account_state")
-        .eq("id", authUser.id)
-        .maybeSingle();
-      if (!active || error || !data) return;
-      setCanAdmin(data.account_state === "active" && ["master", "moderator"].includes(data.role));
-    }
-    loadSharedListings();
-    loadAccountRole();
+
+    void loadSharedListings();
     return () => { active = false; };
   }, [authUser]);
 
