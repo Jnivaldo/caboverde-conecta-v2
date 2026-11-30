@@ -301,7 +301,7 @@ export default function App() {
       }
       const loadedListings = (data ?? []).map((row) => mapDatabaseListing(row as Record<string, unknown>));
       setListings(loadedListings);
-      const routeMatch = window.location.pathname.match(/^\\/anuncio\\/([^/]+)\\/?$/);
+      const routeMatch = window.location.pathname.match(/^\/anuncio\/([^/]+)\/?$/);
       if (routeMatch) {
         let routeId = "";
         try { routeId = decodeURIComponent(routeMatch[1]); } catch { routeId = routeMatch[1]; }
@@ -421,7 +421,7 @@ export default function App() {
   };
   useEffect(() => {
     const syncListingRoute = () => {
-      const match = window.location.pathname.match(/^\\/anuncio\\/([^/]+)\\/?$/);
+      const match = window.location.pathname.match(/^\/anuncio\/([^/]+)\/?$/);
       if (!match) { setSelectedListing(null); return; }
       let id = "";
       try { id = decodeURIComponent(match[1]); } catch { id = match[1]; }
