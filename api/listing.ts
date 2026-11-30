@@ -218,7 +218,7 @@ export default async function handler(req: any, res: any) {
       image ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(titleText)}" style="display:block;width:100%;max-width:720px;height:auto;margin:24px 0;border-radius:12px" />` : "",
       '<p><a href="/" style="color:#1d4ed8">Ver mais anúncios no CaboVerde Conecta</a></p>',
       '</main>',
-    ].filter(Boolean).join("\\n");
+    ].filter(Boolean).join("\n");
     html = html.replace('<div id="root"></div>', `<div id="root">${fallbackContent}</div>`);
 
     res.setHeader("Content-Type", "text/html; charset=utf-8");
