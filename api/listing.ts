@@ -108,32 +108,36 @@ function buildMainEntity(listing: ListingSeoRow, title: string, description: str
   return { "@type": "Thing", ...common };
 }
 
-function buildNoScriptFallback(input: {
+function buildServerRenderedListing(input: {
   title: string;
   description: string;
   category: string;
   location: string;
+  price: string;
   image: string;
 }): string {
   const categoryLine = input.category
-    ? `<p><strong>Categoria:</strong> ${escapeHtml(input.category)}</p>`
+    ? `<p class="server-listing-meta"><strong>Categoria:</strong> ${escapeHtml(input.category)}</p>`
     : "";
   const locationLine = input.location
-    ? `<p><strong>Localização:</strong> ${escapeHtml(input.location)}</p>`
+    ? `<p class="server-listing-meta"><strong>Localização:</strong> ${escapeHtml(input.location)}</p>`
+    : "";
+  const priceLine = input.price
+    ? `<p class="server-listing-price">${escapeHtml(input.price)}</p>`
     : "";
 
-  return `<noscript>
-    <main>
-      <article>
-        <p><a href="${SITE}/">CaboVerde Conecta — Início</a></p>
-        <h1>${escapeHtml(input.title)}</h1>
-        <p>${escapeHtml(input.description)}</p>
-        ${categoryLine}
-        ${locationLine}
-        <img src="${escapeHtml(input.image)}" alt="${escapeHtml(input.title)}" loading="lazy" />
-      </article>
-    </main>
-  </noscript>`;
+  return `<main id="server-rendered-listing" style="max-width:960px;margin:32px auto;padding:24px;color:#e2e8f0;background:#0f172a;border:1px solid #334155;border-radius:18px;font-family:Arial,sans-serif;line-height:1.65">
+    <p style="margin:0 0 18px"><a href="${SITE}/" style="color:#93c5fd;text-decoration:none">CaboVerde Conecta — Início</a></p>
+    <article>
+      <h1 style="margin:0 0 14px;color:#f8fafc;font-size:clamp(1.7rem,4vw,2.35rem);line-height:1.2">${escapeHtml(input.title)}</h1>
+      ${input.image ? `<img src="${escapeHtml(input.image)}" alt="${escapeHtml(input.title)}" style="display:block;width:100%;max-height:520px;object-fit:contain;background:#020617;border-radius:14px;margin:0 0 20px" />` : ""}
+      ${categoryLine}
+      ${locationLine}
+      ${priceLine}
+      <h2 style="margin:20px 0 8px;color:#f8fafc;font-size:1.15rem">Descrição</h2>
+      <p style="margin:0;white-space:pre-wrap;overflow-wrap:anywhere">${escapeHtml(input.description)}</p>
+    </article>
+  </main>`;
 }
 
 export default async function handler(req: any, res: any) {
@@ -232,14 +236,15 @@ export default async function handler(req: any, res: any) {
     };
     const jsonLd = JSON.stringify(structuredData).replace(/</g, "\\u003c");
     html = html.replace("</head>", `  <script type="application/ld+json">${jsonLd}</script>\n</head>`);
-    const noScriptFallback = buildNoScriptFallback({
+    const serverRenderedListing = buildServerRenderedListing({
       title: titleText,
       description,
       category,
       location,
+      price: cleanText(listing.price),
       image,
     });
-    html = html.replace("</body>", `  ${noScriptFallback}\n</body>`);
+    html = html.replace('<div id="root"></div>', `${serverRenderedListing}\n    <div id="root"></div>`);
 
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=1800");
