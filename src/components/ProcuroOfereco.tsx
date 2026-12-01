@@ -18,6 +18,17 @@ type OfferRow = {
 type Props = { user: User | null; canAdmin: boolean; onAuthClick: () => void; focusTarget?: { requestId: string; offerId?: string } | null };
 
 const islandNames = ["Santiago", "São Vicente", "Sal", "Boa Vista", "Santo Antão", "São Nicolau", "Fogo", "Maio", "Brava"];
+const municipalitiesByIsland: Record<string, string[]> = {
+  "Santiago": ["Praia", "Ribeira Grande de Santiago", "São Domingos", "São Lourenço dos Órgãos", "São Salvador do Mundo", "Santa Catarina", "Santa Cruz", "São Miguel", "Tarrafal"],
+  "São Vicente": ["São Vicente"],
+  "Sal": ["Sal"],
+  "Boa Vista": ["Boa Vista"],
+  "Santo Antão": ["Ribeira Grande", "Paul", "Porto Novo"],
+  "São Nicolau": ["Ribeira Brava", "Tarrafal de São Nicolau"],
+  "Fogo": ["São Filipe", "Santa Catarina do Fogo", "Mosteiros"],
+  "Maio": ["Maio"],
+  "Brava": ["Brava"],
+};
 const categories = ["Imóveis", "Viaturas", "Produtos", "Hospedagem", "Profissionais", "Empresas", "Serviços", "Turismo e Experiências", "Agricultura e Pecuária", "Máquinas e Equipamentos", "Desporto e Lazer", "Oportunidades", "Outro"];
 const fieldStyle: React.CSSProperties = { width: "100%", boxSizing: "border-box", padding: ".78rem .85rem", borderRadius: 10, border: "1px solid rgba(181,195,216,.25)", background: "#0B1425", color: "#F8FAFC", fontSize: ".92rem", outlineColor: "#60A5FA" };
 const labelStyle: React.CSSProperties = { display: "grid", gap: ".42rem", color: "#DCE7F5", fontSize: ".82rem", fontWeight: 700 };
@@ -173,12 +184,17 @@ export default function ProcuroOfereco({ user, canAdmin, onAuthClick, focusTarge
     };
   }, [focusTarget, loading, items, offers]);
 
-  const municipalityOptions = useMemo(() => Array.from(new Set(
-    items
+  const municipalityOptions = useMemo(() => {
+    const configured = filterIsland === "Todas"
+      ? Object.values(municipalitiesByIsland).flat()
+      : (municipalitiesByIsland[filterIsland] || []);
+    const existing = items
       .filter((item) => filterIsland === "Todas" || item.island === filterIsland)
       .map((item) => item.municipality.trim())
-      .filter(Boolean)
-  )).sort((a, b) => a.localeCompare(b, "pt")), [items, filterIsland]);
+      .filter(Boolean);
+    return Array.from(new Set([...configured, ...existing])).sort((a, b) => a.localeCompare(b, "pt"));
+  }, [items, filterIsland]);
+  const requestMunicipalityOptions = municipalitiesByIsland[island] || [];
 
   const visibleItems = useMemo(() => items.filter((item) =>
     (canAdmin && showArchivedForAdmin || (item.status !== "completed" && new Date(item.expires_at) > new Date())) &&
@@ -359,7 +375,7 @@ export default function ProcuroOfereco({ user, canAdmin, onAuthClick, focusTarge
           <label style={labelStyle}>Categoria<select required value={category} onChange={(e) => setCategory(e.target.value)} style={fieldStyle}><option value="">Escolher categoria</option>{categories.map((value) => <option key={value}>{value}</option>)}</select></label>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: ".65rem" }}>
             <label style={labelStyle}>Ilha<select required value={island} onChange={(e) => { setIsland(e.target.value); setMunicipality(""); }} style={fieldStyle}><option value="">Ilha</option>{islandNames.map((value) => <option key={value}>{value}</option>)}</select></label>
-            <label style={labelStyle}>Concelho / localidade<input required minLength={2} maxLength={100} value={municipality} onChange={(e) => setMunicipality(e.target.value)} style={fieldStyle} placeholder="Ex.: Ribeira Grande de Santiago" /></label>
+            <label style={labelStyle}>Concelho<select required value={municipality} onChange={(e) => setMunicipality(e.target.value)} disabled={!island} style={{ ...fieldStyle, opacity: island ? 1 : .65 }}><option value="">{island ? "Selecionar concelho" : "Escolha primeiro a ilha"}</option>{requestMunicipalityOptions.map((value) => <option key={value} value={value}>{value}</option>)}</select></label>
           </div>
           <label style={labelStyle}>Descrição<textarea required minLength={10} maxLength={2000} rows={4} value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Marca, modelo, tamanho, estado, quantidade ou outras características..." style={{ ...fieldStyle, resize: "vertical" }} /></label>
           <label style={labelStyle}>Orçamento (opcional)<input value={budget} onChange={(e) => setBudget(e.target.value)} maxLength={80} placeholder="Ex.: Até 50.000 CVE" style={fieldStyle} /></label>
