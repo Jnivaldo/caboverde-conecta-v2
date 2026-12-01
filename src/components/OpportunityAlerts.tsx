@@ -157,7 +157,7 @@ export default function OpportunityAlerts({ userId }: Props) {
               {categories.map((item) => <option key={item} value={item}>{item}</option>)}
             </select>
           </label>
-          <label style={labelStyle}>Tipo de anúncio / subcategoria
+          <label style={labelStyle}>Tipo de anúncio / palavra-chave
             <input value={subcategory} onChange={(e) => setSubcategory(e.target.value)} placeholder="Ex.: Terrenos, Apartamento T2" style={fieldStyle} />
           </label>
           <label style={labelStyle}>Ilha
