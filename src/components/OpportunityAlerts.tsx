@@ -213,7 +213,7 @@ export default function OpportunityAlerts({ userId }: Props) {
           </div>
         )}
       </div>
-      <p style={{ margin: ".85rem 0 0", color: "#8296B2", fontSize: ".69rem", lineHeight: 1.45 }}>Os avisos aparecem no Centro de Notificações da sua conta quando um novo anúncio é publicado e corresponde aos critérios guardados.</p>
+      <p style={{ margin: ".85rem 0 0", color: "#8296B2", fontSize: ".69rem", lineHeight: 1.45 }}>Os avisos aparecem no Centro de Notificações quando um anúncio passa à condição Publicado e corresponde aos critérios guardados. Anúncios ainda pendentes de aprovação não geram alertas.</p>
     </section>
   );
 }
