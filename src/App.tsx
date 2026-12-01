@@ -11,6 +11,7 @@ const ProcuroHomeHighlights = React.lazy(() => import("./components/ProcuroHomeH
 const HomeSearchSpotlight = React.lazy(() => import("./components/HomeSearchSpotlight"));
 const ProcuroAdminPanel = React.lazy(() => import("./components/ProcuroAdminPanel"));
 const NotificationCenter = React.lazy(() => import("./components/NotificationCenter"));
+const SavedSearchAlerts = React.lazy(() => import("./components/SavedSearchAlerts"));
 const MonetizationPanel = React.lazy(() => import("./components/MonetizationPanel"));
 const ListingPaymentsPanel = React.lazy(() => import("./components/ListingPaymentsPanel"));
 const FinancePanel = React.lazy(() => import("./components/FinancePanel"));
@@ -1852,6 +1853,10 @@ export default function App() {
                   </div>
                 ))}
               </div>
+            )}
+
+            {authUser && (
+              <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: ".8rem" }}>A carregar alertas personalizados…</div>}><SavedSearchAlerts userId={authUser.id} /></React.Suspense>
             )}
 
             {authUser && (
