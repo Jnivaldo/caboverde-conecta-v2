@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./responsive.css";
-import { WhatsAppIcon, whatsappIconButtonStyle } from "./components/WhatsAppIcon";import type { User } from "@supabase/supabase-js";
+import { WhatsAppIcon, whatsappIconButtonStyle } from "./components/WhatsAppIcon";
+import type { User } from "@supabase/supabase-js";
 import { supabase } from "./lib/supabase";
 const shareLinkStyle: React.CSSProperties = { display: "flex", alignItems: "center", justifyContent: "center", minHeight: 46, padding: ".7rem .75rem", border: "1px solid rgba(181,195,216,.24)", borderRadius: 10, color: "#E6EEF8", background: "rgba(255,255,255,.055)", textDecoration: "none", textAlign: "center", fontSize: ".88rem", fontWeight: 750 };
 const AuthPanel = React.lazy(() => import("./components/AuthPanel"));
