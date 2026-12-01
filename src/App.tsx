@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import "./responsive.css";import type { User } from "@supabase/supabase-js";
+import "./responsive.css";
+import { WhatsAppIcon, whatsappIconButtonStyle } from "./components/WhatsAppIcon";import type { User } from "@supabase/supabase-js";
 import { supabase } from "./lib/supabase";
 const shareLinkStyle: React.CSSProperties = { display: "flex", alignItems: "center", justifyContent: "center", minHeight: 46, padding: ".7rem .75rem", border: "1px solid rgba(181,195,216,.24)", borderRadius: 10, color: "#E6EEF8", background: "rgba(255,255,255,.055)", textDecoration: "none", textAlign: "center", fontSize: ".88rem", fontWeight: 750 };
 const AuthPanel = React.lazy(() => import("./components/AuthPanel"));
@@ -1509,7 +1510,7 @@ export default function App() {
                           <strong className="premium-price">{ad.price || "Preço sob consulta"}</strong>
                           <div className="premium-card-actions">
                           <button type="button" onClick={() => openListingDetails(ad)} className="premium-details-button">VER ANÚNCIOS COMPLETOS <span aria-hidden="true">→</span></button>
-                          {ad.whatsapp ? <a className="premium-whatsapp-button" href={`https://wa.me/${ad.whatsapp.replace(/\\D/g, "")}?text=${encodeURIComponent("Olá! Tenho interesse no anúncio " + ad.title + " publicado no CaboVerde Conecta.")}`} target="_blank" rel="noopener noreferrer" aria-label="Entrar em contacto com o anunciante pelo WhatsApp">ENTRAR EM CONTACTO - WHATSAPP</a> : <span className="premium-whatsapp-disabled" aria-label="Anunciante sem WhatsApp indicado">WhatsApp indisponível</span>}
+                          {ad.whatsapp ? <a href={`https://wa.me/${ad.whatsapp.replace(/\\D/g, "")}?text=${encodeURIComponent("Olá! Tenho interesse no anúncio " + ad.title + " publicado no CaboVerde Conecta.")}`} target="_blank" rel="noopener noreferrer" aria-label="Contactar o anunciante pelo WhatsApp" title="Contactar pelo WhatsApp" style={whatsappIconButtonStyle}><WhatsAppIcon size={27} /></a> : <span className="premium-whatsapp-disabled" aria-label="Anunciante sem WhatsApp indicado">WhatsApp indisponível</span>}
                         </div>
                         </div>
                       </article>
@@ -1566,9 +1567,11 @@ export default function App() {
                           )}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          style={whatsappBtnStyle}
+                          aria-label="Contactar o anunciante pelo WhatsApp"
+                          title="Contactar pelo WhatsApp"
+                          style={whatsappIconButtonStyle}
                         >
-                          Contactar via WhatsApp
+                          <WhatsAppIcon size={27} />
                         </a>
                       )}
                       {ad.phone && (
@@ -2161,7 +2164,7 @@ export default function App() {
           <div style={{ display: "grid", alignContent: "start", gap: ".7rem" }}>
             <strong style={{ color: "#F8FAFC", fontSize: ".9rem", letterSpacing: ".04em" }}>CONTACTOS</strong>
             <a href="mailto:jnivaldoliveira@gmail.com" style={{ color: "#D7E6F4", textDecoration: "none", fontSize: ".9rem", lineHeight: 1.5, overflowWrap: "anywhere" }}>✉ jnivaldoliveira@gmail.com</a>
-            <a href="https://wa.me/2389823835?text=Ol%C3%A1%21%20Preciso%20de%20ajuda%20com%20o%20CaboVerde%20Conecta." target="_blank" rel="noopener noreferrer" style={{ color: "#8EF0C8", textDecoration: "none", fontSize: ".9rem", lineHeight: 1.5 }}>WhatsApp · +238 982 38 35 ↗</a>
+            <a href="https://wa.me/2389823835?text=Ol%C3%A1%21%20Preciso%20de%20ajuda%20com%20o%20CaboVerde%20Conecta." target="_blank" rel="noopener noreferrer" aria-label="Contactar o apoio do CaboVerde Conecta pelo WhatsApp, +238 982 38 35" title="WhatsApp · +238 982 38 35" style={whatsappIconButtonStyle}><WhatsAppIcon size={27} /></a>
             <a href="https://www.instagram.com/caboverdeconecta/" target="_blank" rel="noopener noreferrer" aria-label="Instagram CaboVerde Conecta, abre numa nova janela" style={{ display: "inline-flex", alignItems: "center", gap: ".55rem", width: "fit-content", color: "#F8FAFC", textDecoration: "none", fontSize: ".9rem", lineHeight: 1.5, fontWeight: 700 }}><img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Instagram_Glyph_Gradient_RGB_logo.svg" alt="" aria-hidden="true" width={28} height={28} loading="lazy" style={{ width: 28, height: 28, objectFit: "contain", display: "block", flex: "0 0 28px" }} />@caboverdeconecta ↗</a>
             <span style={{ color: "#8192AA", fontSize: ".8rem" }}>Apoio a utilizadores e anunciantes</span>
           </div>
@@ -2191,7 +2194,7 @@ export default function App() {
             </div>
             <p style={{ color: "#AFC0D5", lineHeight: 1.55, fontSize: ".9rem" }}>Convide amigos, familiares e empresas a conhecer o ponto de encontro entre quem procura e quem oferece em Cabo Verde.</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: ".65rem", marginTop: "1rem" }}>
-              <a href={`https://wa.me/?text=${encodeURIComponent("Conheça o CaboVerde Conecta — encontre e divulgue produtos, imóveis, viaturas, profissionais e serviços em Cabo Verde: https://www.caboverdeconecta.com")}`} target="_blank" rel="noopener noreferrer" style={{ ...shareLinkStyle }}>WhatsApp ↗</a>
+              <a href={`https://wa.me/?text=${encodeURIComponent("Conheça o CaboVerde Conecta — encontre e divulgue produtos, imóveis, viaturas, profissionais e serviços em Cabo Verde: https://www.caboverdeconecta.com")}`} target="_blank" rel="noopener noreferrer" aria-label="Partilhar o CaboVerde Conecta pelo WhatsApp" title="Partilhar pelo WhatsApp" style={whatsappIconButtonStyle}><WhatsAppIcon size={27} /></a>
               <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.caboverdeconecta.com" target="_blank" rel="noopener noreferrer" style={{ ...shareLinkStyle }}>Facebook ↗</a>
               <a href={`https://t.me/share/url?url=${encodeURIComponent("https://www.caboverdeconecta.com")}&text=${encodeURIComponent("Conheça o CaboVerde Conecta!")}`} target="_blank" rel="noopener noreferrer" style={{ ...shareLinkStyle }}>Telegram ↗</a>
               <a href={`mailto:?subject=${encodeURIComponent("Conheça o CaboVerde Conecta")}&body=${encodeURIComponent("Visite https://www.caboverdeconecta.com — o ponto de encontro entre quem procura e quem oferece em Cabo Verde.")}`} style={{ ...shareLinkStyle }}>E-mail ↗</a>
@@ -2254,7 +2257,7 @@ export default function App() {
                 <button type="button" onClick={() => { void navigator.clipboard?.writeText(`https://www.caboverdeconecta.com/anuncio/${encodeURIComponent(selectedListing.id)}`); setFeedback("Link do anúncio copiado."); }} style={{ ...secondaryBtnStyle, padding: ".4rem .65rem", fontSize: ".78rem" }}>Copiar link</button>
               </div>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap", paddingTop: ".3rem" }}>
-                {selectedListing.whatsapp && <a href={`https://api.whatsapp.com/send?phone=${selectedListing.whatsapp.replace(/\\D/g,"")}&text=${encodeURIComponent("Olá! Tenho interesse no anúncio "+selectedListing.title+" publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!")}`} target="_blank" rel="noopener noreferrer" style={{ ...whatsappBtnStyle, padding: ".85rem", minWidth: 220 }}>Contactar via WhatsApp</a>}
+                {selectedListing.whatsapp && <a href={`https://api.whatsapp.com/send?phone=${selectedListing.whatsapp.replace(/\\D/g,"")}&text=${encodeURIComponent("Olá! Tenho interesse no anúncio "+selectedListing.title+" publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!")}`} target="_blank" rel="noopener noreferrer" aria-label="Contactar o anunciante pelo WhatsApp" title="Contactar pelo WhatsApp" style={whatsappIconButtonStyle}><WhatsAppIcon size={29} /></a>}
                 {selectedListing.phone && <a href={`tel:${selectedListing.phone.replace(/\\D/g,"")}`} style={{ ...callLinkStyle, padding: ".85rem" }}>Ligar ao anunciante</a>}
               </div>
               <p style={{ margin: 0, color: "#94A3B8", fontSize: ".82rem" }}>Contacte diretamente o anunciante e confirme os detalhes antes de qualquer negócio.</p>
@@ -2431,18 +2434,6 @@ const primaryBtnStyle: React.CSSProperties = {
   fontWeight: 700,
   fontSize: "0.92rem",
   cursor: "pointer",
-};
-
-const whatsappBtnStyle: React.CSSProperties = {
-  flex: 1,
-  textAlign: "center",
-  padding: "0.56rem 0.75rem",
-  borderRadius: 10,
-  backgroundColor: "#16A34A",
-  color: "#F8FAFC",
-  textDecoration: "none",
-  fontWeight: 600,
-  fontSize: "0.85rem",
 };
 
 const callLinkStyle: React.CSSProperties = {
