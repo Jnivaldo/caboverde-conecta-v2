@@ -1512,6 +1512,7 @@ export default function App() {
                           <div className="premium-card-actions">
                           <button type="button" onClick={() => openListingDetails(ad)} className="premium-details-button">VER ANÚNCIOS COMPLETOS <span aria-hidden="true">→</span></button>
                           {ad.whatsapp ? <a href={`https://wa.me/${ad.whatsapp.replace(/\\D/g, "")}?text=${encodeURIComponent("Olá! Tenho interesse no anúncio " + ad.title + " publicado no CaboVerde Conecta.")}`} target="_blank" rel="noopener noreferrer" aria-label="Contactar o anunciante pelo WhatsApp" title="Contactar pelo WhatsApp" style={whatsappIconButtonStyle}><WhatsAppIcon size={27} /></a> : <span className="premium-whatsapp-disabled" aria-label="Anunciante sem WhatsApp indicado">WhatsApp indisponível</span>}
+                          {ad.phone && <a href={`tel:${ad.phone.replace(/\\D/g, "")}`} style={callLinkStyle} aria-label="Ligar ao anunciante">Ligar</a>}
                         </div>
                         </div>
                       </article>
