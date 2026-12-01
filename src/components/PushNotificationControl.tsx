@@ -16,10 +16,7 @@ function applicationServerKey(value: string): ArrayBuffer {
 }
 
 async function getActiveServiceWorker(): Promise<ServiceWorkerRegistration> {
-  // Register on the site root so the worker controls every page of the application.
   await navigator.serviceWorker.register("/sw.js", { scope: "/" });
-  // register() may return while the worker is still installing. PushManager.subscribe()
-  // requires an active worker, so wait for the browser's ready registration.
   const registration = await navigator.serviceWorker.ready;
   if (!registration.active) {
     throw new Error("O serviço de notificações ainda está a iniciar. Aguarde alguns segundos e tente novamente.");
@@ -48,37 +45,63 @@ export default function PushNotificationControl({ userId }: Props) {
     if (error) throw error;
   }
 
+  // Recreate a missing browser subscription only when permission is already granted.
+  // Never prompt for permission automatically and never unsubscribe in this recovery path.
+  async function ensureSubscription(): Promise<boolean> {
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+      setStatus("unsupported");
+      return false;
+    }
+    if (!publicKey) {
+      setStatus("error");
+      return false;
+    }
+    if (Notification.permission === "denied") {
+      setStatus("blocked");
+      return false;
+    }
+    if (Notification.permission !== "granted") {
+      setStatus("off");
+      return false;
+    }
+
+    const registration = await getActiveServiceWorker();
+    const existing = await registration.pushManager.getSubscription();
+    const subscription = existing ?? await registration.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: applicationServerKey(publicKey),
+    });
+    await saveSubscription(subscription);
+    setStatus("enabled");
+    return true;
+  }
+
   useEffect(() => {
     let active = true;
     async function inspect() {
-      if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
-        if (active) setStatus("unsupported");
-        return;
-      }
-      if (!publicKey) {
-        if (active) setStatus("error");
-        return;
-      }
-      if (Notification.permission === "denied") {
-        if (active) setStatus("blocked");
-        return;
-      }
       try {
-        const registration = await getActiveServiceWorker();
-        const subscription = await registration.pushManager.getSubscription();
-        if (subscription && Notification.permission === "granted") {
-          await saveSubscription(subscription);
-          if (active) setStatus("enabled");
-        } else if (active) {
-          setStatus("off");
-        }
+        await ensureSubscription();
+        if (!active) return;
+        setFeedback("");
       } catch (error) {
-        console.error("Falha ao verificar notificações push:", error);
-        if (active) setStatus("error");
+        console.error("Falha ao verificar/recuperar notificações push:", error);
+        if (active) {
+          setStatus("error");
+          setFeedback(error instanceof Error ? error.message : "Não foi possível recuperar os avisos neste dispositivo.");
+        }
       }
     }
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "visible") void inspect();
+    };
     void inspect();
-    return () => { active = false; };
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    window.addEventListener("pageshow", inspect);
+    return () => {
+      active = false;
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+      window.removeEventListener("pageshow", inspect);
+    };
   }, [userId]);
 
   async function togglePush() {
@@ -101,7 +124,9 @@ export default function PushNotificationControl({ userId }: Props) {
         return;
       }
       if (!publicKey) throw new Error("A configuração de notificações ainda não está concluída.");
-      const permission = await Notification.requestPermission();
+      const permission = Notification.permission === "granted"
+        ? "granted"
+        : await Notification.requestPermission();
       if (permission !== "granted") {
         setStatus(permission === "denied" ? "blocked" : "off");
         setFeedback(permission === "denied"
@@ -109,18 +134,7 @@ export default function PushNotificationControl({ userId }: Props) {
           : "A permissão não foi concedida.");
         return;
       }
-      // Re-check readiness immediately before subscribe to avoid the no-active-worker race.
-      const readyRegistration = await navigator.serviceWorker.ready;
-      if (!readyRegistration.active) {
-        throw new Error("O serviço de notificações ainda não está ativo. Atualize a página e tente novamente.");
-      }
-      const existing = await readyRegistration.pushManager.getSubscription();
-      const subscription = existing ?? await readyRegistration.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey: applicationServerKey(publicKey),
-      });
-      await saveSubscription(subscription);
-      setStatus("enabled");
+      await ensureSubscription();
       setFeedback("Avisos ativados neste dispositivo.");
     } catch (error) {
       console.error("Falha ao ativar notificações push:", error);
@@ -136,7 +150,7 @@ export default function PushNotificationControl({ userId }: Props) {
   }
 
   const label = status === "enabled" ? "Desativar notificações neste dispositivo" : "Ativar notificações no telemóvel";
-  const buttonText = status === "checking" ? "A verificar…" : status === "enabled" ? "Notificações ativadas" : "Ativar notificações";
+  const buttonText = status === "checking" ? "A verificar…" : status === "enabled" ? "Notificações ativadas" : status === "error" ? "Tentar recuperar notificações" : "Ativar notificações";
   return (
     <div style={{ display: "grid", gap: ".4rem" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".6rem", flexWrap: "wrap" }}>
@@ -145,6 +159,8 @@ export default function PushNotificationControl({ userId }: Props) {
           <span style={{ display: "block", color: "#9FB0C8", fontSize: ".69rem", marginTop: 2 }}>
             {status === "enabled" ? "Receberá alertas mesmo com o site fechado." :
              status === "blocked" ? "Permissão bloqueada nas definições do navegador." :
+             status === "checking" ? "A verificar a ligação deste dispositivo…" :
+             status === "error" ? "Não foi possível recuperar a subscrição automaticamente." :
              "Receba alertas importantes mesmo fora do site."}
           </span>
         </div>
