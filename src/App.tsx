@@ -13,6 +13,7 @@ const ProcuroHomeHighlights = React.lazy(() => import("./components/ProcuroHomeH
 const HomeSearchSpotlight = React.lazy(() => import("./components/HomeSearchSpotlight"));
 const ProcuroAdminPanel = React.lazy(() => import("./components/ProcuroAdminPanel"));
 const NotificationCenter = React.lazy(() => import("./components/NotificationCenter"));
+const OpportunityAlerts = React.lazy(() => import("./components/OpportunityAlerts"));
 const MonetizationPanel = React.lazy(() => import("./components/MonetizationPanel"));
 const ListingPaymentsPanel = React.lazy(() => import("./components/ListingPaymentsPanel"));
 const FinancePanel = React.lazy(() => import("./components/FinancePanel"));
@@ -1840,6 +1841,8 @@ export default function App() {
                 <React.Suspense fallback={<span style={{ color: "#AFC0D6" }}>A carregar autenticação segura…</span>}><AuthPanel user={authUser} onSignedIn={(user) => { setAuthUser(user); setAccountEmail(user.email ?? ""); }} onSignedOut={() => { setAuthUser(null); setAccountEmail(""); setListings([]); }} /></React.Suspense>
               )}
             </div>
+
+            {authUser && <React.Suspense fallback={<span style={{ color: "#AFC0D6" }}>A carregar alertas de oportunidades…</span>}><OpportunityAlerts userId={authUser.id} /></React.Suspense>}
 
             {authUser && accountEmail.trim() && (
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(125px, 1fr))", gap: "0.65rem", marginBottom: "1rem" }}>
