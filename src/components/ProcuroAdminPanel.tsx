@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "../lib/supabase";
+import { WhatsAppIcon, whatsappIconButtonStyle } from "./WhatsAppIcon";
 
 type RequestRow = {
   id: string;
@@ -210,7 +211,7 @@ export default function ProcuroAdminPanel({ canAdmin }: Props) {
         <div style={{ display: "flex", flexWrap: "wrap", gap: ".45rem", color: "#C5D2E3", fontSize: ".78rem" }}>
           {item.budget && <span>Orçamento: <strong>{item.budget}</strong></span>}
           {item.show_whatsapp && item.requester_whatsapp
-            ? <a href={whatsappUrl(item.requester_whatsapp)} target="_blank" rel="noreferrer" style={{ color: "#86EFAC", fontWeight: 800 }}>WhatsApp autorizado do requerente</a>
+            ? <a href={whatsappUrl(item.requester_whatsapp)} target="_blank" rel="noreferrer" aria-label="Contactar o requerente pelo WhatsApp" title="Contactar pelo WhatsApp" style={whatsappIconButtonStyle}><WhatsAppIcon size={25} /></a>
             : <span>WhatsApp do requerente: sem autorização pública</span>}
           <span>Estado: {requestStatusLabel(item.status)}</span>
         </div>
@@ -253,7 +254,7 @@ export default function ProcuroAdminPanel({ canAdmin }: Props) {
         <div style={{ display: "flex", flexWrap: "wrap", gap: ".55rem", alignItems: "center", color: "#B5C3D8", fontSize: ".78rem" }}>
           <span>Estado: {item.condition === "new" ? "Novo" : item.condition === "used" ? "Usado" : "Recondicionado"}</span>
           <span>· {moderationLabel(item.moderation_status)}</span>
-          {contact && <a href={contact} target="_blank" rel="noreferrer" style={{ color: "#86EFAC", fontWeight: 800 }}>WhatsApp do fornecedor</a>}
+          {contact && <a href={contact} target="_blank" rel="noreferrer" aria-label="Contactar o fornecedor pelo WhatsApp" title="Contactar pelo WhatsApp" style={whatsappIconButtonStyle}><WhatsAppIcon size={25} /></a>}
           {item.photo_url && <a href={item.photo_url} target="_blank" rel="noreferrer" style={{ color: "#93C5FD", fontWeight: 800 }}>Ver fotografia</a>}
         </div>
         {item.moderation_status === "pending" && <>
