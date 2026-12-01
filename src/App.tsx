@@ -242,7 +242,6 @@ function ListingDescription({ description }: { description: string }) {
 }
 
 export default function App() {
-  useEffect(() => { document.getElementById('homepage-seo-content')?.remove(); }, []);
   const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests">("home");
   const [procurementFocus, setProcurementFocus] = useState<{ requestId: string; offerId?: string } | null>(null);
   const [listings, setListings] = useState<Listing[]>(INITIAL_LISTINGS);
