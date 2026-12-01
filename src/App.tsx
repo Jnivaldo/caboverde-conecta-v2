@@ -16,7 +16,7 @@ const ListingPaymentsPanel = React.lazy(() => import("./components/ListingPaymen
 const FinancePanel = React.lazy(() => import("./components/FinancePanel"));
 const ListingReportsPanel = React.lazy(() => import("./components/ListingReportsPanel"));
 const ConectaEncomendasRotas = React.lazy(() => import("./components/ConectaEncomendasRotas"));
-const ConectaEncomendasRotas = React.lazy(() => import("./components/ConectaEncomendasRotas"));
+
 
 import {
   type Listing,
