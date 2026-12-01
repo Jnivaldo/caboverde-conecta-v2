@@ -1577,8 +1577,8 @@ export default function App() {
                         </a>
                       )}
                       {ad.phone && (
-                        <a href={`tel:${ad.phone.replace(/\D/g, "")}`} style={callLinkStyle}>
-                          Ligar
+                        <a href={`tel:${ad.phone.replace(/\D/g, "")}`} style={phoneIconButtonStyle} aria-label="Ligar ao anunciante" title="Ligar ao anunciante">
+                          <PhoneIcon size={24} />
                         </a>
                       )}
                     </div>
