@@ -1,31 +1,109 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 
-const islands = ["Todas as ilhas", "Santiago", "São Vicente", "Sal", "Boa Vista", "Santo Antão", "São Nicolau", "Fogo", "Maio", "Brava"];
-const routes = [
-  {from:"Praia", island:"Santiago",to:"Tarrafal",dest:"Santiago",date:"Hoje",time:"15:30",kind:"Carro",space:"Bagagem e pequenas encomendas",price:"Sob consulta",emoji:"🚗"},
-  {from:"Mindelo",island:"São Vicente",to:"Porto Novo",dest:"Santo Antão",date:"Amanhã",time:"09:00",kind:"Ferry / ligação",space:"Encomendas e volumes",price:"Sob consulta",emoji:"🚢"},
-  {from:"Espargos",island:"Sal",to:"Santa Maria",dest:"Sal",date:"Sexta-feira",time:"11:00",kind:"Carrinha",space:"Volumes médios",price:"Sob consulta",emoji:"🚐"},
-  {from:"São Filipe",island:"Fogo",to:"Praia",dest:"Santiago",date:"Sábado",time:"08:00",kind:"Transporte",space:"Encomendas",price:"Sob consulta",emoji:"📦"},
-];
-export default function ConectaEncomendasRotas(){
- const [origin,setOrigin]=useState("Todas as ilhas");const [destination,setDestination]=useState("Todas as ilhas");const [term,setTerm]=useState("");
- const filtered=routes.filter(r=>(origin==="Todas as ilhas"||r.island===origin)&&(destination==="Todas as ilhas"||r.dest===destination)&&(!term||[r.from,r.to,r.kind,r.space].join(" ").toLowerCase().includes(term.toLowerCase())));
- return <main style={{minHeight:"100vh",background:"#071426",color:"#eaf2ff",fontFamily:"inherit",padding:"clamp(16px,4vw,40px)"}}>
- <div style={{maxWidth:1120,margin:"auto"}}>
- <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:12}}><a href="/" style={{color:"#a7c9ff",textDecoration:"none"}}>← CaboVerde Conecta</a><span style={{background:"#183453",border:"1px solid #31577c",padding:"7px 12px",borderRadius:30,fontSize:13}}>🔒 Pré-visualização privada</span></div>
- <section style={{padding:"44px 0 28px"}}><div style={{color:"#60a5fa",fontWeight:800,letterSpacing:2,fontSize:12}}>CONEXÕES ENTRE ILHAS</div><h1 style={{fontSize:"clamp(32px,5vw,52px)",lineHeight:1.08,margin:"12px 0",color:"#fff"}}>Conecta Encomendas<br/> &amp; Rotas</h1><p style={{maxWidth:680,color:"#b7c8df",fontSize:18,lineHeight:1.65}}>Descubra transportes e rotas disponíveis para enviar encomendas ou encontrar espaço de transporte entre municípios e ilhas de Cabo Verde.</p>
- <div style={{display:"flex",gap:12,flexWrap:"wrap",marginTop:22}}>{["🧭 Rotas locais e interilhas","📦 Envio de encomendas","🤝 Contacto direto"].map(x=><span key={x} style={{padding:"10px 14px",borderRadius:12,border:"1px solid #29435e",background:"#10243a"}}>{x}</span>)}</div></section>
- <section style={{background:"#10243a",border:"1px solid #29435e",borderRadius:20,padding:20,display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:12}}>
- <label style={{fontSize:13,color:"#c7d8eb"}}>Origem<select value={origin} onChange={e=>setOrigin(e.target.value)} style={selectStyle}>{islands.map(i=><option key={i}>{i}</option>)}</select></label>
- <label style={{fontSize:13,color:"#c7d8eb"}}>Destino<select value={destination} onChange={e=>setDestination(e.target.value)} style={selectStyle}>{islands.map(i=><option key={i}>{i}</option>)}</select></label>
- <label style={{fontSize:13,color:"#c7d8eb"}}>Pesquisar rota<input value={term} onChange={e=>setTerm(e.target.value)} placeholder="Município, tipo, destino…" style={selectStyle}/></label>
- </section>
- <section style={{marginTop:32}}><div style={{display:"flex",justifyContent:"space-between",alignItems:"end",gap:10,flexWrap:"wrap"}}><h2 style={{fontSize:26,margin:0}}>Rotas disponíveis</h2><span style={{color:"#91a9c4"}}>{filtered.length} rotas de demonstração visual</span></div>
- <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(270px,1fr))",gap:16,marginTop:18}}>{filtered.map((r,i)=><article key={i} style={{background:"#10243a",border:"1px solid #29435e",borderRadius:18,padding:20}}>
- <div style={{fontSize:28}}>{r.emoji}</div><div style={{display:"flex",alignItems:"center",gap:10,margin:"18px 0"}}><div><strong style={{fontSize:20}}>{r.from}</strong><small style={{display:"block",color:"#91a9c4"}}>{r.island}</small></div><span style={{color:"#60a5fa",fontSize:20}}>→</span><div><strong style={{fontSize:20}}>{r.to}</strong><small style={{display:"block",color:"#91a9c4"}}>{r.dest}</small></div></div>
- <div style={{borderTop:"1px solid #29435e",paddingTop:14,color:"#c7d8eb",lineHeight:1.8}}>📅 {r.date} · {r.time}<br/>🚚 {r.kind}<br/>📦 {r.space}</div><div style={{marginTop:16,fontWeight:750,color:"#9ec5ff"}}>{r.price}</div><button type="button" onClick={()=>alert("Esta é uma pré-visualização de design. Os contactos e pedidos serão ativados após a fase de testes.")} style={{width:"100%",marginTop:14,padding:12,borderRadius:12,border:0,background:"#2875e3",color:"white",fontWeight:800,cursor:"pointer",fontFamily:"inherit"}}>Ver detalhes</button></article>)}</div>
- {filtered.length===0&&<p style={{color:"#b7c8df",padding:30}}>Nenhuma rota encontrada com estes filtros.</p>}</section>
- <section style={{marginTop:32,padding:24,borderRadius:18,background:"linear-gradient(135deg,#163655,#10243a)",border:"1px solid #31577c"}}><h2 style={{marginTop:0}}>Tem espaço para transportar?</h2><p style={{color:"#c7d8eb",lineHeight:1.6}}>Partilhe a sua rota e indique que tipo de encomendas pode transportar. O registo de rotas será ativado numa fase seguinte, depois dos testes.</p><button onClick={()=>alert("Registo de rotas ainda desativado nesta pré-visualização.")} style={{padding:"12px 18px",borderRadius:12,border:"1px solid #5b8cbd",background:"#214d78",color:"#fff",fontWeight:800,fontFamily:"inherit"}}>Publicar uma rota (em breve)</button></section>
- <footer style={{marginTop:36,color:"#819ab6",fontSize:13}}>Página em desenvolvimento privado · Sem dados reais, pagamentos ou envios registados.</footer></div></main>;
+type TravelOffer = {
+  id: number; mode: "Avião" | "Barco"; origin: string; destination: string;
+  date: string; time: string; name: string; phone: string; notes: string;
+};
+const islands = ["Santiago", "São Vicente", "Sal", "Boa Vista", "Santo Antão", "São Nicolau", "Fogo", "Maio", "Brava"];
+const fieldStyle: React.CSSProperties = { display: "block", width: "100%", marginTop: 7, boxSizing: "border-box", padding: "12px 13px", borderRadius: 10, background: "#08192b", border: "1px solid #385571", color: "#f1f7ff", fontSize: 15, fontFamily: "inherit" };
+const labelStyle: React.CSSProperties = { display: "block", color: "#d4e1f0", fontSize: 13, fontWeight: 650 };
+export default function ConectaEncomendasRotas() {
+  const [offers, setOffers] = useState<TravelOffer[]>([]);
+  const [mode, setMode] = useState<"Avião" | "Barco">("Avião");
+  const [origin, setOrigin] = useState("");
+  const [destination, setDestination] = useState("");
+  const [date, setDate] = useState("");
+  const [time, setTime] = useState("");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [notes, setNotes] = useState("");
+  const [filterMode, setFilterMode] = useState("Todos");
+  const [filterOrigin, setFilterOrigin] = useState("Todas");
+  const [filterDestination, setFilterDestination] = useState("Todas");
+  const [notice, setNotice] = useState("");
+  const filtered = useMemo(() => offers.filter(o =>
+    (filterMode === "Todos" || o.mode === filterMode) &&
+    (filterOrigin === "Todas" || o.origin === filterOrigin) &&
+    (filterDestination === "Todas" || o.destination === filterDestination)
+  ), [offers, filterMode, filterOrigin, filterDestination]);
+
+  function publish(e: React.FormEvent) {
+    e.preventDefault();
+    if (!origin || !destination || origin === destination || !date || !time || !name.trim() || !phone.trim()) {
+      setNotice("Preencha todos os campos obrigatórios e escolha localidades diferentes.");
+      return;
+    }
+    setOffers(current => [{ id: Date.now(), mode, origin, destination, date, time, name: name.trim(), phone: phone.trim(), notes: notes.trim() }, ...current]);
+    setNotice("Oferta adicionada apenas a esta pré-visualização. Ainda não foi publicada no site nem guardada numa conta.");
+    setOrigin(""); setDestination(""); setDate(""); setTime(""); setName(""); setPhone(""); setNotes("");
+  }
+  function phoneDigits(value: string) { return value.replace(/[^0-9]/g, ""); }
+
+  return <main style={{ minHeight: "100vh", background: "#071426", color: "#eaf2ff", fontFamily: "inherit", padding: "clamp(16px,4vw,40px)" }}>
+    <div style={{ maxWidth: 1120, margin: "auto" }}>
+      <a href="/" style={{ color: "#a7c9ff", textDecoration: "none" }}>← CaboVerde Conecta</a>
+      <section style={{ padding: "42px 0 26px" }}>
+        <div style={{ color: "#60a5fa", fontWeight: 800, letterSpacing: 2, fontSize: 12 }}>LIGAÇÃO ENTRE VIAJANTES E INTERESSADOS</div>
+        <h1 style={{ fontSize: "clamp(32px,5vw,50px)", lineHeight: 1.08, margin: "12px 0", color: "#fff" }}>Encomendas &amp; Rotas</h1>
+        <p style={{ maxWidth: 720, color: "#c1d0e2", fontSize: 18, lineHeight: 1.65 }}>Vai viajar de avião ou barco? Partilhe a sua viagem e indique se tem disponibilidade para levar uma encomenda. Quem estiver interessado poderá contactar diretamente consigo.</p>
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 18 }}>
+          {["✈️ Viagens de avião", "🚢 Viagens de barco", "🤝 Contacto direto entre pessoas"].map(x => <span key={x} style={{ padding: "9px 13px", borderRadius: 10, border: "1px solid #29435e", background: "#10243a" }}>{x}</span>)}
+        </div>
+      </section>
+
+      <section style={{ background: "#10243a", border: "1px solid #31506d", borderRadius: 18, padding: "20px clamp(15px,3vw,26px)", marginBottom: 28 }}>
+        <h2 style={{ margin: "0 0 8px", fontSize: 23 }}>Como funciona</h2>
+        <p style={{ color: "#c1d0e2", lineHeight: 1.65, margin: 0 }}>O viajante publica a data, hora, percurso e contacto. A pessoa interessada contacta-o diretamente. Os dois combinam entre si as condições, o preço, a entrega e o pagamento.</p>
+        <p style={{ color: "#fbbf24", lineHeight: 1.6, margin: "12px 0 0", fontWeight: 650 }}>O CaboVerde Conecta limita-se a divulgar as ofertas e facilitar o contacto. Não recebe nem transporta encomendas, não gere pagamentos e não acompanha acordos ou entregas.</p>
+      </section>
+
+      <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,340px),1fr))", gap: 22, alignItems: "start" }}>
+        <form onSubmit={publish} style={{ background: "#10243a", border: "1px solid #31506d", borderRadius: 18, padding: 22 }}>
+          <h2 style={{ margin: "0 0 5px", fontSize: 23 }}>Publicar uma viagem</h2>
+          <p style={{ color: "#9fb4cb", margin: "0 0 18px", fontSize: 14 }}>Indique os seus dados para que possam entrar em contacto consigo.</p>
+          <label style={labelStyle}>Meio de transporte<select value={mode} onChange={e => setMode(e.target.value as "Avião" | "Barco")} style={fieldStyle}><option>Avião</option><option>Barco</option></select></label>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginTop: 13 }}>
+            <label style={labelStyle}>Origem<select required value={origin} onChange={e => setOrigin(e.target.value)} style={fieldStyle}><option value="">Selecionar</option>{islands.map(x => <option key={x}>{x}</option>)}</select></label>
+            <label style={labelStyle}>Destino<select required value={destination} onChange={e => setDestination(e.target.value)} style={fieldStyle}><option value="">Selecionar</option>{islands.map(x => <option key={x}>{x}</option>)}</select></label>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginTop: 13 }}>
+            <label style={labelStyle}>Data da viagem<input required type="date" min={new Date().toISOString().slice(0,10)} value={date} onChange={e => setDate(e.target.value)} style={fieldStyle} /></label>
+            <label style={labelStyle}>Hora prevista<input required type="time" value={time} onChange={e => setTime(e.target.value)} style={fieldStyle} /></label>
+          </div>
+          <label style={{ ...labelStyle, marginTop: 13 }}>Nome<input required maxLength={80} value={name} onChange={e => setName(e.target.value)} placeholder="Como gostaria de ser identificado" style={fieldStyle} /></label>
+          <label style={{ ...labelStyle, marginTop: 13 }}>Telefone / WhatsApp<input required type="tel" maxLength={24} value={phone} onChange={e => setPhone(e.target.value)} placeholder="+238 ..." style={fieldStyle} /></label>
+          <label style={{ ...labelStyle, marginTop: 13 }}>Disponibilidade ou observações (opcional)<textarea maxLength={400} value={notes} onChange={e => setNotes(e.target.value)} placeholder="Ex.: Tenho espaço para uma pequena encomenda. Condições a combinar diretamente." rows={3} style={{ ...fieldStyle, resize: "vertical" }} /></label>
+          <button type="submit" style={{ width: "100%", marginTop: 18, padding: 13, borderRadius: 11, border: 0, background: "#2875e3", color: "white", fontWeight: 800, cursor: "pointer", fontSize: 15, fontFamily: "inherit" }}>Adicionar oferta de viagem</button>
+          {notice && <p role="status" style={{ color: "#bfdbfe", fontSize: 13, lineHeight: 1.5, marginBottom: 0 }}>{notice}</p>}
+          <p style={{ color: "#91a9c4", fontSize: 12, lineHeight: 1.5, marginBottom: 0 }}>Ao publicar no serviço definitivo, o seu nome e contacto serão apresentados aos visitantes. Publique apenas dados que aceita partilhar.</p>
+        </form>
+
+        <div>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: 10, flexWrap: "wrap" }}>
+            <div><h2 style={{ fontSize: 23, margin: "0 0 5px" }}>Viagens disponíveis</h2><p style={{ color: "#9fb4cb", fontSize: 13, margin: 0 }}>Contacte diretamente a pessoa que publicou.</p></div>
+            <span style={{ color: "#91a9c4", fontSize: 13 }}>{filtered.length} ofertas nesta sessão</span>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: 10, margin: "15px 0" }}>
+            <select aria-label="Filtrar transporte" value={filterMode} onChange={e => setFilterMode(e.target.value)} style={fieldStyle}><option>Todos</option><option>Avião</option><option>Barco</option></select>
+            <select aria-label="Filtrar origem" value={filterOrigin} onChange={e => setFilterOrigin(e.target.value)} style={fieldStyle}><option>Todas</option>{islands.map(x => <option key={x}>{x}</option>)}</select>
+            <select aria-label="Filtrar destino" value={filterDestination} onChange={e => setFilterDestination(e.target.value)} style={{ ...fieldStyle, gridColumn: "1 / -1" }}><option>Todas</option>{islands.map(x => <option key={x}>{x}</option>)}</select>
+          </div>
+          {filtered.length === 0 ? <div style={{ background: "#10243a", border: "1px dashed #45617d", borderRadius: 16, padding: 24, textAlign: "center" }}><div style={{ fontSize: 32 }}>🧭</div><h3 style={{ margin: "10px 0 6px" }}>Ainda não há viagens publicadas</h3><p style={{ color: "#9fb4cb", margin: 0, lineHeight: 1.5, fontSize: 14 }}>Quando alguém publicar uma viagem, a oferta aparecerá aqui. Não mostramos viagens fictícias.</p></div> :
+            <div style={{ display: "grid", gap: 13 }}>{filtered.map(o => <article key={o.id} style={{ background: "#10243a", border: "1px solid #31506d", borderRadius: 16, padding: 18 }}>
+              <div style={{ color: "#93c5fd", fontWeight: 750, fontSize: 13 }}>{o.mode === "Avião" ? "✈️ VIAGEM DE AVIÃO" : "🚢 VIAGEM DE BARCO"}</div>
+              <div style={{ display: "flex", alignItems: "center", gap: 10, margin: "12px 0" }}><strong style={{ fontSize: 19 }}>{o.origin}</strong><span style={{ color: "#60a5fa" }}>→</span><strong style={{ fontSize: 19 }}>{o.destination}</strong></div>
+              <div style={{ color: "#c1d0e2", fontSize: 14, lineHeight: 1.8 }}>📅 {o.date} · {o.time}<br />👤 {o.name}{o.notes && <><br />💬 {o.notes}</>}</div>
+              <div style={{ display: "flex", gap: 9, marginTop: 15, flexWrap: "wrap" }}>
+                <a href={`https://wa.me/${phoneDigits(o.phone)}`} target="_blank" rel="noreferrer" style={{ flex: 1, minWidth: 125, textAlign: "center", padding: 11, borderRadius: 10, background: "#16865b", color: "#fff", textDecoration: "none", fontWeight: 750, fontSize: 14 }}>WhatsApp</a>
+                <a href={`tel:${o.phone}`} style={{ flex: 1, minWidth: 100, textAlign: "center", padding: 11, borderRadius: 10, background: "#214d78", color: "#fff", textDecoration: "none", fontWeight: 750, fontSize: 14 }}>Ligar</a>
+              </div>
+            </article>)}</div>}
+        </div>
+      </section>
+      <footer style={{ marginTop: 32, paddingTop: 18, borderTop: "1px solid #29435e", color: "#91a9c4", fontSize: 12, lineHeight: 1.6 }}>
+        CaboVerde Conecta é apenas uma plataforma de divulgação e contacto. Os utilizadores devem confirmar as regras de bagagem e transporte junto da companhia aérea ou marítima. Qualquer acordo é feito diretamente entre as pessoas envolvidas.
+        <div style={{ marginTop: 8, color: "#6f89a6" }}>Pré-visualização privada · As ofertas criadas aqui existem apenas durante esta sessão e não são guardadas.</div>
+      </footer>
+    </div>
+  </main>;
 }
-const selectStyle:React.CSSProperties={display:"block",width:"100%",marginTop:8,boxSizing:"border-box",padding:"12px",borderRadius:12,background:"#08192b",border:"1px solid #385571",color:"#f1f7ff",fontSize:15,fontFamily:"inherit"};
