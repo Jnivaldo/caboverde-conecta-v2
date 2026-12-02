@@ -9,6 +9,7 @@ const ProcuroOfereco = React.lazy(() => import("./components/ProcuroOfereco"));
 const UnifiedProcurementSearch = React.lazy(() => import("./components/UnifiedProcurementSearch"));
 const ProcuroHomeHighlights = React.lazy(() => import("./components/ProcuroHomeHighlights"));
 const HomeSearchSpotlight = React.lazy(() => import("./components/HomeSearchSpotlight"));
+const IslandShowcase = React.lazy(() => import("./components/IslandShowcase"));
 const ProcuroAdminPanel = React.lazy(() => import("./components/ProcuroAdminPanel"));
 const NotificationCenter = React.lazy(() => import("./components/NotificationCenter"));
 const MonetizationPanel = React.lazy(() => import("./components/MonetizationPanel"));
@@ -1264,6 +1265,23 @@ export default function App() {
                 setIsland={setIsland}
                 categories={availableCategories}
                 islands={Object.keys(LOCATIONS)}
+              />
+            </React.Suspense>
+
+            <React.Suspense fallback={<div style={{ minHeight: 180 }} />}>
+              <IslandShowcase
+                locations={LOCATIONS}
+                listings={listings}
+                activeIsland={island}
+                activeMunicipality={municipality}
+                onSelectIsland={(nextIsland) => {
+                  setIsland(nextIsland);
+                  setMunicipality("");
+                }}
+                onSelectMunicipality={(nextMunicipality) => {
+                  setMunicipality(nextMunicipality);
+                  document.getElementById("public-listings-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
               />
             </React.Suspense>
 
