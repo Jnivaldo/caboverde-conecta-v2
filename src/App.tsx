@@ -17,6 +17,7 @@ const MonetizationPanel = React.lazy(() => import("./components/MonetizationPane
 const ListingPaymentsPanel = React.lazy(() => import("./components/ListingPaymentsPanel"));
 const FinancePanel = React.lazy(() => import("./components/FinancePanel"));
 const ListingReportsPanel = React.lazy(() => import("./components/ListingReportsPanel"));
+const ProfessionalPagesPanel = React.lazy(() => import("./components/ProfessionalPagesPanel"));
 const ConectaEncomendasRotas = React.lazy(() => import("./components/ConectaEncomendasRotas"));
 
 
@@ -247,7 +248,7 @@ function ListingDescription({ description }: { description: string }) {
 
 export default function App() {
   useEffect(() => { document.getElementById('homepage-seo-content')?.remove(); }, []);
-  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests">("home");
+  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional">("home");
   const [procurementFocus, setProcurementFocus] = useState<{ requestId: string; offerId?: string } | null>(null);
   const [listings, setListings] = useState<Listing[]>(INITIAL_LISTINGS);
   const [featuredPromotions, setFeaturedPromotions] = useState<Array<{ id: string; listing_id: string; owner_id: string; amount_cve: number; duration_days: number; status: string; bank?: "BCA" | "BCN" | null; payment_code?: string | null; payment_reference: string | null; admin_note: string | null; created_at: string; featured_until: string | null }>>([]);
@@ -1043,6 +1044,13 @@ export default function App() {
 
   if (window.location.pathname === "/encomendas-rotas") return <React.Suspense fallback={<div style={{padding:40}}>A carregar…</div>}>{authLoading ? <div role="status" style={{padding:40,color:"#B5C3D8"}}>A verificar a sua sessão…</div> : <ConectaEncomendasRotas user={authUser} isAdmin={canAdmin} onAuthClick={() => { window.history.pushState({}, "", "/"); setTab("account"); }} />}</React.Suspense>;
 
+  const professionalRouteMatch = window.location.pathname.match(/^\\/profissional\\/([^/]+)\\/?$/);
+  if (professionalRouteMatch) {
+    let slug = professionalRouteMatch[1];
+    try { slug = decodeURIComponent(slug); } catch { /* keep the path segment as-is */ }
+    return <React.Suspense fallback={<div style={{ padding: 40, color: "#B5C3D8" }}>A carregar…</div>}><ProfessionalPagesPanel user={authUser} isAdmin={canAdmin} initialSlug={slug} onAuthClick={() => { window.location.href = "/"; setTab("account"); }} /></React.Suspense>;
+  }
+
   const previewCategory = useCustomCategory ? customCategory.trim() : pubCategory;
   const previewSubcategory = useCustomCategory || useCustomSubcategory ? customSubcategory.trim() : pubSubcategory;
   const previewTitle = title.trim() || "O título do seu anúncio aparecerá aqui";
@@ -1101,7 +1109,7 @@ export default function App() {
             <div className="mobile-nav-marquee-track">
               {[
                 { key: "account", label: "Minha Conta" },
-                ...(authUser ? [{ key: "myListings", label: "Os Meus Anúncios" }] : []),
+                ...(authUser ? [{ key: "myListings", label: "Os Meus Anúncios" }, { key: "professional", label: "Página Profissional" }] : []),
                 { key: "home", label: "Início" },
                 { key: "publish", label: "Publicar Anúncio" },
                 { key: "requests", label: "Procuro & Ofereço" },
@@ -1628,6 +1636,12 @@ export default function App() {
               </>
             )}
           </>
+        )}
+
+        {tab === "professional" && (
+          <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>A carregar a página profissional…</div>}>
+            <ProfessionalPagesPanel user={authUser} isAdmin={canAdmin} onAuthClick={() => setTab("account")} />
+          </React.Suspense>
         )}
 
         {tab === "requests" && (
