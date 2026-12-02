@@ -1044,7 +1044,7 @@ export default function App() {
 
   if (window.location.pathname === "/encomendas-rotas") return <React.Suspense fallback={<div style={{padding:40}}>A carregar…</div>}>{authLoading ? <div role="status" style={{padding:40,color:"#B5C3D8"}}>A verificar a sua sessão…</div> : <ConectaEncomendasRotas user={authUser} isAdmin={canAdmin} onAuthClick={() => { window.history.pushState({}, "", "/"); setTab("account"); }} />}</React.Suspense>;
 
-  const professionalRouteMatch = window.location.pathname.match(/^\\/profissional\\/([^/]+)\\/?$/);
+  const professionalRouteMatch = window.location.pathname.match(/^\/profissional\/([^/]+)\/?$/);
   if (professionalRouteMatch) {
     let slug = professionalRouteMatch[1];
     try { slug = decodeURIComponent(slug); } catch { /* keep the path segment as-is */ }
