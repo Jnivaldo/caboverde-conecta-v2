@@ -1569,6 +1569,7 @@ export default function App() {
                         <div className="premium-showcase-content">
                           <span className="premium-category">{ad.category}</span>
                           <h3><a href={`/anuncio/${encodeURIComponent(ad.id)}`} onClick={(event) => { if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); openListingDetails(ad); }} style={{ color: "inherit", textDecoration: "none" }}>{ad.title}</a></h3>
+                          {professionalPageSlugs[ad.ownerAccountId] && <a href={"/profissional/" + professionalPageSlugs[ad.ownerAccountId]} style={{ color: "#93C5FD", fontSize: ".78rem", fontWeight: 750, textDecoration: "none" }}>Conhecer empresa / profissional →</a>}
                           <span className="premium-location">⌖ {ad.municipality}{ad.island ? ", " + ad.island : ""}</span>
                           <strong className="premium-price">{ad.price || "Preço sob consulta"}</strong>
                           <div className="premium-card-actions">
