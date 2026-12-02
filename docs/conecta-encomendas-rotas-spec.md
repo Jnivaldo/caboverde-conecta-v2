@@ -1,107 +1,76 @@
-# Conecta Encomendas & Rotas — especificação inicial (ambiente privado)
+# Conecta Encomendas & Rotas — especificação simplificada (ambiente privado)
 
 ## Regra de lançamento
 - Desenvolvimento exclusivamente em branch e Preview.
-- Não integrar na produção nem expor ao público.
-- Não utilizar dados reais nem criar transações reais.
-- Publicação apenas após testes completos e autorização explícita.
+- Não integrar na produção nem expor ao público sem testes completos e autorização explícita.
+- Não criar envios, pagamentos, contas ou dados reais de demonstração.
+- CaboVerde Conecta atua exclusivamente como plataforma de divulgação e contacto entre pessoas.
 
-## Objetivo
-Facilitar o transporte colaborativo de encomendas entre ilhas e concelhos de Cabo Verde, ligando remetentes a viajantes e transportadores.
+## Modelo de funcionamento
+O serviço é um mural de anúncios de viagens com disponibilidade para transportar pequenas encomendas/bagagens. O viajante publica a viagem e a pessoa interessada contacta-o diretamente para combinar todos os detalhes.
 
-## MVP
-1. Mural de rotas/transportes disponíveis.
-2. Publicação de oferta de transporte: origem (ilha/concelho), destino, data/intervalo, tipo de rota (interilhas/interconcelhos), capacidade/limites, descrição, contacto e estado.
-3. Pesquisa e filtros por origem, destino, datas e tipo de transporte.
-4. Pedido de transporte de encomenda: descrição não sensível, dimensões/peso aproximados, remetente/destinatário, origem/destino e contacto; nunca aceitar itens proibidos.
-5. Fluxo de estados: pedido criado, aceite, em transporte, entregue, cancelado/recusado.
-6. PIN de entrega de quatro dígitos: armazenar de forma segura (hash), revelar/validar apenas no fluxo de entrega, limitar tentativas, expirar e registar eventos.
-7. Perfil transportador: telefone confirmado; estado de verificação manual/documental separado de distintivo público. Documentos privados, minimização e retenção definida.
-8. Avaliações apenas após entrega validada; prevenção de avaliações duplicadas/abuso.
-9. Denúncias, bloqueio, moderação e regras/termos.
-10. Ligação contextual nos anúncios elegíveis com CTA para pesquisar rotas, inicialmente apenas no Preview.
+A partir do primeiro contacto, as partes tratam diretamente entre si de preço, aceitação da encomenda, entrega, recolha, pagamento, alterações, atrasos, danos, perda ou não entrega. CaboVerde Conecta não recebe nem guarda mercadorias, não organiza o transporte, não cobra ou intermedeia pagamentos, não acompanha entregas e não garante a execução do acordo.
 
-## UX / navegação
-- Módulo separado com destaque: “Encomendas & Rotas”.
-- Abas: Procurar transporte, Oferecer transporte, Pedidos/entregas, Perfil e segurança.
-- Filtros por ilha/concelho, origem/destino, data e tipo de transporte.
-- CTA contextual: “Precisa de envio para a sua ilha? Ver rotas disponíveis”.
-- Mobile-first e acessibilidade; contraste coerente com o Conecta.
+## Dados de uma oferta de viagem
+- Meio de transporte obrigatório: avião ou barco.
+- Origem e destino: ilha e localidade/aeroporto/porto.
+- Data da viagem e hora prevista.
+- Nome de apresentação do viajante.
+- Número de telefone/WhatsApp para contacto direto.
+- Espaço/disponibilidade e descrição opcional (ex.: bagagem pequena, volume sujeito a confirmação).
+- Preço/condições: opcional, definido diretamente entre as partes.
+- Estado do anúncio: ativo, concluído ou cancelado.
 
-## Segurança / confiança
-- RLS por proprietário e participantes, sem exposição de contactos/documentos privados.
-- Verificação telefónica e processo de verificação de identidade com armazenamento privado.
-- PIN não guardado em texto simples; rate limit, expiração, tentativa e auditoria.
-- Limites de responsabilidade e lista de artigos proibidos; confirmar regras de companhias aéreas, marítimas e operadores antes do transporte.
-- Não incluir pagamentos protegidos ou comissões no MVP.
+## Pesquisa
+- Pesquisar por origem, destino, meio de transporte e data.
+- Mostrar apenas ofertas publicadas pelos utilizadores (sem rotas fictícias ou cartões de demonstração apresentados como reais).
+- Contacto direto por telefone/WhatsApp; não existe chat ou negociação dentro da plataforma nesta fase.
+
+## Fluxo
+1. Viajante publica uma oferta com dados da viagem e contacto.
+2. Interessado pesquisa e consulta os detalhes.
+3. Interessado contacta diretamente o viajante.
+4. As partes decidem livremente se aceitam e como executam o acordo.
+5. Viajante pode atualizar o anúncio para concluído ou cancelado.
+
+## Avisos e limites do serviço
+- A plataforma limita-se a divulgar informações e facilitar o contacto.
+- CaboVerde Conecta não é transportadora, agente de viagens, operador aéreo ou marítimo, nem representante das partes.
+- Não recebe, guarda, manuseia ou entrega encomendas.
+- Não define preços nem recebe, retém ou processa pagamentos relativos ao transporte.
+- Não verifica a aceitação de cada artigo pela companhia aérea, armador, operador ou autoridade competente. O utilizador deve confirmar previamente as regras aplicáveis, limites de bagagem e artigos proibidos.
+- Acordos, pagamentos, entrega, recolha, atrasos, cancelamentos, danos, extravio e reclamações são da responsabilidade exclusiva das pessoas envolvidas, nos limites permitidos pela lei.
+- Não prometer imunidade jurídica da plataforma: termos e avisos devem ser revistos juridicamente em Cabo Verde antes do lançamento.
+
+## Privacidade e segurança mínima da plataforma
+- Mostrar apenas os dados de contacto que o próprio anunciante escolheu publicar, com consentimento explícito.
+- Não pedir documentos de identidade, dados de destinatários, moradas privadas, descrição detalhada de bens ou PINs.
+- Validar campos e limitar spam/anúncios abusivos; permitir denunciar anúncio e bloquear/remover conteúdo.
+- Dar opção para editar, concluir ou apagar o próprio anúncio.
+- Definir retenção e remoção automática/administrativa de anúncios antigos.
+- Não publicar anúncios de artigos ilegais, perigosos ou proibidos pelas regras do transporte.
+
+## Fora do âmbito (não implementar)
+- Pedidos de transporte ou reservas dentro da plataforma.
+- Aceitação formal de encomenda, custódia, rastreio ou estados de entrega.
+- Códigos de recolha ou PIN de entrega.
+- Verificação documental de transportadores.
+- Avaliações de entregas, mediação de conflitos ou reclamações de transporte.
+- Pagamentos, escrow, comissões ou seguros.
 
 ## Etapas de construção
-A. UX, componentes e mural de rotas.
-B. Schema, RLS e APIs no ambiente de testes isolado (requer confirmar custo de branch Supabase, se houver).
-C. Pedido, aceite e estados.
-D. PIN e entrega.
-E. Verificação, avaliações, moderação.
-F. Integração contextual em anúncios.
-G. Testes de segurança, funcionalidade, mobile e regressão; revisão de lançamento.
+A. Atualizar a interface para mural de ofertas de viagem (avião/barco), filtros e publicação.
+B. Contacto direto externo (WhatsApp/telefone), com aviso de responsabilidade visível.
+C. Backend, autenticação, permissões, moderação e expiração de anúncios em ambiente de testes isolado.
+D. Testes de segurança, privacidade, acessibilidade, mobile e regressão.
+E. Revisão dos termos e autorização explícita antes de qualquer lançamento público.
 
-## Testes obrigatórios antes de lançamento
-- Criar/editar/cancelar oferta e pesquisar filtros.
-- Pedido, aceite, recusa, cancelamento e estados.
-- PIN correto, incorreto, expirado, tentativas excedidas e confirmação de entrega.
-- Permissões e RLS: utilizadores não acedem a dados de terceiros nem documentos.
-- Telefone/verificação, denúncias e avaliações.
-- Compatibilidade mobile/desktop e acessibilidade.
-- Teste regressivo do marketplace existente.
-
-## Fluxo de custódia e confirmação de entrega (MVP)
-
-### 1. Registo e rastreio
-- Ao criar um pedido, gerar um identificador de rastreio aleatório e não sequencial.
-- Registar apenas os dados mínimos necessários. A página pública, se existir, mostra apenas código, estado e marcos temporais; nunca nomes completos, telefones, moradas ou descrição detalhada.
-- Remetente e destinatário consultam detalhes através de sessão autenticada ou ligação temporária protegida.
-
-### 2. Confirmação de recolha (código A)
-- Gerar um código de recolha de utilização única, separado do PIN de entrega.
-- O código A é enviado ao remetente por canal verificado e só é revelado ao transportador no momento da entrega física da encomenda.
-- O transportador introduz o código A; o servidor valida-o e regista hora, utilizador e evento de recolha. Só então o estado passa para `recolhida`.
-- Invalidar o código após uso, expiração ou cancelamento. Nunca pode confirmar a entrega final.
-
-### 3. Confirmação de entrega (código B)
-- Gerar PIN de quatro dígitos para o destinatário; armazenar apenas hash com salt adequado.
-- Enviar o PIN diretamente ao destinatário, nunca ao remetente nem ao transportador.
-- O destinatário só comunica o PIN ao transportador depois de receber fisicamente a encomenda.
-- A validação ocorre no servidor, com limite de tentativas, bloqueio temporário e auditoria.
-- PIN correto confirma `entregue`, com data/hora e transportador responsável, e notifica o remetente.
-- PIN incorreto, expirado ou bloqueado nunca altera o estado para entregue. O PIN não aparece em páginas públicas, logs ou notificações ao remetente.
-
-### 4. Exceções e resolução
-- Destinatário ausente: estado `tentativa_de_entrega`, motivo e nova tentativa; sem marcar entregue.
-- Destinatário recusa: estado `recusada_pelo_destinatario`, com registo do motivo.
-- Código perdido ou telefone inacessível: suporte com verificação reforçada; nunca permitir que o transportador marque unilateralmente como entregue.
-- Encomenda danificada ou extraviada: abrir ocorrência, recolher descrição e evidências consentidas, e suspender avaliações até resolução.
-- Transportador não comparece à recolha: pedido expira ou é cancelado sem prova de recolha.
-- Transições críticas guardam ator, data/hora, estado anterior/novo e motivo; auditoria não editável pelo utilizador.
-
-### 5. Regras de confiança
-- Verificação telefónica obrigatória antes de ações críticas. Telefone confirmado não equivale a identidade verificada.
-- Selo de identidade verificada só após revisão real.
-- Avaliações apenas após entrega confirmada por PIN, uma por participante e entrega.
-- Para bens de valor elevado, informar que o sistema prova etapas, mas não oferece seguro nem indemnização no MVP.
-- Não aceitar artigos proibidos nem prometer transporte por ferry, avião ou operador sem confirmar regras aplicáveis.
-- Sem pagamentos, custódia de dinheiro ou promessa de compensação no MVP.
-
-### 6. Estados oficiais
-`pedido_criado` → `aceite` → `recolhida` → `em_transito` → `entregue`.
-
-Estados alternativos: `recusado`, `cancelado`, `tentativa_de_entrega`, `recusada_pelo_destinatario`, `em_ocorrencia`, `expirado`.
-
-A transição para `entregue` só pode ser executada pelo servidor após validação do código B. A transição para `recolhida` só pode ser executada após validação do código A.
-
-### 7. Critérios de aceitação
-- Código A e PIN B são distintos, aleatórios, de uso único, expiráveis e nunca guardados em texto simples.
-- Não é possível reutilizar códigos nem confirmar recolha/entrega fora de ordem.
-- O transportador não consegue obter o PIN B por API, interface, logs ou notificações.
-- O remetente não consegue obter o PIN B.
-- Limites de tentativas e bloqueio são aplicados no servidor, não apenas na interface.
-- Testes cobrem código errado, expirado, reutilizado, excesso de tentativas, destinatário ausente e tentativa de confirmação unilateral.
-- A interface esclarece que confirmação digital e histórico não equivalem a garantia física, seguro ou indemnização.
+## Critérios de aceitação
+- Não há rotas fictícias apresentadas como ofertas reais.
+- O formulário exige meio (avião/barco), origem, destino, data, hora, nome e contacto.
+- A pessoa interessada consegue contactar diretamente o anunciante.
+- Não existe fluxo de encomenda, pagamento, recolha, entrega, rastreio ou PIN.
+- Avisos deixam claro o papel limitado da plataforma e que o acordo é entre as partes.
+- Dados pessoais só aparecem mediante publicação voluntária e consentida.
+- Anúncios podem ser editados, concluídos, removidos e denunciados.
+- Testes não alteram produção nem usam dados reais.
