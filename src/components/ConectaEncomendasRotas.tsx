@@ -9,6 +9,18 @@ type TravelOffer = {
   travel_date: string; travel_time: string; display_name: string; phone: string;
   notes: string; status: TravelStatus; created_at: string;
 };
+const caboVerdeLocations = [
+  "Porto Novo — Santo Antão", "Ribeira Grande — Santo Antão", "Ponta do Sol — Santo Antão", "Ribeira das Patas — Santo Antão", "Paul — Santo Antão", "Vila das Pombas — Santo Antão", "Janela — Santo Antão", "Ribeira da Cruz — Santo Antão",
+  "Mindelo — São Vicente", "São Pedro — São Vicente", "Calhau — São Vicente", "Salamansa — São Vicente",
+  "Ribeira Brava — São Nicolau", "Tarrafal de São Nicolau — São Nicolau", "Preguiça — São Nicolau",
+  "Espargos — Sal", "Santa Maria — Sal", "Palmeira — Sal", "Pedra de Lume — Sal", "Murdeira — Sal",
+  "Sal Rei — Boa Vista", "Rabil — Boa Vista", "Povoação Velha — Boa Vista", "João Galego — Boa Vista", "Fundo das Figueiras — Boa Vista",
+  "Vila do Maio — Maio", "Calheta — Maio", "Morro — Maio", "Barreiro — Maio",
+  "Praia — Santiago", "Cidade Velha — Santiago", "Ribeira Grande de Santiago — Santiago", "São Domingos — Santiago", "São Lourenço dos Órgãos — Santiago", "São Salvador do Mundo — Santiago", "Santa Catarina — Santiago", "Assomada — Santiago", "Tarrafal — Santiago", "Calheta de São Miguel — Santiago", "Pedra Badejo — Santiago", "Santa Cruz — Santiago", "Picos — Santiago", "Rui Vaz — Santiago", "São Francisco — Santiago",
+  "São Filipe — Fogo", "Mosteiros — Fogo", "Igreja — Fogo", "Cova Figueira — Fogo", "Ponta Verde — Fogo",
+  "Nova Sintra — Brava", "Furna — Brava", "Nossa Senhora do Monte — Brava", "Cachaço — Brava"
+];
+
 const travelModes: { name: TravelMode; image: string; description: string }[] = [
   { name: "Avião", image: "https://media.aeroxplorer.com/large/e8W5qXS20tQQ2675WAAo.jpg", description: "Viagens aéreas" },
   { name: "Barco", image: "https://static.expressodasilhas.cv/media/2026/02/1772100456846.normal.jpeg", description: "Ligações marítimas" },
@@ -129,9 +141,10 @@ export default function ConectaEncomendasRotas({ user, onAuthClick }: Props) {
           <h2 style={{ margin: "0 0 5px", fontSize: 21, fontWeight: 800, letterSpacing: "-.02em" }}>Publicar uma viagem</h2>
           <p style={{ ...muted, margin: "0 0 19px", fontSize: 13, lineHeight: 1.6 }}>{user ? "A oferta ficará associada à sua conta." : "Entre na sua conta para publicar uma viagem."}</p>
           <label style={label}>Meio de transporte<select value={mode} onChange={e => setMode(e.target.value as TravelMode)} style={field}>{travelModes.map(item => <option key={item.name}>{item.name}</option>)}</select></label>
+          <datalist id="cabo-verde-localidades">{caboVerdeLocations.map(location => <option key={location} value={location} />)}</datalist>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(135px,1fr))", gap: 12, marginTop: 14 }}>
-            <label style={label}>Origem<input required maxLength={100} value={origin} onChange={e => setOrigin(e.target.value)} placeholder="Ex.: Praia, Santiago" style={field} /></label>
-            <label style={label}>Destino<input required maxLength={100} value={destination} onChange={e => setDestination(e.target.value)} placeholder="Ex.: Tarrafal, Santiago" style={field} /></label>
+            <label style={label}>Origem<input required list="cabo-verde-localidades" maxLength={100} value={origin} onChange={e => setOrigin(e.target.value)} placeholder="Pesquisar ou selecionar localidade" style={field} /></label>
+            <label style={label}>Destino<input required list="cabo-verde-localidades" maxLength={100} value={destination} onChange={e => setDestination(e.target.value)} placeholder="Pesquisar ou selecionar localidade" style={field} /></label>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(135px,1fr))", gap: 12, marginTop: 14 }}>
             <label style={label}>Data da viagem<input required type="date" min={new Date().toISOString().slice(0,10)} value={date} onChange={e => setDate(e.target.value)} style={field} /></label>
@@ -157,8 +170,8 @@ export default function ConectaEncomendasRotas({ user, onAuthClick }: Props) {
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: 10, margin: "15px 0" }}>
             <select aria-label="Filtrar transporte" value={filterMode} onChange={e => setFilterMode(e.target.value)} style={field}><option>Todos</option>{travelModes.map(item => <option key={item.name}>{item.name}</option>)}</select>
-            <input aria-label="Filtrar origem" value={filterOrigin} onChange={e => setFilterOrigin(e.target.value)} placeholder="Filtrar origem" style={field} />
-            <input aria-label="Filtrar destino" value={filterDestination} onChange={e => setFilterDestination(e.target.value)} placeholder="Filtrar destino" style={{ ...field, gridColumn: "1 / -1" }} />
+            <input aria-label="Filtrar origem" list="cabo-verde-localidades" value={filterOrigin} onChange={e => setFilterOrigin(e.target.value)} placeholder="Filtrar origem" style={field} />
+            <input aria-label="Filtrar destino" list="cabo-verde-localidades" value={filterDestination} onChange={e => setFilterDestination(e.target.value)} placeholder="Filtrar destino" style={{ ...field, gridColumn: "1 / -1" }} />
           </div>
           {loading ? <div style={{ ...panel, padding: 25, textAlign: "center", ...muted }}>A carregar viagens…</div> : filtered.length === 0 ? <div style={{ ...panel, borderStyle: "dashed", padding: 25, textAlign: "center" }}><h3 style={{ margin: "0 0 7px", fontSize: 17 }}>Ainda não há viagens publicadas</h3><p style={{ ...muted, margin: 0, lineHeight: 1.6, fontSize: 13 }}>Quando alguém publicar uma viagem, a oferta aparecerá aqui. Não mostramos viagens fictícias.</p></div> :
             <div style={{ display: "grid", gap: 13 }}>{filtered.map(o => <article key={o.id} style={{ ...panel, overflow: "hidden" }}>
