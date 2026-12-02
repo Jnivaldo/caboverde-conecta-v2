@@ -5,6 +5,7 @@ import { supabase } from "../lib/supabase";
 type Page = {
   id: string;
   owner_id: string;
+  featured_listing_id?: string | null;
   business_name: string;
   slug: string;
   description: string;
@@ -78,6 +79,8 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
   const [publicPage, setPublicPage] = useState<Page | null>(null);
   const [adminPages, setAdminPages] = useState<Page[]>([]);
   const [ads, setAds] = useState<PublicListing[]>([]);
+  const [ownListings, setOwnListings] = useState<PublicListing[]>([]);
+  const [featuredListingId, setFeaturedListingId] = useState("");
   const [businessName, setBusinessName] = useState("");
   const [slug, setSlug] = useState("");
   const [slugTouched, setSlugTouched] = useState(false);
@@ -124,6 +127,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
 
   function applyPage(page: Page | null) {
     setOwnPage(page);
+    setFeaturedListingId(page?.featured_listing_id || "");
     if (!page) return;
     setBusinessName(page.business_name);
     setSlug(page.slug);
@@ -163,8 +167,11 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
         if (!active) return;
         if (error) setMessage("A área profissional ainda não está disponível. Atualize a página ou contacte o suporte.");
         applyPage((data || null) as Page | null);
+        const { data: ownRows } = await supabase.from("listings").select("id,title,category,subcategory,island,municipality,price,image_url").eq("owner_id", user.id).eq("listing_status", "published").order("created_at", { ascending: false });
+        if (active) setOwnListings((ownRows || []) as PublicListing[]);
         if (isAdmin) await loadAdminPages();
       } else {
+        setOwnListings([]);
         setMessage("Entre na sua conta para criar a sua página profissional.");
       }
       if (active) setLoading(false);
@@ -194,6 +201,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
     setBusy(true); setMessage("");
     const values = {
       owner_id: user.id, business_name: cleanName, slug: cleanSlug,
+      featured_listing_id: featuredListingId || null,
       description: description.trim(), island, municipality, whatsapp: cleanWhatsApp,
       services: servicesText.split(",").map((item) => item.trim()).filter(Boolean).slice(0, 15),
       status: "active" as const, updated_at: new Date().toISOString(),
@@ -337,20 +345,24 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
           <div><span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".12em" }}>MONTRA DA EMPRESA</span><h2 style={{ margin: ".25rem 0 0", fontSize: "clamp(1.35rem,3vw,1.8rem)" }}>Anúncios e oportunidades</h2></div>
           <span style={{ color: "#94A3B8", fontSize: ".86rem" }}>{ads.length} anúncio(s) publicado(s)</span>
         </div>
-        {ads.length === 0 ? <div style={{ ...panelStyle, textAlign: "center", padding: 24 }}><p style={{ color: "#B5C3D8", margin: 0 }}>Esta empresa ainda não tem anúncios publicados.</p></div> : <>
-          <article style={{ ...panelStyle, padding: 0, overflow: "hidden", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,320px),1fr))", borderColor: "rgba(56,214,160,.38)" }}>
-            {ads[0].image_url ? <img src={ads[0].image_url} alt={ads[0].title} loading="lazy" style={{ width: "100%", height: "100%", minHeight: 230, maxHeight: 360, objectFit: "cover" }} /> : <div style={{ minHeight: 230, background: "linear-gradient(135deg,#172554,#0F766E)", display: "grid", placeItems: "center", color: "#D1FAE5", fontSize: "3rem" }}>✦</div>}
-            <div style={{ padding: "clamp(1rem,3vw,1.6rem)", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "flex-start", gap: 8 }}>
-              <span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".1em" }}>DESTAQUE DA EMPRESA</span>
-              <span style={{ color: "#93C5FD", fontSize: ".82rem" }}>{ads[0].category}{ads[0].subcategory ? " · " + ads[0].subcategory : ""}</span>
-              <h3 style={{ margin: 0, fontSize: "clamp(1.25rem,3vw,1.7rem)" }}>{ads[0].title}</h3>
-              <p style={{ color: "#B5C3D8", margin: 0 }}>{ads[0].municipality}{ads[0].island ? ", " + ads[0].island : ""}</p>
-              <strong style={{ color: "#5EEAD4", fontSize: "1.1rem" }}>{ads[0].price}</strong>
-              <a href={"/anuncio/" + encodeURIComponent(ads[0].id)} style={{ display: "inline-flex", marginTop: 8, background: "#2563EB", color: "white", borderRadius: 9, padding: ".75rem 1rem", textDecoration: "none", fontWeight: 800 }}>Ver anúncio principal →</a>
-            </div>
-          </article>
-          {ads.length > 1 && <div style={{ marginTop: 22 }}><h3 style={{ margin: "0 0 12px", fontSize: "1.15rem" }}>Mais anúncios desta empresa</h3><div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(230px,1fr))", gap: 12 }}>{ads.slice(1).map(ad => <article key={ad.id} style={{ ...panelStyle, padding: 0, overflow: "hidden" }}>{ad.image_url && <img src={ad.image_url} alt={ad.title} loading="lazy" style={{ width: "100%", height: 155, objectFit: "cover" }} />}<div style={{ padding: 14 }}><span style={{ color: "#93C5FD", fontSize: ".78rem" }}>{ad.category}{ad.subcategory ? " · " + ad.subcategory : ""}</span><h3 style={{ margin: ".4rem 0" }}>{ad.title}</h3><p style={{ color: "#B5C3D8", fontSize: ".84rem" }}>{ad.municipality}{ad.island ? ", " + ad.island : ""}</p><strong style={{ color: "#5EEAD4" }}>{ad.price}</strong><p style={{ marginBottom: 0 }}><a href={"/anuncio/" + encodeURIComponent(ad.id)} style={{ color: "#93C5FD", fontWeight: 700 }}>Ver anúncio →</a></p></div></article>)}</div></div>}
-        </>}
+        {ads.length === 0 ? <div style={{ ...panelStyle, textAlign: "center", padding: 24 }}><p style={{ color: "#B5C3D8", margin: 0 }}>Esta empresa ainda não tem anúncios publicados.</p></div> : (() => {
+          const mainAd = ads.find(ad => ad.id === publicPage.featured_listing_id) || ads[0];
+          const otherAds = ads.filter(ad => ad.id !== mainAd.id);
+          return <>
+            <article style={{ ...panelStyle, padding: 0, overflow: "hidden", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,320px),1fr))", borderColor: "rgba(56,214,160,.38)" }}>
+              {mainAd.image_url ? <img src={mainAd.image_url} alt={mainAd.title} loading="lazy" style={{ width: "100%", height: "100%", minHeight: 230, maxHeight: 360, objectFit: "cover" }} /> : <div style={{ minHeight: 230, background: "linear-gradient(135deg,#172554,#0F766E)", display: "grid", placeItems: "center", color: "#D1FAE5", fontSize: "3rem" }}>✦</div>}
+              <div style={{ padding: "clamp(1rem,3vw,1.6rem)", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "flex-start", gap: 8 }}>
+                <span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".1em" }}>ANÚNCIO PRINCIPAL</span>
+                <span style={{ color: "#93C5FD", fontSize: ".82rem" }}>{mainAd.category}{mainAd.subcategory ? " · " + mainAd.subcategory : ""}</span>
+                <h3 style={{ margin: 0, fontSize: "clamp(1.25rem,3vw,1.7rem)" }}>{mainAd.title}</h3>
+                <p style={{ color: "#B5C3D8", margin: 0 }}>{mainAd.municipality}{mainAd.island ? ", " + mainAd.island : ""}</p>
+                <strong style={{ color: "#5EEAD4", fontSize: "1.1rem" }}>{mainAd.price}</strong>
+                <a href={"/anuncio/" + encodeURIComponent(mainAd.id)} style={{ display: "inline-flex", marginTop: 8, background: "#2563EB", color: "white", borderRadius: 9, padding: ".75rem 1rem", textDecoration: "none", fontWeight: 800 }}>Ver anúncio →</a>
+              </div>
+            </article>
+            {otherAds.length > 0 && <div style={{ marginTop: 22 }}><h3 style={{ margin: "0 0 12px", fontSize: "1.15rem" }}>Mais anúncios desta empresa</h3><div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(230px,1fr))", gap: 12 }}>{otherAds.map(ad => <article key={ad.id} style={{ ...panelStyle, padding: 0, overflow: "hidden" }}>{ad.image_url && <img src={ad.image_url} alt={ad.title} loading="lazy" style={{ width: "100%", height: 155, objectFit: "cover" }} />}<div style={{ padding: 14 }}><span style={{ color: "#93C5FD", fontSize: ".78rem" }}>{ad.category}{ad.subcategory ? " · " + ad.subcategory : ""}</span><h3 style={{ margin: ".4rem 0" }}>{ad.title}</h3><p style={{ color: "#B5C3D8", fontSize: ".84rem" }}>{ad.municipality}{ad.island ? ", " + ad.island : ""}</p><strong style={{ color: "#5EEAD4" }}>{ad.price}</strong><p style={{ marginBottom: 0 }}><a href={"/anuncio/" + encodeURIComponent(ad.id)} style={{ color: "#93C5FD", fontWeight: 700 }}>Ver anúncio →</a></p></div></article>)}</div></div>}
+          </>;
+        })()}
       </section>
     </main>;
   }
@@ -375,6 +387,13 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
         </div>
         <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>WhatsApp (com indicativo)<input value={whatsapp} onChange={e => setWhatsapp(e.target.value)} style={fieldStyle} placeholder="238 991 23 45" inputMode="tel" /></label>
         <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>Serviços oferecidos (separados por vírgulas)<input value={servicesText} onChange={e => setServicesText(e.target.value)} style={fieldStyle} placeholder="Eletricidade, manutenção, instalações" /><small style={{ color: "#94A3B8" }}>Até 15 serviços.</small></label>
+        <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>Anúncio principal da página
+          <select value={featuredListingId} onChange={e => setFeaturedListingId(e.target.value)} disabled={busy || ownPage?.status === "suspended"} style={fieldStyle}>
+            <option value="">Escolher automaticamente o anúncio mais recente</option>
+            {ownListings.map(ad => <option key={ad.id} value={ad.id}>{ad.title}</option>)}
+          </select>
+          <small style={{ color: "#94A3B8" }}>Só aparecem anúncios publicados na sua própria conta. Os restantes continuam visíveis na página.</small>
+        </label>
         <div style={{ display: "grid", gap: 8, border: "1px solid rgba(148,163,184,.22)", borderRadius: 12, padding: 12 }}>
           <strong>Galeria profissional · {ownPage?.gallery_urls.length || 0}/12 fotografias</strong>
           <p style={{ color: "#94A3B8", fontSize: ".82rem", margin: 0 }}>JPG, PNG, WEBP ou AVIF · até 5 MB por fotografia.</p>
