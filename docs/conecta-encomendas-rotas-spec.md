@@ -12,8 +12,8 @@ O serviço é um mural de anúncios de viagens com disponibilidade para transpor
 A partir do primeiro contacto, as partes tratam diretamente entre si de preço, aceitação da encomenda, entrega, recolha, pagamento, alterações, atrasos, danos, perda ou não entrega. CaboVerde Conecta não recebe nem guarda mercadorias, não organiza o transporte, não cobra ou intermedeia pagamentos, não acompanha entregas e não garante a execução do acordo.
 
 ## Dados de uma oferta de viagem
-- Meio de transporte obrigatório: avião ou barco.
-- Origem e destino: ilha e localidade/aeroporto/porto.
+- Meio de transporte obrigatório: avião, barco, carro ou mota.
+- Origem e destino: localidade e ilha, aeroporto, porto ou ponto de encontro. Permitir percursos dentro da mesma ilha (ex.: Praia–Tarrafal) e entre ilhas (conforme ligações disponíveis).
 - Data da viagem e hora prevista.
 - Nome de apresentação do viajante.
 - Número de telefone/WhatsApp para contacto direto.
@@ -22,7 +22,7 @@ A partir do primeiro contacto, as partes tratam diretamente entre si de preço, 
 - Estado do anúncio: ativo, concluído ou cancelado.
 
 ## Pesquisa
-- Pesquisar por origem, destino, meio de transporte e data.
+- Pesquisar por origem, destino, meio de transporte (avião, barco, carro, mota) e data.
 - Mostrar apenas ofertas publicadas pelos utilizadores (sem rotas fictícias ou cartões de demonstração apresentados como reais).
 - Contacto direto por telefone/WhatsApp; não existe chat ou negociação dentro da plataforma nesta fase.
 
@@ -67,7 +67,7 @@ E. Revisão dos termos e autorização explícita antes de qualquer lançamento 
 
 ## Critérios de aceitação
 - Não há rotas fictícias apresentadas como ofertas reais.
-- O formulário exige meio (avião/barco), origem, destino, data, hora, nome e contacto.
+- O formulário exige meio (avião, barco, carro ou mota), origem, destino, data, hora, nome e contacto.
 - A pessoa interessada consegue contactar diretamente o anunciante.
 - Não existe fluxo de encomenda, pagamento, recolha, entrega, rastreio ou PIN.
 - Avisos deixam claro o papel limitado da plataforma e que o acordo é entre as partes.
