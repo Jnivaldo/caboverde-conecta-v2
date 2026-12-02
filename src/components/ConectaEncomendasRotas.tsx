@@ -6,7 +6,7 @@ type TravelMode = "Avião" | "Barco" | "Carro" | "Mota";
 type TravelStatus = "open" | "received" | "closed" | "expired";
 type TravelOffer = {
   id: string; owner_id: string; mode: TravelMode; origin: string; destination: string;
-  travel_date: string; travel_time: string; display_name: string; phone: string;
+  travel_date: string; travel_time: string; arrival_date: string; arrival_time: string; display_name: string; phone: string;
   notes: string; status: TravelStatus; created_at: string;
 };
 const caboVerdeLocations = [
@@ -32,13 +32,14 @@ const field: React.CSSProperties = { display: "block", width: "100%", boxSizing:
 const label: React.CSSProperties = { display: "block", color: "#E2E8F0", fontSize: 13, fontWeight: 650 };
 const muted: React.CSSProperties = { color: "#B5C3D8" };
 
-type Props = { user: User | null; onAuthClick: () => void };
+type Props = { user: User | null; isAdmin: boolean; onAuthClick: () => void };
 
-export default function ConectaEncomendasRotas({ user, onAuthClick }: Props) {
+export default function ConectaEncomendasRotas({ user, isAdmin, onAuthClick }: Props) {
   const [offers, setOffers] = useState<TravelOffer[]>([]);
   const [mode, setMode] = useState<TravelMode>("Avião");
   const [origin, setOrigin] = useState(""); const [destination, setDestination] = useState("");
   const [date, setDate] = useState(""); const [time, setTime] = useState("");
+  const [arrivalDate, setArrivalDate] = useState(""); const [arrivalTime, setArrivalTime] = useState("");
   const [name, setName] = useState(user?.user_metadata?.full_name || "");
   const [phone, setPhone] = useState(""); const [notes, setNotes] = useState("");
   const [consent, setConsent] = useState(false);
@@ -48,8 +49,7 @@ export default function ConectaEncomendasRotas({ user, onAuthClick }: Props) {
 
   async function loadOffers() {
     setLoading(true);
-    const today = new Date().toISOString().slice(0, 10);
-    const { data, error } = await supabase.from("travel_offers").select("id,owner_id,mode,origin,destination,travel_date,travel_time,display_name,phone,notes,status,created_at").in("status", ["open", "received"]).gte("travel_date", today).order("travel_date", { ascending: true }).order("travel_time", { ascending: true });
+    const { data, error } = await supabase.from("travel_offers").select("id,owner_id,mode,origin,destination,travel_date,travel_time,arrival_date,arrival_time,display_name,phone,notes,status,created_at").in("status", ["open", "received"]).order("arrival_date", { ascending: true }).order("arrival_time", { ascending: true });
     if (error) setNotice("Não foi possível carregar as viagens neste momento. Tente novamente.");
     else setOffers((data ?? []) as TravelOffer[]);
     setLoading(false);
@@ -70,33 +70,23 @@ export default function ConectaEncomendasRotas({ user, onAuthClick }: Props) {
     const { data: { session } } = await supabase.auth.getSession();
     const currentUser = user ?? session?.user ?? null;
     if (!currentUser) { setNotice("A sua sessão não está ativa. Entre na sua conta para publicar uma viagem."); onAuthClick(); return; }
-    if (!origin.trim() || !destination.trim() || origin.trim().toLowerCase() === destination.trim().toLowerCase() || !date || !time || !name.trim() || !phone.trim() || !consent) {
+    if (!origin.trim() || !destination.trim() || origin.trim().toLowerCase() === destination.trim().toLowerCase() || !date || !time || !arrivalDate || !arrivalTime || !name.trim() || !phone.trim() || !consent) {
       setNotice("Preencha os campos obrigatórios, indique localidades diferentes e autorize a divulgação do contacto."); return;
     }
+    if (arrivalDate < date || (arrivalDate === date && arrivalTime <= time)) { setNotice("A data e hora previstas de chegada devem ser posteriores à partida."); return; }
     setBusy(true); setNotice("");
     const { error } = await supabase.from("travel_offers").insert({
       owner_id: currentUser.id, mode, origin: origin.trim(), destination: destination.trim(),
-      travel_date: date, travel_time: time, display_name: name.trim(), phone: phone.trim(),
+      travel_date: date, travel_time: time, arrival_date: arrivalDate, arrival_time: arrivalTime, display_name: name.trim(), phone: phone.trim(),
       notes: notes.trim(), contact_consent: true, status: "open",
     });
     setBusy(false);
     if (error) { setNotice("Não foi possível publicar a viagem. Verifique a sessão e tente novamente."); return; }
     setNotice("Viagem publicada com sucesso.");
-    setOrigin(""); setDestination(""); setDate(""); setTime(""); setPhone(""); setNotes(""); setConsent(false);
+    setOrigin(""); setDestination(""); setDate(""); setTime(""); setArrivalDate(""); setArrivalTime(""); setPhone(""); setNotes(""); setConsent(false);
     await loadOffers();
   }
 
-  async function confirmReceived(offer: TravelOffer) {
-    if (!user) { setNotice("Entre na sua conta para confirmar que recebeu a encomenda."); onAuthClick(); return; }
-    if (offer.owner_id === user.id || offer.status !== "open") return;
-    if (!window.confirm("Confirma que recebeu a encomenda combinada com esta pessoa? Esta confirmação ficará associada à sua conta e registada com data e hora.")) return;
-    setBusy(true); setNotice("");
-    const { error } = await supabase.rpc("confirm_travel_offer_received", { p_offer_id: offer.id });
-    setBusy(false);
-    if (error) { setNotice(error.message.includes("já foi encerrada") ? "Esta oferta já não está disponível para confirmação." : "Não foi possível registar a confirmação. Verifique se a encomenda já foi confirmada."); return; }
-    setNotice("Receção confirmada. Obrigado por atualizar o estado da oferta.");
-    await loadOffers();
-  }
 
   async function closeOffer(offer: TravelOffer) {
     if (!user || offer.owner_id !== user.id || offer.status !== "open") return;
@@ -107,14 +97,17 @@ export default function ConectaEncomendasRotas({ user, onAuthClick }: Props) {
   }
 
   async function deleteOffer(offer: TravelOffer) {
-    if (!user || offer.owner_id !== user.id) return;
-    if (!window.confirm("Eliminar definitivamente esta oferta?")) return;
-    const { error } = await supabase.from("travel_offers").delete().eq("id", offer.id).eq("owner_id", user.id);
+    if (!user || (!isAdmin && offer.owner_id !== user.id)) return;
+    if (!window.confirm(isAdmin && offer.owner_id !== user.id ? "ATENÇÃO: eliminar definitivamente esta rota de outro utilizador? Esta ação não pode ser anulada." : "Eliminar definitivamente esta oferta?")) return;
+    let query = supabase.from("travel_offers").delete().eq("id", offer.id);
+    if (!isAdmin) query = query.eq("owner_id", user.id);
+    const { error } = await query;
     if (error) setNotice("Não foi possível eliminar a oferta.");
     else { setNotice("Oferta eliminada."); await loadOffers(); }
   }
 
   const digits = (value: string) => value.replace(/[^0-9]/g, "");
+  const whatsappNumber = (value: string) => { const normalized = digits(value); if (normalized.startsWith("00238")) return normalized.slice(2); return normalized.startsWith("238") ? normalized : normalized.length === 7 ? `238${normalized}` : normalized; };
   const modeImage = (value: TravelMode) => travelModes.find(item => item.name === value)?.image;
 
   return <main style={{ minHeight: "100vh", background: "#0B1220", color: "#F8FAFC", fontFamily: "system-ui, -apple-system, sans-serif", padding: "clamp(16px,4vw,42px)" }}>
@@ -153,8 +146,12 @@ export default function ConectaEncomendasRotas({ user, onAuthClick }: Props) {
             <label style={label}>Destino<input required list="cabo-verde-localidades" maxLength={100} value={destination} onChange={e => setDestination(e.target.value)} placeholder="Pesquisar ou selecionar localidade" style={field} /></label>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(135px,1fr))", gap: 12, marginTop: 14 }}>
-            <label style={label}>Data da viagem<input required type="date" min={new Date().toISOString().slice(0,10)} value={date} onChange={e => setDate(e.target.value)} style={field} /></label>
-            <label style={label}>Hora prevista<input required type="time" value={time} onChange={e => setTime(e.target.value)} style={field} /></label>
+            <label style={label}>Data da partida<input required type="date" min={new Date().toISOString().slice(0,10)} value={date} onChange={e => setDate(e.target.value)} style={field} /></label>
+            <label style={label}>Hora da partida<input required type="time" value={time} onChange={e => setTime(e.target.value)} style={field} /></label>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(135px,1fr))", gap: 12, marginTop: 14 }}>
+            <label style={label}>Data prevista de chegada<input required type="date" min={date || new Date().toISOString().slice(0,10)} value={arrivalDate} onChange={e => setArrivalDate(e.target.value)} style={field} /></label>
+            <label style={label}>Hora prevista de chegada<input required type="time" value={arrivalTime} onChange={e => setArrivalTime(e.target.value)} style={field} /></label>
           </div>
           <label style={{ ...label, marginTop: 14 }}>Nome<input required maxLength={80} value={name} onChange={e => setName(e.target.value)} placeholder="Como gostaria de ser identificado" style={field} /></label>
           <label style={{ ...label, marginTop: 14 }}>Telefone / WhatsApp<input required type="tel" maxLength={24} value={phone} onChange={e => setPhone(e.target.value)} placeholder="+238 ..." style={field} /></label>
@@ -183,27 +180,23 @@ export default function ConectaEncomendasRotas({ user, onAuthClick }: Props) {
             <div style={{ display: "grid", gap: 13 }}>{filtered.map(o => <article key={o.id} style={{ ...panel, overflow: "hidden" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 13, padding: 14, borderBottom: "1px solid rgba(181,195,216,.13)" }}>
                 <img src={modeImage(o.mode)} alt="" style={{ width: 76, height: 58, objectFit: "cover", borderRadius: 9 }} />
-                <div style={{ flex: 1 }}><div style={{ color: "#93C5FD", fontWeight: 800, fontSize: 12, letterSpacing: ".06em" }}>VIAGEM DE {o.mode.toUpperCase()}</div><div style={{ color: o.status === "received" ? "#86EFAC" : "#BFDBFE", fontWeight: 750, fontSize: 12, marginTop: 5 }}>{o.status === "received" ? "ENCOMENDA RECEBIDA" : "DISPONÍVEL"}</div></div>
+                <div style={{ flex: 1 }}><div style={{ color: "#93C5FD", fontWeight: 800, fontSize: 12, letterSpacing: ".06em" }}>VIAGEM DE {o.mode.toUpperCase()}</div><div style={{ color: "#BFDBFE", fontWeight: 750, fontSize: 12, marginTop: 5 }}>ROTA PUBLICADA</div></div>
               </div>
               <div style={{ padding: 17 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", margin: "0 0 12px" }}><strong style={{ fontSize: 18 }}>{o.origin}</strong><span style={{ color: "#60A5FA" }}>→</span><strong style={{ fontSize: 18 }}>{o.destination}</strong></div>
-                <div style={{ ...muted, fontSize: 13, lineHeight: 1.9 }}>{o.travel_date} · {o.travel_time.slice(0,5)}<br />{o.display_name}{o.notes && <><br />{o.notes}</>}</div>
-                {o.status === "open" && <div style={{ display: "flex", gap: 9, marginTop: 15, flexWrap: "wrap" }}>
-                  <a href={`https://wa.me/${digits(o.phone)}`} target="_blank" rel="noreferrer" style={{ flex: 1, minWidth: 125, textAlign: "center", padding: 11, borderRadius: 9, background: "#16865B", color: "#fff", textDecoration: "none", fontWeight: 750, fontSize: 13 }}>WhatsApp</a>
+                <div style={{ ...muted, fontSize: 13, lineHeight: 1.9 }}>Partida: {o.travel_date} · {o.travel_time.slice(0,5)}<br />Chegada prevista: {o.arrival_date} · {o.arrival_time.slice(0,5)}<br />{o.display_name}{o.notes && <><br />{o.notes}</>}</div>
+                {<div style={{ display: "flex", gap: 9, marginTop: 15, flexWrap: "wrap" }}>
+                  <a href={`https://wa.me/${whatsappNumber(o.phone)}?text=${encodeURIComponent(`Olá, vi a sua viagem de ${o.origin} para ${o.destination} no CaboVerde Conecta. Gostaria de combinar consigo os detalhes de uma encomenda. Ainda tem disponibilidade?`)}`} target="_blank" rel="noreferrer" style={{ flex: 1, minWidth: 125, textAlign: "center", padding: 11, borderRadius: 9, background: "#16865B", color: "#fff", textDecoration: "none", fontWeight: 750, fontSize: 13 }}>WhatsApp</a>
                   <a href={`tel:${o.phone}`} style={{ flex: 1, minWidth: 100, textAlign: "center", padding: 11, borderRadius: 9, background: "#243B5A", border: "1px solid rgba(181,195,216,.16)", color: "#fff", textDecoration: "none", fontWeight: 750, fontSize: 13 }}>Ligar</a>
                 </div>}
-                {o.status === "open" && user && o.owner_id !== user.id && <button type="button" disabled={busy} onClick={() => void confirmReceived(o)} style={{ width: "100%", marginTop: 10, padding: 11, borderRadius: 9, background: "#14532D", border: "1px solid rgba(134,239,172,.4)", color: "#DCFCE7", fontWeight: 800, cursor: busy ? "wait" : "pointer" }}>Confirmar que recebi a encomenda</button>}
-                {o.status === "open" && !user && <button type="button" onClick={onAuthClick} style={{ width: "100%", marginTop: 10, padding: 11, borderRadius: 9, background: "#243B5A", border: "1px solid rgba(181,195,216,.2)", color: "#fff", fontWeight: 750, cursor: "pointer" }}>Entrar para confirmar receção</button>}
-                {user && o.owner_id === user.id && o.status === "open" && <div style={{ display: "flex", gap: 8, marginTop: 12 }}><button type="button" onClick={() => void closeOffer(o)} style={{ flex: 1, padding: 9, borderRadius: 8, background: "#243B5A", border: "1px solid rgba(181,195,216,.2)", color: "#fff", cursor: "pointer" }}>Encerrar oferta</button><button type="button" onClick={() => void deleteOffer(o)} style={{ padding: 9, borderRadius: 8, background: "#451A1A", border: "1px solid rgba(248,113,113,.25)", color: "#FECACA", cursor: "pointer" }}>Eliminar</button></div>}
-                {o.status === "received" && <p style={{ color: "#86EFAC", fontSize: 12, margin: "12px 0 0" }}>A receção foi confirmada por um utilizador com sessão iniciada. O CaboVerde Conecta não verifica fisicamente a entrega.</p>}
+                {user && ((o.owner_id === user.id && o.status === "open") || isAdmin) && <div style={{ display: "flex", gap: 8, marginTop: 12 }}>{o.owner_id === user.id && o.status === "open" && <button type="button" onClick={() => void closeOffer(o)} style={{ flex: 1, padding: 9, borderRadius: 8, background: "#243B5A", border: "1px solid rgba(181,195,216,.2)", color: "#fff", cursor: "pointer" }}>Encerrar oferta</button>}<button type="button" onClick={() => void deleteOffer(o)} style={{ padding: 9, borderRadius: 8, background: "#451A1A", border: "1px solid rgba(248,113,113,.25)", color: "#FECACA", cursor: "pointer" }}>{isAdmin && o.owner_id !== user.id ? "Eliminar rota (admin)" : "Eliminar"}</button></div>}
               </div>
             </article>)}</div>}
           {notice && <p role="status" style={{ color: "#BFDBFE", fontSize: 13, lineHeight: 1.55 }}>{notice}</p>}
         </div>
       </section>
       <footer style={{ marginTop: 32, paddingTop: 18, borderTop: "1px solid rgba(181,195,216,.16)", color: "#94A3B8", fontSize: 12, lineHeight: 1.7 }}>
-        CaboVerde Conecta é apenas uma plataforma de divulgação e contacto. Os utilizadores devem confirmar as regras de bagagem e transporte junto da companhia aérea, marítima ou do operador responsável. Para viagens de carro ou mota, o percurso pode ser local ou inter-ilhas, conforme a ligação disponível. Qualquer acordo é feito diretamente entre as pessoas envolvidas.
-        <div style={{ marginTop: 8, color: "#64748B" }}>As ofertas publicadas ficam associadas à conta do autor. A confirmação de receção é uma declaração do utilizador autenticado, não uma verificação feita pela plataforma.</div>
+        CaboVerde Conecta é apenas uma plataforma de divulgação e contacto. Os utilizadores devem confirmar as regras de bagagem e transporte junto da companhia aérea, marítima ou do operador responsável. Para viagens de carro ou mota, o percurso pode ser local ou inter-ilhas, conforme a ligação disponível. Qualquer acordo, incluindo a confirmação da entrega, é feito diretamente entre as pessoas envolvidas, fora da plataforma.
       </footer>
     </div>
   </main>;

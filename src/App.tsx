@@ -1039,7 +1039,7 @@ export default function App() {
     if (auditError) console.error("Não foi possível gravar a auditoria da eliminação:", auditError.message);
   }
 
-  if (window.location.pathname === "/encomendas-rotas") return <React.Suspense fallback={<div style={{padding:40}}>A carregar…</div>}>{authLoading ? <div role="status" style={{padding:40,color:"#B5C3D8"}}>A verificar a sua sessão…</div> : <ConectaEncomendasRotas user={authUser} onAuthClick={() => { window.history.pushState({}, "", "/"); setTab("account"); }} />}</React.Suspense>;
+  if (window.location.pathname === "/encomendas-rotas") return <React.Suspense fallback={<div style={{padding:40}}>A carregar…</div>}>{authLoading ? <div role="status" style={{padding:40,color:"#B5C3D8"}}>A verificar a sua sessão…</div> : <ConectaEncomendasRotas user={authUser} isAdmin={canAdmin} onAuthClick={() => { window.history.pushState({}, "", "/"); setTab("account"); }} />}</React.Suspense>;
 
   const previewCategory = useCustomCategory ? customCategory.trim() : pubCategory;
   const previewSubcategory = useCustomCategory || useCustomSubcategory ? customSubcategory.trim() : pubSubcategory;
