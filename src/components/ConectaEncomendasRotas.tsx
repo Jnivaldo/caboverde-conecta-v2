@@ -66,13 +66,16 @@ export default function ConectaEncomendasRotas({ user, onAuthClick }: Props) {
 
   async function publish(e: React.FormEvent) {
     e.preventDefault();
-    if (!user) { setNotice("Entre na sua conta para publicar uma viagem."); onAuthClick(); return; }
+    // Recheck the persisted Supabase session in case the parent auth state is still catching up.
+    const { data: { session } } = await supabase.auth.getSession();
+    const currentUser = user ?? session?.user ?? null;
+    if (!currentUser) { setNotice("A sua sessão não está ativa. Entre na sua conta para publicar uma viagem."); onAuthClick(); return; }
     if (!origin.trim() || !destination.trim() || origin.trim().toLowerCase() === destination.trim().toLowerCase() || !date || !time || !name.trim() || !phone.trim() || !consent) {
       setNotice("Preencha os campos obrigatórios, indique localidades diferentes e autorize a divulgação do contacto."); return;
     }
     setBusy(true); setNotice("");
     const { error } = await supabase.from("travel_offers").insert({
-      owner_id: user.id, mode, origin: origin.trim(), destination: destination.trim(),
+      owner_id: currentUser.id, mode, origin: origin.trim(), destination: destination.trim(),
       travel_date: date, travel_time: time, display_name: name.trim(), phone: phone.trim(),
       notes: notes.trim(), contact_consent: true, status: "open",
     });
