@@ -314,10 +314,10 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
     </main>;
   }
 
-  if (!user) return <section style={{ ...panelStyle, textAlign: "center" }}><h2>Entre na sua conta</h2><p style={{ color: "#B5C3D8" }}>Crie uma conta ou entre para construir a sua página profissional.</p><button type="button" onClick={onAuthClick} style={{ background: "#2563EB", color: "white", border: 0, borderRadius: 9, padding: ".75rem 1rem", fontWeight: 800 }}>Minha Conta</button></section>;
+  if (!user) return <section style={{ ...panelStyle, textAlign: "center" }}><h2>Entre na sua conta</h2><p style={{ color: "#B5C3D8" }}>Crie uma conta ou entre para construir a sua página profissional.</p><button type="button" onClick={onAuthClick} style={{ fontFamily: "inherit", background: "#2563EB", color: "white", border: 0, borderRadius: 9, padding: ".75rem 1rem", fontWeight: 800 }}>Minha Conta</button></section>;
   if (loading) return <section style={panelStyle}>A carregar a sua página profissional…</section>;
 
-  return <div style={{ display: "grid", gap: "1.2rem" }}>
+  return <div style={{ display: "grid", gap: "1.2rem", fontFamily: "inherit" }}>
     <section style={panelStyle}>
       <span style={{ color: "#38D6A0", fontSize: ".75rem", fontWeight: 850, letterSpacing: ".13em" }}>PRESENÇA DIGITAL</span>
       <h1 style={{ margin: ".35rem 0", fontSize: "clamp(1.5rem,3vw,2rem)" }}>A sua página profissional</h1>
@@ -339,9 +339,9 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
           <p style={{ color: "#94A3B8", fontSize: ".82rem", margin: 0 }}>JPG, PNG, WEBP ou AVIF · até 5 MB por fotografia.</p>
           <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple disabled={busy || ownPage?.status === "suspended" || (ownPage?.gallery_urls.length || 0) >= 12} onChange={e => { const chosen = Array.from(e.target.files || []); e.target.value = ""; if (chosen.some(file => !["image/jpeg","image/png","image/webp","image/avif"].includes(file.type) || file.size > 5*1024*1024)) { setMessage("Use apenas imagens JPG, PNG, WEBP ou AVIF até 5 MB cada."); return; } if (chosen.length + (ownPage?.gallery_urls.length || 0) > 12) { setMessage("A galeria permite no máximo 12 fotografias."); return; } setFiles(chosen); }} style={{ color: "#D7E6F4" }} />
           {files.length > 0 && <span style={{ color: "#93C5FD", fontSize: ".82rem" }}>{files.length} fotografia(s) selecionada(s), aguardam gravação.</span>}
-          {(ownPage?.gallery_urls || []).length > 0 && <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(115px,1fr))", gap: 8 }}>{ownPage!.gallery_urls.map((url,index) => <div key={url} style={{ position: "relative" }}><img src={url} alt={"Fotografia profissional " + (index+1)} style={{ width: "100%", aspectRatio: "1", objectFit: "cover", borderRadius: 9 }} /><button type="button" disabled={busy || ownPage?.status === "suspended"} onClick={() => void removePhoto(url)} style={{ width: "100%", marginTop: 4, background: "#7F1D1D", color: "white", border: 0, borderRadius: 7, padding: ".4rem", cursor: "pointer" }}>Remover</button></div>)}</div>}
+          {(ownPage?.gallery_urls || []).length > 0 && <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(115px,1fr))", gap: 8 }}>{ownPage!.gallery_urls.map((url,index) => <div key={url} style={{ position: "relative" }}><img src={url} alt={"Fotografia profissional " + (index+1)} style={{ width: "100%", aspectRatio: "1", objectFit: "cover", borderRadius: 9 }} /><button type="button" disabled={busy || ownPage?.status === "suspended"} onClick={() => void removePhoto(url)} style={{ fontFamily: "inherit", width: "100%", marginTop: 4, background: "#7F1D1D", color: "white", border: 0, borderRadius: 7, padding: ".4rem", cursor: "pointer" }}>Remover</button></div>)}</div>}
         </div>
-        <button type="submit" disabled={busy || ownPage?.status === "suspended"} style={{ background: busy ? "#334155" : "#2563EB", color: "white", border: 0, borderRadius: 10, padding: ".9rem 1rem", fontWeight: 850, cursor: busy ? "wait" : "pointer" }}>{busy ? "A guardar…" : ownPage ? "Guardar alterações" : "Criar página profissional"}</button>
+        <button type="submit" disabled={busy || ownPage?.status === "suspended"} style={{ fontFamily: "inherit", background: busy ? "#334155" : "#2563EB", color: "white", border: 0, borderRadius: 10, padding: ".9rem 1rem", fontWeight: 850, cursor: busy ? "wait" : "pointer" }}>{busy ? "A guardar…" : ownPage ? "Guardar alterações" : "Criar página profissional"}</button>
       </form>
       {ownPage && ownPage.status === "active" && <a href={pageUrl} target="_blank" rel="noreferrer" style={{ display: "inline-block", marginTop: 14, color: "#93C5FD", fontWeight: 750 }}>Abrir e partilhar a minha página ↗</a>}
     </section>
@@ -356,8 +356,8 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
         <span style={{ color: "#94A3B8", fontSize: ".8rem" }}>/{page.slug} · {page.municipality}, {page.island} · {page.gallery_urls.length}/12 fotografias</span>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           <a href={"/profissional/" + page.slug} target="_blank" rel="noreferrer" style={{ color: "#93C5FD", alignSelf: "center", fontSize: ".84rem" }}>Ver página ↗</a>
-          <button type="button" disabled={busy} onClick={() => void adminSetStatus(page, page.status === "active" ? "suspended" : "active")} style={{ background: "#92400E", color: "white", border: 0, borderRadius: 8, padding: ".55rem .75rem" }}>{page.status === "active" ? "Suspender" : "Reativar"}</button>
-          <button type="button" disabled={busy} onClick={() => void adminDeletePage(page)} style={{ background: "#991B1B", color: "white", border: 0, borderRadius: 8, padding: ".55rem .75rem" }}>Eliminar página e fotos</button>
+          <button type="button" disabled={busy} onClick={() => void adminSetStatus(page, page.status === "active" ? "suspended" : "active")} style={{ fontFamily: "inherit", background: "#92400E", color: "white", border: 0, borderRadius: 8, padding: ".55rem .75rem" }}>{page.status === "active" ? "Suspender" : "Reativar"}</button>
+          <button type="button" disabled={busy} onClick={() => void adminDeletePage(page)} style={{ fontFamily: "inherit", background: "#991B1B", color: "white", border: 0, borderRadius: 8, padding: ".55rem .75rem" }}>Eliminar página e fotos</button>
         </div>
       </article>)}</div>}
     </section>}
