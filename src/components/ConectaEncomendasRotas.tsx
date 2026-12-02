@@ -6,8 +6,8 @@ type TravelOffer = {
   date: string; time: string; name: string; phone: string; notes: string;
 };
 const travelModes: { name: TravelMode; image: string; description: string }[] = [
-  { name: "Avião", image: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=85", description: "Viagens aéreas" },
-  { name: "Barco", image: "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=85", description: "Ligações marítimas" },
+  { name: "Avião", image: "https://images.unsplash.com/photo-1771833215380-80563781bfdd?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=1200", description: "Viagens aéreas" },
+  { name: "Barco", image: "https://images.unsplash.com/photo-1758980856076-cfed7e307658?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=1200", description: "Ligações marítimas" },
   { name: "Carro", image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85", description: "Percursos por estrada" },
   { name: "Mota", image: "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=85", description: "Deslocações de mota" },
 ];
