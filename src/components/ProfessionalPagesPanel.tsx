@@ -93,6 +93,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
   const [adminMessage, setAdminMessage] = useState("");
   const [activePhotoIndex, setActivePhotoIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [shareMessage, setShareMessage] = useState("");
 
   useEffect(() => {
     if (!publicMode || (publicPage?.gallery_urls.length || 0) < 2 || lightboxOpen) return;
@@ -103,6 +104,23 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
   }, [publicMode, publicPage?.gallery_urls.length, lightboxOpen]);
 
   const pageUrl = useMemo(() => ownPage ? "/profissional/" + ownPage.slug : "", [ownPage]);
+
+  async function shareProfessionalPage() {
+    const url = window.location.href;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: publicPage?.business_name || "Página profissional", text: "Conheça esta página no CaboVerde Conecta.", url });
+        setShareMessage("Partilha iniciada.");
+      } else if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+        setShareMessage("Link da página copiado. Já pode partilhar.");
+      } else {
+        window.prompt("Copie o endereço da página profissional:", url);
+      }
+    } catch (error) {
+      if (error instanceof Error && error.name !== "AbortError") setShareMessage("Não foi possível partilhar automaticamente. Copie o endereço na barra do navegador.");
+    }
+  }
 
   function applyPage(page: Page | null) {
     setOwnPage(page);
@@ -279,11 +297,15 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
     if (loading) return <div style={{ ...panelStyle, margin: "2rem auto", maxWidth: 900 }}>A carregar página profissional…</div>;
     if (!publicPage) return <main style={{ ...panelStyle, margin: "2rem auto", maxWidth: 900 }}><h1>Página profissional indisponível</h1><p style={{ color: "#B5C3D8" }}>O endereço pode estar incorreto ou a página foi retirada da plataforma.</p><a href="/" style={{ color: "#93C5FD" }}>Voltar ao CaboVerde Conecta</a></main>;
     return <main style={{ maxWidth: 1100, margin: "2rem auto", padding: "0 1rem 3rem", color: "#F8FAFC", fontFamily: "'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
-      <a href="/" style={{ color: "#93C5FD", textDecoration: "none", fontWeight: 700 }}>← CaboVerde Conecta</a>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
+        <a href="/" style={{ color: "#93C5FD", textDecoration: "none", fontWeight: 700 }}>← CaboVerde Conecta</a>
+        <button type="button" onClick={() => void shareProfessionalPage()} style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#172554", color: "#E2E8F0", border: "1px solid #334155", borderRadius: 10, padding: ".65rem .9rem", fontWeight: 750, cursor: "pointer", fontFamily: "inherit" }}>↗ Partilhar página</button>
+      </div>
+      {shareMessage && <p role="status" style={{ color: "#5EEAD4", fontSize: ".84rem", margin: ".5rem 0 0" }}>{shareMessage}</p>}
       <section style={{ ...panelStyle, marginTop: "1rem", overflow: "hidden", padding: 0 }}>
         {publicPage.gallery_urls.length > 0 && <div style={{ position: "relative", background: "#0B1220" }}>
           <button type="button" onClick={() => setLightboxOpen(true)} aria-label="Ampliar fotografia" style={{ display: "block", width: "100%", padding: 0, border: 0, background: "transparent", cursor: "zoom-in" }}>
-            <img src={publicPage.gallery_urls[activePhotoIndex]} alt={"Fotografia " + (activePhotoIndex + 1) + " de " + publicPage.business_name} style={{ width: "100%", height: "clamp(220px, 42vw, 440px)", objectFit: "cover", display: "block", transition: "opacity .35s ease" }} />
+            <img src={publicPage.gallery_urls[activePhotoIndex]} alt={"Fotografia " + (activePhotoIndex + 1) + " de " + publicPage.business_name} style={{ width: "100%", height: "clamp(210px, 34vw, 360px)", objectFit: "cover", display: "block", transition: "opacity .35s ease" }} />
           </button>
           {publicPage.gallery_urls.length > 1 && <>
             <button type="button" aria-label="Fotografia anterior" onClick={() => setActivePhotoIndex((activePhotoIndex - 1 + publicPage.gallery_urls.length) % publicPage.gallery_urls.length)} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", border: "1px solid rgba(255,255,255,.55)", borderRadius: 999, width: 42, height: 42, background: "rgba(15,23,42,.72)", color: "white", fontSize: 24, cursor: "pointer" }}>‹</button>
@@ -302,7 +324,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
         </div>}
         <div style={{ padding: "clamp(1rem,3vw,2rem)" }}>
           <span style={{ color: "#38D6A0", fontWeight: 800, fontSize: ".74rem", letterSpacing: ".12em" }}>PERFIL PROFISSIONAL</span>
-          <h1 style={{ fontSize: "clamp(1.8rem,4vw,2.8rem)", margin: ".35rem 0" }}>{publicPage.business_name}</h1>
+          <h1 style={{ fontSize: "clamp(1.8rem,4vw,2.55rem)", lineHeight: 1.12, letterSpacing: "-.035em", margin: ".35rem 0" }}>{publicPage.business_name}</h1>
           <p style={{ color: "#B5C3D8", lineHeight: 1.7, whiteSpace: "pre-wrap" }}>{publicPage.description || "Apresentação profissional."}</p>
           <p style={{ color: "#93C5FD", marginBottom: 14 }}>📍 {publicPage.municipality}{publicPage.island ? ", " + publicPage.island : ""}</p>
           {publicPage.whatsapp && <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, flexWrap: "wrap", padding: 14, margin: "1rem 0", border: "1px solid rgba(34,197,94,.28)", borderRadius: 14, background: "rgba(22,163,74,.08)" }}><div><strong style={{ display: "block" }}>Fale diretamente com a empresa</strong><span style={{ color: "#B5C3D8", fontSize: ".86rem" }}>Peça informações sobre serviços e disponibilidade.</span></div><a href={"https://wa.me/" + publicPage.whatsapp + "?text=" + encodeURIComponent("Olá! Encontrei a sua página profissional no CaboVerde Conecta.")} target="_blank" rel="noreferrer" style={{ display: "inline-flex", background: "#16A34A", color: "white", borderRadius: 10, padding: ".8rem 1rem", textDecoration: "none", fontWeight: 800, whiteSpace: "nowrap" }}>Contactar pelo WhatsApp ↗</a></div>}
