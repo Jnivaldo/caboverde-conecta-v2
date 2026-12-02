@@ -278,7 +278,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
   if (publicMode) {
     if (loading) return <div style={{ ...panelStyle, margin: "2rem auto", maxWidth: 900 }}>A carregar página profissional…</div>;
     if (!publicPage) return <main style={{ ...panelStyle, margin: "2rem auto", maxWidth: 900 }}><h1>Página profissional indisponível</h1><p style={{ color: "#B5C3D8" }}>O endereço pode estar incorreto ou a página foi retirada da plataforma.</p><a href="/" style={{ color: "#93C5FD" }}>Voltar ao CaboVerde Conecta</a></main>;
-    return <main style={{ maxWidth: 1100, margin: "2rem auto", padding: "0 1rem 3rem", color: "#F8FAFC", fontFamily: "inherit" }}>
+    return <main style={{ maxWidth: 1100, margin: "2rem auto", padding: "0 1rem 3rem", color: "#F8FAFC", fontFamily: "'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
       <a href="/" style={{ color: "#93C5FD", textDecoration: "none", fontWeight: 700 }}>← CaboVerde Conecta</a>
       <section style={{ ...panelStyle, marginTop: "1rem", overflow: "hidden", padding: 0 }}>
         {publicPage.gallery_urls.length > 0 && <div style={{ position: "relative", background: "#0B1220" }}>
@@ -304,13 +304,32 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
           <span style={{ color: "#38D6A0", fontWeight: 800, fontSize: ".74rem", letterSpacing: ".12em" }}>PERFIL PROFISSIONAL</span>
           <h1 style={{ fontSize: "clamp(1.8rem,4vw,2.8rem)", margin: ".35rem 0" }}>{publicPage.business_name}</h1>
           <p style={{ color: "#B5C3D8", lineHeight: 1.7, whiteSpace: "pre-wrap" }}>{publicPage.description || "Apresentação profissional."}</p>
-          <p style={{ color: "#93C5FD" }}>📍 {publicPage.municipality}{publicPage.island ? ", " + publicPage.island : ""}</p>
-          {publicPage.services.length > 0 && <div style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "1rem 0" }}>{publicPage.services.map((service) => <span key={service} style={{ border: "1px solid rgba(96,165,250,.3)", borderRadius: 99, padding: ".4rem .7rem", color: "#BFDBFE", fontSize: ".82rem" }}>{service}</span>)}</div>}
-          {publicPage.whatsapp && <a href={"https://wa.me/" + publicPage.whatsapp + "?text=" + encodeURIComponent("Olá! Encontrei a sua página profissional no CaboVerde Conecta.")} target="_blank" rel="noreferrer" style={{ display: "inline-flex", background: "#16A34A", color: "white", borderRadius: 10, padding: ".8rem 1rem", textDecoration: "none", fontWeight: 800 }}>Contactar pelo WhatsApp ↗</a>}
+          <p style={{ color: "#93C5FD", marginBottom: 14 }}>📍 {publicPage.municipality}{publicPage.island ? ", " + publicPage.island : ""}</p>
+          {publicPage.whatsapp && <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, flexWrap: "wrap", padding: 14, margin: "1rem 0", border: "1px solid rgba(34,197,94,.28)", borderRadius: 14, background: "rgba(22,163,74,.08)" }}><div><strong style={{ display: "block" }}>Fale diretamente com a empresa</strong><span style={{ color: "#B5C3D8", fontSize: ".86rem" }}>Peça informações sobre serviços e disponibilidade.</span></div><a href={"https://wa.me/" + publicPage.whatsapp + "?text=" + encodeURIComponent("Olá! Encontrei a sua página profissional no CaboVerde Conecta.")} target="_blank" rel="noreferrer" style={{ display: "inline-flex", background: "#16A34A", color: "white", borderRadius: 10, padding: ".8rem 1rem", textDecoration: "none", fontWeight: 800, whiteSpace: "nowrap" }}>Contactar pelo WhatsApp ↗</a></div>}
+          {publicPage.services.length > 0 && <div style={{ margin: "1.25rem 0 .25rem" }}><h2 style={{ fontSize: "1.15rem", margin: "0 0 .75rem" }}>Serviços oferecidos</h2><div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{publicPage.services.map((service) => <span key={service} style={{ border: "1px solid rgba(96,165,250,.3)", borderRadius: 99, padding: ".45rem .75rem", color: "#BFDBFE", fontSize: ".86rem", background: "rgba(37,99,235,.08)" }}>{service}</span>)}</div></div>}
         </div>
       </section>
       
-      <section style={{ marginTop: "1.5rem" }}><h2>Anúncios publicados ({ads.length})</h2>{ads.length === 0 ? <p style={{ color: "#94A3B8" }}>Ainda não existem anúncios publicados por esta empresa ou profissional.</p> : <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(230px,1fr))", gap: 12 }}>{ads.map(ad => <article key={ad.id} style={{ ...panelStyle, padding: 0, overflow: "hidden" }}>{ad.image_url && <img src={ad.image_url} alt={ad.title} loading="lazy" style={{ width: "100%", height: 145, objectFit: "cover" }} />}<div style={{ padding: 12 }}><span style={{ color: "#93C5FD", fontSize: ".78rem" }}>{ad.category} · {ad.subcategory}</span><h3 style={{ margin: ".35rem 0" }}>{ad.title}</h3><p style={{ color: "#B5C3D8", fontSize: ".84rem" }}>{ad.municipality}, {ad.island}</p><strong style={{ color: "#5EEAD4" }}>{ad.price}</strong><p><a href={"/anuncio/" + encodeURIComponent(ad.id)} style={{ color: "#93C5FD" }}>Ver anúncio →</a></p></div></article>)}</div>}</section>
+      <section style={{ marginTop: "1.75rem" }}>
+        <div style={{ display: "flex", alignItems: "end", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 14 }}>
+          <div><span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".12em" }}>MONTRA DA EMPRESA</span><h2 style={{ margin: ".25rem 0 0", fontSize: "clamp(1.35rem,3vw,1.8rem)" }}>Anúncios e oportunidades</h2></div>
+          <span style={{ color: "#94A3B8", fontSize: ".86rem" }}>{ads.length} anúncio(s) publicado(s)</span>
+        </div>
+        {ads.length === 0 ? <div style={{ ...panelStyle, textAlign: "center", padding: 24 }}><p style={{ color: "#B5C3D8", margin: 0 }}>Esta empresa ainda não tem anúncios publicados.</p></div> : <>
+          <article style={{ ...panelStyle, padding: 0, overflow: "hidden", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,320px),1fr))", borderColor: "rgba(56,214,160,.38)" }}>
+            {ads[0].image_url ? <img src={ads[0].image_url} alt={ads[0].title} loading="lazy" style={{ width: "100%", height: "100%", minHeight: 230, maxHeight: 360, objectFit: "cover" }} /> : <div style={{ minHeight: 230, background: "linear-gradient(135deg,#172554,#0F766E)", display: "grid", placeItems: "center", color: "#D1FAE5", fontSize: "3rem" }}>✦</div>}
+            <div style={{ padding: "clamp(1rem,3vw,1.6rem)", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "flex-start", gap: 8 }}>
+              <span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".1em" }}>DESTAQUE DA EMPRESA</span>
+              <span style={{ color: "#93C5FD", fontSize: ".82rem" }}>{ads[0].category}{ads[0].subcategory ? " · " + ads[0].subcategory : ""}</span>
+              <h3 style={{ margin: 0, fontSize: "clamp(1.25rem,3vw,1.7rem)" }}>{ads[0].title}</h3>
+              <p style={{ color: "#B5C3D8", margin: 0 }}>{ads[0].municipality}{ads[0].island ? ", " + ads[0].island : ""}</p>
+              <strong style={{ color: "#5EEAD4", fontSize: "1.1rem" }}>{ads[0].price}</strong>
+              <a href={"/anuncio/" + encodeURIComponent(ads[0].id)} style={{ display: "inline-flex", marginTop: 8, background: "#2563EB", color: "white", borderRadius: 9, padding: ".75rem 1rem", textDecoration: "none", fontWeight: 800 }}>Ver anúncio principal →</a>
+            </div>
+          </article>
+          {ads.length > 1 && <div style={{ marginTop: 22 }}><h3 style={{ margin: "0 0 12px", fontSize: "1.15rem" }}>Mais anúncios desta empresa</h3><div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(230px,1fr))", gap: 12 }}>{ads.slice(1).map(ad => <article key={ad.id} style={{ ...panelStyle, padding: 0, overflow: "hidden" }}>{ad.image_url && <img src={ad.image_url} alt={ad.title} loading="lazy" style={{ width: "100%", height: 155, objectFit: "cover" }} />}<div style={{ padding: 14 }}><span style={{ color: "#93C5FD", fontSize: ".78rem" }}>{ad.category}{ad.subcategory ? " · " + ad.subcategory : ""}</span><h3 style={{ margin: ".4rem 0" }}>{ad.title}</h3><p style={{ color: "#B5C3D8", fontSize: ".84rem" }}>{ad.municipality}{ad.island ? ", " + ad.island : ""}</p><strong style={{ color: "#5EEAD4" }}>{ad.price}</strong><p style={{ marginBottom: 0 }}><a href={"/anuncio/" + encodeURIComponent(ad.id)} style={{ color: "#93C5FD", fontWeight: 700 }}>Ver anúncio →</a></p></div></article>)}</div></div>}
+        </>}
+      </section>
     </main>;
   }
 
