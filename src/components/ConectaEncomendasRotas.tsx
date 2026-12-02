@@ -32,9 +32,9 @@ const field: React.CSSProperties = { display: "block", width: "100%", boxSizing:
 const label: React.CSSProperties = { display: "block", color: "#E2E8F0", fontSize: 13, fontWeight: 650 };
 const muted: React.CSSProperties = { color: "#B5C3D8" };
 
-type Props = { user: User | null; onAuthClick: () => void };
+type Props = { user: User | null; isAdmin: boolean; onAuthClick: () => void };
 
-export default function ConectaEncomendasRotas({ user, onAuthClick }: Props) {
+export default function ConectaEncomendasRotas({ user, isAdmin, onAuthClick }: Props) {
   const [offers, setOffers] = useState<TravelOffer[]>([]);
   const [mode, setMode] = useState<TravelMode>("Avião");
   const [origin, setOrigin] = useState(""); const [destination, setDestination] = useState("");
@@ -97,9 +97,11 @@ export default function ConectaEncomendasRotas({ user, onAuthClick }: Props) {
   }
 
   async function deleteOffer(offer: TravelOffer) {
-    if (!user || offer.owner_id !== user.id) return;
-    if (!window.confirm("Eliminar definitivamente esta oferta?")) return;
-    const { error } = await supabase.from("travel_offers").delete().eq("id", offer.id).eq("owner_id", user.id);
+    if (!user || (!isAdmin && offer.owner_id !== user.id)) return;
+    if (!window.confirm(isAdmin && offer.owner_id !== user.id ? "ATENÇÃO: eliminar definitivamente esta rota de outro utilizador? Esta ação não pode ser anulada." : "Eliminar definitivamente esta oferta?")) return;
+    let query = supabase.from("travel_offers").delete().eq("id", offer.id);
+    if (!isAdmin) query = query.eq("owner_id", user.id);
+    const { error } = await query;
     if (error) setNotice("Não foi possível eliminar a oferta.");
     else { setNotice("Oferta eliminada."); await loadOffers(); }
   }
@@ -187,7 +189,7 @@ export default function ConectaEncomendasRotas({ user, onAuthClick }: Props) {
                   <a href={`https://wa.me/${whatsappNumber(o.phone)}?text=${encodeURIComponent(`Olá, vi a sua viagem de ${o.origin} para ${o.destination} no CaboVerde Conecta. Gostaria de combinar consigo os detalhes de uma encomenda. Ainda tem disponibilidade?`)}`} target="_blank" rel="noreferrer" style={{ flex: 1, minWidth: 125, textAlign: "center", padding: 11, borderRadius: 9, background: "#16865B", color: "#fff", textDecoration: "none", fontWeight: 750, fontSize: 13 }}>WhatsApp</a>
                   <a href={`tel:${o.phone}`} style={{ flex: 1, minWidth: 100, textAlign: "center", padding: 11, borderRadius: 9, background: "#243B5A", border: "1px solid rgba(181,195,216,.16)", color: "#fff", textDecoration: "none", fontWeight: 750, fontSize: 13 }}>Ligar</a>
                 </div>}
-                {user && o.owner_id === user.id && o.status === "open" && <div style={{ display: "flex", gap: 8, marginTop: 12 }}><button type="button" onClick={() => void closeOffer(o)} style={{ flex: 1, padding: 9, borderRadius: 8, background: "#243B5A", border: "1px solid rgba(181,195,216,.2)", color: "#fff", cursor: "pointer" }}>Encerrar oferta</button><button type="button" onClick={() => void deleteOffer(o)} style={{ padding: 9, borderRadius: 8, background: "#451A1A", border: "1px solid rgba(248,113,113,.25)", color: "#FECACA", cursor: "pointer" }}>Eliminar</button></div>}
+                {user && ((o.owner_id === user.id && o.status === "open") || isAdmin) && <div style={{ display: "flex", gap: 8, marginTop: 12 }}>{o.owner_id === user.id && o.status === "open" && <button type="button" onClick={() => void closeOffer(o)} style={{ flex: 1, padding: 9, borderRadius: 8, background: "#243B5A", border: "1px solid rgba(181,195,216,.2)", color: "#fff", cursor: "pointer" }}>Encerrar oferta</button>}<button type="button" onClick={() => void deleteOffer(o)} style={{ padding: 9, borderRadius: 8, background: "#451A1A", border: "1px solid rgba(248,113,113,.25)", color: "#FECACA", cursor: "pointer" }}>{isAdmin && o.owner_id !== user.id ? "Eliminar rota (admin)" : "Eliminar"}</button></div>}
               </div>
             </article>)}</div>}
           {notice && <p role="status" style={{ color: "#BFDBFE", fontSize: 13, lineHeight: 1.55 }}>{notice}</p>}
