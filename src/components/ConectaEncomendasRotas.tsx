@@ -42,7 +42,7 @@ export default function ConectaEncomendasRotas() {
   const digits = (value: string) => value.replace(/[^0-9]/g, "");
   const modeImage = (value: TravelMode) => travelModes.find(item => item.name === value)?.image;
 
-  return <main style={{ minHeight: "100vh", background: "#0B1220", color: "#F8FAFC", fontFamily: "inherit", padding: "clamp(16px,4vw,42px)" }}>
+  return <main style={{ minHeight: "100vh", background: "#0B1220", color: "#F8FAFC", fontFamily: "system-ui, -apple-system, sans-serif", padding: "clamp(16px,4vw,42px)" }}>
     <div style={{ maxWidth: 1180, margin: "0 auto" }}>
       <a href="/" style={{ color: "#93C5FD", textDecoration: "none", fontSize: 14, fontWeight: 650 }}>← Voltar à página principal</a>
       <header style={{ padding: "38px 0 28px" }}>
