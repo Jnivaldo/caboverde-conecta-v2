@@ -52,3 +52,56 @@ G. Testes de segurança, funcionalidade, mobile e regressão; revisão de lança
 - Telefone/verificação, denúncias e avaliações.
 - Compatibilidade mobile/desktop e acessibilidade.
 - Teste regressivo do marketplace existente.
+
+## Fluxo de custódia e confirmação de entrega (MVP)
+
+### 1. Registo e rastreio
+- Ao criar um pedido, gerar um identificador de rastreio aleatório e não sequencial.
+- Registar apenas os dados mínimos necessários. A página pública, se existir, mostra apenas código, estado e marcos temporais; nunca nomes completos, telefones, moradas ou descrição detalhada.
+- Remetente e destinatário consultam detalhes através de sessão autenticada ou ligação temporária protegida.
+
+### 2. Confirmação de recolha (código A)
+- Gerar um código de recolha de utilização única, separado do PIN de entrega.
+- O código A é enviado ao remetente por canal verificado e só é revelado ao transportador no momento da entrega física da encomenda.
+- O transportador introduz o código A; o servidor valida-o e regista hora, utilizador e evento de recolha. Só então o estado passa para `recolhida`.
+- Invalidar o código após uso, expiração ou cancelamento. Nunca pode confirmar a entrega final.
+
+### 3. Confirmação de entrega (código B)
+- Gerar PIN de quatro dígitos para o destinatário; armazenar apenas hash com salt adequado.
+- Enviar o PIN diretamente ao destinatário, nunca ao remetente nem ao transportador.
+- O destinatário só comunica o PIN ao transportador depois de receber fisicamente a encomenda.
+- A validação ocorre no servidor, com limite de tentativas, bloqueio temporário e auditoria.
+- PIN correto confirma `entregue`, com data/hora e transportador responsável, e notifica o remetente.
+- PIN incorreto, expirado ou bloqueado nunca altera o estado para entregue. O PIN não aparece em páginas públicas, logs ou notificações ao remetente.
+
+### 4. Exceções e resolução
+- Destinatário ausente: estado `tentativa_de_entrega`, motivo e nova tentativa; sem marcar entregue.
+- Destinatário recusa: estado `recusada_pelo_destinatario`, com registo do motivo.
+- Código perdido ou telefone inacessível: suporte com verificação reforçada; nunca permitir que o transportador marque unilateralmente como entregue.
+- Encomenda danificada ou extraviada: abrir ocorrência, recolher descrição e evidências consentidas, e suspender avaliações até resolução.
+- Transportador não comparece à recolha: pedido expira ou é cancelado sem prova de recolha.
+- Transições críticas guardam ator, data/hora, estado anterior/novo e motivo; auditoria não editável pelo utilizador.
+
+### 5. Regras de confiança
+- Verificação telefónica obrigatória antes de ações críticas. Telefone confirmado não equivale a identidade verificada.
+- Selo de identidade verificada só após revisão real.
+- Avaliações apenas após entrega confirmada por PIN, uma por participante e entrega.
+- Para bens de valor elevado, informar que o sistema prova etapas, mas não oferece seguro nem indemnização no MVP.
+- Não aceitar artigos proibidos nem prometer transporte por ferry, avião ou operador sem confirmar regras aplicáveis.
+- Sem pagamentos, custódia de dinheiro ou promessa de compensação no MVP.
+
+### 6. Estados oficiais
+`pedido_criado` → `aceite` → `recolhida` → `em_transito` → `entregue`.
+
+Estados alternativos: `recusado`, `cancelado`, `tentativa_de_entrega`, `recusada_pelo_destinatario`, `em_ocorrencia`, `expirado`.
+
+A transição para `entregue` só pode ser executada pelo servidor após validação do código B. A transição para `recolhida` só pode ser executada após validação do código A.
+
+### 7. Critérios de aceitação
+- Código A e PIN B são distintos, aleatórios, de uso único, expiráveis e nunca guardados em texto simples.
+- Não é possível reutilizar códigos nem confirmar recolha/entrega fora de ordem.
+- O transportador não consegue obter o PIN B por API, interface, logs ou notificações.
+- O remetente não consegue obter o PIN B.
+- Limites de tentativas e bloqueio são aplicados no servidor, não apenas na interface.
+- Testes cobrem código errado, expirado, reutilizado, excesso de tentativas, destinatário ausente e tentativa de confirmação unilateral.
+- A interface esclarece que confirmação digital e histórico não equivalem a garantia física, seguro ou indemnização.
