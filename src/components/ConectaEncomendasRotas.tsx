@@ -1,9 +1,13 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import type { User } from "@supabase/supabase-js";
+import { supabase } from "../lib/supabase";
 
 type TravelMode = "Avião" | "Barco" | "Carro" | "Mota";
+type TravelStatus = "open" | "received" | "closed" | "expired";
 type TravelOffer = {
-  id: number; mode: TravelMode; origin: string; destination: string;
-  date: string; time: string; name: string; phone: string; notes: string;
+  id: string; owner_id: string; mode: TravelMode; origin: string; destination: string;
+  travel_date: string; travel_time: string; display_name: string; phone: string;
+  notes: string; status: TravelStatus; created_at: string;
 };
 const travelModes: { name: TravelMode; image: string; description: string }[] = [
   { name: "Avião", image: "https://media.aeroxplorer.com/large/e8W5qXS20tQQ2675WAAo.jpg", description: "Viagens aéreas" },
@@ -16,29 +20,85 @@ const field: React.CSSProperties = { display: "block", width: "100%", boxSizing:
 const label: React.CSSProperties = { display: "block", color: "#E2E8F0", fontSize: 13, fontWeight: 650 };
 const muted: React.CSSProperties = { color: "#B5C3D8" };
 
-export default function ConectaEncomendasRotas() {
+type Props = { user: User | null; onAuthClick: () => void };
+
+export default function ConectaEncomendasRotas({ user, onAuthClick }: Props) {
   const [offers, setOffers] = useState<TravelOffer[]>([]);
   const [mode, setMode] = useState<TravelMode>("Avião");
   const [origin, setOrigin] = useState(""); const [destination, setDestination] = useState("");
   const [date, setDate] = useState(""); const [time, setTime] = useState("");
-  const [name, setName] = useState(""); const [phone, setPhone] = useState(""); const [notes, setNotes] = useState("");
+  const [name, setName] = useState(user?.user_metadata?.full_name || "");
+  const [phone, setPhone] = useState(""); const [notes, setNotes] = useState("");
+  const [consent, setConsent] = useState(false);
   const [filterMode, setFilterMode] = useState("Todos"); const [filterOrigin, setFilterOrigin] = useState(""); const [filterDestination, setFilterDestination] = useState("");
-  const [notice, setNotice] = useState("");
+  const [notice, setNotice] = useState(""); const [busy, setBusy] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  async function loadOffers() {
+    setLoading(true);
+    const today = new Date().toISOString().slice(0, 10);
+    const { data, error } = await supabase.from("travel_offers").select("id,owner_id,mode,origin,destination,travel_date,travel_time,display_name,phone,notes,status,created_at").in("status", ["open", "received"]).gte("travel_date", today).order("travel_date", { ascending: true }).order("travel_time", { ascending: true });
+    if (error) setNotice("Não foi possível carregar as viagens neste momento. Tente novamente.");
+    else setOffers((data ?? []) as TravelOffer[]);
+    setLoading(false);
+  }
+
+  useEffect(() => { void loadOffers(); }, []);
+  useEffect(() => { if (user?.user_metadata?.full_name && !name) setName(user.user_metadata.full_name); }, [user]);
+
   const filtered = useMemo(() => offers.filter(o =>
     (filterMode === "Todos" || o.mode === filterMode) &&
     o.origin.toLowerCase().includes(filterOrigin.toLowerCase()) &&
     o.destination.toLowerCase().includes(filterDestination.toLowerCase())
   ), [offers, filterMode, filterOrigin, filterDestination]);
 
-  function publish(e: React.FormEvent) {
+  async function publish(e: React.FormEvent) {
     e.preventDefault();
-    if (!origin.trim() || !destination.trim() || origin.trim().toLowerCase() === destination.trim().toLowerCase() || !date || !time || !name.trim() || !phone.trim()) {
-      setNotice("Preencha os campos obrigatórios e indique localidades diferentes."); return;
+    if (!user) { setNotice("Entre na sua conta para publicar uma viagem."); onAuthClick(); return; }
+    if (!origin.trim() || !destination.trim() || origin.trim().toLowerCase() === destination.trim().toLowerCase() || !date || !time || !name.trim() || !phone.trim() || !consent) {
+      setNotice("Preencha os campos obrigatórios, indique localidades diferentes e autorize a divulgação do contacto."); return;
     }
-    setOffers(current => [{ id: Date.now(), mode, origin: origin.trim(), destination: destination.trim(), date, time, name: name.trim(), phone: phone.trim(), notes: notes.trim() }, ...current]);
-    setNotice("Oferta adicionada apenas a esta pré-visualização. Ainda não foi publicada no site nem guardada numa conta.");
-    setOrigin(""); setDestination(""); setDate(""); setTime(""); setName(""); setPhone(""); setNotes("");
+    setBusy(true); setNotice("");
+    const { error } = await supabase.from("travel_offers").insert({
+      owner_id: user.id, mode, origin: origin.trim(), destination: destination.trim(),
+      travel_date: date, travel_time: time, display_name: name.trim(), phone: phone.trim(),
+      notes: notes.trim(), contact_consent: true, status: "open",
+    });
+    setBusy(false);
+    if (error) { setNotice("Não foi possível publicar a viagem. Verifique a sessão e tente novamente."); return; }
+    setNotice("Viagem publicada com sucesso.");
+    setOrigin(""); setDestination(""); setDate(""); setTime(""); setPhone(""); setNotes(""); setConsent(false);
+    await loadOffers();
   }
+
+  async function confirmReceived(offer: TravelOffer) {
+    if (!user) { setNotice("Entre na sua conta para confirmar que recebeu a encomenda."); onAuthClick(); return; }
+    if (offer.owner_id === user.id || offer.status !== "open") return;
+    if (!window.confirm("Confirma que recebeu a encomenda combinada com esta pessoa? Esta confirmação ficará associada à sua conta e registada com data e hora.")) return;
+    setBusy(true); setNotice("");
+    const { error } = await supabase.rpc("confirm_travel_offer_received", { p_offer_id: offer.id });
+    setBusy(false);
+    if (error) { setNotice(error.message.includes("já foi encerrada") ? "Esta oferta já não está disponível para confirmação." : "Não foi possível registar a confirmação. Verifique se a encomenda já foi confirmada."); return; }
+    setNotice("Receção confirmada. Obrigado por atualizar o estado da oferta.");
+    await loadOffers();
+  }
+
+  async function closeOffer(offer: TravelOffer) {
+    if (!user || offer.owner_id !== user.id || offer.status !== "open") return;
+    if (!window.confirm("Pretende encerrar esta oferta de viagem?")) return;
+    const { error } = await supabase.from("travel_offers").update({ status: "closed", updated_at: new Date().toISOString() }).eq("id", offer.id).eq("owner_id", user.id);
+    if (error) setNotice("Não foi possível encerrar a oferta.");
+    else { setNotice("Oferta encerrada."); await loadOffers(); }
+  }
+
+  async function deleteOffer(offer: TravelOffer) {
+    if (!user || offer.owner_id !== user.id) return;
+    if (!window.confirm("Eliminar definitivamente esta oferta?")) return;
+    const { error } = await supabase.from("travel_offers").delete().eq("id", offer.id).eq("owner_id", user.id);
+    if (error) setNotice("Não foi possível eliminar a oferta.");
+    else { setNotice("Oferta eliminada."); await loadOffers(); }
+  }
+
   const digits = (value: string) => value.replace(/[^0-9]/g, "");
   const modeImage = (value: TravelMode) => travelModes.find(item => item.name === value)?.image;
 
@@ -67,7 +127,7 @@ export default function ConectaEncomendasRotas() {
       <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,340px),1fr))", gap: 22, alignItems: "start" }}>
         <form onSubmit={publish} style={{ ...panel, padding: "22px clamp(16px,3vw,24px)" }}>
           <h2 style={{ margin: "0 0 5px", fontSize: 21, fontWeight: 800, letterSpacing: "-.02em" }}>Publicar uma viagem</h2>
-          <p style={{ ...muted, margin: "0 0 19px", fontSize: 13, lineHeight: 1.6 }}>Indique o seu percurso e os dados de contacto.</p>
+          <p style={{ ...muted, margin: "0 0 19px", fontSize: 13, lineHeight: 1.6 }}>{user ? "A oferta ficará associada à sua conta." : "Entre na sua conta para publicar uma viagem."}</p>
           <label style={label}>Meio de transporte<select value={mode} onChange={e => setMode(e.target.value as TravelMode)} style={field}>{travelModes.map(item => <option key={item.name}>{item.name}</option>)}</select></label>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(135px,1fr))", gap: 12, marginTop: 14 }}>
             <label style={label}>Origem<input required maxLength={100} value={origin} onChange={e => setOrigin(e.target.value)} placeholder="Ex.: Praia, Santiago" style={field} /></label>
@@ -80,41 +140,51 @@ export default function ConectaEncomendasRotas() {
           <label style={{ ...label, marginTop: 14 }}>Nome<input required maxLength={80} value={name} onChange={e => setName(e.target.value)} placeholder="Como gostaria de ser identificado" style={field} /></label>
           <label style={{ ...label, marginTop: 14 }}>Telefone / WhatsApp<input required type="tel" maxLength={24} value={phone} onChange={e => setPhone(e.target.value)} placeholder="+238 ..." style={field} /></label>
           <label style={{ ...label, marginTop: 14 }}>Disponibilidade ou observações (opcional)<textarea maxLength={400} value={notes} onChange={e => setNotes(e.target.value)} placeholder="Ex.: Tenho espaço para uma pequena encomenda. Condições a combinar diretamente." rows={3} style={{ ...field, resize: "vertical" }} /></label>
-          <button type="submit" style={{ width: "100%", marginTop: 18, padding: "13px 16px", borderRadius: 10, border: 0, background: "linear-gradient(135deg,#2563EB,#1D4ED8)", color: "#fff", fontWeight: 800, cursor: "pointer", fontSize: 14, fontFamily: "inherit", boxShadow: "0 8px 18px rgba(37,99,235,.22)" }}>Adicionar oferta de viagem</button>
+          <label style={{ display: "flex", alignItems: "flex-start", gap: 9, marginTop: 15, color: "#D7E6F4", fontSize: 12, lineHeight: 1.55 }}>
+            <input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} style={{ marginTop: 2 }} />
+            Autorizo que o meu nome e contacto sejam apresentados publicamente nesta oferta para permitir o contacto direto.
+          </label>
+          <button type="submit" disabled={busy} style={{ width: "100%", marginTop: 18, padding: "13px 16px", borderRadius: 10, border: 0, background: busy ? "#475569" : "linear-gradient(135deg,#2563EB,#1D4ED8)", color: "#fff", fontWeight: 800, cursor: busy ? "wait" : "pointer", fontSize: 14, fontFamily: "inherit", boxShadow: "0 8px 18px rgba(37,99,235,.22)" }}>{busy ? "A guardar…" : "Publicar viagem"}</button>
+          {!user && <button type="button" onClick={onAuthClick} style={{ width: "100%", marginTop: 9, padding: 12, borderRadius: 10, border: "1px solid rgba(181,195,216,.25)", background: "#151F33", color: "#E2E8F0", fontWeight: 700, cursor: "pointer" }}>Entrar na minha conta</button>}
           {notice && <p role="status" style={{ color: "#BFDBFE", fontSize: 13, lineHeight: 1.55, marginBottom: 0 }}>{notice}</p>}
-          <p style={{ color: "#94A3B8", fontSize: 12, lineHeight: 1.55, marginBottom: 0 }}>Ao publicar no serviço definitivo, o seu nome e contacto serão apresentados aos visitantes. Publique apenas dados que aceita partilhar.</p>
+          <p style={{ color: "#94A3B8", fontSize: 12, lineHeight: 1.55, marginBottom: 0 }}>Só publique contactos que aceita partilhar. Não envie artigos proibidos ou perigosos e confirme os limites e regras do operador.</p>
         </form>
 
         <div>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: 10, flexWrap: "wrap" }}>
             <div><h2 style={{ fontSize: 21, fontWeight: 800, letterSpacing: "-.02em", margin: "0 0 5px" }}>Viagens disponíveis</h2><p style={{ ...muted, fontSize: 13, margin: 0 }}>Contacte diretamente a pessoa que publicou.</p></div>
-            <span style={{ color: "#94A3B8", fontSize: 12 }}>{filtered.length} ofertas nesta sessão</span>
+            <span style={{ color: "#94A3B8", fontSize: 12 }}>{filtered.length} ofertas</span>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: 10, margin: "15px 0" }}>
             <select aria-label="Filtrar transporte" value={filterMode} onChange={e => setFilterMode(e.target.value)} style={field}><option>Todos</option>{travelModes.map(item => <option key={item.name}>{item.name}</option>)}</select>
             <input aria-label="Filtrar origem" value={filterOrigin} onChange={e => setFilterOrigin(e.target.value)} placeholder="Filtrar origem" style={field} />
             <input aria-label="Filtrar destino" value={filterDestination} onChange={e => setFilterDestination(e.target.value)} placeholder="Filtrar destino" style={{ ...field, gridColumn: "1 / -1" }} />
           </div>
-          {filtered.length === 0 ? <div style={{ ...panel, borderStyle: "dashed", padding: 25, textAlign: "center" }}><h3 style={{ margin: "0 0 7px", fontSize: 17 }}>Ainda não há viagens publicadas</h3><p style={{ ...muted, margin: 0, lineHeight: 1.6, fontSize: 13 }}>Quando alguém publicar uma viagem, a oferta aparecerá aqui. Não mostramos viagens fictícias.</p></div> :
+          {loading ? <div style={{ ...panel, padding: 25, textAlign: "center", ...muted }}>A carregar viagens…</div> : filtered.length === 0 ? <div style={{ ...panel, borderStyle: "dashed", padding: 25, textAlign: "center" }}><h3 style={{ margin: "0 0 7px", fontSize: 17 }}>Ainda não há viagens publicadas</h3><p style={{ ...muted, margin: 0, lineHeight: 1.6, fontSize: 13 }}>Quando alguém publicar uma viagem, a oferta aparecerá aqui. Não mostramos viagens fictícias.</p></div> :
             <div style={{ display: "grid", gap: 13 }}>{filtered.map(o => <article key={o.id} style={{ ...panel, overflow: "hidden" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 13, padding: 14, borderBottom: "1px solid rgba(181,195,216,.13)" }}>
                 <img src={modeImage(o.mode)} alt="" style={{ width: 76, height: 58, objectFit: "cover", borderRadius: 9 }} />
-                <div style={{ color: "#93C5FD", fontWeight: 800, fontSize: 12, letterSpacing: ".06em" }}>VIAGEM DE {o.mode.toUpperCase()}</div>
+                <div style={{ flex: 1 }}><div style={{ color: "#93C5FD", fontWeight: 800, fontSize: 12, letterSpacing: ".06em" }}>VIAGEM DE {o.mode.toUpperCase()}</div><div style={{ color: o.status === "received" ? "#86EFAC" : "#BFDBFE", fontWeight: 750, fontSize: 12, marginTop: 5 }}>{o.status === "received" ? "ENCOMENDA RECEBIDA" : "DISPONÍVEL"}</div></div>
               </div>
               <div style={{ padding: 17 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", margin: "0 0 12px" }}><strong style={{ fontSize: 18 }}>{o.origin}</strong><span style={{ color: "#60A5FA" }}>→</span><strong style={{ fontSize: 18 }}>{o.destination}</strong></div>
-                <div style={{ ...muted, fontSize: 13, lineHeight: 1.9 }}>{o.date} · {o.time}<br />{o.name}{o.notes && <><br />{o.notes}</>}</div>
-                <div style={{ display: "flex", gap: 9, marginTop: 15, flexWrap: "wrap" }}>
+                <div style={{ ...muted, fontSize: 13, lineHeight: 1.9 }}>{o.travel_date} · {o.travel_time.slice(0,5)}<br />{o.display_name}{o.notes && <><br />{o.notes}</>}</div>
+                {o.status === "open" && <div style={{ display: "flex", gap: 9, marginTop: 15, flexWrap: "wrap" }}>
                   <a href={`https://wa.me/${digits(o.phone)}`} target="_blank" rel="noreferrer" style={{ flex: 1, minWidth: 125, textAlign: "center", padding: 11, borderRadius: 9, background: "#16865B", color: "#fff", textDecoration: "none", fontWeight: 750, fontSize: 13 }}>WhatsApp</a>
                   <a href={`tel:${o.phone}`} style={{ flex: 1, minWidth: 100, textAlign: "center", padding: 11, borderRadius: 9, background: "#243B5A", border: "1px solid rgba(181,195,216,.16)", color: "#fff", textDecoration: "none", fontWeight: 750, fontSize: 13 }}>Ligar</a>
-                </div>
+                </div>}
+                {o.status === "open" && user && o.owner_id !== user.id && <button type="button" disabled={busy} onClick={() => void confirmReceived(o)} style={{ width: "100%", marginTop: 10, padding: 11, borderRadius: 9, background: "#14532D", border: "1px solid rgba(134,239,172,.4)", color: "#DCFCE7", fontWeight: 800, cursor: busy ? "wait" : "pointer" }}>Confirmar que recebi a encomenda</button>}
+                {o.status === "open" && !user && <button type="button" onClick={onAuthClick} style={{ width: "100%", marginTop: 10, padding: 11, borderRadius: 9, background: "#243B5A", border: "1px solid rgba(181,195,216,.2)", color: "#fff", fontWeight: 750, cursor: "pointer" }}>Entrar para confirmar receção</button>}
+                {user && o.owner_id === user.id && o.status === "open" && <div style={{ display: "flex", gap: 8, marginTop: 12 }}><button type="button" onClick={() => void closeOffer(o)} style={{ flex: 1, padding: 9, borderRadius: 8, background: "#243B5A", border: "1px solid rgba(181,195,216,.2)", color: "#fff", cursor: "pointer" }}>Encerrar oferta</button><button type="button" onClick={() => void deleteOffer(o)} style={{ padding: 9, borderRadius: 8, background: "#451A1A", border: "1px solid rgba(248,113,113,.25)", color: "#FECACA", cursor: "pointer" }}>Eliminar</button></div>}
+                {o.status === "received" && <p style={{ color: "#86EFAC", fontSize: 12, margin: "12px 0 0" }}>A receção foi confirmada por um utilizador com sessão iniciada. O CaboVerde Conecta não verifica fisicamente a entrega.</p>}
               </div>
             </article>)}</div>}
+          {notice && <p role="status" style={{ color: "#BFDBFE", fontSize: 13, lineHeight: 1.55 }}>{notice}</p>}
         </div>
       </section>
       <footer style={{ marginTop: 32, paddingTop: 18, borderTop: "1px solid rgba(181,195,216,.16)", color: "#94A3B8", fontSize: 12, lineHeight: 1.7 }}>
         CaboVerde Conecta é apenas uma plataforma de divulgação e contacto. Os utilizadores devem confirmar as regras de bagagem e transporte junto da companhia aérea, marítima ou do operador responsável. Para viagens de carro ou mota, o percurso pode ser local ou inter-ilhas, conforme a ligação disponível. Qualquer acordo é feito diretamente entre as pessoas envolvidas.
-        <div style={{ marginTop: 8, color: "#64748B" }}>Pré-visualização privada · As ofertas criadas aqui existem apenas durante esta sessão e não são guardadas.</div>
+        <div style={{ marginTop: 8, color: "#64748B" }}>As ofertas publicadas ficam associadas à conta do autor. A confirmação de receção é uma declaração do utilizador autenticado, não uma verificação feita pela plataforma.</div>
       </footer>
     </div>
   </main>;
