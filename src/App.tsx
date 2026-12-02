@@ -267,8 +267,10 @@ export default function App() {
   useEffect(() => {
     let active = true;
     let receivedAuthEvent = false;
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      receivedAuthEvent = true;
+    const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
+      // INITIAL_SESSION is only the first snapshot; do not let an early empty
+      // snapshot suppress the persisted-session lookup below.
+      if (event !== "INITIAL_SESSION") receivedAuthEvent = true;
       if (!active) return;
       setAuthUser(session?.user ?? null);
       setAuthLoading(false);
