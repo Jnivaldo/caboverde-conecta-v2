@@ -51,12 +51,12 @@ const islands: Record<string, string[]> = {
 const fieldStyle: React.CSSProperties = {
   width: "100%", boxSizing: "border-box", padding: ".78rem .9rem", borderRadius: 10,
   border: "1px solid rgba(181,195,216,.24)", background: "#0B1220", color: "#F8FAFC",
-  fontSize: ".92rem", minWidth: 0,
+  fontSize: ".92rem", minWidth: 0, fontFamily: "inherit",
 };
 
 const panelStyle: React.CSSProperties = {
   background: "#10182A", border: "1px solid rgba(148,163,184,.24)",
-  borderRadius: 16, padding: "clamp(1rem, 3vw, 1.5rem)", color: "#F8FAFC",
+  borderRadius: 16, padding: "clamp(1rem, 3vw, 1.5rem)", color: "#F8FAFC", fontFamily: "inherit",
 };
 
 function makeSlug(value: string) {
@@ -91,6 +91,16 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
   const [adminMessage, setAdminMessage] = useState("");
+  const [activePhotoIndex, setActivePhotoIndex] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+
+  useEffect(() => {
+    if (!publicMode || (publicPage?.gallery_urls.length || 0) < 2 || lightboxOpen) return;
+    const timer = window.setInterval(() => {
+      setActivePhotoIndex((current) => (current + 1) % (publicPage?.gallery_urls.length || 1));
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [publicMode, publicPage?.gallery_urls.length, lightboxOpen]);
 
   const pageUrl = useMemo(() => ownPage ? "/profissional/" + ownPage.slug : "", [ownPage]);
 
@@ -268,10 +278,28 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
   if (publicMode) {
     if (loading) return <div style={{ ...panelStyle, margin: "2rem auto", maxWidth: 900 }}>A carregar página profissional…</div>;
     if (!publicPage) return <main style={{ ...panelStyle, margin: "2rem auto", maxWidth: 900 }}><h1>Página profissional indisponível</h1><p style={{ color: "#B5C3D8" }}>O endereço pode estar incorreto ou a página foi retirada da plataforma.</p><a href="/" style={{ color: "#93C5FD" }}>Voltar ao CaboVerde Conecta</a></main>;
-    return <main style={{ maxWidth: 1100, margin: "2rem auto", padding: "0 1rem 3rem", color: "#F8FAFC", fontFamily: "system-ui,sans-serif" }}>
+    return <main style={{ maxWidth: 1100, margin: "2rem auto", padding: "0 1rem 3rem", color: "#F8FAFC", fontFamily: "inherit" }}>
       <a href="/" style={{ color: "#93C5FD", textDecoration: "none", fontWeight: 700 }}>← CaboVerde Conecta</a>
       <section style={{ ...panelStyle, marginTop: "1rem", overflow: "hidden", padding: 0 }}>
-        {publicPage.gallery_urls[0] && <img src={publicPage.gallery_urls[0]} alt={"Apresentação de " + publicPage.business_name} style={{ width: "100%", maxHeight: 340, objectFit: "cover", display: "block" }} />}
+        {publicPage.gallery_urls.length > 0 && <div style={{ position: "relative", background: "#0B1220" }}>
+          <button type="button" onClick={() => setLightboxOpen(true)} aria-label="Ampliar fotografia" style={{ display: "block", width: "100%", padding: 0, border: 0, background: "transparent", cursor: "zoom-in" }}>
+            <img src={publicPage.gallery_urls[activePhotoIndex]} alt={"Fotografia " + (activePhotoIndex + 1) + " de " + publicPage.business_name} style={{ width: "100%", height: "clamp(220px, 42vw, 440px)", objectFit: "cover", display: "block", transition: "opacity .35s ease" }} />
+          </button>
+          {publicPage.gallery_urls.length > 1 && <>
+            <button type="button" aria-label="Fotografia anterior" onClick={() => setActivePhotoIndex((activePhotoIndex - 1 + publicPage.gallery_urls.length) % publicPage.gallery_urls.length)} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", border: "1px solid rgba(255,255,255,.55)", borderRadius: 999, width: 42, height: 42, background: "rgba(15,23,42,.72)", color: "white", fontSize: 24, cursor: "pointer" }}>‹</button>
+            <button type="button" aria-label="Fotografia seguinte" onClick={() => setActivePhotoIndex((activePhotoIndex + 1) % publicPage.gallery_urls.length)} style={{ position: "absolute", right: 14, top: "50%", transform: "translateY(-50%)", border: "1px solid rgba(255,255,255,.55)", borderRadius: 999, width: 42, height: 42, background: "rgba(15,23,42,.72)", color: "white", fontSize: 24, cursor: "pointer" }}>›</button>
+            <div style={{ position: "absolute", left: "50%", bottom: 14, transform: "translateX(-50%)", display: "flex", gap: 7, padding: "7px 10px", borderRadius: 99, background: "rgba(15,23,42,.68)" }}>
+              {publicPage.gallery_urls.map((_, index) => <button key={index} type="button" aria-label={"Mostrar fotografia " + (index + 1)} onClick={() => setActivePhotoIndex(index)} style={{ width: index === activePhotoIndex ? 20 : 7, height: 7, border: 0, borderRadius: 99, padding: 0, background: index === activePhotoIndex ? "#FFFFFF" : "rgba(255,255,255,.55)", cursor: "pointer", transition: "all .2s ease" }} />)}
+            </div>
+          </>}
+          <span style={{ position: "absolute", right: 14, top: 14, padding: "6px 10px", borderRadius: 99, background: "rgba(15,23,42,.72)", color: "white", fontSize: ".78rem", fontWeight: 700 }}>{activePhotoIndex + 1} / {publicPage.gallery_urls.length}</span>
+        </div>}
+        {lightboxOpen && publicPage.gallery_urls.length > 0 && <div role="dialog" aria-modal="true" aria-label="Galeria de fotografias" onClick={() => setLightboxOpen(false)} style={{ position: "fixed", inset: 0, zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: 20, background: "rgba(2,6,23,.94)" }}>
+          <button type="button" aria-label="Fechar galeria" onClick={() => setLightboxOpen(false)} style={{ position: "absolute", top: 18, right: 20, border: 0, background: "transparent", color: "white", fontSize: 34, cursor: "pointer" }}>×</button>
+          {publicPage.gallery_urls.length > 1 && <button type="button" aria-label="Fotografia anterior" onClick={(event) => { event.stopPropagation(); setActivePhotoIndex((activePhotoIndex - 1 + publicPage.gallery_urls.length) % publicPage.gallery_urls.length); }} style={{ position: "absolute", left: 14, border: 0, borderRadius: 999, width: 46, height: 46, background: "rgba(255,255,255,.14)", color: "white", fontSize: 26, cursor: "pointer" }}>‹</button>}
+          <img src={publicPage.gallery_urls[activePhotoIndex]} alt={"Fotografia " + (activePhotoIndex + 1) + " de " + publicPage.business_name} onClick={(event) => event.stopPropagation()} style={{ maxWidth: "min(1100px, 90vw)", maxHeight: "86vh", objectFit: "contain", borderRadius: 12 }} />
+          {publicPage.gallery_urls.length > 1 && <button type="button" aria-label="Fotografia seguinte" onClick={(event) => { event.stopPropagation(); setActivePhotoIndex((activePhotoIndex + 1) % publicPage.gallery_urls.length); }} style={{ position: "absolute", right: 14, border: 0, borderRadius: 999, width: 46, height: 46, background: "rgba(255,255,255,.14)", color: "white", fontSize: 26, cursor: "pointer" }}>›</button>}
+        </div>}
         <div style={{ padding: "clamp(1rem,3vw,2rem)" }}>
           <span style={{ color: "#38D6A0", fontWeight: 800, fontSize: ".74rem", letterSpacing: ".12em" }}>PERFIL PROFISSIONAL</span>
           <h1 style={{ fontSize: "clamp(1.8rem,4vw,2.8rem)", margin: ".35rem 0" }}>{publicPage.business_name}</h1>
@@ -281,7 +309,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
           {publicPage.whatsapp && <a href={"https://wa.me/" + publicPage.whatsapp + "?text=" + encodeURIComponent("Olá! Encontrei a sua página profissional no CaboVerde Conecta.")} target="_blank" rel="noreferrer" style={{ display: "inline-flex", background: "#16A34A", color: "white", borderRadius: 10, padding: ".8rem 1rem", textDecoration: "none", fontWeight: 800 }}>Contactar pelo WhatsApp ↗</a>}
         </div>
       </section>
-      {publicPage.gallery_urls.length > 0 && <section style={{ marginTop: "1.2rem" }}><h2>Trabalhos e galeria ({publicPage.gallery_urls.length}/12)</h2><div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(150px,1fr))", gap: 10 }}>{publicPage.gallery_urls.map((url,index) => <img key={url} src={url} alt={"Trabalho " + (index+1) + " de " + publicPage.business_name} loading="lazy" style={{ width: "100%", aspectRatio: "4/3", objectFit: "cover", borderRadius: 10, border: "1px solid rgba(148,163,184,.22)" }} />)}</div></section>}
+      
       <section style={{ marginTop: "1.5rem" }}><h2>Anúncios publicados ({ads.length})</h2>{ads.length === 0 ? <p style={{ color: "#94A3B8" }}>Ainda não existem anúncios publicados por esta empresa ou profissional.</p> : <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(230px,1fr))", gap: 12 }}>{ads.map(ad => <article key={ad.id} style={{ ...panelStyle, padding: 0, overflow: "hidden" }}>{ad.image_url && <img src={ad.image_url} alt={ad.title} loading="lazy" style={{ width: "100%", height: 145, objectFit: "cover" }} />}<div style={{ padding: 12 }}><span style={{ color: "#93C5FD", fontSize: ".78rem" }}>{ad.category} · {ad.subcategory}</span><h3 style={{ margin: ".35rem 0" }}>{ad.title}</h3><p style={{ color: "#B5C3D8", fontSize: ".84rem" }}>{ad.municipality}, {ad.island}</p><strong style={{ color: "#5EEAD4" }}>{ad.price}</strong><p><a href={"/anuncio/" + encodeURIComponent(ad.id)} style={{ color: "#93C5FD" }}>Ver anúncio →</a></p></div></article>)}</div>}</section>
     </main>;
   }
