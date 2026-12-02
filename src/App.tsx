@@ -1101,6 +1101,7 @@ export default function App() {
                 { key: "home", label: "Início" },
                 { key: "publish", label: "Publicar Anúncio" },
                 { key: "requests", label: "Procuro & Ofereço" },
+                { key: "travel", label: "Encomendas & Rotas" },
                 ...(canAdmin ? [{ key: "admin", label: "Administração" }] : []),
               ].map((item) => {
                 const active = tab === item.key;
@@ -1111,7 +1112,9 @@ export default function App() {
                     className={item.key === "account" ? "account-nav-button" : undefined}
                     aria-current={active ? "page" : undefined}
                     onClick={() => {
-                      if (item.key === "myListings") {
+                      if (item.key === "travel") {
+                        window.location.href = "/encomendas-rotas";
+                      } else if (item.key === "myListings") {
                         setTab("account");
                         window.setTimeout(() => document.getElementById("my-listings")?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
                       } else {
