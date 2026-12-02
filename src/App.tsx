@@ -266,6 +266,7 @@ export default function App() {
   const [editFeedback, setEditFeedback] = useState("");
   const [mediaFiles, setMediaFiles] = useState<File[]>([]);
   const [mediaByListing, setMediaByListing] = useState<Record<string, { id: string; url: string; type: "image" | "video"; sort: number }[]>>({});
+  const [professionalPageSlugs, setProfessionalPageSlugs] = useState<Record<string, string>>({});
 
   useEffect(() => {
     let active = true;
@@ -346,6 +347,17 @@ export default function App() {
     loadAccountRole();
     return () => { active = false; };
   }, [authUser]);
+
+  useEffect(() => {
+    let active = true;
+    async function loadProfessionalPageLinks() {
+      const { data, error } = await supabase.from("professional_pages").select("owner_id, slug").eq("status", "active");
+      if (!active || error || !data) return;
+      setProfessionalPageSlugs(Object.fromEntries(data.map((page) => [String(page.owner_id), String(page.slug)])));
+    }
+    void loadProfessionalPageLinks();
+    return () => { active = false; };
+  }, []);
 
   const [marketplaceCategoryOptions, setMarketplaceCategoryOptions] = useState<{ category_name: string; subcategory_name: string | null }[]>([]);
 
@@ -1603,6 +1615,7 @@ export default function App() {
                     </div>
                     <ListingDescription description={ad.description} />
                     <button type="button" onClick={() => openListingDetails(ad)} style={{ ...secondaryBtnStyle, width: "100%", marginTop: "0.15rem", borderColor: "rgba(96,165,250,0.4)", color: "#BFDBFE" }}>Ver detalhes do anúncio <span aria-hidden="true">→</span></button>
+                    {professionalPageSlugs[ad.ownerAccountId] && <a href={"/profissional/" + professionalPageSlugs[ad.ownerAccountId]} style={{ color: "#93C5FD", fontSize: ".82rem", fontWeight: 750, textDecoration: "none" }}>Conhecer empresa / profissional →</a>}
                     {(mediaByListing[ad.id] || []).some((media) => media.type === "video") && (
                       <div style={{ display: "flex", gap: 6, overflowX: "auto" }}>
                         {(mediaByListing[ad.id] || []).filter((media) => media.type === "video").map((media) => (
