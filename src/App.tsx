@@ -15,6 +15,8 @@ const MonetizationPanel = React.lazy(() => import("./components/MonetizationPane
 const ListingPaymentsPanel = React.lazy(() => import("./components/ListingPaymentsPanel"));
 const FinancePanel = React.lazy(() => import("./components/FinancePanel"));
 const ListingReportsPanel = React.lazy(() => import("./components/ListingReportsPanel"));
+const ConectaEncomendasRotas = React.lazy(() => import("./components/ConectaEncomendasRotas"));
+
 
 import {
   type Listing,
@@ -265,8 +267,10 @@ export default function App() {
   useEffect(() => {
     let active = true;
     let receivedAuthEvent = false;
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      receivedAuthEvent = true;
+    const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
+      // INITIAL_SESSION is only the first snapshot; do not let an early empty
+      // snapshot suppress the persisted-session lookup below.
+      if (event !== "INITIAL_SESSION") receivedAuthEvent = true;
       if (!active) return;
       setAuthUser(session?.user ?? null);
       setAuthLoading(false);
@@ -1035,6 +1039,8 @@ export default function App() {
     if (auditError) console.error("Não foi possível gravar a auditoria da eliminação:", auditError.message);
   }
 
+  if (window.location.pathname === "/encomendas-rotas") return <React.Suspense fallback={<div style={{padding:40}}>A carregar…</div>}>{authLoading ? <div role="status" style={{padding:40,color:"#B5C3D8"}}>A verificar a sua sessão…</div> : <ConectaEncomendasRotas user={authUser} onAuthClick={() => { window.history.pushState({}, "", "/"); setTab("account"); }} />}</React.Suspense>;
+
   const previewCategory = useCustomCategory ? customCategory.trim() : pubCategory;
   const previewSubcategory = useCustomCategory || useCustomSubcategory ? customSubcategory.trim() : pubSubcategory;
   const previewTitle = title.trim() || "O título do seu anúncio aparecerá aqui";
@@ -1097,6 +1103,7 @@ export default function App() {
                 { key: "home", label: "Início" },
                 { key: "publish", label: "Publicar Anúncio" },
                 { key: "requests", label: "Procuro & Ofereço" },
+                { key: "travel", label: "Encomendas & Rotas" },
                 ...(canAdmin ? [{ key: "admin", label: "Administração" }] : []),
               ].map((item) => {
                 const active = tab === item.key;
@@ -1107,7 +1114,9 @@ export default function App() {
                     className={item.key === "account" ? "account-nav-button" : undefined}
                     aria-current={active ? "page" : undefined}
                     onClick={() => {
-                      if (item.key === "myListings") {
+                      if (item.key === "travel") {
+                        window.location.href = "/encomendas-rotas";
+                      } else if (item.key === "myListings") {
                         setTab("account");
                         window.setTimeout(() => document.getElementById("my-listings")?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
                       } else {
