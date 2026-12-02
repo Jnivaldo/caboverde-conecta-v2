@@ -49,7 +49,6 @@ export default function ConectaEncomendasRotas({ user, onAuthClick }: Props) {
 
   async function loadOffers() {
     setLoading(true);
-    const today = new Date().toISOString().slice(0, 10);
     const { data, error } = await supabase.from("travel_offers").select("id,owner_id,mode,origin,destination,travel_date,travel_time,arrival_date,arrival_time,display_name,phone,notes,status,created_at").in("status", ["open", "received"]).order("arrival_date", { ascending: true }).order("arrival_time", { ascending: true });
     if (error) setNotice("Não foi possível carregar as viagens neste momento. Tente novamente.");
     else setOffers((data ?? []) as TravelOffer[]);
@@ -106,6 +105,7 @@ export default function ConectaEncomendasRotas({ user, onAuthClick }: Props) {
   }
 
   const digits = (value: string) => value.replace(/[^0-9]/g, "");
+  const whatsappNumber = (value: string) => { const normalized = digits(value); if (normalized.startsWith("00238")) return normalized.slice(2); return normalized.startsWith("238") ? normalized : normalized.length === 7 ? `238${normalized}` : normalized; };
   const modeImage = (value: TravelMode) => travelModes.find(item => item.name === value)?.image;
 
   return <main style={{ minHeight: "100vh", background: "#0B1220", color: "#F8FAFC", fontFamily: "system-ui, -apple-system, sans-serif", padding: "clamp(16px,4vw,42px)" }}>
@@ -184,7 +184,7 @@ export default function ConectaEncomendasRotas({ user, onAuthClick }: Props) {
                 <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", margin: "0 0 12px" }}><strong style={{ fontSize: 18 }}>{o.origin}</strong><span style={{ color: "#60A5FA" }}>→</span><strong style={{ fontSize: 18 }}>{o.destination}</strong></div>
                 <div style={{ ...muted, fontSize: 13, lineHeight: 1.9 }}>Partida: {o.travel_date} · {o.travel_time.slice(0,5)}<br />Chegada prevista: {o.arrival_date} · {o.arrival_time.slice(0,5)}<br />{o.display_name}{o.notes && <><br />{o.notes}</>}</div>
                 {<div style={{ display: "flex", gap: 9, marginTop: 15, flexWrap: "wrap" }}>
-                  <a href={`https://wa.me/${(digits(o.phone).startsWith("238") ? digits(o.phone) : digits(o.phone).length === 7 ? `238${digits(o.phone)}` : digits(o.phone))}?text=${encodeURIComponent(`Olá, vi a sua viagem de ${o.origin} para ${o.destination} no CaboVerde Conecta. Gostaria de combinar consigo os detalhes de uma encomenda. Ainda tem disponibilidade?`)}`} target="_blank" rel="noreferrer" style={{ flex: 1, minWidth: 125, textAlign: "center", padding: 11, borderRadius: 9, background: "#16865B", color: "#fff", textDecoration: "none", fontWeight: 750, fontSize: 13 }}>WhatsApp</a>
+                  <a href={`https://wa.me/${whatsappNumber(o.phone)}?text=${encodeURIComponent(`Olá, vi a sua viagem de ${o.origin} para ${o.destination} no CaboVerde Conecta. Gostaria de combinar consigo os detalhes de uma encomenda. Ainda tem disponibilidade?`)}`} target="_blank" rel="noreferrer" style={{ flex: 1, minWidth: 125, textAlign: "center", padding: 11, borderRadius: 9, background: "#16865B", color: "#fff", textDecoration: "none", fontWeight: 750, fontSize: 13 }}>WhatsApp</a>
                   <a href={`tel:${o.phone}`} style={{ flex: 1, minWidth: 100, textAlign: "center", padding: 11, borderRadius: 9, background: "#243B5A", border: "1px solid rgba(181,195,216,.16)", color: "#fff", textDecoration: "none", fontWeight: 750, fontSize: 13 }}>Ligar</a>
                 </div>}
                 {user && o.owner_id === user.id && o.status === "open" && <div style={{ display: "flex", gap: 8, marginTop: 12 }}><button type="button" onClick={() => void closeOffer(o)} style={{ flex: 1, padding: 9, borderRadius: 8, background: "#243B5A", border: "1px solid rgba(181,195,216,.2)", color: "#fff", cursor: "pointer" }}>Encerrar oferta</button><button type="button" onClick={() => void deleteOffer(o)} style={{ padding: 9, borderRadius: 8, background: "#451A1A", border: "1px solid rgba(248,113,113,.25)", color: "#FECACA", cursor: "pointer" }}>Eliminar</button></div>}
