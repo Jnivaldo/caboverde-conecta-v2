@@ -7,7 +7,7 @@ type TravelOffer = {
 };
 const travelModes: { name: TravelMode; image: string; description: string }[] = [
   { name: "Avião", image: "https://media.aeroxplorer.com/large/e8W5qXS20tQQ2675WAAo.jpg", description: "Viagens aéreas" },
-  { name: "Barco", image: "https://static.expressodasilhas.cv/media/2025/03/1741601948030.normal.jpg", description: "Ligações marítimas" },
+  { name: "Barco", image: "https://www.brava.news/uploads/images/202302/image_870x580_63e55350aff12.jpg", description: "Ligações marítimas" },
   { name: "Carro", image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85", description: "Percursos por estrada" },
   { name: "Mota", image: "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=85", description: "Deslocações de mota" },
 ];
