@@ -6,9 +6,11 @@ alter table public.travel_offers
   add column if not exists arrival_time time;
 
 -- Preserve existing offers by initially using their previously recorded travel schedule.
+-- Legacy offers have no arrival estimate; preserve them with a conservative
+-- one-hour estimate after their recorded departure.
 update public.travel_offers
-set arrival_date = travel_date,
-    arrival_time = travel_time
+set arrival_date = (travel_date + travel_time + interval '1 hour')::date,
+    arrival_time = (travel_date + travel_time + interval '1 hour')::time
 where arrival_date is null or arrival_time is null;
 
 alter table public.travel_offers
