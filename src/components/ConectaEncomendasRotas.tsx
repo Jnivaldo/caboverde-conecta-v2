@@ -116,7 +116,10 @@ export default function ConectaEncomendasRotas({ user, onAuthClick }: Props) {
 
   return <main style={{ minHeight: "100vh", background: "#0B1220", color: "#F8FAFC", fontFamily: "system-ui, -apple-system, sans-serif", padding: "clamp(16px,4vw,42px)" }}>
     <div style={{ maxWidth: 1180, margin: "0 auto" }}>
-      <a href="/" style={{ color: "#93C5FD", textDecoration: "none", fontSize: 14, fontWeight: 650 }}>← Voltar à página principal</a>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+        <a href="/" style={{ color: "#93C5FD", textDecoration: "none", fontSize: 14, fontWeight: 650 }}>← Voltar à página principal</a>
+        <button type="button" onClick={onAuthClick} style={{ padding: "10px 16px", borderRadius: 10, border: "1px solid rgba(96,165,250,.5)", background: "#1D4ED8", color: "#fff", fontWeight: 800, cursor: "pointer" }}>{user ? "Minha conta" : "Entrar na minha conta"}</button>
+      </div>
       <header style={{ padding: "38px 0 28px" }}>
         <div style={{ color: "#60A5FA", fontSize: 12, fontWeight: 800, letterSpacing: "0.13em" }}>CONECTAR PERCURSOS E OPORTUNIDADES</div>
         <h1 style={{ margin: "12px 0 10px", color: "#F8FAFC", fontSize: "clamp(2rem,5vw,3.25rem)", lineHeight: 1.08, letterSpacing: "-.035em", fontWeight: 850 }}>Encomendas &amp; Rotas</h1>
