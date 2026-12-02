@@ -86,17 +86,6 @@ export default function ConectaEncomendasRotas({ user, onAuthClick }: Props) {
     await loadOffers();
   }
 
-  async function confirmReceived(offer: TravelOffer) {
-    if (!user) { setNotice("Entre na sua conta para confirmar que recebeu a encomenda."); onAuthClick(); return; }
-    if (offer.owner_id === user.id || offer.status !== "open") return;
-    if (!window.confirm("Confirma que recebeu a encomenda combinada com esta pessoa? Esta confirmação ficará associada à sua conta e registada com data e hora.")) return;
-    setBusy(true); setNotice("");
-    const { error } = await supabase.rpc("confirm_travel_offer_received", { p_offer_id: offer.id });
-    setBusy(false);
-    if (error) { setNotice(error.message.includes("já foi encerrada") ? "Esta oferta já não está disponível para confirmação." : "Não foi possível registar a confirmação. Verifique se a encomenda já foi confirmada."); return; }
-    setNotice("Receção confirmada. Obrigado por atualizar o estado da oferta.");
-    await loadOffers();
-  }
 
   async function closeOffer(offer: TravelOffer) {
     if (!user || offer.owner_id !== user.id || offer.status !== "open") return;
@@ -183,27 +172,23 @@ export default function ConectaEncomendasRotas({ user, onAuthClick }: Props) {
             <div style={{ display: "grid", gap: 13 }}>{filtered.map(o => <article key={o.id} style={{ ...panel, overflow: "hidden" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 13, padding: 14, borderBottom: "1px solid rgba(181,195,216,.13)" }}>
                 <img src={modeImage(o.mode)} alt="" style={{ width: 76, height: 58, objectFit: "cover", borderRadius: 9 }} />
-                <div style={{ flex: 1 }}><div style={{ color: "#93C5FD", fontWeight: 800, fontSize: 12, letterSpacing: ".06em" }}>VIAGEM DE {o.mode.toUpperCase()}</div><div style={{ color: o.status === "received" ? "#86EFAC" : "#BFDBFE", fontWeight: 750, fontSize: 12, marginTop: 5 }}>{o.status === "received" ? "ENCOMENDA RECEBIDA" : "DISPONÍVEL"}</div></div>
+                <div style={{ flex: 1 }}><div style={{ color: "#93C5FD", fontWeight: 800, fontSize: 12, letterSpacing: ".06em" }}>VIAGEM DE {o.mode.toUpperCase()}</div><div style={{ color: "#BFDBFE", fontWeight: 750, fontSize: 12, marginTop: 5 }}>ROTA PUBLICADA</div></div>
               </div>
               <div style={{ padding: 17 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", margin: "0 0 12px" }}><strong style={{ fontSize: 18 }}>{o.origin}</strong><span style={{ color: "#60A5FA" }}>→</span><strong style={{ fontSize: 18 }}>{o.destination}</strong></div>
                 <div style={{ ...muted, fontSize: 13, lineHeight: 1.9 }}>{o.travel_date} · {o.travel_time.slice(0,5)}<br />{o.display_name}{o.notes && <><br />{o.notes}</>}</div>
-                {o.status === "open" && <div style={{ display: "flex", gap: 9, marginTop: 15, flexWrap: "wrap" }}>
+                {<div style={{ display: "flex", gap: 9, marginTop: 15, flexWrap: "wrap" }}>
                   <a href={`https://wa.me/${digits(o.phone)}`} target="_blank" rel="noreferrer" style={{ flex: 1, minWidth: 125, textAlign: "center", padding: 11, borderRadius: 9, background: "#16865B", color: "#fff", textDecoration: "none", fontWeight: 750, fontSize: 13 }}>WhatsApp</a>
                   <a href={`tel:${o.phone}`} style={{ flex: 1, minWidth: 100, textAlign: "center", padding: 11, borderRadius: 9, background: "#243B5A", border: "1px solid rgba(181,195,216,.16)", color: "#fff", textDecoration: "none", fontWeight: 750, fontSize: 13 }}>Ligar</a>
                 </div>}
-                {o.status === "open" && user && o.owner_id !== user.id && <button type="button" disabled={busy} onClick={() => void confirmReceived(o)} style={{ width: "100%", marginTop: 10, padding: 11, borderRadius: 9, background: "#14532D", border: "1px solid rgba(134,239,172,.4)", color: "#DCFCE7", fontWeight: 800, cursor: busy ? "wait" : "pointer" }}>Confirmar que recebi a encomenda</button>}
-                {o.status === "open" && !user && <button type="button" onClick={onAuthClick} style={{ width: "100%", marginTop: 10, padding: 11, borderRadius: 9, background: "#243B5A", border: "1px solid rgba(181,195,216,.2)", color: "#fff", fontWeight: 750, cursor: "pointer" }}>Entrar para confirmar receção</button>}
                 {user && o.owner_id === user.id && o.status === "open" && <div style={{ display: "flex", gap: 8, marginTop: 12 }}><button type="button" onClick={() => void closeOffer(o)} style={{ flex: 1, padding: 9, borderRadius: 8, background: "#243B5A", border: "1px solid rgba(181,195,216,.2)", color: "#fff", cursor: "pointer" }}>Encerrar oferta</button><button type="button" onClick={() => void deleteOffer(o)} style={{ padding: 9, borderRadius: 8, background: "#451A1A", border: "1px solid rgba(248,113,113,.25)", color: "#FECACA", cursor: "pointer" }}>Eliminar</button></div>}
-                {o.status === "received" && <p style={{ color: "#86EFAC", fontSize: 12, margin: "12px 0 0" }}>A receção foi confirmada por um utilizador com sessão iniciada. O CaboVerde Conecta não verifica fisicamente a entrega.</p>}
               </div>
             </article>)}</div>}
           {notice && <p role="status" style={{ color: "#BFDBFE", fontSize: 13, lineHeight: 1.55 }}>{notice}</p>}
         </div>
       </section>
       <footer style={{ marginTop: 32, paddingTop: 18, borderTop: "1px solid rgba(181,195,216,.16)", color: "#94A3B8", fontSize: 12, lineHeight: 1.7 }}>
-        CaboVerde Conecta é apenas uma plataforma de divulgação e contacto. Os utilizadores devem confirmar as regras de bagagem e transporte junto da companhia aérea, marítima ou do operador responsável. Para viagens de carro ou mota, o percurso pode ser local ou inter-ilhas, conforme a ligação disponível. Qualquer acordo é feito diretamente entre as pessoas envolvidas.
-        <div style={{ marginTop: 8, color: "#64748B" }}>As ofertas publicadas ficam associadas à conta do autor. A confirmação de receção é uma declaração do utilizador autenticado, não uma verificação feita pela plataforma.</div>
+        CaboVerde Conecta é apenas uma plataforma de divulgação e contacto. Os utilizadores devem confirmar as regras de bagagem e transporte junto da companhia aérea, marítima ou do operador responsável. Para viagens de carro ou mota, o percurso pode ser local ou inter-ilhas, conforme a ligação disponível. Qualquer acordo, incluindo a confirmação da entrega, é feito diretamente entre as pessoas envolvidas, fora da plataforma.
       </footer>
     </div>
   </main>;
