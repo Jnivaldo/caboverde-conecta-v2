@@ -10,6 +10,7 @@ const UnifiedProcurementSearch = React.lazy(() => import("./components/UnifiedPr
 const ProcuroHomeHighlights = React.lazy(() => import("./components/ProcuroHomeHighlights"));
 const HomeSearchSpotlight = React.lazy(() => import("./components/HomeSearchSpotlight"));
 const IslandShowcase = React.lazy(() => import("./components/IslandShowcase"));
+const OpportunityShowcase = React.lazy(() => import("./components/OpportunityShowcase"));
 const ProcuroAdminPanel = React.lazy(() => import("./components/ProcuroAdminPanel"));
 const NotificationCenter = React.lazy(() => import("./components/NotificationCenter"));
 const MonetizationPanel = React.lazy(() => import("./components/MonetizationPanel"));
@@ -1280,6 +1281,22 @@ export default function App() {
                 }}
                 onSelectMunicipality={(nextMunicipality) => {
                   setMunicipality(nextMunicipality);
+                  document.getElementById("public-listings-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}
+              />
+            </React.Suspense>
+
+            <React.Suspense fallback={<div style={{ minHeight: 180 }} />}>
+              <OpportunityShowcase
+                listings={listings}
+                onSelectOpportunity={(nextSubcategory) => {
+                  setCategory("Oportunidades");
+                  setSubcategory(nextSubcategory);
+                  setQuery("");
+                  setIsland("");
+                  setMunicipality("");
+                  setMinPrice("");
+                  setMaxPrice("");
                   document.getElementById("public-listings-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
                 }}
               />
