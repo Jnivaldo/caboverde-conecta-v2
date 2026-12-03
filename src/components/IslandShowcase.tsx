@@ -301,6 +301,16 @@ export default function IslandShowcase({
         .island-municipalities-label{color:#91A4BD;font-size:.68rem;font-weight:700}
         .island-municipality{padding:.32rem .58rem;border:1px solid rgba(181,195,216,.18);border-radius:999px;background:#17243A;color:#DCE8F5;font-size:.68rem;cursor:pointer}
         .island-municipality[aria-pressed=true]{border-color:#6EE7B7;color:#A7F3D0}
+        .island-read-more{display:inline-flex;align-items:center;gap:.4rem;align-self:flex-start;margin-top:.8rem;padding:.65rem 1rem;border:1px solid #6EE7B7;border-radius:9px;background:#0F766E;color:#fff;font-size:.76rem;font-weight:900;letter-spacing:.07em;cursor:pointer;box-shadow:0 4px 14px rgba(16,185,129,.18)}
+        .island-read-more:hover{background:#0D9488;transform:translateY(-1px)}
+        .island-modal-backdrop{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(2,6,18,.82);backdrop-filter:blur(7px)}
+        .island-modal{position:relative;width:min(760px,100%);max-height:88vh;overflow-y:auto;padding:clamp(1.1rem,3vw,2rem);border:1px solid rgba(110,231,183,.38);border-radius:18px;background:linear-gradient(150deg,#10182A,#172B43 68%,#12323A);box-shadow:0 24px 80px rgba(0,0,0,.55);color:#EAF2FC}
+        .island-modal-close{position:sticky;top:0;float:right;width:40px;height:40px;margin:-.35rem -.35rem .2rem .8rem;border:1px solid rgba(181,195,216,.3);border-radius:10px;background:#22344B;color:#fff;font-size:1.35rem;cursor:pointer}
+        .island-modal-kicker{color:#6EE7B7;font-size:.7rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
+        .island-modal h3{margin:.45rem 0 1rem;color:#F8FAFC;font-size:clamp(1.25rem,3vw,1.8rem);line-height:1.2}
+        .island-modal p{margin:0 0 .9rem;color:#D0DCEC;font-size:.92rem;line-height:1.75}
+        .island-modal-fact{margin-top:1.1rem;padding:.8rem 1rem;border-left:3px solid #34D399;border-radius:0 9px 9px 0;background:rgba(16,185,129,.1);color:#E5F5EF;font-size:.84rem;line-height:1.55}
+        @media(max-width:700px){.island-modal-backdrop{padding:.55rem;align-items:flex-end}.island-modal{max-height:91vh;border-radius:16px 16px 10px 10px}.island-modal p{font-size:.87rem;line-height:1.68}}
         @media(max-width:700px){.island-card{grid-template-columns:1fr;gap:.55rem;padding:.45rem}.island-image,.island-image img{min-height:190px;max-height:220px}.island-story{padding:.5rem .35rem}.island-story h3{font-size:1.15rem}.island-footer{align-items:flex-start;flex-direction:column}.island-listings-cta{width:100%}}
         @media(prefers-reduced-motion:reduce){.island-tab,.island-arrow{transition:none}}
       `}</style>
@@ -339,6 +349,7 @@ export default function IslandShowcase({
           <span className="island-story-category">{currentSlide.category}</span>
           <h3>{currentSlide.title}</h3>
           <p>{currentSlide.story}</p>
+          <button type="button" className="island-read-more" onClick={() => setShowMore(true)}>LER MAIS <span aria-hidden="true">↗</span></button>
           <div className="island-fact"><strong>Sabia que?</strong> {currentSlide.fact}</div>
           <div className="island-footer">
             <button type="button" className="island-listings-cta" onClick={() => showListings(guideIsland)}>Ver anúncios em {guideIsland} →</button>
