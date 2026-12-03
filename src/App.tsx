@@ -556,10 +556,16 @@ export default function App() {
     };
     const min = minPrice.trim() ? parsePrice(minPrice) : null;
     const max = maxPrice.trim() ? parsePrice(maxPrice) : null;
+    const normalizeListingText = (value: string) =>
+      value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").trim().toLocaleLowerCase("pt-PT");
+    const isOpportunityCategory = (value: string) => {
+      const normalized = normalizeListingText(value);
+      return normalized.includes("oportun") || normalized === "emprego";
+    };
     const filtered = listings.filter((ad) => {
-      if (ad.listingStatus !== "published") return false;
-      if (category && ad.category !== category) return false;
-      if (subcategory && ad.subcategory !== subcategory) return false;
+      if (normalizeListingText(ad.listingStatus) !== "published") return false;
+      if (category === "Oportunidades" ? !isOpportunityCategory(ad.category) : category && ad.category !== category) return false;
+      if (subcategory && normalizeListingText(ad.subcategory) !== normalizeListingText(subcategory)) return false;
       if (island && ad.island !== island) return false;
       if (municipality && ad.municipality !== municipality) return false;
       if (query.trim()) {

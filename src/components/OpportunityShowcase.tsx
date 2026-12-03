@@ -50,13 +50,31 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
     return () => { active = false; };
   }, []);
 
+  const normalizeOpportunityText = (value: string) =>
+    value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").trim().toLocaleLowerCase("pt-PT");
+
+  const isOpportunityCategory = (value: string) => {
+    const normalized = normalizeOpportunityText(value);
+    return normalized.includes("oportun") || normalized === "emprego";
+  };
+
   const published = useMemo(
-    () => listings.filter((item) => item.listingStatus === "published" && item.category === "Oportunidades"),
+    () => listings.filter((item) =>
+      normalizeOpportunityText(item.listingStatus) === "published" && isOpportunityCategory(item.category)
+    ),
     [listings]
   );
 
-  const countFor = (subcategory: string) =>
-    published.filter((item) => item.subcategory === subcategory).length;
+  const countFor = (subcategory: string) => {
+    const listingCount = published.filter((item) => normalizeOpportunityText(item.subcategory) === normalizeOpportunityText(subcategory)).length;
+    // Procuro & Ofereço stores active job requests separately from ordinary listings.
+    // These two records have no subcategory column, so count them under job offers,
+    // the category their titles/descriptions represent, without fabricating other types.
+    const requestCount = normalizeOpportunityText(subcategory) === normalizeOpportunityText("Ofertas de trabalho")
+      ? procurementOpportunities.length
+      : 0;
+    return listingCount + requestCount;
+  };
 
   return (
     <section className="opportunity-showcase" aria-labelledby="opportunity-showcase-title">
@@ -140,7 +158,13 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
               key={item.subcategory}
               type="button"
               className="opportunity-showcase-card"
-              onClick={() => onSelectOpportunity(item.subcategory)}
+              onClick={() => {
+                if (normalizeOpportunityText(item.subcategory) === normalizeOpportunityText("Ofertas de trabalho") && procurementOpportunities.length > 0) {
+                  document.getElementById("opportunity-procurement-list")?.scrollIntoView({ behavior: "smooth", block: "center" });
+                  return;
+                }
+                onSelectOpportunity(item.subcategory);
+              }}
               aria-label={item.label + ": " + count + (count === 1 ? " anúncio publicado" : " anúncios publicados")}
             >
               <span className="opportunity-showcase-icon" aria-hidden="true">{item.icon}</span>
@@ -155,9 +179,36 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
       </div>
 
       {procurementOpportunities.length > 0 && (
-        <div style={{ marginTop: "1rem", paddingTop: "1rem", borderTop: "1px solid rgba(181,195,216,.18)" }}>
+        <div id="opportunity-procurement-list" style={{ marginTop: "1rem", paddingTop: "1rem", borderTop: "1px solid rgba(181,195,216,.18)" }}>
+          <style>{`
+            @keyframes opportunity-alert-pulse {
+              0%, 100% { opacity: 1; box-shadow: 0 0 0 1px rgba(245, 190, 35, .22), 0 0 9px 2px rgba(245, 190, 35, .34); filter: brightness(1.03); }
+              50% { opacity: .97; box-shadow: 0 0 0 2px rgba(245, 190, 35, .16), 0 0 13px 3px rgba(245, 190, 35, .44); filter: brightness(1.1); }
+            }
+            .opportunity-alert-badge {
+              display: inline-flex; align-items: center; gap: .35rem;
+              padding: .28rem .58rem; border-radius: 999px;
+              border: 1px solid #E8B936;
+              background: linear-gradient(135deg,#F9E28A 0%,#F2C94C 55%,#E8B936 100%);
+              color: #382A08; font-size: .68rem; font-weight: 900;
+              letter-spacing: .1em; line-height: 1;
+              animation: opportunity-alert-pulse 2.4s ease-in-out infinite;
+            }
+            .opportunity-alert-dot {
+              width: 6px; height: 6px; border-radius: 50%;
+              background: #805B12;
+            }
+            @media (prefers-reduced-motion: reduce) {
+              .opportunity-alert-badge { animation: none; }
+            }
+          `}</style>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".6rem", flexWrap: "wrap", marginBottom: ".65rem" }}>
-            <strong style={{ color: "#F8FAFC", fontSize: ".9rem" }}>Vagas e pedidos publicados em Procuro &amp; Ofereço</strong>
+            <div style={{ display: "flex", alignItems: "center", gap: ".6rem", flexWrap: "wrap" }}>
+              <strong style={{ color: "#F8FAFC", fontSize: ".9rem" }}>Vagas e pedidos publicados em Procuro &amp; Ofereço</strong>
+              <span className="opportunity-alert-badge" role="status" aria-label="Alerta: existem oportunidades ativas">
+                <span className="opportunity-alert-dot" aria-hidden="true" /> ALERTA
+              </span>
+            </div>
             <span style={{ color: "#6EE7B7", fontSize: ".72rem", fontWeight: 800 }}>{procurementOpportunities.length} {procurementOpportunities.length === 1 ? "oportunidade ativa" : "oportunidades ativas"}</span>
           </div>
           <div style={{ display: "grid", gap: ".55rem" }}>
