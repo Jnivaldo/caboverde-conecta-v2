@@ -19,6 +19,7 @@ const FinancePanel = React.lazy(() => import("./components/FinancePanel"));
 const ListingReportsPanel = React.lazy(() => import("./components/ListingReportsPanel"));
 const ProfessionalPagesPanel = React.lazy(() => import("./components/ProfessionalPagesPanel"));
 const ProfessionalDirectoryShowcase = React.lazy(() => import("./components/ProfessionalDirectoryShowcase"));
+const ProfessionalAdminPanel = React.lazy(() => import("./components/ProfessionalAdminPanel"));
 const ConectaEncomendasRotas = React.lazy(() => import("./components/ConectaEncomendasRotas"));
 
 
@@ -877,12 +878,13 @@ export default function App() {
   async function saveListingEdit(e: React.FormEvent, item: Listing) {
     e.preventDefault();
     if (!editDraft || !authUser) return;
-    if (item.ownerAccountId !== authUser.id) {
-      setEditFeedback("Não foi possível confirmar a propriedade deste anúncio.");
+    const isOwner = item.ownerAccountId === authUser.id;
+    if (!isOwner && !canAdmin) {
+      setEditFeedback("Não foi possível confirmar a propriedade deste anúncio ou as permissões administrativas.");
       return;
     }
-    if (item.listingStatus === "rejected") {
-      setEditFeedback("Anúncios rejeitados não podem ser editados.");
+    if (item.listingStatus === "rejected" && !canAdmin) {
+      setEditFeedback("Anúncios rejeitados não podem ser editados pelo anunciante.");
       return;
     }
     const result = validateListingEdit(editDraft);
@@ -890,7 +892,7 @@ export default function App() {
       setEditFeedback(result.errors.join(" "));
       return;
     }
-    const { error } = await supabase.from("listings").update({
+    let updateQuery = supabase.from("listings").update({
       title: result.value.title,
       category: result.value.category,
       subcategory: result.value.subcategory,
@@ -901,14 +903,23 @@ export default function App() {
       whatsapp: result.value.whatsapp,
       phone: result.value.phone,
       image_url: result.value.image,
-    }).eq("id", item.id).eq("owner_id", authUser.id);
-    if (error) {
-      setEditFeedback("Não foi possível guardar as alterações: " + error.message);
+    }).eq("id", item.id);
+    if (!canAdmin) updateQuery = updateQuery.eq("owner_id", authUser.id);
+    const { data: updatedRow, error } = await updateQuery.select("id").maybeSingle();
+    if (error || !updatedRow) {
+      setEditFeedback("Não foi possível guardar as alterações: " + (error?.message || "o servidor não autorizou a alteração ou o anúncio já não existe."));
       return;
     }
     setListings((prev) => prev.map((current) =>
       current.id === item.id ? applyListingEdit(current, result.value) : current
     ));
+    if (canAdmin && !isOwner) {
+      const { error: auditError } = await supabase.from("audit_logs").insert({
+        actor_id: authUser.id, listing_id: item.id, action: "listing_admin_edited",
+        details: { title: result.value.title, owner_id: item.ownerAccountId },
+      });
+      if (auditError) console.error("Não foi possível registar a auditoria da edição administrativa:", auditError.message);
+    }
     addAudit(`Anúncio ${item.id} atualizado no servidor; estados de pagamento e publicação preservados.`);
     setEditingListingId(null);
     setEditDraft(null);
@@ -2136,6 +2147,7 @@ export default function App() {
               });
             }} /></React.Suspense>
             <React.Suspense fallback={<div style={{ minHeight: 40 }} />}><ListingReportsPanel canAdmin={canAdmin} /></React.Suspense>
+            <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><ProfessionalAdminPanel canAdmin={canAdmin} userId={authUser?.id ?? null} /></React.Suspense>
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><ProcuroAdminPanel canAdmin={canAdmin} /></React.Suspense>
             <span style={eyebrowStyle("#EC4899")}>GOVERNANÇA E MODERAÇÃO</span>
             <h1 style={{ margin: "0.25rem 0 0.4rem", fontSize: "1.65rem" }}>
@@ -2223,12 +2235,69 @@ export default function App() {
                     </button>
                     <button
                       type="button"
+                      onClick={() => editingListingId === item.id ? (setEditingListingId(null), setEditDraft(null), setEditFeedback("")) : beginListingEdit(item)}
+                      style={actionBtnStyle("#1D4ED8")}
+                    >
+                      {editingListingId === item.id ? "Cancelar edição" : "Editar anúncio"}
+                    </button>
+                    <button
+                      type="button"
                       onClick={() => void deleteListingAsAdmin(item)}
                       style={actionBtnStyle("#991B1B")}
                     >
-                      Autorizar eliminação
+                      Eliminar anúncio
                     </button>
                   </div>
+                  {editingListingId === item.id && editDraft && (
+                    <form onSubmit={(event) => void saveListingEdit(event, item)} style={{ display: "grid", gap: ".65rem", marginTop: ".8rem", paddingTop: ".8rem", borderTop: "1px solid rgba(181,195,216,.18)" }}>
+                      <strong style={{ color: "#BFDBFE" }}>Editar anúncio — gestão administrativa</strong>
+                      <label style={{ display: "grid", gap: 4, color: "#CBD5E1", fontSize: ".82rem" }}>Título
+                        <input required maxLength={100} value={editDraft.title} onChange={(event) => setEditDraft({ ...editDraft, title: event.target.value })} style={inputStyle} />
+                      </label>
+                      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(160px,1fr))", gap: ".6rem" }}>
+                        <label style={{ display: "grid", gap: 4, color: "#CBD5E1", fontSize: ".82rem" }}>Categoria
+                          <select value={editDraft.category} onChange={(event) => setEditDraft({ ...editDraft, category: event.target.value, subcategory: getCategorySubcategories(event.target.value)[0] || "" })} style={inputStyle}>
+                            {Array.from(new Set([...availableCategories, editDraft.category])).map((value) => <option key={value} value={value}>{value}</option>)}
+                          </select>
+                        </label>
+                        <label style={{ display: "grid", gap: 4, color: "#CBD5E1", fontSize: ".82rem" }}>Subcategoria
+                          <select value={editDraft.subcategory} onChange={(event) => setEditDraft({ ...editDraft, subcategory: event.target.value })} style={inputStyle}>
+                            {Array.from(new Set([...getCategorySubcategories(editDraft.category), editDraft.subcategory].filter(Boolean))).map((value) => <option key={value} value={value}>{value}</option>)}
+                          </select>
+                        </label>
+                        <label style={{ display: "grid", gap: 4, color: "#CBD5E1", fontSize: ".82rem" }}>Ilha
+                          <select value={editDraft.island} onChange={(event) => setEditDraft({ ...editDraft, island: event.target.value, municipality: LOCATIONS[event.target.value]?.[0] || "" })} style={inputStyle}>
+                            {Object.keys(LOCATIONS).map((value) => <option key={value} value={value}>{value}</option>)}
+                          </select>
+                        </label>
+                        <label style={{ display: "grid", gap: 4, color: "#CBD5E1", fontSize: ".82rem" }}>Concelho / localidade
+                          <select value={editDraft.municipality} onChange={(event) => setEditDraft({ ...editDraft, municipality: event.target.value })} style={inputStyle}>
+                            {(LOCATIONS[editDraft.island] || []).map((value) => <option key={value} value={value}>{value}</option>)}
+                          </select>
+                        </label>
+                        <label style={{ display: "grid", gap: 4, color: "#CBD5E1", fontSize: ".82rem" }}>Preço / valor
+                          <input maxLength={60} value={editDraft.price} onChange={(event) => setEditDraft({ ...editDraft, price: event.target.value })} style={inputStyle} />
+                        </label>
+                        <label style={{ display: "grid", gap: 4, color: "#CBD5E1", fontSize: ".82rem" }}>WhatsApp
+                          <input value={editDraft.whatsapp} onChange={(event) => setEditDraft({ ...editDraft, whatsapp: event.target.value })} style={inputStyle} />
+                        </label>
+                        <label style={{ display: "grid", gap: 4, color: "#CBD5E1", fontSize: ".82rem" }}>Telefone
+                          <input value={editDraft.phone} onChange={(event) => setEditDraft({ ...editDraft, phone: event.target.value })} style={inputStyle} />
+                        </label>
+                        <label style={{ display: "grid", gap: 4, color: "#CBD5E1", fontSize: ".82rem" }}>Imagem (URL HTTPS)
+                          <input type="url" value={editDraft.image} onChange={(event) => setEditDraft({ ...editDraft, image: event.target.value })} style={inputStyle} />
+                        </label>
+                      </div>
+                      <label style={{ display: "grid", gap: 4, color: "#CBD5E1", fontSize: ".82rem" }}>Descrição
+                        <textarea rows={4} maxLength={3000} value={editDraft.description} onChange={(event) => setEditDraft({ ...editDraft, description: event.target.value })} style={{ ...inputStyle, resize: "vertical" }} />
+                      </label>
+                      {editFeedback && <div role="status" style={feedbackBoxStyle}>{editFeedback}</div>}
+                      <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap" }}>
+                        <button type="submit" style={actionBtnStyle("#15803D")}>Guardar alterações</button>
+                        <button type="button" onClick={() => { setEditingListingId(null); setEditDraft(null); setEditFeedback(""); }} style={secondaryBtnStyle}>Cancelar</button>
+                      </div>
+                    </form>
+                  )}
                 </div>
               ))}
             </div>

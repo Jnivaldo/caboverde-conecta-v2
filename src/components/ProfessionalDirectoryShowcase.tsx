@@ -23,6 +23,7 @@ export default function ProfessionalDirectoryShowcase() {
         .from("professional_pages")
         .select("id,business_name,slug,description,island,municipality,services,gallery_urls")
         .eq("status", "active")
+        .eq("is_featured", true)
         .order("updated_at", { ascending: false })
         .limit(6);
       if (!active) return;
@@ -47,8 +48,8 @@ export default function ProfessionalDirectoryShowcase() {
       {loading ? <p role="status" style={{ color: "#B5C3D8" }}>A carregar empresas e profissionais…</p> :
         pages.length === 0 ? (
           <div style={{ border: "1px dashed rgba(148,163,184,.34)", borderRadius: 13, padding: "1.1rem", background: "rgba(7,11,24,.22)" }}>
-            <strong style={{ color: "#F8FAFC" }}>A montra está pronta para receber os primeiros profissionais.</strong>
-            <p style={{ color: "#B5C3D8", margin: ".4rem 0 .8rem", fontSize: ".88rem" }}>Crie uma página profissional para apresentar a sua atividade, fotografias, serviços e contacto.</p>
+            <strong style={{ color: "#F8FAFC" }}>Estamos a preparar a seleção das empresas e profissionais em destaque.</strong>
+            <p style={{ color: "#B5C3D8", margin: ".4rem 0 .8rem", fontSize: ".88rem" }}>Em breve, esta montra apresentará os perfis selecionados pela administração do CaboVerde Conecta.</p>
             <a href="/profissional" style={{ display: "inline-flex", padding: ".65rem .9rem", borderRadius: 9, background: "#2563EB", color: "white", fontWeight: 800, textDecoration: "none" }}>Criar a minha página</a>
           </div>
         ) : (
