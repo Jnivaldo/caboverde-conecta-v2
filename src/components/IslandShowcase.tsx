@@ -103,7 +103,7 @@ const islandGuides: Record<string, IslandGuide> = {
     intro: "Descubra a paisagem montanhosa, a cultura local e as pequenas comunidades desta ilha.",
     slides: [{ title: "Monte Gordo e a paisagem de São Nicolau", category: "Natureza e património", story: "São Nicolau combina montanhas, vales, pequenas povoações e uma vida cultural ligada às tradições do arquipélago.", fact: "Ribeira Brava e Tarrafal de São Nicolau são dois dos principais centros da ilha." }],
   },
-  Boa Vista: {
+  "Boa Vista": {
     subtitle: "Dunas, praias extensas e horizontes abertos",
     intro: "Uma ilha de praias amplas, paisagens desérticas e comunidades com forte ligação ao mar.",
     slides: [{ title: "Deserto de Viana e praias sem fim", category: "Natureza e paisagem", story: "A Boa Vista distingue-se pelas dunas, praias extensas e águas transparentes. Sal Rei é o centro urbano e ponto de partida para explorar a ilha.", fact: "O naufrágio do Cabo Santa Maria tornou-se um dos lugares mais conhecidos da costa." }],
