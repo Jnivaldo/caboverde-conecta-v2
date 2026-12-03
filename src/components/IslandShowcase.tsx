@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 type ShowcaseListing = {
   island: string;
@@ -156,6 +156,13 @@ export default function IslandShowcase({
   const initialIsland = locations.Santiago ? "Santiago" : Object.keys(locations)[0] ?? "Santiago";
   const [guideIsland, setGuideIsland] = useState(initialIsland);
   const [slideIndex, setSlideIndex] = useState(0);
+  const [showMore, setShowMore] = useState(false);
+  useEffect(() => {
+    if (!showMore) return;
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setShowMore(false); };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [showMore]);
   const published = useMemo(
     () => listings.filter((listing) => listing.listingStatus === "published"),
     [listings]
@@ -164,6 +171,86 @@ export default function IslandShowcase({
   const guide = islandGuides[guideIsland] ?? islandGuides.Santiago;
   const slides = guide.slides;
   const currentSlide = slides[Math.min(slideIndex, slides.length - 1)];
+  const extendedStories: Record<string, string[]> = {
+    "Cidade Velha — onde a história ganhou raízes": [
+      "Cidade Velha, anteriormente conhecida como Ribeira Grande, ocupa um lugar central na história de Cabo Verde e das ligações atlânticas. Foi um dos primeiros núcleos urbanos portugueses estabelecidos nos trópicos e tornou-se um ponto importante das rotas marítimas entre a Europa, África e as Américas.",
+      "Ao caminhar pela localidade, é possível reconhecer diferentes capítulos dessa história: o Pelourinho, a Rua Banana, as ruínas da Sé Catedral e a Fortaleza Real de São Filipe. Estes lugares ajudam a compreender tanto a organização da antiga cidade como as relações comerciais, religiosas e humanas que marcaram aquele período.",
+      "A visita ganha outra dimensão quando se observa a paisagem entre o mar e as encostas. A conservação do património e a memória das pessoas que viveram esta história são parte essencial da experiência. Cidade Velha foi inscrita na Lista do Património Mundial da UNESCO em 2009.",
+      "Sugestão para a visita: reserve tempo para percorrer o centro histórico a pé, conhecer os monumentos com um guia local e apreciar a ligação entre a cidade, o vale e o mar."
+    ],
+    "Plateau — o coração da capital": [
+      "O Plateau é o núcleo histórico da cidade da Praia e um dos lugares onde melhor se sente o ritmo da capital cabo-verdiana. Situado numa elevação junto à baía, cresceu como centro administrativo, comercial e cívico, reunindo edifícios públicos, igrejas, praças, lojas e espaços de encontro.",
+      "A Praça Alexandre Albuquerque é uma referência do centro, com árvores, edifícios históricos e movimento quotidiano. Nas ruas próximas encontram-se mercados, cafés, serviços, instituições culturais e fachadas que contam a evolução urbana da Praia.",
+      "O Plateau não é apenas um conjunto de edifícios antigos: é um bairro vivo, onde a rotina dos moradores, o comércio e a cultura se cruzam. É um bom ponto de partida para conhecer a capital, observar a arquitetura e descobrir sabores da ilha.",
+      "Sugestão para a visita: explore o bairro a pé, pare numa esplanada, visite o mercado e confirme os horários dos espaços culturais que desejar conhecer."
+    ],
+    "Tarrafal — mar tranquilo e baía de areia clara": [
+      "No extremo norte de Santiago, a baía do Tarrafal é conhecida pela areia clara, pelas águas de tons azuis e pela paisagem de montanhas que acompanha a costa. A praia é um dos lugares mais reconhecidos da ilha e um espaço importante de lazer para residentes e visitantes.",
+      "A vila tem uma forte ligação ao mar. A pesca, o pequeno comércio, os restaurantes e a vida junto à marginal fazem parte da identidade local. Para além da praia, o concelho oferece paisagens rurais, comunidades e caminhos que permitem conhecer outra dimensão de Santiago.",
+      "O Tarrafal guarda também um capítulo marcante da história contemporânea de Cabo Verde: o antigo Campo de Concentração do Tarrafal, hoje espaço de memória, recorda a repressão política durante o período colonial e merece uma visita respeitosa e informada.",
+      "Sugestão para a visita: combine um momento de descanso na baía com uma descoberta da vila e, se tiver disponibilidade, uma visita ao Museu da Resistência para conhecer a história do antigo campo."
+    ],
+    "Serra da Malagueta — montanhas e trilhos de Santiago": [
+      "A Serra da Malagueta, no norte de Santiago, apresenta uma paisagem muito diferente da costa: cristas montanhosas, vales profundos, encostas cultivadas e vistas amplas sobre o interior da ilha. A altitude e a exposição aos ventos criam condições naturais que favorecem uma vegetação própria e uma biodiversidade importante.",
+      "O Parque Natural da Serra da Malagueta protege habitats e espécies de interesse, incluindo plantas endémicas. A região é também território de comunidades rurais, cuja relação com a agricultura, os caminhos e os recursos naturais faz parte da paisagem cultural.",
+      "Os trilhos permitem observar a variedade do relevo de Santiago e, em dias de boa visibilidade, alcançar panoramas impressionantes. As condições podem mudar com o tempo e a neblina, por isso convém preparar a caminhada e respeitar as orientações locais.",
+      "Sugestão para a visita: escolha um percurso adequado à sua condição física, leve água e calçado apropriado e, para trilhos menos conhecidos, considere o acompanhamento de um guia local."
+    ],
+    "Cachupa — sabores que contam histórias": [
+      "A cachupa é um dos pratos mais emblemáticos de Cabo Verde e está profundamente ligada à vida familiar e à identidade gastronómica do arquipélago. A sua base tradicional inclui milho e feijão, preparados lentamente, a que se podem juntar diferentes legumes e ingredientes conforme a região, a época e os costumes de cada casa.",
+      "Não existe uma única versão. A cachupa rica pode incluir carnes e enchidos; outras preparações são mais simples e podem levar peixe ou outros acompanhamentos. No dia seguinte, é comum aproveitar a cachupa refogando-a, numa preparação conhecida como cachupa guisada ou refogada, com variações locais.",
+      "Mais do que uma receita, é uma comida de partilha: reúne famílias, atravessa gerações e mostra como ingredientes locais são transformados num prato nutritivo e cheio de significado.",
+      "Sugestão para a visita: experimente a versão preparada por cozinheiros locais e pergunte quais são os ingredientes e os costumes da região — cada mesa pode revelar uma história diferente."
+    ],
+    "Santa Maria — a vida junto ao mar": [
+      "Santa Maria, no sul da ilha do Sal, desenvolveu-se junto a uma extensa praia e a uma baía de águas claras. A localidade tem uma história ligada à exploração e ao comércio do sal, atividade que marcou a economia da ilha e deixou a sua marca no nome e na memória do lugar.",
+      "Hoje, a praia, o pontão dos pescadores e as ruas centrais formam o coração da localidade. De manhã, o pontão revela a ligação diária ao mar; ao longo do dia, restaurantes, pequenos negócios e atividades náuticas dão movimento à vila.",
+      "A ilha do Sal também oferece paisagens muito distintas, desde as salinas de Pedra de Lume, instaladas numa antiga cratera vulcânica, até à piscina natural de Buracona e à baía da Murdeira.",
+      "Sugestão para a visita: caminhe pela praia e pelo centro, conheça o pontão com respeito pelo trabalho dos pescadores e reserve tempo para explorar outros pontos da ilha."
+    ],
+    "Mindelo — música e cultura à beira-mar": [
+      "Mindelo, na ilha de São Vicente, é reconhecido como um dos grandes centros culturais de Cabo Verde. A cidade cresceu em torno do Porto Grande, uma baía natural que teve importância nas rotas marítimas do Atlântico e contribuiu para a formação de uma sociedade cosmopolita e musical.",
+      "A música faz parte do quotidiano e da projeção internacional de Mindelo. A morna, a coladeira e outros géneros encontram espaço em bares, salas de espetáculo e festivais. A cidade é também conhecida pelo Carnaval, pelas artes e pela ligação a figuras marcantes da cultura cabo-verdiana, como Cesária Évora.",
+      "O centro reúne edifícios históricos, mercados, ruas comerciais e espaços culturais. A baía e o Monte Cara compõem uma paisagem que se tornou uma das imagens mais reconhecidas do país.",
+      "Sugestão para a visita: descubra o centro a pé, procure música ao vivo e prove a gastronomia local. Se a viagem coincidir com o Carnaval ou um festival, consulte a programação com antecedência."
+    ],
+    "Paul e os vales verdes": [
+      "Santo Antão é conhecida pelo relevo montanhoso e pelos vales profundos. No concelho do Paul, a combinação de altitude, humidade e água favorece uma agricultura diversificada, com canaviais, hortas, árvores de fruto e pequenas localidades encaixadas nas encostas.",
+      "Os caminhos entre aldeias revelam socalcos, ribeiras e paisagens que mudam a cada curva. A produção agrícola e a transformação de produtos locais, como o grogue, fazem parte da economia e da cultura da região.",
+      "A ilha é um destino muito procurado para caminhadas, mas os percursos variam bastante em extensão e dificuldade. É importante respeitar as comunidades, não deixar resíduos e confirmar as condições dos trilhos antes de partir.",
+      "Sugestão para a visita: explore um vale com tempo, prove produtos locais e considere um guia para percursos de montanha."
+    ],
+    "Monte Gordo e a paisagem de São Nicolau": [
+      "São Nicolau combina montanhas, vales e pequenas povoações com uma vida cultural de grande importância na história do país. O Parque Natural de Monte Gordo protege uma área de altitude com espécies vegetais e paisagens características do interior da ilha.",
+      "Ribeira Brava, com o seu traçado urbano e edifícios históricos, é um dos centros mais conhecidos. A ilha tem também uma ligação forte à educação e à literatura: o antigo Seminário-Liceu de São Nicolau teve influência na formação de várias gerações e na vida intelectual cabo-verdiana.",
+      "A natureza e a tranquilidade são parte do encanto da ilha, mas as estradas e os caminhos de montanha exigem algum planeamento. A melhor forma de conhecer São Nicolau é dar tempo às localidades e conversar com quem lá vive.",
+      "Sugestão para a visita: descubra Ribeira Brava, procure produtos e histórias locais e reserve um dia para conhecer a paisagem de Monte Gordo."
+    ],
+    "Deserto de Viana e praias sem fim": [
+      "A Boa Vista distingue-se pelas dunas, pelas praias extensas e por uma paisagem aberta onde o vento e o mar estão sempre presentes. O Deserto de Viana é um campo de dunas formado por areias transportadas pelo vento, criando um cenário singular no arquipélago.",
+      "Sal Rei é o principal centro urbano e um ponto de partida para conhecer a ilha. A costa guarda lugares emblemáticos, como o naufrágio do Cabo Santa Maria, enquanto várias praias são importantes para a desova de tartarugas marinhas. Durante a época de nidificação, é fundamental respeitar as regras de proteção e evitar perturbar os animais.",
+      "A ilha oferece atividades no mar e passeios pelo interior, mas as distâncias e as condições das estradas recomendam organização prévia e operadores responsáveis.",
+      "Sugestão para a visita: conheça as dunas e a costa com acompanhamento local e escolha atividades que respeitem a fauna e os ecossistemas."
+    ],
+    "Vila do Maio e as praias tranquilas": [
+      "Maio é uma ilha de ritmo sereno, com praias extensas, salinas, pequenas localidades e áreas naturais importantes. A paisagem costeira e a menor pressão urbana permitem descobrir lugares onde a relação com o mar continua muito presente.",
+      "Porto Inglês, também conhecido como Vila do Maio, é o principal centro da ilha. As salinas e as praias fazem parte da identidade local, enquanto a pesca e as atividades comunitárias mantêm uma ligação direta aos recursos naturais.",
+      "Algumas zonas costeiras são importantes para a conservação de tartarugas marinhas e aves. Visitar estes lugares com cuidado ajuda a proteger os habitats que tornam Maio especial.",
+      "Sugestão para a visita: percorra a vila sem pressa, conheça as praias e procure informação local sobre áreas protegidas e atividades de observação da natureza."
+    ],
+    "Pico do Fogo e Chã das Caldeiras": [
+      "A ilha do Fogo é dominada pelo vulcão que lhe dá nome. O Pico do Fogo eleva-se no interior da caldeira e marca profundamente a paisagem, a cultura e a vida das comunidades. As erupções, incluindo a de 2014–2015, lembram que se trata de um território vulcânico ativo.",
+      "Em Chã das Caldeiras, as casas, os caminhos e as culturas agrícolas convivem com os campos de lava. A população desenvolveu formas próprias de viver e produzir num ambiente exigente, conhecido também pelo vinho e pelo café cultivados em solo vulcânico.",
+      "São Filipe, na costa oeste, oferece outro cenário: ruas antigas, sobrados e uma arquitetura que testemunha a história social e económica da ilha.",
+      "Sugestão para a visita: confirme sempre as condições e orientações de segurança antes de qualquer caminhada no vulcão e conheça os produtos e a hospitalidade de Chã das Caldeiras."
+    ],
+    "Nova Sintra — a ilha-jardim": [
+      "Brava é a mais pequena das ilhas habitadas de Cabo Verde e é frequentemente associada às flores, às encostas verdes e a um ambiente tranquilo. O relevo cria pequenas localidades e miradouros com vistas sobre o Atlântico.",
+      "Nova Sintra, a principal vila, conserva uma atmosfera própria e uma forte ligação à cultura cabo-verdiana. A ilha é também associada à poesia e à morna, tendo sido berço do poeta e compositor Eugénio Tavares, uma das figuras marcantes da cultura nacional.",
+      "Fajã d'Água é um dos lugares costeiros mais conhecidos, com uma paisagem rochosa e uma piscina natural. A visita à Brava beneficia de tempo e de atenção às condições de transporte marítimo, que podem variar.",
+      "Sugestão para a visita: passeie por Nova Sintra, conheça a memória de Eugénio Tavares e reserve tempo para descobrir os caminhos e miradouros da ilha."
+    ]
+  };
   const islandCounts = (island: string) => published.filter((listing) => listing.island === island).length;
   const municipalityCounts = (island: string, municipality: string) =>
     published.filter((listing) => listing.island === island && listing.municipality === municipality).length;
@@ -269,6 +356,17 @@ export default function IslandShowcase({
           )}
         </div>
       </div>
+      {showMore && (
+        <div className="island-modal-backdrop" onClick={(event) => { if (event.target === event.currentTarget) setShowMore(false); }}>
+          <article className="island-modal" role="dialog" aria-modal="true" aria-labelledby="island-modal-title">
+            <button type="button" className="island-modal-close" aria-label="Fechar detalhes" onClick={() => setShowMore(false)}>×</button>
+            <div className="island-modal-kicker">{guideIsland} · {currentSlide.category}</div>
+            <h3 id="island-modal-title">{currentSlide.title}</h3>
+            {(extendedStories[currentSlide.title] ?? [currentSlide.story]).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+            <div className="island-modal-fact"><strong>Sabia que?</strong> {currentSlide.fact}</div>
+          </article>
+        </div>
+      )}
     </section>
   );
 }
