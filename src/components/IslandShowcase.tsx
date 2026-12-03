@@ -62,10 +62,10 @@ const santiagoStories = [
   {
     title: "Cidade Velha: onde a história ganhou raízes",
     category: "História e património",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Cidade_Velha_Ilha_de_Santiago%2C_Cabo_Verde.jpg?width=1400",
-    alt: "Vista panorâmica da Cidade Velha, na ilha de Santiago",
-    credit: "TxetxeCV · CC0",
-    source: "https://commons.wikimedia.org/wiki/File:Cidade_Velha_Ilha_de_Santiago,_Cabo_Verde.jpg",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Cidade_Velha-Vue.JPG?width=1400",
+    alt: "Vista panorâmica da localidade da Cidade Velha a partir da Sé Catedral, em Santiago",
+    credit: "Ji-Elle · CC BY-SA 3.0",
+    source: "https://commons.wikimedia.org/wiki/File:Cidade_Velha-Vue.JPG",
     story: "Fundada no século XV como Ribeira Grande, a Cidade Velha foi um dos primeiros núcleos urbanos europeus nos trópicos e um ponto central das rotas atlânticas. Hoje, as suas ruas, o Pelourinho e as ruínas da antiga Sé guardam memórias importantes — e também exigem que conheçamos a história com respeito e sentido crítico.",
     fact: "A Cidade Velha foi inscrita na Lista do Património Mundial da UNESCO em 2009.",
     tip: "Caminhe devagar pelo centro histórico, visite o Pelourinho e, se possível, suba ao Forte Real de São Filipe. Leve água e calçado confortável."
@@ -73,10 +73,10 @@ const santiagoStories = [
   {
     title: "Plateau: o coração da capital",
     category: "Cidade e vida local",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Praia-Plateau.jpg?width=1400",
-    alt: "Vista do bairro do Plateau, na cidade da Praia",
-    credit: "Ji-Elle · CC BY-SA 3.0",
-    source: "https://commons.wikimedia.org/wiki/File:Praia-Plateau.jpg",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Praia_aerial.jpg?width=1400",
+    alt: "Vista aérea da cidade da Praia, com o centro urbano do Plateau identificado na imagem",
+    credit: "David Trainer · Domínio público",
+    source: "https://commons.wikimedia.org/wiki/File:Praia_aerial.jpg",
     story: "No centro da cidade da Praia, o Plateau reúne edifícios históricos, praças, comércio, mercados e instituições. É um lugar para sentir o ritmo da capital, observar a arquitetura e descobrir a vida quotidiana de Santiago.",
     fact: "A cidade da Praia tornou-se capital da colónia em 1770, sucedendo à antiga Ribeira Grande.",
     tip: "Explore a pé a Praça Alexandre Albuquerque, as ruas comerciais e o mercado. Para fotografar, prefira as horas de luz suave da manhã ou do fim da tarde."
