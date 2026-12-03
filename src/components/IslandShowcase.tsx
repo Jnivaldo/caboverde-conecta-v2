@@ -1,5 +1,4 @@
-import React, { useMemo, useState } from "react";
-import IslandGuideLibrary from "./IslandGuideLibrary";
+import React, { useEffect, useMemo, useState } from "react";
 
 type ShowcaseListing = {
   island: string;
@@ -16,117 +15,135 @@ type IslandShowcaseProps = {
   onSelectMunicipality: (municipality: string) => void;
 };
 
-const islandPhotos = {
-  Santiago: {
-    src: "https://commons.wikimedia.org/wiki/Special:FilePath/Tarrafal_Beach_CV.jpg?width=1400",
-    alt: "Baía e praia do Tarrafal, na ilha de Santiago",
-    credit: "Iwoelbern · Domínio público",
-    source: "https://commons.wikimedia.org/wiki/File:Tarrafal_Beach_CV.jpg",
-  },
-  Sal: {
-    src: "https://commons.wikimedia.org/wiki/Special:FilePath/Sal_SantaMaria.jpg?width=1000",
-    alt: "Vista aérea da baía de Santa Maria, ilha do Sal",
-    credit: "Martikkk · CC BY-SA 3.0",
-    source: "https://commons.wikimedia.org/wiki/File:Sal_SantaMaria.jpg",
-  },
-  "São Vicente": {
-    src: "https://commons.wikimedia.org/wiki/Special:FilePath/Mindelo_%28S_Vicente%2C_Cabo_Verde%29.JPG?width=1000",
-    alt: "Baía e cidade do Mindelo, ilha de São Vicente",
-    credit: "Manuel de Sousa · CC BY-SA 3.0",
-    source: "https://commons.wikimedia.org/wiki/File:Mindelo_(S_Vicente,_Cabo_Verde).JPG",
-  },
+type IslandSlide = {
+  title: string;
+  category: string;
+  image?: string;
+  alt?: string;
+  credit?: string;
+  source?: string;
+  story: string;
+  fact: string;
 };
 
-const guideCopy: Record<string, { subtitle: string; intro: string; highlights: string[]; tips: string[] }> = {
+type IslandGuide = {
+  subtitle: string;
+  intro: string;
+  slides: IslandSlide[];
+};
+
+const santiagoSlides: IslandSlide[] = [
+  {
+    title: "Cidade Velha — onde a história ganhou raízes",
+    category: "História e património",
+    image: new URL("../../cidade velha.png", import.meta.url).href,
+    alt: "Fotografia da Cidade Velha, na ilha de Santiago",
+    story: "Antiga Ribeira Grande, Cidade Velha guarda lugares marcantes da história do Atlântico. O Pelourinho, a Rua Banana, as ruínas da Sé e a Fortaleza Real ajudam a conhecer este património e a memória das comunidades que o construíram.",
+    fact: "Cidade Velha é Património Mundial da UNESCO desde 2009.",
+  },
+  {
+    title: "Plateau — o coração da capital",
+    category: "Cidade e vida local",
+    image: new URL("../../Plateau.png", import.meta.url).href,
+    alt: "Fotografia do Plateau, na cidade da Praia",
+    story: "No centro da Praia, o Plateau reúne praças, edifícios históricos, mercados, comércio e espaços culturais. É um lugar para sentir o ritmo da capital e descobrir a vida quotidiana de Santiago.",
+    fact: "A Praça Alexandre Albuquerque é um dos pontos de encontro mais conhecidos do centro histórico.",
+  },
+  {
+    title: "Tarrafal — mar tranquilo e baía de areia clara",
+    category: "Praias e natureza",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Tarrafal_Beach_CV.jpg?width=1400",
+    alt: "Praia de areia clara e mar azul na baía do Tarrafal, em Santiago",
+    credit: "Ingo Wölbern · Domínio público",
+    source: "https://commons.wikimedia.org/wiki/File:Tarrafal_Beach_CV.jpg",
+    story: "No norte de Santiago, a baía do Tarrafal combina areia clara, palmeiras e águas geralmente convidativas. A vila mantém uma forte ligação ao mar e à pesca, com um ambiente acolhedor entre a praia e a vida local.",
+    fact: "A praia está numa baía abrigada, rodeada por uma paisagem montanhosa característica do norte da ilha.",
+  },
+  {
+    title: "Serra da Malagueta — montanhas e trilhos de Santiago",
+    category: "Natureza e caminhadas",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Serra_Malagueta_CV.jpg?width=1400",
+    alt: "Paisagem montanhosa da Serra da Malagueta, no norte da ilha de Santiago",
+    credit: "Ingo Wölbern · Domínio público",
+    source: "https://commons.wikimedia.org/wiki/File:Serra_Malagueta_CV.jpg",
+    story: "No interior norte da ilha, a Serra da Malagueta revela encostas, vales e trilhos com vistas amplas. A paisagem montanhosa mostra uma face diferente de Santiago e convida a conhecer a natureza e as comunidades do interior.",
+    fact: "O Parque Natural da Serra da Malagueta protege uma área montanhosa importante para a biodiversidade de Santiago.",
+  },
+  {
+    title: "Cachupa — sabores que contam histórias",
+    category: "Gastronomia e cultura",
+    image: new URL("../../Cachupa.png", import.meta.url).href,
+    alt: "Prato de cachupa cabo-verdiana",
+    story: "Preparada com milho e feijão, a cachupa tem muitas versões familiares e regionais. É mais do que um prato: é partilha, criatividade e uma parte importante da identidade cabo-verdiana.",
+    fact: "A cachupa pode ser rica, simples ou refogada, com ingredientes que variam de casa para casa.",
+  },
+];
+
+const islandGuides: Record<string, IslandGuide> = {
   Santiago: {
     subtitle: "História viva, montanhas verdes e praias de águas tranquilas",
-    intro: "A maior ilha de Cabo Verde reúne a capital, mercados cheios de vida, vales agrícolas e lugares fundamentais para compreender a história do arquipélago.",
-    highlights: ["Cidade Velha — Património Mundial da UNESCO", "Praia do Tarrafal — baía de areia clara e mar azul", "Parque Natural da Serra da Malagueta — montanhas e trilhos", "Praia e o Plateau — história, cultura e vida urbana", "Assomada — mercado e ligação ao interior da ilha"],
-    tips: ["Leve calçado confortável para caminhar em calçada e trilhos", "Proteja-se do sol e leve água nas deslocações pelo interior", "Reserve tempo para provar a cachupa e produtos locais", "Combine transporte com antecedência para visitar várias zonas no mesmo dia"],
+    intro: "Descubra a Cidade Velha, o Plateau, a Serra da Malagueta, os mercados de Assomada e a baía do Tarrafal.",
+    slides: santiagoSlides,
   },
   Sal: {
-    subtitle: "Praias extensas, mar turquesa e desportos náuticos",
-    intro: "O Sal é conhecido pela paisagem costeira, pela vila de Santa Maria e pelas condições para atividades no mar.",
-    highlights: ["Santa Maria e o seu pontão", "Salinas de Pedra de Lume", "Baía da Murdeira", "Praias e zonas de kitesurf"],
-    tips: ["Use proteção solar e respeite as indicações sobre correntes", "Confirme transporte e condições do mar antes das atividades", "Reserve tempo para conhecer Espargos e a vida local"],
+    subtitle: "Praias extensas, mar turquesa e salinas históricas",
+    intro: "Uma ilha de paisagens costeiras, desportos náuticos e comunidades ligadas ao mar.",
+    slides: [{
+      title: "Santa Maria — a vida junto ao mar",
+      category: "Praias e vida local",
+      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Sal_SantaMaria.jpg?width=1400",
+      alt: "Vista da baía de Santa Maria, na ilha do Sal",
+      credit: "Martikkk · CC BY-SA 3.0",
+      source: "https://commons.wikimedia.org/wiki/File:Sal_SantaMaria.jpg",
+      story: "Santa Maria combina uma extensa praia, o pontão dos pescadores, restaurantes e uma vida local que se cruza com visitantes de todo o mundo.",
+      fact: "Pedra de Lume, Murdeira e Buracona mostram outras faces da paisagem do Sal.",
+    }],
   },
   "São Vicente": {
     subtitle: "Música, cultura, baía e a energia do Mindelo",
-    intro: "São Vicente oferece uma experiência urbana e cultural muito própria, com música, gastronomia, vida noturna e paisagens costeiras.",
-    highlights: ["Mindelo e a Baía do Porto Grande", "Mercado Municipal e centro histórico", "Praia da Laginha", "Baía das Gatas e Monte Verde"],
-    tips: ["Consulte a agenda cultural e musical durante a sua visita", "Explore o centro a pé e escolha transporte local para os miradouros", "Se seguir para Santo Antão, confirme os horários do ferry"],
+    intro: "Explore a vida cultural do Mindelo, a música, o carnaval, as praias e os miradouros da ilha.",
+    slides: [{
+      title: "Mindelo — música e cultura à beira-mar",
+      category: "Cultura e património",
+      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Mindelo_%28S_Vicente%2C_Cabo_Verde%29.JPG?width=1400",
+      alt: "Vista da cidade do Mindelo e da sua baía",
+      credit: "Manuel de Sousa · CC BY-SA 3.0",
+      source: "https://commons.wikimedia.org/wiki/File:Mindelo_(S_Vicente,_Cabo_Verde).JPG",
+      story: "Mindelo é conhecido pela música, pelo carnaval, pelos cafés e pela vida artística. A baía do Porto Grande e o centro histórico fazem parte da identidade da cidade.",
+      fact: "A partir de Mindelo parte a ligação marítima para Porto Novo, em Santo Antão.",
+    }],
+  },
+  "Santo Antão": {
+    subtitle: "Vales profundos, montanhas e trilhos inesquecíveis",
+    intro: "Uma ilha de paisagens dramáticas, agricultura em socalcos e comunidades acolhedoras.",
+    slides: [{ title: "Paul e os vales verdes", category: "Natureza e caminhadas", story: "Os vales de Santo Antão revelam encostas, ribeiras, pequenas localidades e uma forte tradição agrícola. É uma ilha muito procurada por quem gosta de caminhadas e contacto com a natureza.", fact: "Ponta do Sol, Ribeira Grande, Paul e Porto Novo oferecem experiências muito diferentes." }],
+  },
+  "São Nicolau": {
+    subtitle: "Tranquilidade, montanhas e tradições",
+    intro: "Descubra a paisagem montanhosa, a cultura local e as pequenas comunidades desta ilha.",
+    slides: [{ title: "Monte Gordo e a paisagem de São Nicolau", category: "Natureza e património", story: "São Nicolau combina montanhas, vales, pequenas povoações e uma vida cultural ligada às tradições do arquipélago.", fact: "Ribeira Brava e Tarrafal de São Nicolau são dois dos principais centros da ilha." }],
+  },
+  "Boa Vista": {
+    subtitle: "Dunas, praias extensas e horizontes abertos",
+    intro: "Uma ilha de praias amplas, paisagens desérticas e comunidades com forte ligação ao mar.",
+    slides: [{ title: "Deserto de Viana e praias sem fim", category: "Natureza e paisagem", story: "A Boa Vista distingue-se pelas dunas, praias extensas e águas transparentes. Sal Rei é o centro urbano e ponto de partida para explorar a ilha.", fact: "O naufrágio do Cabo Santa Maria tornou-se um dos lugares mais conhecidos da costa." }],
+  },
+  Maio: {
+    subtitle: "Praias serenas, natureza e ritmo tranquilo",
+    intro: "Uma ilha para descobrir com calma, entre salinas, praias e pequenas comunidades.",
+    slides: [{ title: "Vila do Maio e as praias tranquilas", category: "Praias e vida local", story: "Maio oferece praias de areia clara, salinas, zonas naturais e uma atmosfera tranquila, ideal para conhecer a vida local sem pressa.", fact: "Porto Inglês é a principal vila e porta de entrada para a ilha." }],
+  },
+  Fogo: {
+    subtitle: "Vulcão, vinho, pedra e identidade",
+    intro: "Uma ilha marcada pelo vulcão, pelas paisagens de lava e pela cultura da região de Chã das Caldeiras.",
+    slides: [{ title: "Pico do Fogo e Chã das Caldeiras", category: "Natureza e cultura", story: "O vulcão domina a paisagem e a identidade da ilha. Em Chã das Caldeiras, a vida adapta-se ao solo vulcânico e dá origem a produtos e tradições singulares.", fact: "São Filipe conserva um centro histórico conhecido pelos sobrados e pela arquitetura tradicional." }],
+  },
+  Brava: {
+    subtitle: "Jardins, montanhas e poesia",
+    intro: "A ilha mais pequena habitada do arquipélago oferece paisagens verdes, flores e um ambiente intimista.",
+    slides: [{ title: "Nova Sintra — a ilha-jardim", category: "Cultura e paisagem", story: "Brava é conhecida pelas paisagens verdes, flores, pequenas localidades e uma forte tradição cultural. Nova Sintra é um ponto de partida para descobrir a ilha.", fact: "Fajã d'Água é um dos lugares costeiros mais emblemáticos da Brava." }],
   },
 };
-
-
-const santiagoStories = [
-  {
-    title: "Cidade Velha: onde a história ganhou raízes",
-    category: "História e património",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Cidade_Velha_Ilha_de_Santiago%2C_Cabo_Verde.jpg?width=1400",
-    alt: "Vista panorâmica da Cidade Velha, na ilha de Santiago",
-    credit: "TxetxeCV · CC0",
-    source: "https://commons.wikimedia.org/wiki/File:Cidade_Velha_Ilha_de_Santiago,_Cabo_Verde.jpg",
-    story: "Fundada no século XV como Ribeira Grande, a Cidade Velha foi um dos primeiros núcleos urbanos europeus nos trópicos e um ponto central das rotas atlânticas. Hoje, as suas ruas, o Pelourinho e as ruínas da antiga Sé guardam memórias importantes — e também exigem que conheçamos a história com respeito e sentido crítico.",
-    fact: "A Cidade Velha foi inscrita na Lista do Património Mundial da UNESCO em 2009.",
-    tip: "Caminhe devagar pelo centro histórico, visite o Pelourinho e, se possível, suba ao Forte Real de São Filipe. Leve água e calçado confortável."
-  },
-  {
-    title: "Plateau: o coração da capital",
-    category: "Cidade e vida local",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Praia-Plateau.jpg?width=1400",
-    alt: "Vista do bairro do Plateau, na cidade da Praia",
-    credit: "Ji-Elle · CC BY-SA 3.0",
-    source: "https://commons.wikimedia.org/wiki/File:Praia-Plateau.jpg",
-    story: "No centro da cidade da Praia, o Plateau reúne edifícios históricos, praças, comércio, mercados e instituições. É um lugar para sentir o ritmo da capital, observar a arquitetura e descobrir a vida quotidiana de Santiago.",
-    fact: "A cidade da Praia tornou-se capital da colónia em 1770, sucedendo à antiga Ribeira Grande.",
-    tip: "Explore a pé a Praça Alexandre Albuquerque, as ruas comerciais e o mercado. Para fotografar, prefira as horas de luz suave da manhã ou do fim da tarde."
-  },
-  {
-    title: "Tarrafal: mar tranquilo e paisagem inesquecível",
-    category: "Praias e natureza",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Tarrafal_Beach_CV.jpg?width=1400",
-    alt: "Praia de areia clara e mar azul na baía do Tarrafal",
-    credit: "Iwoelbern · Domínio público",
-    source: "https://commons.wikimedia.org/wiki/File:Tarrafal_Beach_CV.jpg",
-    story: "No norte de Santiago, a baía do Tarrafal combina areia clara, palmeiras e águas geralmente convidativas. A vila mantém uma ligação forte ao mar e à pesca, oferecendo um ambiente diferente do movimento da capital.",
-    fact: "A praia fica numa baía abrigada, rodeada por uma paisagem montanhosa característica do norte da ilha.",
-    tip: "Respeite as indicações locais sobre as condições do mar, proteja-se do sol e reserve tempo para conhecer a vila e a sua gastronomia."
-  },
-  {
-    title: "Serra da Malagueta: Santiago vista das alturas",
-    category: "Montanhas e caminhadas",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Serra_Malagueta_CV.jpg?width=1400",
-    alt: "Paisagem montanhosa da Serra da Malagueta, em Santiago",
-    credit: "Ver autoria e licença na Wikimedia Commons",
-    source: "https://commons.wikimedia.org/wiki/File:Serra_Malagueta_CV.jpg",
-    story: "No interior norte da ilha, a Serra da Malagueta revela encostas, vales e trilhos com vistas amplas. A paisagem muda com as estações e mostra uma face mais verde e montanhosa de Santiago.",
-    fact: "A área protegida conserva habitats e espécies importantes para a biodiversidade da ilha.",
-    tip: "Antes de fazer um trilho, confirme o percurso e as condições com guias ou autoridades locais. Leve água, proteção solar e calçado adequado."
-  },
-  {
-    title: "Cachupa: sabores que contam histórias",
-    category: "Gastronomia",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Cachupa.jpg?width=1200",
-    alt: "Prato tradicional de cachupa cabo-verdiana",
-    credit: "Adriao · CC BY 3.0",
-    source: "https://commons.wikimedia.org/wiki/File:Cachupa.jpg",
-    story: "A cachupa é um dos pratos mais emblemáticos de Cabo Verde. Feita a partir de milho e feijão, pode incluir diferentes ingredientes conforme a casa, a região e a ocasião. Em Santiago, a mesa é também lugar de convívio, partilha e identidade.",
-    fact: "Há diferentes versões de cachupa, incluindo a cachupa rica e a cachupa refogada, aproveitando o que ficou da refeição anterior.",
-    tip: "Experimente a comida em restaurantes e casas locais, pergunte pelos ingredientes e descubra também os doces, queijos e produtos agrícolas da ilha."
-  },
-  {
-    title: "Batuque e morna: cultura que se sente",
-    category: "Música e tradições",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/JRD_-_Cidade_Velha%2C_Ilha_de_S._Thiago%2C_Cabo_Verde_%E2%80%93_Um_grupo_de_ind%C3%ADgenas_%28depois_d%27um_batuque%29.jpg?width=1200",
-    alt: "Registo histórico de um grupo de pessoas após um batuque em Santiago",
-    credit: "Imagem histórica · Wikimedia Commons",
-    source: "https://commons.wikimedia.org/wiki/Category:History_of_Santiago_(Cape_Verde)",
-    story: "Santiago é uma das grandes referências do batuque, expressão musical e cultural marcada pelo canto, pela percussão e pelo movimento coletivo. A música cabo-verdiana também atravessa a ilha em festas, encontros e novas interpretações que mantêm vivas as tradições.",
-    fact: "O batuque é uma expressão cultural especialmente associada à ilha de Santiago e transmitida entre gerações.",
-    tip: "Se a sua visita coincidir com uma festa ou encontro cultural, procure participar com respeito e valorize os artistas e grupos locais."
-  }
-];
 
 export default function IslandShowcase({
   locations,
@@ -136,22 +153,115 @@ export default function IslandShowcase({
   onSelectIsland,
   onSelectMunicipality,
 }: IslandShowcaseProps) {
-  const [guideIsland, setGuideIsland] = useState("Santiago");
-  const [storyIndex, setStoryIndex] = useState(0);
-  const [showGuideDetails, setShowGuideDetails] = useState(false);
+  const initialIsland = locations.Santiago ? "Santiago" : Object.keys(locations)[0] ?? "Santiago";
+  const [guideIsland, setGuideIsland] = useState(initialIsland);
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [showMore, setShowMore] = useState(false);
+  useEffect(() => {
+    if (!showMore) return;
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setShowMore(false); };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [showMore]);
   const published = useMemo(
     () => listings.filter((listing) => listing.listingStatus === "published"),
     [listings]
   );
+  const islands = Object.keys(islandGuides);
+  const guide = islandGuides[guideIsland] ?? islandGuides.Santiago;
+  const slides = guide.slides;
+  const currentSlide = slides[Math.min(slideIndex, slides.length - 1)];
+  const extendedStories: Record<string, string[]> = {
+    "Cidade Velha — onde a história ganhou raízes": [
+      "Cidade Velha, anteriormente conhecida como Ribeira Grande, ocupa um lugar central na história de Cabo Verde e das ligações atlânticas. Foi um dos primeiros núcleos urbanos portugueses estabelecidos nos trópicos e tornou-se um ponto importante das rotas marítimas entre a Europa, África e as Américas.",
+      "Ao caminhar pela localidade, é possível reconhecer diferentes capítulos dessa história: o Pelourinho, a Rua Banana, as ruínas da Sé Catedral e a Fortaleza Real de São Filipe. Estes lugares ajudam a compreender tanto a organização da antiga cidade como as relações comerciais, religiosas e humanas que marcaram aquele período.",
+      "A visita ganha outra dimensão quando se observa a paisagem entre o mar e as encostas. A conservação do património e a memória das pessoas que viveram esta história são parte essencial da experiência. Cidade Velha foi inscrita na Lista do Património Mundial da UNESCO em 2009.",
+      "Sugestão para a visita: reserve tempo para percorrer o centro histórico a pé, conhecer os monumentos com um guia local e apreciar a ligação entre a cidade, o vale e o mar."
+    ],
+    "Plateau — o coração da capital": [
+      "O Plateau é o núcleo histórico da cidade da Praia e um dos lugares onde melhor se sente o ritmo da capital cabo-verdiana. Situado numa elevação junto à baía, cresceu como centro administrativo, comercial e cívico, reunindo edifícios públicos, igrejas, praças, lojas e espaços de encontro.",
+      "A Praça Alexandre Albuquerque é uma referência do centro, com árvores, edifícios históricos e movimento quotidiano. Nas ruas próximas encontram-se mercados, cafés, serviços, instituições culturais e fachadas que contam a evolução urbana da Praia.",
+      "O Plateau não é apenas um conjunto de edifícios antigos: é um bairro vivo, onde a rotina dos moradores, o comércio e a cultura se cruzam. É um bom ponto de partida para conhecer a capital, observar a arquitetura e descobrir sabores da ilha.",
+      "Sugestão para a visita: explore o bairro a pé, pare numa esplanada, visite o mercado e confirme os horários dos espaços culturais que desejar conhecer."
+    ],
+    "Tarrafal — mar tranquilo e baía de areia clara": [
+      "No extremo norte de Santiago, a baía do Tarrafal é conhecida pela areia clara, pelas águas de tons azuis e pela paisagem de montanhas que acompanha a costa. A praia é um dos lugares mais reconhecidos da ilha e um espaço importante de lazer para residentes e visitantes.",
+      "A vila tem uma forte ligação ao mar. A pesca, o pequeno comércio, os restaurantes e a vida junto à marginal fazem parte da identidade local. Para além da praia, o concelho oferece paisagens rurais, comunidades e caminhos que permitem conhecer outra dimensão de Santiago.",
+      "O Tarrafal guarda também um capítulo marcante da história contemporânea de Cabo Verde: o antigo Campo de Concentração do Tarrafal, hoje espaço de memória, recorda a repressão política durante o período colonial e merece uma visita respeitosa e informada.",
+      "Sugestão para a visita: combine um momento de descanso na baía com uma descoberta da vila e, se tiver disponibilidade, uma visita ao Museu da Resistência para conhecer a história do antigo campo."
+    ],
+    "Serra da Malagueta — montanhas e trilhos de Santiago": [
+      "A Serra da Malagueta, no norte de Santiago, apresenta uma paisagem muito diferente da costa: cristas montanhosas, vales profundos, encostas cultivadas e vistas amplas sobre o interior da ilha. A altitude e a exposição aos ventos criam condições naturais que favorecem uma vegetação própria e uma biodiversidade importante.",
+      "O Parque Natural da Serra da Malagueta protege habitats e espécies de interesse, incluindo plantas endémicas. A região é também território de comunidades rurais, cuja relação com a agricultura, os caminhos e os recursos naturais faz parte da paisagem cultural.",
+      "Os trilhos permitem observar a variedade do relevo de Santiago e, em dias de boa visibilidade, alcançar panoramas impressionantes. As condições podem mudar com o tempo e a neblina, por isso convém preparar a caminhada e respeitar as orientações locais.",
+      "Sugestão para a visita: escolha um percurso adequado à sua condição física, leve água e calçado apropriado e, para trilhos menos conhecidos, considere o acompanhamento de um guia local."
+    ],
+    "Cachupa — sabores que contam histórias": [
+      "A cachupa é um dos pratos mais emblemáticos de Cabo Verde e está profundamente ligada à vida familiar e à identidade gastronómica do arquipélago. A sua base tradicional inclui milho e feijão, preparados lentamente, a que se podem juntar diferentes legumes e ingredientes conforme a região, a época e os costumes de cada casa.",
+      "Não existe uma única versão. A cachupa rica pode incluir carnes e enchidos; outras preparações são mais simples e podem levar peixe ou outros acompanhamentos. No dia seguinte, é comum aproveitar a cachupa refogando-a, numa preparação conhecida como cachupa guisada ou refogada, com variações locais.",
+      "Mais do que uma receita, é uma comida de partilha: reúne famílias, atravessa gerações e mostra como ingredientes locais são transformados num prato nutritivo e cheio de significado.",
+      "Sugestão para a visita: experimente a versão preparada por cozinheiros locais e pergunte quais são os ingredientes e os costumes da região — cada mesa pode revelar uma história diferente."
+    ],
+    "Santa Maria — a vida junto ao mar": [
+      "Santa Maria, no sul da ilha do Sal, desenvolveu-se junto a uma extensa praia e a uma baía de águas claras. A localidade tem uma história ligada à exploração e ao comércio do sal, atividade que marcou a economia da ilha e deixou a sua marca no nome e na memória do lugar.",
+      "Hoje, a praia, o pontão dos pescadores e as ruas centrais formam o coração da localidade. De manhã, o pontão revela a ligação diária ao mar; ao longo do dia, restaurantes, pequenos negócios e atividades náuticas dão movimento à vila.",
+      "A ilha do Sal também oferece paisagens muito distintas, desde as salinas de Pedra de Lume, instaladas numa antiga cratera vulcânica, até à piscina natural de Buracona e à baía da Murdeira.",
+      "Sugestão para a visita: caminhe pela praia e pelo centro, conheça o pontão com respeito pelo trabalho dos pescadores e reserve tempo para explorar outros pontos da ilha."
+    ],
+    "Mindelo — música e cultura à beira-mar": [
+      "Mindelo, na ilha de São Vicente, é reconhecido como um dos grandes centros culturais de Cabo Verde. A cidade cresceu em torno do Porto Grande, uma baía natural que teve importância nas rotas marítimas do Atlântico e contribuiu para a formação de uma sociedade cosmopolita e musical.",
+      "A música faz parte do quotidiano e da projeção internacional de Mindelo. A morna, a coladeira e outros géneros encontram espaço em bares, salas de espetáculo e festivais. A cidade é também conhecida pelo Carnaval, pelas artes e pela ligação a figuras marcantes da cultura cabo-verdiana, como Cesária Évora.",
+      "O centro reúne edifícios históricos, mercados, ruas comerciais e espaços culturais. A baía e o Monte Cara compõem uma paisagem que se tornou uma das imagens mais reconhecidas do país.",
+      "Sugestão para a visita: descubra o centro a pé, procure música ao vivo e prove a gastronomia local. Se a viagem coincidir com o Carnaval ou um festival, consulte a programação com antecedência."
+    ],
+    "Paul e os vales verdes": [
+      "Santo Antão é conhecida pelo relevo montanhoso e pelos vales profundos. No concelho do Paul, a combinação de altitude, humidade e água favorece uma agricultura diversificada, com canaviais, hortas, árvores de fruto e pequenas localidades encaixadas nas encostas.",
+      "Os caminhos entre aldeias revelam socalcos, ribeiras e paisagens que mudam a cada curva. A produção agrícola e a transformação de produtos locais, como o grogue, fazem parte da economia e da cultura da região.",
+      "A ilha é um destino muito procurado para caminhadas, mas os percursos variam bastante em extensão e dificuldade. É importante respeitar as comunidades, não deixar resíduos e confirmar as condições dos trilhos antes de partir.",
+      "Sugestão para a visita: explore um vale com tempo, prove produtos locais e considere um guia para percursos de montanha."
+    ],
+    "Monte Gordo e a paisagem de São Nicolau": [
+      "São Nicolau combina montanhas, vales e pequenas povoações com uma vida cultural de grande importância na história do país. O Parque Natural de Monte Gordo protege uma área de altitude com espécies vegetais e paisagens características do interior da ilha.",
+      "Ribeira Brava, com o seu traçado urbano e edifícios históricos, é um dos centros mais conhecidos. A ilha tem também uma ligação forte à educação e à literatura: o antigo Seminário-Liceu de São Nicolau teve influência na formação de várias gerações e na vida intelectual cabo-verdiana.",
+      "A natureza e a tranquilidade são parte do encanto da ilha, mas as estradas e os caminhos de montanha exigem algum planeamento. A melhor forma de conhecer São Nicolau é dar tempo às localidades e conversar com quem lá vive.",
+      "Sugestão para a visita: descubra Ribeira Brava, procure produtos e histórias locais e reserve um dia para conhecer a paisagem de Monte Gordo."
+    ],
+    "Deserto de Viana e praias sem fim": [
+      "A Boa Vista distingue-se pelas dunas, pelas praias extensas e por uma paisagem aberta onde o vento e o mar estão sempre presentes. O Deserto de Viana é um campo de dunas formado por areias transportadas pelo vento, criando um cenário singular no arquipélago.",
+      "Sal Rei é o principal centro urbano e um ponto de partida para conhecer a ilha. A costa guarda lugares emblemáticos, como o naufrágio do Cabo Santa Maria, enquanto várias praias são importantes para a desova de tartarugas marinhas. Durante a época de nidificação, é fundamental respeitar as regras de proteção e evitar perturbar os animais.",
+      "A ilha oferece atividades no mar e passeios pelo interior, mas as distâncias e as condições das estradas recomendam organização prévia e operadores responsáveis.",
+      "Sugestão para a visita: conheça as dunas e a costa com acompanhamento local e escolha atividades que respeitem a fauna e os ecossistemas."
+    ],
+    "Vila do Maio e as praias tranquilas": [
+      "Maio é uma ilha de ritmo sereno, com praias extensas, salinas, pequenas localidades e áreas naturais importantes. A paisagem costeira e a menor pressão urbana permitem descobrir lugares onde a relação com o mar continua muito presente.",
+      "Porto Inglês, também conhecido como Vila do Maio, é o principal centro da ilha. As salinas e as praias fazem parte da identidade local, enquanto a pesca e as atividades comunitárias mantêm uma ligação direta aos recursos naturais.",
+      "Algumas zonas costeiras são importantes para a conservação de tartarugas marinhas e aves. Visitar estes lugares com cuidado ajuda a proteger os habitats que tornam Maio especial.",
+      "Sugestão para a visita: percorra a vila sem pressa, conheça as praias e procure informação local sobre áreas protegidas e atividades de observação da natureza."
+    ],
+    "Pico do Fogo e Chã das Caldeiras": [
+      "A ilha do Fogo é dominada pelo vulcão que lhe dá nome. O Pico do Fogo eleva-se no interior da caldeira e marca profundamente a paisagem, a cultura e a vida das comunidades. As erupções, incluindo a de 2014–2015, lembram que se trata de um território vulcânico ativo.",
+      "Em Chã das Caldeiras, as casas, os caminhos e as culturas agrícolas convivem com os campos de lava. A população desenvolveu formas próprias de viver e produzir num ambiente exigente, conhecido também pelo vinho e pelo café cultivados em solo vulcânico.",
+      "São Filipe, na costa oeste, oferece outro cenário: ruas antigas, sobrados e uma arquitetura que testemunha a história social e económica da ilha.",
+      "Sugestão para a visita: confirme sempre as condições e orientações de segurança antes de qualquer caminhada no vulcão e conheça os produtos e a hospitalidade de Chã das Caldeiras."
+    ],
+    "Nova Sintra — a ilha-jardim": [
+      "Brava é a mais pequena das ilhas habitadas de Cabo Verde e é frequentemente associada às flores, às encostas verdes e a um ambiente tranquilo. O relevo cria pequenas localidades e miradouros com vistas sobre o Atlântico.",
+      "Nova Sintra, a principal vila, conserva uma atmosfera própria e uma forte ligação à cultura cabo-verdiana. A ilha é também associada à poesia e à morna, tendo sido berço do poeta e compositor Eugénio Tavares, uma das figuras marcantes da cultura nacional.",
+      "Fajã d'Água é um dos lugares costeiros mais conhecidos, com uma paisagem rochosa e uma piscina natural. A visita à Brava beneficia de tempo e de atenção às condições de transporte marítimo, que podem variar.",
+      "Sugestão para a visita: passeie por Nova Sintra, conheça a memória de Eugénio Tavares e reserve tempo para descobrir os caminhos e miradouros da ilha."
+    ]
+  };
   const islandCounts = (island: string) => published.filter((listing) => listing.island === island).length;
   const municipalityCounts = (island: string, municipality: string) =>
     published.filter((listing) => listing.island === island && listing.municipality === municipality).length;
-  const islands = Object.keys(locations);
-  const guide = guideCopy[guideIsland];
-  const photo = islandPhotos[guideIsland as keyof typeof islandPhotos] ?? null;
-  const currentStory = santiagoStories[storyIndex];
-  const moveStory = (direction: number) => setStoryIndex((current) => (current + direction + santiagoStories.length) % santiagoStories.length);
 
+  const selectIsland = (island: string) => {
+    setGuideIsland(island);
+    setSlideIndex(0);
+  };
+  const moveSlide = (direction: number) => {
+    setSlideIndex((current) => (current + direction + slides.length) % slides.length);
+  };
   const showListings = (island: string) => {
     onSelectIsland(island);
     document.getElementById("public-listings-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -160,116 +270,112 @@ export default function IslandShowcase({
   return (
     <section className="island-showcase" aria-labelledby="island-showcase-title">
       <style>{`
-        .island-showcase{margin:0 auto 1.5rem;padding:clamp(1rem,2.8vw,1.6rem);border:1px solid rgba(96,165,250,.24);border-radius:20px;background:linear-gradient(145deg,#10182A 0%,#14233B 58%,#102A35 100%);box-shadow:0 16px 38px rgba(0,0,0,.2)}
-        .discover-kicker{color:#6EE7B7;font-size:.7rem;font-weight:850;letter-spacing:.15em;text-transform:uppercase}
-        .discover-title{margin:.3rem 0 0;color:#F8FAFC;font-size:clamp(1.35rem,3vw,2rem);font-weight:900;letter-spacing:-.04em;line-height:1.12}
-        .discover-intro{margin:.55rem 0 1.15rem;color:#B5C3D8;font-size:.92rem;line-height:1.6;max-width:760px}
-        .discover-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);gap:1rem;align-items:stretch}
-        .discover-photo{position:relative;min-height:300px;overflow:hidden;border-radius:16px;background:#0B1220}
-        .discover-photo img{width:100%;height:100%;min-height:300px;object-fit:cover;display:block}
-        .discover-photo:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(3,8,18,.75));pointer-events:none}
-        .discover-photo-label{position:absolute;z-index:1;left:1rem;bottom:1rem;color:#fff;font-size:.76rem;font-weight:700;text-shadow:0 2px 8px #000}
-        .discover-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(.4rem,2vw,1.2rem)}
-        .discover-copy h3{margin:.35rem 0 .6rem;color:#F8FAFC;font-size:clamp(1.25rem,2.5vw,1.75rem);line-height:1.15}
-        .discover-copy p{margin:0;color:#C3D0E2;line-height:1.65;font-size:.9rem}
-        .discover-cta{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;margin-top:1rem;min-height:44px;padding:.7rem 1rem;border:1px solid rgba(110,231,183,.55);border-radius:10px;background:linear-gradient(135deg,#0F766E,#0D9488);color:#fff;font-weight:800;text-decoration:none;cursor:pointer}
-        .discover-islands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:1.1rem}
-        .discover-island{display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-width:0;padding:.72rem .8rem;border:1px solid rgba(181,195,216,.18);border-radius:12px;background:rgba(7,11,24,.42);color:#F8FAFC;text-align:left;cursor:pointer}
-        .discover-island[aria-pressed=true]{border-color:#38D6A0;background:rgba(16,185,129,.13);box-shadow:inset 0 0 0 1px rgba(56,214,160,.12)}
-        .discover-island strong{display:block;font-size:.86rem}
-        .discover-island small{display:block;margin-top:.2rem;color:#AFC0D6;font-size:.7rem}
-        .discover-island b{color:#6EE7B7}
-        .discover-guide{margin-top:1.1rem;padding:clamp(.9rem,2.5vw,1.25rem);border:1px solid rgba(96,165,250,.2);border-radius:16px;background:rgba(7,11,24,.34)}
-        .discover-guide h3{margin:0 0 .35rem;color:#F8FAFC;font-size:1.1rem}
-        .discover-guide p{margin:.3rem 0 .8rem;color:#B5C3D8;font-size:.86rem;line-height:1.6}
-        .discover-guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-        .discover-guide h4{margin:.3rem 0 .55rem;color:#A7F3D0;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
-        .discover-guide ul{margin:0;padding-left:1.1rem;color:#D7E6F4;font-size:.82rem;line-height:1.7}
-        .discover-photo-credit{display:block;margin-top:.45rem;color:#8294AC;font-size:.66rem}
-        .discover-photo-credit a{color:#9CC7F5}
-        .discover-note{margin:.85rem 0 0;color:#8FA2BD;font-size:.72rem;line-height:1.5}
-        .island-showcase-places{margin-top:.9rem;padding:1rem;border:1px solid rgba(56,214,160,.25);border-radius:13px;background:rgba(7,11,24,.28)}
-        .island-showcase-places-title{margin:0 0 .7rem;color:#E2E8F0;font-size:.82rem;font-weight:800}
-        .island-showcase-place-list{display:flex;flex-wrap:wrap;gap:.45rem}
-        .island-showcase-place{display:inline-flex;align-items:center;gap:.42rem;min-height:35px;padding:.42rem .7rem;border:1px solid rgba(181,195,216,.22);border-radius:999px;background:#17243A;color:#EAF2FC;font-size:.77rem;font-weight:700;cursor:pointer}
-        .island-showcase-place[aria-pressed=true]{border-color:#38D6A0;background:rgba(16,185,129,.16);color:#A7F3D0}
-        .island-showcase-place-count{color:#94A3B8;font-size:.69rem;font-weight:700}
-        .santiago-story{margin-top:1.1rem;padding:clamp(.85rem,2.4vw,1.25rem);border:1px solid rgba(56,214,160,.28);border-radius:17px;background:linear-gradient(135deg,rgba(7,15,30,.78),rgba(13,35,49,.72));box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
-        .santiago-story-head{display:flex;align-items:center;justify-content:space-between;gap:.7rem;margin-bottom:.8rem}
-        .santiago-story-head h3{margin:0;color:#F8FAFC;font-size:1.05rem}
-        .santiago-story-count{color:#A7F3D0;font-size:.76rem;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
-        .santiago-story-progress{height:4px;overflow:hidden;margin:.65rem 0 1rem;border-radius:99px;background:rgba(148,163,184,.18)}
-        .santiago-story-progress span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#14B8A6,#A7F3D0);transition:width .25s ease}
-        .santiago-story-panel{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);gap:1.1rem;align-items:stretch}
-        .santiago-story-image{position:relative;min-height:310px;overflow:hidden;border-radius:13px;background:#0B1220}
-        .santiago-story-image img{display:block;width:100%;height:100%;min-height:310px;object-fit:cover}
-        .santiago-story-credit{display:block;margin-top:.45rem;color:#8294AC;font-size:.65rem;line-height:1.45}
-        .santiago-story-credit a{color:#9CC7F5}
-        .santiago-story-copy{display:flex;flex-direction:column;justify-content:center;padding:.25rem}
-        .santiago-story-category{color:#6EE7B7;font-size:.68rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
-        .santiago-story-copy h4{margin:.4rem 0 .65rem;color:#F8FAFC;font-size:clamp(1.2rem,2.3vw,1.65rem);line-height:1.18}
-        .santiago-story-copy p{margin:0;color:#C3D0E2;font-size:.88rem;line-height:1.7}
-        .santiago-story-fact,.santiago-story-tip{margin-top:.8rem;padding:.7rem .8rem;border-radius:10px;background:rgba(15,23,42,.62);color:#DCE8F5;font-size:.78rem;line-height:1.55}
-        .santiago-story-fact strong,.santiago-story-tip strong{display:block;margin-bottom:.2rem;color:#A7F3D0;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase}
-        .santiago-story-controls{display:flex;align-items:center;justify-content:space-between;gap:.7rem;margin-top:1rem}
-        .santiago-story-arrows{display:flex;gap:.5rem}
-        .santiago-story-arrow{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid rgba(167,243,208,.35);border-radius:12px;background:#14243A;color:#F8FAFC;font-size:1.25rem;cursor:pointer}
-        .santiago-story-arrow:hover{background:#1C3B4A;border-color:#6EE7B7}
-        .santiago-story-dots{display:flex;align-items:center;justify-content:center;gap:.42rem;flex-wrap:wrap}
-        .santiago-story-dot{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:#52647B;cursor:pointer}
-        .santiago-story-dot[aria-current=true]{width:23px;background:#6EE7B7}
-        .santiago-story-final{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1rem;padding:1rem;border:1px solid rgba(56,214,160,.28);border-radius:13px;background:rgba(16,185,129,.09)}
-        .santiago-story-final p{margin:0;color:#DCE8F5;font-size:.83rem;line-height:1.5}
-        .santiago-story-final .discover-cta{margin:0;white-space:nowrap}
-        @media(max-width:760px){.santiago-story-panel{grid-template-columns:1fr}.santiago-story-image,.santiago-story-image img{min-height:220px;max-height:300px}.santiago-story-final{align-items:stretch;flex-direction:column}.santiago-story-final .discover-cta{align-self:stretch}.discover-hero{grid-template-columns:1fr;gap:.45rem}.discover-photo,.discover-photo img{min-height:190px;max-height:210px}.discover-islands{grid-template-columns:repeat(3,minmax(0,1fr));gap:.42rem;margin-top:.7rem}.discover-island{padding:.55rem .5rem;justify-content:center;text-align:center;min-height:42px}.discover-island small,.discover-island b{display:none}.discover-island strong{font-size:.78rem}.discover-guide-grid{grid-template-columns:1fr}.discover-intro{font-size:.82rem;line-height:1.45;margin-bottom:.7rem}.discover-copy{padding:.45rem .1rem}.discover-copy p{font-size:.83rem;line-height:1.45}.discover-copy .discover-cta{margin-top:.7rem}.discover-photo-credit{font-size:.62rem}.discover-details-toggle{width:100%;margin-top:.8rem}.santiago-story,.discover-guide{margin-top:.7rem}}
-        @media(max-width:390px){.discover-island strong{font-size:.79rem}.discover-island small{font-size:.66rem}}
-        @media(prefers-reduced-motion:reduce){.discover-island{transition:none}}
+        .island-showcase{margin:0 auto 1.5rem;padding:clamp(.85rem,2vw,1.2rem);border:1px solid rgba(96,165,250,.24);border-radius:18px;background:linear-gradient(145deg,#10182A 0%,#14233B 58%,#102A35 100%);box-shadow:0 14px 32px rgba(0,0,0,.18)}
+        .island-kicker{color:#6EE7B7;font-size:.68rem;font-weight:850;letter-spacing:.14em;text-transform:uppercase}
+        .island-title{margin:.25rem 0 0;color:#F8FAFC;font-size:clamp(1.25rem,2.5vw,1.8rem);font-weight:900;letter-spacing:-.035em;line-height:1.12}
+        .island-intro{margin:.4rem 0 .85rem;color:#B5C3D8;font-size:.84rem;line-height:1.5}
+        .island-tabs{display:flex;gap:.45rem;overflow-x:auto;padding:.15rem .05rem .55rem;scrollbar-width:thin}
+        .island-tab{flex:0 0 auto;min-height:38px;padding:.5rem .8rem;border:1px solid rgba(181,195,216,.2);border-radius:999px;background:rgba(7,11,24,.45);color:#EAF2FC;font-size:.77rem;font-weight:750;cursor:pointer;white-space:nowrap}
+        .island-tab[aria-pressed=true]{border-color:#6EE7B7;background:rgba(16,185,129,.16);color:#A7F3D0}
+        .island-card{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:1rem;align-items:stretch;margin-top:.3rem;padding:.65rem;border:1px solid rgba(181,195,216,.14);border-radius:15px;background:rgba(4,10,22,.36)}
+        .island-image{position:relative;min-height:260px;overflow:hidden;border-radius:11px;background:linear-gradient(135deg,#18314b,#0c1728);display:grid;place-items:center}
+        .island-image img{display:block;width:100%;height:100%;min-height:260px;max-height:340px;object-fit:cover}
+        .island-image-placeholder{padding:1.2rem;color:#A7F3D0;text-align:center;font-weight:750;font-size:.88rem}
+        .island-image-caption{position:absolute;left:.75rem;right:.75rem;bottom:.7rem;padding:.55rem .7rem;border-radius:9px;background:rgba(3,8,18,.72);color:#fff;font-size:.72rem;font-weight:750;backdrop-filter:blur(6px)}
+        .island-story{display:flex;flex-direction:column;justify-content:center;padding:.4rem .55rem}
+        .island-story-category{color:#6EE7B7;font-size:.67rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
+        .island-story h3{margin:.35rem 0 .55rem;color:#F8FAFC;font-size:clamp(1.08rem,2vw,1.45rem);line-height:1.18}
+        .island-story p{margin:0;color:#C3D0E2;font-size:.83rem;line-height:1.58}
+        .island-fact{margin-top:.7rem;padding:.6rem .7rem;border-left:3px solid #34D399;border-radius:0 8px 8px 0;background:rgba(16,185,129,.08);color:#DCE8F5;font-size:.75rem;line-height:1.45}
+        .island-controls{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.65rem}
+        .island-counter{color:#AFC0D6;font-size:.72rem;font-weight:750;font-variant-numeric:tabular-nums}
+        .island-arrows{display:flex;gap:.4rem}
+        .island-arrow{width:38px;height:38px;border:1px solid rgba(167,243,208,.32);border-radius:10px;background:#14243A;color:#F8FAFC;font-size:1.1rem;cursor:pointer}
+        .island-arrow:hover{border-color:#6EE7B7;background:#1C3B4A}
+        .island-credit{display:block;margin-top:.45rem;color:#91A4BD;font-size:.64rem}
+        .island-credit a{color:#9CC7F5}
+        .island-footer{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-top:.75rem}
+        .island-listings-cta{min-height:39px;padding:.55rem .85rem;border:1px solid rgba(110,231,183,.48);border-radius:9px;background:linear-gradient(135deg,#0F766E,#0D9488);color:#fff;font-size:.76rem;font-weight:800;cursor:pointer}
+        .island-count{color:#AFC0D6;font-size:.7rem}
+        .island-municipalities{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin-top:.6rem}
+        .island-municipalities-label{color:#91A4BD;font-size:.68rem;font-weight:700}
+        .island-municipality{padding:.32rem .58rem;border:1px solid rgba(181,195,216,.18);border-radius:999px;background:#17243A;color:#DCE8F5;font-size:.68rem;cursor:pointer}
+        .island-municipality[aria-pressed=true]{border-color:#6EE7B7;color:#A7F3D0}
+        .island-read-more{display:inline-flex;align-items:center;gap:.4rem;align-self:flex-start;margin-top:.8rem;padding:.65rem 1rem;border:1px solid #6EE7B7;border-radius:9px;background:#0F766E;color:#fff;font-size:.76rem;font-weight:900;letter-spacing:.07em;cursor:pointer;box-shadow:0 4px 14px rgba(16,185,129,.18)}
+        .island-read-more:hover{background:#0D9488;transform:translateY(-1px)}
+        .island-modal-backdrop{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(2,6,18,.82);backdrop-filter:blur(7px)}
+        .island-modal{position:relative;width:min(760px,100%);max-height:88vh;overflow-y:auto;padding:clamp(1.1rem,3vw,2rem);border:1px solid rgba(110,231,183,.38);border-radius:18px;background:linear-gradient(150deg,#10182A,#172B43 68%,#12323A);box-shadow:0 24px 80px rgba(0,0,0,.55);color:#EAF2FC}
+        .island-modal-close{position:sticky;top:0;float:right;width:40px;height:40px;margin:-.35rem -.35rem .2rem .8rem;border:1px solid rgba(181,195,216,.3);border-radius:10px;background:#22344B;color:#fff;font-size:1.35rem;cursor:pointer}
+        .island-modal-kicker{color:#6EE7B7;font-size:.7rem;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
+        .island-modal h3{margin:.45rem 0 1rem;color:#F8FAFC;font-size:clamp(1.25rem,3vw,1.8rem);line-height:1.2}
+        .island-modal p{margin:0 0 .9rem;color:#D0DCEC;font-size:.92rem;line-height:1.75}
+        .island-modal-fact{margin-top:1.1rem;padding:.8rem 1rem;border-left:3px solid #34D399;border-radius:0 9px 9px 0;background:rgba(16,185,129,.1);color:#E5F5EF;font-size:.84rem;line-height:1.55}
+        @media(max-width:700px){.island-modal-backdrop{padding:.55rem;align-items:flex-end}.island-modal{max-height:91vh;border-radius:16px 16px 10px 10px}.island-modal p{font-size:.87rem;line-height:1.68}}
+        @media(max-width:700px){.island-card{grid-template-columns:1fr;gap:.55rem;padding:.45rem}.island-image,.island-image img{min-height:190px;max-height:220px}.island-story{padding:.5rem .35rem}.island-story h3{font-size:1.15rem}.island-footer{align-items:flex-start;flex-direction:column}.island-listings-cta{width:100%}}
+        @media(prefers-reduced-motion:reduce){.island-tab,.island-arrow{transition:none}}
       `}</style>
 
-      <div className="discover-kicker">Descubra Cabo Verde · Guia de viagem</div>
-      <h2 className="discover-title" id="island-showcase-title">Nove ilhas. Mil maneiras de viver Cabo Verde.</h2>
-      <p className="discover-intro">Descubra lugares, histórias, praias, sabores e experiências. Depois encontre hospedagem, restaurantes, transportes e serviços anunciados na ilha que escolheu.</p>
+      <div className="island-kicker">Descubra Cabo Verde · Guia por ilhas</div>
+      <h2 className="island-title" id="island-showcase-title">Nove ilhas. Mil maneiras de viver Cabo Verde.</h2>
+      <p className="island-intro">Escolha uma ilha e percorra, em fotografias, os seus lugares, cultura, sabores e experiências.</p>
 
-      <div className="discover-hero">
-        <div className="discover-photo">
-          {photo ? <img src={photo.src} alt={photo.alt} loading="lazy" /> : <div style={{minHeight:300,height:"100%",display:"grid",placeItems:"center",background:"linear-gradient(135deg,#172B46,#0B1220)",color:"#A7F3D0",fontSize:"1rem",fontWeight:800}}>Guia de {guideIsland} em preparação</div>}
-          <span className="discover-photo-label">{guideIsland} · Cabo Verde</span>
-        </div>
-        <div className="discover-copy">
-          <span className="discover-kicker">Ilha em destaque</span>
-          <h3>{guideIsland}</h3>
-          <strong style={{color:"#A7F3D0",fontSize:".9rem",lineHeight:1.45}}>{guide?.subtitle ?? "Descubra a identidade desta ilha"}</strong>
-          <p style={{marginTop:".65rem"}}>{guide?.intro ?? "Estamos a preparar um guia com os lugares mais interessantes, experiências locais e dicas práticas para visitar esta ilha."}</p>
-          <button type="button" className="discover-cta" onClick={() => showListings(guideIsland)}>Ver anúncios em {guideIsland} <span aria-hidden="true"> →</span></button>
-          {photo && <span className="discover-photo-credit">Fotografia: {photo.credit} · <a href={photo.source} target="_blank" rel="noreferrer">ver fonte e licença</a></span>}
-        </div>
-      </div>
-
-      <div className="discover-islands" aria-label="Escolher ilha para descobrir">
+      <nav className="island-tabs" aria-label="Escolher ilha">
         {islands.map((island) => (
-          <button key={island} type="button" className="discover-island" aria-pressed={guideIsland === island} onClick={() => { setGuideIsland(island); setStoryIndex(0); }}>
-            <span><strong>{island}</strong><small>{islandCounts(island)} anúncios publicados</small></span><b aria-hidden="true">›</b>
+          <button key={island} type="button" className="island-tab" aria-pressed={guideIsland === island} onClick={() => selectIsland(island)}>
+            {island} · {islandCounts(island)}
           </button>
         ))}
-      </div>
+      </nav>
 
-      <button type="button" className="discover-cta discover-details-toggle" aria-expanded={showGuideDetails} onClick={() => setShowGuideDetails((value) => !value)}>
-        {showGuideDetails ? "Fechar guia e dicas" : `Explorar lugares e dicas de ${guideIsland}`}
-      </button>
-
-      {showGuideDetails && <IslandGuideLibrary island={guideIsland} />}
-
-      {activeIsland && locations[activeIsland] && (
-        <div className="island-showcase-places">
-          <h3 className="island-showcase-places-title">Filtrar anúncios por concelho em {activeIsland}</h3>
-          <div className="island-showcase-place-list">
-            {locations[activeIsland].map((municipality) => (
-              <button key={municipality} type="button" className="island-showcase-place" aria-pressed={activeMunicipality === municipality} onClick={() => onSelectMunicipality(municipality)}>
-                {municipality}<span className="island-showcase-place-count">{municipalityCounts(activeIsland, municipality)}</span>
-              </button>
-            ))}
+      <div className="island-card">
+        <div>
+          <div className="island-image">
+            {currentSlide.image
+              ? <img src={currentSlide.image} alt={currentSlide.alt ?? currentSlide.title} loading="lazy" />
+              : <div className="island-image-placeholder">Estamos a preparar a fotografia de {guideIsland}.<br />A história e os lugares desta ilha já podem ser explorados.</div>}
+            <span className="island-image-caption">{guideIsland} · {currentSlide.category}</span>
           </div>
-          <p className="discover-note">Os números refletem apenas anúncios publicados. A plataforma não faz reservas nem pagamentos de viagens: o contacto e os acordos são feitos diretamente com o anunciante.</p>
+          {currentSlide.credit && currentSlide.source && <span className="island-credit">Fotografia: {currentSlide.credit} · <a href={currentSlide.source} target="_blank" rel="noreferrer">fonte e licença</a></span>}
+          <div className="island-controls">
+            <span className="island-counter">{slideIndex + 1} / {slides.length} · {slides.length === 1 ? "Destaque da ilha" : "Percorra as fotografias"}</span>
+            {slides.length > 1 && <div className="island-arrows">
+              <button type="button" className="island-arrow" aria-label="Fotografia anterior" onClick={() => moveSlide(-1)}>‹</button>
+              <button type="button" className="island-arrow" aria-label="Fotografia seguinte" onClick={() => moveSlide(1)}>›</button>
+            </div>}
+          </div>
+        </div>
+
+        <div className="island-story">
+          <span className="island-story-category">{currentSlide.category}</span>
+          <h3>{currentSlide.title}</h3>
+          <p>{currentSlide.story}</p>
+          <button type="button" className="island-read-more" onClick={() => setShowMore(true)}>LER MAIS <span aria-hidden="true">↗</span></button>
+          <div className="island-fact"><strong>Sabia que?</strong> {currentSlide.fact}</div>
+          <div className="island-footer">
+            <button type="button" className="island-listings-cta" onClick={() => showListings(guideIsland)}>Ver anúncios em {guideIsland} →</button>
+            <span className="island-count">{islandCounts(guideIsland)} anúncios publicados</span>
+          </div>
+          {activeIsland === guideIsland && locations[guideIsland]?.length > 0 && (
+            <div className="island-municipalities">
+              <span className="island-municipalities-label">Concelhos:</span>
+              {locations[guideIsland].map((municipality) => (
+                <button key={municipality} type="button" className="island-municipality" aria-pressed={activeMunicipality === municipality} onClick={() => onSelectMunicipality(municipality)}>
+                  {municipality} ({municipalityCounts(guideIsland, municipality)})
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+      {showMore && (
+        <div className="island-modal-backdrop" onClick={(event) => { if (event.target === event.currentTarget) setShowMore(false); }}>
+          <article className="island-modal" role="dialog" aria-modal="true" aria-labelledby="island-modal-title">
+            <button type="button" className="island-modal-close" aria-label="Fechar detalhes" onClick={() => setShowMore(false)}>×</button>
+            <div className="island-modal-kicker">{guideIsland} · {currentSlide.category}</div>
+            <h3 id="island-modal-title">{currentSlide.title}</h3>
+            {(extendedStories[currentSlide.title] ?? [currentSlide.story]).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+            <div className="island-modal-fact"><strong>Sabia que?</strong> {currentSlide.fact}</div>
+          </article>
         </div>
       )}
     </section>
