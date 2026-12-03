@@ -50,13 +50,23 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
     return () => { active = false; };
   }, []);
 
+  const normalizeOpportunityText = (value: string) =>
+    value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").trim().toLocaleLowerCase("pt-PT");
+
+  const isOpportunityCategory = (value: string) => {
+    const normalized = normalizeOpportunityText(value);
+    return normalized.includes("oportun") || normalized === "emprego";
+  };
+
   const published = useMemo(
-    () => listings.filter((item) => item.listingStatus === "published" && item.category === "Oportunidades"),
+    () => listings.filter((item) =>
+      normalizeOpportunityText(item.listingStatus) === "published" && isOpportunityCategory(item.category)
+    ),
     [listings]
   );
 
   const countFor = (subcategory: string) =>
-    published.filter((item) => item.subcategory === subcategory).length;
+    published.filter((item) => normalizeOpportunityText(item.subcategory) === normalizeOpportunityText(subcategory)).length;
 
   return (
     <section className="opportunity-showcase" aria-labelledby="opportunity-showcase-title">
