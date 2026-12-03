@@ -5,6 +5,7 @@ const shareLinkStyle: React.CSSProperties = { display: "flex", alignItems: "cent
 const AuthPanel = React.lazy(() => import("./components/AuthPanel"));
 const ListingMediaPicker = React.lazy(() => import("./components/ListingMediaPicker"));
 const ListingMediaManager = React.lazy(() => import("./components/ListingMediaManager"));
+const AdminListingMediaManager = React.lazy(() => import("./components/AdminListingMediaManager"));
 const ProcuroOfereco = React.lazy(() => import("./components/ProcuroOfereco"));
 const UnifiedProcurementSearch = React.lazy(() => import("./components/UnifiedProcurementSearch"));
 const ProcuroHomeHighlights = React.lazy(() => import("./components/ProcuroHomeHighlights"));
@@ -2178,6 +2179,17 @@ export default function App() {
                       <span style={badgeStyle("#6D28D9")}>Anúncio: {item.listingStatus}</span>
                     </div>
                   </div>
+                  {canAdmin && authUser && item.listingStatus === "published" && (
+                    <React.Suspense fallback={<span style={{ color: "#AFC0D6", fontSize: 12 }}>A carregar gestão de fotografias…</span>}>
+                      <AdminListingMediaManager
+                        listingId={item.id}
+                        ownerId={item.ownerAccountId}
+                        adminId={authUser.id}
+                        currentCover={item.image}
+                        onCoverChange={(url) => setListings((prev) => prev.map((current) => current.id === item.id ? { ...current, image: url } : current))}
+                      />
+                    </React.Suspense>
+                  )}
                   {item.moderationNote && item.listingStatus === "suspended" && <div style={{ color: "#FDE68A", fontSize: ".82rem" }}>Motivo da suspensão: {item.moderationNote}</div>}
 
                   <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginTop: "0.25rem" }}>
