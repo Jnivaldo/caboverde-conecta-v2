@@ -65,8 +65,16 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
     [listings]
   );
 
-  const countFor = (subcategory: string) =>
-    published.filter((item) => normalizeOpportunityText(item.subcategory) === normalizeOpportunityText(subcategory)).length;
+  const countFor = (subcategory: string) => {
+    const listingCount = published.filter((item) => normalizeOpportunityText(item.subcategory) === normalizeOpportunityText(subcategory)).length;
+    // Procuro & Ofereço stores active job requests separately from ordinary listings.
+    // These two records have no subcategory column, so count them under job offers,
+    // the category their titles/descriptions represent, without fabricating other types.
+    const requestCount = normalizeOpportunityText(subcategory) === normalizeOpportunityText("Ofertas de trabalho")
+      ? procurementOpportunities.length
+      : 0;
+    return listingCount + requestCount;
+  };
 
   return (
     <section className="opportunity-showcase" aria-labelledby="opportunity-showcase-title">
@@ -150,7 +158,13 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
               key={item.subcategory}
               type="button"
               className="opportunity-showcase-card"
-              onClick={() => onSelectOpportunity(item.subcategory)}
+              onClick={() => {
+                if (normalizeOpportunityText(item.subcategory) === normalizeOpportunityText("Ofertas de trabalho") && procurementOpportunities.length > 0) {
+                  document.getElementById("opportunity-procurement-list")?.scrollIntoView({ behavior: "smooth", block: "center" });
+                  return;
+                }
+                onSelectOpportunity(item.subcategory);
+              }}
               aria-label={item.label + ": " + count + (count === 1 ? " anúncio publicado" : " anúncios publicados")}
             >
               <span className="opportunity-showcase-icon" aria-hidden="true">{item.icon}</span>
@@ -165,7 +179,7 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
       </div>
 
       {procurementOpportunities.length > 0 && (
-        <div style={{ marginTop: "1rem", paddingTop: "1rem", borderTop: "1px solid rgba(181,195,216,.18)" }}>
+        <div id="opportunity-procurement-list" style={{ marginTop: "1rem", paddingTop: "1rem", borderTop: "1px solid rgba(181,195,216,.18)" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".6rem", flexWrap: "wrap", marginBottom: ".65rem" }}>
             <strong style={{ color: "#F8FAFC", fontSize: ".9rem" }}>Vagas e pedidos publicados em Procuro &amp; Ofereço</strong>
             <span style={{ color: "#6EE7B7", fontSize: ".72rem", fontWeight: 800 }}>{procurementOpportunities.length} {procurementOpportunities.length === 1 ? "oportunidade ativa" : "oportunidades ativas"}</span>
