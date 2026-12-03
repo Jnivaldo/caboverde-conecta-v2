@@ -180,8 +180,35 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
 
       {procurementOpportunities.length > 0 && (
         <div id="opportunity-procurement-list" style={{ marginTop: "1rem", paddingTop: "1rem", borderTop: "1px solid rgba(181,195,216,.18)" }}>
+          <style>{`
+            @keyframes opportunity-alert-pulse {
+              0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(250, 204, 21, .28); }
+              50% { opacity: .62; box-shadow: 0 0 0 5px rgba(250, 204, 21, 0); }
+            }
+            .opportunity-alert-badge {
+              display: inline-flex; align-items: center; gap: .35rem;
+              padding: .28rem .58rem; border-radius: 999px;
+              border: 1px solid rgba(250,204,21,.72);
+              background: linear-gradient(135deg,#FDE68A,#FACC15);
+              color: #422006; font-size: .64rem; font-weight: 950;
+              letter-spacing: .12em; line-height: 1;
+              animation: opportunity-alert-pulse 1.8s ease-in-out infinite;
+            }
+            .opportunity-alert-dot {
+              width: 6px; height: 6px; border-radius: 50%;
+              background: #92400E; box-shadow: 0 0 0 2px rgba(146,64,14,.14);
+            }
+            @media (prefers-reduced-motion: reduce) {
+              .opportunity-alert-badge { animation: none; }
+            }
+          `}</style>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".6rem", flexWrap: "wrap", marginBottom: ".65rem" }}>
-            <strong style={{ color: "#F8FAFC", fontSize: ".9rem" }}>Vagas e pedidos publicados em Procuro &amp; Ofereço</strong>
+            <div style={{ display: "flex", alignItems: "center", gap: ".6rem", flexWrap: "wrap" }}>
+              <strong style={{ color: "#F8FAFC", fontSize: ".9rem" }}>Vagas e pedidos publicados em Procuro &amp; Ofereço</strong>
+              <span className="opportunity-alert-badge" role="status" aria-label="Alerta: existem oportunidades ativas">
+                <span className="opportunity-alert-dot" aria-hidden="true" /> ALERTA
+              </span>
+            </div>
             <span style={{ color: "#6EE7B7", fontSize: ".72rem", fontWeight: 800 }}>{procurementOpportunities.length} {procurementOpportunities.length === 1 ? "oportunidade ativa" : "oportunidades ativas"}</span>
           </div>
           <div style={{ display: "grid", gap: ".55rem" }}>
