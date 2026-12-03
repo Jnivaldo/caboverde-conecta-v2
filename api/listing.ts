@@ -94,7 +94,11 @@ function buildMainEntity(listing: ListingSeoRow, title: string, description: str
     return { "@type": "Vehicle", ...common, ...(offers ? { offers } : {}) };
   }
   if (classification.includes("produto")) {
-    return { "@type": "Product", ...common, ...(offers ? { offers } : {}) };
+    // Google Product snippets require a valid Offer, Review, or AggregateRating.
+    // This marketplace does not collect reviews/ratings, so only emit Product when
+    // a real, unambiguous numeric listing price produced a valid Offer above.
+    if (offers) return { "@type": "Product", ...common, offers };
+    return { "@type": "Thing", ...common };
   }
   if (classification.includes("hospedagem") || classification.includes("alojamento")) {
     return { "@type": "Accommodation", ...common };
