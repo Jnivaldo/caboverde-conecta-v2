@@ -1,5 +1,4 @@
 import React, { useMemo, useState } from "react";
-import IslandGuideLibrary from "./IslandGuideLibrary";
 
 type ShowcaseListing = {
   island: string;
@@ -138,7 +137,6 @@ export default function IslandShowcase({
 }: IslandShowcaseProps) {
   const [guideIsland, setGuideIsland] = useState("Santiago");
   const [storyIndex, setStoryIndex] = useState(0);
-  const [showGuideDetails, setShowGuideDetails] = useState(false);
   const published = useMemo(
     () => listings.filter((listing) => listing.listingStatus === "published"),
     [listings]
@@ -188,13 +186,13 @@ export default function IslandShowcase({
         .discover-photo-credit{display:block;margin-top:.45rem;color:#8294AC;font-size:.66rem}
         .discover-photo-credit a{color:#9CC7F5}
         .discover-note{margin:.85rem 0 0;color:#8FA2BD;font-size:.72rem;line-height:1.5}
-        .island-showcase-places{margin-top:.9rem;padding:1rem;border:1px solid rgba(56,214,160,.25);border-radius:13px;background:rgba(7,11,24,.28)}
+        .island-showcase-places{margin-top:.9rem;padding:.5rem 0;border:0;border-radius:0;background:transparent}
         .island-showcase-places-title{margin:0 0 .7rem;color:#E2E8F0;font-size:.82rem;font-weight:800}
         .island-showcase-place-list{display:flex;flex-wrap:wrap;gap:.45rem}
         .island-showcase-place{display:inline-flex;align-items:center;gap:.42rem;min-height:35px;padding:.42rem .7rem;border:1px solid rgba(181,195,216,.22);border-radius:999px;background:#17243A;color:#EAF2FC;font-size:.77rem;font-weight:700;cursor:pointer}
         .island-showcase-place[aria-pressed=true]{border-color:#38D6A0;background:rgba(16,185,129,.16);color:#A7F3D0}
         .island-showcase-place-count{color:#94A3B8;font-size:.69rem;font-weight:700}
-        .santiago-story{margin-top:1rem;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+        .santiago-story{margin-top:1rem;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:0!important}
         .santiago-story-head{display:flex;align-items:center;justify-content:space-between;gap:.7rem;margin-bottom:.8rem}
         .santiago-story-head h3{margin:0;color:#F8FAFC;font-size:1.05rem}
         .santiago-story-count{color:#A7F3D0;font-size:.76rem;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -305,12 +303,6 @@ export default function IslandShowcase({
           )}
         </div>
       )}
-
-      <button type="button" className="discover-cta discover-details-toggle" aria-expanded={showGuideDetails} onClick={() => setShowGuideDetails((value) => !value)}>
-        {showGuideDetails ? "Fechar guia e dicas" : `Explorar lugares e dicas de ${guideIsland}`}
-      </button>
-
-      {showGuideDetails && <IslandGuideLibrary island={guideIsland} />}
 
       {activeIsland && locations[activeIsland] && (
         <div className="island-showcase-places">
