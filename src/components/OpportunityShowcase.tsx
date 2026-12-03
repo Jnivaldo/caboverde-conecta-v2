@@ -110,7 +110,7 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
         }
         .opportunity-showcase-name { display:block; color:#F8FAFC; font-size:.88rem; font-weight:850; line-height:1.3; }
         .opportunity-showcase-description { display:block; margin-top:.28rem; color:#AFC0D6; font-size:.72rem; line-height:1.4; }
-        .opportunity-showcase-count { display:block; margin-top:.55rem; color:#6EE7B7; font-size:.7rem; font-weight:800; }
+        .opportunity-showcase-count { display:inline-flex; align-items:center; margin-top:.6rem; padding:.28rem .55rem; border:1px solid rgba(248,113,113,.38); border-radius:999px; background:rgba(127,29,29,.22); color:#FCA5A5; font-size:.76rem; font-weight:900; line-height:1.25; }
         @media(max-width:760px) {
           .opportunity-showcase-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
           .opportunity-showcase-card { min-height:100px; padding:.72rem; }
