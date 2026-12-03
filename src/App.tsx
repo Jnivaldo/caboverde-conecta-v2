@@ -577,7 +577,7 @@ export default function App() {
     const min = minPrice.trim() ? parsePrice(minPrice) : null;
     const max = maxPrice.trim() ? parsePrice(maxPrice) : null;
     const normalizeListingText = (value: string) =>
-      value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").trim().toLocaleLowerCase("pt-PT");
+      value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLocaleLowerCase("pt-PT");
     const isOpportunityCategory = (value: string) => {
       const normalized = normalizeListingText(value);
       return normalized.includes("oportun") || normalized === "emprego";
