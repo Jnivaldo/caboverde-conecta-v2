@@ -26,9 +26,18 @@ type IslandSlide = {
   fact: string;
 };
 
+type IslandPhoto = {
+  image: string;
+  alt: string;
+  caption: string;
+  credit?: string;
+  source?: string;
+};
+
 type IslandGuide = {
   subtitle: string;
   intro: string;
+  photos: IslandPhoto[];
   slides: IslandSlide[];
 };
 
@@ -83,11 +92,29 @@ const islandGuides: Record<string, IslandGuide> = {
   Santiago: {
     subtitle: "História viva, montanhas verdes e praias de águas tranquilas",
     intro: "Descubra a Cidade Velha, o Plateau, a Serra da Malagueta, os mercados de Assomada e a baía do Tarrafal.",
+    photos: [
+      { image: new URL("../../cidade velha.png", import.meta.url).href, alt: "Vista da Cidade Velha, Santiago", caption: "Cidade Velha · património e história" },
+      { image: new URL("../../cidade velha1.png", import.meta.url).href, alt: "Outro enquadramento da Cidade Velha", caption: "Cidade Velha · memória do Atlântico" },
+      { image: new URL("../../cidade velha2.png", import.meta.url).href, alt: "Paisagem histórica da Cidade Velha", caption: "Cidade Velha · património mundial" },
+      { image: new URL("../../Plateau.png", import.meta.url).href, alt: "Vista do Plateau, Praia", caption: "Plateau · coração da capital" },
+      { image: new URL("../../plateau1.png", import.meta.url).href, alt: "Vista aérea do Plateau, Praia", caption: "Plateau · cidade e arquitetura" },
+      { image: new URL("../../plateau2.png", import.meta.url).href, alt: "Edifícios e ruas do Plateau", caption: "Plateau · vida urbana" },
+      { image: new URL("../../serra malagueta.png", import.meta.url).href, alt: "Serra da Malagueta, Santiago", caption: "Serra da Malagueta · montanhas" },
+      { image: new URL("../../serra malagueta1.png", import.meta.url).href, alt: "Paisagem da Serra da Malagueta", caption: "Serra da Malagueta · natureza" },
+      { image: new URL("../../serra malagueta2.png", import.meta.url).href, alt: "Outro panorama da Serra da Malagueta", caption: "Serra da Malagueta · trilhos" },
+      { image: new URL("../../Cachupa.png", import.meta.url).href, alt: "Prato tradicional de cachupa", caption: "Cachupa · gastronomia cabo-verdiana" },
+      { image: "https://commons.wikimedia.org/wiki/Special:FilePath/Tarrafal_Beach_CV.jpg?width=1400", alt: "Baía e praia do Tarrafal, Santiago", caption: "Tarrafal · praia e mar", credit: "Ingo Wölbern · Domínio público", source: "https://commons.wikimedia.org/wiki/File:Tarrafal_Beach_CV.jpg" },
+    ],
     slides: santiagoSlides,
   },
   Sal: {
     subtitle: "Praias extensas, mar turquesa e salinas históricas",
     intro: "Uma ilha de paisagens costeiras, desportos náuticos e comunidades ligadas ao mar.",
+    photos: [
+      { image: "https://commons.wikimedia.org/wiki/Special:FilePath/Sal_SantaMaria.jpg?width=1400", alt: "Vista aérea de Santa Maria, ilha do Sal", caption: "Santa Maria · praia e vila", credit: "Martikkk · CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Sal_SantaMaria.jpg" },
+      { image: "https://commons.wikimedia.org/wiki/Special:FilePath/Buracona_IW1.jpg?width=1400", alt: "Piscina natural de Buracona, ilha do Sal", caption: "Buracona · costa vulcânica", credit: "Iwoelbern · Domínio público", source: "https://commons.wikimedia.org/wiki/File:Buracona_IW1.jpg" },
+      { image: "https://commons.wikimedia.org/wiki/Special:FilePath/Lighthouse_Sal.jpg?width=1400", alt: "Farol da Ponta do Sinó, ilha do Sal", caption: "Ponta do Sinó · farol e litoral", credit: "Miklos Kiss · CC BY-SA 2.0", source: "https://commons.wikimedia.org/wiki/File:Lighthouse_Sal.jpg" },
+    ],
     slides: [{
       title: "Santa Maria — a vida junto ao mar",
       category: "Praias e vida local",
@@ -102,6 +129,11 @@ const islandGuides: Record<string, IslandGuide> = {
   "São Vicente": {
     subtitle: "Música, cultura, baía e a energia do Mindelo",
     intro: "Explore a vida cultural do Mindelo, a música, o carnaval, as praias e os miradouros da ilha.",
+    photos: [
+      { image: "https://commons.wikimedia.org/wiki/Special:FilePath/Mindelo_-_Hafenbucht_nach_Sonnenuntergang.JPG?width=1400", alt: "Baía do Porto Grande ao pôr do sol, Mindelo", caption: "Mindelo · baía do Porto Grande", credit: "Franzfoto · CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Mindelo_-_Hafenbucht_nach_Sonnenuntergang.JPG" },
+      { image: "https://commons.wikimedia.org/wiki/Special:FilePath/Praia_da_Laginha_-_Mindelo_-_S%C3%A3o_Vicente_-_Cabo_Verde.jpg?width=1400", alt: "Praia da Laginha, Mindelo", caption: "Laginha · praia urbana", credit: "Kisoliveira · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Praia_da_Laginha_-_Mindelo_-_S%C3%A3o_Vicente_-_Cabo_Verde.jpg" },
+      { image: "https://commons.wikimedia.org/wiki/Special:FilePath/Monte_Cara_%28S_Vicente%2C_Cabo_Verde%29.JPG?width=1400", alt: "Monte Cara, São Vicente", caption: "Monte Cara · símbolo natural", credit: "Manuel de Sousa · CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:Monte_Cara_(S_Vicente,_Cabo_Verde).JPG" },
+    ],
     slides: [{
       title: "Mindelo — música e cultura à beira-mar",
       category: "Cultura e património",
@@ -116,31 +148,61 @@ const islandGuides: Record<string, IslandGuide> = {
   "Santo Antão": {
     subtitle: "Vales profundos, montanhas e trilhos inesquecíveis",
     intro: "Uma ilha de paisagens dramáticas, agricultura em socalcos e comunidades acolhedoras.",
+    photos: [
+      { image: new URL("../../paul e vales verde.png", import.meta.url).href, alt: "Vales verdes de Santo Antão", caption: "Paul · vales verdes" },
+      { image: "https://commons.wikimedia.org/wiki/Special:FilePath/ValeRibeiraPaul.JPG?width=1400", alt: "Vale da Ribeira do Paul, Santo Antão", caption: "Ribeira do Paul · paisagem de montanha", credit: "CorreiaPM · Domínio público", source: "https://commons.wikimedia.org/wiki/File:ValeRibeiraPaul.JPG" },
+      { image: "https://commons.wikimedia.org/wiki/Special:FilePath/The_Valley_at_Paul_on_Santo_Ant%C3%A3o,_Cape_Verde.jpg?width=1400", alt: "Panorama do vale do Paul, Santo Antão", caption: "Vale do Paul · panorama", credit: "As3.1415rin · CC BY-SA 3.0", source: "https://commons.wikimedia.org/wiki/File:The_Valley_at_Paul_on_Santo_Ant%C3%A3o,_Cape_Verde.jpg" },
+    ],
     slides: [{ title: "Paul e os vales verdes", category: "Natureza e caminhadas", story: "Os vales de Santo Antão revelam encostas, ribeiras, pequenas localidades e uma forte tradição agrícola. É uma ilha muito procurada por quem gosta de caminhadas e contacto com a natureza.", fact: "Ponta do Sol, Ribeira Grande, Paul e Porto Novo oferecem experiências muito diferentes." }],
   },
   "São Nicolau": {
     subtitle: "Tranquilidade, montanhas e tradições",
     intro: "Descubra a paisagem montanhosa, a cultura local e as pequenas comunidades desta ilha.",
+    photos: [
+      { image: new URL("../../monte gordo sao nicolau.png", import.meta.url).href, alt: "Parque Natural de Monte Gordo", caption: "Monte Gordo · natureza" },
+      { image: new URL("../../monte gordo sao nicolau1.png", import.meta.url).href, alt: "Paisagem de Monte Gordo", caption: "Monte Gordo · montanhas" },
+      { image: new URL("../../monte gordo sao nicolau2.png", import.meta.url).href, alt: "Outro panorama de Monte Gordo", caption: "São Nicolau · paisagem interior" },
+    ],
     slides: [{ title: "Monte Gordo e a paisagem de São Nicolau", category: "Natureza e património", story: "São Nicolau combina montanhas, vales, pequenas povoações e uma vida cultural ligada às tradições do arquipélago.", fact: "Ribeira Brava e Tarrafal de São Nicolau são dois dos principais centros da ilha." }],
   },
   "Boa Vista": {
     subtitle: "Dunas, praias extensas e horizontes abertos",
     intro: "Uma ilha de praias amplas, paisagens desérticas e comunidades com forte ligação ao mar.",
+    photos: [
+      { image: new URL("../../deserto de viana boavista.png", import.meta.url).href, alt: "Dunas do Deserto de Viana, Boa Vista", caption: "Deserto de Viana · dunas" },
+      { image: new URL("../../deserto de viana boavista1.png", import.meta.url).href, alt: "Paisagem do Deserto de Viana", caption: "Boa Vista · paisagem desértica" },
+      { image: new URL("../../deserto de viana boavista 2.png", import.meta.url).href, alt: "Outro enquadramento das dunas de Viana", caption: "Boa Vista · areia e horizonte" },
+    ],
     slides: [{ title: "Deserto de Viana e praias sem fim", category: "Natureza e paisagem", story: "A Boa Vista distingue-se pelas dunas, praias extensas e águas transparentes. Sal Rei é o centro urbano e ponto de partida para explorar a ilha.", fact: "O naufrágio do Cabo Santa Maria tornou-se um dos lugares mais conhecidos da costa." }],
   },
   Maio: {
     subtitle: "Praias serenas, natureza e ritmo tranquilo",
     intro: "Uma ilha para descobrir com calma, entre salinas, praias e pequenas comunidades.",
+    photos: [
+      { image: new URL("../../ilha do maio.png", import.meta.url).href, alt: "Paisagem da ilha do Maio", caption: "Maio · natureza tranquila" },
+      { image: new URL("../../maio.png", import.meta.url).href, alt: "Praia e paisagem da ilha do Maio", caption: "Maio · praias serenas" },
+      { image: new URL("../../vila do maio .png", import.meta.url).href, alt: "Vila do Maio, Porto Inglês", caption: "Porto Inglês · vida local" },
+    ],
     slides: [{ title: "Vila do Maio e as praias tranquilas", category: "Praias e vida local", story: "Maio oferece praias de areia clara, salinas, zonas naturais e uma atmosfera tranquila, ideal para conhecer a vida local sem pressa.", fact: "Porto Inglês é a principal vila e porta de entrada para a ilha." }],
   },
   Fogo: {
     subtitle: "Vulcão, vinho, pedra e identidade",
     intro: "Uma ilha marcada pelo vulcão, pelas paisagens de lava e pela cultura da região de Chã das Caldeiras.",
+    photos: [
+      { image: new URL("../../chan das caldeiras foto1.png", import.meta.url).href, alt: "Chã das Caldeiras, ilha do Fogo", caption: "Chã das Caldeiras · paisagem vulcânica" },
+      { image: new URL("../../chan das caldeiras fogo.png", import.meta.url).href, alt: "Paisagem de lava em Chã das Caldeiras", caption: "Fogo · terra de vulcão" },
+      { image: new URL("../../chan das caldeiras fogo2.png", import.meta.url).href, alt: "Outro panorama de Chã das Caldeiras", caption: "Pico do Fogo · natureza" },
+    ],
     slides: [{ title: "Pico do Fogo e Chã das Caldeiras", category: "Natureza e cultura", story: "O vulcão domina a paisagem e a identidade da ilha. Em Chã das Caldeiras, a vida adapta-se ao solo vulcânico e dá origem a produtos e tradições singulares.", fact: "São Filipe conserva um centro histórico conhecido pelos sobrados e pela arquitetura tradicional." }],
   },
   Brava: {
     subtitle: "Jardins, montanhas e poesia",
     intro: "A ilha mais pequena habitada do arquipélago oferece paisagens verdes, flores e um ambiente intimista.",
+    photos: [
+      { image: "https://commons.wikimedia.org/wiki/Special:FilePath/Cidade_de_Nova_Sintra%2C_ilha_Brava_-_Cabo_Verde.jpg?width=1400", alt: "Vista de Nova Sintra, ilha Brava", caption: "Nova Sintra · vila e montanhas", credit: "TxetxeCV · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Cidade_de_Nova_Sintra,_ilha_Brava_-_Cabo_Verde.jpg" },
+      { image: "https://commons.wikimedia.org/wiki/Special:FilePath/Faj%C3%A3_d%27%C3%A1gua%2C_Ilha_Brava_-_Cabo_Verde.jpg?width=1400", alt: "Baía de Fajã d'Água, ilha Brava", caption: "Fajã d'Água · baía costeira", credit: "TxetxeCV · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Faj%C3%A3_d%27%C3%A1gua,_Ilha_Brava_-_Cabo_Verde.jpg" },
+      { image: "https://commons.wikimedia.org/wiki/Special:FilePath/Ilheu_de_Cima_Cape_Verde.jpg?width=1400", alt: "Ilhéu de Cima, no arquipélago dos Ilhéus do Rombo, ao largo da Brava", caption: "Ilhéus do Rombo · ao largo da Brava", credit: "Ingo Wölbern · Domínio público", source: "https://commons.wikimedia.org/wiki/File:Ilheu_de_Cima_Cape_Verde.jpg" },
+    ],
     slides: [{ title: "Nova Sintra — a ilha-jardim", category: "Cultura e paisagem", story: "Brava é conhecida pelas paisagens verdes, flores, pequenas localidades e uma forte tradição cultural. Nova Sintra é um ponto de partida para descobrir a ilha.", fact: "Fajã d'Água é um dos lugares costeiros mais emblemáticos da Brava." }],
   },
 };
@@ -156,6 +218,7 @@ export default function IslandShowcase({
   const initialIsland = locations.Santiago ? "Santiago" : Object.keys(locations)[0] ?? "Santiago";
   const [guideIsland, setGuideIsland] = useState(initialIsland);
   const [slideIndex, setSlideIndex] = useState(0);
+  const [photoIndex, setPhotoIndex] = useState(0);
   const [showMore, setShowMore] = useState(false);
   useEffect(() => {
     if (!showMore) return;
@@ -171,6 +234,15 @@ export default function IslandShowcase({
   const guide = islandGuides[guideIsland] ?? islandGuides.Santiago;
   const slides = guide.slides;
   const currentSlide = slides[Math.min(slideIndex, slides.length - 1)];
+  const photos = guide.photos;
+  const currentPhoto = photos[photoIndex % photos.length];
+  useEffect(() => {
+    if (photos.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => {
+      setPhotoIndex((current) => (current + 1) % photos.length);
+    }, 5200);
+    return () => window.clearInterval(timer);
+  }, [guideIsland, photos.length]);
   const extendedStories: Record<string, string[]> = {
     "Cidade Velha — onde a história ganhou raízes": [
       "Cidade Velha, anteriormente conhecida como Ribeira Grande, ocupa um lugar central na história de Cabo Verde e das ligações atlânticas. Foi um dos primeiros núcleos urbanos portugueses estabelecidos nos trópicos e tornou-se um ponto importante das rotas marítimas entre a Europa, África e as Américas.",
@@ -258,6 +330,10 @@ export default function IslandShowcase({
   const selectIsland = (island: string) => {
     setGuideIsland(island);
     setSlideIndex(0);
+    setPhotoIndex(0);
+  };
+  const movePhoto = (direction: number) => {
+    setPhotoIndex((current) => (current + direction + photos.length) % photos.length);
   };
   const moveSlide = (direction: number) => {
     setSlideIndex((current) => (current + direction + slides.length) % slides.length);
@@ -288,6 +364,9 @@ export default function IslandShowcase({
         .island-story p{margin:0;color:#C3D0E2;font-size:.83rem;line-height:1.58}
         .island-fact{margin-top:.7rem;padding:.6rem .7rem;border-left:3px solid #34D399;border-radius:0 8px 8px 0;background:rgba(16,185,129,.08);color:#DCE8F5;font-size:.75rem;line-height:1.45}
         .island-controls{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.65rem}
+        .island-photo-controls{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.5rem;padding:.15rem .05rem}
+        .island-photo-controls .island-counter{color:#B8C9DD;font-size:.7rem}
+        .island-photo-controls .island-arrow{width:34px;height:34px}
         .island-counter{color:#AFC0D6;font-size:.72rem;font-weight:750;font-variant-numeric:tabular-nums}
         .island-arrows{display:flex;gap:.4rem}
         .island-arrow{width:38px;height:38px;border:1px solid rgba(167,243,208,.32);border-radius:10px;background:#14243A;color:#F8FAFC;font-size:1.1rem;cursor:pointer}
@@ -330,18 +409,16 @@ export default function IslandShowcase({
       <div className="island-card">
         <div>
           <div className="island-image">
-            {currentSlide.image
-              ? <img src={currentSlide.image} alt={currentSlide.alt ?? currentSlide.title} loading="lazy" />
-              : <div className="island-image-placeholder">Estamos a preparar a fotografia de {guideIsland}.<br />A história e os lugares desta ilha já podem ser explorados.</div>}
-            <span className="island-image-caption">{guideIsland} · {currentSlide.category}</span>
+            <img src={currentPhoto.image} alt={currentPhoto.alt} loading="lazy" />
+            <span className="island-image-caption">{currentPhoto.caption}</span>
           </div>
-          {currentSlide.credit && currentSlide.source && <span className="island-credit">Fotografia: {currentSlide.credit} · <a href={currentSlide.source} target="_blank" rel="noreferrer">fonte e licença</a></span>}
-          <div className="island-controls">
-            <span className="island-counter">{slideIndex + 1} / {slides.length} · {slides.length === 1 ? "Destaque da ilha" : "Percorra as fotografias"}</span>
-            {slides.length > 1 && <div className="island-arrows">
-              <button type="button" className="island-arrow" aria-label="Fotografia anterior" onClick={() => moveSlide(-1)}>‹</button>
-              <button type="button" className="island-arrow" aria-label="Fotografia seguinte" onClick={() => moveSlide(1)}>›</button>
-            </div>}
+          {currentPhoto.credit && currentPhoto.source && <span className="island-credit">Fotografia: {currentPhoto.credit} · <a href={currentPhoto.source} target="_blank" rel="noreferrer">fonte e licença</a></span>}
+          <div className="island-photo-controls">
+            <span className="island-counter">{photoIndex + 1} / {photos.length} fotografias · passagem automática</span>
+            <div className="island-arrows">
+              <button type="button" className="island-arrow" aria-label="Fotografia anterior" onClick={() => movePhoto(-1)}>‹</button>
+              <button type="button" className="island-arrow" aria-label="Fotografia seguinte" onClick={() => movePhoto(1)}>›</button>
+            </div>
           </div>
         </div>
 
@@ -351,6 +428,13 @@ export default function IslandShowcase({
           <p>{currentSlide.story}</p>
           <button type="button" className="island-read-more" onClick={() => setShowMore(true)}>LER MAIS <span aria-hidden="true">↗</span></button>
           <div className="island-fact"><strong>Sabia que?</strong> {currentSlide.fact}</div>
+          <div className="island-controls">
+            <span className="island-counter">História {slideIndex + 1} / {slides.length}</span>
+            {slides.length > 1 && <div className="island-arrows">
+              <button type="button" className="island-arrow" aria-label="História anterior" onClick={() => moveSlide(-1)}>‹</button>
+              <button type="button" className="island-arrow" aria-label="História seguinte" onClick={() => moveSlide(1)}>›</button>
+            </div>}
+          </div>
           <div className="island-footer">
             <button type="button" className="island-listings-cta" onClick={() => showListings(guideIsland)}>Ver anúncios em {guideIsland} →</button>
             <span className="island-count">{islandCounts(guideIsland)} anúncios publicados</span>

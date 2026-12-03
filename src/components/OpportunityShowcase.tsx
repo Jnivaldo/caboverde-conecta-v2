@@ -96,7 +96,7 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
           letter-spacing:.14em; text-transform:uppercase;
         }
         .opportunity-showcase-title {
-          margin:.28rem 0 0; color:#F8FAFC;
+          margin:.28rem 0 0; color:#FACC15;
           font-size:clamp(1.2rem,2.7vw,1.65rem);
           font-weight:850; letter-spacing:-.035em; line-height:1.15;
         }

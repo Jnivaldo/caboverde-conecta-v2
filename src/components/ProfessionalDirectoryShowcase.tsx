@@ -39,7 +39,7 @@ export default function ProfessionalDirectoryShowcase() {
       <div style={{ display: "flex", alignItems: "end", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 14 }}>
         <div>
           <span style={{ color: "#5EEAD4", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".13em" }}>CONHEÇA QUEM PRESTA SERVIÇOS EM CABO VERDE</span>
-          <h2 style={{ margin: ".3rem 0", color: "#F8FAFC", fontSize: "clamp(1.35rem,3vw,1.85rem)" }}>Empresas e Profissionais em Destaque</h2>
+          <h2 style={{ margin: ".3rem 0", color: "#FACC15", fontSize: "clamp(1.35rem,3vw,1.85rem)" }}>Empresas e Profissionais em Destaque</h2>
           <p style={{ margin: 0, color: "#B5C3D8", fontSize: ".88rem", lineHeight: 1.5 }}>Descubra empresas, especialistas e os serviços que oferecem.</p>
         </div>
         <a href="/profissional" style={{ color: "#A7F3D0", fontWeight: 800, textDecoration: "none", fontSize: ".88rem" }}>Criar página profissional ↗</a>
