@@ -18,6 +18,7 @@ const ListingPaymentsPanel = React.lazy(() => import("./components/ListingPaymen
 const FinancePanel = React.lazy(() => import("./components/FinancePanel"));
 const ListingReportsPanel = React.lazy(() => import("./components/ListingReportsPanel"));
 const ProfessionalPagesPanel = React.lazy(() => import("./components/ProfessionalPagesPanel"));
+const ProfessionalDirectoryShowcase = React.lazy(() => import("./components/ProfessionalDirectoryShowcase"));
 const ConectaEncomendasRotas = React.lazy(() => import("./components/ConectaEncomendasRotas"));
 
 
@@ -1328,6 +1329,10 @@ export default function App() {
                   document.getElementById("public-listings-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
                 }}
               />
+            </React.Suspense>
+
+            <React.Suspense fallback={<div style={{ minHeight: 180 }} />}>
+              <ProfessionalDirectoryShowcase />
             </React.Suspense>
 
             <section
