@@ -182,8 +182,8 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
         <div id="opportunity-procurement-list" style={{ marginTop: "1rem", paddingTop: "1rem", borderTop: "1px solid rgba(181,195,216,.18)" }}>
           <style>{`
             @keyframes opportunity-alert-pulse {
-              0%, 100% { opacity: 1; box-shadow: 0 0 0 1px rgba(245, 190, 35, .18), 0 0 7px 2px rgba(245, 190, 35, .28); filter: brightness(1.02); }
-              50% { opacity: .96; box-shadow: 0 0 0 2px rgba(245, 190, 35, .12), 0 0 11px 3px rgba(245, 190, 35, .38); filter: brightness(1.08); }
+              0%, 100% { opacity: 1; box-shadow: 0 0 0 1px rgba(245, 190, 35, .22), 0 0 9px 2px rgba(245, 190, 35, .34); filter: brightness(1.03); }
+              50% { opacity: .97; box-shadow: 0 0 0 2px rgba(245, 190, 35, .16), 0 0 13px 3px rgba(245, 190, 35, .44); filter: brightness(1.1); }
             }
             .opportunity-alert-badge {
               display: inline-flex; align-items: center; gap: .35rem;
