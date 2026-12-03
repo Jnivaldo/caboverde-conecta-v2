@@ -1,4 +1,5 @@
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import { supabase } from "../lib/supabase";
 
 type OpportunityListing = {
   category: string;
@@ -6,9 +7,12 @@ type OpportunityListing = {
   listingStatus: string;
 };
 
+type ProcurementOpportunity = { id: string; title: string; island: string | null; municipality: string | null; description: string | null; expires_at: string | null };
+
 type OpportunityShowcaseProps = {
   listings: OpportunityListing[];
   onSelectOpportunity: (subcategory: string) => void;
+  onSelectProcurement: (requestId: string) => void;
 };
 
 const OPPORTUNITY_TYPES = [
@@ -21,7 +25,31 @@ const OPPORTUNITY_TYPES = [
   { label: "Voluntariado", subcategory: "Voluntariado", icon: "♡", description: "Projetos e iniciativas para participar" },
 ];
 
-export default function OpportunityShowcase({ listings, onSelectOpportunity }: OpportunityShowcaseProps) {
+export default function OpportunityShowcase({ listings, onSelectOpportunity, onSelectProcurement }: OpportunityShowcaseProps) {
+  const [procurementOpportunities, setProcurementOpportunities] = useState<ProcurementOpportunity[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    async function loadProcurementOpportunities() {
+      const { data, error } = await supabase
+        .from("public_procurement_requests")
+        .select("id,title,island,municipality,description,expires_at")
+        .eq("category", "Oportunidades")
+        .eq("status", "active")
+        .gt("expires_at", new Date().toISOString())
+        .order("created_at", { ascending: false })
+        .limit(6);
+      if (!active) return;
+      if (error) {
+        console.error("Não foi possível carregar oportunidades de Procuro & Ofereço:", error.message);
+        return;
+      }
+      setProcurementOpportunities((data ?? []) as ProcurementOpportunity[]);
+    }
+    void loadProcurementOpportunities();
+    return () => { active = false; };
+  }, []);
+
   const published = useMemo(
     () => listings.filter((item) => item.listingStatus === "published" && item.category === "Oportunidades"),
     [listings]
@@ -125,6 +153,23 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity }: O
           );
         })}
       </div>
+
+      {procurementOpportunities.length > 0 && (
+        <div style={{ marginTop: "1rem", paddingTop: "1rem", borderTop: "1px solid rgba(181,195,216,.18)" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".6rem", flexWrap: "wrap", marginBottom: ".65rem" }}>
+            <strong style={{ color: "#F8FAFC", fontSize: ".9rem" }}>Vagas e pedidos publicados em Procuro &amp; Ofereço</strong>
+            <span style={{ color: "#6EE7B7", fontSize: ".72rem", fontWeight: 800 }}>{procurementOpportunities.length} {procurementOpportunities.length === 1 ? "oportunidade ativa" : "oportunidades ativas"}</span>
+          </div>
+          <div style={{ display: "grid", gap: ".55rem" }}>
+            {procurementOpportunities.map((request) => (
+              <button key={request.id} type="button" onClick={() => onSelectProcurement(request.id)} style={{ display: "grid", gap: ".3rem", width: "100%", padding: ".8rem .9rem", borderRadius: 11, border: "1px solid rgba(56,214,160,.28)", background: "rgba(7,11,24,.38)", color: "#F8FAFC", textAlign: "left", cursor: "pointer" }}>
+                <span style={{ fontWeight: 850, fontSize: ".86rem" }}>{request.title}</span>
+                <span style={{ color: "#AFC0D6", fontSize: ".74rem" }}>{[request.municipality, request.island].filter(Boolean).join(", ") || "Cabo Verde"} · Ver oportunidade e contacto</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }
