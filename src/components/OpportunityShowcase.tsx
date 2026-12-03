@@ -110,7 +110,7 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
         }
         .opportunity-showcase-name { display:block; color:#F8FAFC; font-size:.88rem; font-weight:850; line-height:1.3; }
         .opportunity-showcase-description { display:block; margin-top:.28rem; color:#AFC0D6; font-size:.72rem; line-height:1.4; }
-        .opportunity-showcase-count { display:block; margin-top:.55rem; color:#6EE7B7; font-size:.7rem; font-weight:800; }
+        .opportunity-showcase-count { display:block; margin-top:.55rem; color:#6EE7B7; font-size:.7rem; font-weight:800; }\n        .opportunity-showcase-count-number { color:#F87171; font-weight:900; }
         @media(max-width:760px) {
           .opportunity-showcase-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
           .opportunity-showcase-card { min-height:100px; padding:.72rem; }
@@ -147,7 +147,7 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
               <span style={{ minWidth: 0 }}>
                 <span className="opportunity-showcase-name">{item.label}</span>
                 <span className="opportunity-showcase-description">{item.description}</span>
-                <span className="opportunity-showcase-count">{count} {count === 1 ? "oportunidade publicada" : "oportunidades publicadas"}</span>
+                <span className="opportunity-showcase-count"><span className="opportunity-showcase-count-number">{count}</span>{" "}{count === 1 ? "oportunidade publicada" : "oportunidades publicadas"}</span>
               </span>
             </button>
           );
