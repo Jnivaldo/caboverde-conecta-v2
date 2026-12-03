@@ -43,6 +43,7 @@ export default function AdminListingMediaManager({ listingId, ownerId, adminId, 
       setMessage("Use JPG, PNG, WEBP, AVIF, MP4, WEBM ou MOV até 20 MB por ficheiro."); return;
     }
     setBusy(true); setMessage("");
+    let coverExists = Boolean(currentCover);
     try {
       for (const [index, file] of files.entries()) {
         const safe = file.name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g, "-").slice(-90);
@@ -57,10 +58,11 @@ export default function AdminListingMediaManager({ listingId, ownerId, adminId, 
           media_type: file.type.startsWith("video/") ? "video" : "image", sort_order: items.length + index
         });
         if (rowError) throw rowError;
-        if (!currentCover && file.type.startsWith("image/")) {
+        if (!coverExists && file.type.startsWith("image/")) {
           const { error: coverError } = await supabase.from("listings").update({ image_url: data.publicUrl }).eq("id", listingId);
           if (coverError) throw coverError;
           onCoverChange(data.publicUrl);
+          coverExists = true;
         }
       }
       await load(); setMessage("Fotografias atualizadas no anúncio publicado.");
