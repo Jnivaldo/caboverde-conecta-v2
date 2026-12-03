@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import IslandGuideLibrary from "./IslandGuideLibrary";
 
 type ShowcaseListing = {
   island: string;
@@ -256,63 +257,7 @@ export default function IslandShowcase({
         {showGuideDetails ? "Fechar guia e dicas" : `Explorar lugares e dicas de ${guideIsland}`}
       </button>
 
-      {showGuideDetails && (guideIsland === "Santiago" ? (
-        <div className="santiago-story" aria-label="Histórias ilustradas da ilha de Santiago">
-          <div className="santiago-story-head">
-            <h3>Uma viagem por Santiago, história a história</h3>
-            <span className="santiago-story-count">{storyIndex + 1} de {santiagoStories.length}</span>
-          </div>
-          <div className="santiago-story-progress" aria-hidden="true"><span style={{width: `${((storyIndex + 1) / santiagoStories.length) * 100}%`}} /></div>
-          <div className="santiago-story-panel" aria-live="polite">
-            <div>
-              <div className="santiago-story-image">
-                <img src={currentStory.image} alt={currentStory.alt} loading="lazy" />
-              </div>
-              <span className="santiago-story-credit">Fotografia: {currentStory.credit} · <a href={currentStory.source} target="_blank" rel="noreferrer">fonte e licença</a></span>
-            </div>
-            <div className="santiago-story-copy">
-              <span className="santiago-story-category">{currentStory.category}</span>
-              <h4>{currentStory.title}</h4>
-              <p>{currentStory.story}</p>
-              <div className="santiago-story-fact"><strong>Sabia que…</strong>{currentStory.fact}</div>
-              <div className="santiago-story-tip"><strong>Dica para o visitante</strong>{currentStory.tip}</div>
-            </div>
-          </div>
-          <div className="santiago-story-controls">
-            <div className="santiago-story-arrows">
-              <button type="button" className="santiago-story-arrow" aria-label="História anterior" onClick={() => moveStory(-1)}>‹</button>
-              <button type="button" className="santiago-story-arrow" aria-label="História seguinte" onClick={() => moveStory(1)}>›</button>
-            </div>
-            <div className="santiago-story-dots" aria-label="Escolher história">
-              {santiagoStories.map((story, index) => (
-                <button key={story.title} type="button" className="santiago-story-dot" aria-label={`Ver história ${index + 1}: ${story.title}`} aria-current={storyIndex === index} onClick={() => setStoryIndex(index)} />
-              ))}
-            </div>
-          </div>
-          {storyIndex === santiagoStories.length - 1 && (
-            <div className="santiago-story-final">
-              <p><strong>Agora que já conhece Santiago…</strong><br />Descubra hospedagem, restaurantes, viaturas e serviços anunciados na ilha. O contacto é feito diretamente com cada anunciante.</p>
-              <button type="button" className="discover-cta" onClick={() => showListings("Santiago")}>Explorar anúncios em Santiago <span aria-hidden="true"> →</span></button>
-            </div>
-          )}
-        </div>
-      ) : guide ? (
-        <div className="discover-guide">
-          <h3>O que descobrir em {guideIsland}</h3>
-          <p>{guide.intro}</p>
-          <div className="discover-guide-grid">
-            <div><h4>Lugares a conhecer</h4><ul>{guide.highlights.map((item) => <li key={item}>{item}</li>)}</ul></div>
-            <div><h4>Dicas para aproveitar melhor</h4><ul>{guide.tips.map((item) => <li key={item}>{item}</li>)}</ul></div>
-          </div>
-          <p className="discover-note">A informação é um guia inicial. Confirme horários, acessos, condições do mar e disponibilidade dos serviços antes de viajar.</p>
-        </div>
-      ) : (
-        <div className="discover-guide">
-          <h3>O guia de {guideIsland} está a ser preparado</h3>
-          <p>Estamos a reunir informação local, lugares de interesse, rotas e dicas práticas para apresentar esta ilha com o mesmo cuidado. Entretanto, pode explorar os anúncios publicados e contactar diretamente os anunciantes.</p>
-          <button type="button" className="discover-cta" onClick={() => showListings(guideIsland)}>Explorar anúncios em {guideIsland} <span aria-hidden="true"> →</span></button>
-        </div>
-      ))}
+      {showGuideDetails && <IslandGuideLibrary island={guideIsland} />}
 
       {activeIsland && locations[activeIsland] && (
         <div className="island-showcase-places">
