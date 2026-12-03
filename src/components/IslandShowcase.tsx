@@ -162,7 +162,7 @@ export default function IslandShowcase({
         .discover-kicker{color:#6EE7B7;font-size:.7rem;font-weight:850;letter-spacing:.15em;text-transform:uppercase}
         .discover-title{margin:.3rem 0 0;color:#F8FAFC;font-size:clamp(1.35rem,3vw,2rem);font-weight:900;letter-spacing:-.04em;line-height:1.12}
         .discover-intro{margin:.55rem 0 1.15rem;color:#B5C3D8;font-size:.92rem;line-height:1.6;max-width:760px}
-        .discover-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);gap:1rem;align-items:stretch}
+        .discover-feature{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:1rem;align-items:stretch;max-width:900px;margin:.75rem auto 0;padding:.85rem;border:1px solid rgba(96,165,250,.2);border-radius:15px;background:rgba(7,11,24,.34)}\n        .discover-feature-image{position:relative;min-height:250px;overflow:hidden;border-radius:11px;background:#0B1220}\n        .discover-feature-image img{display:block;width:100%;height:100%;min-height:250px;object-fit:cover}\n        .discover-feature-copy{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:.25rem}\n        .discover-feature-label{color:#6EE7B7;font-size:.68rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase}\n        .discover-feature-label span{color:#8294AC;padding:0 .2rem}\n        .discover-feature-copy h3{margin:.35rem 0 .5rem;color:#F8FAFC;font-size:clamp(1.1rem,2.2vw,1.5rem);line-height:1.18}\n        .discover-feature-subtitle{color:#A7F3D0;font-size:.82rem;line-height:1.4}\n        .discover-feature-copy p{margin:.55rem 0 0;color:#C3D0E2;font-size:.82rem;line-height:1.55}\n        .discover-feature-fact,.discover-feature-tip{margin-top:.55rem;padding:.55rem .65rem;border-radius:9px;background:rgba(15,23,42,.62);color:#DCE8F5;font-size:.72rem;line-height:1.45}\n        .discover-feature-fact strong,.discover-feature-tip strong{display:block;margin-bottom:.15rem;color:#A7F3D0;font-size:.63rem;letter-spacing:.05em;text-transform:uppercase}
         .discover-photo{position:relative;min-height:300px;overflow:hidden;border-radius:16px;background:#0B1220}
         .discover-photo img{width:100%;height:100%;min-height:300px;object-fit:cover;display:block}
         .discover-photo:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(3,8,18,.75));pointer-events:none}
@@ -198,7 +198,7 @@ export default function IslandShowcase({
         .santiago-story-count{color:#A7F3D0;font-size:.76rem;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
         .santiago-story-progress{height:4px;overflow:hidden;margin:.65rem 0 1rem;border-radius:99px;background:rgba(148,163,184,.18)}
         .santiago-story-progress span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#14B8A6,#A7F3D0);transition:width .25s ease}
-        .santiago-story-panel{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);gap:1.1rem;align-items:stretch}
+        .santiago-story-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.1rem;align-items:stretch}
         .santiago-story-image{position:relative;min-height:310px;overflow:hidden;border-radius:13px;background:#0B1220}
         .santiago-story-image img{display:block;width:100%;height:100%;min-height:310px;object-fit:cover}
         .santiago-story-credit{display:block;margin-top:.45rem;color:#8294AC;font-size:.65rem;line-height:1.45}
@@ -219,7 +219,7 @@ export default function IslandShowcase({
         .santiago-story-final{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1rem;padding:1rem;border:1px solid rgba(56,214,160,.28);border-radius:13px;background:rgba(16,185,129,.09)}
         .santiago-story-final p{margin:0;color:#DCE8F5;font-size:.83rem;line-height:1.5}
         .santiago-story-final .discover-cta{margin:0;white-space:nowrap}
-        @media(max-width:760px){.santiago-story-panel{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:.7rem;align-items:start}.santiago-story-image,.santiago-story-image img{min-height:145px;max-height:165px}.santiago-story-copy{padding:0}.santiago-story-copy h4{font-size:1rem;margin:.25rem 0 .4rem}.santiago-story-copy p{font-size:.76rem;line-height:1.45}.santiago-story-fact,.santiago-story-tip{margin-top:.45rem;padding:.5rem;font-size:.7rem;line-height:1.4}.santiago-story-head{margin-bottom:.35rem}.santiago-story-progress{margin:.4rem 0 .65rem}.santiago-story-final{align-items:stretch;flex-direction:column}.santiago-story-final .discover-cta{align-self:stretch}.discover-hero{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:.7rem;align-items:center}.discover-photo,.discover-photo img{min-height:132px;max-height:155px}.discover-photo-label{left:.55rem;bottom:.5rem;font-size:.68rem}.discover-copy{padding:0}.discover-copy h3{font-size:1.05rem;margin:.2rem 0 .35rem}.discover-copy p{font-size:.75rem;line-height:1.4;margin-top:.35rem!important}.discover-copy strong{font-size:.76rem!important}.discover-copy .discover-cta{margin-top:.5rem;min-height:38px;padding:.5rem .65rem;font-size:.72rem}.discover-islands{display:flex;overflow-x:auto;gap:.4rem;margin-top:.65rem;padding-bottom:.25rem;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.discover-island{flex:0 0 auto;padding:.48rem .65rem;justify-content:center;text-align:center;min-height:38px;scroll-snap-align:start}.discover-island small,.discover-island b{display:none}.discover-island strong{font-size:.74rem}.discover-guide-grid{grid-template-columns:1fr}.discover-intro{font-size:.76rem;line-height:1.4;margin:.35rem 0 .65rem}.discover-kicker{font-size:.62rem}.discover-title{font-size:1.25rem}.discover-photo-credit{font-size:.58rem}.discover-details-toggle{width:100%;margin-top:.6rem;min-height:39px}.santiago-story,.discover-guide{margin-top:.65rem}.santiago-story-credit{font-size:.58rem}.santiago-story-controls{margin-top:.65rem}.santiago-story-arrow{width:38px;height:38px}.santiago-story-dots{gap:.32rem}}
+        @media(max-width:760px){.discover-feature{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:.65rem;padding:.6rem;margin-top:.55rem}.discover-feature-image,.discover-feature-image img{min-height:150px;max-height:180px}.discover-feature-copy h3{font-size:.98rem;margin:.2rem 0 .35rem}.discover-feature-subtitle{font-size:.7rem}.discover-feature-copy p{font-size:.7rem;line-height:1.4;margin-top:.35rem}.discover-feature-fact,.discover-feature-tip{font-size:.65rem;padding:.42rem .48rem;margin-top:.4rem}.discover-feature-copy .discover-cta{margin-top:.5rem;min-height:36px;padding:.45rem .6rem;font-size:.68rem;align-self:flex-start}.santiago-story-panel{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:.7rem;align-items:start}.santiago-story-image,.santiago-story-image img{min-height:145px;max-height:165px}.santiago-story-copy{padding:0}.santiago-story-copy h4{font-size:1rem;margin:.25rem 0 .4rem}.santiago-story-copy p{font-size:.76rem;line-height:1.45}.santiago-story-fact,.santiago-story-tip{margin-top:.45rem;padding:.5rem;font-size:.7rem;line-height:1.4}.santiago-story-head{margin-bottom:.35rem}.santiago-story-progress{margin:.4rem 0 .65rem}.santiago-story-final{align-items:stretch;flex-direction:column}.santiago-story-final .discover-cta{align-self:stretch}.discover-islands{display:flex;overflow-x:auto;gap:.4rem;margin-top:.65rem;padding-bottom:.25rem;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.discover-island{flex:0 0 auto;padding:.48rem .65rem;justify-content:center;text-align:center;min-height:38px;scroll-snap-align:start}.discover-island small,.discover-island b{display:none}.discover-island strong{font-size:.74rem}.discover-guide-grid{grid-template-columns:1fr}.discover-intro{font-size:.76rem;line-height:1.4;margin:.35rem 0 .65rem}.discover-kicker{font-size:.62rem}.discover-title{font-size:1.25rem}.discover-photo-credit{font-size:.58rem}.discover-details-toggle{width:100%;margin-top:.6rem;min-height:39px}.santiago-story,.discover-guide{margin-top:.65rem}.discover-feature .discover-photo-credit{font-size:.54rem}.discover-feature .discover-photo-label{left:.55rem;bottom:.5rem;font-size:.65rem}.santiago-story-credit{font-size:.58rem}.santiago-story-controls{margin-top:.65rem}.santiago-story-arrow{width:38px;height:38px}.santiago-story-dots{gap:.32rem}}
         @media(max-width:390px){.discover-island strong{font-size:.79rem}.discover-island small{font-size:.66rem}}
         @media(prefers-reduced-motion:reduce){.discover-island{transition:none}}
       `}</style>
@@ -228,21 +228,36 @@ export default function IslandShowcase({
       <h2 className="discover-title" id="island-showcase-title">Nove ilhas. Mil maneiras de viver Cabo Verde.</h2>
       <p className="discover-intro">Descubra lugares, histórias, praias, sabores e experiências. Depois encontre hospedagem, restaurantes, transportes e serviços anunciados na ilha que escolheu.</p>
 
-      <div className="discover-hero">
-        <div className="discover-photo">
-          {photo ? <img src={photo.src} alt={photo.alt} loading="lazy" /> : <div style={{minHeight:300,height:"100%",display:"grid",placeItems:"center",background:"linear-gradient(135deg,#172B46,#0B1220)",color:"#A7F3D0",fontSize:"1rem",fontWeight:800}}>Guia de {guideIsland} em preparação</div>}
+      <div className="discover-feature">
+        <div className="discover-feature-image">
+          <img src={guideIsland === "Santiago" ? currentStory.image : (photo?.src ?? "")} alt={guideIsland === "Santiago" ? currentStory.alt : (photo?.alt ?? `Paisagem da ilha de ${guideIsland}`)} loading="lazy" />
           <span className="discover-photo-label">{guideIsland} · Cabo Verde</span>
         </div>
-        <div className="discover-copy">
-          <span className="discover-kicker">Ilha em destaque</span>
-          <h3>{guideIsland}</h3>
-          <strong style={{color:"#A7F3D0",fontSize:".9rem",lineHeight:1.45}}>{guide?.subtitle ?? "Descubra a identidade desta ilha"}</strong>
-          <p style={{marginTop:".65rem"}}>{guide?.intro ?? "Estamos a preparar um guia com os lugares mais interessantes, experiências locais e dicas práticas para visitar esta ilha."}</p>
+        <div className="discover-feature-copy">
+          <div className="discover-feature-label">Ilha em destaque <span>·</span> {guideIsland === "Santiago" ? currentStory.category : "Guia da ilha"}</div>
+          <h3>{guideIsland === "Santiago" ? currentStory.title : guideIsland}</h3>
+          <strong className="discover-feature-subtitle">{guide?.subtitle ?? "Descubra a identidade desta ilha"}</strong>
+          <p>{guideIsland === "Santiago" ? currentStory.story : (guide?.intro ?? "Estamos a preparar um guia com os lugares mais interessantes, experiências locais e dicas práticas para visitar esta ilha.")}</p>
+          {guideIsland === "Santiago" && <>
+            <div className="discover-feature-fact"><strong>Sabia que…</strong>{currentStory.fact}</div>
+            <div className="discover-feature-tip"><strong>Dica para o visitante</strong>{currentStory.tip}</div>
+          </>}
           <button type="button" className="discover-cta" onClick={() => showListings(guideIsland)}>Ver anúncios em {guideIsland} <span aria-hidden="true"> →</span></button>
-          {photo && <span className="discover-photo-credit">Fotografia: {photo.credit} · <a href={photo.source} target="_blank" rel="noreferrer">ver fonte e licença</a></span>}
+          <span className="discover-photo-credit">Fotografia: {guideIsland === "Santiago" ? currentStory.credit : (photo?.credit ?? "Imagem ilustrativa")} · {guideIsland === "Santiago" ? <a href={currentStory.source} target="_blank" rel="noreferrer">fonte e licença</a> : (photo && <a href={photo.source} target="_blank" rel="noreferrer">ver fonte e licença</a>)}</span>
         </div>
       </div>
-
+      {guideIsland === "Santiago" && (
+        <div className="santiago-story-controls" aria-label="Navegar pelas histórias de Santiago">
+          <span className="santiago-story-count">{storyIndex + 1} de {santiagoStories.length} histórias</span>
+          <div className="santiago-story-arrows">
+            <button type="button" className="santiago-story-arrow" aria-label="História anterior" onClick={() => moveStory(-1)}>‹</button>
+            <button type="button" className="santiago-story-arrow" aria-label="História seguinte" onClick={() => moveStory(1)}>›</button>
+          </div>
+          <div className="santiago-story-dots" aria-label="Escolher história">
+            {santiagoStories.map((story, index) => <button key={story.title} type="button" className="santiago-story-dot" aria-label={`Ver história ${index + 1}: ${story.title}`} aria-current={storyIndex === index} onClick={() => setStoryIndex(index)} />)}
+          </div>
+        </div>
+      )}
       <div className="discover-islands" aria-label="Escolher ilha para descobrir">
         {islands.map((island) => (
           <button key={island} type="button" className="discover-island" aria-pressed={guideIsland === island} onClick={() => { setGuideIsland(island); setStoryIndex(0); }}>
