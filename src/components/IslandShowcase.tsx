@@ -137,6 +137,7 @@ export default function IslandShowcase({
 }: IslandShowcaseProps) {
   const [guideIsland, setGuideIsland] = useState("Santiago");
   const [storyIndex, setStoryIndex] = useState(0);
+  const [showGuideDetails, setShowGuideDetails] = useState(false);
   const published = useMemo(
     () => listings.filter((listing) => listing.listingStatus === "published"),
     [listings]
@@ -219,7 +220,7 @@ export default function IslandShowcase({
         .santiago-story-final{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1rem;padding:1rem;border:1px solid rgba(56,214,160,.28);border-radius:13px;background:rgba(16,185,129,.09)}
         .santiago-story-final p{margin:0;color:#DCE8F5;font-size:.83rem;line-height:1.5}
         .santiago-story-final .discover-cta{margin:0;white-space:nowrap}
-        @media(max-width:760px){.santiago-story-panel{grid-template-columns:1fr}.santiago-story-image,.santiago-story-image img{min-height:220px;max-height:300px}.santiago-story-final{align-items:stretch;flex-direction:column}.santiago-story-final .discover-cta{align-self:stretch}.discover-hero{grid-template-columns:1fr}.discover-photo,.discover-photo img{min-height:230px;max-height:280px}.discover-islands{grid-template-columns:repeat(2,minmax(0,1fr))}.discover-guide-grid{grid-template-columns:1fr}.discover-island{padding:.68rem}}
+        @media(max-width:760px){.santiago-story-panel{grid-template-columns:1fr}.santiago-story-image,.santiago-story-image img{min-height:220px;max-height:300px}.santiago-story-final{align-items:stretch;flex-direction:column}.santiago-story-final .discover-cta{align-self:stretch}.discover-hero{grid-template-columns:1fr;gap:.45rem}.discover-photo,.discover-photo img{min-height:190px;max-height:210px}.discover-islands{grid-template-columns:repeat(3,minmax(0,1fr));gap:.42rem;margin-top:.7rem}.discover-island{padding:.55rem .5rem;justify-content:center;text-align:center;min-height:42px}.discover-island small,.discover-island b{display:none}.discover-island strong{font-size:.78rem}.discover-guide-grid{grid-template-columns:1fr}.discover-intro{font-size:.82rem;line-height:1.45;margin-bottom:.7rem}.discover-copy{padding:.45rem .1rem}.discover-copy p{font-size:.83rem;line-height:1.45}.discover-copy .discover-cta{margin-top:.7rem}.discover-photo-credit{font-size:.62rem}.discover-details-toggle{width:100%;margin-top:.8rem}.santiago-story,.discover-guide{margin-top:.7rem}}
         @media(max-width:390px){.discover-island strong{font-size:.79rem}.discover-island small{font-size:.66rem}}
         @media(prefers-reduced-motion:reduce){.discover-island{transition:none}}
       `}</style>
@@ -251,7 +252,11 @@ export default function IslandShowcase({
         ))}
       </div>
 
-      {guideIsland === "Santiago" ? (
+      <button type="button" className="discover-cta discover-details-toggle" aria-expanded={showGuideDetails} onClick={() => setShowGuideDetails((value) => !value)}>
+        {showGuideDetails ? "Fechar guia e dicas" : `Explorar lugares e dicas de ${guideIsland}`}
+      </button>
+
+      {showGuideDetails && (guideIsland === "Santiago" ? (
         <div className="santiago-story" aria-label="Histórias ilustradas da ilha de Santiago">
           <div className="santiago-story-head">
             <h3>Uma viagem por Santiago, história a história</h3>
@@ -307,7 +312,7 @@ export default function IslandShowcase({
           <p>Estamos a reunir informação local, lugares de interesse, rotas e dicas práticas para apresentar esta ilha com o mesmo cuidado. Entretanto, pode explorar os anúncios publicados e contactar diretamente os anunciantes.</p>
           <button type="button" className="discover-cta" onClick={() => showListings(guideIsland)}>Explorar anúncios em {guideIsland} <span aria-hidden="true"> →</span></button>
         </div>
-      )}
+      ))}
 
       {activeIsland && locations[activeIsland] && (
         <div className="island-showcase-places">
