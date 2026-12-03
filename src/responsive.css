@@ -486,7 +486,7 @@ main article.listing-card-featured .listing-featured-badge {
   color:#FDE68A; font-size:.72rem; font-weight:950; letter-spacing:.16em;
 }
 .premium-showcase-title {
-  margin:.28rem 0 .25rem; color:#FFF9E8; font-size:clamp(1.45rem,3vw,2rem);
+  margin:.28rem 0 .25rem; color:#FACC15; font-size:clamp(1.45rem,3vw,2rem);
   line-height:1.15; letter-spacing:-.035em; font-weight:900;
 }
 .premium-showcase-subtitle { margin:0; max-width:620px; color:#C6D0DF; font-size:.88rem; line-height:1.5; }
