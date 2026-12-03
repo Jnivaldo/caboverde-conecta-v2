@@ -218,7 +218,6 @@ export default function IslandShowcase({
   const initialIsland = locations.Santiago ? "Santiago" : Object.keys(locations)[0] ?? "Santiago";
   const [guideIsland, setGuideIsland] = useState(initialIsland);
   const [slideIndex, setSlideIndex] = useState(0);
-  const [photoIndex, setPhotoIndex] = useState(0);
   const [showMore, setShowMore] = useState(false);
   useEffect(() => {
     if (!showMore) return;
@@ -235,14 +234,10 @@ export default function IslandShowcase({
   const slides = guide.slides;
   const currentSlide = slides[Math.min(slideIndex, slides.length - 1)];
   const photos = guide.photos;
-  const currentPhoto = photos[photoIndex % photos.length];
-  useEffect(() => {
-    if (photos.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => {
-      setPhotoIndex((current) => (current + 1) % photos.length);
-    }, 5200);
-    return () => window.clearInterval(timer);
-  }, [guideIsland, photos.length]);
+  // A fotografia acompanha sempre a história selecionada; nunca roda de forma independente.
+  const currentPhoto = currentSlide.image
+    ? { image: currentSlide.image, alt: currentSlide.alt ?? currentSlide.title, caption: currentSlide.title, credit: currentSlide.credit, source: currentSlide.source }
+    : photos[0];
   const extendedStories: Record<string, string[]> = {
     "Cidade Velha — onde a história ganhou raízes": [
       "Cidade Velha, anteriormente conhecida como Ribeira Grande, ocupa um lugar central na história de Cabo Verde e das ligações atlânticas. Foi um dos primeiros núcleos urbanos portugueses estabelecidos nos trópicos e tornou-se um ponto importante das rotas marítimas entre a Europa, África e as Américas.",
@@ -330,10 +325,6 @@ export default function IslandShowcase({
   const selectIsland = (island: string) => {
     setGuideIsland(island);
     setSlideIndex(0);
-    setPhotoIndex(0);
-  };
-  const movePhoto = (direction: number) => {
-    setPhotoIndex((current) => (current + direction + photos.length) % photos.length);
   };
   const moveSlide = (direction: number) => {
     setSlideIndex((current) => (current + direction + slides.length) % slides.length);
@@ -413,13 +404,6 @@ export default function IslandShowcase({
             <span className="island-image-caption">{currentPhoto.caption}</span>
           </div>
           {currentPhoto.credit && currentPhoto.source && <span className="island-credit">Fotografia: {currentPhoto.credit} · <a href={currentPhoto.source} target="_blank" rel="noreferrer">fonte e licença</a></span>}
-          <div className="island-photo-controls">
-            <span className="island-counter">{photoIndex + 1} / {photos.length} fotografias · passagem automática</span>
-            <div className="island-arrows">
-              <button type="button" className="island-arrow" aria-label="Fotografia anterior" onClick={() => movePhoto(-1)}>‹</button>
-              <button type="button" className="island-arrow" aria-label="Fotografia seguinte" onClick={() => movePhoto(1)}>›</button>
-            </div>
-          </div>
         </div>
 
         <div className="island-story">
