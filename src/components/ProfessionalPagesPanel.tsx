@@ -403,6 +403,30 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
         </div>
         <button type="submit" disabled={busy || ownPage?.status === "suspended"} style={{ fontFamily: "inherit", background: busy ? "#334155" : "#2563EB", color: "white", border: 0, borderRadius: 10, padding: ".9rem 1rem", fontWeight: 850, cursor: busy ? "wait" : "pointer" }}>{busy ? "A guardar…" : ownPage ? "Guardar alterações" : "Criar página profissional"}</button>
       </form>
+
+      <section aria-label="Pré-visualização da página profissional" style={{ marginTop: 22, border: "1px solid rgba(56,214,160,.42)", borderRadius: 16, overflow: "hidden", background: "#0B1424" }}>
+        <div style={{ padding: "1rem 1.1rem", borderBottom: "1px solid rgba(148,163,184,.18)", background: "linear-gradient(110deg,rgba(16,185,129,.12),rgba(37,99,235,.10))" }}>
+          <span style={{ color: "#5EEAD4", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".12em" }}>VISTA DO VISITANTE</span>
+          <h2 style={{ margin: ".25rem 0 0", fontSize: "1.2rem" }}>Assim será apresentada a sua empresa</h2>
+          <p style={{ color: "#B5C3D8", margin: ".35rem 0 0", fontSize: ".86rem" }}>Esta área mostra a apresentação e os serviços que os visitantes verão na sua página pública.</p>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "minmax(0, .9fr) minmax(0, 1.1fr)", gap: 0 }}>
+          <div style={{ minHeight: 190, background: "#111D31", display: "grid", placeItems: "center", overflow: "hidden" }}>
+            {ownPage?.gallery_urls?.[0] ? <img src={ownPage.gallery_urls[0]} alt="Fotografia principal da página profissional" style={{ width: "100%", height: "100%", minHeight: 190, maxHeight: 300, objectFit: "cover" }} /> : <div style={{ padding: 24, textAlign: "center", color: "#94A3B8" }}><div style={{ fontSize: "2.2rem", marginBottom: 8 }}>▧</div><strong style={{ color: "#D7E6F4", display: "block" }}>A sua fotografia principal</strong><span style={{ fontSize: ".82rem" }}>Adicione fotografias na galeria para valorizar o seu trabalho.</span></div>}
+          </div>
+          <div style={{ padding: "1.1rem", minWidth: 0 }}>
+            <span style={{ color: "#5EEAD4", fontSize: ".7rem", fontWeight: 850, letterSpacing: ".12em" }}>PERFIL PROFISSIONAL</span>
+            <h3 style={{ margin: ".35rem 0", fontSize: "1.35rem", overflowWrap: "anywhere" }}>{businessName.trim() || "Nome da empresa ou profissional"}</h3>
+            <p style={{ color: "#93C5FD", fontSize: ".82rem", margin: "0 0 .75rem" }}>📍 {municipality || "Concelho"}{island ? ", " + island : ""}</p>
+            <p style={{ color: description.trim() ? "#D7E6F4" : "#94A3B8", lineHeight: 1.65, whiteSpace: "pre-wrap", overflowWrap: "anywhere", margin: 0 }}>{description.trim() || "A sua apresentação aparecerá aqui. Descreva a sua experiência, os serviços que presta e o que distingue o seu trabalho."}</p>
+            {servicesText.split(",").map(item => item.trim()).filter(Boolean).length > 0 && <div style={{ display: "flex", flexWrap: "wrap", gap: 7, marginTop: 14 }}>{servicesText.split(",").map(item => item.trim()).filter(Boolean).slice(0,15).map(service => <span key={service} style={{ border: "1px solid rgba(96,165,250,.32)", background: "rgba(37,99,235,.10)", color: "#BFDBFE", padding: ".35rem .6rem", borderRadius: 99, fontSize: ".78rem" }}>{service}</span>)}</div>}
+            {whatsapp.trim() && <div style={{ marginTop: 14, color: "#86EFAC", fontSize: ".82rem", fontWeight: 750 }}>WhatsApp de contacto configurado</div>}
+          </div>
+        </div>
+        <div style={{ padding: ".75rem 1rem", borderTop: "1px solid rgba(148,163,184,.16)", color: "#94A3B8", fontSize: ".78rem" }}>
+          {ownPage ? "Pré-visualização baseada nos dados atuais e na última galeria guardada. Guarde as alterações para atualizar a página pública." : "Pré-visualização em tempo real. A página pública será criada quando selecionar «Criar página profissional»."}
+        </div>
+      </section>
       {ownPage && ownPage.status === "active" && <a href={pageUrl} target="_blank" rel="noreferrer" style={{ display: "inline-block", marginTop: 14, color: "#93C5FD", fontWeight: 750 }}>Abrir e partilhar a minha página ↗</a>}
     </section>
 
