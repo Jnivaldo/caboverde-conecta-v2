@@ -253,6 +253,59 @@ export default function IslandShowcase({
         ))}
       </div>
 
+      {guideIsland === "Santiago" && (
+        <div className="santiago-story" aria-label="Histórias ilustradas da ilha de Santiago">
+          <div className="santiago-story-head">
+            <h3>Uma viagem por Santiago, história a história</h3>
+            <span className="santiago-story-count">{storyIndex + 1} de {santiagoStories.length}</span>
+          </div>
+          <div className="santiago-story-progress" aria-hidden="true">
+            <span style={{ width: `${((storyIndex + 1) / santiagoStories.length) * 100}%` }} />
+          </div>
+          <div className="santiago-story-panel" aria-live="polite">
+            <div>
+              <div className="santiago-story-image">
+                <img src={currentStory.image} alt={currentStory.alt} loading="lazy" />
+              </div>
+              <span className="santiago-story-credit">
+                Fotografia: {currentStory.credit} · <a href={currentStory.source} target="_blank" rel="noreferrer">fonte e licença</a>
+              </span>
+            </div>
+            <div className="santiago-story-copy">
+              <span className="santiago-story-category">{currentStory.category}</span>
+              <h4>{currentStory.title}</h4>
+              <p>{currentStory.story}</p>
+              <div className="santiago-story-fact"><strong>Sabia que…</strong>{currentStory.fact}</div>
+              <div className="santiago-story-tip"><strong>Dica para o visitante</strong>{currentStory.tip}</div>
+            </div>
+          </div>
+          <div className="santiago-story-controls">
+            <div className="santiago-story-arrows">
+              <button type="button" className="santiago-story-arrow" aria-label="História anterior" onClick={() => moveStory(-1)}>‹</button>
+              <button type="button" className="santiago-story-arrow" aria-label="História seguinte" onClick={() => moveStory(1)}>›</button>
+            </div>
+            <div className="santiago-story-dots" aria-label="Escolher história">
+              {santiagoStories.map((story, index) => (
+                <button
+                  key={story.title}
+                  type="button"
+                  className="santiago-story-dot"
+                  aria-label={`Ver história ${index + 1}: ${story.title}`}
+                  aria-current={storyIndex === index}
+                  onClick={() => setStoryIndex(index)}
+                />
+              ))}
+            </div>
+          </div>
+          {storyIndex === santiagoStories.length - 1 && (
+            <div className="santiago-story-final">
+              <p><strong>Agora que já conhece Santiago…</strong><br />Descubra hospedagem, restaurantes, viaturas e serviços anunciados na ilha. O contacto é feito diretamente com cada anunciante.</p>
+              <button type="button" className="discover-cta" onClick={() => showListings("Santiago")}>Explorar anúncios em Santiago <span aria-hidden="true"> →</span></button>
+            </div>
+          )}
+        </div>
+      )}
+
       <button type="button" className="discover-cta discover-details-toggle" aria-expanded={showGuideDetails} onClick={() => setShowGuideDetails((value) => !value)}>
         {showGuideDetails ? "Fechar guia e dicas" : `Explorar lugares e dicas de ${guideIsland}`}
       </button>
