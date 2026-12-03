@@ -75,7 +75,7 @@ export default function IslandShowcase({
     published.filter((listing) => listing.island === island && listing.municipality === municipality).length;
   const islands = Object.keys(locations);
   const guide = guideCopy[guideIsland];
-  const photo = islandPhotos[guideIsland as keyof typeof islandPhotos];
+  const photo = islandPhotos[guideIsland as keyof typeof islandPhotos] ?? null;
 
   const showListings = (island: string) => {
     onSelectIsland(island);
@@ -130,7 +130,7 @@ export default function IslandShowcase({
 
       <div className="discover-hero">
         <div className="discover-photo">
-          <img src={photo.src} alt={photo.alt} loading="lazy" />
+          {photo ? <img src={photo.src} alt={photo.alt} loading="lazy" /> : <div style={{minHeight:300,height:"100%",display:"grid",placeItems:"center",background:"linear-gradient(135deg,#172B46,#0B1220)",color:"#A7F3D0",fontSize:"1rem",fontWeight:800}}>Guia de {guideIsland} em preparação</div>}
           <span className="discover-photo-label">{guideIsland} · Cabo Verde</span>
         </div>
         <div className="discover-copy">
@@ -139,7 +139,7 @@ export default function IslandShowcase({
           <strong style={{color:"#A7F3D0",fontSize:".9rem",lineHeight:1.45}}>{guide?.subtitle ?? "Descubra a identidade desta ilha"}</strong>
           <p style={{marginTop:".65rem"}}>{guide?.intro ?? "Estamos a preparar um guia com os lugares mais interessantes, experiências locais e dicas práticas para visitar esta ilha."}</p>
           <button type="button" className="discover-cta" onClick={() => showListings(guideIsland)}>Ver anúncios em {guideIsland} <span aria-hidden="true"> →</span></button>
-          <span className="discover-photo-credit">Fotografia: {photo.credit} · <a href={photo.source} target="_blank" rel="noreferrer">ver fonte e licença</a></span>
+          {photo && <span className="discover-photo-credit">Fotografia: {photo.credit} · <a href={photo.source} target="_blank" rel="noreferrer">ver fonte e licença</a></span>}
         </div>
       </div>
 
