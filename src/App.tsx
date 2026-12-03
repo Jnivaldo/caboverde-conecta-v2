@@ -300,16 +300,36 @@ export default function App() {
     setCanAdmin(false);
     let active = true;
     async function loadSharedListings() {
-      const { data, error } = await supabase
-        .from(authUser ? "listings" : "public_listings")
+      // Always load the public view so published ads remain visible to every visitor,
+      // including authenticated users. The base table is loaded as an additional
+      // source only for signed-in users, preserving their private/pending records.
+      const publicQuery = supabase
+        .from("public_listings")
         .select("*")
         .order("created_at", { ascending: false });
+      const privateQuery = authUser
+        ? supabase.from("listings").select("*").order("created_at", { ascending: false })
+        : Promise.resolve({ data: [], error: null });
+      const [publicResult, privateResult] = await Promise.all([publicQuery, privateQuery]);
       if (!active) return;
-      if (error) {
-        console.error("Falha ao carregar anúncios do servidor:", error.message);
+      if (publicResult.error) {
+        console.error("Falha ao carregar anúncios públicos do servidor:", publicResult.error.message);
         return;
       }
-      const loadedListings = (data ?? []).map((row) => mapDatabaseListing(row as Record<string, unknown>));
+      if (privateResult.error) {
+        console.warn("Não foi possível carregar anúncios privados da conta; os anúncios públicos continuam disponíveis:", privateResult.error.message);
+      }
+      const mergedRows = new Map<string, Record<string, unknown>>();
+      for (const row of publicResult.data ?? []) {
+        mergedRows.set(String(row.id), row as Record<string, unknown>);
+      }
+      // Private/base-table rows take precedence for owner-only fields and moderation details.
+      for (const row of privateResult.data ?? []) {
+        mergedRows.set(String(row.id), row as Record<string, unknown>);
+      }
+      const loadedListings = Array.from(mergedRows.values())
+        .map((row) => mapDatabaseListing(row))
+        .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
       setListings(loadedListings);
       const routeMatch = window.location.pathname.match(/^\/anuncio\/([^/]+)\/?$/);
       if (routeMatch) {
@@ -557,7 +577,7 @@ export default function App() {
     const min = minPrice.trim() ? parsePrice(minPrice) : null;
     const max = maxPrice.trim() ? parsePrice(maxPrice) : null;
     const normalizeListingText = (value: string) =>
-      value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").trim().toLocaleLowerCase("pt-PT");
+      value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLocaleLowerCase("pt-PT");
     const isOpportunityCategory = (value: string) => {
       const normalized = normalizeListingText(value);
       return normalized.includes("oportun") || normalized === "emprego";

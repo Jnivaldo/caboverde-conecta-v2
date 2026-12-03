@@ -181,6 +181,55 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
       {procurementOpportunities.length > 0 && (
         <div id="opportunity-procurement-list" style={{ marginTop: "1rem", paddingTop: "1rem", borderTop: "1px solid rgba(181,195,216,.18)" }}>
           <style>{`
+            @property --opportunity-border-angle {
+              syntax: "<angle>";
+              inherits: false;
+              initial-value: 0deg;
+            }
+            @keyframes opportunity-border-flow {
+              to { --opportunity-border-angle: 360deg; }
+            }
+            .opportunity-request-card {
+              --request-border-a: #27D7C5;
+              --request-border-b: #3B82F6;
+              display: grid; gap: .3rem; width: 100%; padding: .85rem .95rem;
+              border: 2px solid transparent; border-radius: 12px;
+              background:
+                linear-gradient(#0B1729, #0B1729) padding-box,
+                conic-gradient(from var(--opportunity-border-angle), var(--request-border-a), var(--request-border-b), var(--request-border-a)) border-box;
+              color: #F8FAFC; text-align: left; cursor: pointer;
+              animation: opportunity-border-flow 7s linear infinite;
+              box-shadow: 0 4px 16px rgba(0,0,0,.14);
+              transition: box-shadow .2s ease, transform .2s ease;
+            }
+            .opportunity-request-card:nth-child(2) {
+              --request-border-a: #C084FC;
+              --request-border-b: #EC4899;
+              animation-delay: -2.3s;
+            }
+            .opportunity-request-card:nth-child(3) {
+              --request-border-a: #FBBF24;
+              --request-border-b: #F97316;
+              animation-delay: -4.6s;
+            }
+            .opportunity-request-card:nth-child(4) {
+              --request-border-a: #38BDF8;
+              --request-border-b: #818CF8;
+              animation-delay: -1.4s;
+            }
+            .opportunity-request-card:hover,
+            .opportunity-request-card:focus-visible {
+              box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 0 18px color-mix(in srgb, var(--request-border-a) 24%, transparent);
+              transform: translateY(-1px);
+              outline: none;
+            }
+            .opportunity-request-card:focus-visible {
+              outline: 2px solid #F8FAFC;
+              outline-offset: 3px;
+            }
+            @media (prefers-reduced-motion: reduce) {
+              .opportunity-request-card { animation: none; }
+            }
             @keyframes opportunity-alert-pulse {
               0%, 100% { opacity: 1; box-shadow: 0 0 0 1px rgba(245, 190, 35, .22), 0 0 9px 2px rgba(245, 190, 35, .34); filter: brightness(1.03); }
               50% { opacity: .97; box-shadow: 0 0 0 2px rgba(245, 190, 35, .16), 0 0 13px 3px rgba(245, 190, 35, .44); filter: brightness(1.1); }
@@ -213,7 +262,7 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
           </div>
           <div style={{ display: "grid", gap: ".55rem" }}>
             {procurementOpportunities.map((request) => (
-              <button key={request.id} type="button" onClick={() => onSelectProcurement(request.id)} style={{ display: "grid", gap: ".3rem", width: "100%", padding: ".8rem .9rem", borderRadius: 11, border: "1px solid rgba(56,214,160,.28)", background: "rgba(7,11,24,.38)", color: "#F8FAFC", textAlign: "left", cursor: "pointer" }}>
+              <button key={request.id} type="button" className="opportunity-request-card" onClick={() => onSelectProcurement(request.id)}>
                 <span style={{ fontWeight: 850, fontSize: ".86rem" }}>{request.title}</span>
                 <span style={{ color: "#AFC0D6", fontSize: ".74rem" }}>{[request.municipality, request.island].filter(Boolean).join(", ") || "Cabo Verde"} · Ver oportunidade e contacto</span>
               </button>

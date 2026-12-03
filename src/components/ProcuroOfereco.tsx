@@ -339,6 +339,43 @@ export default function ProcuroOfereco({ user, canAdmin, onAuthClick, focusTarge
 
   return (
     <section style={{ display: "grid", gap: "1.2rem" }}>
+      <style>{`
+        @property --community-border-angle {
+          syntax: "<angle>";
+          inherits: false;
+          initial-value: 0deg;
+        }
+        @keyframes community-border-flow {
+          to { --community-border-angle: 360deg; }
+        }
+        .community-request-card::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: 0;
+          padding: 2px;
+          border-radius: inherit;
+          background: conic-gradient(from var(--community-border-angle), var(--community-border-a, #27D7C5), var(--community-border-b, #3B82F6), var(--community-border-a, #27D7C5));
+          -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+          -webkit-mask-composite: xor;
+          mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+          mask-composite: exclude;
+          pointer-events: none;
+          animation: community-border-flow 7s linear infinite;
+        }
+        .community-request-card > * { position: relative; z-index: 1; }
+        .community-request-card:nth-child(2) { --community-border-a: #C084FC; --community-border-b: #EC4899; }
+        .community-request-card:nth-child(3) { --community-border-a: #FBBF24; --community-border-b: #F97316; }
+        .community-request-card:nth-child(4) { --community-border-a: #38BDF8; --community-border-b: #818CF8; }
+        .community-request-card:nth-child(2)::before { animation-delay: -2.3s; }
+        .community-request-card:nth-child(3)::before { animation-delay: -4.6s; }
+        .community-request-card:nth-child(4)::before { animation-delay: -1.4s; }
+        .community-request-card:hover:not(.is-focused)::before { filter: brightness(1.18); }
+        .community-request-card.is-focused::before { opacity: 0; }
+        @media (prefers-reduced-motion: reduce) {
+          .community-request-card::before { animation: none; }
+        }
+      `}</style>
       <div style={{ padding: "clamp(1.2rem,3vw,2rem)", borderRadius: 18, border: "1px solid rgba(96,165,250,.3)", background: "linear-gradient(125deg,#10182A,#14233D 65%,#102A35)" }}>
         <span style={{ color: "#38D6A0", fontSize: ".74rem", fontWeight: 850, letterSpacing: ".14em" }}>LIGAÇÃO DIRETA ENTRE NECESSIDADES E OPORTUNIDADES</span>
         <h1 style={{ margin: ".45rem 0", fontSize: "clamp(1.8rem,5vw,2.7rem)", letterSpacing: "-.04em" }}>Procuro &amp; Ofereço</h1>
@@ -409,7 +446,7 @@ export default function ProcuroOfereco({ user, canAdmin, onAuthClick, focusTarge
             // already restricts them to approved requests.
             const isPublicApproved = item.moderation_status === "approved" ||
               (!item.moderation_status && !item.requester_id);
-            return <article id={`procurement-request-${item.id}`} key={item.id} style={{ padding: "1rem", borderRadius: 14, border: focusedRequestId === item.id ? "3px solid #FDE047" : `2px solid ${palette.border}`, background: focusedRequestId === item.id ? "linear-gradient(145deg,#443716,#171C30 72%)" : palette.background, boxShadow: focusedRequestId === item.id ? "0 0 0 5px rgba(253,224,71,.2), 0 0 34px rgba(253,224,71,.35)" : `0 8px 24px ${palette.glow}, inset 0 1px 0 rgba(255,255,255,.045)`, position: "relative", overflow: "hidden", transition: "box-shadow .35s ease, border .35s ease, background .35s ease" }}>
+            return <article id={`procurement-request-${item.id}`} key={item.id} className={`community-request-card${focusedRequestId === item.id ? " is-focused" : ""}`} style={{ padding: "1rem", borderRadius: 14, border: focusedRequestId === item.id ? "3px solid #FDE047" : `2px solid ${palette.border}`, background: focusedRequestId === item.id ? "linear-gradient(145deg,#443716,#171C30 72%)" : palette.background, boxShadow: focusedRequestId === item.id ? "0 0 0 5px rgba(253,224,71,.2), 0 0 34px rgba(253,224,71,.35)" : `0 8px 24px ${palette.glow}, inset 0 1px 0 rgba(255,255,255,.045)`, position: "relative", overflow: "hidden", transition: "box-shadow .35s ease, border .35s ease, background .35s ease" }}>
               <div style={{ display: "flex", justifyContent: "space-between", gap: ".5rem", flexWrap: "wrap" }}><span style={{ display: "inline-flex", alignItems: "center", padding: ".22rem .55rem", borderRadius: 6, border: `1px solid ${palette.border}`, background: palette.glow, color: palette.accent, fontSize: ".74rem", fontWeight: 850 }}>{item.category}</span><span style={{ color: "#8498B4", fontSize: ".72rem" }}>{dateText(item.created_at)} · válido até {dateText(item.expires_at)}</span></div>
               <h3 style={{ margin: ".5rem 0 .4rem", fontSize: "1.1rem", lineHeight: 1.35, fontWeight: 850, display: "flex", alignItems: "center", flexWrap: "wrap", gap: ".45rem" }}>{/^procuro\b/i.test(item.title) ? <><span style={{ display: "inline-flex", alignItems: "center", padding: ".2rem .52rem", borderRadius: 6, background: "#B91C1C", color: "#FFFFFF", fontSize: ".73rem", fontWeight: 900, letterSpacing: ".08em", boxShadow: "0 2px 8px rgba(185,28,28,.3)" }}>PROCURO</span><span>{item.title.replace(/^procuro\s*/i, "")}</span></> : item.title}</h3>
               <p style={{ margin: 0, color: "#B5C3D8", fontSize: ".85rem", lineHeight: 1.5 }}>{item.description}</p>
