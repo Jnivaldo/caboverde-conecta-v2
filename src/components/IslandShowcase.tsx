@@ -57,6 +57,76 @@ const guideCopy: Record<string, { subtitle: string; intro: string; highlights: s
   },
 };
 
+
+const santiagoStories = [
+  {
+    title: "Cidade Velha: onde a história ganhou raízes",
+    category: "História e património",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Cidade_Velha_Ilha_de_Santiago%2C_Cabo_Verde.jpg?width=1400",
+    alt: "Vista panorâmica da Cidade Velha, na ilha de Santiago",
+    credit: "TxetxeCV · CC0",
+    source: "https://commons.wikimedia.org/wiki/File:Cidade_Velha_Ilha_de_Santiago,_Cabo_Verde.jpg",
+    story: "Fundada no século XV como Ribeira Grande, a Cidade Velha foi um dos primeiros núcleos urbanos europeus nos trópicos e um ponto central das rotas atlânticas. Hoje, as suas ruas, o Pelourinho e as ruínas da antiga Sé guardam memórias importantes — e também exigem que conheçamos a história com respeito e sentido crítico.",
+    fact: "A Cidade Velha foi inscrita na Lista do Património Mundial da UNESCO em 2009.",
+    tip: "Caminhe devagar pelo centro histórico, visite o Pelourinho e, se possível, suba ao Forte Real de São Filipe. Leve água e calçado confortável."
+  },
+  {
+    title: "Plateau: o coração da capital",
+    category: "Cidade e vida local",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Praia-Plateau.jpg?width=1400",
+    alt: "Vista do bairro do Plateau, na cidade da Praia",
+    credit: "Ji-Elle · CC BY-SA 3.0",
+    source: "https://commons.wikimedia.org/wiki/File:Praia-Plateau.jpg",
+    story: "No centro da cidade da Praia, o Plateau reúne edifícios históricos, praças, comércio, mercados e instituições. É um lugar para sentir o ritmo da capital, observar a arquitetura e descobrir a vida quotidiana de Santiago.",
+    fact: "A cidade da Praia tornou-se capital da colónia em 1770, sucedendo à antiga Ribeira Grande.",
+    tip: "Explore a pé a Praça Alexandre Albuquerque, as ruas comerciais e o mercado. Para fotografar, prefira as horas de luz suave da manhã ou do fim da tarde."
+  },
+  {
+    title: "Tarrafal: mar tranquilo e paisagem inesquecível",
+    category: "Praias e natureza",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Tarrafal_Beach_CV.jpg?width=1400",
+    alt: "Praia de areia clara e mar azul na baía do Tarrafal",
+    credit: "Iwoelbern · Domínio público",
+    source: "https://commons.wikimedia.org/wiki/File:Tarrafal_Beach_CV.jpg",
+    story: "No norte de Santiago, a baía do Tarrafal combina areia clara, palmeiras e águas geralmente convidativas. A vila mantém uma ligação forte ao mar e à pesca, oferecendo um ambiente diferente do movimento da capital.",
+    fact: "A praia fica numa baía abrigada, rodeada por uma paisagem montanhosa característica do norte da ilha.",
+    tip: "Respeite as indicações locais sobre as condições do mar, proteja-se do sol e reserve tempo para conhecer a vila e a sua gastronomia."
+  },
+  {
+    title: "Serra da Malagueta: Santiago vista das alturas",
+    category: "Montanhas e caminhadas",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Serra_Malagueta_CV.jpg?width=1400",
+    alt: "Paisagem montanhosa da Serra da Malagueta, em Santiago",
+    credit: "Ver autoria e licença na Wikimedia Commons",
+    source: "https://commons.wikimedia.org/wiki/File:Serra_Malagueta_CV.jpg",
+    story: "No interior norte da ilha, a Serra da Malagueta revela encostas, vales e trilhos com vistas amplas. A paisagem muda com as estações e mostra uma face mais verde e montanhosa de Santiago.",
+    fact: "A área protegida conserva habitats e espécies importantes para a biodiversidade da ilha.",
+    tip: "Antes de fazer um trilho, confirme o percurso e as condições com guias ou autoridades locais. Leve água, proteção solar e calçado adequado."
+  },
+  {
+    title: "Cachupa: sabores que contam histórias",
+    category: "Gastronomia",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Cachupa.jpg?width=1200",
+    alt: "Prato tradicional de cachupa cabo-verdiana",
+    credit: "Adriao · CC BY 3.0",
+    source: "https://commons.wikimedia.org/wiki/File:Cachupa.jpg",
+    story: "A cachupa é um dos pratos mais emblemáticos de Cabo Verde. Feita a partir de milho e feijão, pode incluir diferentes ingredientes conforme a casa, a região e a ocasião. Em Santiago, a mesa é também lugar de convívio, partilha e identidade.",
+    fact: "Há diferentes versões de cachupa, incluindo a cachupa rica e a cachupa refogada, aproveitando o que ficou da refeição anterior.",
+    tip: "Experimente a comida em restaurantes e casas locais, pergunte pelos ingredientes e descubra também os doces, queijos e produtos agrícolas da ilha."
+  },
+  {
+    title: "Batuque e morna: cultura que se sente",
+    category: "Música e tradições",
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/JRD_-_Cidade_Velha%2C_Ilha_de_S._Thiago%2C_Cabo_Verde_%E2%80%93_Um_grupo_de_ind%C3%ADgenas_%28depois_d%27um_batuque%29.jpg?width=1200",
+    alt: "Registo histórico de um grupo de pessoas após um batuque em Santiago",
+    credit: "Imagem histórica · Wikimedia Commons",
+    source: "https://commons.wikimedia.org/wiki/Category:History_of_Santiago_(Cape_Verde)",
+    story: "Santiago é uma das grandes referências do batuque, expressão musical e cultural marcada pelo canto, pela percussão e pelo movimento coletivo. A música cabo-verdiana também atravessa a ilha em festas, encontros e novas interpretações que mantêm vivas as tradições.",
+    fact: "O batuque é uma expressão cultural especialmente associada à ilha de Santiago e transmitida entre gerações.",
+    tip: "Se a sua visita coincidir com uma festa ou encontro cultural, procure participar com respeito e valorize os artistas e grupos locais."
+  }
+];
+
 export default function IslandShowcase({
   locations,
   listings,
@@ -66,6 +136,7 @@ export default function IslandShowcase({
   onSelectMunicipality,
 }: IslandShowcaseProps) {
   const [guideIsland, setGuideIsland] = useState("Santiago");
+  const [storyIndex, setStoryIndex] = useState(0);
   const published = useMemo(
     () => listings.filter((listing) => listing.listingStatus === "published"),
     [listings]
@@ -76,6 +147,8 @@ export default function IslandShowcase({
   const islands = Object.keys(locations);
   const guide = guideCopy[guideIsland];
   const photo = islandPhotos[guideIsland as keyof typeof islandPhotos] ?? null;
+  const currentStory = santiagoStories[storyIndex];
+  const moveStory = (direction: number) => setStoryIndex((current) => (current + direction + santiagoStories.length) % santiagoStories.length);
 
   const showListings = (island: string) => {
     onSelectIsland(island);
@@ -119,7 +192,34 @@ export default function IslandShowcase({
         .island-showcase-place{display:inline-flex;align-items:center;gap:.42rem;min-height:35px;padding:.42rem .7rem;border:1px solid rgba(181,195,216,.22);border-radius:999px;background:#17243A;color:#EAF2FC;font-size:.77rem;font-weight:700;cursor:pointer}
         .island-showcase-place[aria-pressed=true]{border-color:#38D6A0;background:rgba(16,185,129,.16);color:#A7F3D0}
         .island-showcase-place-count{color:#94A3B8;font-size:.69rem;font-weight:700}
-        @media(max-width:760px){.discover-hero{grid-template-columns:1fr}.discover-photo,.discover-photo img{min-height:230px;max-height:280px}.discover-islands{grid-template-columns:repeat(2,minmax(0,1fr))}.discover-guide-grid{grid-template-columns:1fr}.discover-island{padding:.68rem}}
+        .santiago-story{margin-top:1.1rem;padding:clamp(.85rem,2.4vw,1.25rem);border:1px solid rgba(56,214,160,.28);border-radius:17px;background:linear-gradient(135deg,rgba(7,15,30,.78),rgba(13,35,49,.72));box-shadow:inset 0 1px 0 rgba(255,255,255,.035)}
+        .santiago-story-head{display:flex;align-items:center;justify-content:space-between;gap:.7rem;margin-bottom:.8rem}
+        .santiago-story-head h3{margin:0;color:#F8FAFC;font-size:1.05rem}
+        .santiago-story-count{color:#A7F3D0;font-size:.76rem;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+        .santiago-story-progress{height:4px;overflow:hidden;margin:.65rem 0 1rem;border-radius:99px;background:rgba(148,163,184,.18)}
+        .santiago-story-progress span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#14B8A6,#A7F3D0);transition:width .25s ease}
+        .santiago-story-panel{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);gap:1.1rem;align-items:stretch}
+        .santiago-story-image{position:relative;min-height:310px;overflow:hidden;border-radius:13px;background:#0B1220}
+        .santiago-story-image img{display:block;width:100%;height:100%;min-height:310px;object-fit:cover}
+        .santiago-story-credit{display:block;margin-top:.45rem;color:#8294AC;font-size:.65rem;line-height:1.45}
+        .santiago-story-credit a{color:#9CC7F5}
+        .santiago-story-copy{display:flex;flex-direction:column;justify-content:center;padding:.25rem}
+        .santiago-story-category{color:#6EE7B7;font-size:.68rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+        .santiago-story-copy h4{margin:.4rem 0 .65rem;color:#F8FAFC;font-size:clamp(1.2rem,2.3vw,1.65rem);line-height:1.18}
+        .santiago-story-copy p{margin:0;color:#C3D0E2;font-size:.88rem;line-height:1.7}
+        .santiago-story-fact,.santiago-story-tip{margin-top:.8rem;padding:.7rem .8rem;border-radius:10px;background:rgba(15,23,42,.62);color:#DCE8F5;font-size:.78rem;line-height:1.55}
+        .santiago-story-fact strong,.santiago-story-tip strong{display:block;margin-bottom:.2rem;color:#A7F3D0;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase}
+        .santiago-story-controls{display:flex;align-items:center;justify-content:space-between;gap:.7rem;margin-top:1rem}
+        .santiago-story-arrows{display:flex;gap:.5rem}
+        .santiago-story-arrow{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid rgba(167,243,208,.35);border-radius:12px;background:#14243A;color:#F8FAFC;font-size:1.25rem;cursor:pointer}
+        .santiago-story-arrow:hover{background:#1C3B4A;border-color:#6EE7B7}
+        .santiago-story-dots{display:flex;align-items:center;justify-content:center;gap:.42rem;flex-wrap:wrap}
+        .santiago-story-dot{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:#52647B;cursor:pointer}
+        .santiago-story-dot[aria-current=true]{width:23px;background:#6EE7B7}
+        .santiago-story-final{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1rem;padding:1rem;border:1px solid rgba(56,214,160,.28);border-radius:13px;background:rgba(16,185,129,.09)}
+        .santiago-story-final p{margin:0;color:#DCE8F5;font-size:.83rem;line-height:1.5}
+        .santiago-story-final .discover-cta{margin:0;white-space:nowrap}
+        @media(max-width:760px){.santiago-story-panel{grid-template-columns:1fr}.santiago-story-image,.santiago-story-image img{min-height:220px;max-height:300px}.santiago-story-final{align-items:stretch;flex-direction:column}.santiago-story-final .discover-cta{align-self:stretch}.discover-hero{grid-template-columns:1fr}.discover-photo,.discover-photo img{min-height:230px;max-height:280px}.discover-islands{grid-template-columns:repeat(2,minmax(0,1fr))}.discover-guide-grid{grid-template-columns:1fr}.discover-island{padding:.68rem}}
         @media(max-width:390px){.discover-island strong{font-size:.79rem}.discover-island small{font-size:.66rem}}
         @media(prefers-reduced-motion:reduce){.discover-island{transition:none}}
       `}</style>
@@ -145,13 +245,53 @@ export default function IslandShowcase({
 
       <div className="discover-islands" aria-label="Escolher ilha para descobrir">
         {islands.map((island) => (
-          <button key={island} type="button" className="discover-island" aria-pressed={guideIsland === island} onClick={() => setGuideIsland(island)}>
+          <button key={island} type="button" className="discover-island" aria-pressed={guideIsland === island} onClick={() => { setGuideIsland(island); setStoryIndex(0); }}>
             <span><strong>{island}</strong><small>{islandCounts(island)} anúncios publicados</small></span><b aria-hidden="true">›</b>
           </button>
         ))}
       </div>
 
-      {guide ? (
+      {guideIsland === "Santiago" ? (
+        <div className="santiago-story" aria-label="Histórias ilustradas da ilha de Santiago">
+          <div className="santiago-story-head">
+            <h3>Uma viagem por Santiago, história a história</h3>
+            <span className="santiago-story-count">{storyIndex + 1} de {santiagoStories.length}</span>
+          </div>
+          <div className="santiago-story-progress" aria-hidden="true"><span style={{width: `${((storyIndex + 1) / santiagoStories.length) * 100}%`}} /></div>
+          <div className="santiago-story-panel" aria-live="polite">
+            <div>
+              <div className="santiago-story-image">
+                <img src={currentStory.image} alt={currentStory.alt} loading="lazy" />
+              </div>
+              <span className="santiago-story-credit">Fotografia: {currentStory.credit} · <a href={currentStory.source} target="_blank" rel="noreferrer">fonte e licença</a></span>
+            </div>
+            <div className="santiago-story-copy">
+              <span className="santiago-story-category">{currentStory.category}</span>
+              <h4>{currentStory.title}</h4>
+              <p>{currentStory.story}</p>
+              <div className="santiago-story-fact"><strong>Sabia que…</strong>{currentStory.fact}</div>
+              <div className="santiago-story-tip"><strong>Dica para o visitante</strong>{currentStory.tip}</div>
+            </div>
+          </div>
+          <div className="santiago-story-controls">
+            <div className="santiago-story-arrows">
+              <button type="button" className="santiago-story-arrow" aria-label="História anterior" onClick={() => moveStory(-1)}>‹</button>
+              <button type="button" className="santiago-story-arrow" aria-label="História seguinte" onClick={() => moveStory(1)}>›</button>
+            </div>
+            <div className="santiago-story-dots" aria-label="Escolher história">
+              {santiagoStories.map((story, index) => (
+                <button key={story.title} type="button" className="santiago-story-dot" aria-label={`Ver história ${index + 1}: ${story.title}`} aria-current={storyIndex === index} onClick={() => setStoryIndex(index)} />
+              ))}
+            </div>
+          </div>
+          {storyIndex === santiagoStories.length - 1 && (
+            <div className="santiago-story-final">
+              <p><strong>Agora que já conhece Santiago…</strong><br />Descubra hospedagem, restaurantes, viaturas e serviços anunciados na ilha. O contacto é feito diretamente com cada anunciante.</p>
+              <button type="button" className="discover-cta" onClick={() => showListings("Santiago")}>Explorar anúncios em Santiago <span aria-hidden="true"> →</span></button>
+            </div>
+          )}
+        </div>
+      ) : guide ? (
         <div className="discover-guide">
           <h3>O que descobrir em {guideIsland}</h3>
           <p>{guide.intro}</p>
