@@ -116,7 +116,7 @@ export default function ProcuroHomeHighlights({ onOpen }: { onOpen: (requestId?:
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".8rem", flexWrap: "wrap", marginBottom: "1rem" }}>
         <div>
           <span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".13em" }}>PROCURO & OFEREÇO</span>
-          <h2 style={{ margin: ".25rem 0 0", color: "#F8FAFC", fontSize: "clamp(1.2rem,2.6vw,1.55rem)" }}>O que a comunidade procura e oferece</h2>
+          <h2 style={{ margin: ".25rem 0 0", color: "#FACC15", fontSize: "clamp(1.2rem,2.6vw,1.55rem)" }}>O que a comunidade procura e oferece</h2>
           <p style={{ margin: ".3rem 0 0", color: "#B5C3D8", fontSize: ".86rem" }}>Pedidos reais, aprovados pela nossa equipa.</p>
         </div>
         <button type="button" onClick={() => onOpen()} style={{ border: "1px solid rgba(96,165,250,.45)", borderRadius: 10, padding: ".65rem .9rem", background: "#2563EB", color: "#fff", fontWeight: 750, cursor: "pointer" }}>Ver todos os pedidos</button>
