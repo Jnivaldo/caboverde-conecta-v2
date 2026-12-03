@@ -410,7 +410,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
           <h2 style={{ margin: ".25rem 0 0", fontSize: "1.2rem" }}>Assim será apresentada a sua empresa</h2>
           <p style={{ color: "#B5C3D8", margin: ".35rem 0 0", fontSize: ".86rem" }}>Esta área mostra a apresentação e os serviços que os visitantes verão na sua página pública.</p>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "minmax(0, .9fr) minmax(0, 1.1fr)", gap: 0 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,260px),1fr))", gap: 0 }}>
           <div style={{ minHeight: 190, background: "#111D31", display: "grid", placeItems: "center", overflow: "hidden" }}>
             {ownPage?.gallery_urls?.[0] ? <img src={ownPage.gallery_urls[0]} alt="Fotografia principal da página profissional" style={{ width: "100%", height: "100%", minHeight: 190, maxHeight: 300, objectFit: "cover" }} /> : <div style={{ padding: 24, textAlign: "center", color: "#94A3B8" }}><div style={{ fontSize: "2.2rem", marginBottom: 8 }}>▧</div><strong style={{ color: "#D7E6F4", display: "block" }}>A sua fotografia principal</strong><span style={{ fontSize: ".82rem" }}>Adicione fotografias na galeria para valorizar o seu trabalho.</span></div>}
           </div>
