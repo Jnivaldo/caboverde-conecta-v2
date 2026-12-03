@@ -1,6 +1,12 @@
 import React, { useMemo, useState } from "react";
 import IslandGuideLibrary from "./IslandGuideLibrary";
 
+const santiagoGuidePhotos = [
+  { src: new URL("../../cidade velha.png", import.meta.url).href, alt: "Vista da Cidade Velha, em Santiago", title: "Cidade Velha", caption: "História e património" },
+  { src: new URL("../../Plateau.png", import.meta.url).href, alt: "Vista do Plateau, na cidade da Praia", title: "Plateau — Praia", caption: "O coração da capital" },
+  { src: new URL("../../Cachupa.png", import.meta.url).href, alt: "Prato de cachupa cabo-verdiana", title: "Cachupa", caption: "Sabores e tradição" },
+];
+
 type ShowcaseListing = {
   island: string;
   municipality: string;
@@ -179,6 +185,14 @@ export default function IslandShowcase({
         .discover-island strong{display:block;font-size:.86rem}
         .discover-island small{display:block;margin-top:.2rem;color:#AFC0D6;font-size:.7rem}
         .discover-island b{color:#6EE7B7}
+        .santiago-photo-gallery{margin-top:1rem;padding:1rem;border:1px solid rgba(56,214,160,.25);border-radius:15px;background:rgba(7,11,24,.3)}
+        .santiago-photo-gallery h3{margin:0 0 .75rem;color:#F8FAFC;font-size:1rem}
+        .santiago-photo-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+        .santiago-photo-gallery figure{margin:0;overflow:hidden;border:1px solid rgba(181,195,216,.18);border-radius:12px;background:#0B1220}
+        .santiago-photo-gallery img{display:block;width:100%;height:clamp(145px,20vw,230px);object-fit:cover}
+        .santiago-photo-gallery figcaption{display:flex;flex-direction:column;gap:.2rem;padding:.65rem .7rem}
+        .santiago-photo-gallery figcaption strong{color:#F8FAFC;font-size:.85rem}
+        .santiago-photo-gallery figcaption span{color:#AFC0D6;font-size:.73rem}
         .discover-guide{margin-top:1.1rem;padding:clamp(.9rem,2.5vw,1.25rem);border:1px solid rgba(96,165,250,.2);border-radius:16px;background:rgba(7,11,24,.34)}
         .discover-guide h3{margin:0 0 .35rem;color:#F8FAFC;font-size:1.1rem}
         .discover-guide p{margin:.3rem 0 .8rem;color:#B5C3D8;font-size:.86rem;line-height:1.6}
@@ -221,7 +235,7 @@ export default function IslandShowcase({
         .santiago-story-final{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1rem;padding:1rem;border:1px solid rgba(56,214,160,.28);border-radius:13px;background:rgba(16,185,129,.09)}
         .santiago-story-final p{margin:0;color:#DCE8F5;font-size:.83rem;line-height:1.5}
         .santiago-story-final .discover-cta{margin:0;white-space:nowrap}
-        @media(max-width:760px){.santiago-story-panel{grid-template-columns:1fr}.santiago-story-image,.santiago-story-image img{min-height:220px;max-height:300px}.santiago-story-final{align-items:stretch;flex-direction:column}.santiago-story-final .discover-cta{align-self:stretch}.discover-hero{grid-template-columns:1fr;gap:.45rem}.discover-photo,.discover-photo img{min-height:190px;max-height:210px}.discover-islands{grid-template-columns:repeat(3,minmax(0,1fr));gap:.42rem;margin-top:.7rem}.discover-island{padding:.55rem .5rem;justify-content:center;text-align:center;min-height:42px}.discover-island small,.discover-island b{display:none}.discover-island strong{font-size:.78rem}.discover-guide-grid{grid-template-columns:1fr}.discover-intro{font-size:.82rem;line-height:1.45;margin-bottom:.7rem}.discover-copy{padding:.45rem .1rem}.discover-copy p{font-size:.83rem;line-height:1.45}.discover-copy .discover-cta{margin-top:.7rem}.discover-photo-credit{font-size:.62rem}.discover-details-toggle{width:100%;margin-top:.8rem}.santiago-story,.discover-guide{margin-top:.7rem}}
+        @media(max-width:760px){.santiago-photo-gallery-grid{grid-template-columns:1fr}.santiago-photo-gallery img{height:210px}.santiago-story-panel{grid-template-columns:1fr}.santiago-story-image,.santiago-story-image img{min-height:220px;max-height:300px}.santiago-story-final{align-items:stretch;flex-direction:column}.santiago-story-final .discover-cta{align-self:stretch}.discover-hero{grid-template-columns:1fr;gap:.45rem}.discover-photo,.discover-photo img{min-height:190px;max-height:210px}.discover-islands{grid-template-columns:repeat(3,minmax(0,1fr));gap:.42rem;margin-top:.7rem}.discover-island{padding:.55rem .5rem;justify-content:center;text-align:center;min-height:42px}.discover-island small,.discover-island b{display:none}.discover-island strong{font-size:.78rem}.discover-guide-grid{grid-template-columns:1fr}.discover-intro{font-size:.82rem;line-height:1.45;margin-bottom:.7rem}.discover-copy{padding:.45rem .1rem}.discover-copy p{font-size:.83rem;line-height:1.45}.discover-copy .discover-cta{margin-top:.7rem}.discover-photo-credit{font-size:.62rem}.discover-details-toggle{width:100%;margin-top:.8rem}.santiago-story,.discover-guide{margin-top:.7rem}}
         @media(max-width:390px){.discover-island strong{font-size:.79rem}.discover-island small{font-size:.66rem}}
         @media(prefers-reduced-motion:reduce){.discover-island{transition:none}}
       `}</style>
@@ -252,6 +266,20 @@ export default function IslandShowcase({
           </button>
         ))}
       </div>
+
+      {guideIsland === "Santiago" && (
+        <div className="santiago-photo-gallery" aria-label="Fotografias de Santiago">
+          <h3>Santiago: história, cidade e sabores</h3>
+          <div className="santiago-photo-gallery-grid">
+            {santiagoGuidePhotos.map((item) => (
+              <figure key={item.title}>
+                <img src={item.src} alt={item.alt} loading="lazy" />
+                <figcaption><strong>{item.title}</strong><span>{item.caption}</span></figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      )}
 
       <button type="button" className="discover-cta discover-details-toggle" aria-expanded={showGuideDetails} onClick={() => setShowGuideDetails((value) => !value)}>
         {showGuideDetails ? "Fechar guia e dicas" : `Explorar lugares e dicas de ${guideIsland}`}
