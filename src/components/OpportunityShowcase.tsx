@@ -182,21 +182,21 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
         <div id="opportunity-procurement-list" style={{ marginTop: "1rem", paddingTop: "1rem", borderTop: "1px solid rgba(181,195,216,.18)" }}>
           <style>{`
             @keyframes opportunity-alert-pulse {
-              0%, 100% { opacity: 1; box-shadow: 0 0 0 2px rgba(255, 190, 0, .34), 0 0 14px 4px rgba(255, 190, 0, .62), 0 0 28px 8px rgba(255, 170, 0, .28); transform: scale(1.04); filter: brightness(1.16); }
-              50% { opacity: .9; box-shadow: 0 0 0 5px rgba(255, 190, 0, .2), 0 0 22px 7px rgba(255, 190, 0, .82), 0 0 38px 12px rgba(255, 170, 0, .42); transform: scale(1); filter: brightness(1.28); }
+              0%, 100% { opacity: 1; box-shadow: 0 0 0 1px rgba(245, 190, 35, .18), 0 0 7px 2px rgba(245, 190, 35, .28); filter: brightness(1.02); }
+              50% { opacity: .96; box-shadow: 0 0 0 2px rgba(245, 190, 35, .12), 0 0 11px 3px rgba(245, 190, 35, .38); filter: brightness(1.08); }
             }
             .opportunity-alert-badge {
               display: inline-flex; align-items: center; gap: .35rem;
               padding: .28rem .58rem; border-radius: 999px;
-              border: 1px solid #FFD000;
-              background: linear-gradient(135deg,#FFE45C 0%,#FFC000 48%,#F5A900 100%);
-              color: #382000; font-size: .68rem; font-weight: 950;
-              letter-spacing: .12em; line-height: 1;
-              animation: opportunity-alert-pulse 1.8s ease-in-out infinite;
+              border: 1px solid #E8B936;
+              background: linear-gradient(135deg,#F9E28A 0%,#F2C94C 55%,#E8B936 100%);
+              color: #382A08; font-size: .68rem; font-weight: 900;
+              letter-spacing: .1em; line-height: 1;
+              animation: opportunity-alert-pulse 2.4s ease-in-out infinite;
             }
             .opportunity-alert-dot {
               width: 6px; height: 6px; border-radius: 50%;
-              background: #7C2D12; box-shadow: 0 0 0 2px rgba(124,45,18,.22), 0 0 8px rgba(255,255,255,.65);
+              background: #805B12;
             }
             @media (prefers-reduced-motion: reduce) {
               .opportunity-alert-badge { animation: none; }
