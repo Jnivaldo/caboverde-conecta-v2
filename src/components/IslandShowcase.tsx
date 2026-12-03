@@ -272,7 +272,7 @@ export default function IslandShowcase({
       <style>{`
         .island-showcase{margin:0 auto 1.5rem;padding:clamp(.85rem,2vw,1.2rem);border:1px solid rgba(96,165,250,.24);border-radius:18px;background:linear-gradient(145deg,#10182A 0%,#14233B 58%,#102A35 100%);box-shadow:0 14px 32px rgba(0,0,0,.18)}
         .island-kicker{color:#6EE7B7;font-size:.68rem;font-weight:850;letter-spacing:.14em;text-transform:uppercase}
-        .island-title{margin:.25rem 0 0;color:#F8FAFC;font-size:clamp(1.25rem,2.5vw,1.8rem);font-weight:900;letter-spacing:-.035em;line-height:1.12}
+        .island-title{margin:.25rem 0 0;color:#FACC15;font-size:clamp(1.25rem,2.5vw,1.8rem);font-weight:900;letter-spacing:-.035em;line-height:1.12}
         .island-intro{margin:.4rem 0 .85rem;color:#B5C3D8;font-size:.84rem;line-height:1.5}
         .island-tabs{display:flex;gap:.45rem;overflow-x:auto;padding:.15rem .05rem .55rem;scrollbar-width:thin}
         .island-tab{flex:0 0 auto;min-height:38px;padding:.5rem .8rem;border:1px solid rgba(181,195,216,.2);border-radius:999px;background:rgba(7,11,24,.45);color:#EAF2FC;font-size:.77rem;font-weight:750;cursor:pointer;white-space:nowrap}
