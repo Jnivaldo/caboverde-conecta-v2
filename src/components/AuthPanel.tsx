@@ -203,10 +203,10 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut, language = "p
     <div style={{ display: "grid", gap: "0.7rem" }}>
       <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
         <button type="button" onClick={() => { setMode("signin"); setFeedback(""); }} style={mode === "signin" ? activeButtonStyle : buttonStyle}>
-          Entrar
+          {t("Entrar")}
         </button>
         <button type="button" onClick={() => { setMode("signup"); setFeedback(""); }} style={mode === "signup" ? activeButtonStyle : buttonStyle}>
-          Criar conta
+          {t("Criar conta")}
         </button>
       </div>
       <button type="button" onClick={signInWithGoogle} disabled={loading} className="google-auth-button" style={googleButtonStyle}>
@@ -221,11 +221,11 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut, language = "p
       <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", color: "#8FA2BD", fontSize: "0.75rem" }}><span style={{ height: 1, background: "rgba(181,195,216,.2)", flex: 1 }} />{t("ou com email")}<span style={{ height: 1, background: "rgba(181,195,216,.2)", flex: 1 }} /></div>
       <form onSubmit={submit} style={{ display: "grid", gap: "0.65rem" }}>
         <label style={labelStyle}>
-          Email
+          {t("Email")}
           <input type="email" required autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="seu@email.com" style={inputStyle} />
         </label>
         <label style={labelStyle}>
-          Palavra-passe
+          {t("Palavra-passe")}
           <div style={passwordFieldStyle}><input type={showPassword ? "text" : "password"} required minLength={8} autoComplete={mode === "signup" ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} placeholder={t("Mínimo de 8 caracteres")} style={passwordInputStyle} /><button type="button" aria-label={showPassword ? t("Ocultar palavra-passe") : t("Mostrar palavra-passe")} aria-pressed={showPassword} onClick={() => setShowPassword((value) => !value)} style={eyeButtonStyle}>{showPassword ? t("Ocultar") : t("Mostrar")} <span aria-hidden="true">◉</span></button></div>
         </label>
         <button type="submit" disabled={loading} style={activeButtonStyle}>
