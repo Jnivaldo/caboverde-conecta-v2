@@ -2817,7 +2817,7 @@ export default function App() {
           </div>
           <div style={{ display: "grid", alignContent: "start", gap: ".7rem" }}>
             <strong style={{ color: "#F8FAFC", fontSize: ".9rem", letterSpacing: ".04em" }}>{t("INFORMAÇÃO")}</strong>
-            <button type="button" onClick={() => setPrivacyOpen(true)} style={{ justifySelf: "start", border: 0, padding: 0, background: "transparent", color: "#D7E6F4", textDecoration: "none", fontSize: ".9rem", cursor: "pointer", textAlign: "left" }}>Política de Privacidade</button>
+            <button type="button" onClick={() => setPrivacyOpen(true)} style={{ justifySelf: "start", border: 0, padding: 0, background: "transparent", color: "#D7E6F4", textDecoration: "none", fontSize: ".9rem", cursor: "pointer", textAlign: "left" }}>{t("Política de Privacidade")}</button>
             <span style={{ color: "#8192AA", fontSize: ".82rem", lineHeight: 1.55 }}>{t("A sua confiança e a proteção dos seus dados são importantes para nós.")}</span>
           </div>
           <div style={{ display: "grid", alignContent: "start", gap: ".7rem" }}>
@@ -2858,7 +2858,7 @@ export default function App() {
           <section onClick={(event) => event.stopPropagation()} style={{ width: "min(820px,100%)", margin: "2rem auto", padding: "clamp(1rem,3vw,2rem)", background: "#10182A", border: "1px solid rgba(181,195,216,.22)", borderRadius: 18, boxShadow: "0 28px 75px rgba(0,0,0,.5)", color: "#D7E6F4", lineHeight: 1.7 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: "1rem" }}>
               <div><span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 800, letterSpacing: ".1em" }}>CABOVERDE CONECTA</span><h2 id="privacy-title" style={{ color: "#F8FAFC", margin: ".2rem 0 0", fontSize: "1.55rem" }} >{t("Política de Privacidade")}</h2></div>
-              <button type="button" onClick={() => setPrivacyOpen(false)} aria-label="Fechar política de privacidade" style={{ ...secondaryBtnStyle, width: "auto", padding: ".55rem .8rem" }}>Fechar ×</button>
+              <button type="button" onClick={() => setPrivacyOpen(false)} aria-label="Fechar política de privacidade" style={{ ...secondaryBtnStyle, width: "auto", padding: ".55rem .8rem" }}>{t("Fechar ×")}</button>
             </div>
             <p style={{ color: "#AFC0D5", fontSize: ".82rem" }}>Última atualização: 28 de novembro de 2026</p>
             <p>{t("Esta política explica, de forma clara, como o CaboVerde Conecta recolhe, utiliza, conserva e protege informações quando visita a plataforma, cria uma conta, publica um anúncio ou entra em contacto connosco.")}</p>
@@ -2879,7 +2879,7 @@ export default function App() {
             <h3 style={{ color: "#F8FAFC" }}>{t("8. Alterações a esta política")}</h3>
             <p>{t("Podemos atualizar esta política para refletir alterações no serviço ou nas obrigações aplicáveis. A versão em vigor será disponibilizada nesta página, com a respetiva data de atualização.")}</p>
             <h3 style={{ color: "#F8FAFC" }}>{t("9. Contactos")}</h3>
-            <p>Para questões ou pedidos relacionados com privacidade e dados pessoais, contacte-nos por <a href="mailto:jnivaldoliveira@gmail.com" style={{ color: "#8EF0C8" }}>jnivaldoliveira@gmail.com</a> ou pelo WhatsApp <a href="https://wa.me/2389823835" target="_blank" rel="noopener noreferrer" style={{ color: "#8EF0C8" }}>+238 982 38 35</a>.</p>
+            <p>{t("Para questões ou pedidos relacionados com privacidade e dados pessoais, contacte-nos por")} <a href="mailto:jnivaldoliveira@gmail.com" style={{ color: "#8EF0C8" }}>jnivaldoliveira@gmail.com</a> ou pelo WhatsApp <a href="https://wa.me/2389823835" target="_blank" rel="noopener noreferrer" style={{ color: "#8EF0C8" }}>+238 982 38 35</a>.</p>
             <p style={{ color: "#8192AA", fontSize: ".8rem", borderTop: "1px solid rgba(181,195,216,.12)", paddingTop: ".8rem" }}>{t("Esta política é uma informação geral sobre o funcionamento da plataforma e deve ser revista para refletir a entidade jurídica responsável e os requisitos legais aplicáveis em Cabo Verde antes de ser considerada aconselhamento jurídico.")}</p>
           </section>
         </div>
