@@ -329,8 +329,11 @@ export default function IslandShowcase({
     setGuideIsland(island);
     setSlideIndex(0);
   };
-  const moveSlide = (direction: number) => {
-    setSlideIndex((current) => (current + direction + slides.length) % slides.length);
+  // Uma única navegação controla a fotografia e a história correspondente.
+  const movePhoto = (direction: number) => {
+    const nextPhoto = (photoIndex + direction + photos.length) % photos.length;
+    setPhotoIndex(nextPhoto);
+    setSlideIndex(nextPhoto % slides.length);
   };
   const showListings = (island: string) => {
     onSelectIsland(island);
@@ -410,8 +413,8 @@ export default function IslandShowcase({
           <div className="island-photo-controls">
             <span className="island-counter">Fotografia {photoIndex + 1} / {photos.length}</span>
             <div className="island-arrows">
-              <button type="button" className="island-arrow" aria-label="Fotografia anterior" onClick={() => setPhotoIndex((current) => (current - 1 + photos.length) % photos.length)}>‹</button>
-              <button type="button" className="island-arrow" aria-label="Fotografia seguinte" onClick={() => setPhotoIndex((current) => (current + 1) % photos.length)}>›</button>
+              <button type="button" className="island-arrow" aria-label="Fotografia anterior" onClick={() => movePhoto(-1)}>‹</button>
+              <button type="button" className="island-arrow" aria-label="Fotografia seguinte" onClick={() => movePhoto(1)}>›</button>
             </div>
           </div>
         </div>
@@ -422,13 +425,6 @@ export default function IslandShowcase({
           <p>{currentSlide.story}</p>
           <button type="button" className="island-read-more" onClick={() => setShowMore(true)}>LER MAIS <span aria-hidden="true">↗</span></button>
           <div className="island-fact"><strong>Sabia que?</strong> {currentSlide.fact}</div>
-          <div className="island-controls">
-            <span className="island-counter">História {slideIndex + 1} / {slides.length}</span>
-            {slides.length > 1 && <div className="island-arrows">
-              <button type="button" className="island-arrow" aria-label="História anterior" onClick={() => moveSlide(-1)}>‹</button>
-              <button type="button" className="island-arrow" aria-label="História seguinte" onClick={() => moveSlide(1)}>›</button>
-            </div>}
-          </div>
           <div className="island-footer">
             <button type="button" className="island-listings-cta" onClick={() => showListings(guideIsland)}>Ver anúncios em {guideIsland} →</button>
             <span className="island-count">{islandCounts(guideIsland)} anúncios publicados</span>
