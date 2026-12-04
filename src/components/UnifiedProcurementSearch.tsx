@@ -36,8 +36,8 @@ const panelStyle: React.CSSProperties = {
   color: "#F8FAFC",
 };
 
-export default function UnifiedProcurementSearch({
-  const { t } = useLanguage(); query, onOpenProcurement }: Props) {
+export default function UnifiedProcurementSearch({ query, onOpenProcurement }: Props) {
+  const { t } = useLanguage();
   const [requests, setRequests] = useState<PublicRequest[]>([]);
   const [offers, setOffers] = useState<PublicOffer[]>([]);
   const [loading, setLoading] = useState(true);
