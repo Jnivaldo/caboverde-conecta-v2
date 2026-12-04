@@ -146,7 +146,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Mais opções no telemóvel ↗": "More options on mobile ↗",
     "Endereço copiado. Já pode colar no Instagram, YouTube ou onde desejar.": "Address copied. You can now paste it on Instagram, YouTube or anywhere you like.",
     "Política de Privacidade": "Privacy Policy",
-    "Feito para ligar Cabo Verde.": "Made to connect Cabo Verde."
+    "Feito para ligar Cabo Verde.": "Made to connect Cabo Verde.",
     "CONTACTOS": "CONTACTS",
     "Apoio a utilizadores e anunciantes": "User and advertiser support",
     "INFORMAÇÃO": "INFORMATION",
@@ -316,7 +316,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Mais opções no telemóvel ↗": "Plus d’options sur mobile ↗",
     "Endereço copiado. Já pode colar no Instagram, YouTube ou onde desejar.": "Adresse copiée. Vous pouvez maintenant la coller sur Instagram, YouTube ou ailleurs.",
     "Política de Privacidade": "Politique de confidentialité",
-    "Feito para ligar Cabo Verde.": "Fait pour connecter le Cabo Verde."
+    "Feito para ligar Cabo Verde.": "Fait pour connecter le Cabo Verde.",
     "CONTACTOS": "CONTACTS",
     "Apoio a utilizadores e anunciantes": "Assistance aux utilisateurs et aux annonceurs",
     "INFORMAÇÃO": "INFORMATIONS",
@@ -486,7 +486,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Mais opções no telemóvel ↗": "Más opciones en el móvil ↗",
     "Endereço copiado. Já pode colar no Instagram, YouTube ou onde desejar.": "Dirección copiada. Ya puedes pegarla en Instagram, YouTube o donde quieras.",
     "Política de Privacidade": "Política de privacidad",
-    "Feito para ligar Cabo Verde.": "Hecho para conectar Cabo Verde."
+    "Feito para ligar Cabo Verde.": "Hecho para conectar Cabo Verde.",
   }
     "CONTACTOS": "CONTACTO",
     "Apoio a utilizadores e anunciantes": "Atención a usuarios y anunciantes",
