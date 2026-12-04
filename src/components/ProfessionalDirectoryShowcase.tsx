@@ -234,11 +234,11 @@ export default function ProfessionalDirectoryShowcase({ language = "pt" }: { lan
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,245px),1fr))", gap: 12 }}>
             {pages.map(page => (
               <a key={page.id} href={"/profissional/" + encodeURIComponent(page.slug)} style={{ display: "flex", flexDirection: "column", minWidth: 0, overflow: "hidden", border: "1px solid rgba(148,163,184,.22)", borderRadius: 13, background: "#0B1424", color: "inherit", textDecoration: "none" }}>
-                {page.gallery_urls?.[0] ? <img src={page.gallery_urls[0]} alt={"Fotografia de " + page.business_name} loading="lazy" style={{ width: "100%", height: 145, objectFit: "cover" }} /> : <div style={{ height: 145, display: "grid", placeItems: "center", background: "linear-gradient(135deg,#172554,#0F766E)", color: "#D1FAE5", fontSize: "2.3rem" }}>✦</div>}
+                {page.gallery_urls?.[0] ? <img src={page.gallery_urls[0]} alt={tr("Fotografia de ") + page.business_name} loading="lazy" style={{ width: "100%", height: 145, objectFit: "cover" }} /> : <div style={{ height: 145, display: "grid", placeItems: "center", background: "linear-gradient(135deg,#172554,#0F766E)", color: "#D1FAE5", fontSize: "2.3rem" }}>✦</div>}
                 <div style={{ padding: 13, display: "grid", gap: 7 }}>
                   <strong style={{ color: "#F8FAFC", fontSize: "1rem", overflowWrap: "anywhere" }}>{page.business_name}</strong>
                   <span style={{ color: "#93C5FD", fontSize: ".78rem" }}>📍 {page.municipality}{page.island ? ", " + page.island : ""}</span>
-                  <p style={{ color: "#B5C3D8", fontSize: ".84rem", lineHeight: 1.5, margin: 0, display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" } as React.CSSProperties}>{page.description || "Conheça os serviços e a atividade deste profissional."}</p>
+                  <p style={{ color: "#B5C3D8", fontSize: ".84rem", lineHeight: 1.5, margin: 0, display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" } as React.CSSProperties}>{page.description || tr("Conheça os serviços e a atividade deste profissional.")}</p>
                   {(page.services || []).length > 0 && <span style={{ color: "#A7F3D0", fontSize: ".77rem", fontWeight: 700 }}>{(page.services || []).slice(0,3).join(" · ")}</span>}
                   <span style={{ color: "#5EEAD4", fontSize: ".82rem", fontWeight: 850, marginTop: 2 }}>{tr("Ver página profissional →")}</span>
                 </div>
