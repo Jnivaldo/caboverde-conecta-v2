@@ -251,6 +251,7 @@ function ListingDescription({ description }: { description: string }) {
 export default function App() {
   useEffect(() => { document.getElementById('homepage-seo-content')?.remove(); }, []);
   const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional">("home");
+  const mobileNavRef = useRef<HTMLElement | null>(null);
   const [procurementFocus, setProcurementFocus] = useState<{ requestId: string; offerId?: string } | null>(null);
   const [listings, setListings] = useState<Listing[]>(INITIAL_LISTINGS);
   const [featuredPromotions, setFeaturedPromotions] = useState<Array<{ id: string; listing_id: string; owner_id: string; amount_cve: number; duration_days: number; status: string; bank?: "BCA" | "BCN" | null; payment_code?: string | null; payment_reference: string | null; admin_note: string | null; created_at: string; featured_until: string | null }>>([]);
@@ -1149,7 +1150,9 @@ export default function App() {
             </div>
           </div>
 
-          <nav className="mobile-nav-marquee" aria-label="Navegação principal">
+          <div className="mobile-nav-shell">
+            <button type="button" className="mobile-nav-arrow" aria-label="Ver opções anteriores" onClick={() => mobileNavRef.current?.scrollBy({ left: -190, behavior: "smooth" })}>‹</button>
+            <nav ref={mobileNavRef} className="mobile-nav-marquee" aria-label="Navegação principal">
             <div className="mobile-nav-marquee-track">
               {[
                 { key: "account", label: "Minha Conta" },
@@ -1165,7 +1168,7 @@ export default function App() {
                   <button
                     key={item.key}
                     type="button"
-                    className={item.key === "account" ? "account-nav-button" : undefined}
+                    className={item.key === "account" ? "account-nav-button" : item.key === "home" ? "home-nav-button" : undefined}
                     aria-current={active ? "page" : undefined}
                     onClick={() => {
                       if (item.key === "travel") {
@@ -1193,7 +1196,9 @@ export default function App() {
                 );
               })}
             </div>
-          </nav>
+            </nav>
+            <button type="button" className="mobile-nav-arrow" aria-label="Ver mais opções" onClick={() => mobileNavRef.current?.scrollBy({ left: 190, behavior: "smooth" })}>›</button>
+          </div>
           <style>{`
             .mobile-nav-marquee-track { display: contents; }
             @media (max-width: 700px) {
