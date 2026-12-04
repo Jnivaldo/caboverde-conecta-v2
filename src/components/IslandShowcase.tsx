@@ -218,7 +218,12 @@ export default function IslandShowcase({
   const initialIsland = locations.Santiago ? "Santiago" : Object.keys(locations)[0] ?? "Santiago";
   const [guideIsland, setGuideIsland] = useState(initialIsland);
   const [slideIndex, setSlideIndex] = useState(0);
+  const [photoIndex, setPhotoIndex] = useState(0);
   const [showMore, setShowMore] = useState(false);
+  useEffect(() => {
+    setPhotoIndex(0);
+    setSlideIndex(0);
+  }, [guideIsland]);
   useEffect(() => {
     if (!showMore) return;
     const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setShowMore(false); };
