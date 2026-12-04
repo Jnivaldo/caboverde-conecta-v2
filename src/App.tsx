@@ -147,11 +147,11 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Conheça o CaboVerde Conecta!": "Discover CaboVerde Conecta!",
     "Visite https://www.caboverdeconecta.com — o ponto de encontro entre quem procura e quem oferece em Cabo Verde.": "Visit https://www.caboverdeconecta.com — the meeting point for people looking for and offering opportunities in Cabo Verde.",
     "Conheça o CaboVerde Conecta": "Discover CaboVerde Conecta",
-    t("Endereço copiado. Já pode colar no Instagram, YouTube ou onde desejar."): "Address copied. You can now paste it on Instagram, YouTube or wherever you like.",
+    "Endereço copiado. Já pode colar no Instagram, YouTube ou onde desejar.": "Address copied. You can now paste it on Instagram, YouTube or wherever you like.",
     "Texto e endereço copiados para partilhar.": "Text and website address copied for sharing.",
     "Copie o endereço do site:": "Copy the website address:",
     "Copie para partilhar:": "Copy to share:",
-    t("Instagram e YouTube: copie o endereço e cole na descrição, biografia, publicação ou mensagem. A disponibilidade das opções depende da aplicação e do dispositivo."): "Instagram and YouTube: copy the address and paste it into a description, bio, post or message. Available options depend on the app and device.",
+    "Instagram e YouTube: copie o endereço e cole na descrição, biografia, publicação ou mensagem. A disponibilidade das opções depende da aplicação e do dispositivo.": "Instagram and YouTube: copy the address and paste it into a description, bio, post or message. Available options depend on the app and device.",
     "Fotografia anterior": "Previous photo",
     "Fotografia seguinte": "Next photo",
     "Abrir fotografia ": "Open photo ",
@@ -325,7 +325,6 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Fechar partilha": "Close sharing",
     "Fechar política de privacidade": "Close privacy policy",
     "A carregar…": "Loading…",
-  },
     "A verificar a sua sessão…": "Checking your session…",
     "Ver opções anteriores": "View previous options",
     "Navegação principal": "Main navigation",
@@ -345,6 +344,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "A carregar a página profissional…": "Loading professional page…",
     "A carregar Procuro & Ofereço…": "Loading Requests & Offers…",
     "Destaque ativo até ": "Featured until ",
+  },
     " · aguarda pagamento e confirmação": " · awaiting payment confirmation",
   fr: {
     "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Campagne de lancement : jusqu’à 50 annonces gratuites · Après la campagne : 1 500 CVE",
@@ -508,6 +508,14 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Fechar partilha": "Fermer le partage",
     "Fechar política de privacidade": "Fermer la politique de confidentialité",
     
+    "Conheça o CaboVerde Conecta — encontre e divulgue produtos, imóveis, viaturas, profissionais e serviços em Cabo Verde: https://www.caboverdeconecta.com": "Découvrez CaboVerde Conecta — trouvez et faites connaître des produits, des biens immobiliers, des véhicules, des professionnels et des services au Cabo Verde : https://www.caboverdeconecta.com",
+    "Conheça o CaboVerde Conecta!": "Découvrez CaboVerde Conecta !",
+    "Visite https://www.caboverdeconecta.com — o ponto de encontro entre quem procura e quem oferece em Cabo Verde.": "Visitez https://www.caboverdeconecta.com — le point de rencontre entre ceux qui cherchent et ceux qui proposent au Cabo Verde.",
+    "Texto e endereço copiados para partilhar.": "Texte et adresse du site copiés pour être partagés.",
+    "Copie o endereço do site:": "Copiez l’adresse du site :",
+    "Copie para partilhar:": "Copiez pour partager :",
+    "Olá! Tenho interesse no anúncio ": "Bonjour ! Je suis intéressé(e) par l’annonce ",
+    " publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!": " publiée sur CaboVerde Conecta. Je souhaiterais obtenir plus d’informations. Merci !",
   },
   es: {
     "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Campaña de lanzamiento: hasta 50 anuncios gratis · Después de la campaña: 1.500 CVE",
@@ -1222,6 +1230,14 @@ export default function App() {
       id: "welcome",
       sender: "assistant",
       text: "Olá! 👋 Bem-vindo ao CaboVerde Conecta. Sou o assistente virtual e estou aqui para ajudar a divulgar os seus anúncios e serviços, esclarecer dúvidas sobre a campanha de lançamento e explicar como encontrar ou contactar anunciantes. Como posso ajudar hoje?",
+    "Conheça o CaboVerde Conecta — encontre e divulgue produtos, imóveis, viaturas, profissionais e serviços em Cabo Verde: https://www.caboverdeconecta.com": "Descubre CaboVerde Conecta — encuentra y promociona productos, inmuebles, vehículos, profesionales y servicios en Cabo Verde: https://www.caboverdeconecta.com",
+    "Conheça o CaboVerde Conecta!": "¡Descubre CaboVerde Conecta!",
+    "Visite https://www.caboverdeconecta.com — o ponto de encontro entre quem procura e quem oferece em Cabo Verde.": "Visita https://www.caboverdeconecta.com — el punto de encuentro entre quienes buscan y quienes ofrecen en Cabo Verde.",
+    "Texto e endereço copiados para partilhar.": "Texto y dirección del sitio copiados para compartir.",
+    "Copie o endereço do site:": "Copia la dirección del sitio web:",
+    "Copie para partilhar:": "Copia para compartir:",
+    "Olá! Tenho interesse no anúncio ": "¡Hola! Me interesa el anuncio ",
+    " publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!": " publicado en CaboVerde Conecta. Me gustaría recibir más información. ¡Gracias!",
     },
   ]);
 
@@ -3135,8 +3151,8 @@ export default function App() {
               />
               {lightbox.images.length > 1 && (
                 <>
-                  <button type="button" aria-label="Fotografia anterior" onClick={() => setLightbox((current) => current ? { ...current, index: (current.index - 1 + current.images.length) % current.images.length, src: current.images[(current.index - 1 + current.images.length) % current.images.length].url } : null)} style={{ position: "absolute", left: 6, top: "50%", transform: "translateY(-50%)", width: 28, height: 28, minHeight: 28, padding: 0, borderRadius: "50%", border: "1px solid rgba(255,255,255,.28)", background: "rgba(7,11,24,.42)", color: "#fff", fontSize: 19, lineHeight: 1, cursor: "pointer" }}>‹</button>
-                  <button type="button" aria-label="Fotografia seguinte" onClick={() => setLightbox((current) => current ? { ...current, index: (current.index + 1) % current.images.length, src: current.images[(current.index + 1) % current.images.length].url } : null)} style={{ position: "absolute", right: 6, top: "50%", transform: "translateY(-50%)", width: 28, height: 28, minHeight: 28, padding: 0, borderRadius: "50%", border: "1px solid rgba(255,255,255,.28)", background: "rgba(7,11,24,.42)", color: "#fff", fontSize: 19, lineHeight: 1, cursor: "pointer" }}>›</button>
+                  <button type="button" aria-label={t("Fotografia anterior")} onClick={() => setLightbox((current) => current ? { ...current, index: (current.index - 1 + current.images.length) % current.images.length, src: current.images[(current.index - 1 + current.images.length) % current.images.length].url } : null)} style={{ position: "absolute", left: 6, top: "50%", transform: "translateY(-50%)", width: 28, height: 28, minHeight: 28, padding: 0, borderRadius: "50%", border: "1px solid rgba(255,255,255,.28)", background: "rgba(7,11,24,.42)", color: "#fff", fontSize: 19, lineHeight: 1, cursor: "pointer" }}>‹</button>
+                  <button type="button" aria-label={t("Fotografia seguinte")} onClick={() => setLightbox((current) => current ? { ...current, index: (current.index + 1) % current.images.length, src: current.images[(current.index + 1) % current.images.length].url } : null)} style={{ position: "absolute", right: 6, top: "50%", transform: "translateY(-50%)", width: 28, height: 28, minHeight: 28, padding: 0, borderRadius: "50%", border: "1px solid rgba(255,255,255,.28)", background: "rgba(7,11,24,.42)", color: "#fff", fontSize: 19, lineHeight: 1, cursor: "pointer" }}>›</button>
                 </>
               )}
             </div>
