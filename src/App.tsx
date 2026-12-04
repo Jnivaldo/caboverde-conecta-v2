@@ -76,6 +76,88 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "EM DESTAQUE":"FEATURED",
     "Alternativa relacionada":"Related alternative",
     "Novo anúncio":"New listing",
+,
+    "ÁREA DO ANUNCIANTE": "ADVERTISER AREA",
+    "Entre na sua conta para consultar os anúncios associados ao seu perfil em qualquer dispositivo.": "Sign in to view the listings associated with your profile on any device.",
+    "A verificar sessão segura...": "Checking secure session...",
+    "A carregar autenticação segura…": "Loading secure sign-in…",
+    "A carregar pagamentos…": "Loading payments…",
+    "Total": "Total",
+    "Pendentes": "Pending",
+    "Publicados": "Published",
+    "Suspensos / rejeitados": "Suspended / rejected",
+    "GESTÃO DO ANUNCIANTE": "LISTING MANAGEMENT",
+    "Os Meus Anúncios": "My Listings",
+    "Consulte estados, edite publicações e acompanhe os seus destaques.": "Check statuses, edit listings and follow your featured promotions.",
+    "anúncio(s)": "listing(s)",
+    "Entre para consultar os seus anúncios": "Sign in to view your listings",
+    "Crie uma conta e confirme o email. Os anúncios ficam associados à sua identidade autenticada.": "Create an account and confirm your email. Listings are linked to your verified account.",
+    "Nenhum anúncio associado a esta conta": "No listings linked to this account",
+    "Quando submeter anúncios, poderá acompanhar aqui os estados de análise e publicação.": "Once you submit listings, you can track their review and publication status here.",
+    "Sem imagem enviada": "No image uploaded",
+    "Pagamento:": "Payment:",
+    "Anúncio:": "Listing:",
+    "Melhorias pedidas pela equipa:": "Changes requested by our team:",
+    "✦ O seu anúncio foi selecionado para Destaque Premium": "✦ Your listing was selected for Premium Feature",
+    "Este destaque foi oferecido gratuitamente pela equipa durante a campanha.": "This feature was provided free of charge by our team during the campaign.",
+    "✦ Atualizar para Destaque Premium · +1.000 CVE / 30 dias": "✦ Upgrade to Premium Feature · +1,000 CVE / 30 days",
+    "Mais visibilidade na página inicial, etiqueta exclusiva e moldura dourada. O destaque só começa após confirmação do pagamento.": "More visibility on the homepage, an exclusive label and a gold frame. The feature starts only after payment is confirmed.",
+    "Pedido registado — ": "Request registered — ",
+    "aguarda pagamento e confirmação": "awaiting payment and confirmation",
+    "Copiar código": "Copy code",
+    "Banco para transferência": "Bank for transfer",
+    "A registar pedido…": "Registering request…",
+    "Atualizar para Premium · 1.000 CVE": "Upgrade to Premium · 1,000 CVE",
+    "Voltar a publicar": "Republish",
+    "Cancelar edição": "Cancel editing",
+    "Editar anúncio": "Edit listing",
+    "A carregar fotografias…": "Loading photos…",
+    "Editar dados do anúncio": "Edit listing details",
+    "Título": "Title",
+    "Categoria": "Category",
+    "Subcategoria": "Subcategory",
+    "Ilha": "Island",
+    "Concelho / localidade": "Municipality / locality",
+    "Preço / valor": "Price / value",
+    "Telefone": "Phone",
+    "Imagem (URL HTTPS)": "Image (HTTPS URL)",
+    "Descrição": "Description",
+    "Guardar alterações": "Save changes",
+    "Cancelar": "Cancel",
+    "DETALHES DO ANÚNCIO": "LISTING DETAILS",
+    "Fechar ×": "Close ×",
+    "Preço sob consulta": "Price on request",
+    "Novo anúncio": "New listing",
+    "Link direto deste anúncio:": "Direct link to this listing:",
+    "Copiar link": "Copy link",
+    "Link do anúncio copiado.": "Listing link copied.",
+    "Contactar via WhatsApp": "Contact via WhatsApp",
+    "Ligar ao anunciante": "Call advertiser",
+    "Contacte diretamente o anunciante e confirme os detalhes antes de qualquer negócio.": "Contact the advertiser directly and confirm all details before making a deal.",
+    "Denunciar anúncio": "Report listing",
+    "Entre na sua conta para denunciar um anúncio.": "Sign in to report a listing.",
+    "Denúncia enviada": "Report submitted",
+    "Qual é o problema?": "What is the problem?",
+    "Suspeita de fraude": "Suspected fraud",
+    "Informação falsa": "False information",
+    "Conteúdo inadequado": "Inappropriate content",
+    "Anúncio duplicado": "Duplicate listing",
+    "Outro motivo": "Other reason",
+    "Detalhes adicionais (opcional)": "Additional details (optional)",
+    "A enviar…": "Sending…",
+    "Enviar denúncia": "Submit report",
+    "Já enviou uma denúncia para este anúncio.": "You have already reported this listing.",
+    "Limite de 5 denúncias em 24 horas atingido. Tente novamente mais tarde.": "The limit of 5 reports in 24 hours has been reached. Try again later.",
+    "Não foi possível enviar. Tente novamente.": "Could not submit. Please try again.",
+    "Denúncia enviada. Obrigado por ajudar a comunidade.": "Report submitted. Thank you for helping the community.",
+    "ESPALHE A CONEXÃO": "SPREAD THE CONNECTION",
+    "Partilhar CaboVerde Conecta": "Share CaboVerde Conecta",
+    "Convide amigos, familiares e empresas a conhecer o ponto de encontro entre quem procura e quem oferece em Cabo Verde.": "Invite friends, family and businesses to discover the place connecting people who seek and offer products and services in Cabo Verde.",
+    "Copiar endereço": "Copy website address",
+    "Mais opções no telemóvel ↗": "More options on mobile ↗",
+    "Endereço copiado. Já pode colar no Instagram, YouTube ou onde desejar.": "Address copied. You can now paste it on Instagram, YouTube or anywhere you like.",
+    "Política de Privacidade": "Privacy Policy",
+    "Feito para ligar Cabo Verde.": "Made to connect Cabo Verde."
   },
   fr: {
     "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Campagne de lancement : jusqu’à 50 annonces gratuites · Après la campagne : 1 500 CVE",
@@ -149,6 +231,87 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "EM DESTAQUE":"À LA UNE",
     "Alternativa relacionada":"Alternative associée",
     "Novo anúncio":"Nouvelle annonce",
+,
+    "ÁREA DO ANUNCIANTE": "ESPACE ANNONCEUR",
+    "Entre na sua conta para consultar os anúncios associados ao seu perfil em qualquer dispositivo.": "Connectez-vous pour consulter les annonces associées à votre profil sur n’importe quel appareil.",
+    "A verificar sessão segura...": "Vérification de la session sécurisée...",
+    "A carregar autenticação segura…": "Chargement de la connexion sécurisée…",
+    "A carregar pagamentos…": "Chargement des paiements…",
+    "Total": "Total",
+    "Pendentes": "En attente",
+    "Publicados": "Publiées",
+    "Suspensos / rejeitados": "Suspendues / rejetées",
+    "GESTÃO DO ANUNCIANTE": "GESTION DES ANNONCES",
+    "Os Meus Anúncios": "Mes annonces",
+    "Consulte estados, edite publicações e acompanhe os seus destaques.": "Consultez les statuts, modifiez vos annonces et suivez vos mises en avant.",
+    "anúncio(s)": "annonce(s)",
+    "Entre para consultar os seus anúncios": "Connectez-vous pour consulter vos annonces",
+    "Crie uma conta e confirme o email. Os anúncios ficam associados à sua identidade autenticada.": "Créez un compte et confirmez votre e-mail. Les annonces sont associées à votre compte vérifié.",
+    "Nenhum anúncio associado a esta conta": "Aucune annonce associée à ce compte",
+    "Quando submeter anúncios, poderá acompanhar aqui os estados de análise e publicação.": "Après avoir soumis des annonces, vous pourrez suivre ici leur examen et leur publication.",
+    "Sem imagem enviada": "Aucune image envoyée",
+    "Pagamento:": "Paiement :",
+    "Anúncio:": "Annonce :",
+    "Melhorias pedidas pela equipa:": "Améliorations demandées par l’équipe :",
+    "✦ O seu anúncio foi selecionado para Destaque Premium": "✦ Votre annonce a été sélectionnée pour la mise en avant Premium",
+    "Este destaque foi oferecido gratuitamente pela equipa durante a campanha.": "Cette mise en avant a été offerte gratuitement par l’équipe pendant la campagne.",
+    "✦ Atualizar para Destaque Premium · +1.000 CVE / 30 dias": "✦ Passer à la mise en avant Premium · +1 000 CVE / 30 jours",
+    "Mais visibilidade na página inicial, etiqueta exclusiva e moldura dourada. O destaque só começa após confirmação do pagamento.": "Plus de visibilité sur la page d’accueil, un badge exclusif et un cadre doré. La mise en avant commence après confirmation du paiement.",
+    "Pedido registado — ": "Demande enregistrée — ",
+    "aguarda pagamento e confirmação": "en attente du paiement et de la confirmation",
+    "Copiar código": "Copier le code",
+    "Banco para transferência": "Banque pour le virement",
+    "A registar pedido…": "Enregistrement de la demande…",
+    "Atualizar para Premium · 1.000 CVE": "Passer à Premium · 1 000 CVE",
+    "Voltar a publicar": "Republier",
+    "Cancelar edição": "Annuler la modification",
+    "Editar anúncio": "Modifier l’annonce",
+    "A carregar fotografias…": "Chargement des photos…",
+    "Editar dados do anúncio": "Modifier les informations de l’annonce",
+    "Título": "Titre",
+    "Categoria": "Catégorie",
+    "Subcategoria": "Sous-catégorie",
+    "Ilha": "Île",
+    "Concelho / localidade": "Commune / localité",
+    "Preço / valor": "Prix / valeur",
+    "Telefone": "Téléphone",
+    "Imagem (URL HTTPS)": "Image (URL HTTPS)",
+    "Descrição": "Description",
+    "Guardar alterações": "Enregistrer les modifications",
+    "Cancelar": "Annuler",
+    "DETALHES DO ANÚNCIO": "DÉTAILS DE L’ANNONCE",
+    "Fechar ×": "Fermer ×",
+    "Preço sob consulta": "Prix sur demande",
+    "Novo anúncio": "Nouvelle annonce",
+    "Link direto deste anúncio:": "Lien direct vers cette annonce :",
+    "Copiar link": "Copier le lien",
+    "Link do anúncio copiado.": "Lien de l’annonce copié.",
+    "Contactar via WhatsApp": "Contacter par WhatsApp",
+    "Ligar ao anunciante": "Appeler l’annonceur",
+    "Contacte diretamente o anunciante e confirme os detalhes antes de qualquer negócio.": "Contactez directement l’annonceur et vérifiez les détails avant toute transaction.",
+    "Denunciar anúncio": "Signaler l’annonce",
+    "Entre na sua conta para denunciar um anúncio.": "Connectez-vous pour signaler une annonce.",
+    "Qual é o problema?": "Quel est le problème ?",
+    "Suspeita de fraude": "Suspicion de fraude",
+    "Informação falsa": "Fausse information",
+    "Conteúdo inadequado": "Contenu inapproprié",
+    "Anúncio duplicado": "Annonce en double",
+    "Outro motivo": "Autre motif",
+    "Detalhes adicionais (opcional)": "Détails supplémentaires (facultatif)",
+    "A enviar…": "Envoi…",
+    "Enviar denúncia": "Envoyer le signalement",
+    "Já enviou uma denúncia para este anúncio.": "Vous avez déjà signalé cette annonce.",
+    "Limite de 5 denúncias em 24 horas atingido. Tente novamente mais tarde.": "La limite de 5 signalements en 24 heures est atteinte. Réessayez plus tard.",
+    "Não foi possível enviar. Tente novamente.": "Échec de l’envoi. Veuillez réessayer.",
+    "Denúncia enviada. Obrigado por ajudar a comunidade.": "Signalement envoyé. Merci d’aider la communauté.",
+    "ESPALHE A CONEXÃO": "PARTAGEZ LA CONNEXION",
+    "Partilhar CaboVerde Conecta": "Partager CaboVerde Conecta",
+    "Convide amigos, familiares e empresas a conhecer o ponto de encontro entre quem procura e quem oferece em Cabo Verde.": "Invitez vos amis, votre famille et les entreprises à découvrir le lieu de rencontre entre ceux qui cherchent et ceux qui proposent au Cabo Verde.",
+    "Copiar endereço": "Copier l’adresse du site",
+    "Mais opções no telemóvel ↗": "Plus d’options sur mobile ↗",
+    "Endereço copiado. Já pode colar no Instagram, YouTube ou onde desejar.": "Adresse copiée. Vous pouvez maintenant la coller sur Instagram, YouTube ou ailleurs.",
+    "Política de Privacidade": "Politique de confidentialité",
+    "Feito para ligar Cabo Verde.": "Fait pour connecter le Cabo Verde."
   },
   es: {
     "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Campaña de lanzamiento: hasta 50 anuncios gratis · Después de la campaña: 1.500 CVE",
@@ -222,6 +385,87 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "EM DESTAQUE":"DESTACADO",
     "Alternativa relacionada":"Alternativa relacionada",
     "Novo anúncio":"Anuncio nuevo",
+,
+    "ÁREA DO ANUNCIANTE": "ÁREA DEL ANUNCIANTE",
+    "Entre na sua conta para consultar os anúncios associados ao seu perfil em qualquer dispositivo.": "Inicia sesión para consultar los anuncios asociados a tu perfil desde cualquier dispositivo.",
+    "A verificar sessão segura...": "Verificando sesión segura...",
+    "A carregar autenticação segura…": "Cargando inicio de sesión seguro…",
+    "A carregar pagamentos…": "Cargando pagos…",
+    "Total": "Total",
+    "Pendentes": "Pendientes",
+    "Publicados": "Publicados",
+    "Suspensos / rejeitados": "Suspendidos / rechazados",
+    "GESTÃO DO ANUNCIANTE": "GESTIÓN DE ANUNCIOS",
+    "Os Meus Anúncios": "Mis anuncios",
+    "Consulte estados, edite publicações e acompanhe os seus destaques.": "Consulta estados, edita publicaciones y sigue tus anuncios destacados.",
+    "anúncio(s)": "anuncio(s)",
+    "Entre para consultar os seus anúncios": "Inicia sesión para consultar tus anuncios",
+    "Crie uma conta e confirme o email. Os anúncios ficam associados à sua identidade autenticada.": "Crea una cuenta y confirma tu correo electrónico. Los anuncios quedan asociados a tu cuenta verificada.",
+    "Nenhum anúncio associado a esta conta": "No hay anuncios asociados a esta cuenta",
+    "Quando submeter anúncios, poderá acompanhar aqui os estados de análise e publicação.": "Cuando envíes anuncios, podrás seguir aquí su revisión y publicación.",
+    "Sem imagem enviada": "No se ha enviado ninguna imagen",
+    "Pagamento:": "Pago:",
+    "Anúncio:": "Anuncio:",
+    "Melhorias pedidas pela equipa:": "Mejoras solicitadas por el equipo:",
+    "✦ O seu anúncio foi selecionado para Destaque Premium": "✦ Tu anuncio ha sido seleccionado para Destacado Premium",
+    "Este destaque foi oferecido gratuitamente pela equipa durante a campanha.": "El equipo ha ofrecido este destacado gratuitamente durante la campaña.",
+    "✦ Atualizar para Destaque Premium · +1.000 CVE / 30 dias": "✦ Mejorar a Destacado Premium · +1.000 CVE / 30 días",
+    "Mais visibilidade na página inicial, etiqueta exclusiva e moldura dourada. O destaque só começa após confirmação do pagamento.": "Más visibilidad en la página de inicio, etiqueta exclusiva y marco dorado. El destacado comienza tras confirmar el pago.",
+    "Pedido registado — ": "Solicitud registrada — ",
+    "aguarda pagamento e confirmação": "pendiente de pago y confirmación",
+    "Copiar código": "Copiar código",
+    "Banco para transferência": "Banco para transferencia",
+    "A registar pedido…": "Registrando solicitud…",
+    "Atualizar para Premium · 1.000 CVE": "Mejorar a Premium · 1.000 CVE",
+    "Voltar a publicar": "Volver a publicar",
+    "Cancelar edição": "Cancelar edición",
+    "Editar anúncio": "Editar anuncio",
+    "A carregar fotografias…": "Cargando fotografías…",
+    "Editar dados do anúncio": "Editar datos del anuncio",
+    "Título": "Título",
+    "Categoria": "Categoría",
+    "Subcategoria": "Subcategoría",
+    "Ilha": "Isla",
+    "Concelho / localidade": "Municipio / localidad",
+    "Preço / valor": "Precio / valor",
+    "Telefone": "Teléfono",
+    "Imagem (URL HTTPS)": "Imagen (URL HTTPS)",
+    "Descrição": "Descripción",
+    "Guardar alterações": "Guardar cambios",
+    "Cancelar": "Cancelar",
+    "DETALHES DO ANÚNCIO": "DETALLES DEL ANUNCIO",
+    "Fechar ×": "Cerrar ×",
+    "Preço sob consulta": "Precio a consultar",
+    "Novo anúncio": "Anuncio nuevo",
+    "Link direto deste anúncio:": "Enlace directo a este anuncio:",
+    "Copiar link": "Copiar enlace",
+    "Link do anúncio copiado.": "Enlace del anuncio copiado.",
+    "Contactar via WhatsApp": "Contactar por WhatsApp",
+    "Ligar ao anunciante": "Llamar al anunciante",
+    "Contacte diretamente o anunciante e confirme os detalhes antes de qualquer negócio.": "Contacta directamente con el anunciante y confirma los detalles antes de realizar cualquier operación.",
+    "Denunciar anúncio": "Denunciar anuncio",
+    "Entre na sua conta para denunciar um anúncio.": "Inicia sesión para denunciar un anuncio.",
+    "Qual é o problema?": "¿Cuál es el problema?",
+    "Suspeita de fraude": "Sospecha de fraude",
+    "Informação falsa": "Información falsa",
+    "Conteúdo inadequado": "Contenido inapropiado",
+    "Anúncio duplicado": "Anuncio duplicado",
+    "Outro motivo": "Otro motivo",
+    "Detalhes adicionais (opcional)": "Detalles adicionales (opcional)",
+    "A enviar…": "Enviando…",
+    "Enviar denúncia": "Enviar denuncia",
+    "Já enviou uma denúncia para este anúncio.": "Ya has denunciado este anuncio.",
+    "Limite de 5 denúncias em 24 horas atingido. Tente novamente mais tarde.": "Se alcanzó el límite de 5 denuncias en 24 horas. Inténtalo más tarde.",
+    "Não foi possível enviar. Tente novamente.": "No se pudo enviar. Inténtalo de nuevo.",
+    "Denúncia enviada. Obrigado por ajudar a comunidade.": "Denuncia enviada. Gracias por ayudar a la comunidad.",
+    "ESPALHE A CONEXÃO": "COMPARTE LA CONEXIÓN",
+    "Partilhar CaboVerde Conecta": "Compartir CaboVerde Conecta",
+    "Convide amigos, familiares e empresas a conhecer o ponto de encontro entre quem procura e quem oferece em Cabo Verde.": "Invita a amigos, familiares y empresas a conocer el punto de encuentro entre quienes buscan y quienes ofrecen en Cabo Verde.",
+    "Copiar endereço": "Copiar dirección del sitio",
+    "Mais opções no telemóvel ↗": "Más opciones en el móvil ↗",
+    "Endereço copiado. Já pode colar no Instagram, YouTube ou onde desejar.": "Dirección copiada. Ya puedes pegarla en Instagram, YouTube o donde quieras.",
+    "Política de Privacidade": "Política de privacidad",
+    "Feito para ligar Cabo Verde.": "Hecho para conectar Cabo Verde."
   }
 };
 const shareLinkStyle: React.CSSProperties = { display: "flex", alignItems: "center", justifyContent: "center", minHeight: 46, padding: ".7rem .75rem", border: "1px solid rgba(181,195,216,.24)", borderRadius: 10, color: "#E6EEF8", background: "rgba(255,255,255,.055)", textDecoration: "none", textAlign: "center", fontSize: ".88rem", fontWeight: 750 };
@@ -1881,7 +2125,7 @@ export default function App() {
                       <span style={{ padding: "0.32rem 0.65rem", borderRadius: 999, background: "rgba(96,165,250,0.14)", border: "1px solid rgba(96,165,250,0.28)", color: "#BFDBFE", fontSize: "0.76rem", fontWeight: 750 }}>{ad.category}</span>
                       {ad.isFeatured && <span className="listing-featured-badge"><span aria-hidden="true">✦</span> EM DESTAQUE</span>}
                       {query.trim() && getSearchMatch(query, [ad.title, ad.description, ad.category, ad.subcategory, ad.island, ad.municipality]) === "related" && <span title={getRelatedSearchReason(query)} style={{ padding: ".3rem .58rem", borderRadius: 999, background: "rgba(251,191,36,.12)", border: "1px solid rgba(251,191,36,.38)", color: "#FDE68A", fontSize: ".7rem", fontWeight: 800 }}>Alternativa relacionada</span>}
-                      {clockNow - new Date(ad.createdAt).getTime() < 86_400_000 && clockNow >= new Date(ad.createdAt).getTime() && <span style={{ padding: ".28rem .6rem", borderRadius: 999, background: "#FACC15", color: "#172033", fontSize: ".7rem", fontWeight: 900 }}>Novo anúncio</span>}
+                      {clockNow - new Date(ad.createdAt).getTime() < 86_400_000 && clockNow >= new Date(ad.createdAt).getTime() && <span style={{ padding: ".28rem .6rem", borderRadius: 999, background: "#FACC15", color: "#172033", fontSize: ".7rem", fontWeight: 900 }} >{t("Novo anúncio")}</span>}
                       {ad.subcategory && <span style={{ color: "#9FB0C8", fontSize: "0.76rem" }}>{ad.subcategory}</span>}
                     </div>
                     <h2 className="listing-card-title" style={{ margin: 0, fontSize: "1.16rem", lineHeight: 1.4, color: "#F8FAFC", letterSpacing: "-0.01em" }}><a href={`/anuncio/${encodeURIComponent(ad.id)}`} onClick={(event) => { if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); openListingDetails(ad); }} style={{ color: "inherit", textDecoration: "none" }}>{ad.title}</a></h2>
@@ -2170,8 +2414,8 @@ export default function App() {
 
         {tab === "account" && (
           <section style={panelStyle}>
-            {authUser && <React.Suspense fallback={<span style={{ color: "#AFC0D6" }}>A carregar pagamentos…</span>}><ListingPaymentsPanel userId={authUser.id} listings={accountListings} canAdmin={false} /></React.Suspense>}
-            <span style={eyebrowStyle("#38D6A0")}>ÁREA DO ANUNCIANTE</span>
+            {authUser && <React.Suspense fallback={<span style={{ color: "#AFC0D6" }}>{t("A carregar pagamentos…")}</span>}><ListingPaymentsPanel userId={authUser.id} listings={accountListings} canAdmin={false} /></React.Suspense>}
+            <span style={eyebrowStyle("#38D6A0")}>{t("ÁREA DO ANUNCIANTE")}</span>
             <h1 style={{ margin: "0.25rem 0 0.4rem", fontSize: "1.65rem" }}>{t("Minha Conta")}</h1>
             <p style={{ margin: "0 0 1.2rem", color: "#B5C3D8", fontSize: "0.92rem" }}>
               {t("Entre na sua conta para consultar os anúncios associados ao seu perfil em qualquer dispositivo.")}
@@ -2179,9 +2423,9 @@ export default function App() {
 
             <div style={{ ...subCardStyle, maxWidth: 520, marginBottom: "1rem" }}>
               {authLoading ? (
-                <span style={{ color: "#B5C3D8", fontSize: "0.88rem" }}>A verificar sessão segura...</span>
+                <span style={{ color: "#B5C3D8", fontSize: "0.88rem" }}>{t("A verificar sessão segura...")}</span>
               ) : (
-                <React.Suspense fallback={<span style={{ color: "#AFC0D6" }}>A carregar autenticação segura…</span>}><AuthPanel user={authUser} onSignedIn={(user) => { setAuthUser(user); setAccountEmail(user.email ?? ""); }} onSignedOut={() => { setAuthUser(null); setAccountEmail(""); setListings([]); }} /></React.Suspense>
+                <React.Suspense fallback={<span style={{ color: "#AFC0D6" }}>{t("A carregar autenticação segura…")}</span>}><AuthPanel user={authUser} onSignedIn={(user) => { setAuthUser(user); setAccountEmail(user.email ?? ""); }} onSignedOut={() => { setAuthUser(null); setAccountEmail(""); setListings([]); }} /></React.Suspense>
               )}
             </div>
 
@@ -2205,9 +2449,9 @@ export default function App() {
               <div id="my-listings" style={{ display: "grid", gap: "0.65rem", scrollMarginTop: "1.25rem", marginBottom: "0.85rem" }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.75rem", flexWrap: "wrap" }}>
                   <div>
-                    <span style={eyebrowStyle("#60A5FA")}>GESTÃO DO ANUNCIANTE</span>
-                    <h2 style={{ margin: "0.2rem 0 0", fontSize: "1.35rem", color: "#F8FAFC" }}>Os Meus Anúncios</h2>
-                    <p style={{ margin: "0.25rem 0 0", color: "#B5C3D8", fontSize: ".86rem" }}>Consulte estados, edite publicações e acompanhe os seus destaques.</p>
+                    <span style={eyebrowStyle("#60A5FA")}}>{t("GESTÃO DO ANUNCIANTE")}</span>
+                    <h2 style={{ margin: "0.2rem 0 0", fontSize: "1.35rem", color: "#F8FAFC" }}{t("Os Meus Anúncios")}</h2>
+                    <p style={{ margin: "0.25rem 0 0", color: "#B5C3D8", fontSize: ".86rem" }}{t("Consulte estados, edite publicações e acompanhe os seus destaques.")}</p>
                   </div>
                   <span style={{ ...badgeStyle("#1D4ED8"), fontSize: ".82rem", padding: ".45rem .7rem" }}>{accountListings.length} anúncio(s)</span>
                 </div>
@@ -2217,16 +2461,16 @@ export default function App() {
               {editFeedback && <div style={feedbackBoxStyle}>{editFeedback}</div>}
               {!authUser ? (
                 <div style={subCardStyle}>
-                  <strong>Entre para consultar os seus anúncios</strong>
+                  <strong>{t("Entre para consultar os seus anúncios")}</strong>
                   <span style={{ color: "#B5C3D8", fontSize: "0.88rem" }}>
-                    Crie uma conta e confirme o email. Os anúncios ficam associados à sua identidade autenticada.
+                    {t("Crie uma conta e confirme o email. Os anúncios ficam associados à sua identidade autenticada.")}
                   </span>
                 </div>
               ) : accountListings.length === 0 ? (
                 <div style={subCardStyle}>
-                  <strong>Nenhum anúncio associado a esta conta</strong>
+                  <strong>{t("Nenhum anúncio associado a esta conta")}</strong>
                   <span style={{ color: "#B5C3D8", fontSize: "0.88rem" }}>
-                    Quando submeter anúncios, poderá acompanhar aqui os estados de análise e publicação.
+                    {t("Quando submeter anúncios, poderá acompanhar aqui os estados de análise e publicação.")}
                   </span>
                 </div>
               ) : (
@@ -2243,7 +2487,7 @@ export default function App() {
                           />
                         ) : (
                           <div style={{ width: "100%", height: "100%", display: "grid", placeItems: "center", color: "#B5C3D8", fontSize: "0.72rem" }}>
-                            Sem imagem enviada
+                            {t("Sem imagem enviada")}
                           </div>
                         )}
                       </div>
@@ -2276,7 +2520,7 @@ export default function App() {
                         {promotion ? <><span style={{ color: promotion.status === "active" ? "#86EFAC" : "#FCD34D", fontWeight: 750, fontSize: ".82rem" }}>{promotion.status === "active" ? "Destaque ativo até " + new Date(promotion.featured_until || "").toLocaleDateString("pt-PT") : "Pedido registado — " + promotion.amount_cve.toLocaleString("pt-PT") + " CVE · " + (promotion.bank || "BCA") + " · aguarda pagamento e confirmação"}</span>{promotion.status === "pending_payment" && promotion.payment_code && <div style={{ display: "flex", alignItems: "center", gap: ".55rem", flexWrap: "wrap" }}><strong style={{ color: "#FDE68A", letterSpacing: ".08em", fontSize: "1.15rem" }}>{promotion.payment_code}</strong><button type="button" onClick={() => void navigator.clipboard?.writeText(promotion.payment_code || "")} style={secondaryBtnStyle}>Copiar código</button></div>}</> : <><label style={{ color: "#CBD5E1", fontSize: ".8rem" }}>Banco para transferência <select value={featuredBank} onChange={(event) => setFeaturedBank(event.target.value as "BCA" | "BCN")} style={inputStyle}><option value="BCA">BCA</option><option value="BCN">BCN</option></select></label><button type="button" disabled={featuredPromotionBusy === item.id || item.isFeatured} onClick={() => void requestFeaturedPromotion(item)} style={{ ...actionBtnStyle("#9A7416"), color: "#FFF7D6", border: "1px solid rgba(253,230,138,.55)" }}>{featuredPromotionBusy === item.id ? "A registar pedido…" : "Atualizar para Premium · 1.000 CVE"}</button></>}
                       </div>;
                     })()}
-                    {item.listingStatus === "suspended" && <button type="button" onClick={() => void republishListing(item)} style={actionBtnStyle("#15803D")}>Voltar a publicar</button>}
+                    {item.listingStatus === "suspended" && <button type="button" onClick={() => void republishListing(item)} style={actionBtnStyle("#15803D")} >{t("Voltar a publicar")}</button>}
                     {item.listingStatus !== "rejected" && (
                       <div>
                         <button
@@ -2284,7 +2528,7 @@ export default function App() {
                           style={secondaryBtnStyle}
                           onClick={() => editingListingId === item.id ? (setEditingListingId(null), setEditDraft(null), setEditFeedback("")) : beginListingEdit(item)}
                         >
-                          {editingListingId === item.id ? "Cancelar edição" : "Editar anúncio"}
+                          {t(editingListingId === item.id ? "Cancelar edição" : "Editar anúncio")}
                         </button>
                       </div>
                     )}
@@ -2295,7 +2539,7 @@ export default function App() {
 
                     {editingListingId === item.id && editDraft && (
                       <form onSubmit={(e) => saveListingEdit(e, item)} style={{ display: "grid", gap: "0.7rem", borderTop: "1px solid rgba(181,195,216,0.16)", paddingTop: "1rem" }}>
-                        <strong>Editar dados do anúncio</strong>
+                        <strong >{t("Editar dados do anúncio")}</strong>
                         <label style={{ display: "grid", gap: "0.3rem", color: "#B5C3D8", fontSize: "0.82rem" }}>
                           Título
                           <input required minLength={1} maxLength={100} value={editDraft.title} onChange={(e) => setEditDraft({ ...editDraft, title: e.target.value })} style={inputStyle} />
@@ -2536,7 +2780,7 @@ export default function App() {
         </div>
         <div style={{ maxWidth: 1200, margin: "2rem auto 0", paddingTop: "1rem", borderTop: "1px solid rgba(181,195,216,0.12)", display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".75rem", flexWrap: "wrap", color: "#8192AA", fontSize: ".76rem" }}>
           <span>© {new Date().getFullYear()} CaboVerde Conecta. Todos os direitos reservados.</span>
-          <span>Feito para ligar Cabo Verde.</span>
+          <span >{t("Feito para ligar Cabo Verde.")}</span>
         </div>
       </footer>
 
@@ -2544,17 +2788,17 @@ export default function App() {
         <div role="dialog" aria-modal="true" aria-labelledby="share-title" onClick={() => setShareOpen(false)} style={{ position: "fixed", inset: 0, zIndex: 125, display: "grid", placeItems: "center", background: "rgba(3,6,15,.88)", backdropFilter: "blur(8px)", padding: "1rem" }}>
           <section onClick={(event) => event.stopPropagation()} style={{ width: "min(540px,100%)", padding: "clamp(1.1rem,3vw,1.7rem)", background: "#10182A", border: "1px solid rgba(142,240,200,.28)", borderRadius: 18, boxShadow: "0 28px 75px rgba(0,0,0,.5)", color: "#D7E6F4" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: ".6rem" }}>
-              <div><span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 800, letterSpacing: ".1em" }}>ESPALHE A CONEXÃO</span><h2 id="share-title" style={{ color: "#F8FAFC", margin: ".25rem 0 0", fontSize: "1.45rem" }}>Partilhar CaboVerde Conecta</h2></div>
-              <button type="button" onClick={() => setShareOpen(false)} aria-label="Fechar partilha" style={{ ...secondaryBtnStyle, width: "auto", padding: ".5rem .75rem" }}>Fechar ×</button>
+              <div><span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 800, letterSpacing: ".1em" }} >{t("ESPALHE A CONEXÃO")}</span><h2 id="share-title" style={{ color: "#F8FAFC", margin: ".25rem 0 0", fontSize: "1.45rem" }} >{t("Partilhar CaboVerde Conecta")}</h2></div>
+              <button type="button" onClick={() => setShareOpen(false)} aria-label="Fechar partilha" style={{ ...secondaryBtnStyle, width: "auto", padding: ".5rem .75rem" }} >{t("Fechar ×")}</button>
             </div>
-            <p style={{ color: "#AFC0D5", lineHeight: 1.55, fontSize: ".9rem" }}>Convide amigos, familiares e empresas a conhecer o ponto de encontro entre quem procura e quem oferece em Cabo Verde.</p>
+            <p style={{ color: "#AFC0D5", lineHeight: 1.55, fontSize: ".9rem" }} >{t("Convide amigos, familiares e empresas a conhecer o ponto de encontro entre quem procura e quem oferece em Cabo Verde.")}</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: ".65rem", marginTop: "1rem" }}>
               <a href={`https://wa.me/?text=${encodeURIComponent("Conheça o CaboVerde Conecta — encontre e divulgue produtos, imóveis, viaturas, profissionais e serviços em Cabo Verde: https://www.caboverdeconecta.com")}`} target="_blank" rel="noopener noreferrer" style={{ ...shareLinkStyle }}>WhatsApp ↗</a>
               <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.caboverdeconecta.com" target="_blank" rel="noopener noreferrer" style={{ ...shareLinkStyle }}>Facebook ↗</a>
               <a href={`https://t.me/share/url?url=${encodeURIComponent("https://www.caboverdeconecta.com")}&text=${encodeURIComponent("Conheça o CaboVerde Conecta!")}`} target="_blank" rel="noopener noreferrer" style={{ ...shareLinkStyle }}>Telegram ↗</a>
               <a href={`mailto:?subject=${encodeURIComponent("Conheça o CaboVerde Conecta")}&body=${encodeURIComponent("Visite https://www.caboverdeconecta.com — o ponto de encontro entre quem procura e quem oferece em Cabo Verde.")}`} style={{ ...shareLinkStyle }}>E-mail ↗</a>
-              <button type="button" onClick={() => { const url = "https://www.caboverdeconecta.com"; if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url).then(() => window.alert("Endereço copiado. Já pode colar no Instagram, YouTube ou onde desejar.")); else window.prompt("Copie o endereço do site:", url); }} style={{ ...shareLinkStyle, cursor: "pointer" }}>Copiar endereço</button>
-              <button type="button" onClick={() => { const url = "https://www.caboverdeconecta.com"; const text = "Conheça o CaboVerde Conecta — encontre e divulgue produtos, imóveis, viaturas, profissionais e serviços em Cabo Verde."; if (navigator.share) navigator.share({ title: "CaboVerde Conecta", text, url }).catch(() => {}); else if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text + " " + url).then(() => window.alert("Texto e endereço copiados para partilhar.")); else window.prompt("Copie para partilhar:", text + " " + url); }} style={{ ...shareLinkStyle, cursor: "pointer", background: "linear-gradient(120deg,#0D8060,#145A50)", color: "#FFFFFF" }}>Mais opções no telemóvel ↗</button>
+              <button type="button" onClick={() => { const url = "https://www.caboverdeconecta.com"; if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url).then(() => window.alert("Endereço copiado. Já pode colar no Instagram, YouTube ou onde desejar.")); else window.prompt("Copie o endereço do site:", url); }} style={{ ...shareLinkStyle, cursor: "pointer" }} >{t("Copiar endereço")}</button>
+              <button type="button" onClick={() => { const url = "https://www.caboverdeconecta.com"; const text = "Conheça o CaboVerde Conecta — encontre e divulgue produtos, imóveis, viaturas, profissionais e serviços em Cabo Verde."; if (navigator.share) navigator.share({ title: "CaboVerde Conecta", text, url }).catch(() => {}); else if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text + " " + url).then(() => window.alert("Texto e endereço copiados para partilhar.")); else window.prompt("Copie para partilhar:", text + " " + url); }} style={{ ...shareLinkStyle, cursor: "pointer", background: "linear-gradient(120deg,#0D8060,#145A50)", color: "#FFFFFF" }} >{t("Mais opções no telemóvel ↗")}</button>
             </div>
             <p style={{ margin: ".9rem 0 0", color: "#8192AA", fontSize: ".78rem", lineHeight: 1.5 }}>Instagram e YouTube: copie o endereço e cole na descrição, biografia, publicação ou mensagem. A disponibilidade das opções depende da aplicação e do dispositivo.</p>
           </section>
@@ -2565,7 +2809,7 @@ export default function App() {
         <div role="dialog" aria-modal="true" aria-labelledby="privacy-title" onClick={() => setPrivacyOpen(false)} style={{ position: "fixed", inset: 0, zIndex: 120, background: "rgba(3,6,15,.88)", backdropFilter: "blur(8px)", overflowY: "auto", padding: "1rem" }}>
           <section onClick={(event) => event.stopPropagation()} style={{ width: "min(820px,100%)", margin: "2rem auto", padding: "clamp(1rem,3vw,2rem)", background: "#10182A", border: "1px solid rgba(181,195,216,.22)", borderRadius: 18, boxShadow: "0 28px 75px rgba(0,0,0,.5)", color: "#D7E6F4", lineHeight: 1.7 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: "1rem" }}>
-              <div><span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 800, letterSpacing: ".1em" }}>CABOVERDE CONECTA</span><h2 id="privacy-title" style={{ color: "#F8FAFC", margin: ".2rem 0 0", fontSize: "1.55rem" }}>Política de Privacidade</h2></div>
+              <div><span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 800, letterSpacing: ".1em" }}>CABOVERDE CONECTA</span><h2 id="privacy-title" style={{ color: "#F8FAFC", margin: ".2rem 0 0", fontSize: "1.55rem" }} >{t("Política de Privacidade")}</h2></div>
               <button type="button" onClick={() => setPrivacyOpen(false)} aria-label="Fechar política de privacidade" style={{ ...secondaryBtnStyle, width: "auto", padding: ".55rem .8rem" }}>Fechar ×</button>
             </div>
             <p style={{ color: "#AFC0D5", fontSize: ".82rem" }}>Última atualização: 28 de novembro de 2026</p>
@@ -2597,34 +2841,34 @@ export default function App() {
       {selectedListing && (
         <div role="dialog" aria-modal="true" aria-label={"Detalhes: " + selectedListing.title} onClick={closeListingDetails} style={{ position: "fixed", inset: 0, zIndex: 90, background: "rgba(3,6,15,.88)", backdropFilter: "blur(8px)", overflowY: "auto", padding: "1rem" }}>
           <section onClick={(e) => e.stopPropagation()} style={{ width: "min(920px,100%)", margin: "2rem auto", background: "#10182A", border: "1px solid rgba(181,195,216,.22)", borderRadius: 20, overflow: "hidden", boxShadow: "0 30px 80px rgba(0,0,0,.5)" }}>
-            <div style={{ padding: "1rem 1.2rem", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, borderBottom: "1px solid rgba(181,195,216,.14)" }}><span style={{ color: "#93C5FD", fontWeight: 750, fontSize: ".8rem" }}>DETALHES DO ANÚNCIO</span><button type="button" onClick={closeListingDetails} style={secondaryBtnStyle}>Fechar ×</button></div>
+            <div style={{ padding: "1rem 1.2rem", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, borderBottom: "1px solid rgba(181,195,216,.14)" }}><span style={{ color: "#93C5FD", fontWeight: 750, fontSize: ".8rem" }} >{t("DETALHES DO ANÚNCIO")}</span><button type="button" onClick={closeListingDetails} style={secondaryBtnStyle}>Fechar ×</button></div>
             <div style={{ padding: "1.1rem", display: "grid", gap: "1rem" }}>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}><span style={{ ...badgeStyle("#1D4ED8"), fontSize: ".8rem" }}>{selectedListing.category}</span>{selectedListing.subcategory && <span style={{ ...badgeStyle("#334155"), fontSize: ".8rem" }}>{selectedListing.subcategory}</span>}{clockNow - new Date(selectedListing.createdAt).getTime() < 86_400_000 && clockNow >= new Date(selectedListing.createdAt).getTime() && <span style={{ ...badgeStyle("#FACC15"), color: "#172033", fontSize: ".8rem" }}>Novo anúncio</span>}</div>
               <h2 style={{ margin: 0, fontSize: "clamp(1.35rem,3vw,2rem)", lineHeight: 1.35, color: "#F8FAFC" }}>{selectedListing.title}</h2>
               <div style={{ color: "#B5C3D8" }}>📍 {selectedListing.municipality}{selectedListing.island ? ", " + selectedListing.island : ""}</div>
-              <div style={{ padding: "1rem", borderRadius: 14, background: "linear-gradient(135deg,rgba(56,214,160,.13),rgba(96,165,250,.1))", border: "1px solid rgba(56,214,160,.25)" }}><strong style={{ color: "#5EEAD4", fontSize: "1.5rem" }}>{selectedListing.price || "Preço sob consulta"}</strong></div>
+              <div style={{ padding: "1rem", borderRadius: 14, background: "linear-gradient(135deg,rgba(56,214,160,.13),rgba(96,165,250,.1))", border: "1px solid rgba(56,214,160,.25)" }}><strong style={{ color: "#5EEAD4", fontSize: "1.5rem" }}>{selectedListing.price || t("Preço sob consulta")}</strong></div>
               <ListingGallery title={selectedListing.title} images={(mediaByListing[selectedListing.id] || []).filter(m => m.type === "image").sort((a,b)=>a.sort-b.sort)} fallbackImage={selectedListing.image} onOpen={(src,images,index)=>setLightbox({src,title:selectedListing.title,images,index})}/>
-              <h3 style={{ margin: "0.25rem 0 0", color: "#E2E8F0" }}>Descrição</h3><p style={{ whiteSpace: "pre-wrap", color: "#D7E6F4", lineHeight: 1.7, margin: 0 }}>{selectedListing.description}</p>
+              <h3 style={{ margin: "0.25rem 0 0", color: "#E2E8F0" }} >{t("Descrição")}</h3><p style={{ whiteSpace: "pre-wrap", color: "#D7E6F4", lineHeight: 1.7, margin: 0 }}>{selectedListing.description}</p>
               {(mediaByListing[selectedListing.id] || []).filter(m=>m.type==="video").map(m=><video key={m.id} src={m.url} controls style={{ width: "100%", maxHeight: 400, borderRadius: 12, background: "#070B18" }}/>)}
               <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", padding: ".55rem .7rem", border: "1px solid rgba(96,165,250,.28)", borderRadius: 10, background: "rgba(30,64,175,.12)" }}>
-                <span style={{ color: "#BFDBFE", fontSize: ".82rem", fontWeight: 650 }}>Link direto deste anúncio:</span>
+                <span style={{ color: "#BFDBFE", fontSize: ".82rem", fontWeight: 650 }} >{t("Link direto deste anúncio:")}</span>
                 <a href={`https://www.caboverdeconecta.com/anuncio/${encodeURIComponent(selectedListing.id)}`} target="_blank" rel="noopener noreferrer" style={{ color: "#7DD3FC", fontSize: ".82rem", overflowWrap: "anywhere" }}>www.caboverdeconecta.com/anuncio/{selectedListing.id}</a>
-                <button type="button" onClick={() => { void navigator.clipboard?.writeText(`https://www.caboverdeconecta.com/anuncio/${encodeURIComponent(selectedListing.id)}`); setFeedback("Link do anúncio copiado."); }} style={{ ...secondaryBtnStyle, padding: ".4rem .65rem", fontSize: ".78rem" }}>Copiar link</button>
+                <button type="button" onClick={() => { void navigator.clipboard?.writeText(`https://www.caboverdeconecta.com/anuncio/${encodeURIComponent(selectedListing.id)}`); setFeedback(t("Link do anúncio copiado.")); }} style={{ ...secondaryBtnStyle, padding: ".4rem .65rem", fontSize: ".78rem" }} >{t("Copiar link")}</button>
               </div>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap", paddingTop: ".3rem" }}>
                 {selectedListing.whatsapp && <a href={`https://api.whatsapp.com/send?phone=${selectedListing.whatsapp.replace(/\\D/g,"")}&text=${encodeURIComponent("Olá! Tenho interesse no anúncio "+selectedListing.title+" publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!")}`} target="_blank" rel="noopener noreferrer" style={{ ...whatsappBtnStyle, padding: ".85rem", minWidth: 220 }}>Contactar via WhatsApp</a>}
-                {selectedListing.phone && <a href={`tel:${selectedListing.phone.replace(/\\D/g,"")}`} style={{ ...callLinkStyle, padding: ".85rem" }}>Ligar ao anunciante</a>}
+                {selectedListing.phone && <a href={`tel:${selectedListing.phone.replace(/\\D/g,"")}`} style={{ ...callLinkStyle, padding: ".85rem" }} >{t("Ligar ao anunciante")}</a>}
               </div>
-              <p style={{ margin: 0, color: "#94A3B8", fontSize: ".82rem" }}>Contacte diretamente o anunciante e confirme os detalhes antes de qualquer negócio.</p>
+              <p style={{ margin: 0, color: "#94A3B8", fontSize: ".82rem" }} >{t("Contacte diretamente o anunciante e confirme os detalhes antes de qualquer negócio.")}</p>
               {selectedListing.ownerAccountId !== authUser?.id && <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 8, flexWrap: "wrap", borderTop: "1px solid rgba(148,163,184,.14)", paddingTop: ".65rem" }}>
                 {reportFeedback && <span role="status" style={{ color: reportFeedback.startsWith("Denúncia enviada") ? "#86EFAC" : "#FCA5A5", fontSize: ".78rem" }}>{reportFeedback}</span>}
-                <button type="button" onClick={() => { if (!authUser) { setFeedback("Entre na sua conta para denunciar um anúncio."); setSelectedListing(null); setTab("account"); return; } setReportFeedback(""); setReportOpen((value) => !value); }} style={{ border: 0, padding: ".25rem .35rem", background: "transparent", color: "#94A3B8", textDecoration: "underline", fontSize: ".78rem", cursor: "pointer" }}>Denunciar anúncio</button>
+                <button type="button" onClick={() => { if (!authUser) { setFeedback("Entre na sua conta para denunciar um anúncio."); setSelectedListing(null); setTab("account"); return; } setReportFeedback(""); setReportOpen((value) => !value); }} style={{ border: 0, padding: ".25rem .35rem", background: "transparent", color: "#94A3B8", textDecoration: "underline", fontSize: ".78rem", cursor: "pointer" }} >{t("Denunciar anúncio")}</button>
               </div>}
-              {reportOpen && <form onSubmit={async (event) => { event.preventDefault(); if (!authUser || reportBusy) return; setReportBusy(true); setReportFeedback(""); const { error } = await supabase.rpc("submit_listing_report", { p_listing_id: selectedListing.id, p_reason: reportReason, p_details: reportDetails.trim() || null }); setReportBusy(false); if (error) setReportFeedback(error.message.includes("Já enviou") ? "Já enviou uma denúncia para este anúncio." : error.message.includes("Limite de 5 denúncias") ? "Limite de 5 denúncias em 24 horas atingido. Tente novamente mais tarde." : "Não foi possível enviar. Tente novamente."); else { setReportFeedback("Denúncia enviada. Obrigado por ajudar a comunidade."); setReportOpen(false); setReportDetails(""); } }} style={{ display: "grid", gap: ".55rem", padding: ".75rem", borderRadius: 10, border: "1px solid rgba(148,163,184,.2)", background: "rgba(7,11,24,.48)" }}>
-                <strong style={{ color: "#E2E8F0", fontSize: ".82rem" }}>Qual é o problema?</strong>
-                <select required value={reportReason} onChange={(event) => setReportReason(event.target.value)} style={{ ...inputStyle, padding: ".55rem .65rem", fontSize: ".82rem" }}><option value="fraude">Suspeita de fraude</option><option value="informacao_falsa">Informação falsa</option><option value="conteudo_inadequado">Conteúdo inadequado</option><option value="anuncio_duplicado">Anúncio duplicado</option><option value="outro">Outro motivo</option></select>
-                <textarea rows={2} maxLength={1000} value={reportDetails} onChange={(event) => setReportDetails(event.target.value)} placeholder="Detalhes adicionais (opcional)" style={{ ...inputStyle, resize: "vertical", fontSize: ".82rem" }} />
-                <div style={{ display: "flex", justifyContent: "flex-end", gap: 7 }}><button type="button" onClick={() => setReportOpen(false)} style={{ ...secondaryBtnStyle, padding: ".45rem .7rem", fontSize: ".78rem" }}>Cancelar</button><button type="submit" disabled={reportBusy} style={{ ...primaryBtnStyle, padding: ".45rem .7rem", fontSize: ".78rem" }}>{reportBusy ? "A enviar…" : "Enviar denúncia"}</button></div>
+              {reportOpen && <form onSubmit={async (event) => { event.preventDefault(); if (!authUser || reportBusy) return; setReportBusy(true); setReportFeedback(""); const { error } = await supabase.rpc("submit_listing_report", { p_listing_id: selectedListing.id, p_reason: reportReason, p_details: reportDetails.trim() || null }); setReportBusy(false); if (error) setReportFeedback(error.message.includes("Já enviou") ? t("Já enviou uma denúncia para este anúncio.") : error.message.includes("Limite de 5 denúncias") ? t("Limite de 5 denúncias em 24 horas atingido. Tente novamente mais tarde.") : t("Não foi possível enviar. Tente novamente.")); else { setReportFeedback(t("Denúncia enviada. Obrigado por ajudar a comunidade.")); setReportOpen(false); setReportDetails(""); } }} style={{ display: "grid", gap: ".55rem", padding: ".75rem", borderRadius: 10, border: "1px solid rgba(148,163,184,.2)", background: "rgba(7,11,24,.48)" }}>
+                <strong style={{ color: "#E2E8F0", fontSize: ".82rem" }} >{t("Qual é o problema?")}</strong>
+                <select required value={reportReason} onChange={(event) => setReportReason(event.target.value)} style={{ ...inputStyle, padding: ".55rem .65rem", fontSize: ".82rem" }}><option value="fraude">{t("Suspeita de fraude")}</option><option value="informacao_falsa">{t("Informação falsa")}</option><option value="conteudo_inadequado">{t("Conteúdo inadequado")}</option><option value="anuncio_duplicado">{t("Anúncio duplicado")}</option><option value="outro">{t("Outro motivo")}</option></select>
+                <textarea rows={2} maxLength={1000} value={reportDetails} onChange={(event) => setReportDetails(event.target.value)} placeholder={t("Detalhes adicionais (opcional)")} style={{ ...inputStyle, resize: "vertical", fontSize: ".82rem" }} />
+                <div style={{ display: "flex", justifyContent: "flex-end", gap: 7 }}><button type="button" onClick={() => setReportOpen(false)} style={{ ...secondaryBtnStyle, padding: ".45rem .7rem", fontSize: ".78rem" }} >{t("Cancelar")}</button><button type="submit" disabled={reportBusy} style={{ ...primaryBtnStyle, padding: ".45rem .7rem", fontSize: ".78rem" }}>{t(reportBusy ? "A enviar…" : "Enviar denúncia")}</button></div>
               </form>}
             </div>
           </section>
