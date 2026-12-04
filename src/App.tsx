@@ -1299,14 +1299,9 @@ export default function App() {
                 textAlign: "center",
                 maxWidth: 1040,
                 margin: "0 auto 1.8rem",
-                padding: "1.1rem 0.5rem 0.25rem",
+                padding: "0.35rem 0.5rem 0.25rem",
               }}
             >
-              <div style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem", marginBottom: "0.9rem", color: "#38D6A0", fontSize: "0.76rem", fontWeight: 800, letterSpacing: "0.19em", textTransform: "uppercase" }}>
-                <span style={{ width: 28, height: 2, background: "#38D6A0", borderRadius: 99 }} />
-                {t("O mercado digital de Cabo Verde")}
-                <span style={{ width: 28, height: 2, background: "#38D6A0", borderRadius: 99 }} />
-              </div>
               <h1 className="site-brand-title" style={{ margin: "0", color: "#F8FAFC", fontSize: "clamp(2.7rem, 8vw, 5.65rem)", lineHeight: 0.98, letterSpacing: "-0.065em", fontWeight: 900, textTransform: "uppercase" }}>
                 <span style={{ display: "inline-block" }}>CABO</span><span style={{ display: "inline-block", color: "#38D6A0" }}>VERDE</span>{" "}
                 <span style={{ display: "inline-block", color: "#FFD43B" }}>CONECTA</span>
