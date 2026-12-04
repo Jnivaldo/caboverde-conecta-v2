@@ -22,7 +22,8 @@ const translations: Record<string, Partial<Record<Exclude<MediaManagerLanguage, 
   "Fotografia do anúncio": { en: "Listing photo", fr: "Photo de l’annonce", es: "Foto del anuncio" },
   "Fotografia principal": { en: "Main photo", fr: "Photo principale", es: "Foto principal" },
   "Definir como principal": { en: "Set as main photo", fr: "Définir comme photo principale", es: "Establecer como foto principal" },
-  "Remover": { en: "Remove", fr: "Supprimer", es: "Eliminar" }
+  "Remover": { en: "Remove", fr: "Supprimer", es: "Eliminar" },
+  "erro desconhecido": { en: "unknown error", fr: "erreur inconnue", es: "error desconocido" }
 };
 type Props = { language?: MediaManagerLanguage; listingId: string; ownerId: string; currentCover: string; listingStatus: "pending" | "published" | "rejected" | "suspended"; onCoverChange: (url: string) => void };
 
@@ -40,7 +41,7 @@ export default function ListingMediaManager({ listingId, ownerId, currentCover, 
     setItems((data ?? []).map((row) => ({ id: String(row.id), url: String(row.media_url), type: row.media_type as "image" | "video", sort: Number(row.sort_order) })));
   }
 
-  useEffect(() => { void load(); }, [listingId]);
+  useEffect(() => { void load(); }, [listingId, language]);
 
   async function addFiles(event: React.ChangeEvent<HTMLInputElement>) {
     const files = Array.from(event.target.files ?? []);
