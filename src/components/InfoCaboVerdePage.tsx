@@ -1,0 +1,167 @@
+import React, { useMemo, useState } from "react";
+
+type Topic = "voos" | "navios" | "tempo" | "farmacias" | "saude" | "seguranca" | "musica" | "noticias" | "cambio";
+
+const TOPICS: { id: Topic; label: string; icon: string; description: string }[] = [
+  { id: "voos", label: "Voos", icon: "✈", description: "Acompanhe voos e consulte fontes de rastreamento." },
+  { id: "navios", label: "Navios", icon: "船", description: "Consulte navios e movimentos marítimos." },
+  { id: "tempo", label: "Tempo", icon: "☀", description: "Previsão meteorológica das ilhas." },
+  { id: "farmacias", label: "Farmácias", icon: "✚", description: "Encontre farmácias e confirme os horários de serviço." },
+  { id: "saude", label: "Saúde", icon: "＋", description: "Hospitais, centros de saúde e serviços de emergência." },
+  { id: "seguranca", label: "Segurança", icon: "🚒", description: "Polícia, bombeiros e contactos úteis." },
+  { id: "musica", label: "Música", icon: "♫", description: "Artistas, música e cultura cabo-verdiana." },
+  { id: "noticias", label: "Notícias", icon: "▤", description: "Aceda às notícias publicadas pelos jornais." },
+  { id: "cambio", label: "Câmbio", icon: "$", description: "Consulte a cotação de referência do dólar." },
+];
+
+const ISLANDS = [
+  { name: "Santo Antão", town: "Porto Novo", q: "Santo Antao Cabo Verde" },
+  { name: "São Vicente", town: "Mindelo", q: "Sao Vicente Cabo Verde" },
+  { name: "São Nicolau", town: "Ribeira Brava", q: "Sao Nicolau Cabo Verde" },
+  { name: "Sal", town: "Espargos", q: "Sal Cabo Verde" },
+  { name: "Boa Vista", town: "Sal Rei", q: "Boa Vista Cabo Verde" },
+  { name: "Maio", town: "Porto Inglês", q: "Maio Cabo Verde" },
+  { name: "Santiago", town: "Praia", q: "Santiago Cabo Verde" },
+  { name: "Fogo", town: "São Filipe", q: "Fogo Cabo Verde" },
+  { name: "Brava", town: "Nova Sintra", q: "Brava Cabo Verde" },
+];
+
+const SOURCES: Record<Topic, { title: string; note: string; links: { label: string; url: string; detail: string }[] }> = {
+  voos: {
+    title: "Rastreamento de voos",
+    note: "As versões gratuitas são úteis para consulta individual. A incorporação automática de dados num portal comercial depende da licença do fornecedor.",
+    links: [
+      { label: "ADS-B.lol", url: "https://www.adsb.lol/", detail: "Mapa comunitário de aeronaves e dados abertos; confirmar condições de reutilização." },
+      { label: "Flightradar24", url: "https://www.flightradar24.com/", detail: "Mapa de voos e aplicação móvel. A utilização gratuita é para consulta no site/app, não para recolha automática." },
+      { label: "FlightAware", url: "https://www.flightaware.com/live/", detail: "Consulta de voos, horários e estado de viagens." },
+    ],
+  },
+  navios: {
+    title: "Rastreamento de navios",
+    note: "A cobertura AIS depende de recetores costeiros e pode não mostrar navios em mar aberto. As páginas gratuitas servem para consulta; não autorizam automaticamente republicação dos dados.",
+    links: [
+      { label: "MarineTraffic", url: "https://www.marinetraffic.com/", detail: "Mapa de navios; plano gratuito com cobertura costeira e limites." },
+      { label: "VesselFinder", url: "https://www.vesselfinder.com/", detail: "Mapa AIS e pesquisa de embarcações." },
+      { label: "Open Waters AIS", url: "https://openwaters.io/ais/", detail: "Rede AIS aberta com acesso gratuito pessoal e condições próprias para uso comercial." },
+    ],
+  },
+  tempo: {
+    title: "Meteorologia das ilhas",
+    note: "A página mostrará temperaturas mínimas e máximas e o estado do tempo assim que estiver ligada a uma fonte com licença adequada para uso comercial.",
+    links: [
+      { label: "Instituto Nacional de Meteorologia e Geofísica", url: "https://www.inmg.gov.cv/", detail: "Fonte meteorológica nacional." },
+      { label: "Windy", url: "https://www.windy.com/", detail: "Mapas meteorológicos e vento para consulta." },
+    ],
+  },
+  farmacias: {
+    title: "Farmácias",
+    note: "Os horários de abertura e os turnos devem ser confirmados com cada farmácia ou fonte oficial antes de serem apresentados como 'aberta agora'.",
+    links: [{ label: "Farmácias perto da ilha escolhida", url: "https://www.google.com/maps/search/farm%C3%A1cias+Cabo+Verde/", detail: "Pesquisa de farmácias no Google Maps." }],
+  },
+  saude: {
+    title: "Saúde e emergência",
+    note: "Os locais serão organizados por ilha. Os contactos de emergência serão verificados antes da publicação.",
+    links: [{ label: "Hospitais e centros de saúde", url: "https://www.google.com/maps/search/hospitais+Cabo+Verde/", detail: "Ver hospitais e centros de saúde no mapa." }],
+  },
+  seguranca: {
+    title: "Polícia e bombeiros",
+    note: "A localização de serviços será apresentada com morada e contacto confirmado. Em emergência, utilize os canais oficiais locais.",
+    links: [
+      { label: "Polícia", url: "https://www.google.com/maps/search/pol%C3%ADcia+Cabo+Verde/", detail: "Pesquisar esquadras e postos policiais." },
+      { label: "Bombeiros", url: "https://www.google.com/maps/search/bombeiros+Cabo+Verde/", detail: "Pesquisar corporações de bombeiros." },
+    ],
+  },
+  musica: {
+    title: "Música e cultura cabo-verdiana",
+    note: "Vamos destacar artistas, páginas oficiais, lançamentos, concertos e eventos por ilha, sempre com ligações para as fontes originais.",
+    links: [
+      { label: "YouTube", url: "https://www.youtube.com/results?search_query=m%C3%BAsica+cabo-verdiana", detail: "Descobrir música cabo-verdiana." },
+      { label: "Spotify", url: "https://open.spotify.com/search/m%C3%BAsica%20cabo-verdiana", detail: "Ouvir artistas e playlists." },
+    ],
+  },
+  noticias: {
+    title: "Notícias de Cabo Verde",
+    note: "Mostraremos títulos, resumos curtos e ligações para os jornais. O artigo completo continuará no site da publicação.",
+    links: [
+      { label: "Expresso das Ilhas", url: "https://expressodasilhas.cv/", detail: "Notícias nacionais e por tema." },
+      { label: "A Nação", url: "https://www.anacao.cv/", detail: "Jornal cabo-verdiano." },
+      { label: "Inforpress", url: "https://inforpress.cv/", detail: "Agência Cabo-verdiana de Notícias." },
+    ],
+  },
+  cambio: {
+    title: "Câmbio e conversão",
+    note: "O valor será acompanhado pela fonte e pela hora da última atualização. O escudo cabo-verdiano mantém uma paridade fixa com o euro; o dólar varia face ao euro.",
+    links: [
+      { label: "XE — USD / CVE", url: "https://www.xe.com/currencyconverter/convert/?From=USD&To=CVE", detail: "Conversor de referência para dólar e escudo cabo-verdiano." },
+      { label: "Banco de Cabo Verde", url: "https://www.bcv.cv/", detail: "Fonte institucional para informação cambial." },
+    ],
+  },
+};
+
+export default function InfoCaboVerdePage() {
+  const [topic, setTopic] = useState<Topic>("voos");
+  const [island, setIsland] = useState("Cabo Verde");
+  const active = useMemo(() => SOURCES[topic], [topic]);
+  const mapQuery = island === "Cabo Verde" ? "Cape Verde archipelago" : island + ", Cabo Verde";
+  const mapUrl = "https://maps.google.com/maps?q=" + encodeURIComponent(mapQuery) + "&t=k&z=" + (island === "Cabo Verde" ? "7" : "10") + "&output=embed";
+
+  return (
+    <main className="info-page" style={{ maxWidth: "none", width: "100%", minHeight: "100vh", padding: "clamp(1rem,2.5vw,2rem)", background: "#07111F", color: "#F8FAFC" }}>
+      <style>{`
+        .info-page * { box-sizing: border-box; }
+        .info-page .info-chip { border:1px solid rgba(148,163,184,.22); background:#101D30; color:#DCE7F5; border-radius:12px; padding:.72rem .85rem; min-height:48px; cursor:pointer; display:flex; align-items:center; gap:.55rem; font-weight:700; white-space:nowrap; }
+        .info-page .info-chip[aria-pressed="true"] { background:linear-gradient(135deg,#0D8060,#116B69); border-color:#49D6B1; color:white; box-shadow:0 5px 18px rgba(13,128,96,.22); }
+        .info-page .info-panel { background:#0D1A2B; border:1px solid rgba(148,163,184,.2); border-radius:18px; }
+        .info-page .info-link { display:flex; justify-content:space-between; gap:1rem; align-items:center; color:#E8F1FC; text-decoration:none; border:1px solid rgba(148,163,184,.16); border-radius:12px; padding:.85rem 1rem; background:rgba(255,255,255,.025); }
+        .info-page .info-link:hover { border-color:#39C99B; background:rgba(56,214,160,.08); }
+        .info-page .info-map { width:100%; height:clamp(420px,67vh,820px); border:0; border-radius:16px; background:#13243A; }
+        .info-page button:focus-visible,.info-page a:focus-visible,.info-page select:focus-visible { outline:3px solid #38D6A0; outline-offset:3px; }
+        @media(max-width:700px) { .info-page { padding:.7rem !important; } .info-page .info-map { height:68vh; min-height:470px; border-radius:12px; } .info-page .info-links { grid-template-columns:1fr !important; } }
+      `}</style>
+
+      <div style={{ maxWidth: 1600, margin: "0 auto", display: "grid", gap: "1rem" }}>
+        <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "1rem", padding: ".4rem .2rem" }}>
+          <div>
+            <div style={{ display: "flex", alignItems: "center", gap: ".65rem", color: "#55E0B3", fontWeight: 900, letterSpacing: ".16em", fontSize: ".76rem" }}><span>●</span> CABOVERDE CONECTA <span style={{ color: "#64748B" }}>/</span> INFO</div>
+            <h1 style={{ margin: ".35rem 0 .2rem", fontSize: "clamp(1.8rem,4vw,3rem)", lineHeight: 1.05, fontWeight: 900, letterSpacing: "-.04em" }}>INFO <span style={{ color: "#42D6A7" }}>CABO VERDE</span></h1>
+            <p style={{ margin: 0, color: "#A9BBD0", fontSize: ".98rem" }}>O arquipélago num só lugar. Informação útil, todos os dias.</p>
+          </div>
+          <a href="/" style={{ color: "#CDE8E0", border: "1px solid rgba(56,214,160,.35)", background: "rgba(56,214,160,.08)", borderRadius: 12, padding: ".75rem 1rem", textDecoration: "none", fontWeight: 750 }}>← Voltar ao CaboVerde Conecta</a>
+        </header>
+
+        <section className="info-panel" style={{ padding: "1rem", display: "grid", gap: ".8rem" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".8rem", flexWrap: "wrap" }}>
+            <div><h2 style={{ margin: 0, fontSize: "1.12rem" }}>Escolha o que procura</h2><p style={{ margin: ".25rem 0 0", color: "#91A6BE", fontSize: ".84rem" }}>Selecione um tema para consultar as fontes disponíveis.</p></div>
+            <span style={{ color: "#86EFAC", fontSize: ".75rem", fontWeight: 800, letterSpacing: ".08em" }}>9 TEMAS</span>
+          </div>
+          <div style={{ display: "flex", gap: ".55rem", overflowX: "auto", paddingBottom: ".2rem" }}>
+            {TOPICS.map(item => <button key={item.id} className="info-chip" type="button" aria-pressed={topic === item.id} onClick={() => setTopic(item.id)}><span style={{ fontSize: "1.12rem" }}>{item.icon}</span>{item.label}</button>)}
+          </div>
+        </section>
+
+        <section className="info-panel" style={{ padding: ".8rem", display: "grid", gap: ".7rem" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".8rem", flexWrap: "wrap", padding: ".2rem .2rem 0" }}>
+            <div><h2 style={{ margin: 0, fontSize: "1.15rem" }}>Mapa de Cabo Verde</h2><p style={{ margin: ".25rem 0 0", color: "#91A6BE", fontSize: ".82rem" }}>Vista de satélite · escolha uma ilha para aproximar</p></div>
+            <select value={island} onChange={e => setIsland(e.target.value)} aria-label="Escolher ilha" style={{ background: "#14243A", color: "#F8FAFC", border: "1px solid #40536C", borderRadius: 10, padding: ".7rem .85rem", minWidth: 190 }}>
+              <option value="Cabo Verde">Todo o arquipélago</option>{ISLANDS.map(item => <option key={item.name} value={item.name}>{item.name}</option>)}
+            </select>
+          </div>
+          <iframe className="info-map" title="Mapa de satélite de Cabo Verde" src={mapUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+          <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap", color: "#8FA5BD", fontSize: ".76rem" }}><span>Mapa fornecido pelo Google Maps.</span><span>•</span><span>Os rastreadores são consultados nas respetivas plataformas enquanto as permissões de integração são avaliadas.</span></div>
+        </section>
+
+        <section className="info-panel" style={{ padding: "1rem", display: "grid", gap: ".85rem" }}>
+          <div><div style={{ color: "#48D9AC", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".12em" }}>CONSULTA POR TEMA</div><h2 style={{ margin: ".25rem 0", fontSize: "1.35rem" }}>{active.title}</h2><p style={{ margin: 0, color: "#A9BBD0", lineHeight: 1.55 }}>{active.note}</p></div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))", gap: ".65rem" }} className="info-links">
+            {active.links.map(link => <a key={link.label} className="info-link" href={link.url} target="_blank" rel="noopener noreferrer"><span><strong style={{ display: "block", fontSize: ".96rem" }}>{link.label}</strong><small style={{ display: "block", color: "#9EB0C5", marginTop: ".25rem", lineHeight: 1.4 }}>{link.detail}</small></span><span style={{ color: "#49D6B1", fontSize: "1.15rem" }}>↗</span></a>)}
+          </div>
+        </section>
+
+        <footer style={{ display: "flex", justifyContent: "space-between", gap: ".7rem", flexWrap: "wrap", borderTop: "1px solid rgba(148,163,184,.16)", padding: "1rem .2rem", color: "#8297AE", fontSize: ".78rem" }}>
+          <span>INFO CABO VERDE · Uma iniciativa CaboVerde Conecta</span>
+          <span>Fontes externas identificadas · Dados sujeitos à disponibilidade e cobertura de cada fornecedor.</span>
+        </footer>
+      </div>
+    </main>
+  );
+}
