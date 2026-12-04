@@ -2000,6 +2000,7 @@ export default function App() {
             <React.Suspense fallback={<div style={{ minHeight: 180 }} />}>
               <OpportunityShowcase
                 listings={listings}
+                language={language}
                 onSelectProcurement={(requestId) => {
                   setProcurementFocus({ requestId });
                   setTab("requests");
