@@ -122,6 +122,10 @@ export default function InfoCaboVerdePage() {
         .info-page .island-info-card { background:linear-gradient(145deg,#13263B,#0E1B2D); border:1px solid rgba(126,157,190,.22); border-radius:15px; padding:1rem; min-height:148px; display:flex; flex-direction:column; align-items:flex-start; gap:.55rem; }
         .info-page .island-info-card button { margin-top:auto; border:0; background:transparent; color:#5BE0B5; padding:.2rem 0; font-weight:800; cursor:pointer; }
         .info-page .status-pill { display:inline-flex; align-items:center; gap:.35rem; border:1px solid rgba(245,190,90,.3); background:rgba(245,190,90,.08); color:#F4CD83; border-radius:999px; padding:.28rem .55rem; font-size:.68rem; font-weight:800; letter-spacing:.03em; }
+        .info-page .traffic-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:.75rem; }
+        .info-page .traffic-card { display:flex; flex-direction:column; gap:.65rem; padding:1rem; border:1px solid rgba(120,158,190,.24); border-radius:15px; background:linear-gradient(145deg,#132840,#0D1B2C); min-height:190px; }
+        .info-page .traffic-card a { margin-top:auto; display:inline-flex; align-items:center; gap:.4rem; color:#65E5BD; text-decoration:none; font-weight:800; }
+        .info-page .traffic-state { display:inline-flex; align-items:center; width:max-content; border-radius:999px; padding:.28rem .55rem; background:rgba(245,190,90,.09); border:1px solid rgba(245,190,90,.28); color:#F4CD83; font-size:.68rem; font-weight:850; letter-spacing:.035em; }
         .info-page .info-link { display:flex; justify-content:space-between; gap:1rem; align-items:center; color:#E8F1FC; text-decoration:none; border:1px solid rgba(148,163,184,.16); border-radius:12px; padding:.85rem 1rem; background:rgba(255,255,255,.025); }
         .info-page .info-link:hover { border-color:#39C99B; background:rgba(56,214,160,.08); }
         .info-page .info-map { width:100%; height:clamp(420px,67vh,820px); border:0; border-radius:16px; background:#13243A; display:block; }
@@ -151,6 +155,28 @@ export default function InfoCaboVerdePage() {
           <div style={{ display: "flex", gap: ".55rem", overflowX: "auto", paddingBottom: ".2rem" }}>
             {TOPICS.map(item => <button key={item.id} className="info-chip" type="button" aria-pressed={topic === item.id} onClick={() => setTopic(item.id)}><span style={{ fontSize: "1.12rem" }}>{item.icon}</span>{item.label}</button>)}
           </div>
+        </section>
+
+        <section className="info-panel" style={{ padding: "1rem", display: "grid", gap: ".85rem" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: ".8rem", flexWrap: "wrap" }}>
+            <div><div style={{ color: "#48D9AC", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".12em" }}>TRÁFEGO NO ATLÂNTICO</div><h2 style={{ margin: ".25rem 0", fontSize: "1.35rem" }}>Voos e ligações marítimas</h2><p style={{ margin: 0, color: "#A9BBD0", fontSize: ".88rem", lineHeight: 1.5 }}>Consulte os movimentos de aeronaves e embarcações relacionados com Cabo Verde nas plataformas de rastreamento.</p></div>
+            <span className="status-pill">● Consulta externa · sem dados próprios em direto</span>
+          </div>
+          <div className="traffic-grid">
+            <article className="traffic-card">
+              <div style={{ display: "flex", alignItems: "center", gap: ".65rem" }}><span style={{ fontSize: "1.7rem" }}>✈</span><strong style={{ fontSize: "1.05rem" }}>Tráfego aéreo</strong></div>
+              <span className="traffic-state">Rastreamento nas plataformas externas</span>
+              <p style={{ margin: 0, color: "#A9BBD0", fontSize: ".82rem", lineHeight: 1.5 }}>Veja aeronaves, identificação do voo e trajetos quando os sinais ADS-B estiverem disponíveis. A cobertura sobre o Atlântico pode ser limitada.</p>
+              <a href="https://www.adsb.lol/" target="_blank" rel="noopener noreferrer">Abrir mapa de voos ↗</a>
+            </article>
+            <article className="traffic-card">
+              <div style={{ display: "flex", alignItems: "center", gap: ".65rem" }}><span style={{ fontSize: "1.7rem" }}>船</span><strong style={{ fontSize: "1.05rem" }}>Tráfego marítimo</strong></div>
+              <span className="traffic-state">Rastreamento nas plataformas externas</span>
+              <p style={{ margin: 0, color: "#A9BBD0", fontSize: ".82rem", lineHeight: 1.5 }}>Consulte embarcações e dados AIS quando houver recetores na zona. Nem todos os navios em mar aberto aparecem nos mapas gratuitos.</p>
+              <a href="https://www.marinetraffic.com/" target="_blank" rel="noopener noreferrer">Abrir mapa de navios ↗</a>
+            </article>
+          </div>
+          <p style={{ margin: 0, color: "#8297AE", fontSize: ".74rem" }}>A posição, o nome e o estado de cada voo ou navio só serão apresentados diretamente nesta página quando existir uma fonte autorizada para integração e redistribuição dos dados. Não simulamos posições em tempo real.</p>
         </section>
 
         <section className="info-panel" style={{ padding: ".8rem", display: "grid", gap: ".7rem" }}>
