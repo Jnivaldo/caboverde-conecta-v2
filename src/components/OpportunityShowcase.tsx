@@ -13,6 +13,7 @@ type OpportunityShowcaseProps = {
   listings: OpportunityListing[];
   onSelectOpportunity: (subcategory: string) => void;
   onSelectProcurement: (requestId: string) => void;
+  language?: "pt" | "en" | "fr" | "es";
 };
 
 const OPPORTUNITY_TYPES = [
@@ -25,8 +26,16 @@ const OPPORTUNITY_TYPES = [
   { label: "Voluntariado", subcategory: "Voluntariado", icon: "♡", description: "Projetos e iniciativas para participar" },
 ];
 
-export default function OpportunityShowcase({ listings, onSelectOpportunity, onSelectProcurement }: OpportunityShowcaseProps) {
+export default function OpportunityShowcase({ listings, onSelectOpportunity, onSelectProcurement, language = "pt" }: OpportunityShowcaseProps) {
   const [procurementOpportunities, setProcurementOpportunities] = useState<ProcurementOpportunity[]>([]);
+
+  const translations: Record<string, Record<string, string>> = {
+    en: {"Oportunidades em Cabo Verde":"Opportunities in Cabo Verde","Emprego & Oportunidades":"Jobs & Opportunities","Encontre trabalho, divulgue vagas, descubra estágios e invista no seu futuro.":"Find work, publish vacancies, discover internships and invest in your future.","{t("Ver todas as oportunidades →")}":"View all opportunities →","Emprego":"Jobs","Vagas e oportunidades profissionais":"Job openings and career opportunities","Ofertas de trabalho":"Job offers","Empresas à procura de colaboradores":"Companies looking for staff","Procura de emprego":"Looking for work","Pessoas disponíveis para trabalhar":"People available for work","Trabalho temporário":"Temporary work","Serviços pontuais e contratos temporários":"Short-term services and temporary contracts","Estágios":"Internships","Primeiras experiências profissionais":"First professional experiences","Formação e bolsas":"Training and scholarships","Cursos, capacitação e bolsas":"Courses, training and scholarships","Voluntariado":"Volunteering","Projetos e iniciativas para participar":"Projects and initiatives to join","oportunidade ativa":"active opportunity","oportunidades ativas":"active opportunities","Vagas e pedidos publicados em Procuro & Ofereço":"Jobs and requests published in Requests & Offers","ALERTA":"ALERT","Cabo Verde":"Cabo Verde","Ver oportunidade e contacto":"View opportunity and contact"},
+    fr: {"Oportunidades em Cabo Verde":"Opportunités au Cabo Verde","Emprego & Oportunidades":"Emploi & Opportunités","Encontre trabalho, divulgue vagas, descubra estágios e invista no seu futuro.":"Trouvez un emploi, publiez des offres, découvrez des stages et investissez dans votre avenir.","Ver todas as oportunidades →":"Voir toutes les opportunités →","Emprego":"Emploi","Vagas e oportunidades profissionais":"Offres d’emploi et opportunités professionnelles","Ofertas de trabalho":"Offres d’emploi","Empresas à procura de colaboradores":"Entreprises à la recherche de collaborateurs","Procura de emprego":"Recherche d’emploi","Pessoas disponíveis para trabalhar":"Personnes disponibles pour travailler","Trabalho temporário":"Travail temporaire","Serviços pontuais e contratos temporários":"Missions ponctuelles et contrats temporaires","Estágios":"Stages","Primeiras experiências profissionais":"Premières expériences professionnelles","Formação e bolsas":"Formation et bourses","Cursos, capacitação e bolsas":"Cours, formation et bourses","Voluntariado":"Bénévolat","Projetos e iniciativas para participar":"Projets et initiatives auxquels participer","oportunidade ativa":"opportunité active","oportunidades ativas":"opportunités actives","Vagas e pedidos publicados em Procuro & Ofereço":"Offres et demandes publiées dans Demandes & Offres","ALERTA":"ALERTE","Cabo Verde":"Cabo Verde","Ver oportunidade e contacto":"Voir l’opportunité et le contact"},
+    es: {"Oportunidades em Cabo Verde":"Oportunidades en Cabo Verde","Emprego & Oportunidades":"Empleo y oportunidades","Encontre trabalho, divulgue vagas, descubra estágios e invista no seu futuro.":"Encuentra trabajo, publica vacantes, descubre prácticas e invierte en tu futuro.","Ver todas as oportunidades →":"Ver todas las oportunidades →","Emprego":"Empleo","Vagas e oportunidades profissionais":"Ofertas y oportunidades profesionales","Ofertas de trabalho":"Ofertas de trabajo","Empresas à procura de colaboradores":"Empresas que buscan empleados","Procura de emprego":"Busco empleo","Pessoas disponíveis para trabalhar":"Personas disponibles para trabajar","Trabalho temporário":"Trabajo temporal","Serviços pontuais e contratos temporários":"Servicios puntuales y contratos temporales","Estágios":"Prácticas","Primeiras experiências profissionais":"Primeras experiencias profesionales","Formação e bolsas":"Formación y becas","Cursos, capacitação e bolsas":"Cursos, capacitación y becas","Voluntariado":"Voluntariado","Projetos e iniciativas para participar":"Proyectos e iniciativas en los que participar","oportunidade ativa":"oportunidad activa","oportunidades ativas":"oportunidades activas","Vagas e pedidos publicados em Procuro & Ofereço":"Vacantes y solicitudes publicadas en Busco y Ofrezco","ALERTA":"ALERTA","Cabo Verde":"Cabo Verde","Ver oportunidade e contacto":"Ver oportunidad y contacto"}
+  };
+  const t = (value: string) => language === "pt" ? value : translations[language]?.[value] ?? value;
+
 
   useEffect(() => {
     let active = true;
@@ -141,9 +150,9 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
 
       <div className="opportunity-showcase-head">
         <div>
-          <div className="opportunity-showcase-kicker">Oportunidades em Cabo Verde</div>
-          <h2 className="opportunity-showcase-title" id="opportunity-showcase-title">Emprego &amp; Oportunidades</h2>
-          <p className="opportunity-showcase-intro">Encontre trabalho, divulgue vagas, descubra estágios e invista no seu futuro.</p>
+          <div className="opportunity-showcase-kicker">{t("Oportunidades em Cabo Verde")}</div>
+          <h2 className="opportunity-showcase-title" id="opportunity-showcase-title">{t("Emprego & Oportunidades")}</h2>
+          <p className="opportunity-showcase-intro">{t("Encontre trabalho, divulgue vagas, descubra estágios e invista no seu futuro.")}</p>
         </div>
         <button type="button" className="opportunity-showcase-all" onClick={() => onSelectOpportunity("")}>
           Ver todas as oportunidades →
@@ -169,8 +178,8 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
             >
               <span className="opportunity-showcase-icon" aria-hidden="true">{item.icon}</span>
               <span style={{ minWidth: 0 }}>
-                <span className="opportunity-showcase-name">{item.label}</span>
-                <span className="opportunity-showcase-description">{item.description}</span>
+                <span className="opportunity-showcase-name">{t(item.label)}</span>
+                <span className="opportunity-showcase-description">{t(item.description)}</span>
                 <span className="opportunity-showcase-count">{count} {count === 1 ? "oportunidade publicada" : "oportunidades publicadas"}</span>
               </span>
             </button>
@@ -253,18 +262,18 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
           `}</style>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".6rem", flexWrap: "wrap", marginBottom: ".65rem" }}>
             <div style={{ display: "flex", alignItems: "center", gap: ".6rem", flexWrap: "wrap" }}>
-              <strong style={{ color: "#F8FAFC", fontSize: ".9rem" }}>Vagas e pedidos publicados em Procuro &amp; Ofereço</strong>
+              <strong style={{ color: "#F8FAFC", fontSize: ".9rem" }}>{t("Vagas e pedidos publicados em Procuro & Ofereço")}</strong>
               <span className="opportunity-alert-badge" role="status" aria-label="Alerta: existem oportunidades ativas">
                 <span className="opportunity-alert-dot" aria-hidden="true" /> ALERTA
               </span>
             </div>
-            <span style={{ color: "#6EE7B7", fontSize: ".72rem", fontWeight: 800 }}>{procurementOpportunities.length} {procurementOpportunities.length === 1 ? "oportunidade ativa" : "oportunidades ativas"}</span>
+            <span style={{ color: "#6EE7B7", fontSize: ".72rem", fontWeight: 800 }}>{procurementOpportunities.length} {t(procurementOpportunities.length === 1 ? "oportunidade ativa" : "oportunidades ativas")}</span>
           </div>
           <div style={{ display: "grid", gap: ".55rem" }}>
             {procurementOpportunities.map((request) => (
               <button key={request.id} type="button" className="opportunity-request-card" onClick={() => onSelectProcurement(request.id)}>
                 <span style={{ fontWeight: 850, fontSize: ".86rem" }}>{request.title}</span>
-                <span style={{ color: "#AFC0D6", fontSize: ".74rem" }}>{[request.municipality, request.island].filter(Boolean).join(", ") || "Cabo Verde"} · Ver oportunidade e contacto</span>
+                <span style={{ color: "#AFC0D6", fontSize: ".74rem" }}>{[request.municipality, request.island].filter(Boolean).join(", ") || t("Cabo Verde")} · {t("Ver oportunidade e contacto")}</span>
               </button>
             ))}
           </div>
