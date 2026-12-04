@@ -172,6 +172,9 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Política de Privacidade": "Privacy Policy",
     "Feito para ligar Cabo Verde.": "Made to connect Cabo Verde.",
     "Todos os direitos reservados.": "All rights reserved.",
+    "Olá! Preciso de ajuda com o CaboVerde Conecta.": "Hello! I need help with CaboVerde Conecta.",
+    "Símbolo CaboVerde Conecta": "CaboVerde Conecta symbol",
+    "Instagram CaboVerde Conecta, abre numa nova janela": "CaboVerde Conecta Instagram, opens in a new window",
     "CONTACTOS": "CONTACTS",
     "Apoio a utilizadores e anunciantes": "User and advertiser support",
     "INFORMAÇÃO": "INFORMATION",
@@ -587,6 +590,9 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Política de Privacidade": "Politique de confidentialité",
     "Feito para ligar Cabo Verde.": "Fait pour connecter le Cabo Verde.",
     "Todos os direitos reservados.": "Tous droits réservés.",
+    "Olá! Preciso de ajuda com o CaboVerde Conecta.": "Bonjour ! J’ai besoin d’aide avec CaboVerde Conecta.",
+    "Símbolo CaboVerde Conecta": "Symbole CaboVerde Conecta",
+    "Instagram CaboVerde Conecta, abre numa nova janela": "Instagram CaboVerde Conecta, s’ouvre dans une nouvelle fenêtre",
     "CONTACTOS": "CONTACTS",
     "Apoio a utilizadores e anunciantes": "Assistance aux utilisateurs et aux annonceurs",
     "INFORMAÇÃO": "INFORMATIONS",
@@ -997,6 +1003,9 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Política de Privacidade": "Política de privacidad",
     "Feito para ligar Cabo Verde.": "Hecho para conectar Cabo Verde.",
     "Todos os direitos reservados.": "Todos los derechos reservados.",
+    "Olá! Preciso de ajuda com o CaboVerde Conecta.": "¡Hola! Necesito ayuda con CaboVerde Conecta.",
+    "Símbolo CaboVerde Conecta": "Símbolo de CaboVerde Conecta",
+    "Instagram CaboVerde Conecta, abre numa nova janela": "Instagram de CaboVerde Conecta, se abre en una nueva ventana",
     "CONTACTOS": "CONTACTO",
     "Apoio a utilizadores e anunciantes": "Atención a usuarios y anunciantes",
     "INFORMAÇÃO": "INFORMACIÓN",
@@ -2444,7 +2453,7 @@ export default function App() {
           <div className="site-brand" style={{ display: "flex", alignItems: "center", gap: "0.85rem", minWidth: 0 }}>
             <img
               src="/logo-principal.svg"
-              alt="Símbolo CaboVerde Conecta"
+              alt={t("Símbolo CaboVerde Conecta")}
               width="88"
               height="88"
               style={{ width: "clamp(64px, 12vw, 88px)", height: "clamp(64px, 12vw, 88px)", objectFit: "contain", flex: "0 0 auto" }}
@@ -3599,8 +3608,8 @@ export default function App() {
           <div style={{ display: "grid", alignContent: "start", gap: ".7rem" }}>
             <strong style={{ color: "#F8FAFC", fontSize: ".9rem", letterSpacing: ".04em" }}>{t("CONTACTOS")}</strong>
             <a href="mailto:jnivaldoliveira@gmail.com" style={{ color: "#D7E6F4", textDecoration: "none", fontSize: ".9rem", lineHeight: 1.5, overflowWrap: "anywhere" }}>✉ jnivaldoliveira@gmail.com</a>
-            <a href="https://wa.me/2389823835?text=Ol%C3%A1%21%20Preciso%20de%20ajuda%20com%20o%20CaboVerde%20Conecta." target="_blank" rel="noopener noreferrer" style={{ color: "#8EF0C8", textDecoration: "none", fontSize: ".9rem", lineHeight: 1.5 }}>WhatsApp · +238 982 38 35 ↗</a>
-            <a href="https://www.instagram.com/caboverdeconecta/" target="_blank" rel="noopener noreferrer" aria-label="Instagram CaboVerde Conecta, abre numa nova janela" style={{ display: "inline-flex", alignItems: "center", gap: ".55rem", width: "fit-content", color: "#F8FAFC", textDecoration: "none", fontSize: ".9rem", lineHeight: 1.5, fontWeight: 700 }}><span aria-hidden="true" style={{ display: "inline-grid", placeItems: "center", width: 28, height: 28, borderRadius: 9, background: "linear-gradient(135deg,#7C3AED,#E1306C 58%,#FCAF45)", color: "#FFFFFF", fontSize: 16 }}>◎</span>@caboverdeconecta ↗</a>
+            <a href={`https://wa.me/2389823835?text=${encodeURIComponent(t("Olá! Preciso de ajuda com o CaboVerde Conecta."))}`} target="_blank" rel="noopener noreferrer" style={{ color: "#8EF0C8", textDecoration: "none", fontSize: ".9rem", lineHeight: 1.5 }}>WhatsApp · +238 982 38 35 ↗</a>
+            <a href="https://www.instagram.com/caboverdeconecta/" target="_blank" rel="noopener noreferrer" aria-label={t("Instagram CaboVerde Conecta, abre numa nova janela")} style={{ display: "inline-flex", alignItems: "center", gap: ".55rem", width: "fit-content", color: "#F8FAFC", textDecoration: "none", fontSize: ".9rem", lineHeight: 1.5, fontWeight: 700 }}><span aria-hidden="true" style={{ display: "inline-grid", placeItems: "center", width: 28, height: 28, borderRadius: 9, background: "linear-gradient(135deg,#7C3AED,#E1306C 58%,#FCAF45)", color: "#FFFFFF", fontSize: 16 }}>◎</span>@caboverdeconecta ↗</a>
             <span style={{ color: "#8192AA", fontSize: ".8rem" }}>{t("Apoio a utilizadores e anunciantes")}</span>
           </div>
           <div style={{ display: "grid", alignContent: "start", gap: ".7rem" }}>
