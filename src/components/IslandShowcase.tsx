@@ -658,6 +658,86 @@ export default function IslandShowcase({
         "Sugerencia para la visita: conozca las dunas y la costa con acompañamiento local y elija actividades que respeten la fauna y los ecosistemas."
       ]
     },
+    "Cachupa — sabores que contam histórias": {
+      en: [
+        "Cachupa is one of Cabo Verde's most emblematic dishes and is deeply connected to family life and the archipelago's food identity. Its traditional base includes corn and beans, slowly cooked with vegetables and other ingredients that vary by region, season and household tradition.",
+        "There is no single version. Rich cachupa may include meat and sausages; simpler preparations may use fish or other accompaniments. The next day, leftovers are often fried in a preparation known as cachupa guisada or refogada, with local variations.",
+        "More than a recipe, it is a shared meal: it brings families together, crosses generations and shows how local ingredients become a nourishing dish full of meaning.",
+        "Visitor tip: try a version prepared by local cooks and ask about its ingredients and regional customs — every table may reveal a different story."
+      ],
+      fr: [
+        "La cachupa est l’un des plats les plus emblématiques du Cabo Verde et elle est profondément liée à la vie familiale et à l’identité gastronomique de l’archipel. Sa base traditionnelle comprend du maïs et des haricots cuits lentement, auxquels s’ajoutent des légumes et d’autres ingrédients selon la région, la saison et les habitudes de chaque famille.",
+        "Il n’existe pas une seule version. La cachupa riche peut contenir de la viande et de la charcuterie ; d’autres préparations sont plus simples et peuvent être accompagnées de poisson. Le lendemain, il est courant de faire revenir les restes : cette préparation est appelée cachupa guisada ou refogada, avec des variantes locales.",
+        "Plus qu’une recette, c’est un plat de partage : il réunit les familles, traverse les générations et montre comment des ingrédients locaux deviennent un repas nourrissant et riche de sens.",
+        "Conseil de visite : goûtez une version préparée par des cuisiniers locaux et demandez quels ingrédients et coutumes sont propres à la région — chaque table peut raconter une histoire différente."
+      ],
+      es: [
+        "La cachupa es uno de los platos más emblemáticos de Cabo Verde y está profundamente ligada a la vida familiar y a la identidad gastronómica del archipiélago. Su base tradicional incluye maíz y frijoles cocinados lentamente, a los que se añaden verduras y otros ingredientes según la región, la temporada y las costumbres de cada hogar.",
+        "No existe una única versión. La cachupa rica puede incluir carnes y embutidos; otras preparaciones son más sencillas y pueden llevar pescado u otros acompañamientos. Al día siguiente es habitual saltear la cachupa sobrante, en una preparación conocida como cachupa guisada o refogada, con variaciones locales.",
+        "Más que una receta, es una comida para compartir: reúne a las familias, pasa de generación en generación y muestra cómo los ingredientes locales se transforman en un plato nutritivo y lleno de significado.",
+        "Sugerencia para la visita: pruebe una versión preparada por cocineros locales y pregunte por sus ingredientes y costumbres regionales; cada mesa puede revelar una historia diferente."
+      ]
+    },
+    "Vila do Maio e as praias tranquilas": {
+      en: [
+        "Maio is an island with a gentle pace, long beaches, salt pans, small communities and important natural areas. Its coastal scenery and lower level of urban development make it possible to discover places where the relationship with the sea remains very present.",
+        "Porto Inglês, also known as Vila do Maio, is the island's main centre. Salt pans and beaches are part of its local identity, while fishing and community activities maintain a direct connection with natural resources.",
+        "Some coastal areas are important for the conservation of sea turtles and birds. Visiting these places carefully helps protect the habitats that make Maio special.",
+        "Visitor tip: explore the town at an unhurried pace, discover the beaches and ask locally about protected areas and responsible nature-watching activities."
+      ],
+      fr: [
+        "Maio est une île au rythme paisible, avec de longues plages, des salines, de petits villages et des espaces naturels importants. Son littoral et une urbanisation moins dense permettent de découvrir des lieux où le lien avec la mer reste très présent.",
+        "Porto Inglês, également appelée Vila do Maio, est le principal centre de l’île. Les salines et les plages font partie de l’identité locale, tandis que la pêche et les activités communautaires entretiennent un lien direct avec les ressources naturelles.",
+        "Certaines zones côtières sont importantes pour la protection des tortues marines et des oiseaux. Visiter ces lieux avec précaution contribue à préserver les habitats qui rendent Maio si particulière.",
+        "Conseil de visite : parcourez le village sans vous presser, découvrez les plages et renseignez-vous localement sur les zones protégées et les activités d’observation de la nature responsables."
+      ],
+      es: [
+        "Maio es una isla de ritmo tranquilo, con extensas playas, salinas, pequeñas localidades y espacios naturales importantes. Su paisaje costero y una menor presión urbana permiten descubrir lugares donde la relación con el mar sigue muy presente.",
+        "Porto Inglês, también conocida como Vila do Maio, es el principal centro de la isla. Las salinas y las playas forman parte de la identidad local, mientras que la pesca y las actividades comunitarias mantienen un vínculo directo con los recursos naturales.",
+        "Algunas zonas costeras son importantes para la conservación de tortugas marinas y aves. Visitar estos lugares con cuidado ayuda a proteger los hábitats que hacen especial a Maio.",
+        "Sugerencia para la visita: recorra la localidad sin prisas, conozca las playas y busque información local sobre áreas protegidas y actividades responsables de observación de la naturaleza."
+      ]
+    },
+    "Pico do Fogo e Chã das Caldeiras": {
+      en: [
+        "The island of Fogo is dominated by the volcano that gives it its name. Pico do Fogo rises inside the caldera and strongly shapes the landscape, culture and lives of local communities. Eruptions, including the one in 2014–2015, are a reminder that this is an active volcanic area.",
+        "In Chã das Caldeiras, homes, paths and farms coexist with lava fields. Residents have developed distinctive ways of living and producing in a demanding environment, also known for wine and coffee grown in volcanic soil.",
+        "São Filipe, on the west coast, offers a different setting: old streets, sobrados and architecture that bear witness to the island's social and economic history.",
+        "Visitor tip: always check current conditions and safety guidance before hiking on the volcano, and take time to discover the products and hospitality of Chã das Caldeiras."
+      ],
+      fr: [
+        "L’île de Fogo est dominée par le volcan qui lui donne son nom. Le Pico do Fogo s’élève au cœur de la caldeira et marque profondément le paysage, la culture et la vie des communautés. Les éruptions, notamment celle de 2014-2015, rappellent qu’il s’agit d’un territoire volcanique actif.",
+        "À Chã das Caldeiras, les maisons, les chemins et les cultures agricoles côtoient les champs de lave. Les habitants ont développé des façons de vivre et de produire adaptées à cet environnement exigeant, également connu pour son vin et son café cultivés sur un sol volcanique.",
+        "São Filipe, sur la côte ouest, offre un autre décor : des rues anciennes, des sobrados et une architecture qui témoigne de l’histoire sociale et économique de l’île.",
+        "Conseil de visite : vérifiez toujours les conditions et les consignes de sécurité avant toute randonnée sur le volcan et prenez le temps de découvrir les produits et l’hospitalité de Chã das Caldeiras."
+      ],
+      es: [
+        "La isla de Fogo está dominada por el volcán que le da nombre. El Pico do Fogo se eleva en el interior de la caldera y marca profundamente el paisaje, la cultura y la vida de las comunidades. Las erupciones, incluida la de 2014-2015, recuerdan que se trata de un territorio volcánico activo.",
+        "En Chã das Caldeiras, las casas, los caminos y los cultivos conviven con los campos de lava. La población ha desarrollado formas propias de vivir y producir en un entorno exigente, conocido también por el vino y el café cultivados en suelo volcánico.",
+        "São Filipe, en la costa oeste, ofrece otro paisaje: calles antiguas, sobrados y una arquitectura que refleja la historia social y económica de la isla.",
+        "Sugerencia para la visita: compruebe siempre las condiciones y las indicaciones de seguridad antes de realizar una caminata por el volcán y conozca los productos y la hospitalidad de Chã das Caldeiras."
+      ]
+    },
+    "Nova Sintra — a ilha-jardim": {
+      en: [
+        "Brava is the smallest inhabited island of Cabo Verde and is often associated with flowers, green hillsides and a peaceful atmosphere. Its terrain creates small settlements and viewpoints overlooking the Atlantic.",
+        "Nova Sintra, the main town, preserves a distinctive atmosphere and a strong connection to Cabo Verdean culture. The island is also associated with poetry and morna; it was the birthplace of poet and composer Eugénio Tavares, one of the country's important cultural figures.",
+        "Fajã d'Água is one of the best-known coastal places, with a rocky landscape and a natural pool. A visit to Brava benefits from allowing enough time and checking sea-transport conditions, which can change.",
+        "Visitor tip: stroll through Nova Sintra, discover the legacy of Eugénio Tavares and set aside time for the island's paths and viewpoints."
+      ],
+      fr: [
+        "Brava est la plus petite des îles habitées du Cabo Verde. Elle est souvent associée aux fleurs, aux versants verdoyants et à une atmosphère paisible. Son relief forme de petits villages et des belvédères ouverts sur l’Atlantique.",
+        "Nova Sintra, la principale localité, conserve une atmosphère particulière et un lien fort avec la culture cabo-verdienne. L’île est également associée à la poésie et à la morna ; elle a vu naître le poète et compositeur Eugénio Tavares, l’une des grandes figures culturelles du pays.",
+        "Fajã d’Água est l’un des sites côtiers les plus connus, avec son paysage rocheux et sa piscine naturelle. Une visite de Brava demande du temps et une vérification des conditions de transport maritime, qui peuvent varier.",
+        "Conseil de visite : promenez-vous dans Nova Sintra, découvrez l’héritage d’Eugénio Tavares et prenez le temps d’explorer les chemins et les belvédères de l’île."
+      ],
+      es: [
+        "Brava es la más pequeña de las islas habitadas de Cabo Verde y suele asociarse con las flores, las laderas verdes y un ambiente tranquilo. Su relieve crea pequeñas localidades y miradores con vistas al Atlántico.",
+        "Nova Sintra, la principal localidad, conserva una atmósfera propia y una fuerte relación con la cultura caboverdiana. La isla también está vinculada a la poesía y a la morna; allí nació el poeta y compositor Eugénio Tavares, una de las figuras culturales más importantes del país.",
+        "Fajã d'Água es uno de los lugares costeros más conocidos, con un paisaje rocoso y una piscina natural. Para visitar Brava conviene disponer de tiempo y comprobar las condiciones del transporte marítimo, que pueden variar.",
+        "Sugerencia para la visita: pasee por Nova Sintra, conozca el legado de Eugénio Tavares y reserve tiempo para descubrir los caminos y miradores de la isla."
+      ]
+    },
   const islandCounts = (island: string) => published.filter((listing) => listing.island === island).length;
   const municipalityCounts = (island: string, municipality: string) =>
     published.filter((listing) => listing.island === island && listing.municipality === municipality).length;
