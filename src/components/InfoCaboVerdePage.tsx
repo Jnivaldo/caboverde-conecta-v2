@@ -106,7 +106,7 @@ export default function InfoCaboVerdePage() {
   // Coordenadas evitam que o Google Maps abra o cartão de uma ficha de lugar no canto do mapa.
   const selectedIsland = ISLANDS.find(item => item.name === island);
   const mapCenter = selectedIsland ? selectedIsland.lat + "," + selectedIsland.lng : "15.1,-23.6";
-  const mapUrl = "https://maps.google.com/maps?q=" + mapCenter + "&t=k&z=" + zoom + "&output=embed";
+  const mapUrl = "https://maps.google.com/maps?ll=" + mapCenter + "&t=k&z=" + zoom + "&output=embed";
 
   return (
     <main className="info-page" style={{ maxWidth: "none", width: "100%", minHeight: "100vh", padding: "clamp(1rem,2.5vw,2rem)", background: "#07111F", color: "#F8FAFC" }}>
