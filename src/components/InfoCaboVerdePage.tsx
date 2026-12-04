@@ -15,15 +15,15 @@ const TOPICS: { id: Topic; label: string; icon: string; description: string }[] 
 ];
 
 const ISLANDS = [
-  { name: "Santo Antão", town: "Porto Novo", q: "Santo Antao Cabo Verde" },
-  { name: "São Vicente", town: "Mindelo", q: "Sao Vicente Cabo Verde" },
-  { name: "São Nicolau", town: "Ribeira Brava", q: "Sao Nicolau Cabo Verde" },
-  { name: "Sal", town: "Espargos", q: "Sal Cabo Verde" },
-  { name: "Boa Vista", town: "Sal Rei", q: "Boa Vista Cabo Verde" },
-  { name: "Maio", town: "Porto Inglês", q: "Maio Cabo Verde" },
-  { name: "Santiago", town: "Praia", q: "Santiago Cabo Verde" },
-  { name: "Fogo", town: "São Filipe", q: "Fogo Cabo Verde" },
-  { name: "Brava", town: "Nova Sintra", q: "Brava Cabo Verde" },
+  { name: "Santo Antão", town: "Porto Novo", lat: 17.08, lng: -25.17 },
+  { name: "São Vicente", town: "Mindelo", lat: 16.86, lng: -24.98 },
+  { name: "São Nicolau", town: "Ribeira Brava", lat: 16.62, lng: -24.30 },
+  { name: "Sal", town: "Espargos", lat: 16.73, lng: -22.93 },
+  { name: "Boa Vista", town: "Sal Rei", lat: 16.14, lng: -22.82 },
+  { name: "Maio", town: "Porto Inglês", lat: 15.20, lng: -23.17 },
+  { name: "Santiago", town: "Praia", lat: 15.08, lng: -23.62 },
+  { name: "Fogo", town: "São Filipe", lat: 14.95, lng: -24.35 },
+  { name: "Brava", town: "Nova Sintra", lat: 14.87, lng: -24.70 },
 ];
 
 const SOURCES: Record<Topic, { title: string; note: string; links: { label: string; url: string; detail: string }[] }> = {
@@ -103,8 +103,10 @@ export default function InfoCaboVerdePage() {
   const [island, setIsland] = useState("Cabo Verde");
   const [zoom, setZoom] = useState(7);
   const active = useMemo(() => SOURCES[topic], [topic]);
-  const mapQuery = island === "Cabo Verde" ? "Cape Verde archipelago" : island + ", Cabo Verde";
-  const mapUrl = "https://maps.google.com/maps?q=" + encodeURIComponent(mapQuery) + "&t=k&z=" + zoom + "&output=embed";
+  // Coordenadas evitam que o Google Maps abra o cartão de uma ficha de lugar no canto do mapa.
+  const selectedIsland = ISLANDS.find(item => item.name === island);
+  const mapCenter = selectedIsland ? selectedIsland.lat + "," + selectedIsland.lng : "15.1,-23.6";
+  const mapUrl = "https://maps.google.com/maps?q=" + mapCenter + "&t=k&z=" + zoom + "&output=embed";
 
   return (
     <main className="info-page" style={{ maxWidth: "none", width: "100%", minHeight: "100vh", padding: "clamp(1rem,2.5vw,2rem)", background: "#07111F", color: "#F8FAFC" }}>
