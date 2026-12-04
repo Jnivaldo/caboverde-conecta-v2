@@ -157,7 +157,7 @@ export default function PushNotificationControl({ userId, language = "pt" }: Pro
   }
 
   if (status === "unsupported") {
-    return <p style={{ margin: 0, color: "#9FB0C8", fontSize: ".75rem" }}>Este navegador não suporta notificações push. No iPhone, adicione primeiro o site ao ecrã inicial.</p>;
+    return <p style={{ margin: 0, color: "#9FB0C8", fontSize: ".75rem" }}>{t("Este navegador não suporta notificações push. No iPhone, adicione primeiro o site ao ecrã inicial.")}</p>;
   }
 
   const label = status === "enabled" ? t("Desativar notificações neste dispositivo") : t("Ativar notificações no telemóvel");
@@ -166,7 +166,7 @@ export default function PushNotificationControl({ userId, language = "pt" }: Pro
     <div style={{ display: "grid", gap: ".4rem" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".6rem", flexWrap: "wrap" }}>
         <div style={{ minWidth: 0, flex: "1 1 180px" }}>
-          <strong style={{ display: "block", color: "#F8FAFC", fontSize: ".78rem" }}>Avisos no telemóvel</strong>
+          <strong style={{ display: "block", color: "#F8FAFC", fontSize: ".78rem" }}>{t("Avisos no telemóvel")}</strong>
           <span style={{ display: "block", color: "#9FB0C8", fontSize: ".69rem", marginTop: 2 }}>
             {status === "enabled" ? t("Receberá alertas mesmo com o site fechado.") :
              status === "blocked" ? t("Permissão bloqueada nas definições do navegador.") :
@@ -180,7 +180,7 @@ export default function PushNotificationControl({ userId, language = "pt" }: Pro
         </button>
       </div>
       {feedback && <span role="status" style={{ color: status === "error" ? "#FCA5A5" : "#86EFAC", fontSize: ".7rem" }}>{feedback}</span>}
-      {status === "blocked" && <span style={{ color: "#FCD34D", fontSize: ".69rem" }}>Ative as notificações nas definições do navegador e volte a tentar.</span>}
+      {status === "blocked" && <span style={{ color: "#FCD34D", fontSize: ".69rem" }}>{t("Ative as notificações nas definições do navegador e volte a tentar.")}</span>}
     </div>
   );
 }
