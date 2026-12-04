@@ -144,10 +144,6 @@ const cleanPhone = (value: string) => value.replace(/[^0-9]/g, "");
 const errorText = (error: unknown) => error instanceof Error ? error.message : "Ocorreu um erro inesperado.";
 const dateText = (value: string, language: "pt" | "en" | "fr" | "es" = "pt") => new Date(value).toLocaleDateString(language === "en" ? "en-GB" : language === "fr" ? "fr-FR" : language === "es" ? "es-ES" : "pt-PT");
 const statusLabel = (value: RequestRow["status"]) => value === "completed" ? "Concluído" : value === "negotiating" ? "Em negociação" : "Ativo";
-const requestDisplayStatus = (item: RequestRow) =>
-  item.moderation_status === "rejected" ? "Rejeitado pela moderação" :
-  item.moderation_status === "pending" ? "Pendente de aprovação" : statusLabel(item.status);
-const moderationLabel = (value?: string) => value === "approved" ? "Publicado" : value === "rejected" ? "Rejeitado" : "A aguardar aprovação";
 const requestPalettes: Array<{ border: string; background: string; accent: string; glow: string }> = [
   { border: "#F87171", background: "linear-gradient(145deg,#321B2A,#171C30 72%)", accent: "#FCA5A5", glow: "rgba(248,113,113,.14)" },
   { border: "#38BDF8", background: "linear-gradient(145deg,#102D43,#171C30 72%)", accent: "#7DD3FC", glow: "rgba(56,189,248,.14)" },
