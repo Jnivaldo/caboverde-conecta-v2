@@ -7,13 +7,49 @@ function getAuthRedirectUrl() {
   return window.location.origin;
 }
 
+type AuthLanguage = "pt" | "en" | "fr" | "es";
+
+const authTranslations: Record<string, Partial<Record<Exclude<AuthLanguage, "pt">, string>>> = {
+  "Conta criada e sessão iniciada.": { en: "Account created and signed in.", fr: "Compte créé et session ouverte.", es: "Cuenta creada y sesión iniciada." },
+  "Conta criada. Verifique o seu email e confirme o endereço antes de iniciar sessão.": { en: "Account created. Check your email and confirm your address before signing in.", fr: "Compte créé. Vérifiez votre e-mail et confirmez votre adresse avant de vous connecter.", es: "Cuenta creada. Revisa tu correo y confirma la dirección antes de iniciar sesión." },
+  "Sessão iniciada com sucesso.": { en: "Signed in successfully.", fr: "Connexion réussie.", es: "Sesión iniciada correctamente." },
+  "Não foi possível concluir a autenticação.": { en: "Could not complete authentication.", fr: "Impossible de terminer l’authentification.", es: "No se pudo completar la autenticación." },
+  "Não foi possível iniciar a ligação ao Google.": { en: "Could not start Google sign-in.", fr: "Impossible de démarrer la connexion Google.", es: "No se pudo iniciar la conexión con Google." },
+  "Indique primeiro o email da sua conta.": { en: "Enter your account email first.", fr: "Saisissez d’abord l’e-mail de votre compte.", es: "Introduce primero el correo de tu cuenta." },
+  "Enviámos um link de recuperação para o seu email. Verifique também a pasta de spam.": { en: "We sent a recovery link to your email. Also check your spam folder.", fr: "Un lien de récupération a été envoyé à votre adresse e-mail. Vérifiez également les courriers indésirables.", es: "Hemos enviado un enlace de recuperación a tu correo. Revisa también la carpeta de spam." },
+  "Não foi possível enviar o link de recuperação. Tente novamente.": { en: "Could not send the recovery link. Please try again.", fr: "Impossible d’envoyer le lien de récupération. Veuillez réessayer.", es: "No se pudo enviar el enlace de recuperación. Inténtalo de nuevo." },
+  "Palavra-passe atualizada com sucesso.": { en: "Password updated successfully.", fr: "Mot de passe mis à jour avec succès.", es: "Contraseña actualizada correctamente." },
+  "Não foi possível atualizar a palavra-passe. Solicite um novo link de recuperação.": { en: "Could not update the password. Request a new recovery link.", fr: "Impossible de mettre à jour le mot de passe. Demandez un nouveau lien de récupération.", es: "No se pudo actualizar la contraseña. Solicita un nuevo enlace de recuperación." },
+  "Sessão terminada.": { en: "Signed out.", fr: "Déconnexion effectuée.", es: "Sesión cerrada." },
+  "Nova palavra-passe": { en: "New password", fr: "Nouveau mot de passe", es: "Nueva contraseña" },
+  "Ocultar palavra-passe": { en: "Hide password", fr: "Masquer le mot de passe", es: "Ocultar contraseña" },
+  "Mostrar palavra-passe": { en: "Show password", fr: "Afficher le mot de passe", es: "Mostrar contraseña" },
+  "Mínimo de 8 caracteres": { en: "At least 8 characters", fr: "8 caractères minimum", es: "Mínimo 8 caracteres" },
+  "Aguarde...": { en: "Please wait...", fr: "Veuillez patienter...", es: "Espera..." },
+  "Guardar nova palavra-passe": { en: "Save new password", fr: "Enregistrer le nouveau mot de passe", es: "Guardar nueva contraseña" },
+  "Sessão autenticada": { en: "Signed in", fr: "Connecté", es: "Sesión iniciada" },
+  "Sair da conta": { en: "Sign out", fr: "Se déconnecter", es: "Cerrar sesión" },
+  "Entrar": { en: "Sign in", fr: "Connexion", es: "Entrar" },
+  "Criar conta": { en: "Create account", fr: "Créer un compte", es: "Crear cuenta" },
+  "A ligar ao Google...": { en: "Connecting to Google...", fr: "Connexion à Google...", es: "Conectando con Google..." },
+  "Continuar com Google": { en: "Continue with Google", fr: "Continuer avec Google", es: "Continuar con Google" },
+  "ou com email": { en: "or with email", fr: "ou par e-mail", es: "o con correo electrónico" },
+  "Email": { en: "Email", fr: "E-mail", es: "Correo electrónico" },
+  "Palavra-passe": { en: "Password", fr: "Mot de passe", es: "Contraseña" },
+  "Entrar na minha conta": { en: "Sign in to my account", fr: "Se connecter à mon compte", es: "Entrar en mi cuenta" },
+  "Esqueci a palavra-passe": { en: "Forgot password?", fr: "Mot de passe oublié ?", es: "¿Olvidaste la contraseña?" },
+  "A confirmação do email é necessária para ativar uma conta nova. A palavra-passe é gerida pelo serviço seguro de autenticação.": { en: "Email confirmation is required to activate a new account. Your password is managed by the secure authentication service.", fr: "La confirmation de l’e-mail est nécessaire pour activer un nouveau compte. Le mot de passe est géré par le service d’authentification sécurisé.", es: "La confirmación del correo es necesaria para activar una cuenta nueva. La contraseña es gestionada por el servicio seguro de autenticación." }
+};
+
 interface AuthPanelProps {
+  language?: AuthLanguage;
   user: User | null;
   onSignedIn: (user: User) => void;
   onSignedOut: () => void;
 }
 
-export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelProps) {
+export default function AuthPanel({ user, onSignedIn, onSignedOut, language = "pt" }: AuthPanelProps) {
+  const t = (value: string) => language === "pt" ? value : authTranslations[value]?.[language] ?? value;
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -39,8 +75,8 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
         if (data.session?.user) onSignedIn(data.session.user);
         setFeedback(
           data.session
-            ? "Conta criada e sessão iniciada."
-            : "Conta criada. Verifique o seu email e confirme o endereço antes de iniciar sessão."
+            ? t("Conta criada e sessão iniciada.")
+            : t("Conta criada. Verifique o seu email e confirme o endereço antes de iniciar sessão.")
         );
       } else {
         const { data, error } = await supabase.auth.signInWithPassword({
@@ -49,10 +85,10 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
         });
         if (error) throw error;
         if (data.user) onSignedIn(data.user);
-        setFeedback("Sessão iniciada com sucesso.");
+        setFeedback(t("Sessão iniciada com sucesso."));
       }
     } catch (error) {
-      setFeedback(error instanceof Error ? error.message : "Não foi possível concluir a autenticação.");
+      setFeedback(error instanceof Error ? error.message : t("Não foi possível concluir a autenticação."));
     } finally {
       setLoading(false);
     }
@@ -68,14 +104,14 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
       });
       if (error) throw error;
     } catch (error) {
-      setFeedback(error instanceof Error ? error.message : "Não foi possível iniciar a ligação ao Google.");
+      setFeedback(error instanceof Error ? error.message : t("Não foi possível iniciar a ligação ao Google."));
       setLoading(false);
     }
   }
 
   async function sendRecovery() {
     if (!email.trim()) {
-      setFeedback("Indique primeiro o email da sua conta.");
+      setFeedback(t("Indique primeiro o email da sua conta."));
       return;
     }
     setLoading(true);
@@ -85,9 +121,9 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
         redirectTo: getAuthRedirectUrl(),
       });
       if (error) throw error;
-      setFeedback("Enviámos um link de recuperação para o seu email. Verifique também a pasta de spam.");
+      setFeedback(t("Enviámos um link de recuperação para o seu email. Verifique também a pasta de spam."));
     } catch (error) {
-      setFeedback(error instanceof Error ? error.message : "Não foi possível enviar o link de recuperação. Tente novamente.");
+      setFeedback(error instanceof Error ? error.message : t("Não foi possível enviar o link de recuperação. Tente novamente."));
     } finally {
       setLoading(false);
     }
@@ -102,10 +138,10 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
       if (error) throw error;
       setRecoveryMode(false);
       setNewPassword("");
-      setFeedback("Palavra-passe atualizada com sucesso.");
+      setFeedback(t("Palavra-passe atualizada com sucesso."));
       window.history.replaceState({}, document.title, window.location.pathname);
     } catch (error) {
-      setFeedback(error instanceof Error ? error.message : "Não foi possível atualizar a palavra-passe. Solicite um novo link de recuperação.");
+      setFeedback(error instanceof Error ? error.message : t("Não foi possível atualizar a palavra-passe. Solicite um novo link de recuperação."));
     } finally {
       setLoading(false);
     }
@@ -119,7 +155,7 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
       setFeedback(error.message);
       return;
     }
-    setFeedback("Sessão terminada.");
+    setFeedback(t("Sessão terminada."));
     onSignedOut();
   }
 
@@ -129,9 +165,9 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
         <form onSubmit={updateRecoveredPassword} style={{ display: "grid", gap: "0.65rem" }}>
           <label style={labelStyle}>
             Nova palavra-passe
-            <div style={passwordFieldStyle}><input type={showNewPassword ? "text" : "password"} required minLength={8} autoComplete="new-password" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} placeholder="Mínimo de 8 caracteres" style={passwordInputStyle} /><button type="button" aria-label={showNewPassword ? "Ocultar palavra-passe" : "Mostrar palavra-passe"} aria-pressed={showNewPassword} onClick={() => setShowNewPassword((value) => !value)} style={eyeButtonStyle}>{showNewPassword ? "Ocultar" : "Mostrar"} <span aria-hidden="true">◉</span></button></div>
+            <div style={passwordFieldStyle}><input type={showNewPassword ? "text" : "password"} required minLength={8} autoComplete="new-password" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} placeholder=t("Mínimo de 8 caracteres") style={passwordInputStyle} /><button type="button" aria-label={showNewPassword ? t("Ocultar palavra-passe") : t("Mostrar palavra-passe")} aria-pressed={showNewPassword} onClick={() => setShowNewPassword((value) => !value)} style={eyeButtonStyle}>{showNewPassword ? "Ocultar" : "Mostrar"} <span aria-hidden="true">◉</span></button></div>
           </label>
-          <button type="submit" disabled={loading} style={activeButtonStyle}>{loading ? "Aguarde..." : "Guardar nova palavra-passe"}</button>
+          <button type="submit" disabled={loading} style={activeButtonStyle}>{loading ? t("Aguarde...") : t("Guardar nova palavra-passe")}</button>
         </form>
         {feedback && <p role="status" style={messageStyle}>{feedback}</p>}
       </div>
@@ -146,7 +182,7 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
         </div>
         <div style={{ color: "#F8FAFC", fontSize: "0.9rem" }}>{user.email}</div>
         <button type="button" onClick={signOut} disabled={loading} style={logoutButtonStyle}>
-          {loading ? "Aguarde..." : "Sair da conta"}
+          {loading ? t("Aguarde...") : t("Sair da conta")}
         </button>
         {feedback && <p role="status" style={messageStyle}>{feedback}</p>}
       </div>
@@ -170,7 +206,7 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
           <path fill="#FBBC05" d="M12.6 27.5a12 12 0 0 1 0-7v-5.2H5.8a20 20 0 0 0 0 17.4l6.8-5.2Z"/>
           <path fill="#EA4335" d="M24 12.1c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6.1 29.5 4 24 4A20 20 0 0 0 5.8 15.3l6.8 5.2c1.6-4.8 6.1-8.4 11.4-8.4Z"/>
         </svg>
-        <span>{loading ? "A ligar ao Google..." : "Continuar com Google"}</span>
+        <span>{loading ? t("A ligar ao Google...") : t("Continuar com Google")}</span>
       </button>
       <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", color: "#8FA2BD", fontSize: "0.75rem" }}><span style={{ height: 1, background: "rgba(181,195,216,.2)", flex: 1 }} />ou com email<span style={{ height: 1, background: "rgba(181,195,216,.2)", flex: 1 }} /></div>
       <form onSubmit={submit} style={{ display: "grid", gap: "0.65rem" }}>
@@ -180,10 +216,10 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
         </label>
         <label style={labelStyle}>
           Palavra-passe
-          <div style={passwordFieldStyle}><input type={showPassword ? "text" : "password"} required minLength={8} autoComplete={mode === "signup" ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Mínimo de 8 caracteres" style={passwordInputStyle} /><button type="button" aria-label={showPassword ? "Ocultar palavra-passe" : "Mostrar palavra-passe"} aria-pressed={showPassword} onClick={() => setShowPassword((value) => !value)} style={eyeButtonStyle}>{showPassword ? "Ocultar" : "Mostrar"} <span aria-hidden="true">◉</span></button></div>
+          <div style={passwordFieldStyle}><input type={showPassword ? "text" : "password"} required minLength={8} autoComplete={mode === "signup" ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} placeholder=t("Mínimo de 8 caracteres") style={passwordInputStyle} /><button type="button" aria-label={showPassword ? t("Ocultar palavra-passe") : t("Mostrar palavra-passe")} aria-pressed={showPassword} onClick={() => setShowPassword((value) => !value)} style={eyeButtonStyle}>{showPassword ? "Ocultar" : "Mostrar"} <span aria-hidden="true">◉</span></button></div>
         </label>
         <button type="submit" disabled={loading} style={activeButtonStyle}>
-          {loading ? "Aguarde..." : mode === "signup" ? "Criar conta" : "Entrar na minha conta"}
+          {loading ? t("Aguarde...") : mode === "signup" ? t("Criar conta") : t("Entrar na minha conta")}
         </button>
         {mode === "signin" && (
           <button type="button" disabled={loading} onClick={sendRecovery} style={{ ...buttonStyle, textAlign: "left" }}>
