@@ -300,6 +300,18 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Formação e bolsas": "Training and scholarships",
     "Parcerias comerciais": "Business partnerships",
     "Negócios à venda": "Businesses for sale",
+    "Alternativa relacionada: outros produtos do mar, como mariscos.": "Related alternative: other seafood products, such as shellfish.",
+    "Alternativa relacionada: outros veículos disponíveis.": "Related alternative: other available vehicles.",
+    "Alternativa relacionada: outros tipos de imóveis e alojamento.": "Related alternative: other types of property and accommodation.",
+    "Alternativa relacionada com a sua pesquisa.": "Related alternative to your search.",
+    "Os resultados exatos aparecem primeiro; as alternativas estão identificadas.": "Exact matches appear first; alternatives are clearly labelled.",
+    "Instagram e YouTube: copie o endereço e cole na descrição, biografia, publicação ou mensagem. A disponibilidade das opções depende da aplicação e do dispositivo.": "Instagram and YouTube: copy the address and paste it into a description, bio, post or message. Available options depend on the app and device.",
+    "Toque em Fechar para regressar ao anúncio": "Tap Close to return to the listing",
+    "Deslize para a esquerda ou direita, ou use os controlos, para percorrer as fotografias": "Swipe left or right, or use the controls, to browse the photos",
+    "Esc para fechar": "Press Esc to close",
+    "Última atualização:": "Last updated:",
+    "Fechar partilha": "Close sharing",
+    "Fechar política de privacidade": "Close privacy policy",
   },
   fr: {
     "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Campagne de lancement : jusqu’à 50 annonces gratuites · Après la campagne : 1 500 CVE",
@@ -460,6 +472,18 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Esta política é uma informação geral sobre o funcionamento da plataforma e deve ser revista para refletir a entidade jurídica responsável e os requisitos legais aplicáveis em Cabo Verde antes de ser considerada aconselhamento jurídico.": "Cette politique fournit des informations générales sur le fonctionnement de la plateforme. Elle doit être révisée afin de refléter l’entité juridique responsable et les exigences légales applicables au Cabo Verde avant d’être considérée comme un avis juridique.",
     "Imóveis":"Immobilier","Viaturas":"Véhicules","Produtos":"Produits","Hospedagem":"Hébergement","Profissionais":"Professionnels","Empresas":"Entreprises","Serviços":"Services","Oportunidades":"Opportunités","Outros":"Autres",
 
+    "Alternativa relacionada: outros produtos do mar, como mariscos.": "Alternative pertinente : autres produits de la mer, comme les coquillages.",
+    "Alternativa relacionada: outros veículos disponíveis.": "Alternative pertinente : autres véhicules disponibles.",
+    "Alternativa relacionada: outros tipos de imóveis e alojamento.": "Alternative pertinente : autres types de biens et d’hébergement.",
+    "Alternativa relacionada com a sua pesquisa.": "Alternative liée à votre recherche.",
+    "Os resultados exatos aparecem primeiro; as alternativas estão identificadas.": "Les résultats exacts apparaissent en premier ; les alternatives sont clairement indiquées.",
+    "Instagram e YouTube: copie o endereço e cole na descrição, biografia, publicação ou mensagem. A disponibilidade das opções depende da aplicação e do dispositivo.": "Instagram et YouTube : copiez l’adresse et collez-la dans une description, une biographie, une publication ou un message. Les options disponibles dépendent de l’application et de l’appareil.",
+    "Toque em Fechar para regressar ao anúncio": "Touchez Fermer pour revenir à l’annonce",
+    "Deslize para a esquerda ou direita, ou use os controlos, para percorrer as fotografias": "Balayez vers la gauche ou la droite, ou utilisez les commandes pour parcourir les photos",
+    "Esc para fechar": "Appuyez sur Échap pour fermer",
+    "Última atualização:": "Dernière mise à jour :",
+    "Fechar partilha": "Fermer le partage",
+    "Fechar política de privacidade": "Fermer la politique de confidentialité",
   },
   es: {
     "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Campaña de lanzamiento: hasta 50 anuncios gratis · Después de la campaña: 1.500 CVE",
@@ -618,6 +642,18 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Esta política é uma informação geral sobre o funcionamento da plataforma e deve ser revista para refletir a entidade jurídica responsável e os requisitos legais aplicáveis em Cabo Verde antes de ser considerada aconselhamento jurídico.": "Esta política ofrece información general sobre el funcionamiento de la plataforma. Debe revisarse para reflejar la entidad jurídica responsable y los requisitos legales aplicables en Cabo Verde antes de considerarse asesoramiento jurídico.",
     "Imóveis":"Inmuebles","Viaturas":"Vehículos","Produtos":"Productos","Hospedagem":"Alojamiento","Profissionais":"Profesionales","Empresas":"Empresas","Serviços":"Servicios","Oportunidades":"Oportunidades","Outros":"Otros",
 
+    "Alternativa relacionada: outros produtos do mar, como mariscos.": "Alternativa relacionada: otros productos del mar, como mariscos.",
+    "Alternativa relacionada: outros veículos disponíveis.": "Alternativa relacionada: otros vehículos disponibles.",
+    "Alternativa relacionada: outros tipos de imóveis e alojamento.": "Alternativa relacionada: otros tipos de inmuebles y alojamiento.",
+    "Alternativa relacionada com a sua pesquisa.": "Alternativa relacionada con tu búsqueda.",
+    "Os resultados exatos aparecem primeiro; as alternativas estão identificadas.": "Los resultados exactos aparecen primero; las alternativas están claramente identificadas.",
+    "Instagram e YouTube: copie o endereço e cole na descrição, biografia, publicação ou mensagem. A disponibilidade das opções depende da aplicação e do dispositivo.": "Instagram y YouTube: copia la dirección y pégala en una descripción, biografía, publicación o mensaje. Las opciones disponibles dependen de la aplicación y del dispositivo.",
+    "Toque em Fechar para regressar ao anúncio": "Pulsa Cerrar para volver al anuncio",
+    "Deslize para a esquerda ou direita, ou use os controlos, para percorrer as fotografias": "Desliza a la izquierda o a la derecha, o utiliza los controles para recorrer las fotos",
+    "Esc para fechar": "Pulsa Esc para cerrar",
+    "Última atualização:": "Última actualización:",
+    "Fechar partilha": "Cerrar uso compartido",
+    "Fechar política de privacidade": "Cerrar la política de privacidad",
   }
 };
 const shareLinkStyle: React.CSSProperties = { display: "flex", alignItems: "center", justifyContent: "center", minHeight: 46, padding: ".7rem .75rem", border: "1px solid rgba(181,195,216,.24)", borderRadius: 10, color: "#E6EEF8", background: "rgba(255,255,255,.055)", textDecoration: "none", textAlign: "center", fontSize: ".88rem", fontWeight: 750 };
@@ -1717,14 +1753,14 @@ export default function App() {
   if (window.location.pathname === "/encomendas-rotas") return <React.Suspense fallback={<div style={{padding:40}}>{t("A carregar…")}</div>}>{authLoading ? <div role="status" style={{padding:40,color:"#B5C3D8"}}>{t("A verificar a sua sessão…")}</div> : <ConectaEncomendasRotas language={language} user={authUser} isAdmin={canAdmin} onAuthClick={() => { window.history.pushState({}, "", "/"); setTab("account"); }} />}</React.Suspense>;
 
   if (window.location.pathname.replace(/\/+$/, "") === "/profissional") {
-    return <React.Suspense fallback={<div style={{ padding: 40, color: "#B5C3D8" }}>A carregar…</div>}><ProfessionalPagesPanel language={language} user={authUser} isAdmin={canAdmin} onAuthClick={() => { window.history.pushState({}, "", "/"); setTab("account"); }} /></React.Suspense>;
+    return <React.Suspense fallback={<div style={{ padding: 40, color: "#B5C3D8" }}>{t("A carregar autenticação segura…")}</div>}><ProfessionalPagesPanel language={language} user={authUser} isAdmin={canAdmin} onAuthClick={() => { window.history.pushState({}, "", "/"); setTab("account"); }} /></React.Suspense>;
   }
 
   const professionalRouteMatch = window.location.pathname.match(/^\/profissional\/([^/]+)\/?$/);
   if (professionalRouteMatch) {
     let slug = professionalRouteMatch[1];
     try { slug = decodeURIComponent(slug); } catch { /* keep the path segment as-is */ }
-    return <React.Suspense fallback={<div style={{ padding: 40, color: "#B5C3D8" }}>A carregar…</div>}><ProfessionalPagesPanel language={language} user={authUser} isAdmin={canAdmin} initialSlug={slug} onAuthClick={() => { window.location.href = "/"; setTab("account"); }} /></React.Suspense>;
+    return <React.Suspense fallback={<div style={{ padding: 40, color: "#B5C3D8" }}>{t("A carregar autenticação segura…")}</div>}><ProfessionalPagesPanel language={language} user={authUser} isAdmin={canAdmin} initialSlug={slug} onAuthClick={() => { window.location.href = "/"; setTab("account"); }} /></React.Suspense>;
   }
 
   const previewCategory = useCustomCategory ? customCategory.trim() : pubCategory;
@@ -2199,8 +2235,8 @@ export default function App() {
             </div>
 
             <div id="public-listings-results" style={{ margin: "-0.85rem 0 1rem", color: "#9FB0C8", fontSize: "0.84rem", scrollMarginTop: 24 }} aria-live="polite">
-              {publicListings.length} anúncio(s) no Marketplace
-              {query.trim() && publicListings.some((ad) => getSearchMatch(query, [ad.title, ad.description, ad.category, ad.subcategory, ad.island, ad.municipality]) === "related") && <span style={{ display: "block", marginTop: ".4rem", color: "#FDE68A", lineHeight: 1.5 }}>{getRelatedSearchReason(query)} Os resultados exatos aparecem primeiro; as alternativas estão identificadas.</span>}
+              {publicListings.length} {t("anúncio(s) no Marketplace")}
+              {query.trim() && publicListings.some((ad) => getSearchMatch(query, [ad.title, ad.description, ad.category, ad.subcategory, ad.island, ad.municipality]) === "related") && <span style={{ display: "block", marginTop: ".4rem", color: "#FDE68A", lineHeight: 1.5 }}>{t(getRelatedSearchReason(query))} {t("Os resultados exatos aparecem primeiro; as alternativas estão identificadas.")}</span>}
             </div>
             <React.Suspense fallback={<div style={{ minHeight: 40 }} />}><UnifiedProcurementSearch language={language} query={query} onOpenProcurement={(target) => { setProcurementFocus(target ?? null); setTab("requests"); }} /></React.Suspense>
             {publicListings.length === 0 ? (
@@ -2558,7 +2594,7 @@ export default function App() {
                       <span>{previewContacts}</span>
                       <span>{mediaFiles.length} ficheiro(s) selecionado(s)</span>
                     </div>
-                    <span style={{ color: "#FCD34D", fontSize: ".74rem", fontWeight: 750 }}>Pré-visualização privada · ainda não publicado</span>
+                    <span style={{ color: "#FCD34D", fontSize: ".74rem", fontWeight: 750 }}>{t("Pré-visualização privada · ainda não publicado")}</span>
                   </article>
                 )}
               </div>
@@ -2947,7 +2983,7 @@ export default function App() {
           <section onClick={(event) => event.stopPropagation()} style={{ width: "min(540px,100%)", padding: "clamp(1.1rem,3vw,1.7rem)", background: "#10182A", border: "1px solid rgba(142,240,200,.28)", borderRadius: 18, boxShadow: "0 28px 75px rgba(0,0,0,.5)", color: "#D7E6F4" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: ".6rem" }}>
               <div><span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 800, letterSpacing: ".1em" }} >{t("ESPALHE A CONEXÃO")}</span><h2 id="share-title" style={{ color: "#F8FAFC", margin: ".25rem 0 0", fontSize: "1.45rem" }} >{t("Partilhar CaboVerde Conecta")}</h2></div>
-              <button type="button" onClick={() => setShareOpen(false)} aria-label="Fechar partilha" style={{ ...secondaryBtnStyle, width: "auto", padding: ".5rem .75rem" }} >{t("Fechar ×")}</button>
+              <button type="button" onClick={() => setShareOpen(false)} aria-label={t("Fechar partilha")} style={{ ...secondaryBtnStyle, width: "auto", padding: ".5rem .75rem" }} >{t("Fechar ×")}</button>
             </div>
             <p style={{ color: "#AFC0D5", lineHeight: 1.55, fontSize: ".9rem" }} >{t("Convide amigos, familiares e empresas a conhecer o ponto de encontro entre quem procura e quem oferece em Cabo Verde.")}</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: ".65rem", marginTop: "1rem" }}>
@@ -2958,7 +2994,7 @@ export default function App() {
               <button type="button" onClick={() => { const url = "https://www.caboverdeconecta.com"; if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url).then(() => window.alert("Endereço copiado. Já pode colar no Instagram, YouTube ou onde desejar.")); else window.prompt("Copie o endereço do site:", url); }} style={{ ...shareLinkStyle, cursor: "pointer" }} >{t("Copiar endereço")}</button>
               <button type="button" onClick={() => { const url = "https://www.caboverdeconecta.com"; const text = "Conheça o CaboVerde Conecta — encontre e divulgue produtos, imóveis, viaturas, profissionais e serviços em Cabo Verde."; if (navigator.share) navigator.share({ title: "CaboVerde Conecta", text, url }).catch(() => {}); else if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text + " " + url).then(() => window.alert("Texto e endereço copiados para partilhar.")); else window.prompt("Copie para partilhar:", text + " " + url); }} style={{ ...shareLinkStyle, cursor: "pointer", background: "linear-gradient(120deg,#0D8060,#145A50)", color: "#FFFFFF" }} >{t("Mais opções no telemóvel ↗")}</button>
             </div>
-            <p style={{ margin: ".9rem 0 0", color: "#8192AA", fontSize: ".78rem", lineHeight: 1.5 }}>Instagram e YouTube: copie o endereço e cole na descrição, biografia, publicação ou mensagem. A disponibilidade das opções depende da aplicação e do dispositivo.</p>
+            <p style={{ margin: ".9rem 0 0", color: "#8192AA", fontSize: ".78rem", lineHeight: 1.5 }}>{t("Instagram e YouTube: copie o endereço e cole na descrição, biografia, publicação ou mensagem. A disponibilidade das opções depende da aplicação e do dispositivo.")}</p>
           </section>
         </div>
       )}
@@ -2968,9 +3004,9 @@ export default function App() {
           <section onClick={(event) => event.stopPropagation()} style={{ width: "min(820px,100%)", margin: "2rem auto", padding: "clamp(1rem,3vw,2rem)", background: "#10182A", border: "1px solid rgba(181,195,216,.22)", borderRadius: 18, boxShadow: "0 28px 75px rgba(0,0,0,.5)", color: "#D7E6F4", lineHeight: 1.7 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: "1rem" }}>
               <div><span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 800, letterSpacing: ".1em" }}>CABOVERDE CONECTA</span><h2 id="privacy-title" style={{ color: "#F8FAFC", margin: ".2rem 0 0", fontSize: "1.55rem" }} >{t("Política de Privacidade")}</h2></div>
-              <button type="button" onClick={() => setPrivacyOpen(false)} aria-label="Fechar política de privacidade" style={{ ...secondaryBtnStyle, width: "auto", padding: ".55rem .8rem" }}>{t("Fechar ×")}</button>
+              <button type="button" onClick={() => setPrivacyOpen(false)} aria-label={t("Fechar política de privacidade")} style={{ ...secondaryBtnStyle, width: "auto", padding: ".55rem .8rem" }}>{t("Fechar ×")}</button>
             </div>
-            <p style={{ color: "#AFC0D5", fontSize: ".82rem" }}>Última atualização: 28 de novembro de 2026</p>
+            <p style={{ color: "#AFC0D5", fontSize: ".82rem" }}>{t("Última atualização:")} 28 de novembro de 2026</p>
             <p>{t("Esta política explica, de forma clara, como o CaboVerde Conecta recolhe, utiliza, conserva e protege informações quando visita a plataforma, cria uma conta, publica um anúncio ou entra em contacto connosco.")}</p>
             <h3 style={{ color: "#F8FAFC" }}>{t("1. Que informações podemos recolher")}</h3>
             <p>{t("Podemos tratar dados de conta e autenticação (como nome, endereço de email e dados necessários para iniciar sessão, incluindo através do Google); dados fornecidos nos anúncios (título, descrição, localização, fotografias, preço e contactos que o anunciante decida divulgar); mensagens enviadas ao suporte; denúncias de anúncios; e informação técnica básica necessária para segurança, funcionamento e diagnóstico da plataforma.")}</p>
@@ -3100,7 +3136,7 @@ export default function App() {
                 ))}
               </div>
             )}
-            <span style={{ color: "#9FB0C8", fontSize: "0.76rem" }}>{lightbox.images.length > 1 ? "Deslize para a esquerda ou direita, ou use os controlos, para percorrer as fotografias" : "Toque em Fechar para regressar ao anúncio"} · Esc para fechar</span>
+            <span style={{ color: "#9FB0C8", fontSize: "0.76rem" }}>{lightbox.images.length > 1 ? t("Deslize para a esquerda ou direita, ou use os controlos, para percorrer as fotografias") : t("Toque em Fechar para regressar ao anúncio")} · {t("Esc para fechar")}</span>
           </div>
         </div>
       )}
