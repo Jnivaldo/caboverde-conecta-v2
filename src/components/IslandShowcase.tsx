@@ -239,8 +239,16 @@ export default function IslandShowcase({
   const slides = guide.slides;
   const currentSlide = slides[Math.min(slideIndex, slides.length - 1)];
   const photos = guide.photos;
-  // Cada ilha mantém a sua galeria; as setas percorrem as fotografias sem misturar ilhas.
-  const currentPhoto = photos[photoIndex % photos.length] ?? photos[0];
+  // A fotografia é escolhida pela própria história, nunca pela posição numa galeria independente.
+  const currentPhoto = currentSlide.image
+    ? {
+        image: currentSlide.image,
+        alt: currentSlide.alt ?? currentSlide.title,
+        caption: currentSlide.title,
+        credit: currentSlide.credit,
+        source: currentSlide.source,
+      }
+    : photos[0];
   const extendedStories: Record<string, string[]> = {
     "Cidade Velha — onde a história ganhou raízes": [
       "Cidade Velha, anteriormente conhecida como Ribeira Grande, ocupa um lugar central na história de Cabo Verde e das ligações atlânticas. Foi um dos primeiros núcleos urbanos portugueses estabelecidos nos trópicos e tornou-se um ponto importante das rotas marítimas entre a Europa, África e as Américas.",
@@ -329,11 +337,11 @@ export default function IslandShowcase({
     setGuideIsland(island);
     setSlideIndex(0);
   };
-  // Uma única navegação controla a fotografia e a história correspondente.
+  // Uma única navegação percorre histórias; cada história fornece a sua própria fotografia.
   const movePhoto = (direction: number) => {
-    const nextPhoto = (photoIndex + direction + photos.length) % photos.length;
-    setPhotoIndex(nextPhoto);
-    setSlideIndex(nextPhoto % slides.length);
+    const nextSlide = (slideIndex + direction + slides.length) % slides.length;
+    setSlideIndex(nextSlide);
+    setPhotoIndex(nextSlide);
   };
   const showListings = (island: string) => {
     onSelectIsland(island);
@@ -411,7 +419,7 @@ export default function IslandShowcase({
           </div>
           {currentPhoto.credit && currentPhoto.source && <span className="island-credit">Fotografia: {currentPhoto.credit} · <a href={currentPhoto.source} target="_blank" rel="noreferrer">fonte e licença</a></span>}
           <div className="island-photo-controls">
-            <span className="island-counter">Fotografia {photoIndex + 1} / {photos.length}</span>
+            <span className="island-counter">História {slideIndex + 1} / {slides.length}</span>
             <div className="island-arrows">
               <button type="button" className="island-arrow" aria-label="Fotografia anterior" onClick={() => movePhoto(-1)}>‹</button>
               <button type="button" className="island-arrow" aria-label="Fotografia seguinte" onClick={() => movePhoto(1)}>›</button>
