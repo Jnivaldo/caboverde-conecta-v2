@@ -30,7 +30,186 @@ type PublicListing = {
   image_url: string;
 };
 
+type SiteLanguage = "pt" | "en" | "fr" | "es";
+const UI_TRANSLATIONS: Record<Exclude<SiteLanguage,"pt">, Record<string,string>> = {
+  "en": {
+    "Empresas e profissionais em destaque": "Featured businesses and professionals",
+    "CONHEÇA QUEM PRESTA SERVIÇOS EM CABO VERDE": "DISCOVER SERVICE PROVIDERS IN CABO VERDE",
+    "Empresas e Profissionais em Destaque": "Featured Businesses and Professionals",
+    "Descubra empresas, especialistas e os serviços que oferecem.": "Discover businesses, specialists and the services they offer.",
+    "Criar página profissional ↗": "Create professional page ↗",
+    "A carregar empresas e profissionais…": "Loading businesses and professionals…",
+    "A montra está pronta para receber os primeiros profissionais.": "The directory is ready to welcome its first professionals.",
+    "Crie uma página profissional para apresentar a sua atividade, fotografias, serviços e contacto.": "Create a professional page to showcase your activity, photos, services and contact details.",
+    "Criar a minha página": "Create my page",
+    "Conheça os serviços e a atividade deste profissional.": "Discover this professional’s services and activity.",
+    "Ver página profissional →": "View professional page →",
+    "Perfil profissional indisponível": "Professional page unavailable",
+    "O endereço pode estar incorreto ou a página foi retirada da plataforma.": "The address may be incorrect or the page may have been removed from the platform.",
+    "Voltar ao CaboVerde Conecta": "Back to CaboVerde Conecta",
+    "Partilhar página": "Share page",
+    "PERFIL PROFISSIONAL": "PROFESSIONAL PROFILE",
+    "Apresentação profissional.": "Professional introduction.",
+    "Fale diretamente com a empresa": "Contact the business directly",
+    "Peça informações sobre serviços e disponibilidade.": "Ask about services and availability.",
+    "Contactar pelo WhatsApp ↗": "Contact via WhatsApp ↗",
+    "Serviços oferecidos": "Services offered",
+    "MONTRA DA EMPRESA": "BUSINESS SHOWCASE",
+    "Anúncios e oportunidades": "Listings and opportunities",
+    "anúncio(s) publicado(s)": "listing(s) published",
+    "Esta empresa ainda não tem anúncios publicados.": "This business has no published listings yet.",
+    "ANÚNCIO PRINCIPAL": "FEATURED LISTING",
+    "Ver anúncio →": "View listing →",
+    "Mais anúncios desta empresa": "More listings from this business",
+    "Entre na sua conta": "Sign in to your account",
+    "Crie uma conta ou entre para construir a sua página profissional.": "Create an account or sign in to build your professional page.",
+    "Minha Conta": "My Account",
+    "A carregar a sua página profissional…": "Loading your professional page…",
+    "PRESENÇA DIGITAL": "DIGITAL PRESENCE",
+    "A sua página profissional": "Your professional page",
+    "Apresente a sua empresa ou atividade, mostre os seus trabalhos e reúna os seus anúncios num endereço fácil de partilhar.": "Present your business or activity, showcase your work and bring your listings together at an easy-to-share address.",
+    "Nome da empresa ou profissional": "Business or professional name",
+    "Endereço da página": "Page address",
+    "Apresentação": "Introduction",
+    "Ilha": "Island",
+    "Concelho": "Municipality",
+    "WhatsApp (com indicativo)": "WhatsApp (with country code)",
+    "Serviços oferecidos (separados por vírgulas)": "Services offered (comma-separated)",
+    "Anúncio principal da página": "Featured listing on the page",
+    "Escolher automaticamente o anúncio mais recente": "Automatically select the latest listing",
+    "Galeria profissional": "Professional gallery",
+    "Remover": "Remove",
+    "VISTA DO VISITANTE": "VISITOR PREVIEW",
+    "Assim será apresentada a sua empresa": "This is how your business will appear",
+    "Esta área mostra a apresentação e os serviços que os visitantes verão na sua página pública.": "This area shows the introduction and services visitors will see on your public page.",
+    "A sua fotografia principal": "Your main photo",
+    "Adicione fotografias na galeria para valorizar o seu trabalho.": "Add photos to the gallery to showcase your work.",
+    "A sua apresentação aparecerá aqui. Descreva a sua experiência, os serviços que presta e o que distingue o seu trabalho.": "Your introduction will appear here. Describe your experience, the services you provide and what makes your work stand out.",
+    "WhatsApp de contacto configurado": "Contact WhatsApp configured",
+    "Pré-visualização baseada nos dados atuais e na última galeria guardada. Guarde as alterações para atualizar a página pública.": "Preview based on current details and the last saved gallery. Save your changes to update the public page.",
+    "Pré-visualização em tempo real. A página pública será criada quando selecionar «Criar página profissional».": "Live preview. Your public page will be created when you select “Create professional page”.",
+    "Abrir e partilhar a minha página ↗": "Open and share my page ↗"
+  },
+  "fr": {
+    "Empresas e profissionais em destaque": "Entreprises et professionnels à la une",
+    "CONHEÇA QUEM PRESTA SERVIÇOS EM CABO VERDE": "DÉCOUVREZ LES PRESTATAIRES DE SERVICES AU CAP-VERT",
+    "Empresas e Profissionais em Destaque": "Entreprises et professionnels à la une",
+    "Descubra empresas, especialistas e os serviços que oferecem.": "Découvrez les entreprises, les spécialistes et les services qu’ils proposent.",
+    "Criar página profissional ↗": "Créer une page professionnelle ↗",
+    "A carregar empresas e profissionais…": "Chargement des entreprises et des professionnels…",
+    "A montra está pronta para receber os primeiros profissionais.": "L’annuaire est prêt à accueillir ses premiers professionnels.",
+    "Crie uma página profissional para apresentar a sua atividade, fotografias, serviços e contacto.": "Créez une page professionnelle pour présenter votre activité, vos photos, vos services et vos coordonnées.",
+    "Criar a minha página": "Créer ma page",
+    "Conheça os serviços e a atividade deste profissional.": "Découvrez les services et l’activité de ce professionnel.",
+    "Ver página profissional →": "Voir la page professionnelle →",
+    "Perfil profissional indisponível": "Page professionnelle indisponible",
+    "O endereço pode estar incorreto ou a página foi retirada da plataforma.": "L’adresse est peut-être incorrecte ou la page a été retirée de la plateforme.",
+    "Voltar ao CaboVerde Conecta": "Retour à CaboVerde Conecta",
+    "Partilhar página": "Partager la page",
+    "PERFIL PROFISSIONAL": "PROFIL PROFESSIONNEL",
+    "Apresentação profissional.": "Présentation professionnelle.",
+    "Fale diretamente com a empresa": "Contactez directement l’entreprise",
+    "Peça informações sobre serviços e disponibilidade.": "Demandez des informations sur les services et les disponibilités.",
+    "Contactar pelo WhatsApp ↗": "Contacter via WhatsApp ↗",
+    "Serviços oferecidos": "Services proposés",
+    "MONTRA DA EMPRESA": "VITRINE DE L’ENTREPRISE",
+    "Anúncios e oportunidades": "Annonces et opportunités",
+    "anúncio(s) publicado(s)": "annonce(s) publiée(s)",
+    "Esta empresa ainda não tem anúncios publicados.": "Cette entreprise n’a pas encore publié d’annonces.",
+    "ANÚNCIO PRINCIPAL": "ANNONCE PRINCIPALE",
+    "Ver anúncio →": "Voir l’annonce →",
+    "Mais anúncios desta empresa": "Plus d’annonces de cette entreprise",
+    "Entre na sua conta": "Connectez-vous à votre compte",
+    "Crie uma conta ou entre para construir a sua página profissional.": "Créez un compte ou connectez-vous pour créer votre page professionnelle.",
+    "Minha Conta": "Mon compte",
+    "A carregar a sua página profissional…": "Chargement de votre page professionnelle…",
+    "PRESENÇA DIGITAL": "PRÉSENCE NUMÉRIQUE",
+    "A sua página profissional": "Votre page professionnelle",
+    "Apresente a sua empresa ou atividade, mostre os seus trabalhos e reúna os seus anúncios num endereço fácil de partilhar.": "Présentez votre entreprise ou votre activité, montrez vos réalisations et rassemblez vos annonces à une adresse facile à partager.",
+    "Nome da empresa ou profissional": "Nom de l’entreprise ou du professionnel",
+    "Endereço da página": "Adresse de la page",
+    "Apresentação": "Présentation",
+    "Ilha": "Île",
+    "Concelho": "Municipalité",
+    "WhatsApp (com indicativo)": "WhatsApp (avec indicatif)",
+    "Serviços oferecidos (separados por vírgulas)": "Services proposés (séparés par des virgules)",
+    "Anúncio principal da página": "Annonce principale de la page",
+    "Escolher automaticamente o anúncio mais recente": "Sélectionner automatiquement l’annonce la plus récente",
+    "Galeria profissional": "Galerie professionnelle",
+    "Remover": "Supprimer",
+    "VISTA DO VISITANTE": "APERÇU VISITEUR",
+    "Assim será apresentada a sua empresa": "Voici comment votre entreprise sera présentée",
+    "Esta área mostra a apresentação e os serviços que os visitantes verão na sua página pública.": "Cette zone montre la présentation et les services que les visiteurs verront sur votre page publique.",
+    "A sua fotografia principal": "Votre photo principale",
+    "Adicione fotografias na galeria para valorizar o seu trabalho.": "Ajoutez des photos à la galerie pour valoriser votre travail.",
+    "A sua apresentação aparecerá aqui. Descreva a sua experiência, os serviços que presta e o que distingue o seu trabalho.": "Votre présentation apparaîtra ici. Décrivez votre expérience, les services proposés et ce qui distingue votre travail.",
+    "WhatsApp de contacto configurado": "WhatsApp de contact configuré",
+    "Pré-visualização baseada nos dados atuais e na última galeria guardada. Guarde as alterações para atualizar a página pública.": "Aperçu basé sur les données actuelles et la dernière galerie enregistrée. Enregistrez les modifications pour mettre à jour la page publique.",
+    "Pré-visualização em tempo real. A página pública será criada quando selecionar «Criar página profissional».": "Aperçu en temps réel. Votre page publique sera créée lorsque vous sélectionnerez « Créer une page professionnelle ».",
+    "Abrir e partilhar a minha página ↗": "Ouvrir et partager ma page ↗"
+  },
+  "es": {
+    "Empresas e profissionais em destaque": "Empresas y profesionales destacados",
+    "CONHEÇA QUEM PRESTA SERVIÇOS EM CABO VERDE": "CONOZCA A LOS PROVEEDORES DE SERVICIOS EN CABO VERDE",
+    "Empresas e Profissionais em Destaque": "Empresas y profesionales destacados",
+    "Descubra empresas, especialistas e os serviços que oferecem.": "Descubra empresas, especialistas y los servicios que ofrecen.",
+    "Criar página profissional ↗": "Crear página profesional ↗",
+    "A carregar empresas e profissionais…": "Cargando empresas y profesionales…",
+    "A montra está pronta para receber os primeiros profissionais.": "El directorio está listo para recibir a sus primeros profesionales.",
+    "Crie uma página profissional para apresentar a sua atividade, fotografias, serviços e contacto.": "Cree una página profesional para presentar su actividad, fotos, servicios y contacto.",
+    "Criar a minha página": "Crear mi página",
+    "Conheça os serviços e a atividade deste profissional.": "Conozca los servicios y la actividad de este profesional.",
+    "Ver página profissional →": "Ver página profesional →",
+    "Perfil profissional indisponível": "Página profesional no disponible",
+    "O endereço pode estar incorreto ou a página foi retirada da plataforma.": "La dirección puede ser incorrecta o la página ha sido retirada de la plataforma.",
+    "Voltar ao CaboVerde Conecta": "Volver a CaboVerde Conecta",
+    "Partilhar página": "Compartir página",
+    "PERFIL PROFISSIONAL": "PERFIL PROFESIONAL",
+    "Apresentação profissional.": "Presentación profesional.",
+    "Fale diretamente com a empresa": "Contacte directamente con la empresa",
+    "Peça informações sobre serviços e disponibilidade.": "Solicite información sobre servicios y disponibilidad.",
+    "Contactar pelo WhatsApp ↗": "Contactar por WhatsApp ↗",
+    "Serviços oferecidos": "Servicios ofrecidos",
+    "MONTRA DA EMPRESA": "ESCAPARATE DE LA EMPRESA",
+    "Anúncios e oportunidades": "Anuncios y oportunidades",
+    "anúncio(s) publicado(s)": "anuncio(s) publicado(s)",
+    "Esta empresa ainda não tem anúncios publicados.": "Esta empresa aún no tiene anuncios publicados.",
+    "ANÚNCIO PRINCIPAL": "ANUNCIO PRINCIPAL",
+    "Ver anúncio →": "Ver anuncio →",
+    "Mais anúncios desta empresa": "Más anuncios de esta empresa",
+    "Entre na sua conta": "Inicie sesión en su cuenta",
+    "Crie uma conta ou entre para construir a sua página profissional.": "Cree una cuenta o inicie sesión para crear su página profesional.",
+    "Minha Conta": "Mi cuenta",
+    "A carregar a sua página profissional…": "Cargando su página profesional…",
+    "PRESENÇA DIGITAL": "PRESENCIA DIGITAL",
+    "A sua página profissional": "Su página profesional",
+    "Apresente a sua empresa ou atividade, mostre os seus trabalhos e reúna os seus anúncios num endereço fácil de partilhar.": "Presente su empresa o actividad, muestre sus trabajos y reúna sus anuncios en una dirección fácil de compartir.",
+    "Nome da empresa ou profissional": "Nombre de la empresa o profesional",
+    "Endereço da página": "Dirección de la página",
+    "Apresentação": "Presentación",
+    "Ilha": "Isla",
+    "Concelho": "Municipio",
+    "WhatsApp (com indicativo)": "WhatsApp (con prefijo)",
+    "Serviços oferecidos (separados por vírgulas)": "Servicios ofrecidos (separados por comas)",
+    "Anúncio principal da página": "Anuncio principal de la página",
+    "Escolher automaticamente o anúncio mais recente": "Seleccionar automáticamente el anuncio más reciente",
+    "Galeria profissional": "Galería profesional",
+    "Remover": "Eliminar",
+    "VISTA DO VISITANTE": "VISTA DEL VISITANTE",
+    "Assim será apresentada a sua empresa": "Así se presentará su empresa",
+    "Esta área mostra a apresentação e os serviços que os visitantes verão na sua página pública.": "Esta área muestra la presentación y los servicios que los visitantes verán en su página pública.",
+    "A sua fotografia principal": "Su foto principal",
+    "Adicione fotografias na galeria para valorizar o seu trabalho.": "Añada fotos a la galería para destacar su trabajo.",
+    "A sua apresentação aparecerá aqui. Descreva a sua experiência, os serviços que presta e o que distingue o seu trabalho.": "Su presentación aparecerá aquí. Describa su experiencia, los servicios que ofrece y qué distingue su trabajo.",
+    "WhatsApp de contacto configurado": "WhatsApp de contacto configurado",
+    "Pré-visualização baseada nos dados atuais e na última galeria guardada. Guarde as alterações para atualizar a página pública.": "Vista previa basada en los datos actuales y la última galería guardada. Guarde los cambios para actualizar la página pública.",
+    "Pré-visualização em tempo real. A página pública será criada quando selecionar «Criar página profissional».": "Vista previa en tiempo real. La página pública se creará cuando seleccione «Crear página profesional».",
+    "Abrir e partilhar a minha página ↗": "Abrir y compartir mi página ↗"
+  }
+};
+
 type Props = {
+  language?: SiteLanguage;
   user: User | null;
   isAdmin: boolean;
   initialSlug?: string | null;
@@ -73,7 +252,8 @@ function objectPath(url: string) {
   catch { return url.slice(index + marker.length).split("?")[0]; }
 }
 
-export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onAuthClick }: Props) {
+export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onAuthClick, language = "pt" }: Props) {
+  const tr = (value: string) => language === "pt" ? value : UI_TRANSLATIONS[language][value] || value;
   const publicMode = Boolean(initialSlug);
   const [ownPage, setOwnPage] = useState<Page | null>(null);
   const [publicPage, setPublicPage] = useState<Page | null>(null);
@@ -303,7 +483,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
 
   if (publicMode) {
     if (loading) return <div style={{ ...panelStyle, margin: "2rem auto", maxWidth: 900 }}>A carregar página profissional…</div>;
-    if (!publicPage) return <main style={{ ...panelStyle, margin: "2rem auto", maxWidth: 900 }}><h1>Página profissional indisponível</h1><p style={{ color: "#B5C3D8" }}>O endereço pode estar incorreto ou a página foi retirada da plataforma.</p><a href="/" style={{ color: "#93C5FD" }}>Voltar ao CaboVerde Conecta</a></main>;
+    if (!publicPage) return <main style={{ ...panelStyle, margin: "2rem auto", maxWidth: 900 }}><h1>Página profissional indisponível</h1><p style={{ color: "#B5C3D8" }}>{tr("O endereço pode estar incorreto ou a página foi retirada da plataforma.")}</p><a href="/" style={{ color: "#93C5FD" }}>{tr("Voltar ao CaboVerde Conecta")}</a></main>;
     return <main style={{ maxWidth: 1100, margin: "2rem auto", padding: "0 1rem 3rem", color: "#F8FAFC", fontFamily: "'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
         <a href="/" style={{ color: "#93C5FD", textDecoration: "none", fontWeight: 700 }}>← CaboVerde Conecta</a>
@@ -331,65 +511,64 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
           {publicPage.gallery_urls.length > 1 && <button type="button" aria-label="Fotografia seguinte" onClick={(event) => { event.stopPropagation(); setActivePhotoIndex((activePhotoIndex + 1) % publicPage.gallery_urls.length); }} style={{ position: "absolute", right: 14, border: 0, borderRadius: 999, width: 46, height: 46, background: "rgba(255,255,255,.14)", color: "white", fontSize: 26, cursor: "pointer" }}>›</button>}
         </div>}
         <div style={{ padding: "clamp(1rem,3vw,2rem)" }}>
-          <span style={{ color: "#38D6A0", fontWeight: 800, fontSize: ".74rem", letterSpacing: ".12em" }}>PERFIL PROFISSIONAL</span>
+          <span style={{ color: "#38D6A0", fontWeight: 800, fontSize: ".74rem", letterSpacing: ".12em" }}>{tr("PERFIL PROFISSIONAL")}</span>
           <h1 style={{ fontSize: "clamp(1.8rem,4vw,2.55rem)", lineHeight: 1.12, letterSpacing: "-.035em", margin: ".35rem 0" }}>{publicPage.business_name}</h1>
           <p style={{ color: "#B5C3D8", lineHeight: 1.7, whiteSpace: "pre-wrap" }}>{publicPage.description || "Apresentação profissional."}</p>
           <p style={{ color: "#93C5FD", marginBottom: 14 }}>📍 {publicPage.municipality}{publicPage.island ? ", " + publicPage.island : ""}</p>
-          {publicPage.whatsapp && <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, flexWrap: "wrap", padding: 14, margin: "1rem 0", border: "1px solid rgba(34,197,94,.28)", borderRadius: 14, background: "rgba(22,163,74,.08)" }}><div><strong style={{ display: "block" }}>Fale diretamente com a empresa</strong><span style={{ color: "#B5C3D8", fontSize: ".86rem" }}>Peça informações sobre serviços e disponibilidade.</span></div><a href={"https://wa.me/" + publicPage.whatsapp + "?text=" + encodeURIComponent("Olá! Encontrei a sua página profissional no CaboVerde Conecta.")} target="_blank" rel="noreferrer" style={{ display: "inline-flex", background: "#16A34A", color: "white", borderRadius: 10, padding: ".8rem 1rem", textDecoration: "none", fontWeight: 800, whiteSpace: "nowrap" }}>Contactar pelo WhatsApp ↗</a></div>}
-          {publicPage.services.length > 0 && <div style={{ margin: "1.25rem 0 .25rem" }}><h2 style={{ fontSize: "1.15rem", margin: "0 0 .75rem" }}>Serviços oferecidos</h2><div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{publicPage.services.map((service) => <span key={service} style={{ border: "1px solid rgba(96,165,250,.3)", borderRadius: 99, padding: ".45rem .75rem", color: "#BFDBFE", fontSize: ".86rem", background: "rgba(37,99,235,.08)" }}>{service}</span>)}</div></div>}
+          {publicPage.whatsapp && <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, flexWrap: "wrap", padding: 14, margin: "1rem 0", border: "1px solid rgba(34,197,94,.28)", borderRadius: 14, background: "rgba(22,163,74,.08)" }}><div><strong style={{ display: "block" }}>{tr("Fale diretamente com a empresa")}</strong><span style={{ color: "#B5C3D8", fontSize: ".86rem" }}>{tr("Peça informações sobre serviços e disponibilidade.")}</span></div><a href={"https://wa.me/" + publicPage.whatsapp + "?text=" + encodeURIComponent("Olá! Encontrei a sua página profissional no CaboVerde Conecta.")} target="_blank" rel="noreferrer" style={{ display: "inline-flex", background: "#16A34A", color: "white", borderRadius: 10, padding: ".8rem 1rem", textDecoration: "none", fontWeight: 800, whiteSpace: "nowrap" }}>{tr("Contactar pelo WhatsApp ↗")}</a></div>}
+          {publicPage.services.length > 0 && <div style={{ margin: "1.25rem 0 .25rem" }}><h2 style={{ fontSize: "1.15rem", margin: "0 0 .75rem" }}>{tr("Serviços oferecidos")}</h2><div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{publicPage.services.map((service) => <span key={service} style={{ border: "1px solid rgba(96,165,250,.3)", borderRadius: 99, padding: ".45rem .75rem", color: "#BFDBFE", fontSize: ".86rem", background: "rgba(37,99,235,.08)" }}>{service}</span>)}</div></div>}
         </div>
       </section>
       
       <section style={{ marginTop: "1.75rem" }}>
         <div style={{ display: "flex", alignItems: "end", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 14 }}>
-          <div><span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".12em" }}>MONTRA DA EMPRESA</span><h2 style={{ margin: ".25rem 0 0", fontSize: "clamp(1.35rem,3vw,1.8rem)" }}>Anúncios e oportunidades</h2></div>
+          <div><span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".12em" }}>{tr("MONTRA DA EMPRESA")}</span><h2 style={{ margin: ".25rem 0 0", fontSize: "clamp(1.35rem,3vw,1.8rem)" }}>{tr("Anúncios e oportunidades")}</h2></div>
           <span style={{ color: "#94A3B8", fontSize: ".86rem" }}>{ads.length} anúncio(s) publicado(s)</span>
         </div>
-        {ads.length === 0 ? <div style={{ ...panelStyle, textAlign: "center", padding: 24 }}><p style={{ color: "#B5C3D8", margin: 0 }}>Esta empresa ainda não tem anúncios publicados.</p></div> : (() => {
+        {ads.length === 0 ? <div style={{ ...panelStyle, textAlign: "center", padding: 24 }}><p style={{ color: "#B5C3D8", margin: 0 }}>{tr("Esta empresa ainda não tem anúncios publicados.")}</p></div> : (() => {
           const mainAd = ads.find(ad => ad.id === publicPage.featured_listing_id) || ads[0];
           const otherAds = ads.filter(ad => ad.id !== mainAd.id);
           return <>
             <article style={{ ...panelStyle, padding: 0, overflow: "hidden", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,320px),1fr))", borderColor: "rgba(56,214,160,.38)" }}>
               {mainAd.image_url ? <img src={mainAd.image_url} alt={mainAd.title} loading="lazy" style={{ width: "100%", height: "100%", minHeight: 230, maxHeight: 360, objectFit: "cover" }} /> : <div style={{ minHeight: 230, background: "linear-gradient(135deg,#172554,#0F766E)", display: "grid", placeItems: "center", color: "#D1FAE5", fontSize: "3rem" }}>✦</div>}
               <div style={{ padding: "clamp(1rem,3vw,1.6rem)", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "flex-start", gap: 8 }}>
-                <span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".1em" }}>ANÚNCIO PRINCIPAL</span>
+                <span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".1em" }}>{tr("ANÚNCIO PRINCIPAL")}</span>
                 <span style={{ color: "#93C5FD", fontSize: ".82rem" }}>{mainAd.category}{mainAd.subcategory ? " · " + mainAd.subcategory : ""}</span>
                 <h3 style={{ margin: 0, fontSize: "clamp(1.25rem,3vw,1.7rem)" }}>{mainAd.title}</h3>
                 <p style={{ color: "#B5C3D8", margin: 0 }}>{mainAd.municipality}{mainAd.island ? ", " + mainAd.island : ""}</p>
                 <strong style={{ color: "#5EEAD4", fontSize: "1.1rem" }}>{mainAd.price}</strong>
-                <a href={"/anuncio/" + encodeURIComponent(mainAd.id)} style={{ display: "inline-flex", marginTop: 8, background: "#2563EB", color: "white", borderRadius: 9, padding: ".75rem 1rem", textDecoration: "none", fontWeight: 800 }}>Ver anúncio →</a>
+                <a href={"/anuncio/" + encodeURIComponent(mainAd.id)} style={{ display: "inline-flex", marginTop: 8, background: "#2563EB", color: "white", borderRadius: 9, padding: ".75rem 1rem", textDecoration: "none", fontWeight: 800 }}>{tr("Ver anúncio →")}</a>
               </div>
             </article>
-            {otherAds.length > 0 && <div style={{ marginTop: 22 }}><h3 style={{ margin: "0 0 12px", fontSize: "1.15rem" }}>Mais anúncios desta empresa</h3><div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(230px,1fr))", gap: 12 }}>{otherAds.map(ad => <article key={ad.id} style={{ ...panelStyle, padding: 0, overflow: "hidden" }}>{ad.image_url && <img src={ad.image_url} alt={ad.title} loading="lazy" style={{ width: "100%", height: 155, objectFit: "cover" }} />}<div style={{ padding: 14 }}><span style={{ color: "#93C5FD", fontSize: ".78rem" }}>{ad.category}{ad.subcategory ? " · " + ad.subcategory : ""}</span><h3 style={{ margin: ".4rem 0" }}>{ad.title}</h3><p style={{ color: "#B5C3D8", fontSize: ".84rem" }}>{ad.municipality}{ad.island ? ", " + ad.island : ""}</p><strong style={{ color: "#5EEAD4" }}>{ad.price}</strong><p style={{ marginBottom: 0 }}><a href={"/anuncio/" + encodeURIComponent(ad.id)} style={{ color: "#93C5FD", fontWeight: 700 }}>Ver anúncio →</a></p></div></article>)}</div></div>}
+            {otherAds.length > 0 && <div style={{ marginTop: 22 }}><h3 style={{ margin: "0 0 12px", fontSize: "1.15rem" }}>{tr("Mais anúncios desta empresa")}</h3><div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(230px,1fr))", gap: 12 }}>{otherAds.map(ad => <article key={ad.id} style={{ ...panelStyle, padding: 0, overflow: "hidden" }}>{ad.image_url && <img src={ad.image_url} alt={ad.title} loading="lazy" style={{ width: "100%", height: 155, objectFit: "cover" }} />}<div style={{ padding: 14 }}><span style={{ color: "#93C5FD", fontSize: ".78rem" }}>{ad.category}{ad.subcategory ? " · " + ad.subcategory : ""}</span><h3 style={{ margin: ".4rem 0" }}>{ad.title}</h3><p style={{ color: "#B5C3D8", fontSize: ".84rem" }}>{ad.municipality}{ad.island ? ", " + ad.island : ""}</p><strong style={{ color: "#5EEAD4" }}>{ad.price}</strong><p style={{ marginBottom: 0 }}><a href={"/anuncio/" + encodeURIComponent(ad.id)} style={{ color: "#93C5FD", fontWeight: 700 }}>{tr("Ver anúncio →")}</a></p></div></article>)}</div></div>}
           </>;
         })()}
       </section>
     </main>;
   }
 
-  if (!user) return <section style={{ ...panelStyle, textAlign: "center" }}><h2>Entre na sua conta</h2><p style={{ color: "#B5C3D8" }}>Crie uma conta ou entre para construir a sua página profissional.</p><button type="button" onClick={onAuthClick} style={{ fontFamily: "inherit", background: "#2563EB", color: "white", border: 0, borderRadius: 9, padding: ".75rem 1rem", fontWeight: 800 }}>Minha Conta</button></section>;
-  if (loading) return <section style={panelStyle}>A carregar a sua página profissional…</section>;
+  if (!user) return <section style={{ ...panelStyle, textAlign: "center" }}><h2>{tr("Entre na sua conta")}</h2><p style={{ color: "#B5C3D8" }}>{tr("Crie uma conta ou entre para construir a sua página profissional.")}</p><button type="button" onClick={onAuthClick} style={{ fontFamily: "inherit", background: "#2563EB", color: "white", border: 0, borderRadius: 9, padding: ".75rem 1rem", fontWeight: 800 }}>{tr("Minha Conta")}</button></section>;
+  if (loading) return <section style={panelStyle}>{tr("A carregar a sua página profissional…")}</section>;
 
   return <div style={{ display: "grid", gap: "1.2rem", fontFamily: "inherit" }}>
     <section style={panelStyle}>
-      <span style={{ color: "#38D6A0", fontSize: ".75rem", fontWeight: 850, letterSpacing: ".13em" }}>PRESENÇA DIGITAL</span>
-      <h1 style={{ margin: ".35rem 0", fontSize: "clamp(1.5rem,3vw,2rem)" }}>A sua página profissional</h1>
-      <p style={{ color: "#B5C3D8", lineHeight: 1.6, marginTop: 0 }}>Apresente a sua empresa ou atividade, mostre os seus trabalhos e reúna os seus anúncios num endereço fácil de partilhar.</p>
+      <span style={{ color: "#38D6A0", fontSize: ".75rem", fontWeight: 850, letterSpacing: ".13em" }}>{tr("PRESENÇA DIGITAL")}</span>
+      <h1 style={{ margin: ".35rem 0", fontSize: "clamp(1.5rem,3vw,2rem)" }}>{tr("A sua página profissional")}</h1>
+      <p style={{ color: "#B5C3D8", lineHeight: 1.6, marginTop: 0 }}>{tr("Apresente a sua empresa ou atividade, mostre os seus trabalhos e reúna os seus anúncios num endereço fácil de partilhar.")}</p>
       {ownPage?.status === "suspended" && <div role="alert" style={{ padding: 12, border: "1px solid #F59E0B", borderRadius: 10, color: "#FDE68A" }}>Esta página foi suspensa pela administração. Pode consultar os dados, mas não pode alterá-los enquanto estiver suspensa.</div>}
       {message && <p role="status" style={{ color: message.includes("sucesso") || message.includes("guardada") ? "#86EFAC" : "#FDE68A" }}>{message}</p>}
       <form onSubmit={saveProfile} style={{ display: "grid", gap: 12, marginTop: 14 }}>
-        <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>Nome da empresa ou profissional<input required maxLength={120} value={businessName} onChange={e => updateBusinessName(e.target.value)} style={fieldStyle} placeholder="Ex.: Oficina Santiago Auto" /></label>
-        <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>Endereço da página<input required maxLength={70} value={slug} onChange={e => { setSlugTouched(true); setSlug(makeSlug(e.target.value)); }} style={fieldStyle} placeholder="oficina-santiago-auto" /><small style={{ color: "#94A3B8" }}>www.caboverdeconecta.com/profissional/{makeSlug(slug) || "nome-da-empresa"}</small></label>
-        <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>Apresentação<textarea maxLength={1800} rows={5} value={description} onChange={e => setDescription(e.target.value)} style={fieldStyle} placeholder="Conte aos visitantes o que faz, a sua experiência e o que distingue o seu trabalho." /></label>
+        <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>{tr("Nome da empresa ou profissional")}<input required maxLength={120} value={businessName} onChange={e => updateBusinessName(e.target.value)} style={fieldStyle} placeholder="Ex.: Oficina Santiago Auto" /></label>
+        <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>{tr("Endereço da página")}<input required maxLength={70} value={slug} onChange={e => { setSlugTouched(true); setSlug(makeSlug(e.target.value)); }} style={fieldStyle} placeholder="oficina-santiago-auto" /><small style={{ color: "#94A3B8" }}>www.caboverdeconecta.com/profissional/{makeSlug(slug) || "nome-da-empresa"}</small></label>
+        <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>{tr("Apresentação")}<textarea maxLength={1800} rows={5} value={description} onChange={e => setDescription(e.target.value)} style={fieldStyle} placeholder="Conte aos visitantes o que faz, a sua experiência e o que distingue o seu trabalho." /></label>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 10 }}>
-          <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>Ilha<select value={island} onChange={e => { setIsland(e.target.value); setMunicipality(islands[e.target.value]?.[0] || ""); }} style={fieldStyle}>{Object.keys(islands).map(name => <option key={name}>{name}</option>)}</select></label>
-          <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>Concelho<select value={municipality} onChange={e => setMunicipality(e.target.value)} style={fieldStyle}>{(islands[island] || []).map(name => <option key={name}>{name}</option>)}</select></label>
+          <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>{tr("Ilha")}<select value={island} onChange={e => { setIsland(e.target.value); setMunicipality(islands[e.target.value]?.[0] || ""); }} style={fieldStyle}>{Object.keys(islands).map(name => <option key={name}>{name}</option>)}</select></label>
+          <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>{tr("Concelho")}<select value={municipality} onChange={e => setMunicipality(e.target.value)} style={fieldStyle}>{(islands[island] || []).map(name => <option key={name}>{name}</option>)}</select></label>
         </div>
-        <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>WhatsApp (com indicativo)<input value={whatsapp} onChange={e => setWhatsapp(e.target.value)} style={fieldStyle} placeholder="238 991 23 45" inputMode="tel" /></label>
-        <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>Serviços oferecidos (separados por vírgulas)<input value={servicesText} onChange={e => setServicesText(e.target.value)} style={fieldStyle} placeholder="Eletricidade, manutenção, instalações" /><small style={{ color: "#94A3B8" }}>Até 15 serviços.</small></label>
-        <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>Anúncio principal da página
-          <select value={featuredListingId} onChange={e => setFeaturedListingId(e.target.value)} disabled={busy || ownPage?.status === "suspended"} style={fieldStyle}>
-            <option value="">Escolher automaticamente o anúncio mais recente</option>
+        <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>{tr("WhatsApp (com indicativo)")}<input value={whatsapp} onChange={e => setWhatsapp(e.target.value)} style={fieldStyle} placeholder="238 991 23 45" inputMode="tel" /></label>
+        <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>{tr("Serviços oferecidos (separados por vírgulas)")}<input value={servicesText} onChange={e => setServicesText(e.target.value)} style={fieldStyle} placeholder="Eletricidade, manutenção, instalações" /><small style={{ color: "#94A3B8" }}>Até 15 serviços.</small></label>
+        <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>{tr("Anúncio principal da página")}<select value={featuredListingId} onChange={e => setFeaturedListingId(e.target.value)} disabled={busy || ownPage?.status === "suspended"} style={fieldStyle}>
+            <option value="">{tr("Escolher automaticamente o anúncio mais recente")}</option>
             {ownListings.map(ad => <option key={ad.id} value={ad.id}>{ad.title}</option>)}
           </select>
           <small style={{ color: "#94A3B8" }}>Só aparecem anúncios publicados na sua própria conta. Os restantes continuam visíveis na página.</small>
@@ -399,35 +578,35 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
           <p style={{ color: "#94A3B8", fontSize: ".82rem", margin: 0 }}>JPG, PNG, WEBP ou AVIF · até 5 MB por fotografia.</p>
           <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple disabled={busy || ownPage?.status === "suspended" || (ownPage?.gallery_urls.length || 0) >= 12} onChange={e => { const chosen = Array.from(e.target.files || []); e.target.value = ""; if (chosen.some(file => !["image/jpeg","image/png","image/webp","image/avif"].includes(file.type) || file.size > 5*1024*1024)) { setMessage("Use apenas imagens JPG, PNG, WEBP ou AVIF até 5 MB cada."); return; } if (chosen.length + (ownPage?.gallery_urls.length || 0) > 12) { setMessage("A galeria permite no máximo 12 fotografias."); return; } setFiles(chosen); }} style={{ color: "#D7E6F4" }} />
           {files.length > 0 && <span style={{ color: "#93C5FD", fontSize: ".82rem" }}>{files.length} fotografia(s) selecionada(s), aguardam gravação.</span>}
-          {(ownPage?.gallery_urls || []).length > 0 && <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(115px,1fr))", gap: 8 }}>{ownPage!.gallery_urls.map((url,index) => <div key={url} style={{ position: "relative" }}><img src={url} alt={"Fotografia profissional " + (index+1)} style={{ width: "100%", aspectRatio: "1", objectFit: "cover", borderRadius: 9 }} /><button type="button" disabled={busy || ownPage?.status === "suspended"} onClick={() => void removePhoto(url)} style={{ fontFamily: "inherit", width: "100%", marginTop: 4, background: "#7F1D1D", color: "white", border: 0, borderRadius: 7, padding: ".4rem", cursor: "pointer" }}>Remover</button></div>)}</div>}
+          {(ownPage?.gallery_urls || []).length > 0 && <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(115px,1fr))", gap: 8 }}>{ownPage!.gallery_urls.map((url,index) => <div key={url} style={{ position: "relative" }}><img src={url} alt={"Fotografia profissional " + (index+1)} style={{ width: "100%", aspectRatio: "1", objectFit: "cover", borderRadius: 9 }} /><button type="button" disabled={busy || ownPage?.status === "suspended"} onClick={() => void removePhoto(url)} style={{ fontFamily: "inherit", width: "100%", marginTop: 4, background: "#7F1D1D", color: "white", border: 0, borderRadius: 7, padding: ".4rem", cursor: "pointer" }}>{tr("Remover")}</button></div>)}</div>}
         </div>
         <button type="submit" disabled={busy || ownPage?.status === "suspended"} style={{ fontFamily: "inherit", background: busy ? "#334155" : "#2563EB", color: "white", border: 0, borderRadius: 10, padding: ".9rem 1rem", fontWeight: 850, cursor: busy ? "wait" : "pointer" }}>{busy ? "A guardar…" : ownPage ? "Guardar alterações" : "Criar página profissional"}</button>
       </form>
 
       <section aria-label="Pré-visualização da página profissional" style={{ marginTop: 22, border: "1px solid rgba(56,214,160,.42)", borderRadius: 16, overflow: "hidden", background: "#0B1424" }}>
         <div style={{ padding: "1rem 1.1rem", borderBottom: "1px solid rgba(148,163,184,.18)", background: "linear-gradient(110deg,rgba(16,185,129,.12),rgba(37,99,235,.10))" }}>
-          <span style={{ color: "#5EEAD4", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".12em" }}>VISTA DO VISITANTE</span>
-          <h2 style={{ margin: ".25rem 0 0", fontSize: "1.2rem" }}>Assim será apresentada a sua empresa</h2>
-          <p style={{ color: "#B5C3D8", margin: ".35rem 0 0", fontSize: ".86rem" }}>Esta área mostra a apresentação e os serviços que os visitantes verão na sua página pública.</p>
+          <span style={{ color: "#5EEAD4", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".12em" }}>{tr("VISTA DO VISITANTE")}</span>
+          <h2 style={{ margin: ".25rem 0 0", fontSize: "1.2rem" }}>{tr("Assim será apresentada a sua empresa")}</h2>
+          <p style={{ color: "#B5C3D8", margin: ".35rem 0 0", fontSize: ".86rem" }}>{tr("Esta área mostra a apresentação e os serviços que os visitantes verão na sua página pública.")}</p>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,260px),1fr))", gap: 0 }}>
           <div style={{ minHeight: 190, background: "#111D31", display: "grid", placeItems: "center", overflow: "hidden" }}>
-            {ownPage?.gallery_urls?.[0] ? <img src={ownPage.gallery_urls[0]} alt="Fotografia principal da página profissional" style={{ width: "100%", height: "100%", minHeight: 190, maxHeight: 300, objectFit: "cover" }} /> : <div style={{ padding: 24, textAlign: "center", color: "#94A3B8" }}><div style={{ fontSize: "2.2rem", marginBottom: 8 }}>▧</div><strong style={{ color: "#D7E6F4", display: "block" }}>A sua fotografia principal</strong><span style={{ fontSize: ".82rem" }}>Adicione fotografias na galeria para valorizar o seu trabalho.</span></div>}
+            {ownPage?.gallery_urls?.[0] ? <img src={ownPage.gallery_urls[0]} alt="Fotografia principal da página profissional" style={{ width: "100%", height: "100%", minHeight: 190, maxHeight: 300, objectFit: "cover" }} /> : <div style={{ padding: 24, textAlign: "center", color: "#94A3B8" }}><div style={{ fontSize: "2.2rem", marginBottom: 8 }}>▧</div><strong style={{ color: "#D7E6F4", display: "block" }}>{tr("A sua fotografia principal")}</strong><span style={{ fontSize: ".82rem" }}>{tr("Adicione fotografias na galeria para valorizar o seu trabalho.")}</span></div>}
           </div>
           <div style={{ padding: "1.1rem", minWidth: 0 }}>
-            <span style={{ color: "#5EEAD4", fontSize: ".7rem", fontWeight: 850, letterSpacing: ".12em" }}>PERFIL PROFISSIONAL</span>
+            <span style={{ color: "#5EEAD4", fontSize: ".7rem", fontWeight: 850, letterSpacing: ".12em" }}>{tr("PERFIL PROFISSIONAL")}</span>
             <h3 style={{ margin: ".35rem 0", fontSize: "1.35rem", overflowWrap: "anywhere" }}>{businessName.trim() || "Nome da empresa ou profissional"}</h3>
             <p style={{ color: "#93C5FD", fontSize: ".82rem", margin: "0 0 .75rem" }}>📍 {municipality || "Concelho"}{island ? ", " + island : ""}</p>
             <p style={{ color: description.trim() ? "#D7E6F4" : "#94A3B8", lineHeight: 1.65, whiteSpace: "pre-wrap", overflowWrap: "anywhere", margin: 0 }}>{description.trim() || "A sua apresentação aparecerá aqui. Descreva a sua experiência, os serviços que presta e o que distingue o seu trabalho."}</p>
             {servicesText.split(",").map(item => item.trim()).filter(Boolean).length > 0 && <div style={{ display: "flex", flexWrap: "wrap", gap: 7, marginTop: 14 }}>{servicesText.split(",").map(item => item.trim()).filter(Boolean).slice(0,15).map(service => <span key={service} style={{ border: "1px solid rgba(96,165,250,.32)", background: "rgba(37,99,235,.10)", color: "#BFDBFE", padding: ".35rem .6rem", borderRadius: 99, fontSize: ".78rem" }}>{service}</span>)}</div>}
-            {whatsapp.trim() && <div style={{ marginTop: 14, color: "#86EFAC", fontSize: ".82rem", fontWeight: 750 }}>WhatsApp de contacto configurado</div>}
+            {whatsapp.trim() && <div style={{ marginTop: 14, color: "#86EFAC", fontSize: ".82rem", fontWeight: 750 }}>{tr("WhatsApp de contacto configurado")}</div>}
           </div>
         </div>
         <div style={{ padding: ".75rem 1rem", borderTop: "1px solid rgba(148,163,184,.16)", color: "#94A3B8", fontSize: ".78rem" }}>
           {ownPage ? "Pré-visualização baseada nos dados atuais e na última galeria guardada. Guarde as alterações para atualizar a página pública." : "Pré-visualização em tempo real. A página pública será criada quando selecionar «Criar página profissional»."}
         </div>
       </section>
-      {ownPage && ownPage.status === "active" && <a href={pageUrl} target="_blank" rel="noreferrer" style={{ display: "inline-block", marginTop: 14, color: "#93C5FD", fontWeight: 750 }}>Abrir e partilhar a minha página ↗</a>}
+      {ownPage && ownPage.status === "active" && <a href={pageUrl} target="_blank" rel="noreferrer" style={{ display: "inline-block", marginTop: 14, color: "#93C5FD", fontWeight: 750 }}>{tr("Abrir e partilhar a minha página ↗")}</a>}
     </section>
 
     {isAdmin && <section style={panelStyle}>
