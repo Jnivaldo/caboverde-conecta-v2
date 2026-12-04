@@ -1729,7 +1729,7 @@ export default function App() {
                 <div style={{ position: "relative", zIndex: 1, animation: "conecta-success-pop .45s ease-out both" }}>
                   <div style={{ fontSize: "2.5rem", marginBottom: 5 }}>🎉</div>
                   <strong style={{ display: "block", color: "#F8FAFC", fontSize: "1.18rem", marginBottom: 7 }}>{t("Anúncio submetido com sucesso!")}</strong>
-                  <p style={{ margin: "0 auto 0.9rem", maxWidth: 520, color: "#D7E6F4", lineHeight: 1.55, fontSize: "0.92rem" }}>{paymentMethod === "free_launch" ? "{t("O anúncio fica visível imediatamente e recebe a indicação «Novo anúncio» durante 24 horas. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário.")}" : "{t("O anúncio será publicado depois da confirmação do pagamento e da validação dos quatro elementos essenciais.")}"}</p>
+                  <p style={{ margin: "0 auto 0.9rem", maxWidth: 520, color: "#D7E6F4", lineHeight: 1.55, fontSize: "0.92rem" }}>{paymentMethod === "free_launch" ? t("O anúncio fica visível imediatamente e recebe a indicação «Novo anúncio» durante 24 horas. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário.") : t("O anúncio será publicado depois da confirmação do pagamento e da validação dos quatro elementos essenciais.")}</p>
                   <button type="button" onClick={() => setSubmissionSuccess(false)} style={{ ...secondaryBtnStyle, borderColor: "rgba(56,214,160,0.55)" }}>{t("Continuar")}</button>
                 </div>
               </div>
@@ -1780,7 +1780,7 @@ export default function App() {
                     <option value="__custom_category__">{t("＋ Outra categoria — escrever")}</option>
                   </select>
                   <button type="button" onClick={() => { setUseCustomCategory((v) => !v); setUseCustomSubcategory(false); setCustomCategory(""); setCustomSubcategory(""); }} style={{ ...inputStyle, cursor: "pointer", color: "#BFDBFE", border: "1px dashed #60A5FA", background: "rgba(37,99,235,0.10)", textAlign: "left", fontWeight: 650 }}>
-                    {useCustomCategory ? "{t("− Usar uma categoria da lista")}" : "{t("+ Não encontrou a categoria? Adicionar outra")}"}
+                    {useCustomCategory ? t("− Usar uma categoria da lista") : t("+ Não encontrou a categoria? Adicionar outra")}
                   </button>
                   {useCustomCategory && (
                     <input type="text" maxLength={60} value={customCategory} onChange={(e) => setCustomCategory(e.target.value)} placeholder={t("Escreva a nova categoria (ex.: Instrumentos náuticos)")} style={inputStyle} />
@@ -1791,7 +1791,7 @@ export default function App() {
                         {getCategorySubcategories(pubCategory).map((sub) => <option key={sub} value={sub}>{sub}</option>)}
                       </select>
                       <button type="button" onClick={() => { setUseCustomSubcategory((v) => !v); setCustomSubcategory(""); }} style={{ ...inputStyle, cursor: "pointer", color: "#BFDBFE", border: "1px dashed #60A5FA", background: "rgba(37,99,235,0.10)", textAlign: "left", fontWeight: 650 }}>
-                        {useCustomSubcategory ? "{t("− Usar uma subcategoria da lista")}" : "{t("+ Não encontrou o produto ou serviço? Adicionar outro")}"}
+                        {useCustomSubcategory ? t("− Usar uma subcategoria da lista") : t("+ Não encontrou o produto ou serviço? Adicionar outro")}
                       </button>
                     </>
                   )}
