@@ -709,6 +709,10 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Fotografia seguinte": "Foto siguiente",
     "Abrir fotografia ": "Abrir foto ",
     "Fechar galeria": "Cerrar galería",
+    "Apresentação CaboVerde Conecta": "Presentación de CaboVerde Conecta",
+    "Progresso da campanha de lançamento": "Progreso de la campaña de lanzamiento",
+    "Anúncios em Destaque": "Anuncios destacados",
+    "Carrossel de anúncios Premium": "Carrusel de anuncios Premium",
   }
 };
 const shareLinkStyle: React.CSSProperties = { display: "flex", alignItems: "center", justifyContent: "center", minHeight: 46, padding: ".7rem .75rem", border: "1px solid rgba(181,195,216,.24)", borderRadius: 10, color: "#E6EEF8", background: "rgba(255,255,255,.055)", textDecoration: "none", textAlign: "center", fontSize: ".88rem", fontWeight: 750 };
