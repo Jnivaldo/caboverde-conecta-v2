@@ -130,10 +130,46 @@ const guideLibrary: Record<string, IslandGuide> = {
   }
 };
 
-export default function IslandGuideLibrary({ island }: { island: string }) {
+type GuideLanguage = "pt" | "en" | "fr" | "es";
+
+const guideUiTranslations: Record<Exclude<GuideLanguage, "pt">, Record<string, string>> = {
+  en: {
+    "Guia de": "Guide to", "em preparação": "coming soon",
+    "Estamos a reunir histórias, cultura, gastronomia, lugares, rotas e informação prática desta ilha. O conteúdo será acrescentado com atenção às referências locais.": "We are gathering the island’s stories, culture, cuisine, places, routes and practical information. More content will be added with care for local references.",
+    "Explore": "Explore", "por temas": "by topic",
+    "Escolha uma categoria para abrir histórias, sugestões e dicas de visita.": "Choose a category to explore stories, suggestions and visitor tips.",
+    "Categorias do guia de": "Guide categories for", "Dica:": "Tip:", "Para aprofundar:": "Learn more:",
+    "História e património": "History and heritage", "Cultura e tradições": "Culture and traditions",
+    "Gastronomia e sabores": "Food and local flavours", "Praias e natureza": "Beaches and nature",
+    "Lugares imperdíveis": "Must-see places", "Rotas e passeios": "Routes and excursions", "Guia prático": "Practical guide"
+  },
+  fr: {
+    "Guia de": "Guide de", "em preparação": "en préparation",
+    "Estamos a reunir histórias, cultura, gastronomia, lugares, rotas e informação prática desta ilha. O conteúdo será acrescentado com atenção às referências locais.": "Nous rassemblons les récits, la culture, la gastronomie, les lieux, les itinéraires et les informations pratiques de cette île. Le contenu sera enrichi en tenant compte des références locales.",
+    "Explore": "Explorez", "por temas": "par thème",
+    "Escolha uma categoria para abrir histórias, sugestões e dicas de visita.": "Choisissez une catégorie pour découvrir des récits, des suggestions et des conseils de visite.",
+    "Categorias do guia de": "Catégories du guide de", "Dica:": "Conseil :", "Para aprofundar:": "Pour aller plus loin :",
+    "História e património": "Histoire et patrimoine", "Cultura e tradições": "Culture et traditions",
+    "Gastronomia e sabores": "Gastronomie et saveurs", "Praias e natureza": "Plages et nature",
+    "Lugares imperdíveis": "Lieux incontournables", "Rotas e passeios": "Itinéraires et excursions", "Guia prático": "Guide pratique"
+  },
+  es: {
+    "Guia de": "Guía de", "em preparação": "en preparación",
+    "Estamos a reunir histórias, cultura, gastronomia, lugares, rotas e informação prática desta ilha. O conteúdo será acrescentado com atenção às referências locais.": "Estamos reuniendo historias, cultura, gastronomía, lugares, rutas e información práctica de esta isla. Añadiremos contenido teniendo en cuenta las referencias locales.",
+    "Explore": "Explora", "por temas": "por temas",
+    "Escolha uma categoria para abrir histórias, sugestões e dicas de visita.": "Elige una categoría para descubrir historias, sugerencias y consejos para la visita.",
+    "Categorias do guia de": "Categorías de la guía de", "Dica:": "Consejo:", "Para aprofundar:": "Para saber más:",
+    "História e património": "Historia y patrimonio", "Cultura e tradições": "Cultura y tradiciones",
+    "Gastronomia e sabores": "Gastronomía y sabores", "Praias e natureza": "Playas y naturaleza",
+    "Lugares imperdíveis": "Lugares imprescindibles", "Rotas e passeios": "Rutas y excursiones", "Guia prático": "Guía práctica"
+  }
+};
+
+export default function IslandGuideLibrary({ island, language = "pt" }: { island: string; language?: GuideLanguage }) {
   const guide = guideLibrary[island];
   const [activeCategory, setActiveCategory] = useState("historia");
-  if (!guide) return <section className="discover-guide-library"><h3>Guia de {island} em preparação</h3><p>Estamos a reunir histórias, cultura, gastronomia, lugares, rotas e informação prática desta ilha. O conteúdo será acrescentado com atenção às referências locais.</p></section>;
+  const t = (value: string) => language === "pt" ? value : (guideUiTranslations[language]?.[value] ?? value);
+  if (!guide) return <section className="discover-guide-library"><h3>{t("Guia de")} {island} {t("em preparação")}</h3><p>{t("Estamos a reunir histórias, cultura, gastronomia, lugares, rotas e informação prática desta ilha. O conteúdo será acrescentado com atenção às referências locais.")}</p></section>;
   const category = guide.categories.find((item) => item.id === activeCategory) ?? guide.categories[0];
   return (
     <section className="discover-guide-library" aria-label={`Guia completo de ${island}`}>
@@ -153,15 +189,15 @@ export default function IslandGuideLibrary({ island }: { island: string }) {
         .discover-library-tip strong{color:#A7F3D0}.discover-library-sources{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem;color:#8294AC;font-size:.72rem}.discover-library-sources a{color:#9CC7F5;text-decoration:underline;text-underline-offset:3px}
         @media(max-width:760px){.discover-library-categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:.42rem}.discover-library-category{min-height:44px;padding:.5rem;font-size:.76rem}.discover-library-entries{grid-template-columns:1fr}.discover-library-content{padding:.75rem}.discover-library-entry{padding:.75rem}}
       `}</style>
-      <div className="discover-library-heading"><h3>Explore {island} por temas</h3><p>{guide.subtitle} Escolha uma categoria para abrir histórias, sugestões e dicas de visita.</p></div>
-      <nav className="discover-library-categories" aria-label={`Categorias do guia de ${island}`}>
-        {guide.categories.map((item) => <button key={item.id} type="button" className="discover-library-category" aria-pressed={activeCategory === item.id} onClick={() => setActiveCategory(item.id)}><span aria-hidden="true">{item.icon}</span><span>{item.label}</span></button>)}
+      <div className="discover-library-heading"><h3>{t("Explore")} {island} {t("por temas")}</h3><p>{guide.subtitle} {t("Escolha uma categoria para abrir histórias, sugestões e dicas de visita.")}</p></div>
+      <nav className="discover-library-categories" aria-label={`${t("Categorias do guia de")} ${island}`}>
+        {guide.categories.map((item) => <button key={item.id} type="button" className="discover-library-category" aria-pressed={activeCategory === item.id} onClick={() => setActiveCategory(item.id)}><span aria-hidden="true">{item.icon}</span><span>{t(item.label)}</span></button>)}
       </nav>
       <div className="discover-library-content" aria-live="polite">
-        <h4>{category.icon} {category.label}</h4><p className="discover-library-intro">{category.intro}</p>
-        <div className="discover-library-entries">{category.entries.map((entry) => <article className="discover-library-entry" key={entry.title}><h5>{entry.title}</h5><p>{entry.text}</p>{entry.tip && <div className="discover-library-tip"><strong>Dica:</strong> {entry.tip}</div>}</article>)}</div>
+        <h4>{category.icon} {t(category.label)}</h4><p className="discover-library-intro">{category.intro}</p>
+        <div className="discover-library-entries">{category.entries.map((entry) => <article className="discover-library-entry" key={entry.title}><h5>{entry.title}</h5><p>{entry.text}</p>{entry.tip && <div className="discover-library-tip"><strong>{t("Dica:")}</strong> {entry.tip}</div>}</article>)}</div>
       </div>
-      <div className="discover-library-sources"><span>Para aprofundar:</span>{guide.sources.map((source) => <a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.label}</a>)}</div>
+      <div className="discover-library-sources"><span>{t("Para aprofundar:")}</span>{guide.sources.map((source) => <a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.label}</a>)}</div>
     </section>
   );
 }
