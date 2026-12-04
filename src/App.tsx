@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./responsive.css";import type { User } from "@supabase/supabase-js";
 import { supabase } from "./lib/supabase";
 import TranslatedListingContent from "./components/TranslatedListingContent";
+import InfoCaboVerdePage from "./components/InfoCaboVerdePage";
 type SiteLanguage = "pt" | "en" | "fr" | "es";
 const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   pt: {},
@@ -2419,6 +2420,8 @@ export default function App() {
     if (auditError) console.error("Não foi possível gravar a auditoria da eliminação:", auditError.message);
   }
 
+  if (window.location.pathname.replace(/\\/+$/, "") === "/info") return <InfoCaboVerdePage />;
+
   if (window.location.pathname === "/encomendas-rotas") return <React.Suspense fallback={<div style={{padding:40}}>{t("A carregar…")}</div>}>{authLoading ? <div role="status" style={{padding:40,color:"#B5C3D8"}}>{t("A verificar a sua sessão…")}</div> : <ConectaEncomendasRotas language={language} user={authUser} isAdmin={canAdmin} onAuthClick={() => { window.history.pushState({}, "", "/"); setTab("account"); }} />}</React.Suspense>;
 
   if (window.location.pathname.replace(/\/+$/, "") === "/profissional") {
@@ -2497,6 +2500,7 @@ export default function App() {
                 { key: "publish", label: t("Publicar Anúncio") },
                 { key: "requests", label: t("Procuro & Ofereço") },
                 { key: "travel", label: t("Encomendas & Rotas") },
+                { key: "info", label: t("INFO") },
                 ...(canAdmin ? [{ key: "admin", label: t("Administração") }] : []),
               ].map((item) => {
                 const active = tab === item.key;
@@ -2507,7 +2511,9 @@ export default function App() {
                     className="main-nav-button"
                     aria-current={active ? "page" : undefined}
                     onClick={() => {
-                      if (item.key === "travel") {
+                      if (item.key === "info") {
+                        window.location.href = "/info";
+                      } else if (item.key === "travel") {
                         window.location.href = "/encomendas-rotas";
                       } else if (item.key === "myListings") {
                         setTab("account");
