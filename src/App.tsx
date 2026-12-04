@@ -312,6 +312,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Última atualização:": "Last updated:",
     "Fechar partilha": "Close sharing",
     "Fechar política de privacidade": "Close privacy policy",
+    "A carregar…": "Loading…",
   },
   fr: {
     "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Campagne de lancement : jusqu’à 50 annonces gratuites · Après la campagne : 1 500 CVE",
@@ -484,6 +485,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Última atualização:": "Dernière mise à jour :",
     "Fechar partilha": "Fermer le partage",
     "Fechar política de privacidade": "Fermer la politique de confidentialité",
+    "A carregar…": "Chargement…",
   },
   es: {
     "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Campaña de lanzamiento: hasta 50 anuncios gratis · Después de la campaña: 1.500 CVE",
@@ -654,6 +656,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Última atualização:": "Última actualización:",
     "Fechar partilha": "Cerrar uso compartido",
     "Fechar política de privacidade": "Cerrar la política de privacidad",
+    "A carregar…": "Cargando…",
   }
 };
 const shareLinkStyle: React.CSSProperties = { display: "flex", alignItems: "center", justifyContent: "center", minHeight: 46, padding: ".7rem .75rem", border: "1px solid rgba(181,195,216,.24)", borderRadius: 10, color: "#E6EEF8", background: "rgba(255,255,255,.055)", textDecoration: "none", textAlign: "center", fontSize: ".88rem", fontWeight: 750 };
@@ -1753,14 +1756,14 @@ export default function App() {
   if (window.location.pathname === "/encomendas-rotas") return <React.Suspense fallback={<div style={{padding:40}}>{t("A carregar…")}</div>}>{authLoading ? <div role="status" style={{padding:40,color:"#B5C3D8"}}>{t("A verificar a sua sessão…")}</div> : <ConectaEncomendasRotas language={language} user={authUser} isAdmin={canAdmin} onAuthClick={() => { window.history.pushState({}, "", "/"); setTab("account"); }} />}</React.Suspense>;
 
   if (window.location.pathname.replace(/\/+$/, "") === "/profissional") {
-    return <React.Suspense fallback={<div style={{ padding: 40, color: "#B5C3D8" }}>{t("A carregar autenticação segura…")}</div>}><ProfessionalPagesPanel language={language} user={authUser} isAdmin={canAdmin} onAuthClick={() => { window.history.pushState({}, "", "/"); setTab("account"); }} /></React.Suspense>;
+    return <React.Suspense fallback={<div style={{ padding: 40, color: "#B5C3D8" }}>{t("A carregar…")}</div>}><ProfessionalPagesPanel language={language} user={authUser} isAdmin={canAdmin} onAuthClick={() => { window.history.pushState({}, "", "/"); setTab("account"); }} /></React.Suspense>;
   }
 
   const professionalRouteMatch = window.location.pathname.match(/^\/profissional\/([^/]+)\/?$/);
   if (professionalRouteMatch) {
     let slug = professionalRouteMatch[1];
     try { slug = decodeURIComponent(slug); } catch { /* keep the path segment as-is */ }
-    return <React.Suspense fallback={<div style={{ padding: 40, color: "#B5C3D8" }}>{t("A carregar autenticação segura…")}</div>}><ProfessionalPagesPanel language={language} user={authUser} isAdmin={canAdmin} initialSlug={slug} onAuthClick={() => { window.location.href = "/"; setTab("account"); }} /></React.Suspense>;
+    return <React.Suspense fallback={<div style={{ padding: 40, color: "#B5C3D8" }}>{t("A carregar…")}</div>}><ProfessionalPagesPanel language={language} user={authUser} isAdmin={canAdmin} initialSlug={slug} onAuthClick={() => { window.location.href = "/"; setTab("account"); }} /></React.Suspense>;
   }
 
   const previewCategory = useCustomCategory ? customCategory.trim() : pubCategory;
