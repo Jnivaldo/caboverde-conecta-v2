@@ -825,9 +825,10 @@ type ListingGalleryProps = {
   images: { id: string; url: string }[];
   fallbackImage: string;
   onOpen: (src: string, images: { id: string; url: string }[], index: number) => void;
+  language?: SiteLanguage;
 };
 
-function ListingGallery({ title, images, fallbackImage, onOpen }: ListingGalleryProps) {
+function ListingGallery({ title, images, fallbackImage, onOpen, language = "pt" }: ListingGalleryProps) {
   const slides = images.length ? images : (fallbackImage ? [{ id: "cover", url: fallbackImage }] : []);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -844,7 +845,7 @@ function ListingGallery({ title, images, fallbackImage, onOpen }: ListingGallery
   }, [slides.length]);
 
   if (!slides.length) {
-    return <div style={{ ...imageFrameStyle, display: "grid", placeItems: "center", color: "#8FA2BD" }}>{t("Sem fotografia")}</div>;
+    return <div style={{ ...imageFrameStyle, display: "grid", placeItems: "center", color: "#8FA2BD" }}>{(language === "en" ? "No photo" : language === "fr" ? "Aucune photo" : language === "es" ? "Sin fotografía" : "Sem fotografia")}</div>;
   }
 
   const move = (direction: number) => {
@@ -2262,6 +2263,7 @@ export default function App() {
                             title={ad.title}
                             images={(mediaByListing[ad.id] || []).filter((media) => media.type === "image").sort((x, y) => x.sort - y.sort)}
                             fallbackImage={ad.image}
+                            language={language}
                             onOpen={(src, images, index) => setLightbox({ src, title: ad.title, images, index })}
                           />
                           <span className="premium-image-ribbon">✦ DESTAQUE PREMIUM</span>
@@ -2299,6 +2301,7 @@ export default function App() {
                     title={ad.title}
                     images={(mediaByListing[ad.id] || []).filter((media) => media.type === "image").sort((a, b) => a.sort - b.sort)}
                     fallbackImage={ad.image}
+                    language={language}
                     onOpen={(src, images, index) => setLightbox({ src, title: ad.title, images, index })}
                   />
                   <div className="listing-card-content" style={{ padding: "1.1rem", display: "flex", flexDirection: "column", gap: "0.65rem", flex: 1 }}>
@@ -3028,7 +3031,7 @@ export default function App() {
               <h2 style={{ margin: 0, fontSize: "clamp(1.35rem,3vw,2rem)", lineHeight: 1.35, color: "#F8FAFC" }}>{selectedListing.title}</h2>
               <div style={{ color: "#B5C3D8" }}>📍 {selectedListing.municipality}{selectedListing.island ? ", " + selectedListing.island : ""}</div>
               <div style={{ padding: "1rem", borderRadius: 14, background: "linear-gradient(135deg,rgba(56,214,160,.13),rgba(96,165,250,.1))", border: "1px solid rgba(56,214,160,.25)" }}><strong style={{ color: "#5EEAD4", fontSize: "1.5rem" }}>{selectedListing.price || t("Preço sob consulta")}</strong></div>
-              <ListingGallery title={selectedListing.title} images={(mediaByListing[selectedListing.id] || []).filter(m => m.type === "image").sort((a,b)=>a.sort-b.sort)} fallbackImage={selectedListing.image} onOpen={(src,images,index)=>setLightbox({src,title:selectedListing.title,images,index})}/>
+              <ListingGallery title={selectedListing.title} images={(mediaByListing[selectedListing.id] || []).filter(m => m.type === "image").sort((a,b)=>a.sort-b.sort)} fallbackImage={selectedListing.image} language={language} onOpen={(src,images,index)=>setLightbox({src,title:selectedListing.title,images,index})}/>
               <h3 style={{ margin: "0.25rem 0 0", color: "#E2E8F0" }} >{t("Descrição")}</h3><p style={{ whiteSpace: "pre-wrap", color: "#D7E6F4", lineHeight: 1.7, margin: 0 }}>{selectedListing.description}</p>
               {(mediaByListing[selectedListing.id] || []).filter(m=>m.type==="video").map(m=><video key={m.id} src={m.url} controls style={{ width: "100%", maxHeight: 400, borderRadius: 12, background: "#070B18" }}/>)}
               <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", padding: ".55rem .7rem", border: "1px solid rgba(96,165,250,.28)", borderRadius: 10, background: "rgba(30,64,175,.12)" }}>
