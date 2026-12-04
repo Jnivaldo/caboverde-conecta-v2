@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./responsive.css";import type { User } from "@supabase/supabase-js";
 import { supabase } from "./lib/supabase";
+import TranslatedListingContent from "./components/TranslatedListingContent";
 type SiteLanguage = "pt" | "en" | "fr" | "es";
 const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   pt: {},
@@ -3706,11 +3707,11 @@ export default function App() {
             <div style={{ padding: "1rem 1.2rem", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, borderBottom: "1px solid rgba(181,195,216,.14)" }}><span style={{ color: "#93C5FD", fontWeight: 750, fontSize: ".8rem" }} >{t("DETALHES DO ANÚNCIO")}</span><button type="button" onClick={closeListingDetails} style={secondaryBtnStyle}>Fechar ×</button></div>
             <div style={{ padding: "1.1rem", display: "grid", gap: "1rem" }}>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}><span style={{ ...badgeStyle("#1D4ED8"), fontSize: ".8rem" }}>{t(selectedListing.category)}</span>{selectedListing.subcategory && <span style={{ ...badgeStyle("#334155"), fontSize: ".8rem" }}>{t(selectedListing.subcategory)}</span>}{clockNow - new Date(selectedListing.createdAt).getTime() < 86_400_000 && clockNow >= new Date(selectedListing.createdAt).getTime() && <span style={{ ...badgeStyle("#FACC15"), color: "#172033", fontSize: ".8rem" }}>{t("Novo anúncio")}</span>}</div>
-              <h2 style={{ margin: 0, fontSize: "clamp(1.35rem,3vw,2rem)", lineHeight: 1.35, color: "#F8FAFC" }}>{selectedListing.title}</h2>
+              
               <div style={{ color: "#B5C3D8" }}>📍 {selectedListing.municipality}{selectedListing.island ? ", " + selectedListing.island : ""}</div>
               <div style={{ padding: "1rem", borderRadius: 14, background: "linear-gradient(135deg,rgba(56,214,160,.13),rgba(96,165,250,.1))", border: "1px solid rgba(56,214,160,.25)" }}><strong style={{ color: "#5EEAD4", fontSize: "1.5rem" }}>{selectedListing.price || t("Preço sob consulta")}</strong></div>
               <ListingGallery title={selectedListing.title} images={(mediaByListing[selectedListing.id] || []).filter(m => m.type === "image").sort((a,b)=>a.sort-b.sort)} fallbackImage={selectedListing.image} language={language} onOpen={(src,images,index)=>setLightbox({src,title:selectedListing.title,images,index})}/>
-              <h3 style={{ margin: "0.25rem 0 0", color: "#E2E8F0" }} >{t("Descrição")}</h3><p style={{ whiteSpace: "pre-wrap", color: "#D7E6F4", lineHeight: 1.7, margin: 0 }}>{selectedListing.description}</p>
+              <TranslatedListingContent listingId={selectedListing.id} title={selectedListing.title} description={selectedListing.description} language={language} />
               {(mediaByListing[selectedListing.id] || []).filter(m=>m.type==="video").map(m=><video key={m.id} src={m.url} controls style={{ width: "100%", maxHeight: 400, borderRadius: 12, background: "#070B18" }}/>)}
               <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", padding: ".55rem .7rem", border: "1px solid rgba(96,165,250,.28)", borderRadius: 10, background: "rgba(30,64,175,.12)" }}>
                 <span style={{ color: "#BFDBFE", fontSize: ".82rem", fontWeight: 650 }} >{t("Link direto deste anúncio:")}</span>
