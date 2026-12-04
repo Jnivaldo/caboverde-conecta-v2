@@ -263,8 +263,8 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".6rem", flexWrap: "wrap", marginBottom: ".65rem" }}>
             <div style={{ display: "flex", alignItems: "center", gap: ".6rem", flexWrap: "wrap" }}>
               <strong style={{ color: "#F8FAFC", fontSize: ".9rem" }}>{t("Vagas e pedidos publicados em Procuro & Ofereço")}</strong>
-              <span className="opportunity-alert-badge" role="status" aria-label="Alerta: existem oportunidades ativas">
-                <span className="opportunity-alert-dot" aria-hidden="true" /> ALERTA
+              <span className="opportunity-alert-badge" role="status" aria-label={t("Alerta: existem oportunidades ativas")}>
+                <span className="opportunity-alert-dot" aria-hidden="true" /> {t("ALERTA")}
               </span>
             </div>
             <span style={{ color: "#6EE7B7", fontSize: ".72rem", fontWeight: 800 }}>{procurementOpportunities.length} {t(procurementOpportunities.length === 1 ? "oportunidade ativa" : "oportunidades ativas")}</span>
