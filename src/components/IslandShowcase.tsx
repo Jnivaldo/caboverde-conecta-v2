@@ -577,7 +577,6 @@ export default function IslandShowcase({
         "Sugerencia para la visita: camine por la playa y el centro, conozca el muelle respetando el trabajo de los pescadores y reserve tiempo para explorar otros lugares de la isla."
       ]
     }
-  };
     "Mindelo — música e cultura à beira-mar": {
       en: [
         "Mindelo, on the island of São Vicente, is recognised as one of Cabo Verde's major cultural centres. The city grew around Porto Grande, a natural bay that played an important role in Atlantic shipping routes and helped shape a cosmopolitan, musical society.",
@@ -737,7 +736,8 @@ export default function IslandShowcase({
         "Fajã d'Água es uno de los lugares costeros más conocidos, con un paisaje rocoso y una piscina natural. Para visitar Brava conviene disponer de tiempo y comprobar las condiciones del transporte marítimo, que pueden variar.",
         "Sugerencia para la visita: pasee por Nova Sintra, conozca el legado de Eugénio Tavares y reserve tiempo para descubrir los caminos y miradores de la isla."
       ]
-    },
+    }
+  };
   const islandCounts = (island: string) => published.filter((listing) => listing.island === island).length;
   const municipalityCounts = (island: string, municipality: string) =>
     published.filter((listing) => listing.island === island && listing.municipality === municipality).length;
