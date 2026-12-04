@@ -89,6 +89,8 @@ const UI_TRANSLATIONS: Record<Exclude<SiteLanguage,"pt">, Record<string,string>>
     "Pré-visualização baseada nos dados atuais e na última galeria guardada. Guarde as alterações para atualizar a página pública.": "Preview based on current details and the last saved gallery. Save your changes to update the public page.",
     "Pré-visualização em tempo real. A página pública será criada quando selecionar «Criar página profissional».": "Live preview. Your public page will be created when you select “Create professional page”.",
     "Abrir e partilhar a minha página ↗": "Open and share my page ↗",
+    "Só aparecem anúncios publicados na sua própria conta. Os restantes continuam visíveis na página.": "Only listings published by your own account appear here. Other listings remain visible on the page.",
+    "Página profissional indisponível": "Professional page unavailable",
     "Fotografia de ": "Photo of ",
     "Anúncios publicados": "Published listings",
     "A carregar página profissional…": "Loading professional page…",
@@ -190,6 +192,8 @@ const UI_TRANSLATIONS: Record<Exclude<SiteLanguage,"pt">, Record<string,string>>
     "Pré-visualização baseada nos dados atuais e na última galeria guardada. Guarde as alterações para atualizar a página pública.": "Aperçu basé sur les données actuelles et la dernière galerie enregistrée. Enregistrez les modifications pour mettre à jour la page publique.",
     "Pré-visualização em tempo real. A página pública será criada quando selecionar «Criar página profissional».": "Aperçu en temps réel. Votre page publique sera créée lorsque vous sélectionnerez « Créer une page professionnelle ».",
     "Abrir e partilhar a minha página ↗": "Ouvrir et partager ma page ↗",
+    "Só aparecem anúncios publicados na sua própria conta. Os restantes continuam visíveis na página.": "Seules les annonces publiées depuis votre propre compte apparaissent ici. Les autres annonces restent visibles sur la page.",
+    "Página profissional indisponível": "Page professionnelle indisponible",
     "Fotografia de ": "Photo de ",
     "Anúncios publicados": "Annonces publiées",
     "A carregar página profissional…": "Chargement de la page professionnelle…",
@@ -291,6 +295,8 @@ const UI_TRANSLATIONS: Record<Exclude<SiteLanguage,"pt">, Record<string,string>>
     "Pré-visualização baseada nos dados atuais e na última galeria guardada. Guarde as alterações para atualizar a página pública.": "Vista previa basada en los datos actuales y la última galería guardada. Guarde los cambios para actualizar la página pública.",
     "Pré-visualização em tempo real. A página pública será criada quando selecionar «Criar página profissional».": "Vista previa en tiempo real. La página pública se creará cuando seleccione «Crear página profesional».",
     "Abrir e partilhar a minha página ↗": "Abrir y compartir mi página ↗",
+    "Só aparecem anúncios publicados na sua própria conta. Os restantes continuam visíveis na página.": "Aquí solo aparecen los anuncios publicados desde su propia cuenta. Los demás anuncios siguen visibles en la página.",
+    "Página profissional indisponível": "Página profesional no disponible",
     "Fotografia de ": "Foto de ",
     "Anúncios publicados": "Anuncios publicados",
     "A carregar página profissional…": "Cargando página profesional…",
@@ -612,7 +618,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
 
   if (publicMode) {
     if (loading) return <div style={{ ...panelStyle, margin: "2rem auto", maxWidth: 900 }}>{tr("A carregar página profissional…")}</div>;
-    if (!publicPage) return <main style={{ ...panelStyle, margin: "2rem auto", maxWidth: 900 }}><h1>Página profissional indisponível</h1><p style={{ color: "#B5C3D8" }}>{tr("O endereço pode estar incorreto ou a página foi retirada da plataforma.")}</p><a href="/" style={{ color: "#93C5FD" }}>{tr("Voltar ao CaboVerde Conecta")}</a></main>;
+    if (!publicPage) return <main style={{ ...panelStyle, margin: "2rem auto", maxWidth: 900 }}><h1>{tr("Página profissional indisponível")}</h1><p style={{ color: "#B5C3D8" }}>{tr("O endereço pode estar incorreto ou a página foi retirada da plataforma.")}</p><a href="/" style={{ color: "#93C5FD" }}>{tr("Voltar ao CaboVerde Conecta")}</a></main>;
     return <main style={{ maxWidth: 1100, margin: "2rem auto", padding: "0 1rem 3rem", color: "#F8FAFC", fontFamily: "'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
         <a href="/" style={{ color: "#93C5FD", textDecoration: "none", fontWeight: 700 }}>← CaboVerde Conecta</a>
@@ -700,7 +706,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
             <option value="">{tr("Escolher automaticamente o anúncio mais recente")}</option>
             {ownListings.map(ad => <option key={ad.id} value={ad.id}>{ad.title}</option>)}
           </select>
-          <small style={{ color: "#94A3B8" }}>Só aparecem anúncios publicados na sua própria conta. Os restantes continuam visíveis na página.</small>
+          <small style={{ color: "#94A3B8" }}>{tr("Só aparecem anúncios publicados na sua própria conta. Os restantes continuam visíveis na página.")}</small>
         </label>
         <div style={{ display: "grid", gap: 8, border: "1px solid rgba(148,163,184,.22)", borderRadius: 12, padding: 12 }}>
           <strong>{tr("Galeria profissional · ")}{ownPage?.gallery_urls.length || 0}/12{tr(" fotografias")}</strong>
