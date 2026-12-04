@@ -530,6 +530,10 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Fotografia anterior": "Photo précédente",
     "Fotografia seguinte": "Photo suivante",
     "Abrir fotografia ": "Ouvrir la photo ",
+    "Apresentação CaboVerde Conecta": "Présentation de CaboVerde Conecta",
+    "Progresso da campanha de lançamento": "Progression de la campagne de lancement",
+    "Anúncios em Destaque": "Annonces à la une",
+    "Carrossel de anúncios Premium": "Carrousel des annonces Premium",
   },
   es: {
     "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Campaña de lanzamiento: hasta 50 anuncios gratis · Después de la campaña: 1.500 CVE",
