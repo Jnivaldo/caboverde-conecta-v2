@@ -88,7 +88,39 @@ const UI_TRANSLATIONS: Record<Exclude<SiteLanguage,"pt">, Record<string,string>>
     "WhatsApp de contacto configurado": "Contact WhatsApp configured",
     "Pré-visualização baseada nos dados atuais e na última galeria guardada. Guarde as alterações para atualizar a página pública.": "Preview based on current details and the last saved gallery. Save your changes to update the public page.",
     "Pré-visualização em tempo real. A página pública será criada quando selecionar «Criar página profissional».": "Live preview. Your public page will be created when you select “Create professional page”.",
-    "Abrir e partilhar a minha página ↗": "Open and share my page ↗"
+    "Abrir e partilhar a minha página ↗": "Open and share my page ↗",
+    "Não foi possível carregar esta página profissional.": "This professional page could not be loaded.",
+    "A área profissional ainda não está disponível. Atualize a página ou contacte o suporte.": "The professional area is not available yet. Refresh the page or contact support.",
+    "Entre na sua conta para criar a sua página profissional.": "Sign in to create your professional page.",
+    "Esta página está suspensa pela administração. Contacte o suporte.": "This page has been suspended by the administration. Contact support.",
+    "Indique o nome da empresa ou profissional.": "Enter the business or professional name.",
+    "O endereço público precisa de pelo menos 3 caracteres.": "The public address must contain at least 3 characters.",
+    "A apresentação não pode ultrapassar 1.800 caracteres.": "The introduction cannot exceed 1,800 characters.",
+    "O WhatsApp deve conter entre 7 e 15 dígitos, incluindo indicativo.": "The WhatsApp number must contain 7 to 15 digits, including country code.",
+    "A galeria permite no máximo 12 fotografias.": "The gallery allows a maximum of 12 photos.",
+    "Não foi possível guardar: ": "Could not save: ",
+    "confirme se a página continua ativa.": "check that the page is still active.",
+    "Não foi possível criar a página: ": "Could not create the page: ",
+    "erro desconhecido": "unknown error",
+    "A página foi guardada, mas uma fotografia não foi carregada: ": "The page was saved, but a photo could not be uploaded: ",
+    "A página foi guardada, mas não foi possível atualizar a galeria: ": "The page was saved, but the gallery could not be updated: ",
+    "Página profissional guardada com sucesso.": "Professional page saved successfully.",
+    "Não foi possível remover a fotografia: ": "Could not remove the photo: ",
+    "Não foi possível atualizar a galeria: ": "Could not update the gallery: ",
+    "Fotografia removida.": "Photo removed.",
+    "Ampliar fotografia": "Enlarge photo",
+    "Fotografia anterior": "Previous photo",
+    "Fotografia seguinte": "Next photo",
+    "Mostrar fotografia ": "Show photo ",
+    "Galeria de fotografias": "Photo gallery",
+    "Fechar galeria": "Close gallery",
+    "Ex.: Oficina Santiago Auto": "E.g. Santiago Auto Workshop",
+    "oficina-santiago-auto": "santiago-auto-workshop",
+    "Conte aos visitantes o que faz, a sua experiência e o que distingue o seu trabalho.": "Tell visitors what you do, about your experience and what makes your work stand out.",
+    "Eletricidade, manutenção, instalações": "Electrical work, maintenance, installations",
+    "Até 15 serviços.": "Up to 15 services.",
+    "Use apenas imagens JPG, PNG, WEBP ou AVIF até 5 MB cada.": "Use only JPG, PNG, WEBP or AVIF images up to 5 MB each.",
+    "Pré-visualização da página profissional": "Professional page preview"
   },
   "fr": {
     "Empresas e profissionais em destaque": "Entreprises et professionnels à la une",
@@ -146,7 +178,39 @@ const UI_TRANSLATIONS: Record<Exclude<SiteLanguage,"pt">, Record<string,string>>
     "WhatsApp de contacto configurado": "WhatsApp de contact configuré",
     "Pré-visualização baseada nos dados atuais e na última galeria guardada. Guarde as alterações para atualizar a página pública.": "Aperçu basé sur les données actuelles et la dernière galerie enregistrée. Enregistrez les modifications pour mettre à jour la page publique.",
     "Pré-visualização em tempo real. A página pública será criada quando selecionar «Criar página profissional».": "Aperçu en temps réel. Votre page publique sera créée lorsque vous sélectionnerez « Créer une page professionnelle ».",
-    "Abrir e partilhar a minha página ↗": "Ouvrir et partager ma page ↗"
+    "Abrir e partilhar a minha página ↗": "Ouvrir et partager ma page ↗",
+    "Não foi possível carregar esta página profissional.": "Impossible de charger cette page professionnelle.",
+    "A área profissional ainda não está disponível. Atualize a página ou contacte o suporte.": "L’espace professionnel n’est pas encore disponible. Actualisez la page ou contactez le support.",
+    "Entre na sua conta para criar a sua página profissional.": "Connectez-vous pour créer votre page professionnelle.",
+    "Esta página está suspensa pela administração. Contacte o suporte.": "Cette page a été suspendue par l’administration. Contactez le support.",
+    "Indique o nome da empresa ou profissional.": "Indiquez le nom de l’entreprise ou du professionnel.",
+    "O endereço público precisa de pelo menos 3 caracteres.": "L’adresse publique doit comporter au moins 3 caractères.",
+    "A apresentação não pode ultrapassar 1.800 caracteres.": "La présentation ne peut pas dépasser 1 800 caractères.",
+    "O WhatsApp deve conter entre 7 e 15 dígitos, incluindo indicativo.": "Le numéro WhatsApp doit comporter de 7 à 15 chiffres, indicatif compris.",
+    "A galeria permite no máximo 12 fotografias.": "La galerie autorise 12 photos maximum.",
+    "Não foi possível guardar: ": "Enregistrement impossible : ",
+    "confirme se a página continua ativa.": "vérifiez que la page est toujours active.",
+    "Não foi possível criar a página: ": "Création de la page impossible : ",
+    "erro desconhecido": "erreur inconnue",
+    "A página foi guardada, mas uma fotografia não foi carregada: ": "La page a été enregistrée, mais une photo n’a pas pu être téléversée : ",
+    "A página foi guardada, mas não foi possível atualizar a galeria: ": "La page a été enregistrée, mais la galerie n’a pas pu être mise à jour : ",
+    "Página profissional guardada com sucesso.": "Page professionnelle enregistrée avec succès.",
+    "Não foi possível remover a fotografia: ": "Impossible de supprimer la photo : ",
+    "Não foi possível atualizar a galeria: ": "Impossible de mettre à jour la galerie : ",
+    "Fotografia removida.": "Photo supprimée.",
+    "Ampliar fotografia": "Agrandir la photo",
+    "Fotografia anterior": "Photo précédente",
+    "Fotografia seguinte": "Photo suivante",
+    "Mostrar fotografia ": "Afficher la photo ",
+    "Galeria de fotografias": "Galerie de photos",
+    "Fechar galeria": "Fermer la galerie",
+    "Ex.: Oficina Santiago Auto": "Ex. : Garage Santiago Auto",
+    "oficina-santiago-auto": "garage-santiago-auto",
+    "Conte aos visitantes o que faz, a sua experiência e o que distingue o seu trabalho.": "Présentez votre activité, votre expérience et ce qui distingue votre travail.",
+    "Eletricidade, manutenção, instalações": "Électricité, maintenance, installations",
+    "Até 15 serviços.": "Jusqu’à 15 services.",
+    "Use apenas imagens JPG, PNG, WEBP ou AVIF até 5 MB cada.": "Utilisez uniquement des images JPG, PNG, WEBP ou AVIF de 5 Mo maximum chacune.",
+    "Pré-visualização da página profissional": "Aperçu de la page professionnelle"
   },
   "es": {
     "Empresas e profissionais em destaque": "Empresas y profesionales destacados",
@@ -204,7 +268,39 @@ const UI_TRANSLATIONS: Record<Exclude<SiteLanguage,"pt">, Record<string,string>>
     "WhatsApp de contacto configurado": "WhatsApp de contacto configurado",
     "Pré-visualização baseada nos dados atuais e na última galeria guardada. Guarde as alterações para atualizar a página pública.": "Vista previa basada en los datos actuales y la última galería guardada. Guarde los cambios para actualizar la página pública.",
     "Pré-visualização em tempo real. A página pública será criada quando selecionar «Criar página profissional».": "Vista previa en tiempo real. La página pública se creará cuando seleccione «Crear página profesional».",
-    "Abrir e partilhar a minha página ↗": "Abrir y compartir mi página ↗"
+    "Abrir e partilhar a minha página ↗": "Abrir y compartir mi página ↗",
+    "Não foi possível carregar esta página profissional.": "No se pudo cargar esta página profesional.",
+    "A área profissional ainda não está disponível. Atualize a página ou contacte o suporte.": "El área profesional aún no está disponible. Actualice la página o contacte con soporte.",
+    "Entre na sua conta para criar a sua página profissional.": "Inicie sesión para crear su página profesional.",
+    "Esta página está suspensa pela administração. Contacte o suporte.": "Esta página ha sido suspendida por la administración. Contacte con soporte.",
+    "Indique o nome da empresa ou profissional.": "Indique el nombre de la empresa o profesional.",
+    "O endereço público precisa de pelo menos 3 caracteres.": "La dirección pública debe tener al menos 3 caracteres.",
+    "A apresentação não pode ultrapassar 1.800 caracteres.": "La presentación no puede superar los 1.800 caracteres.",
+    "O WhatsApp deve conter entre 7 e 15 dígitos, incluindo indicativo.": "El número de WhatsApp debe contener entre 7 y 15 dígitos, incluido el prefijo.",
+    "A galeria permite no máximo 12 fotografias.": "La galería permite un máximo de 12 fotos.",
+    "Não foi possível guardar: ": "No se pudo guardar: ",
+    "confirme se a página continua ativa.": "compruebe que la página sigue activa.",
+    "Não foi possível criar a página: ": "No se pudo crear la página: ",
+    "erro desconhecido": "error desconocido",
+    "A página foi guardada, mas uma fotografia não foi carregada: ": "La página se guardó, pero no se pudo subir una foto: ",
+    "A página foi guardada, mas não foi possível atualizar a galeria: ": "La página se guardó, pero no se pudo actualizar la galería: ",
+    "Página profissional guardada com sucesso.": "Página profesional guardada correctamente.",
+    "Não foi possível remover a fotografia: ": "No se pudo eliminar la foto: ",
+    "Não foi possível atualizar a galeria: ": "No se pudo actualizar la galería: ",
+    "Fotografia removida.": "Foto eliminada.",
+    "Ampliar fotografia": "Ampliar foto",
+    "Fotografia anterior": "Foto anterior",
+    "Fotografia seguinte": "Foto siguiente",
+    "Mostrar fotografia ": "Mostrar foto ",
+    "Galeria de fotografias": "Galería de fotos",
+    "Fechar galeria": "Cerrar galería",
+    "Ex.: Oficina Santiago Auto": "Ej.: Taller Santiago Auto",
+    "oficina-santiago-auto": "taller-santiago-auto",
+    "Conte aos visitantes o que faz, a sua experiência e o que distingue o seu trabalho.": "Cuente a los visitantes qué hace, cuál es su experiencia y qué distingue su trabajo.",
+    "Eletricidade, manutenção, instalações": "Electricidad, mantenimiento, instalaciones",
+    "Até 15 serviços.": "Hasta 15 servicios.",
+    "Use apenas imagens JPG, PNG, WEBP ou AVIF até 5 MB cada.": "Use solo imágenes JPG, PNG, WEBP o AVIF de hasta 5 MB cada una.",
+    "Pré-visualização da página profissional": "Vista previa de la página profesional"
   }
 };
 
@@ -333,7 +429,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
       if (publicMode && initialSlug) {
         const { data, error } = await supabase.from("professional_pages").select("*").eq("slug", initialSlug).eq("status", "active").maybeSingle();
         if (!active) return;
-        if (error) setMessage("Não foi possível carregar esta página profissional.");
+        if (error) setMessage(tr("Não foi possível carregar esta página profissional."));
         setPublicPage((data || null) as Page | null);
         if (data) {
           const { data: listingRows } = await supabase.from("listings")
@@ -345,14 +441,14 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
       } else if (user) {
         const { data, error } = await supabase.from("professional_pages").select("*").eq("owner_id", user.id).maybeSingle();
         if (!active) return;
-        if (error) setMessage("A área profissional ainda não está disponível. Atualize a página ou contacte o suporte.");
+        if (error) setMessage(tr("A área profissional ainda não está disponível. Atualize a página ou contacte o suporte."));
         applyPage((data || null) as Page | null);
         const { data: ownRows } = await supabase.from("listings").select("id,title,category,subcategory,island,municipality,price,image_url").eq("owner_id", user.id).eq("listing_status", "published").order("created_at", { ascending: false });
         if (active) setOwnListings((ownRows || []) as PublicListing[]);
         if (isAdmin) await loadAdminPages();
       } else {
         setOwnListings([]);
-        setMessage("Entre na sua conta para criar a sua página profissional.");
+        setMessage(tr("Entre na sua conta para criar a sua página profissional."));
       }
       if (active) setLoading(false);
     }
@@ -368,15 +464,15 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
   async function saveProfile(event: React.FormEvent) {
     event.preventDefault();
     if (!user) { onAuthClick(); return; }
-    if (ownPage?.status === "suspended") { setMessage("Esta página está suspensa pela administração. Contacte o suporte."); return; }
+    if (ownPage?.status === "suspended") { setMessage(tr("Esta página está suspensa pela administração. Contacte o suporte.")); return; }
     const cleanName = businessName.trim();
     const cleanSlug = makeSlug(slug);
     const cleanWhatsApp = whatsapp.replace(/\D/g, "");
-    if (cleanName.length < 2) { setMessage("Indique o nome da empresa ou profissional."); return; }
-    if (cleanSlug.length < 3) { setMessage("O endereço público precisa de pelo menos 3 caracteres."); return; }
-    if (description.trim().length > 1800) { setMessage("A apresentação não pode ultrapassar 1.800 caracteres."); return; }
-    if (cleanWhatsApp && (cleanWhatsApp.length < 7 || cleanWhatsApp.length > 15)) { setMessage("O WhatsApp deve conter entre 7 e 15 dígitos, incluindo indicativo."); return; }
-    if (files.length + (ownPage?.gallery_urls.length || 0) > 12) { setMessage("A galeria permite no máximo 12 fotografias."); return; }
+    if (cleanName.length < 2) { setMessage(tr("Indique o nome da empresa ou profissional.")); return; }
+    if (cleanSlug.length < 3) { setMessage(tr("O endereço público precisa de pelo menos 3 caracteres.")); return; }
+    if (description.trim().length > 1800) { setMessage(tr("A apresentação não pode ultrapassar 1.800 caracteres.")); return; }
+    if (cleanWhatsApp && (cleanWhatsApp.length < 7 || cleanWhatsApp.length > 15)) { setMessage(tr("O WhatsApp deve conter entre 7 e 15 dígitos, incluindo indicativo.")); return; }
+    if (files.length + (ownPage?.gallery_urls.length || 0) > 12) { setMessage(tr("A galeria permite no máximo 12 fotografias.")); return; }
 
     setBusy(true); setMessage("");
     const values = {
@@ -389,11 +485,11 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
     let saved = ownPage;
     if (ownPage) {
       const { data, error } = await supabase.from("professional_pages").update(values).eq("id", ownPage.id).select("*").maybeSingle();
-      if (error || !data) { setBusy(false); setMessage("Não foi possível guardar: " + (error?.message || "confirme se a página continua ativa.")); return; }
+      if (error || !data) { setBusy(false); setMessage(tr("Não foi possível guardar: ") + (error?.message || tr("confirme se a página continua ativa."))); return; }
       saved = data as Page;
     } else {
       const { data, error } = await supabase.from("professional_pages").insert(values).select("*").single();
-      if (error || !data) { setBusy(false); setMessage("Não foi possível criar a página: " + (error?.message || "erro desconhecido")); return; }
+      if (error || !data) { setBusy(false); setMessage(tr("Não foi possível criar a página: ") + (error?.message || tr("erro desconhecido"))); return; }
       saved = data as Page;
     }
 
@@ -405,7 +501,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
         cacheControl: "3600", upsert: false, contentType: file.type,
       });
       if (uploadError) {
-        setBusy(false); setMessage("A página foi guardada, mas uma fotografia não foi carregada: " + uploadError.message);
+        setBusy(false); setMessage(tr("A página foi guardada, mas uma fotografia não foi carregada: ") + uploadError.message);
         applyPage(saved); return;
       }
       const { data: publicUrl } = supabase.storage.from("professional-pages").getPublicUrl(path);
@@ -416,7 +512,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
         .update({ gallery_urls: uploadedUrls, updated_at: new Date().toISOString() })
         .eq("id", saved.id).select("*").maybeSingle();
       if (error || !data) {
-        setBusy(false); setMessage("A página foi guardada, mas não foi possível atualizar a galeria: " + (error?.message || "erro desconhecido"));
+        setBusy(false); setMessage(tr("A página foi guardada, mas não foi possível atualizar a galeria: ") + (error?.message || tr("erro desconhecido")));
         applyPage(saved); return;
       }
       saved = data as Page;
@@ -424,7 +520,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
     applyPage(saved);
     setFiles([]);
     setBusy(false);
-    setMessage("Página profissional guardada com sucesso.");
+    setMessage(tr("Página profissional guardada com sucesso."));
     if (isAdmin) await loadAdminPages();
   }
 
@@ -435,16 +531,16 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
     const path = objectPath(url);
     if (path) {
       const { error } = await supabase.storage.from("professional-pages").remove([path]);
-      if (error) { setBusy(false); setMessage("Não foi possível remover a fotografia: " + error.message); return; }
+      if (error) { setBusy(false); setMessage(tr("Não foi possível remover a fotografia: ") + error.message); return; }
     }
     const next = ownPage.gallery_urls.filter((item) => item !== url);
     const { data, error } = await supabase.from("professional_pages")
       .update({ gallery_urls: next, updated_at: new Date().toISOString() })
       .eq("id", ownPage.id).select("*").maybeSingle();
     setBusy(false);
-    if (error || !data) { setMessage("Não foi possível atualizar a galeria: " + (error?.message || "erro desconhecido")); return; }
+    if (error || !data) { setMessage(tr("Não foi possível atualizar a galeria: ") + (error?.message || tr("erro desconhecido"))); return; }
     applyPage(data as Page);
-    setMessage("Fotografia removida.");
+    setMessage(tr("Fotografia removida."));
   }
 
   async function adminSetStatus(page: Page, status: "active" | "suspended") {
@@ -492,20 +588,20 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
       {shareMessage && <p role="status" style={{ color: "#5EEAD4", fontSize: ".84rem", margin: ".5rem 0 0" }}>{shareMessage}</p>}
       <section style={{ ...panelStyle, marginTop: "1rem", overflow: "hidden", padding: 0 }}>
         {publicPage.gallery_urls.length > 0 && <div style={{ position: "relative", background: "#0B1220" }}>
-          <button type="button" onClick={() => setLightboxOpen(true)} aria-label="Ampliar fotografia" style={{ display: "block", width: "100%", padding: 0, border: 0, background: "transparent", cursor: "zoom-in" }}>
+          <button type="button" onClick={() => setLightboxOpen(true)} aria-label={tr("Ampliar fotografia")} style={{ display: "block", width: "100%", padding: 0, border: 0, background: "transparent", cursor: "zoom-in" }}>
             <img src={publicPage.gallery_urls[activePhotoIndex]} alt={"Fotografia " + (activePhotoIndex + 1) + " de " + publicPage.business_name} style={{ width: "100%", height: "clamp(210px, 34vw, 360px)", objectFit: "cover", display: "block", transition: "opacity .35s ease" }} />
           </button>
           {publicPage.gallery_urls.length > 1 && <>
-            <button type="button" aria-label="Fotografia anterior" onClick={() => setActivePhotoIndex((activePhotoIndex - 1 + publicPage.gallery_urls.length) % publicPage.gallery_urls.length)} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", border: "1px solid rgba(255,255,255,.55)", borderRadius: 999, width: 42, height: 42, background: "rgba(15,23,42,.72)", color: "white", fontSize: 24, cursor: "pointer" }}>‹</button>
-            <button type="button" aria-label="Fotografia seguinte" onClick={() => setActivePhotoIndex((activePhotoIndex + 1) % publicPage.gallery_urls.length)} style={{ position: "absolute", right: 14, top: "50%", transform: "translateY(-50%)", border: "1px solid rgba(255,255,255,.55)", borderRadius: 999, width: 42, height: 42, background: "rgba(15,23,42,.72)", color: "white", fontSize: 24, cursor: "pointer" }}>›</button>
+            <button type="button" aria-label={tr("Fotografia anterior")} onClick={() => setActivePhotoIndex((activePhotoIndex - 1 + publicPage.gallery_urls.length) % publicPage.gallery_urls.length)} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", border: "1px solid rgba(255,255,255,.55)", borderRadius: 999, width: 42, height: 42, background: "rgba(15,23,42,.72)", color: "white", fontSize: 24, cursor: "pointer" }}>‹</button>
+            <button type="button" aria-label={tr("Fotografia seguinte")} onClick={() => setActivePhotoIndex((activePhotoIndex + 1) % publicPage.gallery_urls.length)} style={{ position: "absolute", right: 14, top: "50%", transform: "translateY(-50%)", border: "1px solid rgba(255,255,255,.55)", borderRadius: 999, width: 42, height: 42, background: "rgba(15,23,42,.72)", color: "white", fontSize: 24, cursor: "pointer" }}>›</button>
             <div style={{ position: "absolute", left: "50%", bottom: 14, transform: "translateX(-50%)", display: "flex", gap: 7, padding: "7px 10px", borderRadius: 99, background: "rgba(15,23,42,.68)" }}>
-              {publicPage.gallery_urls.map((_, index) => <button key={index} type="button" aria-label={"Mostrar fotografia " + (index + 1)} onClick={() => setActivePhotoIndex(index)} style={{ width: index === activePhotoIndex ? 20 : 7, height: 7, border: 0, borderRadius: 99, padding: 0, background: index === activePhotoIndex ? "#FFFFFF" : "rgba(255,255,255,.55)", cursor: "pointer", transition: "all .2s ease" }} />)}
+              {publicPage.gallery_urls.map((_, index) => <button key={index} type="button" aria-label={tr("Mostrar fotografia ") + (index + 1)} onClick={() => setActivePhotoIndex(index)} style={{ width: index === activePhotoIndex ? 20 : 7, height: 7, border: 0, borderRadius: 99, padding: 0, background: index === activePhotoIndex ? "#FFFFFF" : "rgba(255,255,255,.55)", cursor: "pointer", transition: "all .2s ease" }} />)}
             </div>
           </>}
           <span style={{ position: "absolute", right: 14, top: 14, padding: "6px 10px", borderRadius: 99, background: "rgba(15,23,42,.72)", color: "white", fontSize: ".78rem", fontWeight: 700 }}>{activePhotoIndex + 1} / {publicPage.gallery_urls.length}</span>
         </div>}
-        {lightboxOpen && publicPage.gallery_urls.length > 0 && <div role="dialog" aria-modal="true" aria-label="Galeria de fotografias" onClick={() => setLightboxOpen(false)} style={{ position: "fixed", inset: 0, zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: 20, background: "rgba(2,6,23,.94)" }}>
-          <button type="button" aria-label="Fechar galeria" onClick={() => setLightboxOpen(false)} style={{ position: "absolute", top: 18, right: 20, border: 0, background: "transparent", color: "white", fontSize: 34, cursor: "pointer" }}>×</button>
+        {lightboxOpen && publicPage.gallery_urls.length > 0 && <div role="dialog" aria-modal="true" aria-label={tr("Galeria de fotografias")} onClick={() => setLightboxOpen(false)} style={{ position: "fixed", inset: 0, zIndex: 1000, display: "flex", alignItems: "center", justifyContent: "center", padding: 20, background: "rgba(2,6,23,.94)" }}>
+          <button type="button" aria-label={tr("Fechar galeria")} onClick={() => setLightboxOpen(false)} style={{ position: "absolute", top: 18, right: 20, border: 0, background: "transparent", color: "white", fontSize: 34, cursor: "pointer" }}>×</button>
           {publicPage.gallery_urls.length > 1 && <button type="button" aria-label="Fotografia anterior" onClick={(event) => { event.stopPropagation(); setActivePhotoIndex((activePhotoIndex - 1 + publicPage.gallery_urls.length) % publicPage.gallery_urls.length); }} style={{ position: "absolute", left: 14, border: 0, borderRadius: 999, width: 46, height: 46, background: "rgba(255,255,255,.14)", color: "white", fontSize: 26, cursor: "pointer" }}>‹</button>}
           <img src={publicPage.gallery_urls[activePhotoIndex]} alt={"Fotografia " + (activePhotoIndex + 1) + " de " + publicPage.business_name} onClick={(event) => event.stopPropagation()} style={{ maxWidth: "min(1100px, 90vw)", maxHeight: "86vh", objectFit: "contain", borderRadius: 12 }} />
           {publicPage.gallery_urls.length > 1 && <button type="button" aria-label="Fotografia seguinte" onClick={(event) => { event.stopPropagation(); setActivePhotoIndex((activePhotoIndex + 1) % publicPage.gallery_urls.length); }} style={{ position: "absolute", right: 14, border: 0, borderRadius: 999, width: 46, height: 46, background: "rgba(255,255,255,.14)", color: "white", fontSize: 26, cursor: "pointer" }}>›</button>}
@@ -558,15 +654,15 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
       {ownPage?.status === "suspended" && <div role="alert" style={{ padding: 12, border: "1px solid #F59E0B", borderRadius: 10, color: "#FDE68A" }}>Esta página foi suspensa pela administração. Pode consultar os dados, mas não pode alterá-los enquanto estiver suspensa.</div>}
       {message && <p role="status" style={{ color: message.includes("sucesso") || message.includes("guardada") ? "#86EFAC" : "#FDE68A" }}>{message}</p>}
       <form onSubmit={saveProfile} style={{ display: "grid", gap: 12, marginTop: 14 }}>
-        <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>{tr("Nome da empresa ou profissional")}<input required maxLength={120} value={businessName} onChange={e => updateBusinessName(e.target.value)} style={fieldStyle} placeholder="Ex.: Oficina Santiago Auto" /></label>
-        <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>{tr("Endereço da página")}<input required maxLength={70} value={slug} onChange={e => { setSlugTouched(true); setSlug(makeSlug(e.target.value)); }} style={fieldStyle} placeholder="oficina-santiago-auto" /><small style={{ color: "#94A3B8" }}>www.caboverdeconecta.com/profissional/{makeSlug(slug) || "nome-da-empresa"}</small></label>
-        <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>{tr("Apresentação")}<textarea maxLength={1800} rows={5} value={description} onChange={e => setDescription(e.target.value)} style={fieldStyle} placeholder="Conte aos visitantes o que faz, a sua experiência e o que distingue o seu trabalho." /></label>
+        <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>{tr("Nome da empresa ou profissional")}<input required maxLength={120} value={businessName} onChange={e => updateBusinessName(e.target.value)} style={fieldStyle} placeholder={tr("Ex.: Oficina Santiago Auto")} /></label>
+        <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>{tr("Endereço da página")}<input required maxLength={70} value={slug} onChange={e => { setSlugTouched(true); setSlug(makeSlug(e.target.value)); }} style={fieldStyle} placeholder={tr("oficina-santiago-auto")} /><small style={{ color: "#94A3B8" }}>www.caboverdeconecta.com/profissional/{makeSlug(slug) || "nome-da-empresa"}</small></label>
+        <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>{tr("Apresentação")}<textarea maxLength={1800} rows={5} value={description} onChange={e => setDescription(e.target.value)} style={fieldStyle} placeholder={tr("Conte aos visitantes o que faz, a sua experiência e o que distingue o seu trabalho.")} /></label>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 10 }}>
           <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>{tr("Ilha")}<select value={island} onChange={e => { setIsland(e.target.value); setMunicipality(islands[e.target.value]?.[0] || ""); }} style={fieldStyle}>{Object.keys(islands).map(name => <option key={name}>{name}</option>)}</select></label>
           <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>{tr("Concelho")}<select value={municipality} onChange={e => setMunicipality(e.target.value)} style={fieldStyle}>{(islands[island] || []).map(name => <option key={name}>{name}</option>)}</select></label>
         </div>
         <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>{tr("WhatsApp (com indicativo)")}<input value={whatsapp} onChange={e => setWhatsapp(e.target.value)} style={fieldStyle} placeholder="238 991 23 45" inputMode="tel" /></label>
-        <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>{tr("Serviços oferecidos (separados por vírgulas)")}<input value={servicesText} onChange={e => setServicesText(e.target.value)} style={fieldStyle} placeholder="Eletricidade, manutenção, instalações" /><small style={{ color: "#94A3B8" }}>Até 15 serviços.</small></label>
+        <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>{tr("Serviços oferecidos (separados por vírgulas)")}<input value={servicesText} onChange={e => setServicesText(e.target.value)} style={fieldStyle} placeholder={tr("Eletricidade, manutenção, instalações")} /><small style={{ color: "#94A3B8" }}>{tr("Até 15 serviços.")}</small></label>
         <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>{tr("Anúncio principal da página")}<select value={featuredListingId} onChange={e => setFeaturedListingId(e.target.value)} disabled={busy || ownPage?.status === "suspended"} style={fieldStyle}>
             <option value="">{tr("Escolher automaticamente o anúncio mais recente")}</option>
             {ownListings.map(ad => <option key={ad.id} value={ad.id}>{ad.title}</option>)}
@@ -576,14 +672,14 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
         <div style={{ display: "grid", gap: 8, border: "1px solid rgba(148,163,184,.22)", borderRadius: 12, padding: 12 }}>
           <strong>Galeria profissional · {ownPage?.gallery_urls.length || 0}/12 fotografias</strong>
           <p style={{ color: "#94A3B8", fontSize: ".82rem", margin: 0 }}>JPG, PNG, WEBP ou AVIF · até 5 MB por fotografia.</p>
-          <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple disabled={busy || ownPage?.status === "suspended" || (ownPage?.gallery_urls.length || 0) >= 12} onChange={e => { const chosen = Array.from(e.target.files || []); e.target.value = ""; if (chosen.some(file => !["image/jpeg","image/png","image/webp","image/avif"].includes(file.type) || file.size > 5*1024*1024)) { setMessage("Use apenas imagens JPG, PNG, WEBP ou AVIF até 5 MB cada."); return; } if (chosen.length + (ownPage?.gallery_urls.length || 0) > 12) { setMessage("A galeria permite no máximo 12 fotografias."); return; } setFiles(chosen); }} style={{ color: "#D7E6F4" }} />
+          <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple disabled={busy || ownPage?.status === "suspended" || (ownPage?.gallery_urls.length || 0) >= 12} onChange={e => { const chosen = Array.from(e.target.files || []); e.target.value = ""; if (chosen.some(file => !["image/jpeg","image/png","image/webp","image/avif"].includes(file.type) || file.size > 5*1024*1024)) { setMessage(tr("Use apenas imagens JPG, PNG, WEBP ou AVIF até 5 MB cada.")); return; } if (chosen.length + (ownPage?.gallery_urls.length || 0) > 12) { setMessage("A galeria permite no máximo 12 fotografias."); return; } setFiles(chosen); }} style={{ color: "#D7E6F4" }} />
           {files.length > 0 && <span style={{ color: "#93C5FD", fontSize: ".82rem" }}>{files.length} fotografia(s) selecionada(s), aguardam gravação.</span>}
           {(ownPage?.gallery_urls || []).length > 0 && <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(115px,1fr))", gap: 8 }}>{ownPage!.gallery_urls.map((url,index) => <div key={url} style={{ position: "relative" }}><img src={url} alt={"Fotografia profissional " + (index+1)} style={{ width: "100%", aspectRatio: "1", objectFit: "cover", borderRadius: 9 }} /><button type="button" disabled={busy || ownPage?.status === "suspended"} onClick={() => void removePhoto(url)} style={{ fontFamily: "inherit", width: "100%", marginTop: 4, background: "#7F1D1D", color: "white", border: 0, borderRadius: 7, padding: ".4rem", cursor: "pointer" }}>{tr("Remover")}</button></div>)}</div>}
         </div>
         <button type="submit" disabled={busy || ownPage?.status === "suspended"} style={{ fontFamily: "inherit", background: busy ? "#334155" : "#2563EB", color: "white", border: 0, borderRadius: 10, padding: ".9rem 1rem", fontWeight: 850, cursor: busy ? "wait" : "pointer" }}>{busy ? "A guardar…" : ownPage ? "Guardar alterações" : "Criar página profissional"}</button>
       </form>
 
-      <section aria-label="Pré-visualização da página profissional" style={{ marginTop: 22, border: "1px solid rgba(56,214,160,.42)", borderRadius: 16, overflow: "hidden", background: "#0B1424" }}>
+      <section aria-label={tr("Pré-visualização da página profissional")} style={{ marginTop: 22, border: "1px solid rgba(56,214,160,.42)", borderRadius: 16, overflow: "hidden", background: "#0B1424" }}>
         <div style={{ padding: "1rem 1.1rem", borderBottom: "1px solid rgba(148,163,184,.18)", background: "linear-gradient(110deg,rgba(16,185,129,.12),rgba(37,99,235,.10))" }}>
           <span style={{ color: "#5EEAD4", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".12em" }}>{tr("VISTA DO VISITANTE")}</span>
           <h2 style={{ margin: ".25rem 0 0", fontSize: "1.2rem" }}>{tr("Assim será apresentada a sua empresa")}</h2>
