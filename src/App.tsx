@@ -2128,7 +2128,7 @@ export default function App() {
               >
                 <option value="">{t("Todas as subcategorias")}</option>
                 {(category ? Array.from(new Set([...getCategorySubcategories(category), ...listings.filter((item) => item.category === category).map((item) => item.subcategory).filter(Boolean)])) : []).map((sub) => (
-                  <option key={t(sub)} value={t(sub)}>
+                  <option key={sub} value={sub}>
                     {t(sub)}
                   </option>
                 ))}
@@ -2439,7 +2439,7 @@ export default function App() {
                   {!useCustomCategory && (
                     <>
                       <select value={pubSubcategory} disabled={useCustomSubcategory} onChange={(e) => setPubSubcategory(e.target.value)} style={{ ...inputStyle, opacity: useCustomSubcategory ? 0.55 : 1 }}>
-                        {getCategorySubcategories(pubCategory).map((sub) => <option key={t(sub)} value={t(sub)}>{t(sub)}</option>)}
+                        {getCategorySubcategories(pubCategory).map((sub) => <option key={sub} value={sub}>{t(sub)}</option>)}
                       </select>
                       <button type="button" onClick={() => { setUseCustomSubcategory((v) => !v); setCustomSubcategory(""); }} style={{ ...inputStyle, cursor: "pointer", color: "#BFDBFE", border: "1px dashed #60A5FA", background: "rgba(37,99,235,0.10)", textAlign: "left", fontWeight: 650 }}>
                         {t(useCustomSubcategory ? "− Usar uma subcategoria da lista" : "+ Não encontrou o produto ou serviço? Adicionar outro")}
