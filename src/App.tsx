@@ -1976,6 +1976,7 @@ export default function App() {
                 setIsland={setIsland}
                 categories={availableCategories}
                 islands={Object.keys(LOCATIONS)}
+                language={language}
               />
             </React.Suspense>
 
