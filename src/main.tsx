@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import AdminErrorBoundary from "./components/AdminErrorBoundary";
+import { LanguageProvider } from "./lib/i18n";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
@@ -15,7 +16,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
           A carregar o CaboVerde Conecta…
         </main>
       }>
-        <App />
+        <LanguageProvider><App /></LanguageProvider>
       </React.Suspense>
     </AdminErrorBoundary>
   </React.StrictMode>
