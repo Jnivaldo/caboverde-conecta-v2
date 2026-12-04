@@ -174,6 +174,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "9. Contactos": "9. Contact",
     "Para questões ou pedidos relacionados com privacidade e dados pessoais, contacte-nos por": "For questions or requests relating to privacy and personal data, contact us at",
     "Esta política é uma informação geral sobre o funcionamento da plataforma e deve ser revista para refletir a entidade jurídica responsável e os requisitos legais aplicáveis em Cabo Verde antes de ser considerada aconselhamento jurídico.": "This policy provides general information about how the platform operates. It should be reviewed to reflect the responsible legal entity and applicable legal requirements in Cabo Verde before being treated as legal advice.",
+    "Imóveis":"Real Estate","Viaturas":"Vehicles","Produtos":"Products","Hospedagem":"Accommodation","Profissionais":"Professionals","Empresas":"Businesses","Serviços":"Services","Oportunidades":"Opportunities","Outros":"Other",
   },
   fr: {
     "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Campagne de lancement : jusqu’à 50 annonces gratuites · Après la campagne : 1 500 CVE",
@@ -344,6 +345,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "9. Contactos": "9. Contact",
     "Para questões ou pedidos relacionados com privacidade e dados pessoais, contacte-nos por": "Pour toute question ou demande concernant la confidentialité et les données personnelles, contactez-nous à",
     "Esta política é uma informação geral sobre o funcionamento da plataforma e deve ser revista para refletir a entidade jurídica responsável e os requisitos legais aplicáveis em Cabo Verde antes de ser considerada aconselhamento jurídico.": "Cette politique fournit des informations générales sur le fonctionnement de la plateforme. Elle doit être révisée afin de refléter l’entité juridique responsable et les exigences légales applicables au Cabo Verde avant d’être considérée comme un avis juridique.",
+    "Imóveis":"Immobilier","Viaturas":"Véhicules","Produtos":"Produits","Hospedagem":"Hébergement","Profissionais":"Professionnels","Empresas":"Entreprises","Serviços":"Services","Oportunidades":"Opportunités","Outros":"Autres",
   },
   es: {
     "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Campaña de lanzamiento: hasta 50 anuncios gratis · Después de la campaña: 1.500 CVE",
@@ -514,6 +516,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "9. Contactos": "9. Contacto",
     "Para questões ou pedidos relacionados com privacidade e dados pessoais, contacte-nos por": "Para preguntas o solicitudes relacionadas con la privacidad y los datos personales, contáctanos en",
     "Esta política é uma informação geral sobre o funcionamento da plataforma e deve ser revista para refletir a entidade jurídica responsável e os requisitos legais aplicáveis em Cabo Verde antes de ser considerada aconselhamento jurídico.": "Esta política ofrece información general sobre el funcionamiento de la plataforma. Debe revisarse para reflejar la entidad jurídica responsable y los requisitos legales aplicables en Cabo Verde antes de considerarse asesoramiento jurídico.",
+    "Imóveis":"Inmuebles","Viaturas":"Vehículos","Produtos":"Productos","Hospedagem":"Alojamiento","Profissionais":"Profesionales","Empresas":"Empresas","Serviços":"Servicios","Oportunidades":"Oportunidades","Outros":"Otros",
   }
 };
 const shareLinkStyle: React.CSSProperties = { display: "flex", alignItems: "center", justifyContent: "center", minHeight: 46, padding: ".7rem .75rem", border: "1px solid rgba(181,195,216,.24)", borderRadius: 10, color: "#E6EEF8", background: "rgba(255,255,255,.055)", textDecoration: "none", textAlign: "center", fontSize: ".88rem", fontWeight: 750 };
@@ -1983,7 +1986,7 @@ export default function App() {
                 <option value="">{t("Todas as categorias")}</option>
                 {Array.from(new Set([...availableCategories, ...listings.map((item) => item.category).filter(Boolean)])).map((c) => (
                   <option key={c} value={c}>
-                    {c}
+                    {t(c)}
                   </option>
                 ))}
               </select>
@@ -2084,7 +2087,7 @@ export default function App() {
                       fontWeight: 500,
                     }}
                   >
-                    {cat}
+                    {t(cat)}
                   </button>
                 );
               })}
@@ -2295,7 +2298,7 @@ export default function App() {
                     style={{ ...inputStyle, opacity: 1 }}
                   >
                     {availableCategories.map((c) => (
-                      <option key={c} value={c}>{c}</option>
+                      <option key={c} value={c}>{t(c)}</option>
                     ))}
                     <option value="__custom_category__">{t("＋ Outra categoria — escrever")}</option>
                   </select>
