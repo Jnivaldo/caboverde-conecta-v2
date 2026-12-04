@@ -454,7 +454,7 @@ export default function IslandShowcase({
       {showMore && (
         <div className="island-modal-backdrop" onClick={(event) => { if (event.target === event.currentTarget) setShowMore(false); }}>
           <article className="island-modal" role="dialog" aria-modal="true" aria-labelledby="island-modal-title">
-            <button type="button" className="island-modal-close" aria-label="{t("Fechar detalhes")}" onClick={() => setShowMore(false)}>×</button>
+            <button type="button" className="island-modal-close" aria-label={t("Fechar detalhes")} onClick={() => setShowMore(false)}>×</button>
             <div className="island-modal-kicker">{guideIsland} · {currentSlide.category}</div>
             <h3 id="island-modal-title">{currentSlide.title}</h3>
             {(extendedStories[currentSlide.title] ?? [currentSlide.story]).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
