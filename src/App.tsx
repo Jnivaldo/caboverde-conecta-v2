@@ -172,6 +172,12 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Política de Privacidade": "Privacy Policy",
     "Feito para ligar Cabo Verde.": "Made to connect Cabo Verde.",
     "Todos os direitos reservados.": "All rights reserved.",
+    "A sua conta está autenticada": "Your account is signed in",
+    "Ainda não iniciou sessão": "You are not signed in",
+    "Fotografia": "Photo",
+    "WhatsApp (ex.: 2389361197)": "WhatsApp (e.g. 2389361197)",
+    "Telefone (+238 936 11 97)": "Phone (+238 936 11 97)",
+    "Símbolo CaboVerde Conecta": "CaboVerde Conecta symbol",
     "Olá! Preciso de ajuda com o CaboVerde Conecta.": "Hello! I need help with CaboVerde Conecta.",
     "Símbolo CaboVerde Conecta": "CaboVerde Conecta symbol",
     "Instagram CaboVerde Conecta, abre numa nova janela": "CaboVerde Conecta Instagram, opens in a new window",
@@ -590,6 +596,12 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Política de Privacidade": "Politique de confidentialité",
     "Feito para ligar Cabo Verde.": "Fait pour connecter le Cabo Verde.",
     "Todos os direitos reservados.": "Tous droits réservés.",
+    "A sua conta está autenticada": "Votre compte est connecté",
+    "Ainda não iniciou sessão": "Vous n’êtes pas connecté(e)",
+    "Fotografia": "Photo",
+    "WhatsApp (ex.: 2389361197)": "WhatsApp (ex. : 2389361197)",
+    "Telefone (+238 936 11 97)": "Téléphone (+238 936 11 97)",
+    "Símbolo CaboVerde Conecta": "Symbole CaboVerde Conecta",
     "Olá! Preciso de ajuda com o CaboVerde Conecta.": "Bonjour ! J’ai besoin d’aide avec CaboVerde Conecta.",
     "Símbolo CaboVerde Conecta": "Symbole CaboVerde Conecta",
     "Instagram CaboVerde Conecta, abre numa nova janela": "Instagram CaboVerde Conecta, s’ouvre dans une nouvelle fenêtre",
@@ -1003,6 +1015,12 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Política de Privacidade": "Política de privacidad",
     "Feito para ligar Cabo Verde.": "Hecho para conectar Cabo Verde.",
     "Todos os direitos reservados.": "Todos los derechos reservados.",
+    "A sua conta está autenticada": "Tu cuenta está conectada",
+    "Ainda não iniciou sessão": "No has iniciado sesión",
+    "Fotografia": "Foto",
+    "WhatsApp (ex.: 2389361197)": "WhatsApp (p. ej., 2389361197)",
+    "Telefone (+238 936 11 97)": "Teléfono (+238 936 11 97)",
+    "Símbolo CaboVerde Conecta": "Símbolo de CaboVerde Conecta",
     "Olá! Preciso de ajuda com o CaboVerde Conecta.": "¡Hola! Necesito ayuda con CaboVerde Conecta.",
     "Símbolo CaboVerde Conecta": "Símbolo de CaboVerde Conecta",
     "Instagram CaboVerde Conecta, abre numa nova janela": "Instagram de CaboVerde Conecta, se abre en una nueva ventana",
@@ -1494,7 +1512,7 @@ function ListingGallery({ title, images, fallbackImage, onOpen, language = "pt" 
       <img
         key={slides[activeIndex].id}
         src={slides[activeIndex].url}
-        alt={title + " — fotografia " + (activeIndex + 1)}
+        alt={title + " — " + t("Fotografia") + " " + (activeIndex + 1)}
         onClick={() => onOpen(slides[activeIndex].url, slides, activeIndex)}
         style={{ ...cardImageStyle, animation: "conecta-gallery-fade .55s ease both" }}
       />
@@ -2564,7 +2582,7 @@ export default function App() {
             <div
               role="status"
               aria-live="polite"
-              title={authUser ? "A sua conta está autenticada" : "Ainda não iniciou sessão"}
+              title={authUser ? t("A sua conta está autenticada") : t("Ainda não iniciou sessão")}
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -3155,14 +3173,14 @@ export default function App() {
                     type="text"
                     value={whatsapp}
                     onChange={(e) => setWhatsapp(e.target.value)}
-                    placeholder="WhatsApp (ex.: 2389361197)"
+                    placeholder={t("WhatsApp (ex.: 2389361197)")}
                     style={inputStyle}
                   />
                   <input
                     type="text"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="Telefone (+238 936 11 97)"
+                    placeholder={t("Telefone (+238 936 11 97)")}
                     style={inputStyle}
                   />
                 </div>
@@ -3594,7 +3612,7 @@ export default function App() {
           <div style={{ display: "flex", alignItems: "flex-start", gap: "1rem", minWidth: 0 }}>
             <img
               src="/logo-principal.svg"
-              alt="Símbolo CaboVerde Conecta"
+              alt={t("Símbolo CaboVerde Conecta")}
               width="92"
               height="92"
               loading="lazy"
@@ -3764,7 +3782,7 @@ export default function App() {
               <img
                 key={lightbox.src}
                 src={lightbox.src}
-                alt={lightbox.title + " — fotografia " + (lightbox.index + 1)}
+                alt={lightbox.title + " — " + t("Fotografia") + " " + (lightbox.index + 1)}
                 style={{ maxWidth: "100%", width: "auto", maxHeight: "min(76vh, 760px)", objectFit: "contain", borderRadius: 10, boxShadow: "0 24px 80px rgba(0,0,0,.55)", animation: "conecta-gallery-fade .28s ease both" }}
               />
               {lightbox.images.length > 1 && (
