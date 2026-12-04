@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { useLanguage } from "../lib/i18n";
 
 type ShowcaseListing = {
   island: string;
@@ -215,6 +216,7 @@ export default function IslandShowcase({
   onSelectIsland,
   onSelectMunicipality,
 }: IslandShowcaseProps) {
+  const { t } = useLanguage();
   const initialIsland = locations.Santiago ? "Santiago" : Object.keys(locations)[0] ?? "Santiago";
   const [guideIsland, setGuideIsland] = useState(initialIsland);
   const [slideIndex, setSlideIndex] = useState(0);
@@ -399,11 +401,11 @@ export default function IslandShowcase({
         @media(prefers-reduced-motion:reduce){.island-tab,.island-arrow{transition:none}}
       `}</style>
 
-      <div className="island-kicker">Descubra Cabo Verde · Guia por ilhas</div>
-      <h2 className="island-title" id="island-showcase-title">Nove ilhas. Mil maneiras de viver Cabo Verde.</h2>
-      <p className="island-intro">Escolha uma ilha e percorra, em fotografias, os seus lugares, cultura, sabores e experiências.</p>
+      <div className="island-kicker">{t("Descubra Cabo Verde · Guia por ilhas")}</div>
+      <h2 className="island-title" id="island-showcase-title">{t("Nove ilhas. Mil maneiras de viver Cabo Verde.")}</h2>
+      <p className="island-intro">{t("Escolha uma ilha e percorra, em fotografias, os seus lugares, cultura, sabores e experiências.")}</p>
 
-      <nav className="island-tabs" aria-label="Escolher ilha">
+      <nav className="island-tabs" aria-label={t("Escolher ilha")}>
         {islands.map((island) => (
           <button key={island} type="button" className="island-tab" aria-pressed={guideIsland === island} onClick={() => selectIsland(island)}>
             {island} · {islandCounts(island)}
@@ -417,12 +419,12 @@ export default function IslandShowcase({
             <img src={currentPhoto.image} alt={currentPhoto.alt} loading="lazy" />
             <span className="island-image-caption">{currentPhoto.caption}</span>
           </div>
-          {currentPhoto.credit && currentPhoto.source && <span className="island-credit">Fotografia: {currentPhoto.credit} · <a href={currentPhoto.source} target="_blank" rel="noreferrer">fonte e licença</a></span>}
+          {currentPhoto.credit && currentPhoto.source && <span className="island-credit">{t("Fotografia:")} {currentPhoto.credit} · <a href={currentPhoto.source} target="_blank" rel="noreferrer">{t("fonte e licença")}</a></span>}
           <div className="island-photo-controls">
-            <span className="island-counter">História {slideIndex + 1} / {slides.length}</span>
+            <span className="island-counter">{t("História")} {slideIndex + 1} / {slides.length}</span>
             <div className="island-arrows">
-              <button type="button" className="island-arrow" aria-label="Fotografia anterior" onClick={() => movePhoto(-1)}>‹</button>
-              <button type="button" className="island-arrow" aria-label="Fotografia seguinte" onClick={() => movePhoto(1)}>›</button>
+              <button type="button" className="island-arrow" aria-label={t("Fotografia anterior")} onClick={() => movePhoto(-1)}>‹</button>
+              <button type="button" className="island-arrow" aria-label={t("Fotografia seguinte")} onClick={() => movePhoto(1)}>›</button>
             </div>
           </div>
         </div>
@@ -431,15 +433,15 @@ export default function IslandShowcase({
           <span className="island-story-category">{currentSlide.category}</span>
           <h3>{currentSlide.title}</h3>
           <p>{currentSlide.story}</p>
-          <button type="button" className="island-read-more" onClick={() => setShowMore(true)}>LER MAIS <span aria-hidden="true">↗</span></button>
-          <div className="island-fact"><strong>Sabia que?</strong> {currentSlide.fact}</div>
+          <button type="button" className="island-read-more" onClick={() => setShowMore(true)}>{t("LER MAIS")} <span aria-hidden="true">↗</span></button>
+          <div className="island-fact"><strong>{t("Sabia que?")}</strong> {currentSlide.fact}</div>
           <div className="island-footer">
-            <button type="button" className="island-listings-cta" onClick={() => showListings(guideIsland)}>Ver anúncios em {guideIsland} →</button>
-            <span className="island-count">{islandCounts(guideIsland)} anúncios publicados</span>
+            <button type="button" className="island-listings-cta" onClick={() => showListings(guideIsland)}>{t("Ver anúncios em")} {t(guideIsland)} →</button>
+            <span className="island-count">{islandCounts(guideIsland)} {t("anúncios publicados")}</span>
           </div>
           {activeIsland === guideIsland && locations[guideIsland]?.length > 0 && (
             <div className="island-municipalities">
-              <span className="island-municipalities-label">Concelhos:</span>
+              <span className="island-municipalities-label">{t("Concelhos:")}</span>
               {locations[guideIsland].map((municipality) => (
                 <button key={municipality} type="button" className="island-municipality" aria-pressed={activeMunicipality === municipality} onClick={() => onSelectMunicipality(municipality)}>
                   {municipality} ({municipalityCounts(guideIsland, municipality)})
@@ -452,11 +454,11 @@ export default function IslandShowcase({
       {showMore && (
         <div className="island-modal-backdrop" onClick={(event) => { if (event.target === event.currentTarget) setShowMore(false); }}>
           <article className="island-modal" role="dialog" aria-modal="true" aria-labelledby="island-modal-title">
-            <button type="button" className="island-modal-close" aria-label="Fechar detalhes" onClick={() => setShowMore(false)}>×</button>
+            <button type="button" className="island-modal-close" aria-label="{t("Fechar detalhes")}" onClick={() => setShowMore(false)}>×</button>
             <div className="island-modal-kicker">{guideIsland} · {currentSlide.category}</div>
             <h3 id="island-modal-title">{currentSlide.title}</h3>
             {(extendedStories[currentSlide.title] ?? [currentSlide.story]).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-            <div className="island-modal-fact"><strong>Sabia que?</strong> {currentSlide.fact}</div>
+            <div className="island-modal-fact"><strong>{t("Sabia que?")}</strong> {currentSlide.fact}</div>
           </article>
         </div>
       )}
