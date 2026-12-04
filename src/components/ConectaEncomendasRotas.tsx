@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "../lib/supabase";
+import { useLanguage } from "../lib/i18n";
 
 type TravelMode = "Avião" | "Barco" | "Carro" | "Mota";
 type TravelStatus = "open" | "received" | "closed" | "expired";
@@ -35,6 +36,7 @@ const muted: React.CSSProperties = { color: "#B5C3D8" };
 type Props = { user: User | null; isAdmin: boolean; onAuthClick: () => void };
 
 export default function ConectaEncomendasRotas({ user, isAdmin, onAuthClick }: Props) {
+  const { t } = useLanguage();
   const [offers, setOffers] = useState<TravelOffer[]>([]);
   const [mode, setMode] = useState<TravelMode>("Avião");
   const [origin, setOrigin] = useState(""); const [destination, setDestination] = useState("");
@@ -137,59 +139,59 @@ export default function ConectaEncomendasRotas({ user, isAdmin, onAuthClick }: P
 
       <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,340px),1fr))", gap: 22, alignItems: "start" }}>
         <form onSubmit={publish} style={{ ...panel, padding: "22px clamp(16px,3vw,24px)" }}>
-          <h2 style={{ margin: "0 0 5px", fontSize: 21, fontWeight: 800, letterSpacing: "-.02em" }}>Publicar uma viagem</h2>
+          <h2 style={{ margin: "0 0 5px", fontSize: 21, fontWeight: 800, letterSpacing: "-.02em" }}>{t("Publicar uma viagem")}</h2>
           <p style={{ ...muted, margin: "0 0 19px", fontSize: 13, lineHeight: 1.6 }}>{user ? "A oferta ficará associada à sua conta." : "Entre na sua conta para publicar uma viagem."}</p>
-          <label style={label}>Meio de transporte<select value={mode} onChange={e => setMode(e.target.value as TravelMode)} style={field}>{travelModes.map(item => <option key={item.name}>{item.name}</option>)}</select></label>
+          <label style={label}>{t("Meio de transporte")}<select value={mode} onChange={e => setMode(e.target.value as TravelMode)} style={field}>{travelModes.map(item => <option key={item.name}>{item.name}</option>)}</select></label>
           <datalist id="cabo-verde-localidades">{caboVerdeLocations.map(location => <option key={location} value={location} />)}</datalist>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(135px,1fr))", gap: 12, marginTop: 14 }}>
-            <label style={label}>Origem<input required list="cabo-verde-localidades" maxLength={100} value={origin} onChange={e => setOrigin(e.target.value)} placeholder="Pesquisar ou selecionar localidade" style={field} /></label>
-            <label style={label}>Destino<input required list="cabo-verde-localidades" maxLength={100} value={destination} onChange={e => setDestination(e.target.value)} placeholder="Pesquisar ou selecionar localidade" style={field} /></label>
+            <label style={label}>{t("Origem")}<input required list="cabo-verde-localidades" maxLength={100} value={origin} onChange={e => setOrigin(e.target.value)} placeholder={t("Pesquisar ou selecionar localidade")} style={field} /></label>
+            <label style={label}>{t("Destino")}<input required list="cabo-verde-localidades" maxLength={100} value={destination} onChange={e => setDestination(e.target.value)} placeholder={t("Pesquisar ou selecionar localidade")} style={field} /></label>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(135px,1fr))", gap: 12, marginTop: 14 }}>
-            <label style={label}>Data da partida<input required type="date" min={new Date().toISOString().slice(0,10)} value={date} onChange={e => setDate(e.target.value)} style={field} /></label>
-            <label style={label}>Hora da partida<input required type="time" value={time} onChange={e => setTime(e.target.value)} style={field} /></label>
+            <label style={label}>{t("Data da partida")}<input required type="date" min={new Date().toISOString().slice(0,10)} value={date} onChange={e => setDate(e.target.value)} style={field} /></label>
+            <label style={label}>{t("Hora da partida")}<input required type="time" value={time} onChange={e => setTime(e.target.value)} style={field} /></label>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(135px,1fr))", gap: 12, marginTop: 14 }}>
-            <label style={label}>Data prevista de chegada<input required type="date" min={date || new Date().toISOString().slice(0,10)} value={arrivalDate} onChange={e => setArrivalDate(e.target.value)} style={field} /></label>
-            <label style={label}>Hora prevista de chegada<input required type="time" value={arrivalTime} onChange={e => setArrivalTime(e.target.value)} style={field} /></label>
+            <label style={label}>{t("Data prevista de chegada")}<input required type="date" min={date || new Date().toISOString().slice(0,10)} value={arrivalDate} onChange={e => setArrivalDate(e.target.value)} style={field} /></label>
+            <label style={label}>{t("Hora prevista de chegada")}<input required type="time" value={arrivalTime} onChange={e => setArrivalTime(e.target.value)} style={field} /></label>
           </div>
-          <label style={{ ...label, marginTop: 14 }}>Nome<input required maxLength={80} value={name} onChange={e => setName(e.target.value)} placeholder="Como gostaria de ser identificado" style={field} /></label>
-          <label style={{ ...label, marginTop: 14 }}>Telefone / WhatsApp<input required type="tel" maxLength={24} value={phone} onChange={e => setPhone(e.target.value)} placeholder="+238 ..." style={field} /></label>
-          <label style={{ ...label, marginTop: 14 }}>Disponibilidade ou observações (opcional)<textarea maxLength={400} value={notes} onChange={e => setNotes(e.target.value)} placeholder="Ex.: Tenho espaço para uma pequena encomenda. Condições a combinar diretamente." rows={3} style={{ ...field, resize: "vertical" }} /></label>
+          <label style={{ ...label, marginTop: 14 }}>{t("Nome")}<input required maxLength={80} value={name} onChange={e => setName(e.target.value)} placeholder={t("Como gostaria de ser identificado")} style={field} /></label>
+          <label style={{ ...label, marginTop: 14 }}>{t("Telefone / WhatsApp")}<input required type="tel" maxLength={24} value={phone} onChange={e => setPhone(e.target.value)} placeholder="+238 ..." style={field} /></label>
+          <label style={{ ...label, marginTop: 14 }}>{t("Disponibilidade ou observações (opcional)")}<textarea maxLength={400} value={notes} onChange={e => setNotes(e.target.value)} placeholder={t("Ex.: Tenho espaço para uma pequena encomenda. Condições a combinar diretamente.")} rows={3} style={{ ...field, resize: "vertical" }} /></label>
           <label style={{ display: "flex", alignItems: "flex-start", gap: 9, marginTop: 15, color: "#D7E6F4", fontSize: 12, lineHeight: 1.55 }}>
             <input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} style={{ marginTop: 2 }} />
-            Autorizo que o meu nome e contacto sejam apresentados publicamente nesta oferta para permitir o contacto direto.
+            {t("Autorizo que o meu nome e contacto sejam apresentados publicamente nesta oferta para permitir o contacto direto.")}
           </label>
-          <button type="submit" disabled={busy} style={{ width: "100%", marginTop: 18, padding: "13px 16px", borderRadius: 10, border: 0, background: busy ? "#475569" : "linear-gradient(135deg,#2563EB,#1D4ED8)", color: "#fff", fontWeight: 800, cursor: busy ? "wait" : "pointer", fontSize: 14, fontFamily: "inherit", boxShadow: "0 8px 18px rgba(37,99,235,.22)" }}>{busy ? "A guardar…" : "Publicar viagem"}</button>
-          {!user && <button type="button" onClick={onAuthClick} style={{ width: "100%", marginTop: 9, padding: 12, borderRadius: 10, border: "1px solid rgba(181,195,216,.25)", background: "#151F33", color: "#E2E8F0", fontWeight: 700, cursor: "pointer" }}>Entrar na minha conta</button>}
+          <button type="submit" disabled={busy} style={{ width: "100%", marginTop: 18, padding: "13px 16px", borderRadius: 10, border: 0, background: busy ? "#475569" : "linear-gradient(135deg,#2563EB,#1D4ED8)", color: "#fff", fontWeight: 800, cursor: busy ? "wait" : "pointer", fontSize: 14, fontFamily: "inherit", boxShadow: "0 8px 18px rgba(37,99,235,.22)" }}>{busy ? t("A guardar…") : t("Publicar viagem")}</button>
+          {!user && <button type="button" onClick={onAuthClick} style={{ width: "100%", marginTop: 9, padding: 12, borderRadius: 10, border: "1px solid rgba(181,195,216,.25)", background: "#151F33", color: "#E2E8F0", fontWeight: 700, cursor: "pointer" }}>{t("Entrar na minha conta")}</button>}
           {notice && <p role="status" style={{ color: "#BFDBFE", fontSize: 13, lineHeight: 1.55, marginBottom: 0 }}>{notice}</p>}
-          <p style={{ color: "#94A3B8", fontSize: 12, lineHeight: 1.55, marginBottom: 0 }}>Só publique contactos que aceita partilhar. Não envie artigos proibidos ou perigosos e confirme os limites e regras do operador.</p>
+          <p style={{ color: "#94A3B8", fontSize: 12, lineHeight: 1.55, marginBottom: 0 }}>{t("Só publique contactos que aceita partilhar. Não envie artigos proibidos ou perigosos e confirme os limites e regras do operador.")}</p>
         </form>
 
         <div>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: 10, flexWrap: "wrap" }}>
-            <div><h2 style={{ fontSize: 21, fontWeight: 800, letterSpacing: "-.02em", margin: "0 0 5px" }}>Viagens disponíveis</h2><p style={{ ...muted, fontSize: 13, margin: 0 }}>Contacte diretamente a pessoa que publicou.</p></div>
+            <div><h2 style={{ fontSize: 21, fontWeight: 800, letterSpacing: "-.02em", margin: "0 0 5px" }}>{t("Viagens disponíveis")}</h2><p style={{ ...muted, fontSize: 13, margin: 0 }}>{t("Contacte diretamente a pessoa que publicou.")}</p></div>
             <span style={{ color: "#94A3B8", fontSize: 12 }}>{filtered.length} ofertas</span>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: 10, margin: "15px 0" }}>
-            <select aria-label="Filtrar transporte" value={filterMode} onChange={e => setFilterMode(e.target.value)} style={field}><option>Todos</option>{travelModes.map(item => <option key={item.name}>{item.name}</option>)}</select>
-            <input aria-label="Filtrar origem" list="cabo-verde-localidades" value={filterOrigin} onChange={e => setFilterOrigin(e.target.value)} placeholder="Filtrar origem" style={field} />
-            <input aria-label="Filtrar destino" list="cabo-verde-localidades" value={filterDestination} onChange={e => setFilterDestination(e.target.value)} placeholder="Filtrar destino" style={{ ...field, gridColumn: "1 / -1" }} />
+            <select aria-label={t("Filtrar transporte")} value={filterMode} onChange={e => setFilterMode(e.target.value)} style={field}><option>{t("Todos")}</option>{travelModes.map(item => <option key={item.name}>{item.name}</option>)}</select>
+            <input aria-label={t("Filtrar origem")} list="cabo-verde-localidades" value={filterOrigin} onChange={e => setFilterOrigin(e.target.value)} placeholder={t("Filtrar origem")} style={field} />
+            <input aria-label={t("Filtrar destino")} list="cabo-verde-localidades" value={filterDestination} onChange={e => setFilterDestination(e.target.value)} placeholder={t("Filtrar destino")} style={{ ...field, gridColumn: "1 / -1" }} />
           </div>
-          {loading ? <div style={{ ...panel, padding: 25, textAlign: "center", ...muted }}>A carregar viagens…</div> : filtered.length === 0 ? <div style={{ ...panel, borderStyle: "dashed", padding: 25, textAlign: "center" }}><h3 style={{ margin: "0 0 7px", fontSize: 17 }}>Ainda não há viagens publicadas</h3><p style={{ ...muted, margin: 0, lineHeight: 1.6, fontSize: 13 }}>Quando alguém publicar uma viagem, a oferta aparecerá aqui. Não mostramos viagens fictícias.</p></div> :
+          {loading ? <div style={{ ...panel, padding: 25, textAlign: "center", ...muted }}>{t("A carregar viagens…")}</div> : filtered.length === 0 ? <div style={{ ...panel, borderStyle: "dashed", padding: 25, textAlign: "center" }}><h3 style={{ margin: "0 0 7px", fontSize: 17 }}>{t("Ainda não há viagens publicadas")}</h3><p style={{ ...muted, margin: 0, lineHeight: 1.6, fontSize: 13 }}>{t("Quando alguém publicar uma viagem, a oferta aparecerá aqui. Não mostramos viagens fictícias.")}</p></div> :
             <div style={{ display: "grid", gap: 13 }}>{filtered.map(o => <article key={o.id} style={{ ...panel, overflow: "hidden" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 13, padding: 14, borderBottom: "1px solid rgba(181,195,216,.13)" }}>
                 <img src={modeImage(o.mode)} alt="" style={{ width: 76, height: 58, objectFit: "cover", borderRadius: 9 }} />
-                <div style={{ flex: 1 }}><div style={{ color: "#93C5FD", fontWeight: 800, fontSize: 12, letterSpacing: ".06em" }}>VIAGEM DE {o.mode.toUpperCase()}</div><div style={{ color: "#BFDBFE", fontWeight: 750, fontSize: 12, marginTop: 5 }}>ROTA PUBLICADA</div></div>
+                <div style={{ flex: 1 }}><div style={{ color: "#93C5FD", fontWeight: 800, fontSize: 12, letterSpacing: ".06em" }}>{t("VIAGEM DE")} {t(o.mode).toUpperCase()}</div><div style={{ color: "#BFDBFE", fontWeight: 750, fontSize: 12, marginTop: 5 }}>{t("ROTA PUBLICADA")}</div></div>
               </div>
               <div style={{ padding: 17 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", margin: "0 0 12px" }}><strong style={{ fontSize: 18 }}>{o.origin}</strong><span style={{ color: "#60A5FA" }}>→</span><strong style={{ fontSize: 18 }}>{o.destination}</strong></div>
-                <div style={{ ...muted, fontSize: 13, lineHeight: 1.9 }}>Partida: {o.travel_date} · {o.travel_time.slice(0,5)}<br />Chegada prevista: {o.arrival_date} · {o.arrival_time.slice(0,5)}<br />{o.display_name}{o.notes && <><br />{o.notes}</>}</div>
+                <div style={{ ...muted, fontSize: 13, lineHeight: 1.9 }}>{t("Partida:")} {o.travel_date} · {o.travel_time.slice(0,5)}<br />{t("Chegada prevista:")} {o.arrival_date} · {o.arrival_time.slice(0,5)}<br />{o.display_name}{o.notes && <><br />{o.notes}</>}</div>
                 {<div style={{ display: "flex", gap: 9, marginTop: 15, flexWrap: "wrap" }}>
                   <a href={`https://wa.me/${whatsappNumber(o.phone)}?text=${encodeURIComponent(`Olá, vi a sua viagem de ${o.origin} para ${o.destination} no CaboVerde Conecta. Gostaria de combinar consigo os detalhes de uma encomenda. Ainda tem disponibilidade?`)}`} target="_blank" rel="noreferrer" style={{ flex: 1, minWidth: 125, textAlign: "center", padding: 11, borderRadius: 9, background: "#16865B", color: "#fff", textDecoration: "none", fontWeight: 750, fontSize: 13 }}>WhatsApp</a>
-                  <a href={`tel:${o.phone}`} style={{ flex: 1, minWidth: 100, textAlign: "center", padding: 11, borderRadius: 9, background: "#243B5A", border: "1px solid rgba(181,195,216,.16)", color: "#fff", textDecoration: "none", fontWeight: 750, fontSize: 13 }}>Ligar</a>
+                  <a href={`tel:${o.phone}`} style={{ flex: 1, minWidth: 100, textAlign: "center", padding: 11, borderRadius: 9, background: "#243B5A", border: "1px solid rgba(181,195,216,.16)", color: "#fff", textDecoration: "none", fontWeight: 750, fontSize: 13 }}>{t("Ligar")}</a>
                 </div>}
-                {user && ((o.owner_id === user.id && o.status === "open") || isAdmin) && <div style={{ display: "flex", gap: 8, marginTop: 12 }}>{o.owner_id === user.id && o.status === "open" && <button type="button" onClick={() => void closeOffer(o)} style={{ flex: 1, padding: 9, borderRadius: 8, background: "#243B5A", border: "1px solid rgba(181,195,216,.2)", color: "#fff", cursor: "pointer" }}>Encerrar oferta</button>}<button type="button" onClick={() => void deleteOffer(o)} style={{ padding: 9, borderRadius: 8, background: "#451A1A", border: "1px solid rgba(248,113,113,.25)", color: "#FECACA", cursor: "pointer" }}>{isAdmin && o.owner_id !== user.id ? "Eliminar rota (admin)" : "Eliminar"}</button></div>}
+                {user && ((o.owner_id === user.id && o.status === "open") || isAdmin) && <div style={{ display: "flex", gap: 8, marginTop: 12 }}>{o.owner_id === user.id && o.status === "open" && <button type="button" onClick={() => void closeOffer(o)} style={{ flex: 1, padding: 9, borderRadius: 8, background: "#243B5A", border: "1px solid rgba(181,195,216,.2)", color: "#fff", cursor: "pointer" }}>{t("Encerrar oferta")}</button>}<button type="button" onClick={() => void deleteOffer(o)} style={{ padding: 9, borderRadius: 8, background: "#451A1A", border: "1px solid rgba(248,113,113,.25)", color: "#FECACA", cursor: "pointer" }}>{isAdmin && o.owner_id !== user.id ? "Eliminar rota (admin)" : "Eliminar"}</button></div>}
               </div>
             </article>)}</div>}
           {notice && <p role="status" style={{ color: "#BFDBFE", fontSize: 13, lineHeight: 1.55 }}>{notice}</p>}
