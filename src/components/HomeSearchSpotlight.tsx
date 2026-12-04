@@ -1,4 +1,5 @@
 import React from "react";
+import { useLanguage } from "../lib/i18n";
 
 type HomeSearchSpotlightProps = {
   query: string;
@@ -23,6 +24,7 @@ export default function HomeSearchSpotlight({
   categories,
   islands,
 }: HomeSearchSpotlightProps) {
+  const { t } = useLanguage();
   const popularCategories = QUICK_CATEGORIES.filter((item) => categories.includes(item));
 
   function submitSearch(event: React.FormEvent) {
@@ -31,7 +33,7 @@ export default function HomeSearchSpotlight({
   }
 
   return (
-    <section className="home-search-spotlight" aria-label="Pesquisa principal de anúncios">
+    <section className="home-search-spotlight" aria-label={t("Pesquisa principal de anúncios")}>
       <style>{`
         .home-search-spotlight { margin: 0 auto 1.65rem; padding: clamp(1.1rem, 3.2vw, 2rem); border: 1px solid rgba(96,165,250,.42); border-radius: 22px; background: radial-gradient(ellipse at 12% 0%, rgba(37,99,235,.24), transparent 48%), linear-gradient(135deg,#111D34 0%,#142944 58%,#102D35 100%); box-shadow: 0 22px 52px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.06); }
         .home-search-kicker { display:flex; align-items:center; gap:.55rem; margin-bottom:.55rem; color:#75E8C0; font-size:.72rem; font-weight:850; letter-spacing:.15em; text-transform:uppercase; }
@@ -64,32 +66,32 @@ export default function HomeSearchSpotlight({
           .home-search-chip { padding:.48rem .12rem; font-size:.72rem; }
         }
       `}</style>
-      <div className="home-search-kicker"><span aria-hidden="true" style={{ width:8,height:8,borderRadius:99,background:"#38D6A0",boxShadow:"0 0 12px rgba(56,214,160,.65)" }} /> Encontre no mercado de Cabo Verde</div>
-      <h2 className="home-search-title">O que procura hoje?</h2>
-      <p className="home-search-subtitle">Pesquise anúncios, produtos, imóveis, viaturas, profissionais e serviços em todo o país.</p>
+      <div className="home-search-kicker"><span aria-hidden="true" style={{ width:8,height:8,borderRadius:99,background:"#38D6A0",boxShadow:"0 0 12px rgba(56,214,160,.65)" }} /> {t("Encontre no mercado de Cabo Verde")}</div>
+      <h2 className="home-search-title">{t("O que procura hoje?")}</h2>
+      <p className="home-search-subtitle">{t("Pesquise anúncios, produtos, imóveis, viaturas, profissionais e serviços em todo o país.")}</p>
       <form className="home-search-form" onSubmit={submitSearch}>
         <input
           className="home-search-input"
           type="search"
-          aria-label="O que procura?"
+          aria-label={t("O que procura?")}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Ex.: apartamento na Praia, eletricista, Toyota..."
+          placeholder={t("Ex.: apartamento na Praia, eletricista, Toyota...")}
         />
-        <select className="home-search-select" aria-label="Pesquisar por categoria" value={category} onChange={(event) => setCategory(event.target.value)}>
-          <option value="">Todas as categorias</option>
-          {categories.map((item) => <option key={item} value={item}>{item}</option>)}
+        <select className="home-search-select" aria-label={t("Pesquisar por categoria")} value={category} onChange={(event) => setCategory(event.target.value)}>
+          <option value="">{t("Todas as categorias")}</option>
+          {categories.map((item) => <option key={item} value={item}>{t(item)}</option>)}
         </select>
-        <select className="home-search-select" aria-label="Pesquisar por ilha" value={island} onChange={(event) => setIsland(event.target.value)}>
-          <option value="">Todas as ilhas</option>
+        <select className="home-search-select" aria-label={t("Pesquisar por ilha")} value={island} onChange={(event) => setIsland(event.target.value)}>
+          <option value="">{t("Todas as ilhas")}</option>
           {islands.map((item) => <option key={item} value={item}>{item}</option>)}
         </select>
-        <button className="home-search-submit" type="submit">⌕ &nbsp; Pesquisar</button>
+        <button className="home-search-submit" type="submit">⌕ &nbsp; {t("Pesquisar")}</button>
       </form>
-      <div className="home-search-quick" aria-label="Categorias populares">
-        <span className="home-search-quick-label">Mais procurados:</span>
+      <div className="home-search-quick" aria-label={t("Categorias populares")}>
+        <span className="home-search-quick-label">{t("Mais procurados:")}</span>
         {popularCategories.map((item) => (
-          <button key={item} type="button" className="home-search-chip" aria-pressed={category === item} onClick={() => setCategory(category === item ? "" : item)}>{item}</button>
+          <button key={item} type="button" className="home-search-chip" aria-pressed={category === item} onClick={() => setCategory(category === item ? "" : item)}>{t(item)}</button>
         ))}
       </div>
     </section>

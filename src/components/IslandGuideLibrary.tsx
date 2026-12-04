@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useLanguage } from "../lib/i18n";
 
 type GuideEntry = { title: string; text: string; tip?: string };
 type GuideCategory = { id: string; label: string; icon: string; intro: string; entries: GuideEntry[] };
@@ -131,12 +132,13 @@ const guideLibrary: Record<string, IslandGuide> = {
 };
 
 export default function IslandGuideLibrary({ island }: { island: string }) {
+  const { t } = useLanguage();
   const guide = guideLibrary[island];
   const [activeCategory, setActiveCategory] = useState("historia");
-  if (!guide) return <section className="discover-guide-library"><h3>Guia de {island} em preparação</h3><p>Estamos a reunir histórias, cultura, gastronomia, lugares, rotas e informação prática desta ilha. O conteúdo será acrescentado com atenção às referências locais.</p></section>;
+  if (!guide) return <section className="discover-guide-library"><h3>{t("Guia de")} {island} {t("em preparação")}</h3><p>{t("Estamos a reunir histórias, cultura, gastronomia, lugares, rotas e informação prática desta ilha. O conteúdo será acrescentado com atenção às referências locais.")}</p></section>;
   const category = guide.categories.find((item) => item.id === activeCategory) ?? guide.categories[0];
   return (
-    <section className="discover-guide-library" aria-label={`Guia completo de ${island}`}>
+    <section className="discover-guide-library" aria-label={`${t("Guia completo de")} ${island}`}>
       <style>{`
         .discover-guide-library{margin-top:1rem;padding:clamp(.85rem,2.5vw,1.25rem);border:1px solid rgba(56,214,160,.27);border-radius:17px;background:linear-gradient(145deg,rgba(7,15,30,.84),rgba(13,35,49,.78))}
         .discover-library-heading{margin-bottom:1rem}.discover-library-heading h3{margin:0 0 .35rem;color:#F8FAFC;font-size:1.2rem}.discover-library-heading p{margin:0;color:#B5C3D8;font-size:.86rem;line-height:1.6}
@@ -153,15 +155,15 @@ export default function IslandGuideLibrary({ island }: { island: string }) {
         .discover-library-tip strong{color:#A7F3D0}.discover-library-sources{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem;color:#8294AC;font-size:.72rem}.discover-library-sources a{color:#9CC7F5;text-decoration:underline;text-underline-offset:3px}
         @media(max-width:760px){.discover-library-categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:.42rem}.discover-library-category{min-height:44px;padding:.5rem;font-size:.76rem}.discover-library-entries{grid-template-columns:1fr}.discover-library-content{padding:.75rem}.discover-library-entry{padding:.75rem}}
       `}</style>
-      <div className="discover-library-heading"><h3>Explore {island} por temas</h3><p>{guide.subtitle} Escolha uma categoria para abrir histórias, sugestões e dicas de visita.</p></div>
-      <nav className="discover-library-categories" aria-label={`Categorias do guia de ${island}`}>
-        {guide.categories.map((item) => <button key={item.id} type="button" className="discover-library-category" aria-pressed={activeCategory === item.id} onClick={() => setActiveCategory(item.id)}><span aria-hidden="true">{item.icon}</span><span>{item.label}</span></button>)}
+      <div className="discover-library-heading"><h3>{t("Explore a ilha por temas")}: {island}</h3><p>{t(guide.subtitle)} {t("Escolha uma categoria para abrir histórias, sugestões e dicas de visita.")}</p></div>
+      <nav className="discover-library-categories" aria-label={`${t("Categorias do guia de")} ${island}`}>
+        {guide.categories.map((item) => <button key={item.id} type="button" className="discover-library-category" aria-pressed={activeCategory === item.id} onClick={() => setActiveCategory(item.id)}><span aria-hidden="true">{item.icon}</span><span>{t(item.label)}</span></button>)}
       </nav>
       <div className="discover-library-content" aria-live="polite">
-        <h4>{category.icon} {category.label}</h4><p className="discover-library-intro">{category.intro}</p>
-        <div className="discover-library-entries">{category.entries.map((entry) => <article className="discover-library-entry" key={entry.title}><h5>{entry.title}</h5><p>{entry.text}</p>{entry.tip && <div className="discover-library-tip"><strong>Dica:</strong> {entry.tip}</div>}</article>)}</div>
+        <h4>{category.icon} {t(category.label)}</h4><p className="discover-library-intro">{t(category.intro)}</p>
+        <div className="discover-library-entries">{category.entries.map((entry) => <article className="discover-library-entry" key={entry.title}><h5>{t(entry.title)}</h5><p>{t(entry.text)}</p>{entry.tip && <div className="discover-library-tip"><strong>{t("Dica:")}</strong> {t(entry.tip)}</div>}</article>)}</div>
       </div>
-      <div className="discover-library-sources"><span>Para aprofundar:</span>{guide.sources.map((source) => <a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.label}</a>)}</div>
+      <div className="discover-library-sources"><span>{t("Para aprofundar:")}</span>{guide.sources.map((source) => <a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.label}</a>)}</div>
     </section>
   );
 }

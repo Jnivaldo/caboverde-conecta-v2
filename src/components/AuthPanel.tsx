@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "../lib/supabase";
+import { useLanguage } from "../lib/i18n";
 
 function getAuthRedirectUrl() {
   return window.location.origin;
@@ -14,6 +15,7 @@ interface AuthPanelProps {
 }
 
 export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelProps) {
+  const { t } = useLanguage();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -39,8 +41,8 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
         if (data.session?.user) onSignedIn(data.session.user);
         setFeedback(
           data.session
-            ? "Conta criada e sessão iniciada."
-            : "Conta criada. Verifique o seu email e confirme o endereço antes de iniciar sessão."
+            ? t("Conta criada e sessão iniciada.")
+            : t("Conta criada. Verifique o seu email e confirme o endereço antes de iniciar sessão.")
         );
       } else {
         const { data, error } = await supabase.auth.signInWithPassword({
@@ -49,10 +51,10 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
         });
         if (error) throw error;
         if (data.user) onSignedIn(data.user);
-        setFeedback("Sessão iniciada com sucesso.");
+        setFeedback(t("Sessão iniciada com sucesso."));
       }
     } catch (error) {
-      setFeedback(error instanceof Error ? error.message : "Não foi possível concluir a autenticação.");
+      setFeedback(error instanceof Error ? error.message : t("Não foi possível concluir a autenticação."));
     } finally {
       setLoading(false);
     }
@@ -68,14 +70,14 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
       });
       if (error) throw error;
     } catch (error) {
-      setFeedback(error instanceof Error ? error.message : "Não foi possível iniciar a ligação ao Google.");
+      setFeedback(error instanceof Error ? error.message : t("Não foi possível iniciar a ligação ao Google."));
       setLoading(false);
     }
   }
 
   async function sendRecovery() {
     if (!email.trim()) {
-      setFeedback("Indique primeiro o email da sua conta.");
+      setFeedback(t("Indique primeiro o email da sua conta."));
       return;
     }
     setLoading(true);
@@ -85,9 +87,9 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
         redirectTo: getAuthRedirectUrl(),
       });
       if (error) throw error;
-      setFeedback("Enviámos um link de recuperação para o seu email. Verifique também a pasta de spam.");
+      setFeedback(t("Enviámos um link de recuperação para o seu email. Verifique também a pasta de spam."));
     } catch (error) {
-      setFeedback(error instanceof Error ? error.message : "Não foi possível enviar o link de recuperação. Tente novamente.");
+      setFeedback(error instanceof Error ? error.message : t("Não foi possível enviar o link de recuperação. Tente novamente."));
     } finally {
       setLoading(false);
     }
@@ -102,10 +104,10 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
       if (error) throw error;
       setRecoveryMode(false);
       setNewPassword("");
-      setFeedback("Palavra-passe atualizada com sucesso.");
+      setFeedback(t("Palavra-passe atualizada com sucesso."));
       window.history.replaceState({}, document.title, window.location.pathname);
     } catch (error) {
-      setFeedback(error instanceof Error ? error.message : "Não foi possível atualizar a palavra-passe. Solicite um novo link de recuperação.");
+      setFeedback(error instanceof Error ? error.message : t("Não foi possível atualizar a palavra-passe. Solicite um novo link de recuperação."));
     } finally {
       setLoading(false);
     }
@@ -119,7 +121,7 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
       setFeedback(error.message);
       return;
     }
-    setFeedback("Sessão terminada.");
+    setFeedback(t("Sessão terminada."));
     onSignedOut();
   }
 
@@ -128,10 +130,10 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
       <div style={{ display: "grid", gap: "0.65rem" }}>
         <form onSubmit={updateRecoveredPassword} style={{ display: "grid", gap: "0.65rem" }}>
           <label style={labelStyle}>
-            Nova palavra-passe
-            <div style={passwordFieldStyle}><input type={showNewPassword ? "text" : "password"} required minLength={8} autoComplete="new-password" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} placeholder="Mínimo de 8 caracteres" style={passwordInputStyle} /><button type="button" aria-label={showNewPassword ? "Ocultar palavra-passe" : "Mostrar palavra-passe"} aria-pressed={showNewPassword} onClick={() => setShowNewPassword((value) => !value)} style={eyeButtonStyle}>{showNewPassword ? "Ocultar" : "Mostrar"} <span aria-hidden="true">◉</span></button></div>
+            {t("Nova palavra-passe")}
+            <div style={passwordFieldStyle}><input type={showNewPassword ? "text" : "password"} required minLength={8} autoComplete="new-password" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} placeholder={t("Mínimo de 8 caracteres")} style={passwordInputStyle} /><button type="button" aria-label={showNewPassword ? t("Ocultar palavra-passe") : t("Mostrar palavra-passe")} aria-pressed={showNewPassword} onClick={() => setShowNewPassword((value) => !value)} style={eyeButtonStyle}>{showNewPassword ? t("Ocultar") : t("Mostrar")} <span aria-hidden="true">◉</span></button></div>
           </label>
-          <button type="submit" disabled={loading} style={activeButtonStyle}>{loading ? "Aguarde..." : "Guardar nova palavra-passe"}</button>
+          <button type="submit" disabled={loading} style={activeButtonStyle}>{loading ? t("Aguarde...") : t("Guardar nova palavra-passe")}</button>
         </form>
         {feedback && <p role="status" style={messageStyle}>{feedback}</p>}
       </div>
@@ -142,11 +144,11 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
     return (
       <div style={{ display: "grid", gap: "0.65rem" }}>
         <div style={{ color: "#38D6A0", fontSize: "0.88rem", fontWeight: 700 }}>
-          Sessão autenticada
+          {t("Sessão autenticada")}
         </div>
         <div style={{ color: "#F8FAFC", fontSize: "0.9rem" }}>{user.email}</div>
         <button type="button" onClick={signOut} disabled={loading} style={logoutButtonStyle}>
-          {loading ? "Aguarde..." : "Sair da conta"}
+          {loading ? t("Aguarde...") : t("Sair da conta")}
         </button>
         {feedback && <p role="status" style={messageStyle}>{feedback}</p>}
       </div>
@@ -157,10 +159,10 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
     <div style={{ display: "grid", gap: "0.7rem" }}>
       <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
         <button type="button" onClick={() => { setMode("signin"); setFeedback(""); }} style={mode === "signin" ? activeButtonStyle : buttonStyle}>
-          Entrar
+          {t("Entrar")}
         </button>
         <button type="button" onClick={() => { setMode("signup"); setFeedback(""); }} style={mode === "signup" ? activeButtonStyle : buttonStyle}>
-          Criar conta
+          {t("Criar conta")}
         </button>
       </div>
       <button type="button" onClick={signInWithGoogle} disabled={loading} className="google-auth-button" style={googleButtonStyle}>
@@ -170,30 +172,30 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
           <path fill="#FBBC05" d="M12.6 27.5a12 12 0 0 1 0-7v-5.2H5.8a20 20 0 0 0 0 17.4l6.8-5.2Z"/>
           <path fill="#EA4335" d="M24 12.1c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6.1 29.5 4 24 4A20 20 0 0 0 5.8 15.3l6.8 5.2c1.6-4.8 6.1-8.4 11.4-8.4Z"/>
         </svg>
-        <span>{loading ? "A ligar ao Google..." : "Continuar com Google"}</span>
+        <span>{loading ? t("A ligar ao Google...") : t("Continuar com Google")}</span>
       </button>
-      <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", color: "#8FA2BD", fontSize: "0.75rem" }}><span style={{ height: 1, background: "rgba(181,195,216,.2)", flex: 1 }} />ou com email<span style={{ height: 1, background: "rgba(181,195,216,.2)", flex: 1 }} /></div>
+      <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", color: "#8FA2BD", fontSize: "0.75rem" }}><span style={{ height: 1, background: "rgba(181,195,216,.2)", flex: 1 }} />{t("ou com email")}<span style={{ height: 1, background: "rgba(181,195,216,.2)", flex: 1 }} /></div>
       <form onSubmit={submit} style={{ display: "grid", gap: "0.65rem" }}>
         <label style={labelStyle}>
-          Email
+          {t("Email")}
           <input type="email" required autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="seu@email.com" style={inputStyle} />
         </label>
         <label style={labelStyle}>
-          Palavra-passe
-          <div style={passwordFieldStyle}><input type={showPassword ? "text" : "password"} required minLength={8} autoComplete={mode === "signup" ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Mínimo de 8 caracteres" style={passwordInputStyle} /><button type="button" aria-label={showPassword ? "Ocultar palavra-passe" : "Mostrar palavra-passe"} aria-pressed={showPassword} onClick={() => setShowPassword((value) => !value)} style={eyeButtonStyle}>{showPassword ? "Ocultar" : "Mostrar"} <span aria-hidden="true">◉</span></button></div>
+          {t("Palavra-passe")}
+          <div style={passwordFieldStyle}><input type={showPassword ? "text" : "password"} required minLength={8} autoComplete={mode === "signup" ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} placeholder={t("Mínimo de 8 caracteres")} style={passwordInputStyle} /><button type="button" aria-label={showPassword ? t("Ocultar palavra-passe") : t("Mostrar palavra-passe")} aria-pressed={showPassword} onClick={() => setShowPassword((value) => !value)} style={eyeButtonStyle}>{showPassword ? t("Ocultar") : t("Mostrar")} <span aria-hidden="true">◉</span></button></div>
         </label>
         <button type="submit" disabled={loading} style={activeButtonStyle}>
-          {loading ? "Aguarde..." : mode === "signup" ? "Criar conta" : "Entrar na minha conta"}
+          {loading ? t("Aguarde...") : mode === "signup" ? t("Criar conta") : t("Entrar na minha conta")}
         </button>
         {mode === "signin" && (
           <button type="button" disabled={loading} onClick={sendRecovery} style={{ ...buttonStyle, textAlign: "left" }}>
-            Esqueci a palavra-passe
+            {t("Esqueci a palavra-passe")}
           </button>
         )}
       </form>
       {feedback && <p role="status" style={messageStyle}>{feedback}</p>}
       <p style={{ margin: 0, color: "#B5C3D8", fontSize: "0.78rem", lineHeight: 1.45 }}>
-        A confirmação do email é necessária para ativar uma conta nova. A palavra-passe é gerida pelo serviço seguro de autenticação.
+        {t("A confirmação do email é necessária para ativar uma conta nova. A palavra-passe é gerida pelo serviço seguro de autenticação.")}
       </p>
     </div>
   );

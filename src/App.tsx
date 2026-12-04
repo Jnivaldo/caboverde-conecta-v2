@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./responsive.css";import type { User } from "@supabase/supabase-js";
 import { supabase } from "./lib/supabase";
+import { useLanguage, type Language } from "./lib/i18n";
 const shareLinkStyle: React.CSSProperties = { display: "flex", alignItems: "center", justifyContent: "center", minHeight: 46, padding: ".7rem .75rem", border: "1px solid rgba(181,195,216,.24)", borderRadius: 10, color: "#E6EEF8", background: "rgba(255,255,255,.055)", textDecoration: "none", textAlign: "center", fontSize: ".88rem", fontWeight: 750 };
 const AuthPanel = React.lazy(() => import("./components/AuthPanel"));
 const ListingMediaPicker = React.lazy(() => import("./components/ListingMediaPicker"));
@@ -249,8 +250,10 @@ function ListingDescription({ description }: { description: string }) {
 }
 
 export default function App() {
+  const { language, setLanguage, t } = useLanguage();
   useEffect(() => { document.getElementById('homepage-seo-content')?.remove(); }, []);
   const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional">("home");
+  const mobileNavRef = useRef<HTMLElement | null>(null);
   const [procurementFocus, setProcurementFocus] = useState<{ requestId: string; offerId?: string } | null>(null);
   const [listings, setListings] = useState<Listing[]>(INITIAL_LISTINGS);
   const [featuredPromotions, setFeaturedPromotions] = useState<Array<{ id: string; listing_id: string; owner_id: string; amount_cve: number; duration_days: number; status: string; bank?: "BCA" | "BCN" | null; payment_code?: string | null; payment_reference: string | null; admin_note: string | null; created_at: string; featured_until: string | null }>>([]);
@@ -1144,28 +1147,30 @@ export default function App() {
                 <span>CABO</span><span style={{ color: "#38D6A0" }}>VERDE</span> <span style={{ color: "#FFD43B" }}>CONECTA</span>
               </strong>
               <div className="site-brand-campaign" style={{ fontSize: "0.82rem", color: "#38D6A0", fontWeight: 600 }}>
-                Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE
+                {t("Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE")}
               </div>
             </div>
           </div>
 
-          <nav className="mobile-nav-marquee" aria-label="Navegação principal">
+          <div className="mobile-nav-shell">
+            <button type="button" className="mobile-nav-arrow mobile-nav-arrow-left" aria-label="Ver opções anteriores" onClick={() => mobileNavRef.current?.scrollBy({ left: -190, behavior: "smooth" })}>‹</button>
+            <nav ref={mobileNavRef} className="mobile-nav-marquee" aria-label="Navegação principal">
             <div className="mobile-nav-marquee-track">
               {[
-                { key: "account", label: "Minha Conta" },
-                ...(authUser ? [{ key: "myListings", label: "Os Meus Anúncios" }, { key: "professional", label: "Página Profissional" }] : []),
-                { key: "home", label: "Início" },
-                { key: "publish", label: "Publicar Anúncio" },
-                { key: "requests", label: "Procuro & Ofereço" },
-                { key: "travel", label: "Encomendas & Rotas" },
-                ...(canAdmin ? [{ key: "admin", label: "Administração" }] : []),
+                { key: "account", label: t("Minha Conta") },
+                ...(authUser ? [{ key: "myListings", label: t("Os Meus Anúncios") }, { key: "professional", label: t("Página Profissional") }] : []),
+                { key: "home", label: t("Início") },
+                { key: "publish", label: t("Publicar Anúncio") },
+                { key: "requests", label: t("Procuro & Ofereço") },
+                { key: "travel", label: t("Encomendas & Rotas") },
+                ...(canAdmin ? [{ key: "admin", label: t("Administração") }] : []),
               ].map((item) => {
                 const active = tab === item.key;
                 return (
                   <button
                     key={item.key}
                     type="button"
-                    className={item.key === "account" ? "account-nav-button" : undefined}
+                    className={item.key === "account" ? "account-nav-button" : item.key === "home" ? "home-nav-button" : undefined}
                     aria-current={active ? "page" : undefined}
                     onClick={() => {
                       if (item.key === "travel") {
@@ -1193,7 +1198,9 @@ export default function App() {
                 );
               })}
             </div>
-          </nav>
+            </nav>
+            <button type="button" className="mobile-nav-arrow mobile-nav-arrow-right" aria-label="Ver mais opções" onClick={() => mobileNavRef.current?.scrollBy({ left: 190, behavior: "smooth" })}>›</button>
+          </div>
           <style>{`
             .mobile-nav-marquee-track { display: contents; }
             @media (max-width: 700px) {
@@ -1231,11 +1238,16 @@ export default function App() {
             .site-brand-title > span:nth-child(2) { color: #38D6A0 !important; }
           `}</style>
           <div className="header-utility-group" style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: ".5rem", flex: "0 0 auto", minWidth: 0, position: "relative", zIndex: 50 }}>
+            <div role="group" aria-label="Selecionar idioma" style={{ display: "inline-flex", alignItems: "center", gap: 3, padding: 3, border: "1px solid rgba(110,231,183,.28)", borderRadius: 10, background: "rgba(7,11,24,.72)", flex: "0 0 auto" }}>
+              {([{ code: "pt", label: "PT" }, { code: "en", label: "EN" }, { code: "fr", label: "FR" }, { code: "es", label: "ES" }] as { code: Language; label: string }[]).map((item) => (
+                <button key={item.code} type="button" onClick={() => setLanguage(item.code)} aria-pressed={language === item.code} aria-label={item.code === "pt" ? "Português" : item.code === "en" ? "English" : item.code === "fr" ? "Français" : "Español"} style={{ minWidth: 32, minHeight: 30, padding: "0 .42rem", border: language === item.code ? "1px solid #6EE7B7" : "1px solid transparent", borderRadius: 7, background: language === item.code ? "rgba(16,185,129,.2)" : "transparent", color: language === item.code ? "#A7F3D0" : "#C3D0E2", fontSize: ".7rem", fontWeight: 850, cursor: "pointer" }}>{item.label}</button>
+              ))}
+            </div>
             <button
               type="button"
               onClick={() => setShareOpen(true)}
-              aria-label="Partilhar CaboVerde Conecta"
-              title="Partilhar CaboVerde Conecta"
+              aria-label={t("Partilhar CaboVerde Conecta")}
+              title={t("Partilhar CaboVerde Conecta")}
               style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: ".3rem", flex: "0 0 auto", minHeight: 34, padding: ".34rem .52rem", border: "1px solid rgba(181,195,216,.22)", borderRadius: 9, background: "rgba(255,255,255,.035)", color: "#B9C7D9", fontSize: ".74rem", fontWeight: 650, cursor: "pointer", whiteSpace: "nowrap" }}
             >
               <span aria-hidden="true" style={{ fontSize: ".9rem", lineHeight: 1 }}>↗</span>
@@ -1270,9 +1282,9 @@ export default function App() {
                   boxShadow: authUser && !authLoading ? "0 0 0 3px rgba(52,211,153,.14)" : "none",
                 }}
               />
-              {authLoading ? "A verificar sessão..." : authUser ? "Sessão iniciada" : "Não autenticado"}
+              {authLoading ? t("A verificar sessão...") : authUser ? t("Sessão iniciada") : t("Não autenticado")}
             </div>
-            <React.Suspense fallback={<span role="status" style={{ color: "#AFC0D6", fontSize: ".78rem" }}>A carregar notificações…</span>}><NotificationCenter userId={authUser?.id ?? null} onNavigate={(nextTab) => setTab(nextTab)} /></React.Suspense>
+            <React.Suspense fallback={<span role="status" style={{ color: "#AFC0D6", fontSize: ".78rem" }}>{t("A carregar notificações…")}</span>}><NotificationCenter userId={authUser?.id ?? null} onNavigate={(nextTab) => setTab(nextTab)} /></React.Suspense>
             </div>
           </div>
         </div>
@@ -1292,7 +1304,7 @@ export default function App() {
             >
               <div style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem", marginBottom: "0.9rem", color: "#38D6A0", fontSize: "0.76rem", fontWeight: 800, letterSpacing: "0.19em", textTransform: "uppercase" }}>
                 <span style={{ width: 28, height: 2, background: "#38D6A0", borderRadius: 99 }} />
-                O mercado digital de Cabo Verde
+                {t("O mercado digital de Cabo Verde")}
                 <span style={{ width: 28, height: 2, background: "#38D6A0", borderRadius: 99 }} />
               </div>
               <h1 className="site-brand-title" style={{ margin: "0", color: "#F8FAFC", fontSize: "clamp(2.7rem, 8vw, 5.65rem)", lineHeight: 0.98, letterSpacing: "-0.065em", fontWeight: 900, textTransform: "uppercase" }}>
@@ -1301,10 +1313,10 @@ export default function App() {
               </h1>
               <div style={{ width: 76, height: 4, margin: "1.05rem auto 0.95rem", borderRadius: 99, background: "#38D6A0" }} />
               <h2 style={{ margin: "0 auto 0.65rem", maxWidth: 850, color: "#F8FAFC", fontSize: "clamp(1.05rem, 2.5vw, 1.65rem)", lineHeight: 1.25, letterSpacing: "0.035em", fontWeight: 800, textTransform: "uppercase" }}>
-                A plataforma de anúncios de Cabo Verde
+                {t("A plataforma de anúncios de Cabo Verde")}
               </h2>
               <p style={{ margin: "0 auto", maxWidth: 760, color: "#B5C3D8", fontSize: "clamp(0.9rem, 1.6vw, 1.02rem)", lineHeight: 1.65 }}>
-                Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.
+                {t("Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.")}
               </p>
             </section>
 
@@ -1445,7 +1457,7 @@ export default function App() {
             >
               <select
                 className="filter-wide"
-                aria-label="Categoria"
+                aria-label={t("Categoria")}
                 value={category}
                 onChange={(e) => {
                   setCategory(e.target.value);
@@ -1453,7 +1465,7 @@ export default function App() {
                 }}
                 style={inputStyle}
               >
-                <option value="">Todas as categorias</option>
+                <option value="">{t("Todas as categorias")}</option>
                 {Array.from(new Set([...availableCategories, ...listings.map((item) => item.category).filter(Boolean)])).map((c) => (
                   <option key={c} value={c}>
                     {c}
@@ -1462,13 +1474,13 @@ export default function App() {
               </select>
               <select
                 className="filter-wide"
-                aria-label="Subcategoria"
+                aria-label={t("Subcategoria")}
                 value={subcategory}
                 onChange={(e) => setSubcategory(e.target.value)}
                 disabled={!category}
                 style={inputStyle}
               >
-                <option value="">Todas as subcategorias</option>
+                <option value="">{t("Todas as subcategorias")}</option>
                 {(category ? Array.from(new Set([...getCategorySubcategories(category), ...listings.filter((item) => item.category === category).map((item) => item.subcategory).filter(Boolean)])) : []).map((sub) => (
                   <option key={sub} value={sub}>
                     {sub}
@@ -1477,7 +1489,7 @@ export default function App() {
               </select>
               <select
                 className="filter-half"
-                aria-label="Ilha"
+                aria-label={t("Ilha")}
                 value={island}
                 onChange={(e) => {
                   setIsland(e.target.value);
@@ -1485,7 +1497,7 @@ export default function App() {
                 }}
                 style={inputStyle}
               >
-                <option value="">Todas as ilhas</option>
+                <option value="">{t("Todas as ilhas")}</option>
                 {Object.keys(LOCATIONS).map((isl) => (
                   <option key={isl} value={isl}>
                     {isl}
@@ -1494,25 +1506,25 @@ export default function App() {
               </select>
               <select
                 className="filter-half"
-                aria-label="Concelho"
+                aria-label={t("Concelho")}
                 value={municipality}
                 onChange={(e) => setMunicipality(e.target.value)}
                 disabled={!island}
                 style={inputStyle}
               >
-                <option value="">Todos os concelhos</option>
+                <option value="">{t("Todos os concelhos")}</option>
                 {(island ? LOCATIONS[island] || [] : []).map((mun) => (
                   <option key={mun} value={mun}>
                     {mun}
                   </option>
                 ))}
               </select>
-              <input className="filter-half" type="number" min="0" value={minPrice} onChange={(e) => setMinPrice(e.target.value)} placeholder="Preço mínimo" aria-label="Preço mínimo" style={{ ...inputStyle, minWidth: 120 }} />
-              <input className="filter-half" type="number" min="0" value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} placeholder="Preço máximo" aria-label="Preço máximo" style={{ ...inputStyle, minWidth: 120 }} />
-              <select className="filter-half" value={sortOrder} onChange={(e) => setSortOrder(e.target.value)} aria-label="Ordenar anúncios" style={inputStyle}>
-                <option value="newest">Mais recentes</option>
-                <option value="low">Preço mais baixo</option>
-                <option value="high">Preço mais alto</option>
+              <input className="filter-half" type="number" min="0" value={minPrice} onChange={(e) => setMinPrice(e.target.value)} placeholder={t("Preço mínimo")} aria-label={t("Preço mínimo")} style={{ ...inputStyle, minWidth: 120 }} />
+              <input className="filter-half" type="number" min="0" value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} placeholder={t("Preço máximo")} aria-label={t("Preço máximo")} style={{ ...inputStyle, minWidth: 120 }} />
+              <select className="filter-half" value={sortOrder} onChange={(e) => setSortOrder(e.target.value)} aria-label={t("Ordenar anúncios")} style={inputStyle}>
+                <option value="newest">{t("Mais recentes")}</option>
+                <option value="low">{t("Preço mais baixo")}</option>
+                <option value="high">{t("Preço mais alto")}</option>
               </select>
               <button
                 className="filter-half filter-clear"
@@ -1533,7 +1545,7 @@ export default function App() {
               </button>
             </div>
 
-            <div className="marketplace-category-rail" aria-label="Categorias do Marketplace">
+            <div className="marketplace-category-rail" aria-label={t("Categorias do Marketplace")}>
               {availableCategories.map((cat) => {
                 const selected = category === cat;
                 return (
@@ -1571,11 +1583,11 @@ export default function App() {
             {publicListings.length === 0 ? (
               <div style={{ ...panelStyle, textAlign: "center", color: "#B5C3D8", padding: "2rem 1.25rem", border: "1px solid rgba(96,165,250,0.25)" }}>
                 <div style={{ width: 54, height: 54, margin: "0 auto 0.9rem", borderRadius: 16, display: "grid", placeItems: "center", background: "rgba(96,165,250,0.12)", border: "1px solid rgba(96,165,250,0.22)", fontSize: 24 }}>⌕</div>
-                <strong style={{ color: "#F8FAFC", fontSize: "1.05rem" }}>{query || category || subcategory || island || municipality || minPrice || maxPrice ? "Nenhum anúncio do Marketplace corresponde aos filtros" : "Ainda não existem anúncios publicados"}</strong>
+                <strong style={{ color: "#F8FAFC", fontSize: "1.05rem" }}>{query || category || subcategory || island || municipality || minPrice || maxPrice ? t("Nenhum anúncio do Marketplace corresponde aos filtros") : t("Ainda não existem anúncios publicados")}</strong>
                 <p style={{ margin: "0.55rem auto 1rem", fontSize: "0.9rem", lineHeight: 1.6, maxWidth: 480 }}>
-                  {query || category || subcategory || island || municipality || minPrice || maxPrice ? "Experimente alterar as palavras, aumentar o intervalo de preço ou retirar alguns filtros. Os resultados de Procuro & Ofereço, quando existirem, aparecem separadamente acima." : "Os anúncios aprovados aparecerão aqui. Entretanto, pode explorar Procuro & Ofereço para encontrar oportunidades."}
+                  {query || category || subcategory || island || municipality || minPrice || maxPrice ? t("Experimente alterar as palavras, aumentar o intervalo de preço ou retirar alguns filtros. Os resultados de Procuro & Ofereço, quando existirem, aparecem separadamente acima.") : t("Os anúncios aprovados aparecerão aqui. Entretanto, pode explorar Procuro & Ofereço para encontrar oportunidades.")}
                 </p>
-                {(query || category || subcategory || island || municipality || minPrice || maxPrice) && <button type="button" onClick={() => { setQuery(""); setCategory(""); setSubcategory(""); setIsland(""); setMunicipality(""); setMinPrice(""); setMaxPrice(""); setSortOrder("newest"); }} style={secondaryBtnStyle}>Ver todos os anúncios</button>}
+                {(query || category || subcategory || island || municipality || minPrice || maxPrice) && <button type="button" onClick={() => { setQuery(""); setCategory(""); setSubcategory(""); setIsland(""); setMunicipality(""); setMinPrice(""); setMaxPrice(""); setSortOrder("newest"); }} style={secondaryBtnStyle}>{t("Ver todos os anúncios")}</button>}
               </div>
             ) : (
               <>
@@ -1584,8 +1596,8 @@ export default function App() {
                   <div className="premium-showcase-top">
                     <div>
                       <span className="premium-kicker"><span aria-hidden="true">✦</span> SELEÇÃO EXCLUSIVA</span>
-                      <h2 className="premium-showcase-title">Destaques Premium</h2>
-                      <p className="premium-showcase-subtitle">Oportunidades selecionadas com visibilidade especial no CaboVerde Conecta</p>
+                      <h2 className="premium-showcase-title">{t("Destaques Premium")}</h2>
+                      <p className="premium-showcase-subtitle">{t("Oportunidades selecionadas com visibilidade especial no CaboVerde Conecta")}</p>
                     </div>
                     <span className="premium-showcase-mark">✦ PREMIUM</span>
                   </div>
@@ -1613,8 +1625,8 @@ export default function App() {
                           <span className="premium-location">⌖ {ad.municipality}{ad.island ? ", " + ad.island : ""}</span>
                           <strong className="premium-price">{ad.price || "Preço sob consulta"}</strong>
                           <div className="premium-card-actions">
-                          <button type="button" onClick={() => openListingDetails(ad)} className="premium-details-button">VER ANÚNCIOS COMPLETOS <span aria-hidden="true">→</span></button>
-                          {ad.whatsapp ? <a className="premium-whatsapp-button" href={`https://wa.me/${ad.whatsapp.replace(/\\D/g, "")}?text=${encodeURIComponent("Olá! Tenho interesse no anúncio " + ad.title + " publicado no CaboVerde Conecta.")}`} target="_blank" rel="noopener noreferrer" aria-label="Entrar em contacto com o anunciante pelo WhatsApp">ENTRAR EM CONTACTO - WHATSAPP</a> : <span className="premium-whatsapp-disabled" aria-label="Anunciante sem WhatsApp indicado">WhatsApp indisponível</span>}
+                          <button type="button" onClick={() => openListingDetails(ad)} className="premium-details-button">{t("VER ANÚNCIOS COMPLETOS")} <span aria-hidden="true">→</span></button>
+                          {ad.whatsapp ? <a className="premium-whatsapp-button" href={`https://wa.me/${ad.whatsapp.replace(/\\D/g, "")}?text=${encodeURIComponent("Olá! Tenho interesse no anúncio " + ad.title + " publicado no CaboVerde Conecta.")}`} target="_blank" rel="noopener noreferrer" aria-label="Entrar em contacto com o anunciante pelo WhatsApp">{t("ENTRAR EM CONTACTO - WHATSAPP")}</a> : <span className="premium-whatsapp-disabled" aria-label="Anunciante sem WhatsApp indicado">{t("WhatsApp indisponível")}</span>}
                         </div>
                         </div>
                       </article>
@@ -1655,7 +1667,7 @@ export default function App() {
                       <strong style={{ color: "#5EEAD4", fontSize: "1.2rem", lineHeight: 1.3 }}>{ad.price || "Preço sob consulta"}</strong>
                     </div>
                     <ListingDescription description={ad.description} />
-                    <button type="button" onClick={() => openListingDetails(ad)} style={{ ...secondaryBtnStyle, width: "100%", marginTop: "0.15rem", borderColor: "rgba(96,165,250,0.4)", color: "#BFDBFE" }}>Ver detalhes do anúncio <span aria-hidden="true">→</span></button>
+                    <button type="button" onClick={() => openListingDetails(ad)} style={{ ...secondaryBtnStyle, width: "100%", marginTop: "0.15rem", borderColor: "rgba(96,165,250,0.4)", color: "#BFDBFE" }}>{t("Ver detalhes do anúncio")} <span aria-hidden="true">→</span></button>
                     {professionalPageSlugs[ad.ownerAccountId] && <a href={"/profissional/" + professionalPageSlugs[ad.ownerAccountId]} style={{ color: "#93C5FD", fontSize: ".82rem", fontWeight: 750, textDecoration: "none" }}>Conhecer empresa / profissional →</a>}
                     {(mediaByListing[ad.id] || []).some((media) => media.type === "video") && (
                       <div style={{ display: "flex", gap: 6, overflowX: "auto" }}>
@@ -1705,10 +1717,10 @@ export default function App() {
         {tab === "publish" && (
           <section style={panelStyle}>
             <div style={{ marginBottom: "1.1rem" }}>
-              <span style={eyebrowStyle("#8B5CF6")}>SUBMISSÃO DE ANÚNCIO</span>
-              <h1 style={{ margin: "0.25rem 0 0.4rem", fontSize: "1.65rem" }}>Publicar Anúncio</h1>
+              <span style={eyebrowStyle("#8B5CF6")}>{t("SUBMISSÃO DE ANÚNCIO")}</span>
+              <h1 style={{ margin: "0.25rem 0 0.4rem", fontSize: "1.65rem" }}>{t("Publicar Anúncio")}</h1>
               <p style={{ margin: 0, color: "#B5C3D8", fontSize: "0.92rem", lineHeight: 1.5 }}>
-                Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios gratuitos são publicados automaticamente; a equipa poderá analisá-los depois e pedir melhorias. O pagamento dos anúncios pagos continua sujeito a confirmação.
+                {t("Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios gratuitos são publicados automaticamente; a equipa poderá analisá-los depois e pedir melhorias. O pagamento dos anúncios pagos continua sujeito a confirmação.")}
               </p>
             </div>
 
@@ -1721,16 +1733,16 @@ export default function App() {
                 </div>
                 <div style={{ position: "relative", zIndex: 1, animation: "conecta-success-pop .45s ease-out both" }}>
                   <div style={{ fontSize: "2.5rem", marginBottom: 5 }}>🎉</div>
-                  <strong style={{ display: "block", color: "#F8FAFC", fontSize: "1.18rem", marginBottom: 7 }}>Anúncio submetido com sucesso!</strong>
-                  <p style={{ margin: "0 auto 0.9rem", maxWidth: 520, color: "#D7E6F4", lineHeight: 1.55, fontSize: "0.92rem" }}>{paymentMethod === "free_launch" ? "O anúncio fica visível imediatamente e recebe a indicação «Novo anúncio» durante 24 horas. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário." : "O anúncio será publicado depois da confirmação do pagamento e da validação dos quatro elementos essenciais."}</p>
-                  <button type="button" onClick={() => setSubmissionSuccess(false)} style={{ ...secondaryBtnStyle, borderColor: "rgba(56,214,160,0.55)" }}>Continuar</button>
+                  <strong style={{ display: "block", color: "#F8FAFC", fontSize: "1.18rem", marginBottom: 7 }}>{t("Anúncio submetido com sucesso!")}</strong>
+                  <p style={{ margin: "0 auto 0.9rem", maxWidth: 520, color: "#D7E6F4", lineHeight: 1.55, fontSize: "0.92rem" }}>{paymentMethod === "free_launch" ? t("O anúncio fica visível imediatamente e recebe a indicação «Novo anúncio» durante 24 horas. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário.") : t("O anúncio será publicado depois da confirmação do pagamento e da validação dos quatro elementos essenciais.")}</p>
+                  <button type="button" onClick={() => setSubmissionSuccess(false)} style={{ ...secondaryBtnStyle, borderColor: "rgba(56,214,160,0.55)" }}>{t("Continuar")}</button>
                 </div>
               </div>
             )}
 
             <form onSubmit={handlePublishSubmit} style={{ display: "grid", gap: "0.9rem" }}>
               <div style={subCardStyle}>
-                <strong style={{ fontSize: "0.92rem", color: "#F8FAFC" }}>1. Dados Principais e Localização</strong>
+                <strong style={{ fontSize: "0.92rem", color: "#F8FAFC" }}>{t("1. Dados Principais e Localização")}</strong>
                 <input
                   type="text"
                   required
@@ -1738,7 +1750,7 @@ export default function App() {
                   maxLength={100}
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  placeholder="Título do anúncio (ex.: Moradia T2 no Tarrafal)"
+                  placeholder={t("Título do anúncio (ex.: Moradia T2 no Tarrafal)")}
                   style={inputStyle}
                 />
                 <div style={{ display: "flex", justifyContent: "flex-end", color: "#94A3B8", fontSize: ".74rem", marginTop: "-.55rem" }}>
@@ -1768,28 +1780,28 @@ export default function App() {
                     style={{ ...inputStyle, opacity: 1 }}
                   >
                     {availableCategories.map((c) => (
-                      <option key={c} value={c}>{c}</option>
+                      <option key={c} value={c}>{t(c)}</option>
                     ))}
-                    <option value="__custom_category__">＋ Outra categoria — escrever</option>
+                    <option value="__custom_category__">{t("＋ Outra categoria — escrever")}</option>
                   </select>
                   <button type="button" onClick={() => { setUseCustomCategory((v) => !v); setUseCustomSubcategory(false); setCustomCategory(""); setCustomSubcategory(""); }} style={{ ...inputStyle, cursor: "pointer", color: "#BFDBFE", border: "1px dashed #60A5FA", background: "rgba(37,99,235,0.10)", textAlign: "left", fontWeight: 650 }}>
-                    {useCustomCategory ? "− Usar uma categoria da lista" : "+ Não encontrou a categoria? Adicionar outra"}
+                    {useCustomCategory ? t("− Usar uma categoria da lista") : t("+ Não encontrou a categoria? Adicionar outra")}
                   </button>
                   {useCustomCategory && (
-                    <input type="text" maxLength={60} value={customCategory} onChange={(e) => setCustomCategory(e.target.value)} placeholder="Escreva a nova categoria (ex.: Instrumentos náuticos)" style={inputStyle} />
+                    <input type="text" maxLength={60} value={customCategory} onChange={(e) => setCustomCategory(e.target.value)} placeholder={t("Escreva a nova categoria (ex.: Instrumentos náuticos)")} style={inputStyle} />
                   )}
                   {!useCustomCategory && (
                     <>
                       <select value={pubSubcategory} disabled={useCustomSubcategory} onChange={(e) => setPubSubcategory(e.target.value)} style={{ ...inputStyle, opacity: useCustomSubcategory ? 0.55 : 1 }}>
-                        {getCategorySubcategories(pubCategory).map((sub) => <option key={sub} value={sub}>{sub}</option>)}
+                        {getCategorySubcategories(pubCategory).map((sub) => <option key={sub} value={sub}>{t(sub)}</option>)}
                       </select>
                       <button type="button" onClick={() => { setUseCustomSubcategory((v) => !v); setCustomSubcategory(""); }} style={{ ...inputStyle, cursor: "pointer", color: "#BFDBFE", border: "1px dashed #60A5FA", background: "rgba(37,99,235,0.10)", textAlign: "left", fontWeight: 650 }}>
-                        {useCustomSubcategory ? "− Usar uma subcategoria da lista" : "+ Não encontrou o produto ou serviço? Adicionar outro"}
+                        {useCustomSubcategory ? t("− Usar uma subcategoria da lista") : t("+ Não encontrou o produto ou serviço? Adicionar outro")}
                       </button>
                     </>
                   )}
                   {(useCustomCategory || useCustomSubcategory) && (
-                    <input type="text" maxLength={80} value={customSubcategory} onChange={(e) => setCustomSubcategory(e.target.value)} placeholder={useCustomCategory ? "Descreva o produto, subproduto ou serviço" : "Escreva o produto, subproduto ou serviço"} style={inputStyle} />
+                    <input type="text" maxLength={80} value={customSubcategory} onChange={(e) => setCustomSubcategory(e.target.value)} placeholder={t(useCustomCategory ? "Descreva o produto, subproduto ou serviço" : "Escreva o produto, subproduto ou serviço")} style={inputStyle} />
                   )}
                   <select
                     value={pubIsland}
@@ -1824,32 +1836,32 @@ export default function App() {
                     type="text"
                     value={price}
                     onChange={(e) => setPrice(e.target.value)}
-                    placeholder="Preço ou valor (opcional — deixe em branco para preço sob consulta)"
+                    placeholder={t("Preço ou valor (opcional — deixe em branco para preço sob consulta)")}
                     style={inputStyle}
                   />
                   <input
                     type="text"
                     value={whatsapp}
                     onChange={(e) => setWhatsapp(e.target.value)}
-                    placeholder="WhatsApp (ex.: 2389361197)"
+                    placeholder={t("WhatsApp (ex.: 2389361197)")}
                     style={inputStyle}
                   />
                   <input
                     type="text"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="Telefone (+238 936 11 97)"
+                    placeholder={t("Telefone (+238 936 11 97)")}
                     style={inputStyle}
                   />
                 </div>
 
-                <div style={{ color: "#AFC0D6", fontSize: ".78rem" }}>Usaremos automaticamente o email da sua conta para gerir o anúncio. Não precisa de o preencher novamente.</div>
+                <div style={{ color: "#AFC0D6", fontSize: ".78rem" }}>{t("Usaremos automaticamente o email da sua conta para gerir o anúncio. Não precisa de o preencher novamente.")}</div>
 
                 <input
                   type="url"
                   value={imageUrl}
                   onChange={(e) => setImageUrl(e.target.value)}
-                  placeholder="URL da imagem (enquadrada em 4:3 com ampliação ao clicar)"
+                  placeholder={t("URL da imagem (enquadrada em 4:3 com ampliação ao clicar)")}
                   style={inputStyle}
                 />
 
@@ -1858,7 +1870,7 @@ export default function App() {
                   maxLength={3000}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Descreva o imóvel, viatura, produto, serviço ou oportunidade..."
+                  placeholder={t("Descreva o imóvel, viatura, produto, serviço ou oportunidade...")}
                   style={inputStyle}
                 />
                 <div style={{ display: "flex", justifyContent: "flex-end", color: "#94A3B8", fontSize: ".74rem", marginTop: "-.55rem" }}>
@@ -1868,31 +1880,31 @@ export default function App() {
               </div>
 
               <div style={subCardStyle}>
-                <strong style={{ fontSize: "0.92rem", color: "#F8FAFC" }}>2. Fotografias</strong>
-                <p style={{ margin: 0, color: "#AFC0D6", fontSize: ".78rem" }}>É necessária pelo menos uma fotografia. Vídeos são opcionais.</p>
+                <strong style={{ fontSize: "0.92rem", color: "#F8FAFC" }}>{t("2. Fotografias")}</strong>
+                <p style={{ margin: 0, color: "#AFC0D6", fontSize: ".78rem" }}>{t("É necessária pelo menos uma fotografia. Vídeos são opcionais.")}</p>
                 <React.Suspense fallback={<span style={{ color: "#AFC0D6" }}>A carregar gestor de fotografias…</span>}><ListingMediaPicker files={mediaFiles} onChange={setMediaFiles} /></React.Suspense>
               </div>
 
 
               <div style={subCardStyle}>
-                <strong style={{ fontSize: "0.92rem", color: "#F8FAFC" }}>3. Tipo de anúncio e preço</strong>
+                <strong style={{ fontSize: "0.92rem", color: "#F8FAFC" }}>{t("3. Tipo de anúncio e preço")}</strong>
                 {canClaimFreeSlot ? (
                   <>
-                    <div style={{ color: "#86EFAC", fontSize: ".9rem", fontWeight: 750 }}>Campanha de lançamento: anúncio Normal gratuito para os primeiros 50.</div>
-                    <p style={{ margin: 0, color: "#B5C3D8", fontSize: ".82rem", lineHeight: 1.5 }}>Durante a campanha, os destaques Premium são atribuídos gratuitamente pela administração a anúncios selecionados.</p>
+                    <div style={{ color: "#86EFAC", fontSize: ".9rem", fontWeight: 750 }}>{t("Campanha de lançamento: anúncio Normal gratuito para os primeiros 50.")}</div>
+                    <p style={{ margin: 0, color: "#B5C3D8", fontSize: ".82rem", lineHeight: 1.5 }}>{t("Durante a campanha, os destaques Premium são atribuídos gratuitamente pela administração a anúncios selecionados.")}</p>
                   </>
                 ) : (
                   <>
-                    <p style={{ margin: 0, color: "#B5C3D8", fontSize: ".82rem" }}>Escolha uma das duas modalidades. Ambas têm duração de 30 dias.</p>
+                    <p style={{ margin: 0, color: "#B5C3D8", fontSize: ".82rem" }}>{t("Escolha uma das duas modalidades. Ambas têm duração de 30 dias.")}</p>
                     <label style={{ display: "flex", alignItems: "center", gap: ".7rem", border: publicationPlan === "normal" ? "2px solid #60A5FA" : "1px solid rgba(148,163,184,.3)", borderRadius: 11, padding: ".85rem", cursor: "pointer" }}>
                       <input type="radio" name="publicationPlan" value="normal" checked={publicationPlan === "normal"} onChange={() => setPublicationPlan("normal")} />
-                      <span style={{ display: "grid", gap: ".15rem" }}><strong style={{ color: "#F8FAFC" }}>Anúncio Normal — 1.500 CVE</strong><span style={{ color: "#AFC0D6", fontSize: ".78rem" }}>Publicação durante 30 dias</span></span>
+                      <span style={{ display: "grid", gap: ".15rem" }}><strong style={{ color: "#F8FAFC" }}>{t("Anúncio Normal — 1.500 CVE")}</strong><span style={{ color: "#AFC0D6", fontSize: ".78rem" }}>{t("Publicação durante 30 dias")}</span></span>
                     </label>
                     <label style={{ display: "flex", alignItems: "center", gap: ".7rem", border: publicationPlan === "premium" ? "2px solid #D6B45A" : "1px solid rgba(148,163,184,.3)", borderRadius: 11, padding: ".85rem", cursor: "pointer" }}>
                       <input type="radio" name="publicationPlan" value="premium" checked={publicationPlan === "premium"} onChange={() => setPublicationPlan("premium")} />
-                      <span style={{ display: "grid", gap: ".15rem" }}><strong style={{ color: "#FDE68A" }}>Anúncio Premium — 2.500 CVE</strong><span style={{ color: "#AFC0D6", fontSize: ".78rem" }}>Mais visibilidade e destaque durante 30 dias</span></span>
+                      <span style={{ display: "grid", gap: ".15rem" }}><strong style={{ color: "#FDE68A" }}>{t("Anúncio Premium — 2.500 CVE")}</strong><span style={{ color: "#AFC0D6", fontSize: ".78rem" }}>{t("Mais visibilidade e destaque durante 30 dias")}</span></span>
                     </label>
-                    <p style={{ margin: 0, color: "#FDE68A", fontSize: ".78rem" }}>Depois de submeter, aceda a Minha Conta para gerar o código CVC e efetuar a transferência. A publicação fica pendente até à confirmação do pagamento e moderação.</p>
+                    <p style={{ margin: 0, color: "#FDE68A", fontSize: ".78rem" }}>{t("Depois de submeter, aceda a Minha Conta para gerar o código CVC e efetuar a transferência. A publicação fica pendente até à confirmação do pagamento e moderação.")}</p>
                   </>
                 )}
               </div>
@@ -1900,11 +1912,11 @@ export default function App() {
               <div style={{ ...subCardStyle, border: "1px solid rgba(96,165,250,.38)" }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".8rem", flexWrap: "wrap" }}>
                   <div>
-                    <strong style={{ color: "#F8FAFC", fontSize: ".95rem" }}>Pré-visualização do anúncio</strong>
-                    <p style={{ margin: ".25rem 0 0", color: "#AFC0D6", fontSize: ".78rem" }}>Veja como os dados principais ficarão antes de publicar.</p>
+                    <strong style={{ color: "#F8FAFC", fontSize: ".95rem" }}>{t("Pré-visualização do anúncio")}</strong>
+                    <p style={{ margin: ".25rem 0 0", color: "#AFC0D6", fontSize: ".78rem" }}>{t("Veja como os dados principais ficarão antes de publicar.")}</p>
                   </div>
                   <button type="button" onClick={() => setPublicationPreviewOpen((open) => !open)} style={{ ...secondaryBtnStyle, borderColor: "#60A5FA", color: "#BFDBFE" }}>
-                    {publicationPreviewOpen ? "Ocultar pré-visualização" : "Ver pré-visualização"}
+                    {publicationPreviewOpen ? t("Ocultar pré-visualização") : t("Ver pré-visualização")}
                   </button>
                 </div>
                 {publicationPreviewOpen && (
@@ -1921,7 +1933,7 @@ export default function App() {
                       <span>{previewContacts}</span>
                       <span>{mediaFiles.length} ficheiro(s) selecionado(s)</span>
                     </div>
-                    <span style={{ color: "#FCD34D", fontSize: ".74rem", fontWeight: 750 }}>Pré-visualização privada · ainda não publicado</span>
+                    <span style={{ color: "#FCD34D", fontSize: ".74rem", fontWeight: 750 }}>{t("Pré-visualização privada · ainda não publicado")}</span>
                   </article>
                 )}
               </div>
@@ -2114,7 +2126,7 @@ export default function App() {
                         {editFeedback && <div style={feedbackBoxStyle}>{editFeedback}</div>}
                         <div style={{ display: "flex", gap: "0.55rem", flexWrap: "wrap" }}>
                           <button type="submit" style={primaryBtnStyle}>Guardar alterações</button>
-                          <button type="button" style={secondaryBtnStyle} onClick={() => { setEditingListingId(null); setEditDraft(null); setEditFeedback(""); }}>Cancelar</button>
+                          <button type="button" style={secondaryBtnStyle} onClick={() => { setEditingListingId(null); setEditDraft(null); setEditFeedback(""); }}>{t("Cancelar")}</button>
                         </div>
                       </form>
                     )}
@@ -2310,7 +2322,7 @@ export default function App() {
           <section onClick={(event) => event.stopPropagation()} style={{ width: "min(540px,100%)", padding: "clamp(1.1rem,3vw,1.7rem)", background: "#10182A", border: "1px solid rgba(142,240,200,.28)", borderRadius: 18, boxShadow: "0 28px 75px rgba(0,0,0,.5)", color: "#D7E6F4" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: ".6rem" }}>
               <div><span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 800, letterSpacing: ".1em" }}>ESPALHE A CONEXÃO</span><h2 id="share-title" style={{ color: "#F8FAFC", margin: ".25rem 0 0", fontSize: "1.45rem" }}>Partilhar CaboVerde Conecta</h2></div>
-              <button type="button" onClick={() => setShareOpen(false)} aria-label="Fechar partilha" style={{ ...secondaryBtnStyle, width: "auto", padding: ".5rem .75rem" }}>Fechar ×</button>
+              <button type="button" onClick={() => setShareOpen(false)} aria-label="Fechar partilha" style={{ ...secondaryBtnStyle, width: "auto", padding: ".5rem .75rem" }}>{t("Fechar")} ×</button>
             </div>
             <p style={{ color: "#AFC0D5", lineHeight: 1.55, fontSize: ".9rem" }}>Convide amigos, familiares e empresas a conhecer o ponto de encontro entre quem procura e quem oferece em Cabo Verde.</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: ".65rem", marginTop: "1rem" }}>
@@ -2331,7 +2343,7 @@ export default function App() {
           <section onClick={(event) => event.stopPropagation()} style={{ width: "min(820px,100%)", margin: "2rem auto", padding: "clamp(1rem,3vw,2rem)", background: "#10182A", border: "1px solid rgba(181,195,216,.22)", borderRadius: 18, boxShadow: "0 28px 75px rgba(0,0,0,.5)", color: "#D7E6F4", lineHeight: 1.7 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: "1rem" }}>
               <div><span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 800, letterSpacing: ".1em" }}>CABOVERDE CONECTA</span><h2 id="privacy-title" style={{ color: "#F8FAFC", margin: ".2rem 0 0", fontSize: "1.55rem" }}>Política de Privacidade</h2></div>
-              <button type="button" onClick={() => setPrivacyOpen(false)} aria-label="Fechar política de privacidade" style={{ ...secondaryBtnStyle, width: "auto", padding: ".55rem .8rem" }}>Fechar ×</button>
+              <button type="button" onClick={() => setPrivacyOpen(false)} aria-label="Fechar política de privacidade" style={{ ...secondaryBtnStyle, width: "auto", padding: ".55rem .8rem" }}>{t("Fechar")} ×</button>
             </div>
             <p style={{ color: "#AFC0D5", fontSize: ".82rem" }}>Última atualização: 28 de novembro de 2026</p>
             <p>Esta política explica, de forma clara, como o CaboVerde Conecta recolhe, utiliza, conserva e protege informações quando visita a plataforma, cria uma conta, publica um anúncio ou entra em contacto connosco.</p>
@@ -2362,34 +2374,34 @@ export default function App() {
       {selectedListing && (
         <div role="dialog" aria-modal="true" aria-label={"Detalhes: " + selectedListing.title} onClick={closeListingDetails} style={{ position: "fixed", inset: 0, zIndex: 90, background: "rgba(3,6,15,.88)", backdropFilter: "blur(8px)", overflowY: "auto", padding: "1rem" }}>
           <section onClick={(e) => e.stopPropagation()} style={{ width: "min(920px,100%)", margin: "2rem auto", background: "#10182A", border: "1px solid rgba(181,195,216,.22)", borderRadius: 20, overflow: "hidden", boxShadow: "0 30px 80px rgba(0,0,0,.5)" }}>
-            <div style={{ padding: "1rem 1.2rem", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, borderBottom: "1px solid rgba(181,195,216,.14)" }}><span style={{ color: "#93C5FD", fontWeight: 750, fontSize: ".8rem" }}>DETALHES DO ANÚNCIO</span><button type="button" onClick={closeListingDetails} style={secondaryBtnStyle}>Fechar ×</button></div>
+            <div style={{ padding: "1rem 1.2rem", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, borderBottom: "1px solid rgba(181,195,216,.14)" }}><span style={{ color: "#93C5FD", fontWeight: 750, fontSize: ".8rem" }}>{t("DETALHES DO ANÚNCIO")}</span><button type="button" onClick={closeListingDetails} style={secondaryBtnStyle}>{t("Fechar")} ×</button></div>
             <div style={{ padding: "1.1rem", display: "grid", gap: "1rem" }}>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}><span style={{ ...badgeStyle("#1D4ED8"), fontSize: ".8rem" }}>{selectedListing.category}</span>{selectedListing.subcategory && <span style={{ ...badgeStyle("#334155"), fontSize: ".8rem" }}>{selectedListing.subcategory}</span>}{clockNow - new Date(selectedListing.createdAt).getTime() < 86_400_000 && clockNow >= new Date(selectedListing.createdAt).getTime() && <span style={{ ...badgeStyle("#FACC15"), color: "#172033", fontSize: ".8rem" }}>Novo anúncio</span>}</div>
               <h2 style={{ margin: 0, fontSize: "clamp(1.35rem,3vw,2rem)", lineHeight: 1.35, color: "#F8FAFC" }}>{selectedListing.title}</h2>
               <div style={{ color: "#B5C3D8" }}>📍 {selectedListing.municipality}{selectedListing.island ? ", " + selectedListing.island : ""}</div>
               <div style={{ padding: "1rem", borderRadius: 14, background: "linear-gradient(135deg,rgba(56,214,160,.13),rgba(96,165,250,.1))", border: "1px solid rgba(56,214,160,.25)" }}><strong style={{ color: "#5EEAD4", fontSize: "1.5rem" }}>{selectedListing.price || "Preço sob consulta"}</strong></div>
               <ListingGallery title={selectedListing.title} images={(mediaByListing[selectedListing.id] || []).filter(m => m.type === "image").sort((a,b)=>a.sort-b.sort)} fallbackImage={selectedListing.image} onOpen={(src,images,index)=>setLightbox({src,title:selectedListing.title,images,index})}/>
-              <h3 style={{ margin: "0.25rem 0 0", color: "#E2E8F0" }}>Descrição</h3><p style={{ whiteSpace: "pre-wrap", color: "#D7E6F4", lineHeight: 1.7, margin: 0 }}>{selectedListing.description}</p>
+              <h3 style={{ margin: "0.25rem 0 0", color: "#E2E8F0" }}>{t("Descrição")}</h3><p style={{ whiteSpace: "pre-wrap", color: "#D7E6F4", lineHeight: 1.7, margin: 0 }}>{selectedListing.description}</p>
               {(mediaByListing[selectedListing.id] || []).filter(m=>m.type==="video").map(m=><video key={m.id} src={m.url} controls style={{ width: "100%", maxHeight: 400, borderRadius: 12, background: "#070B18" }}/>)}
               <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", padding: ".55rem .7rem", border: "1px solid rgba(96,165,250,.28)", borderRadius: 10, background: "rgba(30,64,175,.12)" }}>
-                <span style={{ color: "#BFDBFE", fontSize: ".82rem", fontWeight: 650 }}>Link direto deste anúncio:</span>
+                <span style={{ color: "#BFDBFE", fontSize: ".82rem", fontWeight: 650 }}>{t("Link direto deste anúncio:")}</span>
                 <a href={`https://www.caboverdeconecta.com/anuncio/${encodeURIComponent(selectedListing.id)}`} target="_blank" rel="noopener noreferrer" style={{ color: "#7DD3FC", fontSize: ".82rem", overflowWrap: "anywhere" }}>www.caboverdeconecta.com/anuncio/{selectedListing.id}</a>
-                <button type="button" onClick={() => { void navigator.clipboard?.writeText(`https://www.caboverdeconecta.com/anuncio/${encodeURIComponent(selectedListing.id)}`); setFeedback("Link do anúncio copiado."); }} style={{ ...secondaryBtnStyle, padding: ".4rem .65rem", fontSize: ".78rem" }}>Copiar link</button>
+                <button type="button" onClick={() => { void navigator.clipboard?.writeText(`https://www.caboverdeconecta.com/anuncio/${encodeURIComponent(selectedListing.id)}`); setFeedback("Link do anúncio copiado."); }} style={{ ...secondaryBtnStyle, padding: ".4rem .65rem", fontSize: ".78rem" }}>{t("Copiar link")}</button>
               </div>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap", paddingTop: ".3rem" }}>
-                {selectedListing.whatsapp && <a href={`https://api.whatsapp.com/send?phone=${selectedListing.whatsapp.replace(/\\D/g,"")}&text=${encodeURIComponent("Olá! Tenho interesse no anúncio "+selectedListing.title+" publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!")}`} target="_blank" rel="noopener noreferrer" style={{ ...whatsappBtnStyle, padding: ".85rem", minWidth: 220 }}>Contactar via WhatsApp</a>}
-                {selectedListing.phone && <a href={`tel:${selectedListing.phone.replace(/\\D/g,"")}`} style={{ ...callLinkStyle, padding: ".85rem" }}>Ligar ao anunciante</a>}
+                {selectedListing.whatsapp && <a href={`https://api.whatsapp.com/send?phone=${selectedListing.whatsapp.replace(/\\D/g,"")}&text=${encodeURIComponent("Olá! Tenho interesse no anúncio "+selectedListing.title+" publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!")}`} target="_blank" rel="noopener noreferrer" style={{ ...whatsappBtnStyle, padding: ".85rem", minWidth: 220 }}>{t("Contactar via WhatsApp")}</a>}
+                {selectedListing.phone && <a href={`tel:${selectedListing.phone.replace(/\\D/g,"")}`} style={{ ...callLinkStyle, padding: ".85rem" }}>{t("Ligar ao anunciante")}</a>}
               </div>
-              <p style={{ margin: 0, color: "#94A3B8", fontSize: ".82rem" }}>Contacte diretamente o anunciante e confirme os detalhes antes de qualquer negócio.</p>
+              <p style={{ margin: 0, color: "#94A3B8", fontSize: ".82rem" }}>{t("Contacte diretamente o anunciante e confirme os detalhes antes de qualquer negócio.")}</p>
               {selectedListing.ownerAccountId !== authUser?.id && <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 8, flexWrap: "wrap", borderTop: "1px solid rgba(148,163,184,.14)", paddingTop: ".65rem" }}>
                 {reportFeedback && <span role="status" style={{ color: reportFeedback.startsWith("Denúncia enviada") ? "#86EFAC" : "#FCA5A5", fontSize: ".78rem" }}>{reportFeedback}</span>}
-                <button type="button" onClick={() => { if (!authUser) { setFeedback("Entre na sua conta para denunciar um anúncio."); setSelectedListing(null); setTab("account"); return; } setReportFeedback(""); setReportOpen((value) => !value); }} style={{ border: 0, padding: ".25rem .35rem", background: "transparent", color: "#94A3B8", textDecoration: "underline", fontSize: ".78rem", cursor: "pointer" }}>Denunciar anúncio</button>
+                <button type="button" onClick={() => { if (!authUser) { setFeedback("Entre na sua conta para denunciar um anúncio."); setSelectedListing(null); setTab("account"); return; } setReportFeedback(""); setReportOpen((value) => !value); }} style={{ border: 0, padding: ".25rem .35rem", background: "transparent", color: "#94A3B8", textDecoration: "underline", fontSize: ".78rem", cursor: "pointer" }}>{t("Denunciar anúncio")}</button>
               </div>}
               {reportOpen && <form onSubmit={async (event) => { event.preventDefault(); if (!authUser || reportBusy) return; setReportBusy(true); setReportFeedback(""); const { error } = await supabase.rpc("submit_listing_report", { p_listing_id: selectedListing.id, p_reason: reportReason, p_details: reportDetails.trim() || null }); setReportBusy(false); if (error) setReportFeedback(error.message.includes("Já enviou") ? "Já enviou uma denúncia para este anúncio." : error.message.includes("Limite de 5 denúncias") ? "Limite de 5 denúncias em 24 horas atingido. Tente novamente mais tarde." : "Não foi possível enviar. Tente novamente."); else { setReportFeedback("Denúncia enviada. Obrigado por ajudar a comunidade."); setReportOpen(false); setReportDetails(""); } }} style={{ display: "grid", gap: ".55rem", padding: ".75rem", borderRadius: 10, border: "1px solid rgba(148,163,184,.2)", background: "rgba(7,11,24,.48)" }}>
-                <strong style={{ color: "#E2E8F0", fontSize: ".82rem" }}>Qual é o problema?</strong>
-                <select required value={reportReason} onChange={(event) => setReportReason(event.target.value)} style={{ ...inputStyle, padding: ".55rem .65rem", fontSize: ".82rem" }}><option value="fraude">Suspeita de fraude</option><option value="informacao_falsa">Informação falsa</option><option value="conteudo_inadequado">Conteúdo inadequado</option><option value="anuncio_duplicado">Anúncio duplicado</option><option value="outro">Outro motivo</option></select>
-                <textarea rows={2} maxLength={1000} value={reportDetails} onChange={(event) => setReportDetails(event.target.value)} placeholder="Detalhes adicionais (opcional)" style={{ ...inputStyle, resize: "vertical", fontSize: ".82rem" }} />
-                <div style={{ display: "flex", justifyContent: "flex-end", gap: 7 }}><button type="button" onClick={() => setReportOpen(false)} style={{ ...secondaryBtnStyle, padding: ".45rem .7rem", fontSize: ".78rem" }}>Cancelar</button><button type="submit" disabled={reportBusy} style={{ ...primaryBtnStyle, padding: ".45rem .7rem", fontSize: ".78rem" }}>{reportBusy ? "A enviar…" : "Enviar denúncia"}</button></div>
+                <strong style={{ color: "#E2E8F0", fontSize: ".82rem" }}>{t("Qual é o problema?")}</strong>
+                <select required value={reportReason} onChange={(event) => setReportReason(event.target.value)} style={{ ...inputStyle, padding: ".55rem .65rem", fontSize: ".82rem" }}><option value="fraude">{t("Suspeita de fraude")}</option><option value="informacao_falsa">{t("Informação falsa")}</option><option value="conteudo_inadequado">{t("Conteúdo inadequado")}</option><option value="anuncio_duplicado">{t("Anúncio duplicado")}</option><option value="outro">{t("Outro motivo")}</option></select>
+                <textarea rows={2} maxLength={1000} value={reportDetails} onChange={(event) => setReportDetails(event.target.value)} placeholder={t("Detalhes adicionais (opcional)")} style={{ ...inputStyle, resize: "vertical", fontSize: ".82rem" }} />
+                <div style={{ display: "flex", justifyContent: "flex-end", gap: 7 }}><button type="button" onClick={() => setReportOpen(false)} style={{ ...secondaryBtnStyle, padding: ".45rem .7rem", fontSize: ".78rem" }}>{t("Cancelar")}</button><button type="submit" disabled={reportBusy} style={{ ...primaryBtnStyle, padding: ".45rem .7rem", fontSize: ".78rem" }}>{reportBusy ? t("A enviar…") : t("Enviar denúncia")}</button></div>
               </form>}
             </div>
           </section>
@@ -2414,7 +2426,7 @@ export default function App() {
             onClick={(e) => e.stopPropagation()}
             style={{ position: "relative", width: "min(1100px, 100%)", display: "flex", flexDirection: "column", alignItems: "center", gap: "0.85rem" }}
           >
-            <button type="button" aria-label="Fechar galeria" onClick={() => setLightbox(null)} style={{ position: "fixed", top: "max(12px, env(safe-area-inset-top))", right: "max(12px, env(safe-area-inset-right))", minWidth: 88, height: 44, padding: "0 13px", borderRadius: 999, border: "1px solid rgba(255,255,255,.42)", background: "rgba(21,31,51,.96)", color: "#fff", fontSize: 15, fontWeight: 750, cursor: "pointer", zIndex: 110, boxShadow: "0 4px 18px rgba(0,0,0,.35)" }}>Fechar ×</button>
+            <button type="button" aria-label="Fechar galeria" onClick={() => setLightbox(null)} style={{ position: "fixed", top: "max(12px, env(safe-area-inset-top))", right: "max(12px, env(safe-area-inset-right))", minWidth: 88, height: 44, padding: "0 13px", borderRadius: 999, border: "1px solid rgba(255,255,255,.42)", background: "rgba(21,31,51,.96)", color: "#fff", fontSize: 15, fontWeight: 750, cursor: "pointer", zIndex: 110, boxShadow: "0 4px 18px rgba(0,0,0,.35)" }}>{t("Fechar")} ×</button>
             <div
               onTouchStart={(event) => {
                 const touch = event.touches[0];

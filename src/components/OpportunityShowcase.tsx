@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { supabase } from "../lib/supabase";
+import { useLanguage } from "../lib/i18n";
 
 type OpportunityListing = {
   category: string;
@@ -26,6 +27,7 @@ const OPPORTUNITY_TYPES = [
 ];
 
 export default function OpportunityShowcase({ listings, onSelectOpportunity, onSelectProcurement }: OpportunityShowcaseProps) {
+  const { t } = useLanguage();
   const [procurementOpportunities, setProcurementOpportunities] = useState<ProcurementOpportunity[]>([]);
 
   useEffect(() => {
@@ -141,12 +143,12 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
 
       <div className="opportunity-showcase-head">
         <div>
-          <div className="opportunity-showcase-kicker">Oportunidades em Cabo Verde</div>
-          <h2 className="opportunity-showcase-title" id="opportunity-showcase-title">Emprego &amp; Oportunidades</h2>
-          <p className="opportunity-showcase-intro">Encontre trabalho, divulgue vagas, descubra estágios e invista no seu futuro.</p>
+          <div className="opportunity-showcase-kicker">{t("Oportunidades em Cabo Verde")}</div>
+          <h2 className="opportunity-showcase-title" id="opportunity-showcase-title">{t("Emprego & Oportunidades")}</h2>
+          <p className="opportunity-showcase-intro">{t("Encontre trabalho, divulgue vagas, descubra estágios e invista no seu futuro.")}</p>
         </div>
         <button type="button" className="opportunity-showcase-all" onClick={() => onSelectOpportunity("")}>
-          Ver todas as oportunidades →
+          {t("Ver todas as oportunidades →")}
         </button>
       </div>
 
@@ -169,9 +171,9 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
             >
               <span className="opportunity-showcase-icon" aria-hidden="true">{item.icon}</span>
               <span style={{ minWidth: 0 }}>
-                <span className="opportunity-showcase-name">{item.label}</span>
-                <span className="opportunity-showcase-description">{item.description}</span>
-                <span className="opportunity-showcase-count">{count} {count === 1 ? "oportunidade publicada" : "oportunidades publicadas"}</span>
+                <span className="opportunity-showcase-name">{t(item.label)}</span>
+                <span className="opportunity-showcase-description">{t(item.description)}</span>
+                <span className="opportunity-showcase-count">{count} {t(count === 1 ? "oportunidade publicada" : "oportunidades publicadas")}</span>
               </span>
             </button>
           );

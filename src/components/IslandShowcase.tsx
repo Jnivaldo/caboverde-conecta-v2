@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { useLanguage } from "../lib/i18n";
 
 type ShowcaseListing = {
   island: string;
@@ -215,11 +216,17 @@ export default function IslandShowcase({
   onSelectIsland,
   onSelectMunicipality,
 }: IslandShowcaseProps) {
+  const { t } = useLanguage();
   const initialIsland = locations.Santiago ? "Santiago" : Object.keys(locations)[0] ?? "Santiago";
   const [guideIsland, setGuideIsland] = useState(initialIsland);
   const [slideIndex, setSlideIndex] = useState(0);
   const [photoIndex, setPhotoIndex] = useState(0);
   const [showMore, setShowMore] = useState(false);
+  const islandTabsRef = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    setPhotoIndex(0);
+    setSlideIndex(0);
+  }, [guideIsland]);
   useEffect(() => {
     if (!showMore) return;
     const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setShowMore(false); };
@@ -235,14 +242,16 @@ export default function IslandShowcase({
   const slides = guide.slides;
   const currentSlide = slides[Math.min(slideIndex, slides.length - 1)];
   const photos = guide.photos;
-  const currentPhoto = photos[photoIndex % photos.length];
-  useEffect(() => {
-    if (photos.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => {
-      setPhotoIndex((current) => (current + 1) % photos.length);
-    }, 5200);
-    return () => window.clearInterval(timer);
-  }, [guideIsland, photos.length]);
+  // A fotografia é escolhida pela própria história, nunca pela posição numa galeria independente.
+  const currentPhoto = currentSlide.image
+    ? {
+        image: currentSlide.image,
+        alt: currentSlide.alt ?? currentSlide.title,
+        caption: currentSlide.title,
+        credit: currentSlide.credit,
+        source: currentSlide.source,
+      }
+    : photos[0];
   const extendedStories: Record<string, string[]> = {
     "Cidade Velha — onde a história ganhou raízes": [
       "Cidade Velha, anteriormente conhecida como Ribeira Grande, ocupa um lugar central na história de Cabo Verde e das ligações atlânticas. Foi um dos primeiros núcleos urbanos portugueses estabelecidos nos trópicos e tornou-se um ponto importante das rotas marítimas entre a Europa, África e as Américas.",
@@ -330,13 +339,12 @@ export default function IslandShowcase({
   const selectIsland = (island: string) => {
     setGuideIsland(island);
     setSlideIndex(0);
-    setPhotoIndex(0);
   };
+  // Uma única navegação percorre histórias; cada história fornece a sua própria fotografia.
   const movePhoto = (direction: number) => {
-    setPhotoIndex((current) => (current + direction + photos.length) % photos.length);
-  };
-  const moveSlide = (direction: number) => {
-    setSlideIndex((current) => (current + direction + slides.length) % slides.length);
+    const nextSlide = (slideIndex + direction + slides.length) % slides.length;
+    setSlideIndex(nextSlide);
+    setPhotoIndex(nextSlide);
   };
   const showListings = (island: string) => {
     onSelectIsland(island);
@@ -350,9 +358,16 @@ export default function IslandShowcase({
         .island-kicker{color:#6EE7B7;font-size:.68rem;font-weight:850;letter-spacing:.14em;text-transform:uppercase}
         .island-title{margin:.25rem 0 0;color:#FACC15;font-size:clamp(1.25rem,2.5vw,1.8rem);font-weight:900;letter-spacing:-.035em;line-height:1.12}
         .island-intro{margin:.4rem 0 .85rem;color:#B5C3D8;font-size:.84rem;line-height:1.5}
-        .island-tabs{display:flex;gap:.45rem;overflow-x:auto;padding:.15rem .05rem .55rem;scrollbar-width:thin}
-        .island-tab{flex:0 0 auto;min-height:38px;padding:.5rem .8rem;border:1px solid rgba(181,195,216,.2);border-radius:999px;background:rgba(7,11,24,.45);color:#EAF2FC;font-size:.77rem;font-weight:750;cursor:pointer;white-space:nowrap}
-        .island-tab[aria-pressed=true]{border-color:#6EE7B7;background:rgba(16,185,129,.16);color:#A7F3D0}
+        .island-nav-heading{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:.15rem 0 .45rem}
+        .island-nav-label{color:#F8FAFC;font-size:.7rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+        .island-nav-hint{display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .55rem;border:1px solid rgba(250,204,21,.5);border-radius:999px;background:rgba(250,204,21,.12);color:#FDE68A;font-size:.68rem;font-weight:850;white-space:nowrap}
+        .island-tabs-shell{display:flex;align-items:center;gap:.35rem;min-width:0}
+        .island-tabs-arrow{display:none;flex:0 0 34px;width:34px;height:44px;border:1px solid rgba(250,204,21,.65);border-radius:10px;background:linear-gradient(180deg,#334155,#17243A);color:#FDE68A;font-size:1.65rem;font-weight:900;line-height:1;cursor:pointer;box-shadow:0 3px 9px rgba(0,0,0,.25)}
+        .island-tabs-arrow:active{background:#FACC15;color:#111827}
+        .island-tabs{display:flex;gap:.55rem;overflow-x:auto;padding:.2rem .15rem .65rem;scrollbar-width:thin;scrollbar-color:#6EE7B7 rgba(148,163,184,.18);overscroll-behavior-x:contain}
+        .island-tab{flex:0 0 auto;min-height:44px;padding:.62rem 1rem;border:1px solid rgba(203,213,225,.52);border-radius:12px;background:linear-gradient(180deg,rgba(51,65,85,.88),rgba(30,41,59,.94));color:#F8FAFC;font-size:.82rem;font-weight:850;cursor:pointer;white-space:nowrap;box-shadow:0 2px 7px rgba(0,0,0,.2);transition:background .18s,border-color .18s,transform .18s}
+        .island-tab[aria-pressed=true]{border:2px solid #FDE68A;background:linear-gradient(135deg,#FACC15,#F59E0B);color:#111827;box-shadow:0 0 0 2px rgba(250,204,21,.2),0 5px 14px rgba(0,0,0,.28);transform:translateY(-1px)}
+        .island-tab:not([aria-pressed=true]):hover{border-color:#6EE7B7;background:linear-gradient(180deg,#334155,#1E3A4A)}
         .island-card{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:1rem;align-items:stretch;margin-top:.3rem;padding:.65rem;border:1px solid rgba(181,195,216,.14);border-radius:15px;background:rgba(4,10,22,.36)}
         .island-image{position:relative;min-height:260px;overflow:hidden;border-radius:11px;background:linear-gradient(135deg,#18314b,#0c1728);display:grid;place-items:center}
         .island-image img{display:block;width:100%;height:100%;min-height:260px;max-height:340px;object-fit:cover}
@@ -390,21 +405,64 @@ export default function IslandShowcase({
         .island-modal p{margin:0 0 .9rem;color:#D0DCEC;font-size:.92rem;line-height:1.75}
         .island-modal-fact{margin-top:1.1rem;padding:.8rem 1rem;border-left:3px solid #34D399;border-radius:0 9px 9px 0;background:rgba(16,185,129,.1);color:#E5F5EF;font-size:.84rem;line-height:1.55}
         @media(max-width:700px){.island-modal-backdrop{padding:.55rem;align-items:flex-end}.island-modal{max-height:91vh;border-radius:16px 16px 10px 10px}.island-modal p{font-size:.87rem;line-height:1.68}}
-        @media(max-width:700px){.island-card{grid-template-columns:1fr;gap:.55rem;padding:.45rem}.island-image,.island-image img{min-height:190px;max-height:220px}.island-story{padding:.5rem .35rem}.island-story h3{font-size:1.15rem}.island-footer{align-items:flex-start;flex-direction:column}.island-listings-cta{width:100%}}
-        @media(prefers-reduced-motion:reduce){.island-tab,.island-arrow{transition:none}}
+        .island-tab:focus-visible,.island-tabs-arrow:focus-visible,.island-arrow:focus-visible,.island-read-more:focus-visible,.island-listings-cta:focus-visible,.island-municipality:focus-visible{outline:3px solid #FACC15;outline-offset:3px}
+        @media(max-width:700px){
+          .island-showcase{padding:.8rem;border-radius:15px}
+          .island-nav-heading{align-items:center;margin:.25rem 0 .5rem}
+          .island-nav-label{font-size:.72rem}
+          .island-nav-hint{padding:.38rem .58rem;font-size:.68rem;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+          .island-tabs-shell{gap:.3rem;margin:0 -.15rem}
+          .island-tabs-arrow{display:inline-flex;align-items:center;justify-content:center;flex-basis:34px;width:34px;height:48px;min-width:34px;box-shadow:0 2px 9px rgba(0,0,0,.28)}
+          .island-tabs{flex:1 1 auto;min-width:0;gap:.55rem;margin-right:0;padding:.2rem .15rem .8rem;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:auto}
+
+          .island-tab{min-height:48px;padding:.7rem 1rem;border-radius:12px;font-size:.86rem;scroll-snap-align:start}
+          .island-tab[aria-pressed=true]{min-height:50px}
+          .island-card{grid-template-columns:minmax(0,1fr);gap:.7rem;padding:.5rem}
+          .island-image{min-height:0;max-height:none;aspect-ratio:16/10}
+          .island-image img{width:100%;height:100%;min-height:0;max-height:none;object-fit:cover}
+          .island-image-caption{left:.55rem;right:.55rem;bottom:.55rem;padding:.5rem .6rem;font-size:.74rem}
+          .island-photo-controls{min-height:44px;gap:.5rem}
+          .island-photo-controls .island-counter{font-size:.72rem}
+          .island-photo-controls .island-arrow,.island-arrow{width:44px;height:44px;min-width:44px;min-height:44px}
+          .island-story{padding:.55rem .35rem .35rem}
+          .island-story h3{font-size:1.2rem;line-height:1.25}
+          .island-story p{font-size:.9rem;line-height:1.65}
+          .island-fact{font-size:.82rem;line-height:1.55}
+          .island-footer{align-items:stretch;flex-direction:column;gap:.5rem}
+          .island-listings-cta{width:100%;min-height:46px;font-size:.84rem}
+          .island-count{text-align:center;font-size:.74rem}
+          .island-municipalities{gap:.45rem}
+          .island-municipality{min-height:40px;padding:.45rem .7rem}
+        }
+        @media(max-width:380px){
+          .island-showcase{padding:.65rem}
+          .island-title{font-size:1.25rem}
+          .island-card{padding:.4rem}
+          .island-photo-controls .island-counter{font-size:.68rem}
+          .island-image-caption{font-size:.68rem}
+        }
+        @media(prefers-reduced-motion:reduce){.island-tab,.island-arrow{transition:none;scroll-behavior:auto}}
       `}</style>
 
-      <div className="island-kicker">Descubra Cabo Verde · Guia por ilhas</div>
-      <h2 className="island-title" id="island-showcase-title">Nove ilhas. Mil maneiras de viver Cabo Verde.</h2>
-      <p className="island-intro">Escolha uma ilha e percorra, em fotografias, os seus lugares, cultura, sabores e experiências.</p>
+      <div className="island-kicker">{t("Descubra Cabo Verde · Guia por ilhas")}</div>
+      <h2 className="island-title" id="island-showcase-title">{t("Nove ilhas. Mil maneiras de viver Cabo Verde.")}</h2>
+      <p className="island-intro">{t("Escolha uma ilha e percorra, em fotografias, os seus lugares, cultura, sabores e experiências.")}</p>
 
-      <nav className="island-tabs" aria-label="Escolher ilha">
-        {islands.map((island) => (
-          <button key={island} type="button" className="island-tab" aria-pressed={guideIsland === island} onClick={() => selectIsland(island)}>
-            {island} · {islandCounts(island)}
-          </button>
-        ))}
-      </nav>
+      <div className="island-nav-heading">
+        <span className="island-nav-label">{t("Escolha uma ilha")}</span>
+        <span className="island-nav-hint"><span aria-hidden="true">↔</span> {t("Deslize para ver as 9 ilhas")}</span>
+      </div>
+      <div className="island-tabs-shell">
+        <button type="button" className="island-tabs-arrow" aria-label={t("Ver ilhas anteriores")} onClick={() => islandTabsRef.current?.scrollBy({ left: -190, behavior: "smooth" })}>‹</button>
+        <nav ref={islandTabsRef} className="island-tabs" aria-label={t("Escolher ilha")}>
+          {islands.map((island) => (
+            <button key={island} type="button" className="island-tab" aria-pressed={guideIsland === island} onClick={() => selectIsland(island)}>
+              {island}
+            </button>
+          ))}
+        </nav>
+        <button type="button" className="island-tabs-arrow" aria-label={t("Ver mais ilhas")} onClick={() => islandTabsRef.current?.scrollBy({ left: 190, behavior: "smooth" })}>›</button>
+      </div>
 
       <div className="island-card">
         <div>
@@ -412,12 +470,12 @@ export default function IslandShowcase({
             <img src={currentPhoto.image} alt={currentPhoto.alt} loading="lazy" />
             <span className="island-image-caption">{currentPhoto.caption}</span>
           </div>
-          {currentPhoto.credit && currentPhoto.source && <span className="island-credit">Fotografia: {currentPhoto.credit} · <a href={currentPhoto.source} target="_blank" rel="noreferrer">fonte e licença</a></span>}
+          {currentPhoto.credit && currentPhoto.source && <span className="island-credit">{t("Fotografia:")} {currentPhoto.credit} · <a href={currentPhoto.source} target="_blank" rel="noreferrer">{t("fonte e licença")}</a></span>}
           <div className="island-photo-controls">
-            <span className="island-counter">{photoIndex + 1} / {photos.length} fotografias · passagem automática</span>
+            <span className="island-counter">{t("História")} {slideIndex + 1} / {slides.length}</span>
             <div className="island-arrows">
-              <button type="button" className="island-arrow" aria-label="Fotografia anterior" onClick={() => movePhoto(-1)}>‹</button>
-              <button type="button" className="island-arrow" aria-label="Fotografia seguinte" onClick={() => movePhoto(1)}>›</button>
+              <button type="button" className="island-arrow" aria-label={t("Fotografia anterior")} onClick={() => movePhoto(-1)}>‹</button>
+              <button type="button" className="island-arrow" aria-label={t("Fotografia seguinte")} onClick={() => movePhoto(1)}>›</button>
             </div>
           </div>
         </div>
@@ -426,22 +484,15 @@ export default function IslandShowcase({
           <span className="island-story-category">{currentSlide.category}</span>
           <h3>{currentSlide.title}</h3>
           <p>{currentSlide.story}</p>
-          <button type="button" className="island-read-more" onClick={() => setShowMore(true)}>LER MAIS <span aria-hidden="true">↗</span></button>
-          <div className="island-fact"><strong>Sabia que?</strong> {currentSlide.fact}</div>
-          <div className="island-controls">
-            <span className="island-counter">História {slideIndex + 1} / {slides.length}</span>
-            {slides.length > 1 && <div className="island-arrows">
-              <button type="button" className="island-arrow" aria-label="História anterior" onClick={() => moveSlide(-1)}>‹</button>
-              <button type="button" className="island-arrow" aria-label="História seguinte" onClick={() => moveSlide(1)}>›</button>
-            </div>}
-          </div>
+          <button type="button" className="island-read-more" onClick={() => setShowMore(true)}>{t("LER MAIS")} <span aria-hidden="true">↗</span></button>
+          <div className="island-fact"><strong>{t("Sabia que?")}</strong> {currentSlide.fact}</div>
           <div className="island-footer">
-            <button type="button" className="island-listings-cta" onClick={() => showListings(guideIsland)}>Ver anúncios em {guideIsland} →</button>
-            <span className="island-count">{islandCounts(guideIsland)} anúncios publicados</span>
+            <button type="button" className="island-listings-cta" onClick={() => showListings(guideIsland)}>{t("Ver anúncios em")} {t(guideIsland)} →</button>
+            <span className="island-count">{islandCounts(guideIsland)} {t("anúncios publicados")}</span>
           </div>
           {activeIsland === guideIsland && locations[guideIsland]?.length > 0 && (
             <div className="island-municipalities">
-              <span className="island-municipalities-label">Concelhos:</span>
+              <span className="island-municipalities-label">{t("Concelhos:")}</span>
               {locations[guideIsland].map((municipality) => (
                 <button key={municipality} type="button" className="island-municipality" aria-pressed={activeMunicipality === municipality} onClick={() => onSelectMunicipality(municipality)}>
                   {municipality} ({municipalityCounts(guideIsland, municipality)})
@@ -454,11 +505,11 @@ export default function IslandShowcase({
       {showMore && (
         <div className="island-modal-backdrop" onClick={(event) => { if (event.target === event.currentTarget) setShowMore(false); }}>
           <article className="island-modal" role="dialog" aria-modal="true" aria-labelledby="island-modal-title">
-            <button type="button" className="island-modal-close" aria-label="Fechar detalhes" onClick={() => setShowMore(false)}>×</button>
+            <button type="button" className="island-modal-close" aria-label={t("Fechar detalhes")} onClick={() => setShowMore(false)}>×</button>
             <div className="island-modal-kicker">{guideIsland} · {currentSlide.category}</div>
             <h3 id="island-modal-title">{currentSlide.title}</h3>
             {(extendedStories[currentSlide.title] ?? [currentSlide.story]).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-            <div className="island-modal-fact"><strong>Sabia que?</strong> {currentSlide.fact}</div>
+            <div className="island-modal-fact"><strong>{t("Sabia que?")}</strong> {currentSlide.fact}</div>
           </article>
         </div>
       )}

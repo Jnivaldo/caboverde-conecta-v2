@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
+import { useLanguage } from "../lib/i18n";
 
 type PublicRequest = {
   id: string;
@@ -42,6 +43,7 @@ const requestPalettes = [
 ];
 
 export default function ProcuroHomeHighlights({ onOpen }: { onOpen: (requestId?: string) => void }) {
+  const { t } = useLanguage();
   const [items, setItems] = useState<PublicRequest[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -110,42 +112,42 @@ export default function ProcuroHomeHighlights({ onOpen }: { onOpen: (requestId?:
 
   return (
     <section
-      aria-label="Pedidos Procuro & Ofereço em destaque"
+      aria-label={t("Pedidos Procuro & Ofereço em destaque")}
       style={{ margin: "0 auto 1.6rem", padding: "clamp(1rem, 2.5vw, 1.5rem)", borderRadius: 18, border: "1px solid rgba(56,214,160,.3)", background: "linear-gradient(135deg,#10182A 0%,#12243A 100%)", boxShadow: "0 14px 32px rgba(0,0,0,.16)", overflow: "hidden" }}
     >
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".8rem", flexWrap: "wrap", marginBottom: "1rem" }}>
         <div>
-          <span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".13em" }}>PROCURO & OFEREÇO</span>
-          <h2 style={{ margin: ".25rem 0 0", color: "#FACC15", fontSize: "clamp(1.2rem,2.6vw,1.55rem)" }}>O que a comunidade procura e oferece</h2>
-          <p style={{ margin: ".3rem 0 0", color: "#B5C3D8", fontSize: ".86rem" }}>Pedidos reais, aprovados pela nossa equipa.</p>
+          <span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".13em" }}>{t("PROCURO & OFEREÇO")}</span>
+          <h2 style={{ margin: ".25rem 0 0", color: "#FACC15", fontSize: "clamp(1.2rem,2.6vw,1.55rem)" }}>{t("O que a comunidade procura e oferece")}</h2>
+          <p style={{ margin: ".3rem 0 0", color: "#B5C3D8", fontSize: ".86rem" }}>{t("Pedidos reais, aprovados pela nossa equipa.")}</p>
         </div>
-        <button type="button" onClick={() => onOpen()} style={{ border: "1px solid rgba(96,165,250,.45)", borderRadius: 10, padding: ".65rem .9rem", background: "#2563EB", color: "#fff", fontWeight: 750, cursor: "pointer" }}>Ver todos os pedidos</button>
+        <button type="button" onClick={() => onOpen()} style={{ border: "1px solid rgba(96,165,250,.45)", borderRadius: 10, padding: ".65rem .9rem", background: "#2563EB", color: "#fff", fontWeight: 750, cursor: "pointer" }}>{t("Ver todos os pedidos")}</button>
       </div>
 
       <article key={item.id} aria-live="polite" style={{ minWidth: 0, padding: "clamp(1rem,3vw,1.4rem)", borderRadius: 14, border: `1px solid ${palette.border}`, background: palette.surface, boxShadow: `0 12px 30px ${palette.glow}`, animation: "procuroSlideIn .24s ease-out both", willChange: "transform, opacity" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".6rem", flexWrap: "wrap" }}>
-          <span style={{ display: "inline-flex", alignItems: "center", padding: ".28rem .62rem", borderRadius: 6, background: palette.badge, color: "#FFFFFF", fontSize: ".72rem", fontWeight: 900, letterSpacing: ".08em", boxShadow: `0 3px 12px ${palette.glow}` }}>{highlight.label}</span>
+          <span style={{ display: "inline-flex", alignItems: "center", padding: ".28rem .62rem", borderRadius: 6, background: palette.badge, color: "#FFFFFF", fontSize: ".72rem", fontWeight: 900, letterSpacing: ".08em", boxShadow: `0 3px 12px ${palette.glow}` }}>{t(highlight.label)}</span>
           <span style={{ color: "#8EF0C8", fontSize: ".78rem", fontWeight: 750 }}>{item.category}</span>
           <span style={{ color: "#8FA2BD", fontSize: ".75rem" }}>{item.municipality}, {item.island}</span>
         </div>
         <h3 style={{ margin: ".8rem 0 .45rem", color: palette.text, fontSize: "clamp(1.18rem,2.8vw,1.55rem)", lineHeight: 1.3, fontWeight: 850 }}>{highlight.title || item.title}</h3>
         <p style={{ margin: 0, color: "#D0D9E7", fontSize: ".9rem", lineHeight: 1.6, display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: 3, overflow: "hidden" }}>{item.description}</p>
-        {item.budget && <strong style={{ display: "block", marginTop: ".65rem", color: "#F8FAFC", fontSize: ".88rem" }}>Orçamento: {item.budget}</strong>}
+        {item.budget && <strong style={{ display: "block", marginTop: ".65rem", color: "#F8FAFC", fontSize: ".88rem" }}>{t("Orçamento")}: {item.budget}</strong>}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".8rem", flexWrap: "wrap", marginTop: "1rem" }}>
-          <button type="button" onClick={() => onOpen(item.id)} style={{ padding: ".62rem .9rem", border: `1px solid ${palette.border}`, borderRadius: 9, background: palette.glow, color: palette.text, fontWeight: 800, cursor: "pointer" }}>Ver pedido e responder →</button>
-          <span style={{ color: "#9AABC2", fontSize: ".78rem", fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>Pedido {activeIndex + 1} de {items.length}</span>
+          <button type="button" onClick={() => onOpen(item.id)} style={{ padding: ".62rem .9rem", border: `1px solid ${palette.border}`, borderRadius: 9, background: palette.glow, color: palette.text, fontWeight: 800, cursor: "pointer" }}>{t("Ver pedido e responder →")}</button>
+          <span style={{ color: "#9AABC2", fontSize: ".78rem", fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{t("Pedido")} {activeIndex + 1} {t("de")} {items.length}</span>
         </div>
       </article>
 
       {items.length > 1 && (
         <div className="procuro-carousel-controls" style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: ".5rem", marginTop: ".75rem" }}>
-          <button type="button" className="procuro-carousel-arrow" aria-label="Pedido anterior" onClick={() => move(-1)} style={{ width: 26, height: 26, borderRadius: 999, border: "1px solid rgba(181,195,216,.28)", background: "rgba(255,255,255,.06)", color: "#F8FAFC", fontSize: ".9rem", cursor: "pointer" }}>‹</button>
+          <button type="button" className="procuro-carousel-arrow" aria-label={t("Pedido anterior")} onClick={() => move(-1)} style={{ width: 26, height: 26, borderRadius: 999, border: "1px solid rgba(181,195,216,.28)", background: "rgba(255,255,255,.06)", color: "#F8FAFC", fontSize: ".9rem", cursor: "pointer" }}>‹</button>
           <div style={{ display: "flex", alignItems: "center", gap: ".3rem" }}>
             {items.map((entry, index) => (
               <button key={entry.id} type="button" className="procuro-carousel-dot" aria-label={`Mostrar pedido ${index + 1}`} aria-current={index === activeIndex ? "true" : undefined} onClick={() => setActiveIndex(index)} style={{ width: index === activeIndex ? 12 : 5, height: 5, padding: 0, border: 0, borderRadius: 99, background: index === activeIndex ? "#38D6A0" : "rgba(181,195,216,.42)", cursor: "pointer", transition: "all .15s ease" }} />
             ))}
           </div>
-          <button type="button" className="procuro-carousel-arrow" aria-label="Próximo pedido" onClick={() => move(1)} style={{ width: 36, height: 36, borderRadius: 999, border: "1px solid rgba(181,195,216,.28)", background: "rgba(255,255,255,.06)", color: "#F8FAFC", fontSize: "1.15rem", cursor: "pointer" }}>›</button>
+          <button type="button" className="procuro-carousel-arrow" aria-label={t("Próximo pedido")} onClick={() => move(1)} style={{ width: 36, height: 36, borderRadius: 999, border: "1px solid rgba(181,195,216,.28)", background: "rgba(255,255,255,.06)", color: "#F8FAFC", fontSize: "1.15rem", cursor: "pointer" }}>›</button>
         </div>
       )}
       <style>{`@keyframes procuroSlideIn { 0% { opacity: 0; transform: translate3d(6px,0,0); } 100% { opacity: 1; transform: translate3d(0,0,0); } }`}</style>
