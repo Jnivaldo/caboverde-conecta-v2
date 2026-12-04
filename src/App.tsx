@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./responsive.css";import type { User } from "@supabase/supabase-js";
 import { supabase } from "./lib/supabase";
+import { useLanguage, type Language } from "./lib/i18n";
 const shareLinkStyle: React.CSSProperties = { display: "flex", alignItems: "center", justifyContent: "center", minHeight: 46, padding: ".7rem .75rem", border: "1px solid rgba(181,195,216,.24)", borderRadius: 10, color: "#E6EEF8", background: "rgba(255,255,255,.055)", textDecoration: "none", textAlign: "center", fontSize: ".88rem", fontWeight: 750 };
 const AuthPanel = React.lazy(() => import("./components/AuthPanel"));
 const ListingMediaPicker = React.lazy(() => import("./components/ListingMediaPicker"));
@@ -249,6 +250,7 @@ function ListingDescription({ description }: { description: string }) {
 }
 
 export default function App() {
+  const { language, setLanguage, t } = useLanguage();
   useEffect(() => { document.getElementById('homepage-seo-content')?.remove(); }, []);
   const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional">("home");
   const [procurementFocus, setProcurementFocus] = useState<{ requestId: string; offerId?: string } | null>(null);
@@ -1144,7 +1146,7 @@ export default function App() {
                 <span>CABO</span><span style={{ color: "#38D6A0" }}>VERDE</span> <span style={{ color: "#FFD43B" }}>CONECTA</span>
               </strong>
               <div className="site-brand-campaign" style={{ fontSize: "0.82rem", color: "#38D6A0", fontWeight: 600 }}>
-                Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE
+                {t("Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE")}
               </div>
             </div>
           </div>
@@ -1152,13 +1154,13 @@ export default function App() {
           <nav className="mobile-nav-marquee" aria-label="Navegação principal">
             <div className="mobile-nav-marquee-track">
               {[
-                { key: "account", label: "Minha Conta" },
-                ...(authUser ? [{ key: "myListings", label: "Os Meus Anúncios" }, { key: "professional", label: "Página Profissional" }] : []),
-                { key: "home", label: "Início" },
-                { key: "publish", label: "Publicar Anúncio" },
-                { key: "requests", label: "Procuro & Ofereço" },
-                { key: "travel", label: "Encomendas & Rotas" },
-                ...(canAdmin ? [{ key: "admin", label: "Administração" }] : []),
+                { key: "account", label: t("Minha Conta") },
+                ...(authUser ? [{ key: "myListings", label: t("Os Meus Anúncios") }, { key: "professional", label: t("Página Profissional") }] : []),
+                { key: "home", label: t("Início") },
+                { key: "publish", label: t("Publicar Anúncio") },
+                { key: "requests", label: t("Procuro & Ofereço") },
+                { key: "travel", label: t("Encomendas & Rotas") },
+                ...(canAdmin ? [{ key: "admin", label: t("Administração") }] : []),
               ].map((item) => {
                 const active = tab === item.key;
                 return (
@@ -1231,11 +1233,16 @@ export default function App() {
             .site-brand-title > span:nth-child(2) { color: #38D6A0 !important; }
           `}</style>
           <div className="header-utility-group" style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: ".5rem", flex: "0 0 auto", minWidth: 0, position: "relative", zIndex: 50 }}>
+            <div role="group" aria-label="Selecionar idioma" style={{ display: "inline-flex", alignItems: "center", gap: 3, padding: 3, border: "1px solid rgba(110,231,183,.28)", borderRadius: 10, background: "rgba(7,11,24,.72)", flex: "0 0 auto" }}>
+              {([{ code: "pt", label: "PT" }, { code: "en", label: "EN" }, { code: "fr", label: "FR" }, { code: "es", label: "ES" }] as { code: Language; label: string }[]).map((item) => (
+                <button key={item.code} type="button" onClick={() => setLanguage(item.code)} aria-pressed={language === item.code} aria-label={item.code === "pt" ? "Português" : item.code === "en" ? "English" : item.code === "fr" ? "Français" : "Español"} style={{ minWidth: 32, minHeight: 30, padding: "0 .42rem", border: language === item.code ? "1px solid #6EE7B7" : "1px solid transparent", borderRadius: 7, background: language === item.code ? "rgba(16,185,129,.2)" : "transparent", color: language === item.code ? "#A7F3D0" : "#C3D0E2", fontSize: ".7rem", fontWeight: 850, cursor: "pointer" }}>{item.label}</button>
+              ))}
+            </div>
             <button
               type="button"
               onClick={() => setShareOpen(true)}
-              aria-label="Partilhar CaboVerde Conecta"
-              title="Partilhar CaboVerde Conecta"
+              aria-label={t("Partilhar CaboVerde Conecta")}
+              title={t("Partilhar CaboVerde Conecta")}
               style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: ".3rem", flex: "0 0 auto", minHeight: 34, padding: ".34rem .52rem", border: "1px solid rgba(181,195,216,.22)", borderRadius: 9, background: "rgba(255,255,255,.035)", color: "#B9C7D9", fontSize: ".74rem", fontWeight: 650, cursor: "pointer", whiteSpace: "nowrap" }}
             >
               <span aria-hidden="true" style={{ fontSize: ".9rem", lineHeight: 1 }}>↗</span>
@@ -1270,9 +1277,9 @@ export default function App() {
                   boxShadow: authUser && !authLoading ? "0 0 0 3px rgba(52,211,153,.14)" : "none",
                 }}
               />
-              {authLoading ? "A verificar sessão..." : authUser ? "Sessão iniciada" : "Não autenticado"}
+              {authLoading ? t("A verificar sessão...") : authUser ? t("Sessão iniciada") : t("Não autenticado")}
             </div>
-            <React.Suspense fallback={<span role="status" style={{ color: "#AFC0D6", fontSize: ".78rem" }}>A carregar notificações…</span>}><NotificationCenter userId={authUser?.id ?? null} onNavigate={(nextTab) => setTab(nextTab)} /></React.Suspense>
+            <React.Suspense fallback={<span role="status" style={{ color: "#AFC0D6", fontSize: ".78rem" }}>{t("A carregar notificações…")}</span>}><NotificationCenter userId={authUser?.id ?? null} onNavigate={(nextTab) => setTab(nextTab)} /></React.Suspense>
             </div>
           </div>
         </div>
@@ -1292,7 +1299,7 @@ export default function App() {
             >
               <div style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem", marginBottom: "0.9rem", color: "#38D6A0", fontSize: "0.76rem", fontWeight: 800, letterSpacing: "0.19em", textTransform: "uppercase" }}>
                 <span style={{ width: 28, height: 2, background: "#38D6A0", borderRadius: 99 }} />
-                O mercado digital de Cabo Verde
+                {t("O mercado digital de Cabo Verde")}
                 <span style={{ width: 28, height: 2, background: "#38D6A0", borderRadius: 99 }} />
               </div>
               <h1 className="site-brand-title" style={{ margin: "0", color: "#F8FAFC", fontSize: "clamp(2.7rem, 8vw, 5.65rem)", lineHeight: 0.98, letterSpacing: "-0.065em", fontWeight: 900, textTransform: "uppercase" }}>
@@ -1301,10 +1308,10 @@ export default function App() {
               </h1>
               <div style={{ width: 76, height: 4, margin: "1.05rem auto 0.95rem", borderRadius: 99, background: "#38D6A0" }} />
               <h2 style={{ margin: "0 auto 0.65rem", maxWidth: 850, color: "#F8FAFC", fontSize: "clamp(1.05rem, 2.5vw, 1.65rem)", lineHeight: 1.25, letterSpacing: "0.035em", fontWeight: 800, textTransform: "uppercase" }}>
-                A plataforma de anúncios de Cabo Verde
+                {t("A plataforma de anúncios de Cabo Verde")}
               </h2>
               <p style={{ margin: "0 auto", maxWidth: 760, color: "#B5C3D8", fontSize: "clamp(0.9rem, 1.6vw, 1.02rem)", lineHeight: 1.65 }}>
-                Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.
+                {t("Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.")}
               </p>
             </section>
 
