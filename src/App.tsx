@@ -7,7 +7,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   en: {
     "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Launch campaign: up to 50 free listings · After campaign: CVE 1,500",
     "Minha Conta":"My Account","Os Meus Anúncios":"My Listings","Página Profissional":"Professional Page","Início":"Home","Publicar Anúncio":"Post a Listing","Procuro & Ofereço":"Requests & Offers","Encomendas & Rotas":"Deliveries & Routes","Administração":"Administration",
-    "Ver opções anteriores":"See previous options","Ver mais opções":"See more options","Navegação principal":"Main navigation","Partilhar":"Share",
+    "Ver opções anteriores":"See previous options","Ver mais opções":"See more options","Mais recentes":"Most recent","SELEÇÃO EXCLUSIVA":"EXCLUSIVE SELECTION","Destaques Premium":"Premium Highlights","Oportunidades selecionadas com visibilidade especial no CaboVerde Conecta":"Selected opportunities with special visibility on CaboVerde Conecta","Conhecer empresa / profissional →":"Discover business / professional →","VER ANÚNCIOS COMPLETOS":"VIEW FULL LISTING","ENTRAR EM CONTACTO - WHATSAPP":"CONTACT VIA WHATSAPP","Entrar em contacto com o anunciante pelo WhatsApp":"Contact the advertiser via WhatsApp","WhatsApp indisponível":"WhatsApp unavailable","Anunciante sem WhatsApp indicado":"Advertiser has not provided WhatsApp","A carregar a página profissional…":"Loading professional page…","Navegação principal":"Main navigation","Partilhar":"Share",
     "A verificar sessão...":"Checking session...","Sessão iniciada":"Signed in","Não autenticado":"Not signed in","A carregar notificações…":"Loading notifications…",
     "O mercado digital de Cabo Verde":"Cabo Verde's digital marketplace","A plataforma de anúncios de Cabo Verde":"Cabo Verde's marketplace for listings",
     "Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.":"Properties, vehicles, products, services and opportunities — all in one place.",
@@ -305,7 +305,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   fr: {
     "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Campagne de lancement : jusqu’à 50 annonces gratuites · Après la campagne : 1 500 CVE",
     "Minha Conta":"Mon compte","Os Meus Anúncios":"Mes annonces","Página Profissional":"Page professionnelle","Início":"Accueil","Publicar Anúncio":"Publier une annonce","Procuro & Ofereço":"Demandes et offres","Encomendas & Rotas":"Livraisons et itinéraires","Administração":"Administration",
-    "Ver opções anteriores":"Voir les options précédentes","Ver mais opções":"Voir plus d’options","Navegação principal":"Navigation principale","Partilhar":"Partager",
+    "Ver opções anteriores":"Voir les options précédentes","Ver mais opções":"Voir plus d’options","Mais recentes":"Les plus récents","SELEÇÃO EXCLUSIVA":"SÉLECTION EXCLUSIVE","Destaques Premium":"À la une Premium","Oportunidades selecionadas com visibilidade especial no CaboVerde Conecta":"Des opportunités sélectionnées avec une visibilité spéciale sur CaboVerde Conecta","Conhecer empresa / profissional →":"Découvrir l’entreprise / le professionnel →","VER ANÚNCIOS COMPLETOS":"VOIR L’ANNONCE COMPLÈTE","ENTRAR EM CONTACTO - WHATSAPP":"CONTACTER PAR WHATSAPP","Entrar em contacto com o anunciante pelo WhatsApp":"Contacter l’annonceur par WhatsApp","WhatsApp indisponível":"WhatsApp indisponible","Anunciante sem WhatsApp indicado":"L’annonceur n’a pas indiqué de WhatsApp","A carregar a página profissional…":"Chargement de la page professionnelle…","Navegação principal":"Navigation principale","Partilhar":"Partager",
     "A verificar sessão...":"Vérification de la session...","Sessão iniciada":"Session ouverte","Não autenticado":"Non connecté","A carregar notificações…":"Chargement des notifications…",
     "O mercado digital de Cabo Verde":"Le marché numérique du Cap-Vert","A plataforma de anúncios de Cabo Verde":"La plateforme d’annonces du Cap-Vert",
     "Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.":"Immobilier, véhicules, produits, services et opportunités — tout au même endroit.",
@@ -477,7 +477,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   es: {
     "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Campaña de lanzamiento: hasta 50 anuncios gratis · Después de la campaña: 1.500 CVE",
     "Minha Conta":"Mi cuenta","Os Meus Anúncios":"Mis anuncios","Página Profissional":"Página profesional","Início":"Inicio","Publicar Anúncio":"Publicar anuncio","Procuro & Ofereço":"Busco y ofrezco","Encomendas & Rotas":"Envíos y rutas","Administração":"Administración",
-    "Ver opções anteriores":"Ver opciones anteriores","Ver mais opções":"Ver más opciones","Navegação principal":"Navegación principal","Partilhar":"Compartir",
+    "Ver opções anteriores":"Ver opciones anteriores","Ver mais opções":"Ver más opciones","Mais recentes":"Más recientes","SELEÇÃO EXCLUSIVA":"SELECCIÓN EXCLUSIVA","Destaques Premium":"Destacados Premium","Oportunidades selecionadas com visibilidade especial no CaboVerde Conecta":"Oportunidades seleccionadas con visibilidad especial en CaboVerde Conecta","Conhecer empresa / profissional →":"Conocer la empresa / el profesional →","VER ANÚNCIOS COMPLETOS":"VER ANUNCIO COMPLETO","ENTRAR EM CONTACTO - WHATSAPP":"CONTACTAR POR WHATSAPP","Entrar em contacto com o anunciante pelo WhatsApp":"Contactar con el anunciante por WhatsApp","WhatsApp indisponível":"WhatsApp no disponible","Anunciante sem WhatsApp indicado":"El anunciante no ha indicado WhatsApp","A carregar a página profissional…":"Cargando la página profesional…","Navegação principal":"Navegación principal","Partilhar":"Compartir",
     "A verificar sessão...":"Verificando sesión...","Sessão iniciada":"Sesión iniciada","Não autenticado":"No has iniciado sesión","A carregar notificações…":"Cargando notificaciones…",
     "O mercado digital de Cabo Verde":"El mercado digital de Cabo Verde","A plataforma de anúncios de Cabo Verde":"La plataforma de anuncios de Cabo Verde",
     "Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.":"Inmuebles, vehículos, productos, servicios y oportunidades — todo en un solo lugar.",
@@ -2168,7 +2168,7 @@ export default function App() {
               <input className="filter-half" type="number" min="0" value={minPrice} onChange={(e) => setMinPrice(e.target.value)} placeholder={t("Preço mínimo")} aria-label={t("Preço mínimo")} style={{ ...inputStyle, minWidth: 120 }} />
               <input className="filter-half" type="number" min="0" value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} placeholder={t("Preço máximo")} aria-label={t("Preço máximo")} style={{ ...inputStyle, minWidth: 120 }} />
               <select className="filter-half" value={sortOrder} onChange={(e) => setSortOrder(e.target.value)} aria-label={t("Ordenar anúncios")} style={inputStyle}>
-                <option value="newest">Mais recentes</option>
+                <option value="newest">{t("Mais recentes")}</option>
                 <option value="low">Preço mais baixo</option>
                 <option value="high">Preço mais alto</option>
               </select>
@@ -2241,9 +2241,9 @@ export default function App() {
                 <section className="premium-showcase" aria-label="Anúncios em Destaque">
                   <div className="premium-showcase-top">
                     <div>
-                      <span className="premium-kicker"><span aria-hidden="true">✦</span> SELEÇÃO EXCLUSIVA</span>
-                      <h2 className="premium-showcase-title">Destaques Premium</h2>
-                      <p className="premium-showcase-subtitle">Oportunidades selecionadas com visibilidade especial no CaboVerde Conecta</p>
+                      <span className="premium-kicker"><span aria-hidden="true">✦</span> {t("SELEÇÃO EXCLUSIVA")}</span>
+                      <h2 className="premium-showcase-title">{t("Destaques Premium")}</h2>
+                      <p className="premium-showcase-subtitle">{t("Oportunidades selecionadas com visibilidade especial no CaboVerde Conecta")}</p>
                     </div>
                     <span className="premium-showcase-mark">✦ PREMIUM</span>
                   </div>
@@ -2267,12 +2267,12 @@ export default function App() {
                         <div className="premium-showcase-content">
                           <span className="premium-category">{t(ad.category)}</span>
                           <h3><a href={`/anuncio/${encodeURIComponent(ad.id)}`} onClick={(event) => { if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); openListingDetails(ad); }} style={{ color: "inherit", textDecoration: "none" }}>{ad.title}</a></h3>
-                          {professionalPageSlugs[ad.ownerAccountId] && <a href={"/profissional/" + professionalPageSlugs[ad.ownerAccountId]} style={{ color: "#93C5FD", fontSize: ".78rem", fontWeight: 750, textDecoration: "none" }}>Conhecer empresa / profissional →</a>}
+                          {professionalPageSlugs[ad.ownerAccountId] && <a href={"/profissional/" + professionalPageSlugs[ad.ownerAccountId]} style={{ color: "#93C5FD", fontSize: ".78rem", fontWeight: 750, textDecoration: "none" }}>{t("Conhecer empresa / profissional →")}</a>}
                           <span className="premium-location">⌖ {ad.municipality}{ad.island ? ", " + ad.island : ""}</span>
                           <strong className="premium-price">{ad.price || "Preço sob consulta"}</strong>
                           <div className="premium-card-actions">
-                          <button type="button" onClick={() => openListingDetails(ad)} className="premium-details-button">VER ANÚNCIOS COMPLETOS <span aria-hidden="true">→</span></button>
-                          {ad.whatsapp ? <a className="premium-whatsapp-button" href={`https://wa.me/${ad.whatsapp.replace(/\\D/g, "")}?text=${encodeURIComponent("Olá! Tenho interesse no anúncio " + ad.title + " publicado no CaboVerde Conecta.")}`} target="_blank" rel="noopener noreferrer" aria-label="Entrar em contacto com o anunciante pelo WhatsApp">ENTRAR EM CONTACTO - WHATSAPP</a> : <span className="premium-whatsapp-disabled" aria-label="Anunciante sem WhatsApp indicado">WhatsApp indisponível</span>}
+                          <button type="button" onClick={() => openListingDetails(ad)} className="premium-details-button">{t("VER ANÚNCIOS COMPLETOS")} <span aria-hidden="true">→</span></button>
+                          {ad.whatsapp ? <a className="premium-whatsapp-button" href={`https://wa.me/${ad.whatsapp.replace(/\\D/g, "")}?text=${encodeURIComponent("Olá! Tenho interesse no anúncio " + ad.title + " publicado no CaboVerde Conecta.")}`} target="_blank" rel="noopener noreferrer" aria-label={t("Entrar em contacto com o anunciante pelo WhatsApp")}>{t("ENTRAR EM CONTACTO - WHATSAPP")}</a> : <span className="premium-whatsapp-disabled" aria-label={t("Anunciante sem WhatsApp indicado")}>{t("WhatsApp indisponível")}</span>}
                         </div>
                         </div>
                       </article>
@@ -2351,7 +2351,7 @@ export default function App() {
         )}
 
         {tab === "professional" && (
-          <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>A carregar a página profissional…</div>}>
+          <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>{t("A carregar a página profissional…")}</div>}>
             <ProfessionalPagesPanel language={language} user={authUser} isAdmin={canAdmin} onAuthClick={() => setTab("account")} />
           </React.Suspense>
         )}
