@@ -487,7 +487,6 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Endereço copiado. Já pode colar no Instagram, YouTube ou onde desejar.": "Dirección copiada. Ya puedes pegarla en Instagram, YouTube o donde quieras.",
     "Política de Privacidade": "Política de privacidad",
     "Feito para ligar Cabo Verde.": "Hecho para conectar Cabo Verde.",
-  }
     "CONTACTOS": "CONTACTO",
     "Apoio a utilizadores e anunciantes": "Atención a usuarios y anunciantes",
     "INFORMAÇÃO": "INFORMACIÓN",
@@ -515,6 +514,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "9. Contactos": "9. Contacto",
     "Para questões ou pedidos relacionados com privacidade e dados pessoais, contacte-nos por": "Para preguntas o solicitudes relacionadas con la privacidad y los datos personales, contáctanos en",
     "Esta política é uma informação geral sobre o funcionamento da plataforma e deve ser revista para refletir a entidade jurídica responsável e os requisitos legais aplicáveis em Cabo Verde antes de ser considerada aconselhamento jurídico.": "Esta política ofrece información general sobre el funcionamiento de la plataforma. Debe revisarse para reflejar la entidad jurídica responsable y los requisitos legales aplicables en Cabo Verde antes de considerarse asesoramiento jurídico.",
+  }
 };
 const shareLinkStyle: React.CSSProperties = { display: "flex", alignItems: "center", justifyContent: "center", minHeight: 46, padding: ".7rem .75rem", border: "1px solid rgba(181,195,216,.24)", borderRadius: 10, color: "#E6EEF8", background: "rgba(255,255,255,.055)", textDecoration: "none", textAlign: "center", fontSize: ".88rem", fontWeight: 750 };
 const AuthPanel = React.lazy(() => import("./components/AuthPanel"));
