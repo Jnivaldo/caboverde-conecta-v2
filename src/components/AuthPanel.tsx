@@ -174,7 +174,7 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
         </svg>
         <span>{loading ? t("A ligar ao Google...") : t("Continuar com Google")}</span>
       </button>
-      <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", color: "#8FA2BD", fontSize: "0.75rem" }}><span style={{ height: 1, background: "rgba(181,195,216,.2)", flex: 1 }} />ou com email<span style={{ height: 1, background: "rgba(181,195,216,.2)", flex: 1 }} /></div>
+      <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", color: "#8FA2BD", fontSize: "0.75rem" }}><span style={{ height: 1, background: "rgba(181,195,216,.2)", flex: 1 }} />{t("ou com email")}<span style={{ height: 1, background: "rgba(181,195,216,.2)", flex: 1 }} /></div>
       <form onSubmit={submit} style={{ display: "grid", gap: "0.65rem" }}>
         <label style={labelStyle}>
           Email
