@@ -350,10 +350,6 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Progresso da campanha de lançamento": "Launch campaign progress",
     "Anúncios em Destaque": "Featured listings",
     "Carrossel de anúncios Premium": "Premium listings carousel",
-    "Apresentação CaboVerde Conecta": "Présentation de CaboVerde Conecta",
-    "Progresso da campanha de lançamento": "Progression de la campagne de lancement",
-    "Anúncios em Destaque": "Annonces à la une",
-    "Carrossel de anúncios Premium": "Carrousel des annonces Premium",
   },
   fr: {
     "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Campagne de lancement : jusqu’à 50 annonces gratuites · Après la campagne : 1 500 CVE",
