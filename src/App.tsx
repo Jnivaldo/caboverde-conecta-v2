@@ -516,8 +516,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "ficheiro(s) selecionado(s)":"archivo(s) seleccionado(s)",
     "Pré-visualização privada · ainda não publicado":"Vista previa privada · aún no publicado",
     "A publicar anúncio… Não feche esta página":"Publicando anuncio… No cierres esta página",
-    "Preço mais baixo":"Precio más bajo",
-    "Preço mais alto":"Precio más alto",
+    ,
     "Limpar filtros":"Limpiar filtros",
     "Categorias do Marketplace":"Categorías del mercado",
     "anúncio(s) no Marketplace":"anuncio(s) en el mercado",
@@ -529,9 +528,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Ver detalhes do anúncio":"Ver detalles del anuncio",
     "Contactar via WhatsApp":"Contactar por WhatsApp",
     "Ligar":"Llamar",
-    "Preço sob consulta":"Precio a consultar",
-    "EM DESTAQUE":"DESTACADO",
-    "Alternativa relacionada":"Alternativa relacionada",
+    ,
     "Novo anúncio":"Anuncio nuevo",
     "ÁREA DO ANUNCIANTE": "ÁREA DEL ANUNCIANTE",
     "A carregar autenticação segura…": "Cargando inicio de sesión seguro…",
@@ -547,15 +544,10 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Nenhum anúncio associado a esta conta": "No hay anuncios asociados a esta cuenta",
     "Quando submeter anúncios, poderá acompanhar aqui os estados de análise e publicação.": "Cuando envíes anuncios, podrás seguir aquí su revisión y publicación.",
     "Sem imagem enviada": "No se ha enviado ninguna imagen",
-    "Pagamento:": "Pago:",
-    "Anúncio:": "Anuncio:",
-    "Melhorias pedidas pela equipa:": "Mejoras solicitadas por el equipo:",
-    "✦ O seu anúncio foi selecionado para Destaque Premium": "✦ Tu anuncio ha sido seleccionado para Destacado Premium",
-    "Este destaque foi oferecido gratuitamente pela equipa durante a campanha.": "El equipo ha ofrecido este destacado gratuitamente durante la campaña.",
-    "✦ Atualizar para Destaque Premium · +1.000 CVE / 30 dias": "✦ Mejorar a Destacado Premium · +1.000 CVE / 30 días",
-    "Mais visibilidade na página inicial, etiqueta exclusiva e moldura dourada. O destaque só começa após confirmação do pagamento.": "Más visibilidad en la página de inicio, etiqueta exclusiva y marco dorado. El destacado comienza tras confirmar el pago.",
-    "aguarda pagamento e confirmação": "pendiente de pago y confirmación",
     ,
+    ,
+    ,
+    "aguarda pagamento e confirmação": "pendiente de pago y confirmación",
     ,
     "Voltar a publicar": "Volver a publicar",
     "Cancelar edição": "Cancelar edición",
@@ -565,10 +557,8 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Concelho / localidade": "Municipio / localidad",
     "Preço / valor": "Precio / valor",
     "Telefone": "Teléfono",
-    "Imagem (URL HTTPS)": "Imagen (URL HTTPS)",
-    "Descrição": "Descripción",
-    "Guardar alterações": "Guardar cambios",
-    "Cancelar": "Cancelar",
+    ,
+    ,
     "DETALHES DO ANÚNCIO": "DETALLES DEL ANUNCIO",
     "Fechar ×": "Cerrar ×",
     "Link direto deste anúncio:": "Enlace directo a este anuncio:",
@@ -2685,7 +2675,7 @@ export default function App() {
                       return <div style={{ ...subCardStyle, border: "1px solid rgba(212,175,55,.45)", gap: ".45rem" }}>
                         <strong style={{ color: "#FDE68A" }}>{t("✦ Atualizar para Destaque Premium · +1.000 CVE / 30 dias")}</strong>
                         <span style={{ color: "#B5C3D8", fontSize: ".82rem" }}>{t("Mais visibilidade na página inicial, etiqueta exclusiva e moldura dourada. O destaque só começa após confirmação do pagamento.")}</span>
-                        {promotion ? <><span style={{ color: promotion.status === "active" ? "#86EFAC" : "#FCD34D", fontWeight: 750, fontSize: ".82rem" }}>{promotion.status === "active" ? t("Destaque ativo até ") + new Date(promotion.featured_until || "").toLocaleDateString("pt-PT") : t("Pedido registado — ") + promotion.amount_cve.toLocaleString("pt-PT") + " CVE · " + (promotion.bank || "BCA") + " · aguarda pagamento e confirmação"}</span>{promotion.status === "pending_payment" && promotion.payment_code && <div style={{ display: "flex", alignItems: "center", gap: ".55rem", flexWrap: "wrap" }}><strong style={{ color: "#FDE68A", letterSpacing: ".08em", fontSize: "1.15rem" }}>{promotion.payment_code}</strong><button type="button" onClick={() => void navigator.clipboard?.writeText(promotion.payment_code || "")} style={secondaryBtnStyle}>{t("Copiar código")}</button></div>}</> : <><label style={{ color: "#CBD5E1", fontSize: ".8rem" }}>{t("Banco para transferência")} <select value={featuredBank} onChange={(event) => setFeaturedBank(event.target.value as "BCA" | "BCN")} style={inputStyle}><option value="BCA">BCA</option><option value="BCN">BCN</option></select></label><button type="button" disabled={featuredPromotionBusy === item.id || item.isFeatured} onClick={() => void requestFeaturedPromotion(item)} style={{ ...actionBtnStyle("#9A7416"), color: "#FFF7D6", border: "1px solid rgba(253,230,138,.55)" }}>{featuredPromotionBusy === item.id ? t("A registar pedido…") : t("Atualizar para Premium · 1.000 CVE")}</button></>}
+                        {promotion ? <><span style={{ color: promotion.status === "active" ? "#86EFAC" : "#FCD34D", fontWeight: 750, fontSize: ".82rem" }}>{promotion.status === "active" ? t("Destaque ativo até ") + new Date(promotion.featured_until || "").toLocaleDateString("pt-PT") : t("Pedido registado — ") + promotion.amount_cve.toLocaleString("pt-PT") + " CVE · " + (promotion.bank || "BCA") + t(" · aguarda pagamento e confirmação")}</span>{promotion.status === "pending_payment" && promotion.payment_code && <div style={{ display: "flex", alignItems: "center", gap: ".55rem", flexWrap: "wrap" }}><strong style={{ color: "#FDE68A", letterSpacing: ".08em", fontSize: "1.15rem" }}>{promotion.payment_code}</strong><button type="button" onClick={() => void navigator.clipboard?.writeText(promotion.payment_code || "")} style={secondaryBtnStyle}>{t("Copiar código")}</button></div>}</> : <><label style={{ color: "#CBD5E1", fontSize: ".8rem" }}>{t("Banco para transferência")} <select value={featuredBank} onChange={(event) => setFeaturedBank(event.target.value as "BCA" | "BCN")} style={inputStyle}><option value="BCA">BCA</option><option value="BCN">BCN</option></select></label><button type="button" disabled={featuredPromotionBusy === item.id || item.isFeatured} onClick={() => void requestFeaturedPromotion(item)} style={{ ...actionBtnStyle("#9A7416"), color: "#FFF7D6", border: "1px solid rgba(253,230,138,.55)" }}>{featuredPromotionBusy === item.id ? t("A registar pedido…") : t("Atualizar para Premium · 1.000 CVE")}</button></>}
                       </div>;
                     })()}
                     {item.listingStatus === "suspended" && <button type="button" onClick={() => void republishListing(item)} style={actionBtnStyle("#15803D")} >{t("Voltar a publicar")}</button>}
@@ -2750,12 +2740,12 @@ export default function App() {
                             <input value={editDraft.phone} onChange={(e) => setEditDraft({ ...editDraft, phone: e.target.value })} style={inputStyle} />
                           </label>
                           <label style={{ display: "grid", gap: "0.3rem", color: "#B5C3D8", fontSize: "0.82rem" }}>
-                            Imagem (URL HTTPS)
+                            {t("Imagem (URL HTTPS)")}
                             <input type="url" value={editDraft.image} onChange={(e) => setEditDraft({ ...editDraft, image: e.target.value })} style={inputStyle} />
                           </label>
                         </div>
                         <label style={{ display: "grid", gap: "0.3rem", color: "#B5C3D8", fontSize: "0.82rem" }}>
-                          Descrição
+                          {t("Descrição")}
                           <textarea rows={4} maxLength={3000} value={editDraft.description} onChange={(e) => setEditDraft({ ...editDraft, description: e.target.value })} style={{ ...inputStyle, resize: "vertical" }} />
                         </label>
                         {editFeedback && <div style={feedbackBoxStyle}>{editFeedback}</div>}
