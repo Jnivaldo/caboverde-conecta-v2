@@ -346,6 +346,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Destaque ativo até ": "Featured until ",
   },
     " · aguarda pagamento e confirmação": " · awaiting payment confirmation",
+  },
   fr: {
     "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Campagne de lancement : jusqu’à 50 annonces gratuites · Après la campagne : 1 500 CVE",
     "Minha Conta":"Mon compte","Os Meus Anúncios":"Mes annonces","Página Profissional":"Page professionnelle","Início":"Accueil","Publicar Anúncio":"Publier une annonce","Procuro & Ofereço":"Demandes et offres","Encomendas & Rotas":"Livraisons et itinéraires","Administração":"Administration",
