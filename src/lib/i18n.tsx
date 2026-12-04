@@ -12,6 +12,13 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 const translations: Record<Exclude<Language, "pt">, Record<string, string>> = {
   en: {
+    "História e património":"History & heritage",
+    "Cultura e tradições":"Culture & traditions",
+    "Gastronomia e sabores":"Food & flavours",
+    "Praias e natureza":"Beaches & nature",
+    "Lugares imperdíveis":"Must-see places",
+    "Rotas e passeios":"Routes & excursions",
+    "Guia prático":"Practical guide",
     "DETALHES DO ANÚNCIO":"LISTING DETAILS",
     "Fechar":"Close",
     "Descrição":"Description",
@@ -175,6 +182,13 @@ const translations: Record<Exclude<Language, "pt">, Record<string, string>> = {
     "Descubra Cabo Verde · Guia por ilhas": "Discover Cape Verde · Island guide", "Nove ilhas. Mil maneiras de viver Cabo Verde.": "Nine islands. A thousand ways to experience Cape Verde.", "Escolha uma ilha e percorra, em fotografias, os seus lugares, cultura, sabores e experiências.": "Choose an island and explore its places, culture, flavours and experiences through photographs.", "Escolher ilha": "Choose an island", "Fotografia:": "Photo:", "fonte e licença": "source and licence", "História": "Story", "LER MAIS": "READ MORE", "Sabia que?": "Did you know?", "Ver anúncios em": "View listings in", "anúncios publicados": "published listings", "Concelhos:": "Municipalities:", "Fechar detalhes": "Close details",
   },
   fr: {
+    "História e património":"Histoire et patrimoine",
+    "Cultura e tradições":"Culture et traditions",
+    "Gastronomia e sabores":"Gastronomie et saveurs",
+    "Praias e natureza":"Plages et nature",
+    "Lugares imperdíveis":"Lieux incontournables",
+    "Rotas e passeios":"Itinéraires et excursions",
+    "Guia prático":"Guide pratique",
     "DETALHES DO ANÚNCIO":"DÉTAILS DE L’ANNONCE",
     "Fechar":"Fermer",
     "Descrição":"Description",
@@ -338,6 +352,13 @@ const translations: Record<Exclude<Language, "pt">, Record<string, string>> = {
     "Descubra Cabo Verde · Guia por ilhas": "Découvrez le Cap-Vert · Guide des îles", "Nove ilhas. Mil maneiras de viver Cabo Verde.": "Neuf îles. Mille façons de vivre le Cap-Vert.", "Escolha uma ilha e percorra, em fotografias, os seus lugares, cultura, sabores e experiências.": "Choisissez une île et découvrez en images ses lieux, sa culture, ses saveurs et ses expériences.", "Escolher ilha": "Choisir une île", "Fotografia:": "Photo :", "fonte e licença": "source et licence", "História": "Récit", "LER MAIS": "EN SAVOIR PLUS", "Sabia que?": "Le saviez-vous ?", "Ver anúncios em": "Voir les annonces à", "anúncios publicados": "annonces publiées", "Concelhos:": "Communes :", "Fechar detalhes": "Fermer les détails",
   },
   es: {
+    "História e património":"Historia y patrimonio",
+    "Cultura e tradições":"Cultura y tradiciones",
+    "Gastronomia e sabores":"Gastronomía y sabores",
+    "Praias e natureza":"Playas y naturaleza",
+    "Lugares imperdíveis":"Lugares imprescindibles",
+    "Rotas e passeios":"Rutas y excursiones",
+    "Guia prático":"Guía práctica",
     "DETALHES DO ANÚNCIO":"DETALLES DEL ANUNCIO",
     "Fechar":"Cerrar",
     "Descrição":"Descripción",
