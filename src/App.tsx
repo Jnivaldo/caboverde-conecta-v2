@@ -253,6 +253,7 @@ export default function App() {
   const { language, setLanguage, t } = useLanguage();
   useEffect(() => { document.getElementById('homepage-seo-content')?.remove(); }, []);
   const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional">("home");
+  const mobileNavRef = useRef<HTMLElement | null>(null);
   const [procurementFocus, setProcurementFocus] = useState<{ requestId: string; offerId?: string } | null>(null);
   const [listings, setListings] = useState<Listing[]>(INITIAL_LISTINGS);
   const [featuredPromotions, setFeaturedPromotions] = useState<Array<{ id: string; listing_id: string; owner_id: string; amount_cve: number; duration_days: number; status: string; bank?: "BCA" | "BCN" | null; payment_code?: string | null; payment_reference: string | null; admin_note: string | null; created_at: string; featured_until: string | null }>>([]);
@@ -1151,7 +1152,9 @@ export default function App() {
             </div>
           </div>
 
-          <nav className="mobile-nav-marquee" aria-label="Navegação principal">
+          <div className="mobile-nav-shell">
+            <button type="button" className="mobile-nav-arrow mobile-nav-arrow-left" aria-label="Ver opções anteriores" onClick={() => mobileNavRef.current?.scrollBy({ left: -190, behavior: "smooth" })}>‹</button>
+            <nav ref={mobileNavRef} className="mobile-nav-marquee" aria-label="Navegação principal">
             <div className="mobile-nav-marquee-track">
               {[
                 { key: "account", label: t("Minha Conta") },
@@ -1195,7 +1198,9 @@ export default function App() {
                 );
               })}
             </div>
-          </nav>
+            </nav>
+            <button type="button" className="mobile-nav-arrow mobile-nav-arrow-right" aria-label="Ver mais opções" onClick={() => mobileNavRef.current?.scrollBy({ left: 190, behavior: "smooth" })}>›</button>
+          </div>
           <style>{`
             .mobile-nav-marquee-track { display: contents; }
             @media (max-width: 700px) {
