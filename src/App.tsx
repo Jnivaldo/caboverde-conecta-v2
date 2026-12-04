@@ -505,7 +505,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Última atualização:": "Dernière mise à jour :",
     "Fechar partilha": "Fermer le partage",
     "Fechar política de privacidade": "Fermer la politique de confidentialité",
-    "A carregar…": "Chargement…",
+    
   },
   es: {
     "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Campaña de lanzamiento: hasta 50 anuncios gratis · Después de la campaña: 1.500 CVE",
@@ -676,7 +676,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Última atualização:": "Última actualización:",
     "Fechar partilha": "Cerrar uso compartido",
     "Fechar política de privacidade": "Cerrar la política de privacidad",
-    "A carregar…": "Cargando…",
+    
   }
 };
 const shareLinkStyle: React.CSSProperties = { display: "flex", alignItems: "center", justifyContent: "center", minHeight: 46, padding: ".7rem .75rem", border: "1px solid rgba(181,195,216,.24)", borderRadius: 10, color: "#E6EEF8", background: "rgba(255,255,255,.055)", textDecoration: "none", textAlign: "center", fontSize: ".88rem", fontWeight: 750 };
