@@ -69,6 +69,8 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Os anúncios aprovados aparecerão aqui. Entretanto, pode explorar Procuro & Ofereço para encontrar oportunidades.":"Approved listings will appear here. In the meantime, explore Requests & Offers to find opportunities.",
     "Ver todos os anúncios":"View all listings",
     "Ver detalhes do anúncio":"View listing details",
+    "Ler mais": "Read more",
+    "Ler menos": "Read less",
     "Contactar via WhatsApp":"Contact via WhatsApp",
     "Ligar":"Call",
     "Preço sob consulta":"Price on request",
@@ -506,6 +508,8 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Os anúncios aprovados aparecerão aqui. Entretanto, pode explorar Procuro & Ofereço para encontrar oportunidades.":"Les annonces approuvées apparaîtront ici. En attendant, explorez Demandes et offres pour trouver des opportunités.",
     "Ver todos os anúncios":"Voir toutes les annonces",
     "Ver detalhes do anúncio":"Voir les détails de l’annonce",
+    "Ler mais": "Lire la suite",
+    "Ler menos": "Lire moins",
     "Contactar via WhatsApp":"Contacter par WhatsApp",
     "Ligar":"Appeler",
     "Novo anúncio":"Nouvelle annonce",
@@ -903,6 +907,8 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Os anúncios aprovados aparecerão aqui. Entretanto, pode explorar Procuro & Ofereço para encontrar oportunidades.":"Los anuncios aprobados aparecerán aquí. Mientras tanto, explora Busco y ofrezco para encontrar oportunidades.",
     "Ver todos os anúncios":"Ver todos los anuncios",
     "Ver detalhes do anúncio":"Ver detalles del anuncio",
+    "Ler mais": "Leer más",
+    "Ler menos": "Leer menos",
     "Contactar via WhatsApp":"Contactar por WhatsApp",
     "Ligar":"Llamar",
     "Novo anúncio":"Anuncio nuevo",
@@ -1467,7 +1473,8 @@ function ListingGallery({ title, images, fallbackImage, onOpen, language = "pt" 
   );
 }
 
-function ListingDescription({ description }: { description: string }) {
+function ListingDescription({ description, language = "pt" }: { description: string; language?: SiteLanguage }) {
+  const t = (portuguese: string) => SITE_TRANSLATIONS[language][portuguese] || portuguese;
   const [expanded, setExpanded] = useState(false);
   const isLong = description.trim().length > 150;
   return (
@@ -1477,7 +1484,7 @@ function ListingDescription({ description }: { description: string }) {
       </p>
       {isLong && (
         <button type="button" onClick={() => setExpanded((value) => !value)} aria-expanded={expanded} style={{ marginTop: 5, padding: 0, border: 0, background: "transparent", color: "#7DB4FF", fontSize: "0.82rem", fontWeight: 700, cursor: "pointer" }}>
-          {expanded ? "Ler menos" : "Ler mais"}
+          {expanded ? t("Ler menos") : t("Ler mais")}
         </button>
       )}
     </div>
@@ -2929,7 +2936,7 @@ export default function App() {
                     <div className="listing-card-price" style={{ padding: "0.7rem 0.85rem", borderRadius: 11, background: "linear-gradient(135deg, rgba(56,214,160,0.12), rgba(96,165,250,0.08))", border: "1px solid rgba(56,214,160,0.2)" }}>
                       <strong style={{ color: "#5EEAD4", fontSize: "1.2rem", lineHeight: 1.3 }}>{ad.price || "Preço sob consulta"}</strong>
                     </div>
-                    <ListingDescription description={ad.description} />
+                    <ListingDescription description={ad.description} language={language} />
                     <button type="button" onClick={() => openListingDetails(ad)} style={{ ...secondaryBtnStyle, width: "100%", marginTop: "0.15rem", borderColor: "rgba(96,165,250,0.4)", color: "#BFDBFE" }}>{t("Ver detalhes do anúncio")} <span aria-hidden="true">→</span></button>
                     {professionalPageSlugs[ad.ownerAccountId] && <a href={"/profissional/" + professionalPageSlugs[ad.ownerAccountId]} style={{ color: "#93C5FD", fontSize: ".82rem", fontWeight: 750, textDecoration: "none" }}>{t("Conhecer empresa / profissional →")}</a>}
                     {(mediaByListing[ad.id] || []).some((media) => media.type === "video") && (
