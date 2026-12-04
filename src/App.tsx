@@ -5,12 +5,12 @@ type SiteLanguage = "pt" | "en" | "fr" | "es";
 const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   pt: {},
   en: {
-    "{t("Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE")}":"Launch campaign: up to 50 free listings · After campaign: CVE 1,500",
+    "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Launch campaign: up to 50 free listings · After campaign: CVE 1,500",
     "Minha Conta":"My Account","Os Meus Anúncios":"My Listings","Página Profissional":"Professional Page","Início":"Home","Publicar Anúncio":"Post a Listing","Procuro & Ofereço":"Requests & Offers","Encomendas & Rotas":"Deliveries & Routes","Administração":"Administration",
     "Ver opções anteriores":"See previous options","Ver mais opções":"See more options","Navegação principal":"Main navigation","Partilhar":"Share",
     "A verificar sessão...":"Checking session...","Sessão iniciada":"Signed in","Não autenticado":"Not signed in","A carregar notificações…":"Loading notifications…",
-    "{t("O mercado digital de Cabo Verde")}":"Cabo Verde's digital marketplace","{t("A plataforma de anúncios de Cabo Verde")}":"Cabo Verde's marketplace for listings",
-    "{t("Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.")}":"Properties, vehicles, products, services and opportunities — all in one place.",
+    "O mercado digital de Cabo Verde":"Cabo Verde's digital marketplace","A plataforma de anúncios de Cabo Verde":"Cabo Verde's marketplace for listings",
+    "Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.":"Properties, vehicles, products, services and opportunities — all in one place.",
     "Campanha de lançamento":"Launch campaign","50 anúncios gratuitos":"50 free listings","vagas gratuitas restantes":"free spots remaining",
     "Garanta uma das vagas de lançamento para publicar o seu anúncio gratuitamente.":"Claim one of the launch spots and publish your listing for free.",
     "Vagas já utilizadas":"Spots already used","0 vagas":"0 spots","50 vagas":"50 spots","% preenchido":"% filled",
