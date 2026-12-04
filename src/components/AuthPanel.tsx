@@ -10,16 +10,6 @@ function getAuthRedirectUrl() {
 type AuthLanguage = "pt" | "en" | "fr" | "es";
 
 const authTranslations: Record<string, Partial<Record<Exclude<AuthLanguage, "pt">, string>>> = {
-  "Entrar": { en: "Sign in", fr: "Connexion", es: "Entrar" },
-  "Criar conta": { en: "Create account", fr: "Créer un compte", es: "Crear cuenta" },
-  "{t("Sessão autenticada")}": { en: "Signed in", fr: "Session ouverte", es: "Sesión autenticada" },
-  "Ocultar": { en: "Hide", fr: "Masquer", es: "Ocultar" },
-  "Mostrar": { en: "Show", fr: "Afficher", es: "Mostrar" },
-  "{t("ou com email")}": { en: "or with email", fr: "ou par e-mail", es: "o con correo electrónico" },
-  "Email": { en: "Email", fr: "E-mail", es: "Correo electrónico" },
-  "Palavra-passe": { en: "Password", fr: "Mot de passe", es: "Contraseña" },
-  "{t("Esqueci a palavra-passe")}": { en: "Forgot password?", fr: "Mot de passe oublié ?", es: "¿Olvidaste la contraseña?" },
-  "{t("A confirmação do email é necessária para ativar uma conta nova. A palavra-passe é gerida pelo serviço seguro de autenticação.")}": { en: "Email confirmation is required to activate a new account. Your password is managed by the secure authentication service.", fr: "La confirmation de l’e-mail est nécessaire pour activer un nouveau compte. Le mot de passe est géré par le service d’authentification sécurisé.", es: "La confirmación del correo es necesaria para activar una cuenta nueva. La contraseña es gestionada por el servicio seguro de autenticación." },
   "Conta criada e sessão iniciada.": { en: "Account created and signed in.", fr: "Compte créé et session ouverte.", es: "Cuenta creada y sesión iniciada." },
   "Conta criada. Verifique o seu email e confirme o endereço antes de iniciar sessão.": { en: "Account created. Check your email and confirm your address before signing in.", fr: "Compte créé. Vérifiez votre e-mail et confirmez votre adresse avant de vous connecter.", es: "Cuenta creada. Revisa tu correo y confirma la dirección antes de iniciar sesión." },
   "Sessão iniciada com sucesso.": { en: "Signed in successfully.", fr: "Connexion réussie.", es: "Sesión iniciada correctamente." },
@@ -37,18 +27,20 @@ const authTranslations: Record<string, Partial<Record<Exclude<AuthLanguage, "pt"
   "Mínimo de 8 caracteres": { en: "At least 8 characters", fr: "8 caractères minimum", es: "Mínimo 8 caracteres" },
   "Aguarde...": { en: "Please wait...", fr: "Veuillez patienter...", es: "Espera..." },
   "Guardar nova palavra-passe": { en: "Save new password", fr: "Enregistrer le nouveau mot de passe", es: "Guardar nueva contraseña" },
-  "{t("Sessão autenticada")}": { en: "Signed in", fr: "Connecté", es: "Sesión iniciada" },
+  "Sessão autenticada": { en: "Signed in", fr: "Connecté", es: "Sesión iniciada" },
   "Sair da conta": { en: "Sign out", fr: "Se déconnecter", es: "Cerrar sesión" },
   "Entrar": { en: "Sign in", fr: "Connexion", es: "Entrar" },
   "Criar conta": { en: "Create account", fr: "Créer un compte", es: "Crear cuenta" },
   "A ligar ao Google...": { en: "Connecting to Google...", fr: "Connexion à Google...", es: "Conectando con Google..." },
   "Continuar com Google": { en: "Continue with Google", fr: "Continuer avec Google", es: "Continuar con Google" },
-  "{t("ou com email")}": { en: "or with email", fr: "ou par e-mail", es: "o con correo electrónico" },
+  "ou com email": { en: "or with email", fr: "ou par e-mail", es: "o con correo electrónico" },
   "Email": { en: "Email", fr: "E-mail", es: "Correo electrónico" },
   "Palavra-passe": { en: "Password", fr: "Mot de passe", es: "Contraseña" },
   "Entrar na minha conta": { en: "Sign in to my account", fr: "Se connecter à mon compte", es: "Entrar en mi cuenta" },
-  "{t("Esqueci a palavra-passe")}": { en: "Forgot password?", fr: "Mot de passe oublié ?", es: "¿Olvidaste la contraseña?" },
-  "{t("A confirmação do email é necessária para ativar uma conta nova. A palavra-passe é gerida pelo serviço seguro de autenticação.")}": { en: "Email confirmation is required to activate a new account. Your password is managed by the secure authentication service.", fr: "La confirmation de l’e-mail est nécessaire pour activer un nouveau compte. Le mot de passe est géré par le service d’authentification sécurisé.", es: "La confirmación del correo es necesaria para activar una cuenta nueva. La contraseña es gestionada por el servicio seguro de autenticación." }
+  "Esqueci a palavra-passe": { en: "Forgot password?", fr: "Mot de passe oublié ?", es: "¿Olvidaste la contraseña?" },
+  "Ocultar": { en: "Hide", fr: "Masquer", es: "Ocultar" },
+  "Mostrar": { en: "Show", fr: "Afficher", es: "Mostrar" },
+  "A confirmação do email é necessária para ativar uma conta nova. A palavra-passe é gerida pelo serviço seguro de autenticação.": { en: "Email confirmation is required to activate a new account. Your password is managed by the secure authentication service.", fr: "La confirmation de l’e-mail est nécessaire pour activer un nouveau compte. Le mot de passe est géré par le service d’authentification sécurisé.", es: "La confirmación del correo es necesaria para activar una cuenta nueva. La contraseña es gestionada por el servicio seguro de autenticación." }
 };
 
 interface AuthPanelProps {
