@@ -143,6 +143,25 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Convide amigos, familiares e empresas a conhecer o ponto de encontro entre quem procura e quem oferece em Cabo Verde.": "Invite friends, family and businesses to discover the place connecting people who seek and offer products and services in Cabo Verde.",
     "Copiar endereço": "Copy website address",
     "Mais opções no telemóvel ↗": "More options on mobile ↗",
+    "Fechar partilha": "Close sharing",
+    t("Conheça o CaboVerde Conecta — encontre e divulgue produtos, imóveis, viaturas, profissionais e serviços em Cabo Verde: https://www.caboverdeconecta.com"): "Discover CaboVerde Conecta — find and promote products, properties, vehicles, professionals and services in Cabo Verde: https://www.caboverdeconecta.com",
+    t("Conheça o CaboVerde Conecta!"): "Discover CaboVerde Conecta!",
+    t("Visite https://www.caboverdeconecta.com — o ponto de encontro entre quem procura e quem oferece em Cabo Verde."): "Visit https://www.caboverdeconecta.com — the meeting point for people looking for and offering opportunities in Cabo Verde.",
+    "Conheça o CaboVerde Conecta": "Discover CaboVerde Conecta",
+    t("Endereço copiado. Já pode colar no Instagram, YouTube ou onde desejar."): "Address copied. You can now paste it on Instagram, YouTube or wherever you like.",
+    t("Texto e endereço copiados para partilhar."): "Text and website address copied for sharing.",
+    "Copie o endereço do site:": "Copy the website address:",
+    "Copie para partilhar:": "Copy to share:",
+    t("Instagram e YouTube: copie o endereço e cole na descrição, biografia, publicação ou mensagem. A disponibilidade das opções depende da aplicação e do dispositivo."): "Instagram and YouTube: copy the address and paste it into a description, bio, post or message. Available options depend on the app and device.",
+    "Fechar galeria": "Close gallery",
+    "Fotografia anterior": "Previous photo",
+    "Fotografia seguinte": "Next photo",
+    "Abrir fotografia ": "Open photo ",
+    "Esc para fechar": "Press Esc to close",
+    "Deslize para a esquerda ou direita, ou use os controlos, para percorrer as fotografias": "Swipe left or right, or use the controls, to browse the photos",
+    "Toque em Fechar para regressar ao anúncio": "Tap Close to return to the listing",
+    "Olá! Tenho interesse no anúncio ": "Hello! I am interested in the listing ",
+    " publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!": " published on CaboVerde Conecta. I would like more information. Thank you!",
     "Endereço copiado. Já pode colar no Instagram, YouTube ou onde desejar.": "Address copied. You can now paste it on Instagram, YouTube or anywhere you like.",
     "Política de Privacidade": "Privacy Policy",
     "Feito para ligar Cabo Verde.": "Made to connect Cabo Verde.",
@@ -877,8 +896,8 @@ function ListingGallery({ title, images, fallbackImage, onOpen, language = "pt" 
       />
       {slides.length > 1 && (
         <>
-          <button type="button" aria-label="Fotografia anterior" onClick={() => move(-1)} style={{ position: "absolute", left: 6, top: "50%", transform: "translateY(-50%)", width: 20, height: 20, minHeight: 0, padding: 0, borderRadius: "50%", border: "1px solid rgba(255,255,255,.3)", background: "rgba(7,11,24,.48)", color: "#fff", fontSize: 14, lineHeight: 1, cursor: "pointer", display: "grid", placeItems: "center" }}>‹</button>
-          <button type="button" aria-label="Fotografia seguinte" onClick={() => move(1)} style={{ position: "absolute", right: 6, top: "50%", transform: "translateY(-50%)", width: 20, height: 20, minHeight: 0, padding: 0, borderRadius: "50%", border: "1px solid rgba(255,255,255,.3)", background: "rgba(7,11,24,.48)", color: "#fff", fontSize: 14, lineHeight: 1, cursor: "pointer", display: "grid", placeItems: "center" }}>›</button>
+          <button type="button" aria-label={t("Fotografia anterior")} onClick={() => move(-1)} style={{ position: "absolute", left: 6, top: "50%", transform: "translateY(-50%)", width: 20, height: 20, minHeight: 0, padding: 0, borderRadius: "50%", border: "1px solid rgba(255,255,255,.3)", background: "rgba(7,11,24,.48)", color: "#fff", fontSize: 14, lineHeight: 1, cursor: "pointer", display: "grid", placeItems: "center" }}>‹</button>
+          <button type="button" aria-label={t("Fotografia seguinte")} onClick={() => move(1)} style={{ position: "absolute", right: 6, top: "50%", transform: "translateY(-50%)", width: 20, height: 20, minHeight: 0, padding: 0, borderRadius: "50%", border: "1px solid rgba(255,255,255,.3)", background: "rgba(7,11,24,.48)", color: "#fff", fontSize: 14, lineHeight: 1, cursor: "pointer", display: "grid", placeItems: "center" }}>›</button>
           <div style={{ position: "absolute", left: 0, right: 0, bottom: 6, display: "flex", justifyContent: "center", alignItems: "center", gap: 4 }}>
             {slides.map((slide, index) => (
               <button key={slide.id} type="button" aria-label={"Ver fotografia " + (index + 1)} onClick={() => setActiveIndex(index)} style={{ width: index === activeIndex ? 10 : 3, height: 3, minHeight: 0, padding: 0, border: 0, borderRadius: 99, background: index === activeIndex ? "#fff" : "rgba(255,255,255,.58)", cursor: "pointer", transition: "all .2s ease" }} />
@@ -2995,9 +3014,9 @@ export default function App() {
               <a href={`https://wa.me/?text=${encodeURIComponent("Conheça o CaboVerde Conecta — encontre e divulgue produtos, imóveis, viaturas, profissionais e serviços em Cabo Verde: https://www.caboverdeconecta.com")}`} target="_blank" rel="noopener noreferrer" style={{ ...shareLinkStyle }}>WhatsApp ↗</a>
               <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.caboverdeconecta.com" target="_blank" rel="noopener noreferrer" style={{ ...shareLinkStyle }}>Facebook ↗</a>
               <a href={`https://t.me/share/url?url=${encodeURIComponent("https://www.caboverdeconecta.com")}&text=${encodeURIComponent("Conheça o CaboVerde Conecta!")}`} target="_blank" rel="noopener noreferrer" style={{ ...shareLinkStyle }}>Telegram ↗</a>
-              <a href={`mailto:?subject=${encodeURIComponent("Conheça o CaboVerde Conecta")}&body=${encodeURIComponent("Visite https://www.caboverdeconecta.com — o ponto de encontro entre quem procura e quem oferece em Cabo Verde.")}`} style={{ ...shareLinkStyle }}>E-mail ↗</a>
-              <button type="button" onClick={() => { const url = "https://www.caboverdeconecta.com"; if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url).then(() => window.alert("Endereço copiado. Já pode colar no Instagram, YouTube ou onde desejar.")); else window.prompt("Copie o endereço do site:", url); }} style={{ ...shareLinkStyle, cursor: "pointer" }} >{t("Copiar endereço")}</button>
-              <button type="button" onClick={() => { const url = "https://www.caboverdeconecta.com"; const text = "Conheça o CaboVerde Conecta — encontre e divulgue produtos, imóveis, viaturas, profissionais e serviços em Cabo Verde."; if (navigator.share) navigator.share({ title: "CaboVerde Conecta", text, url }).catch(() => {}); else if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text + " " + url).then(() => window.alert("Texto e endereço copiados para partilhar.")); else window.prompt("Copie para partilhar:", text + " " + url); }} style={{ ...shareLinkStyle, cursor: "pointer", background: "linear-gradient(120deg,#0D8060,#145A50)", color: "#FFFFFF" }} >{t("Mais opções no telemóvel ↗")}</button>
+              <a href={`mailto:?subject=${encodeURIComponent(t("Conheça o CaboVerde Conecta"))}&body=${encodeURIComponent("Visite https://www.caboverdeconecta.com — o ponto de encontro entre quem procura e quem oferece em Cabo Verde.")}`} style={{ ...shareLinkStyle }}>E-mail ↗</a>
+              <button type="button" onClick={() => { const url = "https://www.caboverdeconecta.com"; if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url).then(() => window.alert(t("Endereço copiado. Já pode colar no Instagram, YouTube ou onde desejar."))); else window.prompt(t("Copie o endereço do site:"), url); }} style={{ ...shareLinkStyle, cursor: "pointer" }} >{t("Copiar endereço")}</button>
+              <button type="button" onClick={() => { const url = "https://www.caboverdeconecta.com"; const text = t("Conheça o CaboVerde Conecta — encontre e divulgue produtos, imóveis, viaturas, profissionais e serviços em Cabo Verde: https://www.caboverdeconecta.com").replace(": https://www.caboverdeconecta.com", ""); if (navigator.share) navigator.share({ title: "CaboVerde Conecta", text, url }).catch(() => {}); else if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text + " " + url).then(() => window.alert(t("Texto e endereço copiados para partilhar."))); else window.prompt(t("Copie para partilhar:"), text + " " + url); }} style={{ ...shareLinkStyle, cursor: "pointer", background: "linear-gradient(120deg,#0D8060,#145A50)", color: "#FFFFFF" }} >{t("Mais opções no telemóvel ↗")}</button>
             </div>
             <p style={{ margin: ".9rem 0 0", color: "#8192AA", fontSize: ".78rem", lineHeight: 1.5 }}>{t("Instagram e YouTube: copie o endereço e cole na descrição, biografia, publicação ou mensagem. A disponibilidade das opções depende da aplicação e do dispositivo.")}</p>
           </section>
@@ -3042,7 +3061,7 @@ export default function App() {
           <section onClick={(e) => e.stopPropagation()} style={{ width: "min(920px,100%)", margin: "2rem auto", background: "#10182A", border: "1px solid rgba(181,195,216,.22)", borderRadius: 20, overflow: "hidden", boxShadow: "0 30px 80px rgba(0,0,0,.5)" }}>
             <div style={{ padding: "1rem 1.2rem", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, borderBottom: "1px solid rgba(181,195,216,.14)" }}><span style={{ color: "#93C5FD", fontWeight: 750, fontSize: ".8rem" }} >{t("DETALHES DO ANÚNCIO")}</span><button type="button" onClick={closeListingDetails} style={secondaryBtnStyle}>Fechar ×</button></div>
             <div style={{ padding: "1.1rem", display: "grid", gap: "1rem" }}>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}><span style={{ ...badgeStyle("#1D4ED8"), fontSize: ".8rem" }}>{t(selectedListing.category)}</span>{selectedListing.subcategory && <span style={{ ...badgeStyle("#334155"), fontSize: ".8rem" }}>{t(selectedListing.subcategory)}</span>}{clockNow - new Date(selectedListing.createdAt).getTime() < 86_400_000 && clockNow >= new Date(selectedListing.createdAt).getTime() && <span style={{ ...badgeStyle("#FACC15"), color: "#172033", fontSize: ".8rem" }}>Novo anúncio</span>}</div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}><span style={{ ...badgeStyle("#1D4ED8"), fontSize: ".8rem" }}>{t(selectedListing.category)}</span>{selectedListing.subcategory && <span style={{ ...badgeStyle("#334155"), fontSize: ".8rem" }}>{t(selectedListing.subcategory)}</span>}{clockNow - new Date(selectedListing.createdAt).getTime() < 86_400_000 && clockNow >= new Date(selectedListing.createdAt).getTime() && <span style={{ ...badgeStyle("#FACC15"), color: "#172033", fontSize: ".8rem" }}>{t("Novo anúncio")}</span>}</div>
               <h2 style={{ margin: 0, fontSize: "clamp(1.35rem,3vw,2rem)", lineHeight: 1.35, color: "#F8FAFC" }}>{selectedListing.title}</h2>
               <div style={{ color: "#B5C3D8" }}>📍 {selectedListing.municipality}{selectedListing.island ? ", " + selectedListing.island : ""}</div>
               <div style={{ padding: "1rem", borderRadius: 14, background: "linear-gradient(135deg,rgba(56,214,160,.13),rgba(96,165,250,.1))", border: "1px solid rgba(56,214,160,.25)" }}><strong style={{ color: "#5EEAD4", fontSize: "1.5rem" }}>{selectedListing.price || t("Preço sob consulta")}</strong></div>
@@ -3055,7 +3074,7 @@ export default function App() {
                 <button type="button" onClick={() => { void navigator.clipboard?.writeText(`https://www.caboverdeconecta.com/anuncio/${encodeURIComponent(selectedListing.id)}`); setFeedback(t("Link do anúncio copiado.")); }} style={{ ...secondaryBtnStyle, padding: ".4rem .65rem", fontSize: ".78rem" }} >{t("Copiar link")}</button>
               </div>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap", paddingTop: ".3rem" }}>
-                {selectedListing.whatsapp && <a href={`https://api.whatsapp.com/send?phone=${selectedListing.whatsapp.replace(/\\D/g,"")}&text=${encodeURIComponent("Olá! Tenho interesse no anúncio "+selectedListing.title+" publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!")}`} target="_blank" rel="noopener noreferrer" style={{ ...whatsappBtnStyle, padding: ".85rem", minWidth: 220 }}>Contactar via WhatsApp</a>}
+                {selectedListing.whatsapp && <a href={`https://api.whatsapp.com/send?phone=${selectedListing.whatsapp.replace(/\\D/g,"")}&text=${encodeURIComponent(t("Olá! Tenho interesse no anúncio ")+selectedListing.title+t(" publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!")")}`} target="_blank" rel="noopener noreferrer" style={{ ...whatsappBtnStyle, padding: ".85rem", minWidth: 220 }}>{t("Contactar via WhatsApp")}</a>}
                 {selectedListing.phone && <a href={`tel:${selectedListing.phone.replace(/\\D/g,"")}`} style={{ ...callLinkStyle, padding: ".85rem" }} >{t("Ligar ao anunciante")}</a>}
               </div>
               <p style={{ margin: 0, color: "#94A3B8", fontSize: ".82rem" }} >{t("Contacte diretamente o anunciante e confirme os detalhes antes de qualquer negócio.")}</p>
@@ -3092,7 +3111,7 @@ export default function App() {
             onClick={(e) => e.stopPropagation()}
             style={{ position: "relative", width: "min(1100px, 100%)", display: "flex", flexDirection: "column", alignItems: "center", gap: "0.85rem" }}
           >
-            <button type="button" aria-label="Fechar galeria" onClick={() => setLightbox(null)} style={{ position: "fixed", top: "max(12px, env(safe-area-inset-top))", right: "max(12px, env(safe-area-inset-right))", minWidth: 88, height: 44, padding: "0 13px", borderRadius: 999, border: "1px solid rgba(255,255,255,.42)", background: "rgba(21,31,51,.96)", color: "#fff", fontSize: 15, fontWeight: 750, cursor: "pointer", zIndex: 110, boxShadow: "0 4px 18px rgba(0,0,0,.35)" }}>Fechar ×</button>
+            <button type="button" aria-label={t("Fechar galeria")} onClick={() => setLightbox(null)} style={{ position: "fixed", top: "max(12px, env(safe-area-inset-top))", right: "max(12px, env(safe-area-inset-right))", minWidth: 88, height: 44, padding: "0 13px", borderRadius: 999, border: "1px solid rgba(255,255,255,.42)", background: "rgba(21,31,51,.96)", color: "#fff", fontSize: 15, fontWeight: 750, cursor: "pointer", zIndex: 110, boxShadow: "0 4px 18px rgba(0,0,0,.35)" }}>{t("Fechar ×")}</button>
             <div
               onTouchStart={(event) => {
                 const touch = event.touches[0];
@@ -3135,7 +3154,7 @@ export default function App() {
             {lightbox.images.length > 1 && (
               <div style={{ display: "flex", justifyContent: "center", gap: 7, maxWidth: "100%", overflowX: "auto", padding: "0.25rem 0.1rem 0.45rem" }}>
                 {lightbox.images.map((photo, index) => (
-                  <button key={photo.id} type="button" aria-label={"Abrir fotografia " + (index + 1)} onClick={() => setLightbox((current) => current ? { ...current, index, src: photo.url } : null)} style={{ flex: "0 0 auto", width: 62, height: 48, padding: 0, overflow: "hidden", borderRadius: 7, border: index === lightbox.index ? "2px solid #60A5FA" : "1px solid rgba(255,255,255,.22)", opacity: index === lightbox.index ? 1 : .62, background: "transparent", cursor: "pointer" }}>
+                  <button key={photo.id} type="button" aria-label={t("Abrir fotografia ") + (index + 1)} onClick={() => setLightbox((current) => current ? { ...current, index, src: photo.url } : null)} style={{ flex: "0 0 auto", width: 62, height: 48, padding: 0, overflow: "hidden", borderRadius: 7, border: index === lightbox.index ? "2px solid #60A5FA" : "1px solid rgba(255,255,255,.22)", opacity: index === lightbox.index ? 1 : .62, background: "transparent", cursor: "pointer" }}>
                     <img src={photo.url} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
                   </button>
                 ))}
