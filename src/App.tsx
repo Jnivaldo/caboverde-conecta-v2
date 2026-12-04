@@ -2534,7 +2534,7 @@ export default function App() {
               <div style={subCardStyle}>
                 <strong style={{ fontSize: "0.92rem", color: "#F8FAFC" }}>{t("2. Fotografias")}</strong>
                 <p style={{ margin: 0, color: "#AFC0D6", fontSize: ".78rem" }}>{t("É necessária pelo menos uma fotografia. Vídeos são opcionais.")}</p>
-                <React.Suspense fallback={<span style={{ color: "#AFC0D6" }}>{t("A carregar gestor de fotografias…")}</span>}><ListingMediaPicker files={mediaFiles} onChange={setMediaFiles} /></React.Suspense>
+                <React.Suspense fallback={<span style={{ color: "#AFC0D6" }}>{t("A carregar gestor de fotografias…")}</span>}><ListingMediaPicker language={language} files={mediaFiles} onChange={setMediaFiles} /></React.Suspense>
               </div>
 
 
@@ -2719,7 +2719,7 @@ export default function App() {
                     )}
 
                     {authUser && item.ownerAccountId === authUser.id && (
-                      <React.Suspense fallback={<span style={{ color: "#AFC0D6" }}>A carregar fotografias…</span>}><ListingMediaManager listingId={item.id} ownerId={authUser.id} currentCover={item.image} listingStatus={item.listingStatus} onCoverChange={(url) => setListings((prev) => prev.map((current) => current.id === item.id ? { ...current, image: url } : current))} /></React.Suspense>
+                      <React.Suspense fallback={<span style={{ color: "#AFC0D6" }}>A carregar fotografias…</span>}><ListingMediaManager language={language} listingId={item.id} ownerId={authUser.id} currentCover={item.image} listingStatus={item.listingStatus} onCoverChange={(url) => setListings((prev) => prev.map((current) => current.id === item.id ? { ...current, image: url } : current))} /></React.Suspense>
                     )}
 
                     {editingListingId === item.id && editDraft && (
