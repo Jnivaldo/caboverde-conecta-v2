@@ -54,7 +54,7 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
         setFeedback(t("Sessão iniciada com sucesso."));
       }
     } catch (error) {
-      setFeedback(error instanceof Error ? error.message : "Não foi possível concluir a autenticação.");
+      setFeedback(error instanceof Error ? error.message : t("Não foi possível concluir a autenticação."));
     } finally {
       setLoading(false);
     }
@@ -70,7 +70,7 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
       });
       if (error) throw error;
     } catch (error) {
-      setFeedback(error instanceof Error ? error.message : "Não foi possível iniciar a ligação ao Google.");
+      setFeedback(error instanceof Error ? error.message : t("Não foi possível iniciar a ligação ao Google."));
       setLoading(false);
     }
   }
@@ -89,7 +89,7 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
       if (error) throw error;
       setFeedback(t("Enviámos um link de recuperação para o seu email. Verifique também a pasta de spam."));
     } catch (error) {
-      setFeedback(error instanceof Error ? error.message : "Não foi possível enviar o link de recuperação. Tente novamente.");
+      setFeedback(error instanceof Error ? error.message : t("Não foi possível enviar o link de recuperação. Tente novamente."));
     } finally {
       setLoading(false);
     }
@@ -107,7 +107,7 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
       setFeedback(t("Palavra-passe atualizada com sucesso."));
       window.history.replaceState({}, document.title, window.location.pathname);
     } catch (error) {
-      setFeedback(error instanceof Error ? error.message : "Não foi possível atualizar a palavra-passe. Solicite um novo link de recuperação.");
+      setFeedback(error instanceof Error ? error.message : t("Não foi possível atualizar a palavra-passe. Solicite um novo link de recuperação."));
     } finally {
       setLoading(false);
     }
@@ -144,7 +144,7 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
     return (
       <div style={{ display: "grid", gap: "0.65rem" }}>
         <div style={{ color: "#38D6A0", fontSize: "0.88rem", fontWeight: 700 }}>
-          Sessão autenticada
+          {t("Sessão autenticada")}
         </div>
         <div style={{ color: "#F8FAFC", fontSize: "0.9rem" }}>{user.email}</div>
         <button type="button" onClick={signOut} disabled={loading} style={logoutButtonStyle}>
@@ -159,10 +159,10 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
     <div style={{ display: "grid", gap: "0.7rem" }}>
       <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
         <button type="button" onClick={() => { setMode("signin"); setFeedback(""); }} style={mode === "signin" ? activeButtonStyle : buttonStyle}>
-          Entrar
+          {t("Entrar")}
         </button>
         <button type="button" onClick={() => { setMode("signup"); setFeedback(""); }} style={mode === "signup" ? activeButtonStyle : buttonStyle}>
-          Criar conta
+          {t("Criar conta")}
         </button>
       </div>
       <button type="button" onClick={signInWithGoogle} disabled={loading} className="google-auth-button" style={googleButtonStyle}>
@@ -177,7 +177,7 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
       <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", color: "#8FA2BD", fontSize: "0.75rem" }}><span style={{ height: 1, background: "rgba(181,195,216,.2)", flex: 1 }} />{t("ou com email")}<span style={{ height: 1, background: "rgba(181,195,216,.2)", flex: 1 }} /></div>
       <form onSubmit={submit} style={{ display: "grid", gap: "0.65rem" }}>
         <label style={labelStyle}>
-          Email
+          {t("Email")}
           <input type="email" required autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="seu@email.com" style={inputStyle} />
         </label>
         <label style={labelStyle}>
@@ -189,13 +189,13 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
         </button>
         {mode === "signin" && (
           <button type="button" disabled={loading} onClick={sendRecovery} style={{ ...buttonStyle, textAlign: "left" }}>
-            Esqueci a palavra-passe
+            {t("Esqueci a palavra-passe")}
           </button>
         )}
       </form>
       {feedback && <p role="status" style={messageStyle}>{feedback}</p>}
       <p style={{ margin: 0, color: "#B5C3D8", fontSize: "0.78rem", lineHeight: 1.45 }}>
-        A confirmação do email é necessária para ativar uma conta nova. A palavra-passe é gerida pelo serviço seguro de autenticação.
+        {t("A confirmação do email é necessária para ativar uma conta nova. A palavra-passe é gerida pelo serviço seguro de autenticação.")}
       </p>
     </div>
   );
