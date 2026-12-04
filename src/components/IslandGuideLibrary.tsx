@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useLanguage } from "../lib/i18n";
 
 type GuideEntry = { title: string; text: string; tip?: string };
 type GuideCategory = { id: string; label: string; icon: string; intro: string; entries: GuideEntry[] };
@@ -130,10 +131,11 @@ const guideLibrary: Record<string, IslandGuide> = {
   }
 };
 
-export default function IslandGuideLibrary({ island }: { island: string }) {
+export default function IslandGuideLibrary({
+  const { t } = useLanguage(); island }: { island: string }) {
   const guide = guideLibrary[island];
   const [activeCategory, setActiveCategory] = useState("historia");
-  if (!guide) return <section className="discover-guide-library"><h3>Guia de {island} em preparação</h3><p>Estamos a reunir histórias, cultura, gastronomia, lugares, rotas e informação prática desta ilha. O conteúdo será acrescentado com atenção às referências locais.</p></section>;
+  if (!guide) return <section className="discover-guide-library"><h3>{t("Guia de")} {island} {t("em preparação")}</h3><p>{t("Estamos a reunir histórias, cultura, gastronomia, lugares, rotas e informação prática desta ilha. O conteúdo será acrescentado com atenção às referências locais.")}</p></section>;
   const category = guide.categories.find((item) => item.id === activeCategory) ?? guide.categories[0];
   return (
     <section className="discover-guide-library" aria-label={`Guia completo de ${island}`}>
@@ -155,13 +157,13 @@ export default function IslandGuideLibrary({ island }: { island: string }) {
       `}</style>
       <div className="discover-library-heading"><h3>Explore {island} por temas</h3><p>{guide.subtitle} Escolha uma categoria para abrir histórias, sugestões e dicas de visita.</p></div>
       <nav className="discover-library-categories" aria-label={`Categorias do guia de ${island}`}>
-        {guide.categories.map((item) => <button key={item.id} type="button" className="discover-library-category" aria-pressed={activeCategory === item.id} onClick={() => setActiveCategory(item.id)}><span aria-hidden="true">{item.icon}</span><span>{item.label}</span></button>)}
+        {guide.categories.map((item) => <button key={item.id} type="button" className="discover-library-category" aria-pressed={activeCategory === item.id} onClick={() => setActiveCategory(item.id)}><span aria-hidden="true">{item.icon}</span><span>{t(item.label)}</span></button>)}
       </nav>
       <div className="discover-library-content" aria-live="polite">
-        <h4>{category.icon} {category.label}</h4><p className="discover-library-intro">{category.intro}</p>
-        <div className="discover-library-entries">{category.entries.map((entry) => <article className="discover-library-entry" key={entry.title}><h5>{entry.title}</h5><p>{entry.text}</p>{entry.tip && <div className="discover-library-tip"><strong>Dica:</strong> {entry.tip}</div>}</article>)}</div>
+        <h4>{category.icon} {category.label}</h4><p className="discover-library-intro">{t(category.intro)}</p>
+        <div className="discover-library-entries">{category.entries.map((entry) => <article className="discover-library-entry" key={entry.title}><h5>{t(entry.title)}</h5><p>{t(entry.text)}</p>{entry.tip && <div className="discover-library-tip"><strong>{t("Dica:")}</strong> {t(entry.tip)}</div>}</article>)}</div>
       </div>
-      <div className="discover-library-sources"><span>Para aprofundar:</span>{guide.sources.map((source) => <a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.label}</a>)}</div>
+      <div className="discover-library-sources"><span>{t("Para aprofundar:")}</span>{guide.sources.map((source) => <a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.label}</a>)}</div>
     </section>
   );
 }
