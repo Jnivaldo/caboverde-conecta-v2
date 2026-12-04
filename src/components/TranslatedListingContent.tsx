@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 type SiteLanguage = "pt" | "en" | "fr" | "es";
 type Translation = { title: string; description: string };
@@ -8,6 +8,8 @@ type Props = {
   title: string;
   description: string;
   language: SiteLanguage;
+  compact?: boolean;
+  onOpen?: () => void;
 };
 
 function cacheKey({ listingId, title, description, language }: Props): string {
@@ -27,20 +29,36 @@ const labels: Record<SiteLanguage, { original: string; translated: string; loadi
   es: { original: "Ver original", translated: "Ver traducción", loading: "Traduciendo anuncio…", retry: "Intentar de nuevo", failed: "La traducción automática no está disponible temporalmente." },
 };
 
-export default function TranslatedListingContent({ listingId, title, description, language }: Props) {
+export default function TranslatedListingContent({ listingId, title, description, language, compact = false, onOpen }: Props) {
   const [translation, setTranslation] = useState<Translation | null>(null);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const [showOriginal, setShowOriginal] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [visible, setVisible] = useState(!compact);
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const label = labels[language];
+
+  useEffect(() => {
+    if (!compact || language === "pt" || typeof IntersectionObserver === "undefined") return;
+    const node = rootRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        setVisible(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "180px" });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [compact, language]);
 
   useEffect(() => {
     let active = true;
     setTranslation(null);
     setFailed(false);
     setShowOriginal(false);
-    if (language === "pt" || !title.trim()) return () => { active = false; };
+    if (language === "pt" || !title.trim() || !visible) return () => { active = false; };
 
     const key = cacheKey({ listingId, title, description, language });
     try {
@@ -88,10 +106,33 @@ export default function TranslatedListingContent({ listingId, title, description
       active = false;
       controller.abort();
     };
-  }, [listingId, title, description, language, attempt]);
+  }, [listingId, title, description, language, attempt, visible]);
 
   const visible = translation && !showOriginal ? translation : { title, description };
   const toggle = () => setShowOriginal((value) => !value);
+
+  if (compact) {
+    return (
+      <div ref={rootRef} style={{ display: "grid", gap: ".45rem" }}>
+        <h2 className="listing-card-title" style={{ margin: 0, fontSize: "1.16rem", lineHeight: 1.4, color: "#F8FAFC", letterSpacing: "-0.01em" }}>
+          <a href={`/anuncio/${encodeURIComponent(listingId)}`} onClick={(event) => {
+            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            onOpen?.();
+          }} style={{ color: "inherit", textDecoration: "none" }}>{visible.title}</a>
+        </h2>
+        <p style={{ margin: 0, fontSize: ".86rem", color: "#B5C3D8", lineHeight: 1.5, display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: 3, overflow: "hidden", whiteSpace: "pre-wrap" }}>{visible.description}</p>
+        {language !== "pt" && translation && (
+          <button type="button" onClick={toggle} style={{ justifySelf: "start", padding: 0, border: 0, background: "transparent", color: "#7DB4FF", fontSize: ".78rem", fontWeight: 700, cursor: "pointer" }}>{showOriginal ? label.translated : label.original}</button>
+        )}
+        {language !== "pt" && busy && <span role="status" style={{ color: "#93C5FD", fontSize: ".74rem" }}>{label.loading}</span>}
+        {language !== "pt" && failed && !translation && <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+          <span role="status" style={{ color: "#FBBF24", fontSize: ".74rem" }}>{label.failed}</span>
+          <button type="button" onClick={() => setAttempt((value) => value + 1)} style={{ border: 0, background: "transparent", color: "#93C5FD", fontWeight: 700, cursor: "pointer" }}>{label.retry}</button>
+        </div>}
+      </div>
+    );
+  }
 
   return (
     <div style={{ display: "grid", gap: ".65rem" }}>
