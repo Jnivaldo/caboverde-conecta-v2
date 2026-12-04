@@ -519,6 +519,9 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     " publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!": " publiée sur CaboVerde Conecta. Je souhaiterais obtenir plus d’informations. Merci !",
     "Fechar galeria": "Fermer la galerie",
     "Conheça o CaboVerde Conecta": "Découvrez CaboVerde Conecta",
+    "Fotografia anterior": "Photo précédente",
+    "Fotografia seguinte": "Photo suivante",
+    "Abrir fotografia ": "Ouvrir la photo ",
   },
   es: {
     "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Campaña de lanzamiento: hasta 50 anuncios gratis · Después de la campaña: 1.500 CVE",
@@ -681,7 +684,19 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Última atualização:": "Última actualización:",
     "Fechar partilha": "Cerrar uso compartido",
     "Fechar política de privacidade": "Cerrar la política de privacidad",
-    
+    "Conheça o CaboVerde Conecta — encontre e divulgue produtos, imóveis, viaturas, profissionais e serviços em Cabo Verde: https://www.caboverdeconecta.com": "Descubre CaboVerde Conecta — encuentra y promociona productos, inmuebles, vehículos, profesionales y servicios en Cabo Verde: https://www.caboverdeconecta.com",
+    "Conheça o CaboVerde Conecta!": "¡Descubre CaboVerde Conecta!",
+    "Visite https://www.caboverdeconecta.com — o ponto de encontro entre quem procura e quem oferece em Cabo Verde.": "Visita https://www.caboverdeconecta.com — el punto de encuentro entre quienes buscan y quienes ofrecen en Cabo Verde.",
+    "Conheça o CaboVerde Conecta": "Descubre CaboVerde Conecta",
+    "Texto e endereço copiados para partilhar.": "Texto y dirección del sitio copiados para compartir.",
+    "Copie o endereço do site:": "Copia la dirección del sitio web:",
+    "Copie para partilhar:": "Copia para compartir:",
+    "Olá! Tenho interesse no anúncio ": "¡Hola! Me interesa el anuncio ",
+    " publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!": " publicado en CaboVerde Conecta. Me gustaría recibir más información. ¡Gracias!",
+    "Fotografia anterior": "Foto anterior",
+    "Fotografia seguinte": "Foto siguiente",
+    "Abrir fotografia ": "Abrir foto ",
+    "Fechar galeria": "Cerrar galería",
   }
 };
 const shareLinkStyle: React.CSSProperties = { display: "flex", alignItems: "center", justifyContent: "center", minHeight: 46, padding: ".7rem .75rem", border: "1px solid rgba(181,195,216,.24)", borderRadius: 10, color: "#E6EEF8", background: "rgba(255,255,255,.055)", textDecoration: "none", textAlign: "center", fontSize: ".88rem", fontWeight: 750 };
