@@ -131,7 +131,7 @@ export default function ConectaEncomendasRotas({ user, isAdmin, onAuthClick, lan
     setLoading(false);
   }
 
-  useEffect(() => { void loadOffers(); }, []);
+  useEffect(() => { void loadOffers(); }, [language]);
   useEffect(() => { if (user?.user_metadata?.full_name && !name) setName(user.user_metadata.full_name); }, [user]);
 
   const filtered = useMemo(() => offers.filter(o =>
