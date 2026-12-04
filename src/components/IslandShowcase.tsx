@@ -27,6 +27,48 @@ const translations: Record<string, Partial<Record<Exclude<IslandLanguage, "pt">,
   "Concelhos:": { en: "Municipalities:", fr: "Municipalités :", es: "Municipios:" },
   "Fechar detalhes": { en: "Close details", fr: "Fermer les détails", es: "Cerrar detalles" },
   "fonte e licença": { en: "source and licence", fr: "source et licence", es: "fuente y licencia" },
+  "Fotografia da Cidade Velha, na ilha de Santiago": { en: "Photo of Cidade Velha on Santiago Island", fr: "Photo de Cidade Velha sur l’île de Santiago", es: "Fotografía de Cidade Velha, en la isla de Santiago" },
+  "Fotografia do Plateau, na cidade da Praia": { en: "Photo of Plateau in the city of Praia", fr: "Photo du Plateau, dans la ville de Praia", es: "Fotografía de Plateau, en la ciudad de Praia" },
+  "Praia de areia clara e mar azul na baía do Tarrafal, em Santiago": { en: "Bright sandy beach and blue sea in Tarrafal Bay, Santiago", fr: "Plage de sable clair et mer bleue dans la baie de Tarrafal, à Santiago", es: "Playa de arena clara y mar azul en la bahía de Tarrafal, en Santiago" },
+  "Paisagem montanhosa da Serra da Malagueta, no norte da ilha de Santiago": { en: "Mountain scenery of Serra da Malagueta in northern Santiago", fr: "Paysage montagneux de la Serra da Malagueta, au nord de Santiago", es: "Paisaje montañoso de Serra da Malagueta, en el norte de Santiago" },
+  "Prato de cachupa cabo-verdiana": { en: "Cape Verdean cachupa dish", fr: "Plat de cachupa capverdienne", es: "Plato de cachupa caboverdiana" },
+  "Vista da Cidade Velha, Santiago": { en: "View of Cidade Velha, Santiago", fr: "Vue de Cidade Velha, Santiago", es: "Vista de Cidade Velha, Santiago" },
+  "Outro enquadramento da Cidade Velha": { en: "Another view of Cidade Velha", fr: "Autre vue de Cidade Velha", es: "Otra vista de Cidade Velha" },
+  "Paisagem histórica da Cidade Velha": { en: "Historic landscape of Cidade Velha", fr: "Paysage historique de Cidade Velha", es: "Paisaje histórico de Cidade Velha" },
+  "Vista do Plateau, Praia": { en: "View of Plateau, Praia", fr: "Vue du Plateau, Praia", es: "Vista de Plateau, Praia" },
+  "Vista aérea do Plateau, Praia": { en: "Aerial view of Plateau, Praia", fr: "Vue aérienne du Plateau, Praia", es: "Vista aérea de Plateau, Praia" },
+  "Edifícios e ruas do Plateau": { en: "Buildings and streets of Plateau", fr: "Bâtiments et rues du Plateau", es: "Edificios y calles de Plateau" },
+  "Serra da Malagueta, Santiago": { en: "Serra da Malagueta, Santiago", fr: "Serra da Malagueta, Santiago", es: "Serra da Malagueta, Santiago" },
+  "Paisagem da Serra da Malagueta": { en: "Scenery of Serra da Malagueta", fr: "Paysage de la Serra da Malagueta", es: "Paisaje de Serra da Malagueta" },
+  "Outro panorama da Serra da Malagueta": { en: "Another panorama of Serra da Malagueta", fr: "Autre panorama de la Serra da Malagueta", es: "Otro panorama de Serra da Malagueta" },
+  "Prato tradicional de cachupa": { en: "Traditional cachupa dish", fr: "Plat traditionnel de cachupa", es: "Plato tradicional de cachupa" },
+  "Baía e praia do Tarrafal, Santiago": { en: "Tarrafal Bay and beach, Santiago", fr: "Baie et plage de Tarrafal, Santiago", es: "Bahía y playa de Tarrafal, Santiago" },
+  "Vista aérea de Santa Maria, ilha do Sal": { en: "Aerial view of Santa Maria, Sal Island", fr: "Vue aérienne de Santa Maria, île de Sal", es: "Vista aérea de Santa Maria, isla de Sal" },
+  "Piscina natural de Buracona, ilha do Sal": { en: "Buracona natural pool, Sal Island", fr: "Piscine naturelle de Buracona, île de Sal", es: "Piscina natural de Buracona, isla de Sal" },
+  "Farol da Ponta do Sinó, ilha do Sal": { en: "Ponta do Sinó Lighthouse, Sal Island", fr: "Phare de Ponta do Sinó, île de Sal", es: "Faro de Ponta do Sinó, isla de Sal" },
+  "Vista da baía de Santa Maria, na ilha do Sal": { en: "View of Santa Maria Bay on Sal Island", fr: "Vue de la baie de Santa Maria, sur l’île de Sal", es: "Vista de la bahía de Santa Maria, en la isla de Sal" },
+  "Baía do Porto Grande ao pôr do sol, Mindelo": { en: "Porto Grande Bay at sunset, Mindelo", fr: "Baie de Porto Grande au coucher du soleil, Mindelo", es: "Bahía de Porto Grande al atardecer, Mindelo" },
+  "Praia da Laginha, Mindelo": { en: "Laginha Beach, Mindelo", fr: "Plage de Laginha, Mindelo", es: "Playa de Laginha, Mindelo" },
+  "Monte Cara, São Vicente": { en: "Monte Cara, São Vicente", fr: "Monte Cara, São Vicente", es: "Monte Cara, São Vicente" },
+  "Vista da cidade do Mindelo e da sua baía": { en: "View of Mindelo and its bay", fr: "Vue de Mindelo et de sa baie", es: "Vista de Mindelo y su bahía" },
+  "Vales verdes de Santo Antão": { en: "Green valleys of Santo Antão", fr: "Vallées verdoyantes de Santo Antão", es: "Valles verdes de Santo Antão" },
+  "Vale da Ribeira do Paul, Santo Antão": { en: "Ribeira do Paul Valley, Santo Antão", fr: "Vallée de Ribeira do Paul, Santo Antão", es: "Valle de Ribeira do Paul, Santo Antão" },
+  "Panorama do vale do Paul, Santo Antão": { en: "Panorama of Paul Valley, Santo Antão", fr: "Panorama de la vallée du Paul, Santo Antão", es: "Panorama del valle de Paul, Santo Antão" },
+  "Parque Natural de Monte Gordo": { en: "Monte Gordo Natural Park", fr: "Parc naturel de Monte Gordo", es: "Parque Natural de Monte Gordo" },
+  "Paisagem de Monte Gordo": { en: "Scenery of Monte Gordo", fr: "Paysage de Monte Gordo", es: "Paisaje de Monte Gordo" },
+  "Outro panorama de Monte Gordo": { en: "Another panorama of Monte Gordo", fr: "Autre panorama de Monte Gordo", es: "Otro panorama de Monte Gordo" },
+  "Dunas do Deserto de Viana, Boa Vista": { en: "Dunes of Viana Desert, Boa Vista", fr: "Dunes du désert de Viana, Boa Vista", es: "Dunas del desierto de Viana, Boa Vista" },
+  "Paisagem do Deserto de Viana": { en: "Scenery of Viana Desert", fr: "Paysage du désert de Viana", es: "Paisaje del desierto de Viana" },
+  "Outro enquadramento das dunas de Viana": { en: "Another view of the Viana dunes", fr: "Autre vue des dunes de Viana", es: "Otra vista de las dunas de Viana" },
+  "Paisagem da ilha do Maio": { en: "Landscape of Maio Island", fr: "Paysage de l’île de Maio", es: "Paisaje de la isla de Maio" },
+  "Praia e paisagem da ilha do Maio": { en: "Beach and landscape of Maio Island", fr: "Plage et paysage de l’île de Maio", es: "Playa y paisaje de la isla de Maio" },
+  "Vila do Maio, Porto Inglês": { en: "Vila do Maio, Porto Inglês", fr: "Vila do Maio, Porto Inglês", es: "Vila do Maio, Porto Inglês" },
+  "Chã das Caldeiras, ilha do Fogo": { en: "Chã das Caldeiras, Fogo Island", fr: "Chã das Caldeiras, île de Fogo", es: "Chã das Caldeiras, isla de Fogo" },
+  "Paisagem de lava em Chã das Caldeiras": { en: "Lava landscape in Chã das Caldeiras", fr: "Paysage de lave à Chã das Caldeiras", es: "Paisaje de lava en Chã das Caldeiras" },
+  "Outro panorama de Chã das Caldeiras": { en: "Another panorama of Chã das Caldeiras", fr: "Autre panorama de Chã das Caldeiras", es: "Otro panorama de Chã das Caldeiras" },
+  "Vista de Nova Sintra, ilha Brava": { en: "View of Nova Sintra, Brava Island", fr: "Vue de Nova Sintra, île de Brava", es: "Vista de Nova Sintra, isla Brava" },
+  "Baía de Fajã d'Água, ilha Brava": { en: "Fajã d'Água Bay, Brava Island", fr: "Baie de Fajã d'Água, île de Brava", es: "Bahía de Fajã d'Água, isla Brava" },
+  "Ilhéu de Cima, no arquipélago dos Ilhéus do Rombo, ao largo da Brava": { en: "Ilhéu de Cima, in the Rombo Islets off Brava", fr: "Ilhéu de Cima, dans l’archipel des îlots du Rombo, au large de Brava", es: "Ilhéu de Cima, en el archipiélago de los islotes de Rombo, frente a Brava" },
   "Cidade Velha · património e história": { en: "Cidade Velha · heritage and history", fr: "Cidade Velha · patrimoine et histoire", es: "Cidade Velha · patrimonio e historia" },
   "Cidade Velha · memória do Atlântico": { en: "Cidade Velha · Atlantic memory", fr: "Cidade Velha · mémoire de l’Atlantique", es: "Cidade Velha · memoria del Atlántico" },
   "Cidade Velha · património mundial": { en: "Cidade Velha · World Heritage", fr: "Cidade Velha · patrimoine mondial", es: "Cidade Velha · patrimonio mundial" },
@@ -547,7 +589,7 @@ export default function IslandShowcase({
       <div className="island-card">
         <div>
           <div className="island-image">
-            <img src={currentPhoto.image} alt={currentPhoto.alt} loading="lazy" />
+            <img src={currentPhoto.image} alt={t(currentPhoto.alt)} loading="lazy" />
             <span className="island-image-caption">{t(currentPhoto.caption)}</span>
           </div>
           {currentPhoto.credit && currentPhoto.source && <span className="island-credit">{t("Fotografia: ")}{currentPhoto.credit} · <a href={currentPhoto.source} target="_blank" rel="noreferrer">{t("fonte e licença")}</a></span>}
@@ -565,7 +607,7 @@ export default function IslandShowcase({
           <h3>{t(currentSlide.title)}</h3>
           <p>{t(currentSlide.story)}</p>
           <button type="button" className="island-read-more" onClick={() => setShowMore(true)}>{t("LER MAIS")} <span aria-hidden="true">↗</span></button>
-          <div className="island-fact"><strong>{t("Sabia que?")}</strong> {currentSlide.fact}</div>
+          <div className="island-fact"><strong>{t("Sabia que?")}</strong> {t(currentSlide.fact)}</div>
           <div className="island-controls">
             <span className="island-counter">{t("História ")}{slideIndex + 1} / {slides.length}</span>
             {slides.length > 1 && <div className="island-arrows">
