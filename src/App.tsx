@@ -1743,14 +1743,14 @@ export default function App() {
   if (window.location.pathname === "/encomendas-rotas") return <React.Suspense fallback={<div style={{padding:40}}>A carregar…</div>}>{authLoading ? <div role="status" style={{padding:40,color:"#B5C3D8"}}>A verificar a sua sessão…</div> : <ConectaEncomendasRotas user={authUser} isAdmin={canAdmin} onAuthClick={() => { window.history.pushState({}, "", "/"); setTab("account"); }} />}</React.Suspense>;
 
   if (window.location.pathname.replace(/\/+$/, "") === "/profissional") {
-    return <React.Suspense fallback={<div style={{ padding: 40, color: "#B5C3D8" }}>A carregar…</div>}><ProfessionalPagesPanel user={authUser} isAdmin={canAdmin} onAuthClick={() => { window.history.pushState({}, "", "/"); setTab("account"); }} /></React.Suspense>;
+    return <React.Suspense fallback={<div style={{ padding: 40, color: "#B5C3D8" }}>A carregar…</div>}><ProfessionalPagesPanel language={language} user={authUser} isAdmin={canAdmin} onAuthClick={() => { window.history.pushState({}, "", "/"); setTab("account"); }} /></React.Suspense>;
   }
 
   const professionalRouteMatch = window.location.pathname.match(/^\/profissional\/([^/]+)\/?$/);
   if (professionalRouteMatch) {
     let slug = professionalRouteMatch[1];
     try { slug = decodeURIComponent(slug); } catch { /* keep the path segment as-is */ }
-    return <React.Suspense fallback={<div style={{ padding: 40, color: "#B5C3D8" }}>A carregar…</div>}><ProfessionalPagesPanel user={authUser} isAdmin={canAdmin} initialSlug={slug} onAuthClick={() => { window.location.href = "/"; setTab("account"); }} /></React.Suspense>;
+    return <React.Suspense fallback={<div style={{ padding: 40, color: "#B5C3D8" }}>A carregar…</div>}><ProfessionalPagesPanel language={language} user={authUser} isAdmin={canAdmin} initialSlug={slug} onAuthClick={() => { window.location.href = "/"; setTab("account"); }} /></React.Suspense>;
   }
 
   const previewCategory = useCustomCategory ? customCategory.trim() : pubCategory;
@@ -2017,7 +2017,7 @@ export default function App() {
             </React.Suspense>
 
             <React.Suspense fallback={<div style={{ minHeight: 180 }} />}>
-              <ProfessionalDirectoryShowcase />
+              <ProfessionalDirectoryShowcase language={language} />
             </React.Suspense>
 
             <section
@@ -2352,7 +2352,7 @@ export default function App() {
 
         {tab === "professional" && (
           <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>A carregar a página profissional…</div>}>
-            <ProfessionalPagesPanel user={authUser} isAdmin={canAdmin} onAuthClick={() => setTab("account")} />
+            <ProfessionalPagesPanel language={language} user={authUser} isAdmin={canAdmin} onAuthClick={() => setTab("account")} />
           </React.Suspense>
         )}
 
