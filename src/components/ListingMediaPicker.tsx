@@ -10,7 +10,8 @@ type Props = {
   disabled?: boolean;
 };
 
-export default function ListingMediaPicker({ files, onChange, disabled = false }: Props) {
+export default function ListingMediaPicker({
+  const { t } = useLanguage(); files, onChange, disabled = false }: Props) {
   const previews = useMemo(
     () => files.map((file) => ({ file, url: URL.createObjectURL(file), video: file.type.startsWith("video/") })),
     [files]
@@ -33,8 +34,8 @@ export default function ListingMediaPicker({ files, onChange, disabled = false }
     <div style={{ display: "grid", gap: "0.7rem" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.7rem", flexWrap: "wrap" }}>
         <div>
-          <strong style={{ color: "#F8FAFC", fontSize: "0.92rem" }}>Fotografias e vídeos</strong>
-          <div style={{ color: "#B5C3D8", fontSize: "0.78rem", marginTop: 3 }}>Até 12 ficheiros · 20 MB por ficheiro</div>
+          <strong style={{ color: "#F8FAFC", fontSize: "0.92rem" }}>{t("Fotografias e vídeos")}</strong>
+          <div style={{ color: "#B5C3D8", fontSize: "0.78rem", marginTop: 3 }}>{t("Até 12 ficheiros · 20 MB por ficheiro")}</div>
         </div>
         <label style={{ display: "inline-flex", alignItems: "center", gap: 7, padding: "0.65rem 0.9rem", borderRadius: 9, background: disabled ? "#334155" : "#2563EB", color: "#FFFFFF", fontWeight: 650, cursor: disabled ? "not-allowed" : "pointer", opacity: disabled ? 0.6 : 1 }}>
           + Adicionar ficheiros
@@ -50,7 +51,7 @@ export default function ListingMediaPicker({ files, onChange, disabled = false }
               </div>
               <div style={{ padding: 7 }}>
                 <div style={{ color: "#E2E8F0", fontSize: 11, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{video ? "Vídeo" : "Fotografia"} · {(file.size / 1024 / 1024).toFixed(1)} MB</div>
-                <button type="button" disabled={disabled} onClick={() => onChange(files.filter((_, i) => i !== index))} style={{ marginTop: 5, border: 0, background: "transparent", color: "#FCA5A5", cursor: "pointer", padding: 0, fontSize: 12 }}>Remover</button>
+                <button type="button" disabled={disabled} onClick={() => onChange(files.filter((_, i) => i !== index))} style={{ marginTop: 5, border: 0, background: "transparent", color: "#FCA5A5", cursor: "pointer", padding: 0, fontSize: 12 }}>{t("Remover")}</button>
               </div>
             </div>
           ))}
