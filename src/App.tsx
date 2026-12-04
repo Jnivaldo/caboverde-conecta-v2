@@ -143,26 +143,20 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Convide amigos, familiares e empresas a conhecer o ponto de encontro entre quem procura e quem oferece em Cabo Verde.": "Invite friends, family and businesses to discover the place connecting people who seek and offer products and services in Cabo Verde.",
     "Copiar endereço": "Copy website address",
     "Mais opções no telemóvel ↗": "More options on mobile ↗",
-    "Fechar partilha": "Close sharing",
-    t("Conheça o CaboVerde Conecta — encontre e divulgue produtos, imóveis, viaturas, profissionais e serviços em Cabo Verde: https://www.caboverdeconecta.com"): "Discover CaboVerde Conecta — find and promote products, properties, vehicles, professionals and services in Cabo Verde: https://www.caboverdeconecta.com",
-    t("Conheça o CaboVerde Conecta!"): "Discover CaboVerde Conecta!",
-    t("Visite https://www.caboverdeconecta.com — o ponto de encontro entre quem procura e quem oferece em Cabo Verde."): "Visit https://www.caboverdeconecta.com — the meeting point for people looking for and offering opportunities in Cabo Verde.",
+    "Conheça o CaboVerde Conecta — encontre e divulgue produtos, imóveis, viaturas, profissionais e serviços em Cabo Verde: https://www.caboverdeconecta.com": "Discover CaboVerde Conecta — find and promote products, properties, vehicles, professionals and services in Cabo Verde: https://www.caboverdeconecta.com",
+    "Conheça o CaboVerde Conecta!": "Discover CaboVerde Conecta!",
+    "Visite https://www.caboverdeconecta.com — o ponto de encontro entre quem procura e quem oferece em Cabo Verde.": "Visit https://www.caboverdeconecta.com — the meeting point for people looking for and offering opportunities in Cabo Verde.",
     "Conheça o CaboVerde Conecta": "Discover CaboVerde Conecta",
     t("Endereço copiado. Já pode colar no Instagram, YouTube ou onde desejar."): "Address copied. You can now paste it on Instagram, YouTube or wherever you like.",
-    t("Texto e endereço copiados para partilhar."): "Text and website address copied for sharing.",
+    "Texto e endereço copiados para partilhar.": "Text and website address copied for sharing.",
     "Copie o endereço do site:": "Copy the website address:",
     "Copie para partilhar:": "Copy to share:",
     t("Instagram e YouTube: copie o endereço e cole na descrição, biografia, publicação ou mensagem. A disponibilidade das opções depende da aplicação e do dispositivo."): "Instagram and YouTube: copy the address and paste it into a description, bio, post or message. Available options depend on the app and device.",
-    "Fechar galeria": "Close gallery",
     "Fotografia anterior": "Previous photo",
     "Fotografia seguinte": "Next photo",
     "Abrir fotografia ": "Open photo ",
-    "Esc para fechar": "Press Esc to close",
-    "Deslize para a esquerda ou direita, ou use os controlos, para percorrer as fotografias": "Swipe left or right, or use the controls, to browse the photos",
-    "Toque em Fechar para regressar ao anúncio": "Tap Close to return to the listing",
     "Olá! Tenho interesse no anúncio ": "Hello! I am interested in the listing ",
     " publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!": " published on CaboVerde Conecta. I would like more information. Thank you!",
-    "Endereço copiado. Já pode colar no Instagram, YouTube ou onde desejar.": "Address copied. You can now paste it on Instagram, YouTube or anywhere you like.",
     "Política de Privacidade": "Privacy Policy",
     "Feito para ligar Cabo Verde.": "Made to connect Cabo Verde.",
     "CONTACTOS": "CONTACTS",
@@ -324,7 +318,6 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Alternativa relacionada: outros tipos de imóveis e alojamento.": "Related alternative: other types of property and accommodation.",
     "Alternativa relacionada com a sua pesquisa.": "Related alternative to your search.",
     "Os resultados exatos aparecem primeiro; as alternativas estão identificadas.": "Exact matches appear first; alternatives are clearly labelled.",
-    "Instagram e YouTube: copie o endereço e cole na descrição, biografia, publicação ou mensagem. A disponibilidade das opções depende da aplicação e do dispositivo.": "Instagram and YouTube: copy the address and paste it into a description, bio, post or message. Available options depend on the app and device.",
     "Toque em Fechar para regressar ao anúncio": "Tap Close to return to the listing",
     "Deslize para a esquerda ou direita, ou use os controlos, para percorrer as fotografias": "Swipe left or right, or use the controls, to browse the photos",
     "Esc para fechar": "Press Esc to close",
@@ -2992,7 +2985,7 @@ export default function App() {
           </div>
           <div style={{ display: "grid", alignContent: "start", gap: ".7rem" }}>
             <strong style={{ color: "#F8FAFC", fontSize: ".9rem", letterSpacing: ".04em" }}>{t("DIVULGUE A PLATAFORMA")}</strong>
-            <button type="button" onClick={() => setShareOpen(true)} style={{ justifySelf: "start", display: "inline-flex", alignItems: "center", gap: ".55rem", border: "1px solid rgba(142,240,200,.5)", borderRadius: 10, padding: ".68rem .9rem", background: "linear-gradient(120deg,#0D8060,#145A50)", color: "#FFFFFF", fontSize: ".9rem", fontWeight: 800, cursor: "pointer", boxShadow: "0 8px 22px rgba(0,0,0,.2)" }}>↗ Partilhar CaboVerde Conecta</button>
+            <button type="button" onClick={() => setShareOpen(true)} style={{ justifySelf: "start", display: "inline-flex", alignItems: "center", gap: ".55rem", border: "1px solid rgba(142,240,200,.5)", borderRadius: 10, padding: ".68rem .9rem", background: "linear-gradient(120deg,#0D8060,#145A50)", color: "#FFFFFF", fontSize: ".9rem", fontWeight: 800, cursor: "pointer", boxShadow: "0 8px 22px rgba(0,0,0,.2)" }}>{t("Partilhar CaboVerde Conecta")}</button>
             <span style={{ color: "#8192AA", fontSize: ".82rem", lineHeight: 1.55 }}>{t("Ajude mais pessoas a encontrar produtos, imóveis, viaturas, profissionais e serviços em Cabo Verde.")}</span>
           </div>
         </div>
@@ -3011,10 +3004,10 @@ export default function App() {
             </div>
             <p style={{ color: "#AFC0D5", lineHeight: 1.55, fontSize: ".9rem" }} >{t("Convide amigos, familiares e empresas a conhecer o ponto de encontro entre quem procura e quem oferece em Cabo Verde.")}</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: ".65rem", marginTop: "1rem" }}>
-              <a href={`https://wa.me/?text=${encodeURIComponent("Conheça o CaboVerde Conecta — encontre e divulgue produtos, imóveis, viaturas, profissionais e serviços em Cabo Verde: https://www.caboverdeconecta.com")}`} target="_blank" rel="noopener noreferrer" style={{ ...shareLinkStyle }}>WhatsApp ↗</a>
+              <a href={`https://wa.me/?text=${encodeURIComponent(t("Conheça o CaboVerde Conecta — encontre e divulgue produtos, imóveis, viaturas, profissionais e serviços em Cabo Verde: https://www.caboverdeconecta.com"))}`} target="_blank" rel="noopener noreferrer" style={{ ...shareLinkStyle }}>WhatsApp ↗</a>
               <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.caboverdeconecta.com" target="_blank" rel="noopener noreferrer" style={{ ...shareLinkStyle }}>Facebook ↗</a>
-              <a href={`https://t.me/share/url?url=${encodeURIComponent("https://www.caboverdeconecta.com")}&text=${encodeURIComponent("Conheça o CaboVerde Conecta!")}`} target="_blank" rel="noopener noreferrer" style={{ ...shareLinkStyle }}>Telegram ↗</a>
-              <a href={`mailto:?subject=${encodeURIComponent(t("Conheça o CaboVerde Conecta"))}&body=${encodeURIComponent("Visite https://www.caboverdeconecta.com — o ponto de encontro entre quem procura e quem oferece em Cabo Verde.")}`} style={{ ...shareLinkStyle }}>E-mail ↗</a>
+              <a href={`https://t.me/share/url?url=${encodeURIComponent("https://www.caboverdeconecta.com")}&text=${encodeURIComponent(t("Conheça o CaboVerde Conecta!"))}`} target="_blank" rel="noopener noreferrer" style={{ ...shareLinkStyle }}>Telegram ↗</a>
+              <a href={`mailto:?subject=${encodeURIComponent(t("Conheça o CaboVerde Conecta"))}&body=${encodeURIComponent(t("Visite https://www.caboverdeconecta.com — o ponto de encontro entre quem procura e quem oferece em Cabo Verde."))}`} style={{ ...shareLinkStyle }}>E-mail ↗</a>
               <button type="button" onClick={() => { const url = "https://www.caboverdeconecta.com"; if (navigator.clipboard?.writeText) navigator.clipboard.writeText(url).then(() => window.alert(t("Endereço copiado. Já pode colar no Instagram, YouTube ou onde desejar."))); else window.prompt(t("Copie o endereço do site:"), url); }} style={{ ...shareLinkStyle, cursor: "pointer" }} >{t("Copiar endereço")}</button>
               <button type="button" onClick={() => { const url = "https://www.caboverdeconecta.com"; const text = t("Conheça o CaboVerde Conecta — encontre e divulgue produtos, imóveis, viaturas, profissionais e serviços em Cabo Verde: https://www.caboverdeconecta.com").replace(": https://www.caboverdeconecta.com", ""); if (navigator.share) navigator.share({ title: "CaboVerde Conecta", text, url }).catch(() => {}); else if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text + " " + url).then(() => window.alert(t("Texto e endereço copiados para partilhar."))); else window.prompt(t("Copie para partilhar:"), text + " " + url); }} style={{ ...shareLinkStyle, cursor: "pointer", background: "linear-gradient(120deg,#0D8060,#145A50)", color: "#FFFFFF" }} >{t("Mais opções no telemóvel ↗")}</button>
             </div>
@@ -3074,7 +3067,7 @@ export default function App() {
                 <button type="button" onClick={() => { void navigator.clipboard?.writeText(`https://www.caboverdeconecta.com/anuncio/${encodeURIComponent(selectedListing.id)}`); setFeedback(t("Link do anúncio copiado.")); }} style={{ ...secondaryBtnStyle, padding: ".4rem .65rem", fontSize: ".78rem" }} >{t("Copiar link")}</button>
               </div>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap", paddingTop: ".3rem" }}>
-                {selectedListing.whatsapp && <a href={`https://api.whatsapp.com/send?phone=${selectedListing.whatsapp.replace(/\\D/g,"")}&text=${encodeURIComponent(t("Olá! Tenho interesse no anúncio ")+selectedListing.title+t(" publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!")")}`} target="_blank" rel="noopener noreferrer" style={{ ...whatsappBtnStyle, padding: ".85rem", minWidth: 220 }}>{t("Contactar via WhatsApp")}</a>}
+                {selectedListing.whatsapp && <a href={`https://api.whatsapp.com/send?phone=${selectedListing.whatsapp.replace(/\\D/g,"")}&text=${encodeURIComponent(t("Olá! Tenho interesse no anúncio ")+selectedListing.title+t(" publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!"))}`} target="_blank" rel="noopener noreferrer" style={{ ...whatsappBtnStyle, padding: ".85rem", minWidth: 220 }}>{t("Contactar via WhatsApp")}</a>}
                 {selectedListing.phone && <a href={`tel:${selectedListing.phone.replace(/\\D/g,"")}`} style={{ ...callLinkStyle, padding: ".85rem" }} >{t("Ligar ao anunciante")}</a>}
               </div>
               <p style={{ margin: 0, color: "#94A3B8", fontSize: ".82rem" }} >{t("Contacte diretamente o anunciante e confirme os detalhes antes de qualquer negócio.")}</p>
