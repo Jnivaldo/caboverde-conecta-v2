@@ -175,6 +175,132 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Para questões ou pedidos relacionados com privacidade e dados pessoais, contacte-nos por": "For questions or requests relating to privacy and personal data, contact us at",
     "Esta política é uma informação geral sobre o funcionamento da plataforma e deve ser revista para refletir a entidade jurídica responsável e os requisitos legais aplicáveis em Cabo Verde antes de ser considerada aconselhamento jurídico.": "This policy provides general information about how the platform operates. It should be reviewed to reflect the responsible legal entity and applicable legal requirements in Cabo Verde before being treated as legal advice.",
     "Imóveis":"Real Estate","Viaturas":"Vehicles","Produtos":"Products","Hospedagem":"Accommodation","Profissionais":"Professionals","Empresas":"Businesses","Serviços":"Services","Oportunidades":"Opportunities","Outros":"Other",
+    "Casas": "Houses",
+    "Moradias": "Homes",
+    "Prédios": "Buildings",
+    "Edifícios completos": "Entire buildings",
+    "Apartamentos": "Apartments",
+    "Estúdios e Kitnets": "Studios",
+    "Quartos": "Rooms",
+    "Terrenos para construção": "Building plots",
+    "Terrenos agrícolas": "Agricultural land",
+    "Lojas": "Shops",
+    "Espaços comerciais": "Commercial spaces",
+    "Escritórios": "Offices",
+    "Armazéns e depósitos": "Warehouses and storage",
+    "Garagens e estacionamentos": "Garages and parking",
+    "Arrendamento": "Rentals",
+    "Compra e venda": "For sale",
+    "Carros ligeiros": "Cars",
+    "Motas e scooters": "Motorcycles and scooters",
+    "Ciclomotores": "Mopeds",
+    "Carrinhas e comerciais": "Vans and commercial vehicles",
+    "Pick-ups": "Pick-up trucks",
+    "Jipes e todo-o-terreno": "SUVs and off-road vehicles",
+    "Camiões e pesados": "Trucks and heavy vehicles",
+    "Autocarros e minibus": "Buses and minibuses",
+    "Táxis e transporte coletivo": "Taxis and public transport",
+    "Veículos agrícolas": "Agricultural vehicles",
+    "Barcos e embarcações": "Boats and vessels",
+    "Motores náuticos": "Marine engines",
+    "Peças e acessórios": "Parts and accessories",
+    "Pneus e jantes": "Tyres and rims",
+    "Baterias": "Batteries",
+    "Aluguer de viaturas": "Vehicle rental",
+    "Telemóveis e smartphones": "Mobile phones and smartphones",
+    "Computadores e tablets": "Computers and tablets",
+    "Televisores e áudio": "TVs and audio",
+    "Fotografia e vídeo": "Photography and video",
+    "Eletrodomésticos": "Home appliances",
+    "Móveis e decoração": "Furniture and decor",
+    "Casa e jardim": "Home and garden",
+    "Materiais de construção": "Building materials",
+    "Roupa e calçado": "Clothing and footwear",
+    "Bolsas e acessórios": "Bags and accessories",
+    "Relógios e joalharia": "Watches and jewellery",
+    "Cosmética e beleza": "Cosmetics and beauty",
+    "Bebés e crianças": "Babies and children",
+    "Brinquedos e jogos": "Toys and games",
+    "Livros e material escolar": "Books and school supplies",
+    "Instrumentos musicais": "Musical instruments",
+    "Alimentação e bebidas": "Food and drinks",
+    "Produtos artesanais": "Handmade products",
+    "Hotéis": "Hotels",
+    "Apart-hotéis": "Aparthotels",
+    "Pensões e residenciais": "Guesthouses",
+    "Hostels": "Hostels",
+    "Quartos para hóspedes": "Guest rooms",
+    "Casas de férias": "Holiday homes",
+    "Moradias turísticas": "Tourist villas",
+    "Apartamentos turísticos": "Tourist apartments",
+    "Alojamento rural": "Rural accommodation",
+    "Alojamento de longa duração": "Long-term accommodation",
+    "Eletricistas": "Electricians",
+    "Canalizadores e picheleiros": "Plumbers",
+    "Pedreiros e alvenaria": "Masons and bricklayers",
+    "Pintores": "Painters",
+    "Carpinteiros e marceneiros": "Carpenters and joiners",
+    "Serralheiros e soldadores": "Metalworkers and welders",
+    "Técnicos de frio e ar condicionado": "Refrigeration and AC technicians",
+    "Mecânicos e eletricistas auto": "Mechanics and auto electricians",
+    "Arquitetos": "Architects",
+    "Engenheiros": "Engineers",
+    "Topógrafos": "Surveyors",
+    "Advogados e solicitadores": "Lawyers and legal professionals",
+    "Contabilistas": "Accountants",
+    "Consultores": "Consultants",
+    "Designers e web developers": "Designers and web developers",
+    "Fotógrafos e videógrafos": "Photographers and videographers",
+    "Tradutores": "Translators",
+    "Professores e explicadores": "Teachers and tutors",
+    "Cabeleireiros e barbeiros": "Hairdressers and barbers",
+    "Esteticistas": "Beauticians",
+    "Cozinheiros e catering": "Cooks and catering",
+    "Jardineiros": "Gardeners",
+    "Limpeza doméstica": "House cleaning",
+    "Restaurantes": "Restaurants",
+    "Cafés e bares": "Cafés and bars",
+    "Agências de viagens": "Travel agencies",
+    "Oficinas e centros auto": "Auto repair shops",
+    "Construção civil": "Construction",
+    "Transportes e logística": "Transport and logistics",
+    "Agricultura e pesca": "Agriculture and fishing",
+    "Tecnologia e informática": "Technology and IT",
+    "Marketing e comunicação": "Marketing and communications",
+    "Saúde e bem-estar": "Health and wellness",
+    "Educação e formação": "Education and training",
+    "Limpeza doméstica e empresarial": "Residential and commercial cleaning",
+    "Manutenção e reparações": "Maintenance and repairs",
+    "Construção e remodelação": "Construction and renovation",
+    "Canalização e eletricidade": "Plumbing and electrical work",
+    "Pintura e decoração": "Painting and decorating",
+    "Mudanças e transporte de carga": "Moving and freight transport",
+    "Transporte de passageiros": "Passenger transport",
+    "Táxi e transfer": "Taxi and transfer",
+    "Assistência informática": "IT support",
+    "Reparação de telemóveis e computadores": "Phone and computer repair",
+    "Passeios e excursões": "Trips and excursions",
+    "Visitas guiadas": "Guided tours",
+    "Trilhos e caminhadas": "Trails and hikes",
+    "Atividades marítimas": "Water activities",
+    "Pesca desportiva": "Sport fishing",
+    "Mergulho e snorkeling": "Diving and snorkeling",
+    "Produtos agrícolas": "Agricultural products",
+    "Frutas e legumes": "Fruit and vegetables",
+    "Animais de criação": "Livestock",
+    "Máquinas industriais": "Industrial machinery",
+    "Ferramentas profissionais": "Professional tools",
+    "Geradores e energia": "Generators and power",
+    "Bicicletas": "Bicycles",
+    "Equipamentos de ginásio": "Gym equipment",
+    "Material desportivo": "Sports equipment",
+    "Emprego": "Employment",
+    "Ofertas de trabalho": "Job vacancies",
+    "Procura de emprego": "Job seeking",
+    "Estágios": "Internships",
+    "Formação e bolsas": "Training and scholarships",
+    "Parcerias comerciais": "Business partnerships",
+    "Negócios à venda": "Businesses for sale",
   },
   fr: {
     "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Campagne de lancement : jusqu’à 50 annonces gratuites · Après la campagne : 1 500 CVE",
@@ -346,6 +472,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Para questões ou pedidos relacionados com privacidade e dados pessoais, contacte-nos por": "Pour toute question ou demande concernant la confidentialité et les données personnelles, contactez-nous à",
     "Esta política é uma informação geral sobre o funcionamento da plataforma e deve ser revista para refletir a entidade jurídica responsável e os requisitos legais aplicáveis em Cabo Verde antes de ser considerada aconselhamento jurídico.": "Cette politique fournit des informations générales sur le fonctionnement de la plateforme. Elle doit être révisée afin de refléter l’entité juridique responsable et les exigences légales applicables au Cabo Verde avant d’être considérée comme un avis juridique.",
     "Imóveis":"Immobilier","Viaturas":"Véhicules","Produtos":"Produits","Hospedagem":"Hébergement","Profissionais":"Professionnels","Empresas":"Entreprises","Serviços":"Services","Oportunidades":"Opportunités","Outros":"Autres",
+
   },
   es: {
     "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Campaña de lanzamiento: hasta 50 anuncios gratis · Después de la campaña: 1.500 CVE",
@@ -517,6 +644,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Para questões ou pedidos relacionados com privacidade e dados pessoais, contacte-nos por": "Para preguntas o solicitudes relacionadas con la privacidad y los datos personales, contáctanos en",
     "Esta política é uma informação geral sobre o funcionamento da plataforma e deve ser revista para refletir a entidade jurídica responsável e os requisitos legais aplicáveis em Cabo Verde antes de ser considerada aconselhamento jurídico.": "Esta política ofrece información general sobre el funcionamiento de la plataforma. Debe revisarse para reflejar la entidad jurídica responsable y los requisitos legales aplicables en Cabo Verde antes de considerarse asesoramiento jurídico.",
     "Imóveis":"Inmuebles","Viaturas":"Vehículos","Produtos":"Productos","Hospedagem":"Alojamiento","Profissionais":"Profesionales","Empresas":"Empresas","Serviços":"Servicios","Oportunidades":"Oportunidades","Outros":"Otros",
+
   }
 };
 const shareLinkStyle: React.CSSProperties = { display: "flex", alignItems: "center", justifyContent: "center", minHeight: 46, padding: ".7rem .75rem", border: "1px solid rgba(181,195,216,.24)", borderRadius: 10, color: "#E6EEF8", background: "rgba(255,255,255,.055)", textDecoration: "none", textAlign: "center", fontSize: ".88rem", fontWeight: 750 };
@@ -2000,8 +2128,8 @@ export default function App() {
               >
                 <option value="">{t("Todas as subcategorias")}</option>
                 {(category ? Array.from(new Set([...getCategorySubcategories(category), ...listings.filter((item) => item.category === category).map((item) => item.subcategory).filter(Boolean)])) : []).map((sub) => (
-                  <option key={sub} value={sub}>
-                    {sub}
+                  <option key={t(sub)} value={t(sub)}>
+                    {t(sub)}
                   </option>
                 ))}
               </select>
@@ -2137,7 +2265,7 @@ export default function App() {
                           <span className="premium-image-ribbon">✦ DESTAQUE PREMIUM</span>
                         </div>
                         <div className="premium-showcase-content">
-                          <span className="premium-category">{ad.category}</span>
+                          <span className="premium-category">{t(ad.category)}</span>
                           <h3><a href={`/anuncio/${encodeURIComponent(ad.id)}`} onClick={(event) => { if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); openListingDetails(ad); }} style={{ color: "inherit", textDecoration: "none" }}>{ad.title}</a></h3>
                           {professionalPageSlugs[ad.ownerAccountId] && <a href={"/profissional/" + professionalPageSlugs[ad.ownerAccountId]} style={{ color: "#93C5FD", fontSize: ".78rem", fontWeight: 750, textDecoration: "none" }}>Conhecer empresa / profissional →</a>}
                           <span className="premium-location">⌖ {ad.municipality}{ad.island ? ", " + ad.island : ""}</span>
@@ -2173,11 +2301,11 @@ export default function App() {
                   />
                   <div className="listing-card-content" style={{ padding: "1.1rem", display: "flex", flexDirection: "column", gap: "0.65rem", flex: 1 }}>
                     <div className="listing-card-categories" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                      <span style={{ padding: "0.32rem 0.65rem", borderRadius: 999, background: "rgba(96,165,250,0.14)", border: "1px solid rgba(96,165,250,0.28)", color: "#BFDBFE", fontSize: "0.76rem", fontWeight: 750 }}>{ad.category}</span>
+                      <span style={{ padding: "0.32rem 0.65rem", borderRadius: 999, background: "rgba(96,165,250,0.14)", border: "1px solid rgba(96,165,250,0.28)", color: "#BFDBFE", fontSize: "0.76rem", fontWeight: 750 }}>{t(ad.category)}</span>
                       {ad.isFeatured && <span className="listing-featured-badge"><span aria-hidden="true">✦</span> EM DESTAQUE</span>}
                       {query.trim() && getSearchMatch(query, [ad.title, ad.description, ad.category, ad.subcategory, ad.island, ad.municipality]) === "related" && <span title={getRelatedSearchReason(query)} style={{ padding: ".3rem .58rem", borderRadius: 999, background: "rgba(251,191,36,.12)", border: "1px solid rgba(251,191,36,.38)", color: "#FDE68A", fontSize: ".7rem", fontWeight: 800 }}>Alternativa relacionada</span>}
                       {clockNow - new Date(ad.createdAt).getTime() < 86_400_000 && clockNow >= new Date(ad.createdAt).getTime() && <span style={{ padding: ".28rem .6rem", borderRadius: 999, background: "#FACC15", color: "#172033", fontSize: ".7rem", fontWeight: 900 }} >{t("Novo anúncio")}</span>}
-                      {ad.subcategory && <span style={{ color: "#9FB0C8", fontSize: "0.76rem" }}>{ad.subcategory}</span>}
+                      {ad.subcategory && <span style={{ color: "#9FB0C8", fontSize: "0.76rem" }}>{t(ad.subcategory)}</span>}
                     </div>
                     <h2 className="listing-card-title" style={{ margin: 0, fontSize: "1.16rem", lineHeight: 1.4, color: "#F8FAFC", letterSpacing: "-0.01em" }}><a href={`/anuncio/${encodeURIComponent(ad.id)}`} onClick={(event) => { if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); openListingDetails(ad); }} style={{ color: "inherit", textDecoration: "none" }}>{ad.title}</a></h2>
                     <div className="listing-card-location" style={{ display: "flex", alignItems: "center", gap: 6, color: "#B5C3D8", fontSize: "0.84rem" }}><span aria-hidden="true">📍</span><span>{ad.municipality}{ad.island ? ", " + ad.island : ""}</span></div>
@@ -2311,7 +2439,7 @@ export default function App() {
                   {!useCustomCategory && (
                     <>
                       <select value={pubSubcategory} disabled={useCustomSubcategory} onChange={(e) => setPubSubcategory(e.target.value)} style={{ ...inputStyle, opacity: useCustomSubcategory ? 0.55 : 1 }}>
-                        {getCategorySubcategories(pubCategory).map((sub) => <option key={sub} value={sub}>{sub}</option>)}
+                        {getCategorySubcategories(pubCategory).map((sub) => <option key={t(sub)} value={t(sub)}>{t(sub)}</option>)}
                       </select>
                       <button type="button" onClick={() => { setUseCustomSubcategory((v) => !v); setCustomSubcategory(""); }} style={{ ...inputStyle, cursor: "pointer", color: "#BFDBFE", border: "1px dashed #60A5FA", background: "rgba(37,99,235,0.10)", textAlign: "left", fontWeight: 650 }}>
                         {t(useCustomSubcategory ? "− Usar uma subcategoria da lista" : "+ Não encontrou o produto ou serviço? Adicionar outro")}
@@ -2894,7 +3022,7 @@ export default function App() {
           <section onClick={(e) => e.stopPropagation()} style={{ width: "min(920px,100%)", margin: "2rem auto", background: "#10182A", border: "1px solid rgba(181,195,216,.22)", borderRadius: 20, overflow: "hidden", boxShadow: "0 30px 80px rgba(0,0,0,.5)" }}>
             <div style={{ padding: "1rem 1.2rem", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, borderBottom: "1px solid rgba(181,195,216,.14)" }}><span style={{ color: "#93C5FD", fontWeight: 750, fontSize: ".8rem" }} >{t("DETALHES DO ANÚNCIO")}</span><button type="button" onClick={closeListingDetails} style={secondaryBtnStyle}>Fechar ×</button></div>
             <div style={{ padding: "1.1rem", display: "grid", gap: "1rem" }}>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}><span style={{ ...badgeStyle("#1D4ED8"), fontSize: ".8rem" }}>{selectedListing.category}</span>{selectedListing.subcategory && <span style={{ ...badgeStyle("#334155"), fontSize: ".8rem" }}>{selectedListing.subcategory}</span>}{clockNow - new Date(selectedListing.createdAt).getTime() < 86_400_000 && clockNow >= new Date(selectedListing.createdAt).getTime() && <span style={{ ...badgeStyle("#FACC15"), color: "#172033", fontSize: ".8rem" }}>Novo anúncio</span>}</div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}><span style={{ ...badgeStyle("#1D4ED8"), fontSize: ".8rem" }}>{t(selectedListing.category)}</span>{selectedListing.subcategory && <span style={{ ...badgeStyle("#334155"), fontSize: ".8rem" }}>{t(selectedListing.subcategory)}</span>}{clockNow - new Date(selectedListing.createdAt).getTime() < 86_400_000 && clockNow >= new Date(selectedListing.createdAt).getTime() && <span style={{ ...badgeStyle("#FACC15"), color: "#172033", fontSize: ".8rem" }}>Novo anúncio</span>}</div>
               <h2 style={{ margin: 0, fontSize: "clamp(1.35rem,3vw,2rem)", lineHeight: 1.35, color: "#F8FAFC" }}>{selectedListing.title}</h2>
               <div style={{ color: "#B5C3D8" }}>📍 {selectedListing.municipality}{selectedListing.island ? ", " + selectedListing.island : ""}</div>
               <div style={{ padding: "1rem", borderRadius: 14, background: "linear-gradient(135deg,rgba(56,214,160,.13),rgba(96,165,250,.1))", border: "1px solid rgba(56,214,160,.25)" }}><strong style={{ color: "#5EEAD4", fontSize: "1.5rem" }}>{selectedListing.price || t("Preço sob consulta")}</strong></div>
