@@ -422,13 +422,6 @@ export default function IslandShowcase({
           <p>{currentSlide.story}</p>
           <button type="button" className="island-read-more" onClick={() => setShowMore(true)}>LER MAIS <span aria-hidden="true">↗</span></button>
           <div className="island-fact"><strong>Sabia que?</strong> {currentSlide.fact}</div>
-          <div className="island-controls">
-            <span className="island-counter">História {slideIndex + 1} / {slides.length}</span>
-            {slides.length > 1 && <div className="island-arrows">
-              <button type="button" className="island-arrow" aria-label="História anterior" onClick={() => moveSlide(-1)}>‹</button>
-              <button type="button" className="island-arrow" aria-label="História seguinte" onClick={() => moveSlide(1)}>›</button>
-            </div>}
-          </div>
           <div className="island-footer">
             <button type="button" className="island-listings-cta" onClick={() => showListings(guideIsland)}>Ver anúncios em {guideIsland} →</button>
             <span className="island-count">{islandCounts(guideIsland)} anúncios publicados</span>
