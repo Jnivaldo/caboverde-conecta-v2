@@ -2991,12 +2991,12 @@ export default function App() {
                       {clockNow - new Date(ad.createdAt).getTime() < 86_400_000 && clockNow >= new Date(ad.createdAt).getTime() && <span style={{ padding: ".28rem .6rem", borderRadius: 999, background: "#FACC15", color: "#172033", fontSize: ".7rem", fontWeight: 900 }} >{t("Novo anúncio")}</span>}
                       {ad.subcategory && <span style={{ color: "#9FB0C8", fontSize: "0.76rem" }}>{t(ad.subcategory)}</span>}
                     </div>
-                    <h2 className="listing-card-title" style={{ margin: 0, fontSize: "1.16rem", lineHeight: 1.4, color: "#F8FAFC", letterSpacing: "-0.01em" }}><a href={`/anuncio/${encodeURIComponent(ad.id)}`} onClick={(event) => { if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); openListingDetails(ad); }} style={{ color: "inherit", textDecoration: "none" }}>{ad.title}</a></h2>
+                    <TranslatedListingContent listingId={ad.id} title={ad.title} description={ad.description} language={language} compact onOpen={() => openListingDetails(ad)} />
                     <div className="listing-card-location" style={{ display: "flex", alignItems: "center", gap: 6, color: "#B5C3D8", fontSize: "0.84rem" }}><span aria-hidden="true">📍</span><span>{ad.municipality}{ad.island ? ", " + ad.island : ""}</span></div>
                     <div className="listing-card-price" style={{ padding: "0.7rem 0.85rem", borderRadius: 11, background: "linear-gradient(135deg, rgba(56,214,160,0.12), rgba(96,165,250,0.08))", border: "1px solid rgba(56,214,160,0.2)" }}>
                       <strong style={{ color: "#5EEAD4", fontSize: "1.2rem", lineHeight: 1.3 }}>{ad.price || t("Preço sob consulta")}</strong>
                     </div>
-                    <ListingDescription description={ad.description} language={language} />
+
                     <button type="button" onClick={() => openListingDetails(ad)} style={{ ...secondaryBtnStyle, width: "100%", marginTop: "0.15rem", borderColor: "rgba(96,165,250,0.4)", color: "#BFDBFE" }}>{t("Ver detalhes do anúncio")} <span aria-hidden="true">→</span></button>
                     {professionalPageSlugs[ad.ownerAccountId] && <a href={"/profissional/" + professionalPageSlugs[ad.ownerAccountId]} style={{ color: "#93C5FD", fontSize: ".82rem", fontWeight: 750, textDecoration: "none" }}>{t("Conhecer empresa / profissional →")}</a>}
                     {(mediaByListing[ad.id] || []).some((media) => media.type === "video") && (
