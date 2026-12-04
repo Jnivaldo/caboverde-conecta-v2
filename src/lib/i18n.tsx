@@ -183,7 +183,15 @@ const translations: Record<Exclude<Language, "pt">, Record<string, string>> = {
     "Explore a ilha por temas":"Explore the island by theme",
     "Escolha uma categoria para abrir histórias, sugestões e dicas de visita.":"Choose a category to discover stories, suggestions and visitor tips.",
     "Guia completo de":"Complete guide to",
-    "Categorias do guia de":"Guide categories for"
+    "Categorias do guia de":"Guide categories for",
+    "Não foi possível concluir a autenticação.": "Could not complete authentication.",
+    "Não foi possível iniciar a ligação ao Google.": "Could not start the Google sign-in.",
+    "Não foi possível enviar o link de recuperação. Tente novamente.": "Could not send the recovery link. Please try again.",
+    "Não foi possível atualizar a palavra-passe. Solicite um novo link de recuperação.": "Could not update the password. Request a new recovery link.",
+    "Sessão autenticada": "Signed-in session",
+    "Email": "Email",
+    "Esqueci a palavra-passe": "Forgot password",
+    "A confirmação do email é necessária para ativar uma conta nova. A palavra-passe é gerida pelo serviço seguro de autenticação.": "Email confirmation is required to activate a new account. Your password is managed by our secure authentication service."
   },
   fr: {
     "História e património":"Histoire et patrimoine",
@@ -357,7 +365,15 @@ const translations: Record<Exclude<Language, "pt">, Record<string, string>> = {
     "Explore a ilha por temas":"Explorer l’île par thème",
     "Escolha uma categoria para abrir histórias, sugestões e dicas de visita.":"Choisissez une catégorie pour découvrir des récits, des suggestions et des conseils de visite.",
     "Guia completo de":"Guide complet de",
-    "Categorias do guia de":"Catégories du guide de"
+    "Categorias do guia de":"Catégories du guide de",
+    "Não foi possível concluir a autenticação.": "Impossible de terminer l’authentification.",
+    "Não foi possível iniciar a ligação ao Google.": "Impossible de démarrer la connexion avec Google.",
+    "Não foi possível enviar o link de recuperação. Tente novamente.": "Impossible d’envoyer le lien de récupération. Veuillez réessayer.",
+    "Não foi possível atualizar a palavra-passe. Solicite um novo link de recuperação.": "Impossible de mettre à jour le mot de passe. Demandez un nouveau lien de récupération.",
+    "Sessão autenticada": "Session ouverte",
+    "Email": "E-mail",
+    "Esqueci a palavra-passe": "Mot de passe oublié",
+    "A confirmação do email é necessária para ativar uma conta nova. A palavra-passe é gerida pelo serviço seguro de autenticação.": "La confirmation de l’e-mail est nécessaire pour activer un nouveau compte. Votre mot de passe est géré par notre service d’authentification sécurisé."
   },
   es: {
     "História e património":"Historia y patrimonio",
@@ -531,7 +547,15 @@ const translations: Record<Exclude<Language, "pt">, Record<string, string>> = {
     "Explore a ilha por temas":"Explora la isla por temas",
     "Escolha uma categoria para abrir histórias, sugestões e dicas de visita.":"Elige una categoría para descubrir historias, sugerencias y consejos para la visita.",
     "Guia completo de":"Guía completa de",
-    "Categorias do guia de":"Categorías de la guía de"
+    "Categorias do guia de":"Categorías de la guía de",
+    "Não foi possível concluir a autenticação.": "No se pudo completar la autenticación.",
+    "Não foi possível iniciar a ligação ao Google.": "No se pudo iniciar la conexión con Google.",
+    "Não foi possível enviar o link de recuperação. Tente novamente.": "No se pudo enviar el enlace de recuperación. Inténtalo de nuevo.",
+    "Não foi possível atualizar a palavra-passe. Solicite um novo link de recuperação.": "No se pudo actualizar la contraseña. Solicita un nuevo enlace de recuperación.",
+    "Sessão autenticada": "Sesión iniciada",
+    "Email": "Correo electrónico",
+    "Esqueci a palavra-passe": "Olvidé mi contraseña",
+    "A confirmação do email é necessária para ativar uma conta nova. A palavra-passe é gerida pelo serviço seguro de autenticação.": "Es necesario confirmar el correo electrónico para activar una cuenta nueva. Nuestra plataforma segura gestiona tu contraseña."
   },
 };
 
