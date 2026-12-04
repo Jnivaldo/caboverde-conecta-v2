@@ -1133,3 +1133,31 @@ header nav button.home-nav-button[aria-current="page"] {
   border-color:rgba(181,195,216,.7) !important; color:#FFFFFF !important;
   box-shadow:inset 0 -2px 0 #6EE7B7 !important;
 }
+
+
+/* One consistent premium treatment across every primary navigation button. */
+header nav button.main-nav-button {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 1px solid rgba(181,195,216,.48) !important;
+  color: #F8FAFC !important;
+  box-shadow: 0 0 0 2px rgba(56,214,160,.10), 0 5px 16px rgba(15,23,42,.24) !important;
+  font-weight: 800 !important;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease !important;
+}
+header nav button.main-nav-button:hover {
+  border-color: rgba(110,231,183,.8) !important;
+  box-shadow: 0 0 0 2px rgba(56,214,160,.16), 0 5px 16px rgba(16,185,129,.2) !important;
+  transform: translateY(-1px);
+}
+header nav button.main-nav-button[aria-current="page"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-color: rgba(110,231,183,.88) !important;
+  color: #FFFFFF !important;
+  box-shadow: inset 0 -2px 0 #6EE7B7, 0 0 0 2px rgba(56,214,160,.16), 0 5px 16px rgba(16,185,129,.2) !important;
+}
+header nav button.main-nav-button:focus-visible {
+  outline: 3px solid #FDE68A !important;
+  outline-offset: 3px !important;
+}
