@@ -149,6 +149,8 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Denúncia enviada. Obrigado por ajudar a comunidade.": "Report submitted. Thank you for helping the community.",
     "ESPALHE A CONEXÃO": "SPREAD THE CONNECTION",
     "Partilhar CaboVerde Conecta": "Share CaboVerde Conecta",
+    "Progresso das vagas gratuitas utilizadas": "Progress of free listing slots used",
+    "Categorias do Marketplace": "Marketplace categories",
     "Convide amigos, familiares e empresas a conhecer o ponto de encontro entre quem procura e quem oferece em Cabo Verde.": "Invite friends, family and businesses to discover the place connecting people who seek and offer products and services in Cabo Verde.",
     "Copiar endereço": "Copy website address",
     "Mais opções no telemóvel ↗": "More options on mobile ↗",
@@ -575,6 +577,8 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Denúncia enviada. Obrigado por ajudar a comunidade.": "Signalement envoyé. Merci d’aider la communauté.",
     "ESPALHE A CONEXÃO": "PARTAGEZ LA CONNEXION",
     "Partilhar CaboVerde Conecta": "Partager CaboVerde Conecta",
+    "Progresso das vagas gratuitas utilizadas": "Progression des places gratuites utilisées",
+    "Categorias do Marketplace": "Catégories du marketplace",
     "Convide amigos, familiares e empresas a conhecer o ponto de encontro entre quem procura e quem oferece em Cabo Verde.": "Invitez vos amis, votre famille et les entreprises à découvrir le lieu de rencontre entre ceux qui cherchent et ceux qui proposent au Cabo Verde.",
     "Copiar endereço": "Copier l’adresse du site",
     "Mais opções no telemóvel ↗": "Plus d’options sur mobile ↗",
@@ -982,6 +986,8 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Denúncia enviada. Obrigado por ajudar a comunidade.": "Denuncia enviada. Gracias por ayudar a la comunidad.",
     "ESPALHE A CONEXÃO": "COMPARTE LA CONEXIÓN",
     "Partilhar CaboVerde Conecta": "Compartir CaboVerde Conecta",
+    "Progresso das vagas gratuitas utilizadas": "Progreso de las plazas gratuitas utilizadas",
+    "Categorias do Marketplace": "Categorías del mercado",
     "Convide amigos, familiares e empresas a conhecer o ponto de encontro entre quem procura e quem oferece em Cabo Verde.": "Invita a amigos, familiares y empresas a conocer el punto de encuentro entre quienes buscan y quienes ofrecen en Cabo Verde.",
     "Copiar endereço": "Copiar dirección del sitio",
     "Mais opções no telemóvel ↗": "Más opciones en el móvil ↗",
@@ -2535,8 +2541,8 @@ export default function App() {
             <button
               type="button"
               onClick={() => setShareOpen(true)}
-              aria-label="Partilhar CaboVerde Conecta"
-              title="Partilhar CaboVerde Conecta"
+              aria-label={t("Partilhar CaboVerde Conecta")}
+              title={t("Partilhar CaboVerde Conecta")}
               style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: ".3rem", flex: "0 0 auto", minHeight: 34, padding: ".34rem .52rem", border: "1px solid rgba(181,195,216,.22)", borderRadius: 9, background: "rgba(255,255,255,.035)", color: "#B9C7D9", fontSize: ".74rem", fontWeight: 650, cursor: "pointer", whiteSpace: "nowrap" }}
             >
               <span aria-hidden="true" style={{ fontSize: ".9rem", lineHeight: 1 }}>↗</span>
@@ -2708,7 +2714,7 @@ export default function App() {
                   </div>
                   <div
                     role="progressbar"
-                    aria-label="Progresso das vagas gratuitas utilizadas"
+                    aria-label={t("Progresso das vagas gratuitas utilizadas")}
                     aria-valuemin={0}
                     aria-valuemax={totalFreeSlots}
                     aria-valuenow={Math.min(totalFreeSlots, usedFreeSlots)}
@@ -2837,7 +2843,7 @@ export default function App() {
               </button>
             </div>
 
-            <div className="marketplace-category-rail" aria-label="Categorias do Marketplace">
+            <div className="marketplace-category-rail" aria-label={t("Categorias do Marketplace")}>
               {availableCategories.map((cat) => {
                 const selected = category === cat;
                 return (
