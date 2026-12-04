@@ -2428,9 +2428,9 @@ export default function App() {
               <div id="my-listings" style={{ display: "grid", gap: "0.65rem", scrollMarginTop: "1.25rem", marginBottom: "0.85rem" }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.75rem", flexWrap: "wrap" }}>
                   <div>
-                    <span style={eyebrowStyle("#60A5FA")}}>{t("GESTÃO DO ANUNCIANTE")}</span>
-                    <h2 style={{ margin: "0.2rem 0 0", fontSize: "1.35rem", color: "#F8FAFC" }}{t("Os Meus Anúncios")}</h2>
-                    <p style={{ margin: "0.25rem 0 0", color: "#B5C3D8", fontSize: ".86rem" }}{t("Consulte estados, edite publicações e acompanhe os seus destaques.")}</p>
+                    <span style={eyebrowStyle("#60A5FA")}>{t("GESTÃO DO ANUNCIANTE")}</span>
+                    <h2 style={{ margin: "0.2rem 0 0", fontSize: "1.35rem", color: "#F8FAFC" }}>{t("Os Meus Anúncios")}</h2>
+                    <p style={{ margin: "0.25rem 0 0", color: "#B5C3D8", fontSize: ".86rem" }}>{t("Consulte estados, edite publicações e acompanhe os seus destaques.")}</p>
                   </div>
                   <span style={{ ...badgeStyle("#1D4ED8"), fontSize: ".82rem", padding: ".45rem .7rem" }}>{accountListings.length} anúncio(s)</span>
                 </div>
