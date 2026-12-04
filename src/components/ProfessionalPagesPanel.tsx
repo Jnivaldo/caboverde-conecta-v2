@@ -89,6 +89,33 @@ const UI_TRANSLATIONS: Record<Exclude<SiteLanguage,"pt">, Record<string,string>>
     "Pré-visualização baseada nos dados atuais e na última galeria guardada. Guarde as alterações para atualizar a página pública.": "Preview based on current details and the last saved gallery. Save your changes to update the public page.",
     "Pré-visualização em tempo real. A página pública será criada quando selecionar «Criar página profissional».": "Live preview. Your public page will be created when you select “Create professional page”.",
     "Abrir e partilhar a minha página ↗": "Open and share my page ↗",
+    "Fotografia de ": "Photo of ",
+    "Apresentação profissional.": "Professional introduction.",
+    "Anúncios publicados": "Published listings",
+    "anúncio(s) publicado(s)": "published listing(s)",
+    "A carregar página profissional…": "Loading professional page…",
+    "Partilhar página": "Share page",
+    "Esta página foi suspensa pela administração. Pode consultar os dados, mas não pode alterá-los enquanto estiver suspensa.": "This page has been suspended by the administration. You can view the details, but cannot edit them while it is suspended.",
+    "Ex.: Oficina Santiago Auto": "E.g. Santiago Auto Workshop",
+    "Eletricidade, manutenção, instalações": "Electrical work, maintenance, installations",
+    "Galeria profissional · ": "Professional gallery · ",
+    " fotografias": " photos",
+    "JPG, PNG, WEBP ou AVIF · até 5 MB por fotografia.": "JPG, PNG, WEBP or AVIF · up to 5 MB per photo.",
+    " fotografia(s) selecionada(s), aguardam gravação.": " selected photo(s), waiting to be saved.",
+    "A guardar…": "Saving…",
+    "Guardar alterações": "Save changes",
+    "Criar página profissional": "Create professional page",
+    "Nome da empresa ou profissional": "Business or professional name",
+    "Concelho": "Municipality",
+    "Ilha": "Island",
+    "Assim será apresentada a sua empresa": "This is how your business will appear",
+    "Pré-visualização baseada nos dados atuais e na última galeria guardada. Guarde as alterações para atualizar a página pública.": "Preview based on current details and the last saved gallery. Save your changes to update the public page.",
+    "Pré-visualização em tempo real. A página pública será criada quando selecionar «Criar página profissional».": "Live preview. Your public page will be created when you select “Create professional page”.",
+    "VISTA DO VISITANTE": "VISITOR PREVIEW",
+    "WhatsApp de contacto configurado": "Contact WhatsApp configured",
+    "A sua fotografia principal": "Your main photo",
+    "Adicione fotografias na galeria para valorizar o seu trabalho.": "Add photos to the gallery to showcase your work.",
+    "A sua apresentação aparecerá aqui. Descreva a sua experiência, os serviços que presta e o que distingue o seu trabalho.": "Your introduction will appear here. Describe your experience, the services you provide and what makes your work stand out.",
     "Não foi possível carregar esta página profissional.": "This professional page could not be loaded.",
     "A área profissional ainda não está disponível. Atualize a página ou contacte o suporte.": "The professional area is not available yet. Refresh the page or contact support.",
     "Entre na sua conta para criar a sua página profissional.": "Sign in to create your professional page.",
@@ -179,6 +206,33 @@ const UI_TRANSLATIONS: Record<Exclude<SiteLanguage,"pt">, Record<string,string>>
     "Pré-visualização baseada nos dados atuais e na última galeria guardada. Guarde as alterações para atualizar a página pública.": "Aperçu basé sur les données actuelles et la dernière galerie enregistrée. Enregistrez les modifications pour mettre à jour la page publique.",
     "Pré-visualização em tempo real. A página pública será criada quando selecionar «Criar página profissional».": "Aperçu en temps réel. Votre page publique sera créée lorsque vous sélectionnerez « Créer une page professionnelle ».",
     "Abrir e partilhar a minha página ↗": "Ouvrir et partager ma page ↗",
+    "Fotografia de ": "Photo de ",
+    "Apresentação profissional.": "Présentation professionnelle.",
+    "Anúncios publicados": "Annonces publiées",
+    "anúncio(s) publicado(s)": "annonce(s) publiée(s)",
+    "A carregar página profissional…": "Chargement de la page professionnelle…",
+    "Partilhar página": "Partager la page",
+    "Esta página foi suspensa pela administração. Pode consultar os dados, mas não pode alterá-los enquanto estiver suspensa.": "Cette page a été suspendue par l’administration. Vous pouvez consulter les informations, mais pas les modifier pendant la suspension.",
+    "Ex.: Oficina Santiago Auto": "Ex. : Garage Santiago Auto",
+    "Eletricidade, manutenção, instalações": "Électricité, maintenance, installations",
+    "Galeria profissional · ": "Galerie professionnelle · ",
+    " fotografias": " photos",
+    "JPG, PNG, WEBP ou AVIF · até 5 MB por fotografia.": "JPG, PNG, WEBP ou AVIF · jusqu’à 5 Mo par photo.",
+    " fotografia(s) selecionada(s), aguardam gravação.": " photo(s) sélectionnée(s), en attente d’enregistrement.",
+    "A guardar…": "Enregistrement…",
+    "Guardar alterações": "Enregistrer les modifications",
+    "Criar página profissional": "Créer une page professionnelle",
+    "Nome da empresa ou profissional": "Nom de l’entreprise ou du professionnel",
+    "Concelho": "Municipalité",
+    "Ilha": "Île",
+    "Assim será apresentada a sua empresa": "Voici comment votre entreprise sera présentée",
+    "Pré-visualização baseada nos dados atuais e na última galeria guardada. Guarde as alterações para atualizar a página pública.": "Aperçu basé sur les données actuelles et la dernière galerie enregistrée. Enregistrez les modifications pour mettre à jour la page publique.",
+    "Pré-visualização em tempo real. A página pública será criada quando selecionar «Criar página profissional».": "Aperçu en temps réel. Votre page publique sera créée lorsque vous sélectionnerez « Créer une page professionnelle ».",
+    "VISTA DO VISITANTE": "APERÇU VISITEUR",
+    "WhatsApp de contacto configurado": "WhatsApp de contact configuré",
+    "A sua fotografia principal": "Votre photo principale",
+    "Adicione fotografias na galeria para valorizar o seu trabalho.": "Ajoutez des photos à la galerie pour valoriser votre travail.",
+    "A sua apresentação aparecerá aqui. Descreva a sua experiência, os serviços que presta e o que distingue o seu trabalho.": "Votre présentation apparaîtra ici. Décrivez votre expérience, les services proposés et ce qui distingue votre travail.",
     "Não foi possível carregar esta página profissional.": "Impossible de charger cette page professionnelle.",
     "A área profissional ainda não está disponível. Atualize a página ou contacte o suporte.": "L’espace professionnel n’est pas encore disponible. Actualisez la page ou contactez le support.",
     "Entre na sua conta para criar a sua página profissional.": "Connectez-vous pour créer votre page professionnelle.",
@@ -269,6 +323,33 @@ const UI_TRANSLATIONS: Record<Exclude<SiteLanguage,"pt">, Record<string,string>>
     "Pré-visualização baseada nos dados atuais e na última galeria guardada. Guarde as alterações para atualizar a página pública.": "Vista previa basada en los datos actuales y la última galería guardada. Guarde los cambios para actualizar la página pública.",
     "Pré-visualização em tempo real. A página pública será criada quando selecionar «Criar página profissional».": "Vista previa en tiempo real. La página pública se creará cuando seleccione «Crear página profesional».",
     "Abrir e partilhar a minha página ↗": "Abrir y compartir mi página ↗",
+    "Fotografia de ": "Foto de ",
+    "Apresentação profissional.": "Presentación profesional.",
+    "Anúncios publicados": "Anuncios publicados",
+    "anúncio(s) publicado(s)": "anuncio(s) publicado(s)",
+    "A carregar página profissional…": "Cargando página profesional…",
+    "Partilhar página": "Compartir página",
+    "Esta página foi suspensa pela administração. Pode consultar os dados, mas não pode alterá-los enquanto estiver suspensa.": "Esta página ha sido suspendida por la administración. Puede consultar los datos, pero no modificarlos mientras esté suspendida.",
+    "Ex.: Oficina Santiago Auto": "Ej.: Taller Santiago Auto",
+    "Eletricidade, manutenção, instalações": "Electricidad, mantenimiento, instalaciones",
+    "Galeria profissional · ": "Galería profesional · ",
+    " fotografias": " fotos",
+    "JPG, PNG, WEBP ou AVIF · até 5 MB por fotografia.": "JPG, PNG, WEBP o AVIF · hasta 5 MB por foto.",
+    " fotografia(s) selecionada(s), aguardam gravação.": " foto(s) seleccionada(s), pendientes de guardar.",
+    "A guardar…": "Guardando…",
+    "Guardar alterações": "Guardar cambios",
+    "Criar página profissional": "Crear página profesional",
+    "Nome da empresa ou profissional": "Nombre de la empresa o profesional",
+    "Concelho": "Municipio",
+    "Ilha": "Isla",
+    "Assim será apresentada a sua empresa": "Así se mostrará su empresa",
+    "Pré-visualização baseada nos dados atuais e na última galeria guardada. Guarde as alterações para atualizar a página pública.": "Vista previa basada en los datos actuales y en la última galería guardada. Guarde los cambios para actualizar la página pública.",
+    "Pré-visualização em tempo real. A página pública será criada quando selecionar «Criar página profissional».": "Vista previa en tiempo real. Su página pública se creará cuando seleccione «Crear página profesional».",
+    "VISTA DO VISITANTE": "VISTA DEL VISITANTE",
+    "WhatsApp de contacto configurado": "WhatsApp de contacto configurado",
+    "A sua fotografia principal": "Su foto principal",
+    "Adicione fotografias na galeria para valorizar o seu trabalho.": "Añada fotos a la galería para destacar su trabajo.",
+    "A sua apresentação aparecerá aqui. Descreva a sua experiência, os serviços que presta e o que distingue o seu trabalho.": "Su presentación aparecerá aquí. Describa su experiencia, los servicios que ofrece y lo que distingue su trabajo.",
     "Não foi possível carregar esta página profissional.": "No se pudo cargar esta página profesional.",
     "A área profissional ainda não está disponível. Atualize a página ou contacte o suporte.": "El área profesional aún no está disponible. Actualice la página o contacte con soporte.",
     "Entre na sua conta para criar a sua página profissional.": "Inicie sesión para crear su página profesional.",
@@ -578,18 +659,18 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
   }
 
   if (publicMode) {
-    if (loading) return <div style={{ ...panelStyle, margin: "2rem auto", maxWidth: 900 }}>A carregar página profissional…</div>;
+    if (loading) return <div style={{ ...panelStyle, margin: "2rem auto", maxWidth: 900 }}>{tr("A carregar página profissional…")}</div>;
     if (!publicPage) return <main style={{ ...panelStyle, margin: "2rem auto", maxWidth: 900 }}><h1>Página profissional indisponível</h1><p style={{ color: "#B5C3D8" }}>{tr("O endereço pode estar incorreto ou a página foi retirada da plataforma.")}</p><a href="/" style={{ color: "#93C5FD" }}>{tr("Voltar ao CaboVerde Conecta")}</a></main>;
     return <main style={{ maxWidth: 1100, margin: "2rem auto", padding: "0 1rem 3rem", color: "#F8FAFC", fontFamily: "'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
         <a href="/" style={{ color: "#93C5FD", textDecoration: "none", fontWeight: 700 }}>← CaboVerde Conecta</a>
-        <button type="button" onClick={() => void shareProfessionalPage()} style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#172554", color: "#E2E8F0", border: "1px solid #334155", borderRadius: 10, padding: ".65rem .9rem", fontWeight: 750, cursor: "pointer", fontFamily: "inherit" }}>↗ Partilhar página</button>
+        <button type="button" onClick={() => void shareProfessionalPage()} style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#172554", color: "#E2E8F0", border: "1px solid #334155", borderRadius: 10, padding: ".65rem .9rem", fontWeight: 750, cursor: "pointer", fontFamily: "inherit" }}>↗ {tr("Partilhar página")}</button>
       </div>
       {shareMessage && <p role="status" style={{ color: "#5EEAD4", fontSize: ".84rem", margin: ".5rem 0 0" }}>{shareMessage}</p>}
       <section style={{ ...panelStyle, marginTop: "1rem", overflow: "hidden", padding: 0 }}>
         {publicPage.gallery_urls.length > 0 && <div style={{ position: "relative", background: "#0B1220" }}>
           <button type="button" onClick={() => setLightboxOpen(true)} aria-label={tr("Ampliar fotografia")} style={{ display: "block", width: "100%", padding: 0, border: 0, background: "transparent", cursor: "zoom-in" }}>
-            <img src={publicPage.gallery_urls[activePhotoIndex]} alt={"Fotografia " + (activePhotoIndex + 1) + " de " + publicPage.business_name} style={{ width: "100%", height: "clamp(210px, 34vw, 360px)", objectFit: "cover", display: "block", transition: "opacity .35s ease" }} />
+            <img src={publicPage.gallery_urls[activePhotoIndex]} alt={tr("Fotografia de ") + publicPage.business_name + " · " + (activePhotoIndex + 1)} style={{ width: "100%", height: "clamp(210px, 34vw, 360px)", objectFit: "cover", display: "block", transition: "opacity .35s ease" }} />
           </button>
           {publicPage.gallery_urls.length > 1 && <>
             <button type="button" aria-label={tr("Fotografia anterior")} onClick={() => setActivePhotoIndex((activePhotoIndex - 1 + publicPage.gallery_urls.length) % publicPage.gallery_urls.length)} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", border: "1px solid rgba(255,255,255,.55)", borderRadius: 999, width: 42, height: 42, background: "rgba(15,23,42,.72)", color: "white", fontSize: 24, cursor: "pointer" }}>‹</button>
@@ -609,7 +690,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
         <div style={{ padding: "clamp(1rem,3vw,2rem)" }}>
           <span style={{ color: "#38D6A0", fontWeight: 800, fontSize: ".74rem", letterSpacing: ".12em" }}>{tr("PERFIL PROFISSIONAL")}</span>
           <h1 style={{ fontSize: "clamp(1.8rem,4vw,2.55rem)", lineHeight: 1.12, letterSpacing: "-.035em", margin: ".35rem 0" }}>{publicPage.business_name}</h1>
-          <p style={{ color: "#B5C3D8", lineHeight: 1.7, whiteSpace: "pre-wrap" }}>{publicPage.description || "Apresentação profissional."}</p>
+          <p style={{ color: "#B5C3D8", lineHeight: 1.7, whiteSpace: "pre-wrap" }}>{publicPage.description || tr("Apresentação profissional.")}</p>
           <p style={{ color: "#93C5FD", marginBottom: 14 }}>📍 {publicPage.municipality}{publicPage.island ? ", " + publicPage.island : ""}</p>
           {publicPage.whatsapp && <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, flexWrap: "wrap", padding: 14, margin: "1rem 0", border: "1px solid rgba(34,197,94,.28)", borderRadius: 14, background: "rgba(22,163,74,.08)" }}><div><strong style={{ display: "block" }}>{tr("Fale diretamente com a empresa")}</strong><span style={{ color: "#B5C3D8", fontSize: ".86rem" }}>{tr("Peça informações sobre serviços e disponibilidade.")}</span></div><a href={"https://wa.me/" + publicPage.whatsapp + "?text=" + encodeURIComponent("Olá! Encontrei a sua página profissional no CaboVerde Conecta.")} target="_blank" rel="noreferrer" style={{ display: "inline-flex", background: "#16A34A", color: "white", borderRadius: 10, padding: ".8rem 1rem", textDecoration: "none", fontWeight: 800, whiteSpace: "nowrap" }}>{tr("Contactar pelo WhatsApp ↗")}</a></div>}
           {publicPage.services.length > 0 && <div style={{ margin: "1.25rem 0 .25rem" }}><h2 style={{ fontSize: "1.15rem", margin: "0 0 .75rem" }}>{tr("Serviços oferecidos")}</h2><div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{publicPage.services.map((service) => <span key={service} style={{ border: "1px solid rgba(96,165,250,.3)", borderRadius: 99, padding: ".45rem .75rem", color: "#BFDBFE", fontSize: ".86rem", background: "rgba(37,99,235,.08)" }}>{service}</span>)}</div></div>}
@@ -619,7 +700,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
       <section style={{ marginTop: "1.75rem" }}>
         <div style={{ display: "flex", alignItems: "end", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 14 }}>
           <div><span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".12em" }}>{tr("MONTRA DA EMPRESA")}</span><h2 style={{ margin: ".25rem 0 0", fontSize: "clamp(1.35rem,3vw,1.8rem)" }}>{tr("Anúncios e oportunidades")}</h2></div>
-          <span style={{ color: "#94A3B8", fontSize: ".86rem" }}>{ads.length} anúncio(s) publicado(s)</span>
+          <span style={{ color: "#94A3B8", fontSize: ".86rem" }}>{ads.length} {tr("anúncio(s) publicado(s)")}</span>
         </div>
         {ads.length === 0 ? <div style={{ ...panelStyle, textAlign: "center", padding: 24 }}><p style={{ color: "#B5C3D8", margin: 0 }}>{tr("Esta empresa ainda não tem anúncios publicados.")}</p></div> : (() => {
           const mainAd = ads.find(ad => ad.id === publicPage.featured_listing_id) || ads[0];
@@ -651,7 +732,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
       <span style={{ color: "#38D6A0", fontSize: ".75rem", fontWeight: 850, letterSpacing: ".13em" }}>{tr("PRESENÇA DIGITAL")}</span>
       <h1 style={{ margin: ".35rem 0", fontSize: "clamp(1.5rem,3vw,2rem)" }}>{tr("A sua página profissional")}</h1>
       <p style={{ color: "#B5C3D8", lineHeight: 1.6, marginTop: 0 }}>{tr("Apresente a sua empresa ou atividade, mostre os seus trabalhos e reúna os seus anúncios num endereço fácil de partilhar.")}</p>
-      {ownPage?.status === "suspended" && <div role="alert" style={{ padding: 12, border: "1px solid #F59E0B", borderRadius: 10, color: "#FDE68A" }}>Esta página foi suspensa pela administração. Pode consultar os dados, mas não pode alterá-los enquanto estiver suspensa.</div>}
+      {ownPage?.status === "suspended" && <div role="alert" style={{ padding: 12, border: "1px solid #F59E0B", borderRadius: 10, color: "#FDE68A" }}>{tr("Esta página foi suspensa pela administração. Pode consultar os dados, mas não pode alterá-los enquanto estiver suspensa.")}</div>}
       {message && <p role="status" style={{ color: message.includes("sucesso") || message.includes("guardada") ? "#86EFAC" : "#FDE68A" }}>{message}</p>}
       <form onSubmit={saveProfile} style={{ display: "grid", gap: 12, marginTop: 14 }}>
         <label style={{ display: "grid", gap: 6, color: "#D7E6F4", fontSize: ".86rem", fontWeight: 700 }}>{tr("Nome da empresa ou profissional")}<input required maxLength={120} value={businessName} onChange={e => updateBusinessName(e.target.value)} style={fieldStyle} placeholder={tr("Ex.: Oficina Santiago Auto")} /></label>
@@ -670,13 +751,13 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
           <small style={{ color: "#94A3B8" }}>Só aparecem anúncios publicados na sua própria conta. Os restantes continuam visíveis na página.</small>
         </label>
         <div style={{ display: "grid", gap: 8, border: "1px solid rgba(148,163,184,.22)", borderRadius: 12, padding: 12 }}>
-          <strong>Galeria profissional · {ownPage?.gallery_urls.length || 0}/12 fotografias</strong>
-          <p style={{ color: "#94A3B8", fontSize: ".82rem", margin: 0 }}>JPG, PNG, WEBP ou AVIF · até 5 MB por fotografia.</p>
+          <strong>{tr("Galeria profissional · ")}{ownPage?.gallery_urls.length || 0}/12{tr(" fotografias")}</strong>
+          <p style={{ color: "#94A3B8", fontSize: ".82rem", margin: 0 }}>{tr("JPG, PNG, WEBP ou AVIF · até 5 MB por fotografia.")}</p>
           <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple disabled={busy || ownPage?.status === "suspended" || (ownPage?.gallery_urls.length || 0) >= 12} onChange={e => { const chosen = Array.from(e.target.files || []); e.target.value = ""; if (chosen.some(file => !["image/jpeg","image/png","image/webp","image/avif"].includes(file.type) || file.size > 5*1024*1024)) { setMessage(tr("Use apenas imagens JPG, PNG, WEBP ou AVIF até 5 MB cada.")); return; } if (chosen.length + (ownPage?.gallery_urls.length || 0) > 12) { setMessage(tr("A galeria permite no máximo 12 fotografias.")); return; } setFiles(chosen); }} style={{ color: "#D7E6F4" }} />
-          {files.length > 0 && <span style={{ color: "#93C5FD", fontSize: ".82rem" }}>{files.length} fotografia(s) selecionada(s), aguardam gravação.</span>}
+          {files.length > 0 && <span style={{ color: "#93C5FD", fontSize: ".82rem" }}>{files.length}{tr(" fotografia(s) selecionada(s), aguardam gravação.")}</span>}
           {(ownPage?.gallery_urls || []).length > 0 && <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(115px,1fr))", gap: 8 }}>{ownPage!.gallery_urls.map((url,index) => <div key={url} style={{ position: "relative" }}><img src={url} alt={"Fotografia profissional " + (index+1)} style={{ width: "100%", aspectRatio: "1", objectFit: "cover", borderRadius: 9 }} /><button type="button" disabled={busy || ownPage?.status === "suspended"} onClick={() => void removePhoto(url)} style={{ fontFamily: "inherit", width: "100%", marginTop: 4, background: "#7F1D1D", color: "white", border: 0, borderRadius: 7, padding: ".4rem", cursor: "pointer" }}>{tr("Remover")}</button></div>)}</div>}
         </div>
-        <button type="submit" disabled={busy || ownPage?.status === "suspended"} style={{ fontFamily: "inherit", background: busy ? "#334155" : "#2563EB", color: "white", border: 0, borderRadius: 10, padding: ".9rem 1rem", fontWeight: 850, cursor: busy ? "wait" : "pointer" }}>{busy ? "A guardar…" : ownPage ? "Guardar alterações" : "Criar página profissional"}</button>
+        <button type="submit" disabled={busy || ownPage?.status === "suspended"} style={{ fontFamily: "inherit", background: busy ? "#334155" : "#2563EB", color: "white", border: 0, borderRadius: 10, padding: ".9rem 1rem", fontWeight: 850, cursor: busy ? "wait" : "pointer" }}>{busy ? tr("A guardar…") : ownPage ? tr("Guardar alterações") : tr("Criar página profissional")}</button>
       </form>
 
       <section aria-label={tr("Pré-visualização da página profissional")} style={{ marginTop: 22, border: "1px solid rgba(56,214,160,.42)", borderRadius: 16, overflow: "hidden", background: "#0B1424" }}>
@@ -687,19 +768,19 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,260px),1fr))", gap: 0 }}>
           <div style={{ minHeight: 190, background: "#111D31", display: "grid", placeItems: "center", overflow: "hidden" }}>
-            {ownPage?.gallery_urls?.[0] ? <img src={ownPage.gallery_urls[0]} alt="Fotografia principal da página profissional" style={{ width: "100%", height: "100%", minHeight: 190, maxHeight: 300, objectFit: "cover" }} /> : <div style={{ padding: 24, textAlign: "center", color: "#94A3B8" }}><div style={{ fontSize: "2.2rem", marginBottom: 8 }}>▧</div><strong style={{ color: "#D7E6F4", display: "block" }}>{tr("A sua fotografia principal")}</strong><span style={{ fontSize: ".82rem" }}>{tr("Adicione fotografias na galeria para valorizar o seu trabalho.")}</span></div>}
+            {ownPage?.gallery_urls?.[0] ? <img src={ownPage.gallery_urls[0]} alt={tr("A sua fotografia principal")} style={{ width: "100%", height: "100%", minHeight: 190, maxHeight: 300, objectFit: "cover" }} /> : <div style={{ padding: 24, textAlign: "center", color: "#94A3B8" }}><div style={{ fontSize: "2.2rem", marginBottom: 8 }}>▧</div><strong style={{ color: "#D7E6F4", display: "block" }}>{tr("A sua fotografia principal")}</strong><span style={{ fontSize: ".82rem" }}>{tr("Adicione fotografias na galeria para valorizar o seu trabalho.")}</span></div>}
           </div>
           <div style={{ padding: "1.1rem", minWidth: 0 }}>
             <span style={{ color: "#5EEAD4", fontSize: ".7rem", fontWeight: 850, letterSpacing: ".12em" }}>{tr("PERFIL PROFISSIONAL")}</span>
-            <h3 style={{ margin: ".35rem 0", fontSize: "1.35rem", overflowWrap: "anywhere" }}>{businessName.trim() || "Nome da empresa ou profissional"}</h3>
-            <p style={{ color: "#93C5FD", fontSize: ".82rem", margin: "0 0 .75rem" }}>📍 {municipality || "Concelho"}{island ? ", " + island : ""}</p>
-            <p style={{ color: description.trim() ? "#D7E6F4" : "#94A3B8", lineHeight: 1.65, whiteSpace: "pre-wrap", overflowWrap: "anywhere", margin: 0 }}>{description.trim() || "A sua apresentação aparecerá aqui. Descreva a sua experiência, os serviços que presta e o que distingue o seu trabalho."}</p>
+            <h3 style={{ margin: ".35rem 0", fontSize: "1.35rem", overflowWrap: "anywhere" }}>{businessName.trim() || tr("Nome da empresa ou profissional")}</h3>
+            <p style={{ color: "#93C5FD", fontSize: ".82rem", margin: "0 0 .75rem" }}>📍 {municipality || tr("Concelho")}{island ? ", " + island : ""}</p>
+            <p style={{ color: description.trim() ? "#D7E6F4" : "#94A3B8", lineHeight: 1.65, whiteSpace: "pre-wrap", overflowWrap: "anywhere", margin: 0 }}>{description.trim() || tr("A sua apresentação aparecerá aqui. Descreva a sua experiência, os serviços que presta e o que distingue o seu trabalho.")}</p>
             {servicesText.split(",").map(item => item.trim()).filter(Boolean).length > 0 && <div style={{ display: "flex", flexWrap: "wrap", gap: 7, marginTop: 14 }}>{servicesText.split(",").map(item => item.trim()).filter(Boolean).slice(0,15).map(service => <span key={service} style={{ border: "1px solid rgba(96,165,250,.32)", background: "rgba(37,99,235,.10)", color: "#BFDBFE", padding: ".35rem .6rem", borderRadius: 99, fontSize: ".78rem" }}>{service}</span>)}</div>}
             {whatsapp.trim() && <div style={{ marginTop: 14, color: "#86EFAC", fontSize: ".82rem", fontWeight: 750 }}>{tr("WhatsApp de contacto configurado")}</div>}
           </div>
         </div>
         <div style={{ padding: ".75rem 1rem", borderTop: "1px solid rgba(148,163,184,.16)", color: "#94A3B8", fontSize: ".78rem" }}>
-          {ownPage ? "Pré-visualização baseada nos dados atuais e na última galeria guardada. Guarde as alterações para atualizar a página pública." : "Pré-visualização em tempo real. A página pública será criada quando selecionar «Criar página profissional»."}
+          {ownPage ? tr("Pré-visualização baseada nos dados atuais e na última galeria guardada. Guarde as alterações para atualizar a página pública.") : tr("Pré-visualização em tempo real. A página pública será criada quando selecionar «Criar página profissional».")}
         </div>
       </section>
       {ownPage && ownPage.status === "active" && <a href={pageUrl} target="_blank" rel="noreferrer" style={{ display: "inline-block", marginTop: 14, color: "#93C5FD", fontWeight: 750 }}>{tr("Abrir e partilhar a minha página ↗")}</a>}
