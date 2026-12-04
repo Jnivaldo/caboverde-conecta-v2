@@ -1983,6 +1983,7 @@ export default function App() {
 
             <React.Suspense fallback={<div style={{ minHeight: 180 }} />}>
               <IslandShowcase
+                language={language}
                 locations={LOCATIONS}
                 listings={listings}
                 activeIsland={island}
