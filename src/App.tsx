@@ -346,6 +346,14 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Destaque ativo até ": "Featured until ",
     " · aguarda pagamento e confirmação": " · awaiting payment confirmation",
     "Fechar galeria": "Close gallery",
+    "Apresentação CaboVerde Conecta": "CaboVerde Conecta introduction",
+    "Progresso da campanha de lançamento": "Launch campaign progress",
+    "Anúncios em Destaque": "Featured listings",
+    "Carrossel de anúncios Premium": "Premium listings carousel",
+    "Apresentação CaboVerde Conecta": "Présentation de CaboVerde Conecta",
+    "Progresso da campanha de lançamento": "Progression de la campagne de lancement",
+    "Anúncios em Destaque": "Annonces à la une",
+    "Carrossel de anúncios Premium": "Carrousel des annonces Premium",
   },
   fr: {
     "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Campagne de lancement : jusqu’à 50 annonces gratuites · Après la campagne : 1 500 CVE",
@@ -1266,6 +1274,10 @@ export default function App() {
     "Copie para partilhar:": "Copia para compartir:",
     "Olá! Tenho interesse no anúncio ": "¡Hola! Me interesa el anuncio ",
     " publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!": " publicado en CaboVerde Conecta. Me gustaría recibir más información. ¡Gracias!",
+    "Apresentação CaboVerde Conecta": "Presentación de CaboVerde Conecta",
+    "Progresso da campanha de lançamento": "Progreso de la campaña de lanzamiento",
+    "Anúncios em Destaque": "Anuncios destacados",
+    "Carrossel de anúncios Premium": "Carrusel de anuncios Premium",
     },
   ]);
 
@@ -2011,7 +2023,7 @@ export default function App() {
         {tab === "home" && (
           <>
             <section
-              aria-label="Apresentação CaboVerde Conecta"
+              aria-label={t("Apresentação CaboVerde Conecta")}
               style={{
                 textAlign: "center",
                 maxWidth: 1040,
@@ -2095,7 +2107,7 @@ export default function App() {
             </React.Suspense>
 
             <section
-              aria-label="Progresso da campanha de lançamento"
+              aria-label={t("Progresso da campanha de lançamento")}
               style={{
                 margin: "0 auto 1.5rem",
                 padding: "clamp(1.05rem, 3vw, 1.55rem)",
@@ -2312,7 +2324,7 @@ export default function App() {
             ) : (
               <>
               {publicListings.some((ad) => ad.isFeatured) && (
-                <section className="premium-showcase" aria-label="Anúncios em Destaque">
+                <section className="premium-showcase" aria-label={t("Anúncios em Destaque")}>
                   <div className="premium-showcase-top">
                     <div>
                       <span className="premium-kicker"><span aria-hidden="true">✦</span> {t("SELEÇÃO EXCLUSIVA")}</span>
@@ -2325,7 +2337,7 @@ export default function App() {
                     const premiumListings = publicListings.filter((ad) => ad.isFeatured);
                     const carouselListings = premiumListings.length > 1 ? [...premiumListings, ...premiumListings] : premiumListings;
                     return (
-                      <div className="premium-carousel" aria-label="Carrossel de anúncios Premium">
+                      <div className="premium-carousel" aria-label={t("Carrossel de anúncios Premium")}>
                         <div className={premiumListings.length > 1 ? "premium-showcase-track is-moving" : "premium-showcase-track"}>
                           {carouselListings.map((ad, index) => (
                       <article key={ad.id + "-" + index} className="premium-showcase-card" aria-hidden={index >= premiumListings.length}>
