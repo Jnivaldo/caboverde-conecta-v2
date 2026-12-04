@@ -1208,7 +1208,7 @@ export default function App() {
                 <span>CABO</span><span style={{ color: "#38D6A0" }}>VERDE</span> <span style={{ color: "#FFD43B" }}>CONECTA</span>
               </strong>
               <div className="site-brand-campaign" style={{ fontSize: "0.82rem", color: "#38D6A0", fontWeight: 600 }}>
-                Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE
+                {t("Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE")}
               </div>
             </div>
           </div>
@@ -1336,7 +1336,7 @@ export default function App() {
               />
               {authLoading ? t("A verificar sessão...") : authUser ? t("Sessão iniciada") : t("Não autenticado")}
             </div>
-            <React.Suspense fallback={<span role="status" style={{ color: "#AFC0D6", fontSize: ".78rem" }}>A carregar notificações…</span>}><NotificationCenter userId={authUser?.id ?? null} onNavigate={(nextTab) => setTab(nextTab)} /></React.Suspense>
+            <React.Suspense fallback={<span role="status" style={{ color: "#AFC0D6", fontSize: ".78rem" }}>{t("A carregar notificações…")}</span>}><NotificationCenter userId={authUser?.id ?? null} onNavigate={(nextTab) => setTab(nextTab)} /></React.Suspense>
             </div>
           </div>
         </div>
