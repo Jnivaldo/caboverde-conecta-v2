@@ -1,6 +1,59 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./responsive.css";import type { User } from "@supabase/supabase-js";
 import { supabase } from "./lib/supabase";
+type SiteLanguage = "pt" | "en" | "fr" | "es";
+const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
+  pt: {},
+  en: {
+    "{t("Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE")}":"Launch campaign: up to 50 free listings · After campaign: CVE 1,500",
+    "Minha Conta":"My Account","Os Meus Anúncios":"My Listings","Página Profissional":"Professional Page","Início":"Home","Publicar Anúncio":"Post a Listing","Procuro & Ofereço":"Requests & Offers","Encomendas & Rotas":"Deliveries & Routes","Administração":"Administration",
+    "Ver opções anteriores":"See previous options","Ver mais opções":"See more options","Navegação principal":"Main navigation","Partilhar":"Share",
+    "A verificar sessão...":"Checking session...","Sessão iniciada":"Signed in","Não autenticado":"Not signed in","A carregar notificações…":"Loading notifications…",
+    "{t("O mercado digital de Cabo Verde")}":"Cabo Verde's digital marketplace","{t("A plataforma de anúncios de Cabo Verde")}":"Cabo Verde's marketplace for listings",
+    "{t("Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.")}":"Properties, vehicles, products, services and opportunities — all in one place.",
+    "Campanha de lançamento":"Launch campaign","50 anúncios gratuitos":"50 free listings","vagas gratuitas restantes":"free spots remaining",
+    "Garanta uma das vagas de lançamento para publicar o seu anúncio gratuitamente.":"Claim one of the launch spots and publish your listing for free.",
+    "Vagas já utilizadas":"Spots already used","0 vagas":"0 spots","50 vagas":"50 spots","% preenchido":"% filled",
+    "anúncio(s) publicado(s) neste momento":"listing(s) currently published","Após a campanha:":"After the campaign:","por anúncio":"per listing",
+    "Todas as categorias":"All categories","Todas as subcategorias":"All subcategories","Todas as ilhas":"All islands","Todos os concelhos":"All municipalities",
+    "Categoria":"Category","Subcategoria":"Subcategory","Ilha":"Island","Concelho":"Municipality","Preço mínimo":"Minimum price","Preço máximo":"Maximum price","Ordenar anúncios":"Sort listings",
+    "Minha Conta":"My Account","Entre na sua conta para consultar os anúncios associados ao seu perfil em qualquer dispositivo.":"Sign in to view listings associated with your profile on any device.",
+    "A verificar sessão segura...":"Checking secure session...","Os Meus Anúncios":"My Listings","Consulte estados, edite publicações e acompanhe os seus destaques.":"Check statuses, edit listings and follow your featured promotions."
+  },
+  fr: {
+    "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Campagne de lancement : jusqu’à 50 annonces gratuites · Après la campagne : 1 500 CVE",
+    "Minha Conta":"Mon compte","Os Meus Anúncios":"Mes annonces","Página Profissional":"Page professionnelle","Início":"Accueil","Publicar Anúncio":"Publier une annonce","Procuro & Ofereço":"Demandes et offres","Encomendas & Rotas":"Livraisons et itinéraires","Administração":"Administration",
+    "Ver opções anteriores":"Voir les options précédentes","Ver mais opções":"Voir plus d’options","Navegação principal":"Navigation principale","Partilhar":"Partager",
+    "A verificar sessão...":"Vérification de la session...","Sessão iniciada":"Session ouverte","Não autenticado":"Non connecté","A carregar notificações…":"Chargement des notifications…",
+    "O mercado digital de Cabo Verde":"Le marché numérique du Cap-Vert","A plataforma de anúncios de Cabo Verde":"La plateforme d’annonces du Cap-Vert",
+    "Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.":"Immobilier, véhicules, produits, services et opportunités — tout au même endroit.",
+    "Campanha de lançamento":"Campagne de lancement","50 anúncios gratuitos":"50 annonces gratuites","vagas gratuitas restantes":"places gratuites restantes",
+    "Garanta uma das vagas de lançamento para publicar o seu anúncio gratuitamente.":"Profitez d’une place de lancement pour publier votre annonce gratuitement.",
+    "Vagas já utilizadas":"Places déjà utilisées","0 vagas":"0 place","50 vagas":"50 places","% preenchido":"% rempli",
+    "anúncio(s) publicado(s) neste momento":"annonce(s) actuellement publiée(s)","Após a campanha:":"Après la campagne :","por anúncio":"par annonce",
+    "Todas as categorias":"Toutes les catégories","Todas as subcategorias":"Toutes les sous-catégories","Todas as ilhas":"Toutes les îles","Todos os concelhos":"Toutes les communes",
+    "Categoria":"Catégorie","Subcategoria":"Sous-catégorie","Ilha":"Île","Concelho":"Commune","Preço mínimo":"Prix minimum","Preço máximo":"Prix maximum","Ordenar anúncios":"Trier les annonces",
+    "Entre na sua conta para consultar os anúncios associados ao seu perfil em qualquer dispositivo.":"Connectez-vous pour consulter les annonces associées à votre profil sur n’importe quel appareil.",
+    "A verificar sessão segura...":"Vérification de la session sécurisée...","Consulte estados, edite publicações e acompanhe os seus destaques.":"Consultez les statuts, modifiez vos annonces et suivez vos mises en avant."
+  },
+  es: {
+    "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Campaña de lanzamiento: hasta 50 anuncios gratis · Después de la campaña: 1.500 CVE",
+    "Minha Conta":"Mi cuenta","Os Meus Anúncios":"Mis anuncios","Página Profissional":"Página profesional","Início":"Inicio","Publicar Anúncio":"Publicar anuncio","Procuro & Ofereço":"Busco y ofrezco","Encomendas & Rotas":"Envíos y rutas","Administração":"Administración",
+    "Ver opções anteriores":"Ver opciones anteriores","Ver mais opções":"Ver más opciones","Navegação principal":"Navegación principal","Partilhar":"Compartir",
+    "A verificar sessão...":"Verificando sesión...","Sessão iniciada":"Sesión iniciada","Não autenticado":"No has iniciado sesión","A carregar notificações…":"Cargando notificaciones…",
+    "O mercado digital de Cabo Verde":"El mercado digital de Cabo Verde","A plataforma de anúncios de Cabo Verde":"La plataforma de anuncios de Cabo Verde",
+    "Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.":"Inmuebles, vehículos, productos, servicios y oportunidades — todo en un solo lugar.",
+    "Campanha de lançamento":"Campaña de lanzamiento","50 anúncios gratuitos":"50 anuncios gratis","vagas gratuitas restantes":"plazas gratuitas restantes",
+    "Garanta uma das vagas de lançamento para publicar o seu anúncio gratuitamente.":"Asegura una de las plazas de lanzamiento y publica tu anuncio gratis.",
+    "Vagas já utilizadas":"Plazas utilizadas","0 vagas":"0 plazas","50 vagas":"50 plazas","% preenchido":"% completado",
+    "anúncio(s) publicado(s) neste momento":"anuncio(s) publicado(s) actualmente","Após a campanha:":"Después de la campaña:","por anúncio":"por anuncio",
+    "Todas as categorias":"Todas las categorías","Todas as subcategorias":"Todas las subcategorías","Todas as ilhas":"Todas las islas","Todos os concelhos":"Todos los municipios",
+    "Categoria":"Categoría","Subcategoria":"Subcategoría","Ilha":"Isla","Concelho":"Municipio","Preço mínimo":"Precio mínimo","Preço máximo":"Precio máximo","Ordenar anúncios":"Ordenar anuncios",
+    "Entre na sua conta para consultar os anúncios associados ao seu perfil em qualquer dispositivo.":"Inicia sesión para consultar los anuncios asociados a tu perfil desde cualquier dispositivo.",
+    "A verificar sessão segura...":"Verificando sesión segura...","Consulte estados, edite publicações e acompanhe os seus destaques.":"Consulta estados, edita publicaciones y sigue tus anuncios destacados."
+  }
+};
+const markerLanguage = SITE_TRANSLATIONS;
 const shareLinkStyle: React.CSSProperties = { display: "flex", alignItems: "center", justifyContent: "center", minHeight: 46, padding: ".7rem .75rem", border: "1px solid rgba(181,195,216,.24)", borderRadius: 10, color: "#E6EEF8", background: "rgba(255,255,255,.055)", textDecoration: "none", textAlign: "center", fontSize: ".88rem", fontWeight: 750 };
 const AuthPanel = React.lazy(() => import("./components/AuthPanel"));
 const ListingMediaPicker = React.lazy(() => import("./components/ListingMediaPicker"));
@@ -251,6 +304,17 @@ function ListingDescription({ description }: { description: string }) {
 export default function App() {
   useEffect(() => { document.getElementById('homepage-seo-content')?.remove(); }, []);
   const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional">("home");
+  const [language, setLanguage] = useState<SiteLanguage>(() => {
+    try {
+      const saved = window.localStorage.getItem("cv-conecta-language");
+      return saved === "en" || saved === "fr" || saved === "es" ? saved : "pt";
+    } catch { return "pt"; }
+  });
+  const t = (portuguese: string) => SITE_TRANSLATIONS[language][portuguese] || portuguese;
+  useEffect(() => {
+    try { window.localStorage.setItem("cv-conecta-language", language); } catch { /* storage may be unavailable */ }
+    document.documentElement.lang = language;
+  }, [language]);
   const mobileNavRef = useRef<HTMLElement | null>(null);
   const [procurementFocus, setProcurementFocus] = useState<{ requestId: string; offerId?: string } | null>(null);
   const [listings, setListings] = useState<Listing[]>(INITIAL_LISTINGS);
@@ -1151,17 +1215,17 @@ export default function App() {
           </div>
 
           <div className="mobile-nav-shell">
-            <button type="button" className="mobile-nav-arrow" aria-label="Ver opções anteriores" onClick={() => mobileNavRef.current?.scrollBy({ left: -190, behavior: "smooth" })}>‹</button>
-            <nav ref={mobileNavRef} className="mobile-nav-marquee" aria-label="Navegação principal">
+            <button type="button" className="mobile-nav-arrow" aria-label={t("Ver opções anteriores")} onClick={() => mobileNavRef.current?.scrollBy({ left: -190, behavior: "smooth" })}>‹</button>
+            <nav ref={mobileNavRef} className="mobile-nav-marquee" aria-label={t("Navegação principal")}>
             <div className="mobile-nav-marquee-track">
               {[
-                { key: "account", label: "Minha Conta" },
-                ...(authUser ? [{ key: "myListings", label: "Os Meus Anúncios" }, { key: "professional", label: "Página Profissional" }] : []),
-                { key: "home", label: "Início" },
-                { key: "publish", label: "Publicar Anúncio" },
-                { key: "requests", label: "Procuro & Ofereço" },
-                { key: "travel", label: "Encomendas & Rotas" },
-                ...(canAdmin ? [{ key: "admin", label: "Administração" }] : []),
+                { key: "account", label: t("Minha Conta") },
+                ...(authUser ? [{ key: "myListings", label: t("Os Meus Anúncios") }, { key: "professional", label: t("Página Profissional") }] : []),
+                { key: "home", label: t("Início") },
+                { key: "publish", label: t("Publicar Anúncio") },
+                { key: "requests", label: t("Procuro & Ofereço") },
+                { key: "travel", label: t("Encomendas & Rotas") },
+                ...(canAdmin ? [{ key: "admin", label: t("Administração") }] : []),
               ].map((item) => {
                 const active = tab === item.key;
                 return (
@@ -1187,7 +1251,7 @@ export default function App() {
               })}
             </div>
             </nav>
-            <button type="button" className="mobile-nav-arrow" aria-label="Ver mais opções" onClick={() => mobileNavRef.current?.scrollBy({ left: 190, behavior: "smooth" })}>›</button>
+            <button type="button" className="mobile-nav-arrow" aria-label={t("Ver mais opções")} onClick={() => mobileNavRef.current?.scrollBy({ left: 190, behavior: "smooth" })}>›</button>
           </div>
           <style>{`
             .mobile-nav-marquee-track { display: contents; }
@@ -1226,6 +1290,12 @@ export default function App() {
             .site-brand-title > span:nth-child(2) { color: #38D6A0 !important; }
           `}</style>
           <div className="header-utility-group" style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: ".5rem", flex: "0 0 auto", minWidth: 0, position: "relative", zIndex: 50 }}>
+            <label style={{ display: "inline-flex", alignItems: "center", gap: ".25rem", color: "#B9C7D9", fontSize: ".72rem", fontWeight: 750, whiteSpace: "nowrap" }}>
+              <span aria-hidden="true">🌐</span>
+              <select aria-label="Idioma / Language / Langue / Idioma" value={language} onChange={(event) => setLanguage(event.target.value as SiteLanguage)} style={{ minHeight: 34, width: 66, padding: ".3rem .35rem", border: "1px solid rgba(181,195,216,.25)", borderRadius: 8, background: "#17243A", color: "#F8FAFC", fontSize: ".76rem", fontWeight: 800 }}>
+                <option value="pt">PT</option><option value="en">EN</option><option value="fr">FR</option><option value="es">ES</option>
+              </select>
+            </label>
             <button
               type="button"
               onClick={() => setShareOpen(true)}
@@ -1234,7 +1304,7 @@ export default function App() {
               style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: ".3rem", flex: "0 0 auto", minHeight: 34, padding: ".34rem .52rem", border: "1px solid rgba(181,195,216,.22)", borderRadius: 9, background: "rgba(255,255,255,.035)", color: "#B9C7D9", fontSize: ".74rem", fontWeight: 650, cursor: "pointer", whiteSpace: "nowrap" }}
             >
               <span aria-hidden="true" style={{ fontSize: ".9rem", lineHeight: 1 }}>↗</span>
-              <span>Partilhar</span>
+              <span>{t("Partilhar")}</span>
             </button>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: ".45rem", flex: "0 1 auto", minWidth: 0, flexWrap: "nowrap" }}>
             <div
@@ -1265,7 +1335,7 @@ export default function App() {
                   boxShadow: authUser && !authLoading ? "0 0 0 3px rgba(52,211,153,.14)" : "none",
                 }}
               />
-              {authLoading ? "A verificar sessão..." : authUser ? "Sessão iniciada" : "Não autenticado"}
+              {authLoading ? t("A verificar sessão...") : authUser ? t("Sessão iniciada") : t("Não autenticado")}
             </div>
             <React.Suspense fallback={<span role="status" style={{ color: "#AFC0D6", fontSize: ".78rem" }}>A carregar notificações…</span>}><NotificationCenter userId={authUser?.id ?? null} onNavigate={(nextTab) => setTab(nextTab)} /></React.Suspense>
             </div>
@@ -1388,13 +1458,13 @@ export default function App() {
                     <span style={{ color: "#8EF0C8", fontSize: "clamp(1rem, 2.4vw, 1.25rem)", fontWeight: 800 }}>vagas gratuitas restantes</span>
                   </div>
                   <p style={{ margin: "0.55rem 0 0", color: "#B5C3D8", fontSize: "0.86rem", lineHeight: 1.55 }}>
-                    Garanta uma das vagas de lançamento para publicar o seu anúncio gratuitamente.
+                    {t("Garanta uma das vagas de lançamento para publicar o seu anúncio gratuitamente.")}
                   </p>
                 </div>
 
                 <div style={{ flex: "1 1 270px", minWidth: 0, maxWidth: 440, width: "100%", padding: "1rem", borderRadius: 14, border: "1px solid rgba(181,195,216,0.14)", background: "rgba(7,11,24,.34)" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.7rem" }}>
-                    <span style={{ color: "#DCE7F5", fontSize: "0.84rem", fontWeight: 700 }}>Vagas já utilizadas</span>
+                    <span style={{ color: "#DCE7F5", fontSize: "0.84rem", fontWeight: 700 }}>{t("Vagas já utilizadas")}</span>
                     <strong style={{ color: "#F8FAFC", fontSize: "1.05rem", fontWeight: 850, fontVariantNumeric: "tabular-nums" }}>{usedFreeSlots} <span style={{ color: "#8FA2BD", fontSize: "0.82rem", fontWeight: 600 }}>/ {totalFreeSlots}</span></strong>
                   </div>
                   <div
@@ -1408,9 +1478,9 @@ export default function App() {
                     <div style={{ width: Math.min(100, (usedFreeSlots / totalFreeSlots) * 100) + "%", height: "100%", borderRadius: 99, background: "linear-gradient(90deg, #38D6A0 0%, #60A5FA 100%)", transition: "width .55s ease" }} />
                   </div>
                   <div style={{ display: "flex", justifyContent: "space-between", gap: "0.5rem", marginTop: "0.55rem", color: "#8FA2BD", fontSize: "0.72rem" }}>
-                    <span>0 vagas</span>
-                    <span>{Math.round(Math.min(100, (usedFreeSlots / totalFreeSlots) * 100))}% preenchido</span>
-                    <span>50 vagas</span>
+                    <span>{t("0 vagas")}</span>
+                    <span>{Math.round(Math.min(100, (usedFreeSlots / totalFreeSlots) * 100))}{t("% preenchido")}</span>
+                    <span>{t("50 vagas")}</span>
                   </div>
                 </div>
               </div>
@@ -1419,7 +1489,7 @@ export default function App() {
                 <span style={{ color: "#B5C3D8", fontSize: "0.78rem" }}>
                   <strong style={{ color: "#F8FAFC" }}>{listings.filter((item) => item.listingStatus === "published").length}</strong> anúncio(s) publicado(s) neste momento
                 </span>
-                <span style={{ color: "#9FB0C8", fontSize: "0.78rem" }}>Após a campanha: <strong style={{ color: "#F8FAFC" }}>1.500 CVE</strong> por anúncio</span>
+                <span style={{ color: "#9FB0C8", fontSize: "0.78rem" }}>{t("Após a campanha:")} <strong style={{ color: "#F8FAFC" }}>1.500 CVE</strong> por anúncio</span>
               </div>
             </section>
 
@@ -1440,7 +1510,7 @@ export default function App() {
             >
               <select
                 className="filter-wide"
-                aria-label="Categoria"
+                aria-label={t("Categoria")}
                 value={category}
                 onChange={(e) => {
                   setCategory(e.target.value);
@@ -1448,7 +1518,7 @@ export default function App() {
                 }}
                 style={inputStyle}
               >
-                <option value="">Todas as categorias</option>
+                <option value="">{t("Todas as categorias")}</option>
                 {Array.from(new Set([...availableCategories, ...listings.map((item) => item.category).filter(Boolean)])).map((c) => (
                   <option key={c} value={c}>
                     {c}
@@ -1457,13 +1527,13 @@ export default function App() {
               </select>
               <select
                 className="filter-wide"
-                aria-label="Subcategoria"
+                aria-label={t("Subcategoria")}
                 value={subcategory}
                 onChange={(e) => setSubcategory(e.target.value)}
                 disabled={!category}
                 style={inputStyle}
               >
-                <option value="">Todas as subcategorias</option>
+                <option value="">{t("Todas as subcategorias")}</option>
                 {(category ? Array.from(new Set([...getCategorySubcategories(category), ...listings.filter((item) => item.category === category).map((item) => item.subcategory).filter(Boolean)])) : []).map((sub) => (
                   <option key={sub} value={sub}>
                     {sub}
@@ -1472,7 +1542,7 @@ export default function App() {
               </select>
               <select
                 className="filter-half"
-                aria-label="Ilha"
+                aria-label={t("Ilha")}
                 value={island}
                 onChange={(e) => {
                   setIsland(e.target.value);
@@ -1480,7 +1550,7 @@ export default function App() {
                 }}
                 style={inputStyle}
               >
-                <option value="">Todas as ilhas</option>
+                <option value="">{t("Todas as ilhas")}</option>
                 {Object.keys(LOCATIONS).map((isl) => (
                   <option key={isl} value={isl}>
                     {isl}
@@ -1489,22 +1559,22 @@ export default function App() {
               </select>
               <select
                 className="filter-half"
-                aria-label="Concelho"
+                aria-label={t("Concelho")}
                 value={municipality}
                 onChange={(e) => setMunicipality(e.target.value)}
                 disabled={!island}
                 style={inputStyle}
               >
-                <option value="">Todos os concelhos</option>
+                <option value="">{t("Todos os concelhos")}</option>
                 {(island ? LOCATIONS[island] || [] : []).map((mun) => (
                   <option key={mun} value={mun}>
                     {mun}
                   </option>
                 ))}
               </select>
-              <input className="filter-half" type="number" min="0" value={minPrice} onChange={(e) => setMinPrice(e.target.value)} placeholder="Preço mínimo" aria-label="Preço mínimo" style={{ ...inputStyle, minWidth: 120 }} />
-              <input className="filter-half" type="number" min="0" value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} placeholder="Preço máximo" aria-label="Preço máximo" style={{ ...inputStyle, minWidth: 120 }} />
-              <select className="filter-half" value={sortOrder} onChange={(e) => setSortOrder(e.target.value)} aria-label="Ordenar anúncios" style={inputStyle}>
+              <input className="filter-half" type="number" min="0" value={minPrice} onChange={(e) => setMinPrice(e.target.value)} placeholder={t("Preço mínimo")} aria-label={t("Preço mínimo")} style={{ ...inputStyle, minWidth: 120 }} />
+              <input className="filter-half" type="number" min="0" value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} placeholder={t("Preço máximo")} aria-label={t("Preço máximo")} style={{ ...inputStyle, minWidth: 120 }} />
+              <select className="filter-half" value={sortOrder} onChange={(e) => setSortOrder(e.target.value)} aria-label={t("Ordenar anúncios")} style={inputStyle}>
                 <option value="newest">Mais recentes</option>
                 <option value="low">Preço mais baixo</option>
                 <option value="high">Preço mais alto</option>
@@ -1932,9 +2002,9 @@ export default function App() {
           <section style={panelStyle}>
             {authUser && <React.Suspense fallback={<span style={{ color: "#AFC0D6" }}>A carregar pagamentos…</span>}><ListingPaymentsPanel userId={authUser.id} listings={accountListings} canAdmin={false} /></React.Suspense>}
             <span style={eyebrowStyle("#38D6A0")}>ÁREA DO ANUNCIANTE</span>
-            <h1 style={{ margin: "0.25rem 0 0.4rem", fontSize: "1.65rem" }}>Minha Conta</h1>
+            <h1 style={{ margin: "0.25rem 0 0.4rem", fontSize: "1.65rem" }}>{t("Minha Conta")}</h1>
             <p style={{ margin: "0 0 1.2rem", color: "#B5C3D8", fontSize: "0.92rem" }}>
-              Entre na sua conta para consultar os anúncios associados ao seu perfil em qualquer dispositivo.
+              {t("Entre na sua conta para consultar os anúncios associados ao seu perfil em qualquer dispositivo.")}
             </p>
 
             <div style={{ ...subCardStyle, maxWidth: 520, marginBottom: "1rem" }}>
