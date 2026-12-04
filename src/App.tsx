@@ -344,7 +344,6 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "A carregar a página profissional…": "Loading professional page…",
     "A carregar Procuro & Ofereço…": "Loading Requests & Offers…",
     "Destaque ativo até ": "Featured until ",
-  },
     " · aguarda pagamento e confirmação": " · awaiting payment confirmation",
   },
   fr: {
