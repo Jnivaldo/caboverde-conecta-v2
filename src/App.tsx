@@ -2090,7 +2090,7 @@ export default function App() {
               </div>
             </section>
 
-            <React.Suspense fallback={<div style={{ minHeight: 80 }} />}><ProcuroHomeHighlights onOpen={(requestId) => { setProcurementFocus(requestId ? { requestId } : null); setTab("requests"); }} /></React.Suspense>
+            <React.Suspense fallback={<div style={{ minHeight: 80 }} />}><ProcuroHomeHighlights language={language} onOpen={(requestId) => { setProcurementFocus(requestId ? { requestId } : null); setTab("requests"); }} /></React.Suspense>
 
             <div
               className="listing-search-filters"
