@@ -576,7 +576,7 @@ export default function IslandShowcase({
         "La isla de Sal también ofrece paisajes muy diferentes, desde las salinas de Pedra de Lume, situadas en un antiguo cráter volcánico, hasta la piscina natural de Buracona y la bahía de Murdeira.",
         "Sugerencia para la visita: camine por la playa y el centro, conozca el muelle respetando el trabajo de los pescadores y reserve tiempo para explorar otros lugares de la isla."
       ]
-    }
+    },
     "Mindelo — música e cultura à beira-mar": {
       en: [
         "Mindelo, on the island of São Vicente, is recognised as one of Cabo Verde's major cultural centres. The city grew around Porto Grande, a natural bay that played an important role in Atlantic shipping routes and helped shape a cosmopolitan, musical society.",
