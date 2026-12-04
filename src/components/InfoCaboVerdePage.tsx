@@ -101,20 +101,26 @@ const SOURCES: Record<Topic, { title: string; note: string; links: { label: stri
 export default function InfoCaboVerdePage() {
   const [topic, setTopic] = useState<Topic>("voos");
   const [island, setIsland] = useState("Cabo Verde");
+  const [zoom, setZoom] = useState(7);
   const active = useMemo(() => SOURCES[topic], [topic]);
   const mapQuery = island === "Cabo Verde" ? "Cape Verde archipelago" : island + ", Cabo Verde";
-  const mapUrl = "https://maps.google.com/maps?q=" + encodeURIComponent(mapQuery) + "&t=k&z=" + (island === "Cabo Verde" ? "7" : "10") + "&output=embed";
+  const mapUrl = "https://maps.google.com/maps?q=" + encodeURIComponent(mapQuery) + "&t=k&z=" + zoom + "&output=embed";
 
   return (
     <main className="info-page" style={{ maxWidth: "none", width: "100%", minHeight: "100vh", padding: "clamp(1rem,2.5vw,2rem)", background: "#07111F", color: "#F8FAFC" }}>
       <style>{`
+        .info-page, .info-page button, .info-page select { font-family: system-ui, -apple-system, sans-serif; }
         .info-page * { box-sizing: border-box; }
         .info-page .info-chip { border:1px solid rgba(148,163,184,.22); background:#101D30; color:#DCE7F5; border-radius:12px; padding:.72rem .85rem; min-height:48px; cursor:pointer; display:flex; align-items:center; gap:.55rem; font-weight:700; white-space:nowrap; }
         .info-page .info-chip[aria-pressed="true"] { background:linear-gradient(135deg,#0D8060,#116B69); border-color:#49D6B1; color:white; box-shadow:0 5px 18px rgba(13,128,96,.22); }
         .info-page .info-panel { background:#0D1A2B; border:1px solid rgba(148,163,184,.2); border-radius:18px; }
         .info-page .info-link { display:flex; justify-content:space-between; gap:1rem; align-items:center; color:#E8F1FC; text-decoration:none; border:1px solid rgba(148,163,184,.16); border-radius:12px; padding:.85rem 1rem; background:rgba(255,255,255,.025); }
         .info-page .info-link:hover { border-color:#39C99B; background:rgba(56,214,160,.08); }
-        .info-page .info-map { width:100%; height:clamp(420px,67vh,820px); border:0; border-radius:16px; background:#13243A; }
+        .info-page .info-map { width:100%; height:clamp(420px,67vh,820px); border:0; border-radius:16px; background:#13243A; display:block; }
+        .info-page .map-stage { position:relative; width:100%; }
+        .info-page .map-zoom { position:absolute; z-index:2; top:14px; right:14px; display:grid; gap:6px; }
+        .info-page .map-zoom button { width:44px; height:44px; border:1px solid rgba(15,23,42,.22); border-radius:10px; background:#fff; color:#0F172A; font-size:1.55rem; line-height:1; font-weight:700; box-shadow:0 2px 10px rgba(0,0,0,.24); cursor:pointer; }
+        .info-page .map-zoom button:disabled { opacity:.45; cursor:not-allowed; }
         .info-page button:focus-visible,.info-page a:focus-visible,.info-page select:focus-visible { outline:3px solid #38D6A0; outline-offset:3px; }
         @media(max-width:700px) { .info-page { padding:.7rem !important; } .info-page .info-map { height:68vh; min-height:470px; border-radius:12px; } .info-page .info-links { grid-template-columns:1fr !important; } }
       `}</style>
@@ -142,11 +148,17 @@ export default function InfoCaboVerdePage() {
         <section className="info-panel" style={{ padding: ".8rem", display: "grid", gap: ".7rem" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".8rem", flexWrap: "wrap", padding: ".2rem .2rem 0" }}>
             <div><h2 style={{ margin: 0, fontSize: "1.15rem" }}>Mapa de Cabo Verde</h2><p style={{ margin: ".25rem 0 0", color: "#91A6BE", fontSize: ".82rem" }}>Vista de satélite · escolha uma ilha para aproximar</p></div>
-            <select value={island} onChange={e => setIsland(e.target.value)} aria-label="Escolher ilha" style={{ background: "#14243A", color: "#F8FAFC", border: "1px solid #40536C", borderRadius: 10, padding: ".7rem .85rem", minWidth: 190 }}>
+            <select value={island} onChange={e => { const next = e.target.value; setIsland(next); setZoom(next === "Cabo Verde" ? 7 : 10); }} aria-label="Escolher ilha" style={{ background: "#14243A", color: "#F8FAFC", border: "1px solid #40536C", borderRadius: 10, padding: ".7rem .85rem", minWidth: 190 }}>
               <option value="Cabo Verde">Todo o arquipélago</option>{ISLANDS.map(item => <option key={item.name} value={item.name}>{item.name}</option>)}
             </select>
           </div>
-          <iframe className="info-map" title="Mapa de satélite de Cabo Verde" src={mapUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+          <div className="map-stage">
+            <iframe className="info-map" title="Mapa de satélite de Cabo Verde" src={mapUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+            <div className="map-zoom" aria-label="Controlos de ampliação do mapa">
+              <button type="button" onClick={() => setZoom(current => Math.min(18, current + 1))} disabled={zoom >= 18} aria-label="Aumentar mapa" title="Aumentar mapa">+</button>
+              <button type="button" onClick={() => setZoom(current => Math.max(4, current - 1))} disabled={zoom <= 4} aria-label="Diminuir mapa" title="Diminuir mapa">−</button>
+            </div>
+          </div>
           <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap", color: "#8FA5BD", fontSize: ".76rem" }}><span>Mapa fornecido pelo Google Maps.</span><span>•</span><span>Os rastreadores são consultados nas respetivas plataformas enquanto as permissões de integração são avaliadas.</span></div>
         </section>
 
