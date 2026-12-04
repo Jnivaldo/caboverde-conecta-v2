@@ -496,6 +496,88 @@ export default function IslandShowcase({
       "Sugestão para a visita: passeie por Nova Sintra, conheça a memória de Eugénio Tavares e reserve tempo para descobrir os caminhos e miradouros da ilha."
     ]
   };
+  const extendedStoryTranslations: Record<string, Record<"en" | "fr" | "es", string[]>> = {
+    "Cidade Velha — onde a história ganhou raízes": {
+      en: [
+        "Cidade Velha, formerly known as Ribeira Grande, holds a central place in the history of Cabo Verde and Atlantic connections. It was one of the first Portuguese urban settlements established in the tropics and became an important point on maritime routes linking Europe, Africa and the Americas.",
+        "As you walk through the town, you can recognise different chapters of this history: the Pelourinho, Rua Banana, the ruins of the Cathedral and the Royal Fortress of São Filipe. These sites help explain the layout of the former city and the commercial, religious and human relationships that shaped that period.",
+        "The visit takes on another dimension when you look at the landscape between the sea and the hills. Preserving the heritage and the memory of the people who lived this history is an essential part of the experience. Cidade Velha was inscribed on the UNESCO World Heritage List in 2009.",
+        "Visitor tip: allow time to explore the historic centre on foot, visit the monuments with a local guide and enjoy the connection between the town, the valley and the sea."
+      ],
+      fr: [
+        "Cidade Velha, autrefois appelée Ribeira Grande, occupe une place centrale dans l’histoire du Cabo Verde et des échanges atlantiques. Elle fut l’un des premiers établissements urbains portugais sous les tropiques et devint un point important des routes maritimes entre l’Europe, l’Afrique et les Amériques.",
+        "En parcourant la localité, on découvre plusieurs chapitres de cette histoire : le Pelourinho, la Rua Banana, les ruines de la cathédrale et la forteresse royale de São Filipe. Ces lieux permettent de comprendre l’organisation de l’ancienne ville ainsi que les relations commerciales, religieuses et humaines qui ont marqué cette époque.",
+        "La visite prend une autre dimension en observant le paysage entre la mer et les collines. La préservation du patrimoine et de la mémoire des personnes qui ont vécu cette histoire fait partie intégrante de l’expérience. Cidade Velha a été inscrite sur la Liste du patrimoine mondial de l’UNESCO en 2009.",
+        "Conseil de visite : prenez le temps de parcourir le centre historique à pied, de découvrir les monuments avec un guide local et d’apprécier le lien entre la ville, la vallée et la mer."
+      ],
+      es: [
+        "Cidade Velha, conocida antiguamente como Ribeira Grande, ocupa un lugar central en la historia de Cabo Verde y de las conexiones atlánticas. Fue uno de los primeros núcleos urbanos portugueses establecidos en los trópicos y se convirtió en un punto importante de las rutas marítimas entre Europa, África y América.",
+        "Al recorrer la localidad se reconocen distintos capítulos de esta historia: el Pelourinho, la Rua Banana, las ruinas de la catedral y la Fortaleza Real de São Filipe. Estos lugares ayudan a comprender la organización de la antigua ciudad y las relaciones comerciales, religiosas y humanas que marcaron aquel periodo.",
+        "La visita adquiere otra dimensión al contemplar el paisaje entre el mar y las colinas. La conservación del patrimonio y la memoria de las personas que vivieron esta historia forman parte esencial de la experiencia. Cidade Velha fue inscrita en la Lista del Patrimonio Mundial de la UNESCO en 2009.",
+        "Sugerencia para la visita: reserve tiempo para recorrer a pie el centro histórico, conocer los monumentos con un guía local y disfrutar de la conexión entre la ciudad, el valle y el mar."
+      ]
+    },
+    "Plateau — o coração da capital": {
+      en: [
+        "Plateau is the historic centre of Praia and one of the best places to experience the rhythm of the Cabo Verdean capital. Set on a rise overlooking the bay, it developed as an administrative, commercial and civic centre, bringing together public buildings, churches, squares, shops and meeting places.",
+        "Alexandre Albuquerque Square is a landmark, with trees, historic buildings and everyday activity. Nearby streets are home to markets, cafés, services, cultural institutions and façades that tell the story of Praia's urban development.",
+        "Plateau is more than a collection of old buildings: it is a lively neighbourhood where residents' routines, commerce and culture meet. It is a good starting point for discovering the capital, observing its architecture and exploring the island's flavours.",
+        "Visitor tip: explore the neighbourhood on foot, stop at an outdoor café, visit the market and check opening times for any cultural venues you wish to see."
+      ],
+      fr: [
+        "Le Plateau est le cœur historique de Praia et l’un des meilleurs endroits pour ressentir le rythme de la capitale du Cabo Verde. Situé sur une hauteur près de la baie, il s’est développé comme centre administratif, commercial et civique, réunissant bâtiments publics, églises, places, commerces et lieux de rencontre.",
+        "La place Alexandre Albuquerque est un repère du centre, avec ses arbres, ses bâtiments historiques et son animation quotidienne. Les rues voisines abritent des marchés, des cafés, des services, des institutions culturelles et des façades qui racontent l’évolution urbaine de Praia.",
+        "Le Plateau n’est pas seulement un ensemble de vieux bâtiments : c’est un quartier vivant où se croisent le quotidien des habitants, le commerce et la culture. C’est un bon point de départ pour découvrir la capitale, observer son architecture et goûter aux saveurs de l’île.",
+        "Conseil de visite : explorez le quartier à pied, faites une pause en terrasse, visitez le marché et vérifiez les horaires des lieux culturels que vous souhaitez découvrir."
+      ],
+      es: [
+        "Plateau es el núcleo histórico de Praia y uno de los lugares donde mejor se siente el ritmo de la capital caboverdiana. Situado en una elevación junto a la bahía, creció como centro administrativo, comercial y cívico, reuniendo edificios públicos, iglesias, plazas, tiendas y espacios de encuentro.",
+        "La plaza Alexandre Albuquerque es un punto de referencia del centro, con árboles, edificios históricos y movimiento cotidiano. En las calles cercanas hay mercados, cafés, servicios, instituciones culturales y fachadas que cuentan la evolución urbana de Praia.",
+        "Plateau no es solo un conjunto de edificios antiguos: es un barrio vivo donde se cruzan la rutina de los residentes, el comercio y la cultura. Es un buen punto de partida para conocer la capital, observar su arquitectura y descubrir los sabores de la isla.",
+        "Sugerencia para la visita: recorra el barrio a pie, haga una pausa en una terraza, visite el mercado y compruebe los horarios de los espacios culturales que quiera conocer."
+      ]
+    },
+    "Tarrafal — mar tranquilo e baía de areia clara": {
+      en: [
+        "At the northern tip of Santiago, Tarrafal Bay is known for its pale sand, blue waters and mountain scenery along the coast. The beach is one of the island's best-known places and an important leisure spot for residents and visitors.",
+        "The town has a strong connection to the sea. Fishing, small shops, restaurants and life along the waterfront are part of its local identity. Beyond the beach, the municipality offers rural landscapes, communities and routes that reveal another side of Santiago.",
+        "Tarrafal also preserves an important chapter of Cabo Verde's contemporary history: the former Tarrafal Concentration Camp, now a memorial site, recalls political repression during the colonial period and deserves a respectful, informed visit.",
+        "Visitor tip: combine time to relax by the bay with a walk through town and, if possible, a visit to the Resistance Museum to learn about the history of the former camp."
+      ],
+      fr: [
+        "À l’extrême nord de Santiago, la baie de Tarrafal est connue pour son sable clair, ses eaux bleues et les montagnes qui accompagnent la côte. La plage est l’un des lieux les plus connus de l’île et un espace de détente important pour les habitants comme pour les visiteurs.",
+        "La ville entretient un lien fort avec la mer. La pêche, les petits commerces, les restaurants et la vie du front de mer font partie de son identité. Au-delà de la plage, la commune offre des paysages ruraux, des communautés et des chemins qui permettent de découvrir une autre facette de Santiago.",
+        "Tarrafal conserve également un chapitre marquant de l’histoire contemporaine du Cabo Verde : l’ancien camp de concentration de Tarrafal, aujourd’hui lieu de mémoire, rappelle la répression politique de la période coloniale et mérite une visite respectueuse et bien informée.",
+        "Conseil de visite : combinez un moment de détente dans la baie avec la découverte de la ville et, si vous en avez le temps, visitez le Musée de la Résistance pour connaître l’histoire de l’ancien camp."
+      ],
+      es: [
+        "En el extremo norte de Santiago, la bahía de Tarrafal es conocida por su arena clara, sus aguas azules y las montañas que acompañan la costa. La playa es uno de los lugares más reconocidos de la isla y un espacio importante de ocio para residentes y visitantes.",
+        "La localidad mantiene una fuerte relación con el mar. La pesca, el pequeño comercio, los restaurantes y la vida junto al paseo marítimo forman parte de su identidad. Además de la playa, el municipio ofrece paisajes rurales, comunidades y caminos que permiten conocer otra dimensión de Santiago.",
+        "Tarrafal conserva también un capítulo destacado de la historia contemporánea de Cabo Verde: el antiguo Campo de Concentración de Tarrafal, hoy espacio de memoria, recuerda la represión política durante el periodo colonial y merece una visita respetuosa e informada.",
+        "Sugerencia para la visita: combine un momento de descanso en la bahía con un paseo por la localidad y, si dispone de tiempo, visite el Museo de la Resistencia para conocer la historia del antiguo campo."
+      ]
+    },
+    "Santa Maria — a vida junto ao mar": {
+      en: [
+        "Santa Maria, in the south of Sal Island, grew beside a long beach and a bay of clear waters. The town's history is linked to salt extraction and trade, an activity that shaped the island's economy and left its mark on the name and memory of the place.",
+        "Today, the beach, the fishermen's pier and the central streets form the heart of the town. In the morning, the pier reveals the community's daily connection to the sea; throughout the day, restaurants, small businesses and water activities bring the town to life.",
+        "Sal also offers very different landscapes, from the Pedra de Lume salt pans inside an ancient volcanic crater to the natural pool of Buracona and the bay of Murdeira.",
+        "Visitor tip: walk along the beach and through the centre, visit the pier respectfully and allow time to explore other parts of the island."
+      ],
+      fr: [
+        "Santa Maria, au sud de l’île de Sal, s’est développée au bord d’une longue plage et d’une baie aux eaux claires. L’histoire de la localité est liée à l’exploitation et au commerce du sel, une activité qui a marqué l’économie de l’île ainsi que le nom et la mémoire du lieu.",
+        "Aujourd’hui, la plage, le ponton des pêcheurs et les rues du centre forment le cœur de la localité. Le matin, le ponton témoigne du lien quotidien avec la mer ; tout au long de la journée, restaurants, petits commerces et activités nautiques animent la ville.",
+        "L’île de Sal offre également des paysages très variés, des salines de Pedra de Lume installées dans un ancien cratère volcanique à la piscine naturelle de Buracona et à la baie de Murdeira.",
+        "Conseil de visite : promenez-vous sur la plage et dans le centre, découvrez le ponton en respectant le travail des pêcheurs et prévoyez du temps pour explorer d’autres lieux de l’île."
+      ],
+      es: [
+        "Santa Maria, en el sur de la isla de Sal, se desarrolló junto a una extensa playa y una bahía de aguas claras. Su historia está vinculada a la extracción y al comercio de sal, una actividad que marcó la economía de la isla y dejó huella en el nombre y la memoria del lugar.",
+        "Hoy, la playa, el muelle de los pescadores y las calles céntricas forman el corazón de la localidad. Por la mañana, el muelle muestra la relación cotidiana con el mar; durante el día, restaurantes, pequeños negocios y actividades náuticas dan vida al pueblo.",
+        "La isla de Sal también ofrece paisajes muy diferentes, desde las salinas de Pedra de Lume, situadas en un antiguo cráter volcánico, hasta la piscina natural de Buracona y la bahía de Murdeira.",
+        "Sugerencia para la visita: camine por la playa y el centro, conozca el muelle respetando el trabajo de los pescadores y reserve tiempo para explorar otros lugares de la isla."
+      ]
+    }
+  };
   const islandCounts = (island: string) => published.filter((listing) => listing.island === island).length;
   const municipalityCounts = (island: string, municipality: string) =>
     published.filter((listing) => listing.island === island && listing.municipality === municipality).length;
@@ -637,7 +719,7 @@ export default function IslandShowcase({
             <button type="button" className="island-modal-close" aria-label={t("Fechar detalhes")} onClick={() => setShowMore(false)}>×</button>
             <div className="island-modal-kicker">{guideIsland} · {t(currentSlide.category)}</div>
             <h3 id="island-modal-title">{t(currentSlide.title)}</h3>
-            {(language === "pt" ? (extendedStories[currentSlide.title] ?? [currentSlide.story]) : [t(currentSlide.story)]).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+            {(language === "pt" ? (extendedStories[currentSlide.title] ?? [currentSlide.story]) : (extendedStoryTranslations[currentSlide.title]?.[language as "en" | "fr" | "es"] ?? [t(currentSlide.story)])).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
             <div className="island-modal-fact"><strong>{t("Sabia que?")}</strong> {t(currentSlide.fact)}</div>
           </article>
         </div>
