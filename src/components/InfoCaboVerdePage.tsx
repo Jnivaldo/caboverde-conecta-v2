@@ -115,6 +115,9 @@ export default function InfoCaboVerdePage() {
         .info-page * { box-sizing: border-box; }
         .info-page .info-chip { border:1px solid rgba(148,163,184,.22); background:#101D30; color:#DCE7F5; border-radius:12px; padding:.72rem .85rem; min-height:48px; cursor:pointer; display:flex; align-items:center; gap:.55rem; font-weight:700; white-space:nowrap; }
         .info-page .info-chip[aria-pressed="true"] { background:linear-gradient(135deg,#0D8060,#116B69); border-color:#49D6B1; color:white; box-shadow:0 5px 18px rgba(13,128,96,.22); }
+        .info-page .island-chip { flex:0 0 auto; border:1px solid #344860; background:#13243A; color:#DCE7F5; border-radius:999px; padding:.52rem .82rem; font-size:.82rem; font-weight:750; cursor:pointer; transition:background .18s,border-color .18s; }
+        .info-page .island-chip[aria-pressed="true"] { background:#123E3A; border-color:#43D6AC; color:#8FF0CE; }
+        .info-page .island-chip:hover { border-color:#43D6AC; }
         .info-page .info-panel { background:#0D1A2B; border:1px solid rgba(148,163,184,.2); border-radius:18px; }
         .info-page .info-link { display:flex; justify-content:space-between; gap:1rem; align-items:center; color:#E8F1FC; text-decoration:none; border:1px solid rgba(148,163,184,.16); border-radius:12px; padding:.85rem 1rem; background:rgba(255,255,255,.025); }
         .info-page .info-link:hover { border-color:#39C99B; background:rgba(56,214,160,.08); }
@@ -153,6 +156,13 @@ export default function InfoCaboVerdePage() {
             <select value={island} onChange={e => { const next = e.target.value; setIsland(next); setZoom(next === "Cabo Verde" ? 7 : 10); }} aria-label="Escolher ilha" style={{ background: "#14243A", color: "#F8FAFC", border: "1px solid #40536C", borderRadius: 10, padding: ".7rem .85rem", minWidth: 190 }}>
               <option value="Cabo Verde">Todo o arquipélago</option>{ISLANDS.map(item => <option key={item.name} value={item.name}>{item.name}</option>)}
             </select>
+          </div>
+          <div style={{ display: "grid", gap: ".5rem" }}>
+            <div style={{ color: "#91A6BE", fontSize: ".76rem", fontWeight: 750, letterSpacing: ".06em" }}>ATALHOS PARA AS ILHAS</div>
+            <div style={{ display: "flex", gap: ".45rem", overflowX: "auto", padding: "0 0 .25rem" }} aria-label="Acesso rápido às ilhas">
+              <button type="button" className="island-chip" aria-pressed={island === "Cabo Verde"} onClick={() => { setIsland("Cabo Verde"); setZoom(7); }}>Todo o arquipélago</button>
+              {ISLANDS.map(item => <button key={item.name} type="button" className="island-chip" aria-pressed={island === item.name} onClick={() => { setIsland(item.name); setZoom(10); }}>{item.name}</button>)}
+            </div>
           </div>
           <div className="map-stage">
             <iframe className="info-map" title="Mapa de satélite de Cabo Verde" src={mapUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
