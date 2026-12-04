@@ -120,7 +120,29 @@ const translations: Record<string, Partial<Record<Exclude<ProcurementLanguage, "
   "Rejeitado pela moderação": { en: "Rejected by moderation", fr: "Rejetée par la modération", es: "Rechazada por moderación" },
   "Rejeitado": { en: "Rejected", fr: "Rejetée", es: "Rechazada" },
   "Publicado": { en: "Published", fr: "Publiée", es: "Publicada" },
-  "A aguardar aprovação": { en: "Awaiting approval", fr: "En attente d’approbation", es: "Esperando aprobación" }
+  "A aguardar aprovação": { en: "Awaiting approval", fr: "En attente d’approbation", es: "Esperando aprobación" },
+  "Eliminar definitivamente o pedido": { en: "Permanently delete the request", fr: "Supprimer définitivement la demande", es: "Eliminar definitivamente la solicitud" },
+  "e todas as propostas associadas? Esta ação não pode ser desfeita.": { en: "and all associated offers? This action cannot be undone.", fr: "et toutes les offres associées ? Cette action est irréversible.", es: "y todas las propuestas asociadas? Esta acción no se puede deshacer." },
+  "O servidor recusou a eliminação.": { en: "The server refused the deletion.", fr: "Le serveur a refusé la suppression.", es: "El servidor rechazó la eliminación." },
+  "O servidor não confirmou a eliminação. O pedido pode já não existir ou a sua conta pode não ter permissões administrativas.": { en: "The server did not confirm deletion. The request may no longer exist or your account may not have administrator permissions.", fr: "Le serveur n’a pas confirmé la suppression. La demande n’existe peut-être plus ou votre compte ne dispose pas des autorisations d’administration.", es: "El servidor no confirmó la eliminación. Es posible que la solicitud ya no exista o que tu cuenta no tenga permisos de administración." },
+  "A eliminação demorou mais de 20 segundos e foi interrompida no navegador. Atualize a lista antes de tentar novamente, para confirmar se o pedido foi eliminado.": { en: "Deletion took more than 20 seconds and was interrupted by the browser. Refresh the list before trying again to confirm whether the request was deleted.", fr: "La suppression a pris plus de 20 secondes et a été interrompue par le navigateur. Actualisez la liste avant de réessayer afin de vérifier si la demande a été supprimée.", es: "La eliminación tardó más de 20 segundos y el navegador la interrumpió. Actualiza la lista antes de volver a intentarlo para confirmar si se eliminó la solicitud." },
+  "Eliminar definitivamente a proposta": { en: "Permanently delete the offer", fr: "Supprimer définitivement l’offre", es: "Eliminar definitivamente la propuesta" },
+  "de": { en: "from", fr: "de", es: "de" },
+  "A proposta já não existe ou não foi possível eliminá-la.": { en: "The offer no longer exists or could not be deleted.", fr: "L’offre n’existe plus ou n’a pas pu être supprimée.", es: "La propuesta ya no existe o no se pudo eliminar." },
+  "A eliminação da proposta demorou mais de 20 segundos e foi interrompida no navegador. Atualize a lista antes de tentar novamente.": { en: "Offer deletion took more than 20 seconds and was interrupted by the browser. Refresh the list before trying again.", fr: "La suppression de l’offre a pris plus de 20 secondes et a été interrompue par le navigateur. Actualisez la liste avant de réessayer.", es: "La eliminación de la propuesta tardó más de 20 segundos y el navegador la interrumpió. Actualiza la lista antes de volver a intentarlo." },
+  "Imóveis": { en: "Real estate", fr: "Immobilier", es: "Inmuebles" },
+  "Viaturas": { en: "Vehicles", fr: "Véhicules", es: "Vehículos" },
+  "Produtos": { en: "Products", fr: "Produits", es: "Productos" },
+  "Hospedagem": { en: "Accommodation", fr: "Hébergement", es: "Alojamiento" },
+  "Profissionais": { en: "Professionals", fr: "Professionnels", es: "Profesionales" },
+  "Empresas": { en: "Businesses", fr: "Entreprises", es: "Empresas" },
+  "Serviços": { en: "Services", fr: "Services", es: "Servicios" },
+  "Turismo e Experiências": { en: "Tourism & Experiences", fr: "Tourisme et expériences", es: "Turismo y experiencias" },
+  "Agricultura e Pecuária": { en: "Agriculture & Livestock", fr: "Agriculture et élevage", es: "Agricultura y ganadería" },
+  "Máquinas e Equipamentos": { en: "Machinery & Equipment", fr: "Machines et équipements", es: "Maquinaria y equipos" },
+  "Desporto e Lazer": { en: "Sports & Leisure", fr: "Sport et loisirs", es: "Deporte y ocio" },
+  "Oportunidades": { en: "Opportunities", fr: "Opportunités", es: "Oportunidades" },
+  "Outro": { en: "Other", fr: "Autre", es: "Otro" }
 };
 type Props = { user: User | null; canAdmin: boolean; onAuthClick: () => void; focusTarget?: { requestId: string; offerId?: string } | null; language?: ProcurementLanguage };
 
@@ -510,7 +532,7 @@ export default function ProcuroOfereco({ user, canAdmin, onAuthClick, focusTarge
         <form onSubmit={submitRequest} style={{ padding: "1.2rem", borderRadius: 16, border: "1px solid rgba(181,195,216,.2)", background: "#10182A", display: "grid", gap: ".85rem" }}>
           <div><span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".12em" }}>{t("PEDIDO GRATUITO")}</span><h2 style={{ margin: ".25rem 0", fontSize: "1.35rem" }}>{t("O que está à procura?")}</h2><p style={{ margin: 0, color: "#AFC0D6", fontSize: ".85rem" }}>{t("O pedido é guardado na sua conta e fica pendente de aprovação antes de aparecer publicamente.")}</p></div>
           <label style={labelStyle}>{t("Título do pedido")}<input required minLength={5} maxLength={120} value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("Ex.: Procuro televisor Vizio de 55 polegadas, novo")} style={fieldStyle} /></label>
-          <label style={labelStyle}>{t("Categoria")}<select required value={category} onChange={(e) => setCategory(e.target.value)} style={fieldStyle}><option value="">{t("Escolher categoria")}</option>{categories.map((value) => <option key={value}>{value}</option>)}</select></label>
+          <label style={labelStyle}>{t("Categoria")}<select required value={category} onChange={(e) => setCategory(e.target.value)} style={fieldStyle}><option value="">{t("Escolher categoria")}</option>{categories.map((value) => <option key={value} value={value}>{t(value)}</option>)}</select></label>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: ".65rem" }}>
             <label style={labelStyle}>{t("Ilha")}<select required value={island} onChange={(e) => { setIsland(e.target.value); setMunicipality(""); }} style={fieldStyle}><option value="">{t("Ilha")}</option>{islandNames.map((value) => <option key={value}>{value}</option>)}</select></label>
             <label style={labelStyle}>{t("Concelho")}<select required value={municipality} onChange={(e) => setMunicipality(e.target.value)} style={fieldStyle} disabled={!island}><option value="">{island ? t("Escolha o concelho") : t("Escolha primeiro a ilha")}</option>{(municipalitiesByIsland[island] ?? []).map((value) => <option key={value} value={value}>{value}</option>)}</select></label>
