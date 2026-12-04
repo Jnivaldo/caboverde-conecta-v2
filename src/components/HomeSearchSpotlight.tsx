@@ -80,7 +80,7 @@ export default function HomeSearchSpotlight({
         />
         <select className="home-search-select" aria-label={t("Pesquisar por categoria")} value={category} onChange={(event) => setCategory(event.target.value)}>
           <option value="">{t("Todas as categorias")}</option>
-          {categories.map((item) => <option key={item} value={item}>{item}</option>)}
+          {categories.map((item) => <option key={item} value={item}>{t(item)}</option>)}
         </select>
         <select className="home-search-select" aria-label={t("Pesquisar por ilha")} value={island} onChange={(event) => setIsland(event.target.value)}>
           <option value="">{t("Todas as ilhas")}</option>
