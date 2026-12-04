@@ -46,7 +46,7 @@ async function getActiveServiceWorker(): Promise<ServiceWorkerRegistration> {
   // requires an active worker, so wait for the browser's ready registration.
   const registration = await navigator.serviceWorker.ready;
   if (!registration.active) {
-    throw new Error(t("O serviço de notificações ainda está a iniciar. Aguarde alguns segundos e tente novamente."));
+    throw new Error("O serviço de notificações ainda está a iniciar. Aguarde alguns segundos e tente novamente.");
   }
   return registration;
 }
