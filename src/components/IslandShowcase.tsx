@@ -578,6 +578,86 @@ export default function IslandShowcase({
       ]
     }
   };
+    "Mindelo — música e cultura à beira-mar": {
+      en: [
+        "Mindelo, on the island of São Vicente, is recognised as one of Cabo Verde's major cultural centres. The city grew around Porto Grande, a natural bay that played an important role in Atlantic shipping routes and helped shape a cosmopolitan, musical society.",
+        "Music is part of everyday life and Mindelo's international identity. Morna, coladeira and other genres can be heard in bars, performance venues and festivals. The city is also known for Carnival, the arts and its connection to influential figures in Cabo Verdean culture, including Cesária Évora.",
+        "The centre brings together historic buildings, markets, shopping streets and cultural venues. The bay and Monte Cara create a landscape that has become one of the country's best-known images.",
+        "Visitor tip: explore the centre on foot, look for live music and try the local cuisine. If your visit coincides with Carnival or a festival, check the programme in advance."
+      ],
+      fr: [
+        "Mindelo, sur l’île de São Vicente, est reconnu comme l’un des grands centres culturels du Cabo Verde. La ville s’est développée autour de Porto Grande, une baie naturelle importante pour les routes maritimes de l’Atlantique, qui a contribué à former une société cosmopolite et musicale.",
+        "La musique fait partie du quotidien et du rayonnement international de Mindelo. La morna, la coladeira et d’autres genres se retrouvent dans les bars, les salles de spectacle et les festivals. La ville est également connue pour son Carnaval, ses arts et son lien avec des figures marquantes de la culture cabo-verdienne, dont Cesária Évora.",
+        "Le centre réunit des bâtiments historiques, des marchés, des rues commerçantes et des espaces culturels. La baie et le Monte Cara composent un paysage devenu l’une des images les plus connues du pays.",
+        "Conseil de visite : découvrez le centre à pied, cherchez des concerts et goûtez à la cuisine locale. Si votre séjour coïncide avec le Carnaval ou un festival, consultez le programme à l’avance."
+      ],
+      es: [
+        "Mindelo, en la isla de São Vicente, es reconocido como uno de los grandes centros culturales de Cabo Verde. La ciudad creció alrededor de Porto Grande, una bahía natural importante para las rutas marítimas del Atlántico que contribuyó a formar una sociedad cosmopolita y musical.",
+        "La música forma parte de la vida cotidiana y de la proyección internacional de Mindelo. La morna, la coladeira y otros géneros tienen presencia en bares, salas de espectáculos y festivales. La ciudad también es conocida por su Carnaval, las artes y su vínculo con figuras destacadas de la cultura caboverdiana, como Cesária Évora.",
+        "El centro reúne edificios históricos, mercados, calles comerciales y espacios culturales. La bahía y Monte Cara forman un paisaje que se ha convertido en una de las imágenes más reconocidas del país.",
+        "Sugerencia para la visita: descubra el centro a pie, busque música en directo y pruebe la gastronomía local. Si su viaje coincide con el Carnaval o un festival, consulte el programa con antelación."
+      ]
+    },
+    "Paul e os vales verdes": {
+      en: [
+        "Santo Antão is known for its mountainous terrain and deep valleys. In the municipality of Paul, the combination of altitude, humidity and water supports varied agriculture, including sugar-cane fields, vegetable gardens, fruit trees and small settlements set into the hillsides.",
+        "Paths between villages reveal terraced fields, streams and landscapes that change at every turn. Farming and the production of local goods, such as grogue, are part of the region's economy and culture.",
+        "The island is a popular destination for hiking, but routes vary greatly in length and difficulty. Respect local communities, take all rubbish with you and check trail conditions before setting out.",
+        "Visitor tip: take your time exploring a valley, taste local products and consider hiring a guide for mountain routes."
+      ],
+      fr: [
+        "Santo Antão est connue pour son relief montagneux et ses vallées profondes. Dans la commune de Paul, l’altitude, l’humidité et l’eau favorisent une agriculture diversifiée : champs de canne à sucre, potagers, arbres fruitiers et petits villages accrochés aux versants.",
+        "Les chemins entre les villages dévoilent des terrasses cultivées, des ruisseaux et des paysages qui changent à chaque virage. L’agriculture et la transformation de produits locaux, comme le grogue, font partie de l’économie et de la culture de la région.",
+        "L’île attire de nombreux amateurs de randonnée, mais les itinéraires varient fortement en longueur et en difficulté. Il est important de respecter les communautés, de ne laisser aucun déchet et de vérifier l’état des sentiers avant le départ.",
+        "Conseil de visite : prenez le temps de découvrir une vallée, goûtez aux produits locaux et envisagez un guide pour les parcours de montagne."
+      ],
+      es: [
+        "Santo Antão es conocida por su relieve montañoso y sus valles profundos. En el municipio de Paul, la combinación de altitud, humedad y agua favorece una agricultura variada, con campos de caña de azúcar, huertos, árboles frutales y pequeñas localidades en las laderas.",
+        "Los caminos entre aldeas muestran terrazas agrícolas, arroyos y paisajes que cambian en cada curva. La producción agrícola y la elaboración de productos locales, como el grogue, forman parte de la economía y la cultura de la región.",
+        "La isla es muy apreciada para practicar senderismo, pero las rutas varían mucho en longitud y dificultad. Conviene respetar a las comunidades, no dejar residuos y comprobar el estado de los senderos antes de salir.",
+        "Sugerencia para la visita: explore un valle sin prisas, pruebe los productos locales y considere contratar un guía para las rutas de montaña."
+      ]
+    },
+    "Monte Gordo e a paisagem de São Nicolau": {
+      en: [
+        "São Nicolau combines mountains, valleys and small villages with a cultural life that has played an important role in the country's history. Monte Gordo Natural Park protects a high-altitude area with plant species and landscapes characteristic of the island's interior.",
+        "Ribeira Brava, with its urban layout and historic buildings, is one of the best-known centres. The island also has strong links to education and literature: the former São Nicolau Seminary-Lyceum influenced generations and Cabo Verdean intellectual life.",
+        "Nature and tranquillity are part of the island's appeal, but mountain roads and paths require some planning. The best way to discover São Nicolau is to give its communities time and talk with local residents.",
+        "Visitor tip: explore Ribeira Brava, look for local products and stories, and set aside a day to discover the landscapes of Monte Gordo."
+      ],
+      fr: [
+        "São Nicolau associe montagnes, vallées et petits villages à une vie culturelle qui a joué un rôle important dans l’histoire du pays. Le parc naturel de Monte Gordo protège une zone d’altitude avec des espèces végétales et des paysages caractéristiques de l’intérieur de l’île.",
+        "Ribeira Brava, avec son tissu urbain et ses bâtiments historiques, est l’un des centres les plus connus. L’île est également liée à l’éducation et à la littérature : l’ancien Séminaire-Lycée de São Nicolau a marqué la formation de plusieurs générations et la vie intellectuelle cabo-verdienne.",
+        "La nature et la tranquillité font partie du charme de l’île, mais les routes et les chemins de montagne demandent un peu d’organisation. Pour découvrir São Nicolau, prenez le temps de visiter les localités et d’échanger avec leurs habitants.",
+        "Conseil de visite : découvrez Ribeira Brava, recherchez les produits et les récits locaux et consacrez une journée aux paysages de Monte Gordo."
+      ],
+      es: [
+        "São Nicolau combina montañas, valles y pequeñas localidades con una vida cultural de gran importancia en la historia del país. El Parque Natural de Monte Gordo protege una zona de altura con especies vegetales y paisajes característicos del interior de la isla.",
+        "Ribeira Brava, con su trazado urbano y sus edificios históricos, es uno de los centros más conocidos. La isla también mantiene una fuerte relación con la educación y la literatura: el antiguo Seminario-Liceo de São Nicolau influyó en la formación de varias generaciones y en la vida intelectual caboverdiana.",
+        "La naturaleza y la tranquilidad forman parte del encanto de la isla, pero las carreteras y los caminos de montaña requieren cierta planificación. La mejor forma de conocer São Nicolau es dedicar tiempo a sus localidades y conversar con sus habitantes.",
+        "Sugerencia para la visita: descubra Ribeira Brava, busque productos e historias locales y reserve un día para conocer los paisajes de Monte Gordo."
+      ]
+    },
+    "Deserto de Viana e praias sem fim": {
+      en: [
+        "Boa Vista stands out for its dunes, long beaches and open landscapes shaped by wind and sea. Viana Desert is a field of dunes formed by windblown sand, creating a distinctive setting in the archipelago.",
+        "Sal Rei is the island's main urban centre and a starting point for exploring Boa Vista. The coast includes landmarks such as the Cabo Santa Maria shipwreck, while several beaches are important nesting areas for sea turtles. During nesting season, it is essential to follow conservation rules and avoid disturbing the animals.",
+        "The island offers sea activities and trips inland, but distances and road conditions make advance planning and responsible operators important.",
+        "Visitor tip: explore the dunes and coastline with local guidance and choose activities that respect wildlife and ecosystems."
+      ],
+      fr: [
+        "Boa Vista se distingue par ses dunes, ses longues plages et ses paysages ouverts façonnés par le vent et la mer. Le désert de Viana est un champ de dunes formé par le sable transporté par le vent, offrant un décor singulier dans l’archipel.",
+        "Sal Rei est le principal centre urbain de l’île et un point de départ pour explorer Boa Vista. La côte abrite des lieux emblématiques comme l’épave du Cabo Santa Maria, tandis que plusieurs plages sont des sites importants de ponte des tortues marines. Pendant la période de nidification, il est essentiel de respecter les règles de protection et de ne pas déranger les animaux.",
+        "L’île propose des activités en mer et des excursions à l’intérieur des terres, mais les distances et l’état des routes nécessitent une bonne organisation et le choix d’opérateurs responsables.",
+        "Conseil de visite : découvrez les dunes et le littoral avec un accompagnement local et privilégiez les activités respectueuses de la faune et des écosystèmes."
+      ],
+      es: [
+        "Boa Vista destaca por sus dunas, extensas playas y paisajes abiertos donde el viento y el mar están siempre presentes. El desierto de Viana es un campo de dunas formado por arenas transportadas por el viento, que crea un escenario singular en el archipiélago.",
+        "Sal Rei es el principal centro urbano y un punto de partida para explorar la isla. La costa conserva lugares emblemáticos, como el naufragio del Cabo Santa Maria, mientras que varias playas son importantes zonas de puesta de tortugas marinas. Durante la temporada de anidación, es fundamental respetar las normas de protección y evitar molestar a los animales.",
+        "La isla ofrece actividades en el mar y excursiones por el interior, pero las distancias y las condiciones de las carreteras recomiendan organizarse con antelación y elegir operadores responsables.",
+        "Sugerencia para la visita: conozca las dunas y la costa con acompañamiento local y elija actividades que respeten la fauna y los ecosistemas."
+      ]
+    },
   const islandCounts = (island: string) => published.filter((listing) => listing.island === island).length;
   const municipalityCounts = (island: string, municipality: string) =>
     published.filter((listing) => listing.island === island && listing.municipality === municipality).length;
