@@ -168,6 +168,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     " publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!": " published on CaboVerde Conecta. I would like more information. Thank you!",
     "Política de Privacidade": "Privacy Policy",
     "Feito para ligar Cabo Verde.": "Made to connect Cabo Verde.",
+    "Todos os direitos reservados.": "All rights reserved.",
     "CONTACTOS": "CONTACTS",
     "Apoio a utilizadores e anunciantes": "User and advertiser support",
     "INFORMAÇÃO": "INFORMATION",
@@ -580,6 +581,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Endereço copiado. Já pode colar no Instagram, YouTube ou onde desejar.": "Adresse copiée. Vous pouvez maintenant la coller sur Instagram, YouTube ou ailleurs.",
     "Política de Privacidade": "Politique de confidentialité",
     "Feito para ligar Cabo Verde.": "Fait pour connecter le Cabo Verde.",
+    "Todos os direitos reservados.": "Tous droits réservés.",
     "CONTACTOS": "CONTACTS",
     "Apoio a utilizadores e anunciantes": "Assistance aux utilisateurs et aux annonceurs",
     "INFORMAÇÃO": "INFORMATIONS",
@@ -986,6 +988,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Endereço copiado. Já pode colar no Instagram, YouTube ou onde desejar.": "Dirección copiada. Ya puedes pegarla en Instagram, YouTube o donde quieras.",
     "Política de Privacidade": "Política de privacidad",
     "Feito para ligar Cabo Verde.": "Hecho para conectar Cabo Verde.",
+    "Todos os direitos reservados.": "Todos los derechos reservados.",
     "CONTACTOS": "CONTACTO",
     "Apoio a utilizadores e anunciantes": "Atención a usuarios y anunciantes",
     "INFORMAÇÃO": "INFORMACIÓN",
@@ -3603,7 +3606,7 @@ export default function App() {
           </div>
         </div>
         <div style={{ maxWidth: 1200, margin: "2rem auto 0", paddingTop: "1rem", borderTop: "1px solid rgba(181,195,216,0.12)", display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".75rem", flexWrap: "wrap", color: "#8192AA", fontSize: ".76rem" }}>
-          <span>© {new Date().getFullYear()} CaboVerde Conecta. Todos os direitos reservados.</span>
+          <span>© {new Date().getFullYear()} CaboVerde Conecta. {t("Todos os direitos reservados.")}</span>
           <span >{t("Feito para ligar Cabo Verde.")}</span>
         </div>
       </footer>
@@ -3636,7 +3639,7 @@ export default function App() {
               <div><span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 800, letterSpacing: ".1em" }}>CABOVERDE CONECTA</span><h2 id="privacy-title" style={{ color: "#F8FAFC", margin: ".2rem 0 0", fontSize: "1.55rem" }} >{t("Política de Privacidade")}</h2></div>
               <button type="button" onClick={() => setPrivacyOpen(false)} aria-label={t("Fechar política de privacidade")} style={{ ...secondaryBtnStyle, width: "auto", padding: ".55rem .8rem" }}>{t("Fechar ×")}</button>
             </div>
-            <p style={{ color: "#AFC0D5", fontSize: ".82rem" }}>{t("Última atualização:")} 28 de novembro de 2026</p>
+            <p style={{ color: "#AFC0D5", fontSize: ".82rem" }}>{t("Última atualização:")} {new Intl.DateTimeFormat(language === "en" ? "en-GB" : language === "fr" ? "fr-FR" : language === "es" ? "es-ES" : "pt-CV", { day: "numeric", month: "long", year: "numeric" }).format(new Date(2026, 10, 28))}</p>
             <p>{t("Esta política explica, de forma clara, como o CaboVerde Conecta recolhe, utiliza, conserva e protege informações quando visita a plataforma, cria uma conta, publica um anúncio ou entra em contacto connosco.")}</p>
             <h3 style={{ color: "#F8FAFC" }}>{t("1. Que informações podemos recolher")}</h3>
             <p>{t("Podemos tratar dados de conta e autenticação (como nome, endereço de email e dados necessários para iniciar sessão, incluindo através do Google); dados fornecidos nos anúncios (título, descrição, localização, fotografias, preço e contactos que o anunciante decida divulgar); mensagens enviadas ao suporte; denúncias de anúncios; e informação técnica básica necessária para segurança, funcionamento e diagnóstico da plataforma.")}</p>
