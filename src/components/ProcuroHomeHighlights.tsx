@@ -11,6 +11,7 @@ const translations: Record<string, Partial<Record<Exclude<HighlightLanguage, "pt
   "Orçamento:": { en: "Budget:", fr: "Budget :", es: "Presupuesto:" },
   "Ver pedido e responder →": { en: "View request and reply →", fr: "Voir la demande et répondre →", es: "Ver solicitud y responder →" },
   "Pedido anterior": { en: "Previous request", fr: "Demande précédente", es: "Solicitud anterior" },
+  "Próximo pedido": { en: "Next request", fr: "Demande suivante", es: "Siguiente solicitud" },
   "Mostrar pedido ": { en: "Show request ", fr: "Afficher la demande ", es: "Mostrar solicitud " },
   "Pedido ": { en: "Request ", fr: "Demande ", es: "Solicitud " },
   " de ": { en: " of ", fr: " sur ", es: " de " },
@@ -170,7 +171,7 @@ export default function ProcuroHomeHighlights({ onOpen, language = "pt" }: { onO
               <button key={entry.id} type="button" className="procuro-carousel-dot" aria-label={`${t("Mostrar pedido ")}${index + 1}`} aria-current={index === activeIndex ? "true" : undefined} onClick={() => setActiveIndex(index)} style={{ width: index === activeIndex ? 12 : 5, height: 5, padding: 0, border: 0, borderRadius: 99, background: index === activeIndex ? "#38D6A0" : "rgba(181,195,216,.42)", cursor: "pointer", transition: "all .15s ease" }} />
             ))}
           </div>
-          <button type="button" className="procuro-carousel-arrow" aria-label="Próximo pedido" onClick={() => move(1)} style={{ width: 36, height: 36, borderRadius: 999, border: "1px solid rgba(181,195,216,.28)", background: "rgba(255,255,255,.06)", color: "#F8FAFC", fontSize: "1.15rem", cursor: "pointer" }}>›</button>
+          <button type="button" className="procuro-carousel-arrow" aria-label={t("Próximo pedido")} onClick={() => move(1)} style={{ width: 36, height: 36, borderRadius: 999, border: "1px solid rgba(181,195,216,.28)", background: "rgba(255,255,255,.06)", color: "#F8FAFC", fontSize: "1.15rem", cursor: "pointer" }}>›</button>
         </div>
       )}
       <style>{`@keyframes procuroSlideIn { 0% { opacity: 0; transform: translate3d(6px,0,0); } 100% { opacity: 1; transform: translate3d(0,0,0); } }`}</style>
