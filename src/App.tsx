@@ -19,6 +19,64 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Categoria":"Category","Subcategoria":"Subcategory","Ilha":"Island","Concelho":"Municipality","Preço mínimo":"Minimum price","Preço máximo":"Maximum price","Ordenar anúncios":"Sort listings",
     "Entre na sua conta para consultar os anúncios associados ao seu perfil em qualquer dispositivo.":"Sign in to view listings associated with your profile on any device.",
     "A verificar sessão segura...":"Checking secure session...","Consulte estados, edite publicações e acompanhe os seus destaques.":"Check statuses, edit listings and follow your featured promotions."
+        "{t("SUBMISSÃO DE ANÚNCIO")}":"LISTING SUBMISSION",
+    "Publicar Anúncio":"Post a Listing",
+    "{t("Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios gratuitos são publicados automaticamente; a equipa poderá analisá-los depois e pedir melhorias. O pagamento dos anúncios pagos continua sujeito a confirmação.")}":"Publish with just four essentials: title, at least one photo, location and contact details. Free listings are published automatically; our team may review them later and request improvements. Paid listings are published after payment confirmation.",
+    "{t("Anúncio submetido com sucesso!")}":"Listing submitted successfully!",
+    "O anúncio fica visível imediatamente e recebe a indicação «Novo anúncio» durante 24 horas. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário.":"Your listing is visible immediately and marked “New listing” for 24 hours. Our team may review it later and notify you if improvements are needed.",
+    "O anúncio será publicado depois da confirmação do pagamento e da validação dos quatro elementos essenciais.":"Your listing will be published after payment is confirmed and the four essential details are validated.",
+    "Continuar":"Continue",
+    "{t("1. Dados Principais e Localização")}":"1. Main Details and Location",
+    "Título do anúncio (ex.: Moradia T2 no Tarrafal)":"Listing title (e.g. 2-bedroom house in Tarrafal)",
+    "{t("＋ Outra categoria — escrever")}":"＋ Other category — enter manually",
+    "{t("− Usar uma categoria da lista")}":"− Use a category from the list",
+    "+ Não encontrou a categoria? Adicionar outra":"+ Can't find the category? Add another",
+    "Escreva a nova categoria (ex.: Instrumentos náuticos)":"Enter the new category (e.g. nautical equipment)",
+    "− Usar uma subcategoria da lista":"− Use a subcategory from the list",
+    "+ Não encontrou o produto ou serviço? Adicionar outro":"+ Can't find the product or service? Add another",
+    "Descreva o produto, subproduto ou serviço":"Describe the product, sub-product or service",
+    "Escreva o produto, subproduto ou serviço":"Enter the product, sub-product or service",
+    "Preço ou valor (opcional — deixe em branco para preço sob consulta)":"Price or value (optional — leave blank for price on request)",
+    "{t("Usaremos automaticamente o email da sua conta para gerir o anúncio. Não precisa de o preencher novamente.")}":"We will automatically use your account email to manage the listing. You do not need to enter it again.",
+    "URL da imagem (enquadrada em 4:3 com ampliação ao clicar)":"Image URL (4:3 crop, click to enlarge)",
+    "Descreva o imóvel, viatura, produto, serviço ou oportunidade...":"Describe the property, vehicle, product, service or opportunity...",
+    "{t("2. Fotografias")}":"2. Photos",
+    "{t("É necessária pelo menos uma fotografia. Vídeos são opcionais.")}":"At least one photo is required. Videos are optional.",
+    "{t("A carregar gestor de fotografias…")}":"Loading photo manager…",
+    "{t("3. Tipo de anúncio e preço")}":"3. Listing type and price",
+    "{t("Campanha de lançamento: anúncio Normal gratuito para os primeiros 50.")}":"Launch campaign: free Standard listing for the first 50.",
+    "{t("Durante a campanha, os destaques Premium são atribuídos gratuitamente pela administração a anúncios selecionados.")}":"During the campaign, Premium highlights are assigned free of charge by the administration to selected listings.",
+    "{t("Escolha uma das duas modalidades. Ambas têm duração de 30 dias.")}":"Choose one of the two options. Both last 30 days.",
+    "{t("Anúncio Normal — 1.500 CVE")}":"Standard Listing — 1,500 CVE",
+    "{t("Publicação durante 30 dias")}":"Published for 30 days",
+    "{t("Anúncio Premium — 2.500 CVE")}":"Premium Listing — 2,500 CVE",
+    "{t("Mais visibilidade e destaque durante 30 dias")}":"More visibility and prominence for 30 days",
+    "{t("Depois de submeter, aceda a Minha Conta para gerar o código CVC e efetuar a transferência. A publicação fica pendente até à confirmação do pagamento e moderação.")}":"After submitting, go to My Account to generate your CVC code and make the transfer. Publication remains pending until payment confirmation and moderation.",
+    "{t("Pré-visualização do anúncio")}":"Listing preview",
+    "{t("Veja como os dados principais ficarão antes de publicar.")}":"See how the main details will look before publishing.",
+    "Ocultar pré-visualização":"Hide preview",
+    "Ver pré-visualização":"View preview",
+    "Preço a indicar":"Price to be confirmed",
+    "ficheiro(s) selecionado(s)":"file(s) selected",
+    "Pré-visualização privada · ainda não publicado":"Private preview · not published yet",
+    "A publicar anúncio… Não feche esta página":"Publishing listing… Do not close this page",
+    "Preço mais baixo":"Lowest price",
+    "Preço mais alto":"Highest price",
+    "Limpar filtros":"Clear filters",
+    "Categorias do Marketplace":"Marketplace categories",
+    "anúncio(s) no Marketplace":"listing(s) in the Marketplace",
+    "Nenhum anúncio do Marketplace corresponde aos filtros":"No Marketplace listings match these filters",
+    "Ainda não existem anúncios publicados":"There are no published listings yet",
+    "Experimente alterar as palavras, aumentar o intervalo de preço ou retirar alguns filtros. Os resultados de Procuro & Ofereço, quando existirem, aparecem separadamente acima.":"Try changing your keywords, widening the price range or removing some filters. Any Requests & Offers results appear separately above.",
+    "Os anúncios aprovados aparecerão aqui. Entretanto, pode explorar Procuro & Ofereço para encontrar oportunidades.":"Approved listings will appear here. In the meantime, explore Requests & Offers to find opportunities.",
+    "Ver todos os anúncios":"View all listings",
+    "Ver detalhes do anúncio":"View listing details",
+    "{t("Contactar via WhatsApp")}":"Contact via WhatsApp",
+    "Ligar":"Call",
+    "Preço sob consulta":"Price on request",
+    "EM DESTAQUE":"FEATURED",
+    "Alternativa relacionada":"Related alternative",
+    "Novo anúncio":"New listing",
   },
   fr: {
     "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Campagne de lancement : jusqu’à 50 annonces gratuites · Après la campagne : 1 500 CVE",
@@ -35,6 +93,64 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Categoria":"Catégorie","Subcategoria":"Sous-catégorie","Ilha":"Île","Concelho":"Commune","Preço mínimo":"Prix minimum","Preço máximo":"Prix maximum","Ordenar anúncios":"Trier les annonces",
     "Entre na sua conta para consultar os anúncios associados ao seu perfil em qualquer dispositivo.":"Connectez-vous pour consulter les annonces associées à votre profil sur n’importe quel appareil.",
     "A verificar sessão segura...":"Vérification de la session sécurisée...","Consulte estados, edite publicações e acompanhe os seus destaques.":"Consultez les statuts, modifiez vos annonces et suivez vos mises en avant."
+        "SUBMISSÃO DE ANÚNCIO":"PUBLICATION D’ANNONCE",
+    "Publicar Anúncio":"Publier une annonce",
+    "Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios gratuitos são publicados automaticamente; a equipa poderá analisá-los depois e pedir melhorias. O pagamento dos anúncios pagos continua sujeito a confirmação.":"Publiez avec seulement quatre éléments essentiels : titre, au moins une photo, localisation et contact. Les annonces gratuites sont publiées automatiquement ; notre équipe peut les examiner ensuite et demander des améliorations. Les annonces payantes sont publiées après confirmation du paiement.",
+    "Anúncio submetido com sucesso!":"Annonce envoyée avec succès !",
+    "O anúncio fica visível imediatamente e recebe a indicação «Novo anúncio» durante 24 horas. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário.":"Votre annonce est immédiatement visible et marquée « Nouvelle annonce » pendant 24 heures. Notre équipe peut l’examiner ensuite et vous avertir si des améliorations sont nécessaires.",
+    "O anúncio será publicado depois da confirmação do pagamento e da validação dos quatro elementos essenciais.":"Votre annonce sera publiée après confirmation du paiement et validation des quatre informations essentielles.",
+    "Continuar":"Continuer",
+    "1. Dados Principais e Localização":"1. Informations principales et localisation",
+    "Título do anúncio (ex.: Moradia T2 no Tarrafal)":"Titre de l’annonce (ex. : maison T2 à Tarrafal)",
+    "＋ Outra categoria — escrever":"＋ Autre catégorie — saisir",
+    "− Usar uma categoria da lista":"− Utiliser une catégorie de la liste",
+    "+ Não encontrou a categoria? Adicionar outra":"+ Catégorie introuvable ? En ajouter une",
+    "Escreva a nova categoria (ex.: Instrumentos náuticos)":"Saisissez la nouvelle catégorie (ex. : équipements nautiques)",
+    "− Usar uma subcategoria da lista":"− Utiliser une sous-catégorie de la liste",
+    "+ Não encontrou o produto ou serviço? Adicionar outro":"+ Produit ou service introuvable ? En ajouter un",
+    "Descreva o produto, subproduto ou serviço":"Décrivez le produit, sous-produit ou service",
+    "Escreva o produto, subproduto ou serviço":"Saisissez le produit, sous-produit ou service",
+    "Preço ou valor (opcional — deixe em branco para preço sob consulta)":"Prix ou valeur (facultatif — laissez vide pour un prix sur demande)",
+    "Usaremos automaticamente o email da sua conta para gerir o anúncio. Não precisa de o preencher novamente.":"Nous utiliserons automatiquement l’adresse e-mail de votre compte pour gérer l’annonce. Vous n’avez pas besoin de la saisir à nouveau.",
+    "URL da imagem (enquadrada em 4:3 com ampliação ao clicar)":"URL de l’image (format 4:3, agrandissement au clic)",
+    "Descreva o imóvel, viatura, produto, serviço ou oportunidade...":"Décrivez le bien, véhicule, produit, service ou opportunité...",
+    "2. Fotografias":"2. Photos",
+    "É necessária pelo menos uma fotografia. Vídeos são opcionais.":"Au moins une photo est requise. Les vidéos sont facultatives.",
+    "A carregar gestor de fotografias…":"Chargement du gestionnaire de photos…",
+    "3. Tipo de anúncio e preço":"3. Type d’annonce et prix",
+    "Campanha de lançamento: anúncio Normal gratuito para os primeiros 50.":"Campagne de lancement : annonce Standard gratuite pour les 50 premiers.",
+    "Durante a campanha, os destaques Premium são atribuídos gratuitamente pela administração a anúncios selecionados.":"Pendant la campagne, les mises en avant Premium sont offertes par l’administration à certaines annonces.",
+    "Escolha uma das duas modalidades. Ambas têm duração de 30 dias.":"Choisissez l’une des deux formules. Toutes deux durent 30 jours.",
+    "Anúncio Normal — 1.500 CVE":"Annonce Standard — 1 500 CVE",
+    "Publicação durante 30 dias":"Publication pendant 30 jours",
+    "Anúncio Premium — 2.500 CVE":"Annonce Premium — 2 500 CVE",
+    "Mais visibilidade e destaque durante 30 dias":"Plus de visibilité et de mise en avant pendant 30 jours",
+    "Depois de submeter, aceda a Minha Conta para gerar o código CVC e efetuar a transferência. A publicação fica pendente até à confirmação do pagamento e moderação.":"Après l’envoi, accédez à Mon compte pour générer le code CVC et effectuer le virement. La publication reste en attente jusqu’à la confirmation du paiement et à la modération.",
+    "Pré-visualização do anúncio":"Aperçu de l’annonce",
+    "Veja como os dados principais ficarão antes de publicar.":"Voyez à quoi ressembleront les informations principales avant publication.",
+    "Ocultar pré-visualização":"Masquer l’aperçu",
+    "Ver pré-visualização":"Voir l’aperçu",
+    "Preço a indicar":"Prix à préciser",
+    "ficheiro(s) selecionado(s)":"fichier(s) sélectionné(s)",
+    "Pré-visualização privada · ainda não publicado":"Aperçu privé · pas encore publié",
+    "A publicar anúncio… Não feche esta página":"Publication de l’annonce… Ne fermez pas cette page",
+    "Preço mais baixo":"Prix le plus bas",
+    "Preço mais alto":"Prix le plus élevé",
+    "Limpar filtros":"Effacer les filtres",
+    "Categorias do Marketplace":"Catégories du marché",
+    "anúncio(s) no Marketplace":"annonce(s) sur le marché",
+    "Nenhum anúncio do Marketplace corresponde aos filtros":"Aucune annonce ne correspond à ces filtres",
+    "Ainda não existem anúncios publicados":"Aucune annonce n’a encore été publiée",
+    "Experimente alterar as palavras, aumentar o intervalo de preço ou retirar alguns filtros. Os resultados de Procuro & Ofereço, quando existirem, aparecem separadamente acima.":"Essayez de modifier les mots-clés, d’élargir la fourchette de prix ou de supprimer des filtres. Les résultats de Demandes et offres apparaissent séparément ci-dessus.",
+    "Os anúncios aprovados aparecerão aqui. Entretanto, pode explorar Procuro & Ofereço para encontrar oportunidades.":"Les annonces approuvées apparaîtront ici. En attendant, explorez Demandes et offres pour trouver des opportunités.",
+    "Ver todos os anúncios":"Voir toutes les annonces",
+    "Ver detalhes do anúncio":"Voir les détails de l’annonce",
+    "Contactar via WhatsApp":"Contacter par WhatsApp",
+    "Ligar":"Appeler",
+    "Preço sob consulta":"Prix sur demande",
+    "EM DESTAQUE":"À LA UNE",
+    "Alternativa relacionada":"Alternative associée",
+    "Novo anúncio":"Nouvelle annonce",
   },
   es: {
     "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Campaña de lanzamiento: hasta 50 anuncios gratis · Después de la campaña: 1.500 CVE",
@@ -51,6 +167,64 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Categoria":"Categoría","Subcategoria":"Subcategoría","Ilha":"Isla","Concelho":"Municipio","Preço mínimo":"Precio mínimo","Preço máximo":"Precio máximo","Ordenar anúncios":"Ordenar anuncios",
     "Entre na sua conta para consultar os anúncios associados ao seu perfil em qualquer dispositivo.":"Inicia sesión para consultar los anuncios asociados a tu perfil desde cualquier dispositivo.",
     "A verificar sessão segura...":"Verificando sesión segura...","Consulte estados, edite publicações e acompanhe os seus destaques.":"Consulta estados, edita publicaciones y sigue tus anuncios destacados."
+        "SUBMISSÃO DE ANÚNCIO":"PUBLICACIÓN DE ANUNCIOS",
+    "Publicar Anúncio":"Publicar anuncio",
+    "Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios gratuitos são publicados automaticamente; a equipa poderá analisá-los depois e pedir melhorias. O pagamento dos anúncios pagos continua sujeito a confirmação.":"Publica con solo cuatro elementos esenciales: título, al menos una foto, ubicación y contacto. Los anuncios gratuitos se publican automáticamente; nuestro equipo puede revisarlos después y solicitar mejoras. Los anuncios de pago se publican tras confirmar el pago.",
+    "Anúncio submetido com sucesso!":"¡Anuncio enviado correctamente!",
+    "O anúncio fica visível imediatamente e recebe a indicação «Novo anúncio» durante 24 horas. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário.":"Tu anuncio será visible inmediatamente y tendrá la etiqueta «Anuncio nuevo» durante 24 horas. Nuestro equipo podrá revisarlo después y avisarte si necesita mejoras.",
+    "O anúncio será publicado depois da confirmação do pagamento e da validação dos quatro elementos essenciais.":"El anuncio se publicará después de confirmar el pago y validar los cuatro datos esenciales.",
+    "Continuar":"Continuar",
+    "1. Dados Principais e Localização":"1. Datos principales y ubicación",
+    "Título do anúncio (ex.: Moradia T2 no Tarrafal)":"Título del anuncio (p. ej., casa de 2 dormitorios en Tarrafal)",
+    "＋ Outra categoria — escrever":"＋ Otra categoría — escribir",
+    "− Usar uma categoria da lista":"− Usar una categoría de la lista",
+    "+ Não encontrou a categoria? Adicionar outra":"+ ¿No encuentras la categoría? Añadir otra",
+    "Escreva a nova categoria (ex.: Instrumentos náuticos)":"Escribe la nueva categoría (p. ej., equipos náuticos)",
+    "− Usar uma subcategoria da lista":"− Usar una subcategoría de la lista",
+    "+ Não encontrou o produto ou serviço? Adicionar outro":"+ ¿No encuentras el producto o servicio? Añadir otro",
+    "Descreva o produto, subproduto ou serviço":"Describe el producto, subproducto o servicio",
+    "Escreva o produto, subproduto ou serviço":"Escribe el producto, subproducto o servicio",
+    "Preço ou valor (opcional — deixe em branco para preço sob consulta)":"Precio o valor (opcional — déjalo en blanco si es a consultar)",
+    "Usaremos automaticamente o email da sua conta para gerir o anúncio. Não precisa de o preencher novamente.":"Usaremos automáticamente el correo de tu cuenta para gestionar el anuncio. No necesitas introducirlo de nuevo.",
+    "URL da imagem (enquadrada em 4:3 com ampliação ao clicar)":"URL de la imagen (formato 4:3, ampliar al hacer clic)",
+    "Descreva o imóvel, viatura, produto, serviço ou oportunidade...":"Describe el inmueble, vehículo, producto, servicio u oportunidad...",
+    "2. Fotografias":"2. Fotografías",
+    "É necessária pelo menos uma fotografia. Vídeos são opcionais.":"Se requiere al menos una fotografía. Los vídeos son opcionales.",
+    "A carregar gestor de fotografias…":"Cargando el gestor de fotografías…",
+    "3. Tipo de anúncio e preço":"3. Tipo de anuncio y precio",
+    "Campanha de lançamento: anúncio Normal gratuito para os primeiros 50.":"Campaña de lanzamiento: anuncio Estándar gratis para los primeros 50.",
+    "Durante a campanha, os destaques Premium são atribuídos gratuitamente pela administração a anúncios selecionados.":"Durante la campaña, la administración ofrece destacados Premium gratuitos a anuncios seleccionados.",
+    "Escolha uma das duas modalidades. Ambas têm duração de 30 dias.":"Elige una de las dos modalidades. Ambas duran 30 días.",
+    "Anúncio Normal — 1.500 CVE":"Anuncio Estándar — 1.500 CVE",
+    "Publicação durante 30 dias":"Publicado durante 30 días",
+    "Anúncio Premium — 2.500 CVE":"Anuncio Premium — 2.500 CVE",
+    "Mais visibilidade e destaque durante 30 dias":"Más visibilidad y protagonismo durante 30 días",
+    "Depois de submeter, aceda a Minha Conta para gerar o código CVC e efetuar a transferência. A publicação fica pendente até à confirmação do pagamento e moderação.":"Después de enviar, ve a Mi cuenta para generar el código CVC y realizar la transferencia. La publicación queda pendiente hasta confirmar el pago y la moderación.",
+    "Pré-visualização do anúncio":"Vista previa del anuncio",
+    "Veja como os dados principais ficarão antes de publicar.":"Mira cómo se verán los datos principales antes de publicar.",
+    "Ocultar pré-visualização":"Ocultar vista previa",
+    "Ver pré-visualização":"Ver vista previa",
+    "Preço a indicar":"Precio por indicar",
+    "ficheiro(s) selecionado(s)":"archivo(s) seleccionado(s)",
+    "Pré-visualização privada · ainda não publicado":"Vista previa privada · aún no publicado",
+    "A publicar anúncio… Não feche esta página":"Publicando anuncio… No cierres esta página",
+    "Preço mais baixo":"Precio más bajo",
+    "Preço mais alto":"Precio más alto",
+    "Limpar filtros":"Limpiar filtros",
+    "Categorias do Marketplace":"Categorías del mercado",
+    "anúncio(s) no Marketplace":"anuncio(s) en el mercado",
+    "Nenhum anúncio do Marketplace corresponde aos filtros":"Ningún anuncio coincide con estos filtros",
+    "Ainda não existem anúncios publicados":"Todavía no hay anuncios publicados",
+    "Experimente alterar as palavras, aumentar o intervalo de preço ou retirar alguns filtros. Os resultados de Procuro & Ofereço, quando existirem, aparecem separadamente acima.":"Prueba a cambiar las palabras, ampliar el rango de precios o quitar algunos filtros. Los resultados de Busco y ofrezco aparecen por separado arriba.",
+    "Os anúncios aprovados aparecerão aqui. Entretanto, pode explorar Procuro & Ofereço para encontrar oportunidades.":"Los anuncios aprobados aparecerán aquí. Mientras tanto, explora Busco y ofrezco para encontrar oportunidades.",
+    "Ver todos os anúncios":"Ver todos los anuncios",
+    "Ver detalhes do anúncio":"Ver detalles del anuncio",
+    "Contactar via WhatsApp":"Contactar por WhatsApp",
+    "Ligar":"Llamar",
+    "Preço sob consulta":"Precio a consultar",
+    "EM DESTAQUE":"DESTACADO",
+    "Alternativa relacionada":"Alternativa relacionada",
+    "Novo anúncio":"Anuncio nuevo",
   }
 };
 const shareLinkStyle: React.CSSProperties = { display: "flex", alignItems: "center", justifyContent: "center", minHeight: 46, padding: ".7rem .75rem", border: "1px solid rgba(181,195,216,.24)", borderRadius: 10, color: "#E6EEF8", background: "rgba(255,255,255,.055)", textDecoration: "none", textAlign: "center", fontSize: ".88rem", fontWeight: 750 };
@@ -1635,11 +1809,11 @@ export default function App() {
             {publicListings.length === 0 ? (
               <div style={{ ...panelStyle, textAlign: "center", color: "#B5C3D8", padding: "2rem 1.25rem", border: "1px solid rgba(96,165,250,0.25)" }}>
                 <div style={{ width: 54, height: 54, margin: "0 auto 0.9rem", borderRadius: 16, display: "grid", placeItems: "center", background: "rgba(96,165,250,0.12)", border: "1px solid rgba(96,165,250,0.22)", fontSize: 24 }}>⌕</div>
-                <strong style={{ color: "#F8FAFC", fontSize: "1.05rem" }}>{query || category || subcategory || island || municipality || minPrice || maxPrice ? "Nenhum anúncio do Marketplace corresponde aos filtros" : "Ainda não existem anúncios publicados"}</strong>
+                <strong style={{ color: "#F8FAFC", fontSize: "1.05rem" }}>{t(query || category || subcategory || island || municipality || minPrice || maxPrice ? "Nenhum anúncio do Marketplace corresponde aos filtros" : "Ainda não existem anúncios publicados")}</strong>
                 <p style={{ margin: "0.55rem auto 1rem", fontSize: "0.9rem", lineHeight: 1.6, maxWidth: 480 }}>
                   {query || category || subcategory || island || municipality || minPrice || maxPrice ? "Experimente alterar as palavras, aumentar o intervalo de preço ou retirar alguns filtros. Os resultados de Procuro & Ofereço, quando existirem, aparecem separadamente acima." : "Os anúncios aprovados aparecerão aqui. Entretanto, pode explorar Procuro & Ofereço para encontrar oportunidades."}
                 </p>
-                {(query || category || subcategory || island || municipality || minPrice || maxPrice) && <button type="button" onClick={() => { setQuery(""); setCategory(""); setSubcategory(""); setIsland(""); setMunicipality(""); setMinPrice(""); setMaxPrice(""); setSortOrder("newest"); }} style={secondaryBtnStyle}>Ver todos os anúncios</button>}
+                {(query || category || subcategory || island || municipality || minPrice || maxPrice) && <button type="button" onClick={() => { setQuery(""); setCategory(""); setSubcategory(""); setIsland(""); setMunicipality(""); setMinPrice(""); setMaxPrice(""); setSortOrder("newest"); }} style={secondaryBtnStyle}>{t("Ver todos os anúncios")}</button>}
               </div>
             ) : (
               <>
@@ -1719,7 +1893,7 @@ export default function App() {
                       <strong style={{ color: "#5EEAD4", fontSize: "1.2rem", lineHeight: 1.3 }}>{ad.price || "Preço sob consulta"}</strong>
                     </div>
                     <ListingDescription description={ad.description} />
-                    <button type="button" onClick={() => openListingDetails(ad)} style={{ ...secondaryBtnStyle, width: "100%", marginTop: "0.15rem", borderColor: "rgba(96,165,250,0.4)", color: "#BFDBFE" }}>Ver detalhes do anúncio <span aria-hidden="true">→</span></button>
+                    <button type="button" onClick={() => openListingDetails(ad)} style={{ ...secondaryBtnStyle, width: "100%", marginTop: "0.15rem", borderColor: "rgba(96,165,250,0.4)", color: "#BFDBFE" }}>{t("Ver detalhes do anúncio")} <span aria-hidden="true">→</span></button>
                     {professionalPageSlugs[ad.ownerAccountId] && <a href={"/profissional/" + professionalPageSlugs[ad.ownerAccountId]} style={{ color: "#93C5FD", fontSize: ".82rem", fontWeight: 750, textDecoration: "none" }}>Conhecer empresa / profissional →</a>}
                     {(mediaByListing[ad.id] || []).some((media) => media.type === "video") && (
                       <div style={{ display: "flex", gap: 6, overflowX: "auto" }}>
@@ -1770,7 +1944,7 @@ export default function App() {
           <section style={panelStyle}>
             <div style={{ marginBottom: "1.1rem" }}>
               <span style={eyebrowStyle("#8B5CF6")}>SUBMISSÃO DE ANÚNCIO</span>
-              <h1 style={{ margin: "0.25rem 0 0.4rem", fontSize: "1.65rem" }}>Publicar Anúncio</h1>
+              <h1 style={{ margin: "0.25rem 0 0.4rem", fontSize: "1.65rem" }}>{t("Publicar Anúncio")}</h1>
               <p style={{ margin: 0, color: "#B5C3D8", fontSize: "0.92rem", lineHeight: 1.5 }}>
                 Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios gratuitos são publicados automaticamente; a equipa poderá analisá-los depois e pedir melhorias. O pagamento dos anúncios pagos continua sujeito a confirmação.
               </p>
@@ -1787,7 +1961,7 @@ export default function App() {
                   <div style={{ fontSize: "2.5rem", marginBottom: 5 }}>🎉</div>
                   <strong style={{ display: "block", color: "#F8FAFC", fontSize: "1.18rem", marginBottom: 7 }}>Anúncio submetido com sucesso!</strong>
                   <p style={{ margin: "0 auto 0.9rem", maxWidth: 520, color: "#D7E6F4", lineHeight: 1.55, fontSize: "0.92rem" }}>{paymentMethod === "free_launch" ? "O anúncio fica visível imediatamente e recebe a indicação «Novo anúncio» durante 24 horas. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário." : "O anúncio será publicado depois da confirmação do pagamento e da validação dos quatro elementos essenciais."}</p>
-                  <button type="button" onClick={() => setSubmissionSuccess(false)} style={{ ...secondaryBtnStyle, borderColor: "rgba(56,214,160,0.55)" }}>Continuar</button>
+                  <button type="button" onClick={() => setSubmissionSuccess(false)} style={{ ...secondaryBtnStyle, borderColor: "rgba(56,214,160,0.55)" }}>{t("Continuar")}</button>
                 </div>
               </div>
             )}
@@ -1802,7 +1976,7 @@ export default function App() {
                   maxLength={100}
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  placeholder="Título do anúncio (ex.: Moradia T2 no Tarrafal)"
+                  placeholder={t("Título do anúncio (ex.: Moradia T2 no Tarrafal)")}
                   style={inputStyle}
                 />
                 <div style={{ display: "flex", justifyContent: "flex-end", color: "#94A3B8", fontSize: ".74rem", marginTop: "-.55rem" }}>
@@ -1837,10 +2011,10 @@ export default function App() {
                     <option value="__custom_category__">＋ Outra categoria — escrever</option>
                   </select>
                   <button type="button" onClick={() => { setUseCustomCategory((v) => !v); setUseCustomSubcategory(false); setCustomCategory(""); setCustomSubcategory(""); }} style={{ ...inputStyle, cursor: "pointer", color: "#BFDBFE", border: "1px dashed #60A5FA", background: "rgba(37,99,235,0.10)", textAlign: "left", fontWeight: 650 }}>
-                    {useCustomCategory ? "− Usar uma categoria da lista" : "+ Não encontrou a categoria? Adicionar outra"}
+                    {t(useCustomCategory ? "− Usar uma categoria da lista" : "+ Não encontrou a categoria? Adicionar outra")}
                   </button>
                   {useCustomCategory && (
-                    <input type="text" maxLength={60} value={customCategory} onChange={(e) => setCustomCategory(e.target.value)} placeholder="Escreva a nova categoria (ex.: Instrumentos náuticos)" style={inputStyle} />
+                    <input type="text" maxLength={60} value={customCategory} onChange={(e) => setCustomCategory(e.target.value)} placeholder={t("Escreva a nova categoria (ex.: Instrumentos náuticos)")} style={inputStyle} />
                   )}
                   {!useCustomCategory && (
                     <>
@@ -1848,12 +2022,12 @@ export default function App() {
                         {getCategorySubcategories(pubCategory).map((sub) => <option key={sub} value={sub}>{sub}</option>)}
                       </select>
                       <button type="button" onClick={() => { setUseCustomSubcategory((v) => !v); setCustomSubcategory(""); }} style={{ ...inputStyle, cursor: "pointer", color: "#BFDBFE", border: "1px dashed #60A5FA", background: "rgba(37,99,235,0.10)", textAlign: "left", fontWeight: 650 }}>
-                        {useCustomSubcategory ? "− Usar uma subcategoria da lista" : "+ Não encontrou o produto ou serviço? Adicionar outro"}
+                        {t(useCustomSubcategory ? "− Usar uma subcategoria da lista" : "+ Não encontrou o produto ou serviço? Adicionar outro")}
                       </button>
                     </>
                   )}
                   {(useCustomCategory || useCustomSubcategory) && (
-                    <input type="text" maxLength={80} value={customSubcategory} onChange={(e) => setCustomSubcategory(e.target.value)} placeholder={useCustomCategory ? "Descreva o produto, subproduto ou serviço" : "Escreva o produto, subproduto ou serviço"} style={inputStyle} />
+                    <input type="text" maxLength={80} value={customSubcategory} onChange={(e) => setCustomSubcategory(e.target.value)} placeholder={t(useCustomCategory ? "Descreva o produto, subproduto ou serviço" : "Escreva o produto, subproduto ou serviço")} style={inputStyle} />
                   )}
                   <select
                     value={pubIsland}
@@ -1888,7 +2062,7 @@ export default function App() {
                     type="text"
                     value={price}
                     onChange={(e) => setPrice(e.target.value)}
-                    placeholder="Preço ou valor (opcional — deixe em branco para preço sob consulta)"
+                    placeholder={t("Preço ou valor (opcional — deixe em branco para preço sob consulta)")}
                     style={inputStyle}
                   />
                   <input
@@ -1913,7 +2087,7 @@ export default function App() {
                   type="url"
                   value={imageUrl}
                   onChange={(e) => setImageUrl(e.target.value)}
-                  placeholder="URL da imagem (enquadrada em 4:3 com ampliação ao clicar)"
+                  placeholder={t("URL da imagem (enquadrada em 4:3 com ampliação ao clicar)")}
                   style={inputStyle}
                 />
 
@@ -1922,7 +2096,7 @@ export default function App() {
                   maxLength={3000}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Descreva o imóvel, viatura, produto, serviço ou oportunidade..."
+                  placeholder={t("Descreva o imóvel, viatura, produto, serviço ou oportunidade...")}
                   style={inputStyle}
                 />
                 <div style={{ display: "flex", justifyContent: "flex-end", color: "#94A3B8", fontSize: ".74rem", marginTop: "-.55rem" }}>
@@ -1968,7 +2142,7 @@ export default function App() {
                     <p style={{ margin: ".25rem 0 0", color: "#AFC0D6", fontSize: ".78rem" }}>Veja como os dados principais ficarão antes de publicar.</p>
                   </div>
                   <button type="button" onClick={() => setPublicationPreviewOpen((open) => !open)} style={{ ...secondaryBtnStyle, borderColor: "#60A5FA", color: "#BFDBFE" }}>
-                    {publicationPreviewOpen ? "Ocultar pré-visualização" : "Ver pré-visualização"}
+                    {t(publicationPreviewOpen ? "Ocultar pré-visualização" : "Ver pré-visualização")}
                   </button>
                 </div>
                 {publicationPreviewOpen && (
@@ -1991,7 +2165,7 @@ export default function App() {
               </div>
 
               <button type="submit" disabled={isSubmitting} style={{ ...primaryBtnStyle, opacity: isSubmitting ? 0.72 : 1, cursor: isSubmitting ? "wait" : "pointer", minHeight: 48 }}>
-                {isSubmitting ? "A publicar anúncio… Não feche esta página" : "Publicar Anúncio"}
+                {t(isSubmitting ? "A publicar anúncio… Não feche esta página" : "Publicar Anúncio")}
               </button>
             </form>
           </section>
