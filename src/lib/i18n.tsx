@@ -188,10 +188,6 @@ const translations: Record<Exclude<Language, "pt">, Record<string, string>> = {
     "Não foi possível iniciar a ligação ao Google.": "Could not start the Google sign-in.",
     "Não foi possível enviar o link de recuperação. Tente novamente.": "Could not send the recovery link. Please try again.",
     "Não foi possível atualizar a palavra-passe. Solicite um novo link de recuperação.": "Could not update the password. Request a new recovery link.",
-    "Sessão autenticada": "Signed-in session",
-    "Email": "Email",
-    "Esqueci a palavra-passe": "Forgot password",
-    "A confirmação do email é necessária para ativar uma conta nova. A palavra-passe é gerida pelo serviço seguro de autenticação.": "Email confirmation is required to activate a new account. Your password is managed by our secure authentication service."
   },
   fr: {
     "História e património":"Histoire et patrimoine",
@@ -370,10 +366,6 @@ const translations: Record<Exclude<Language, "pt">, Record<string, string>> = {
     "Não foi possível iniciar a ligação ao Google.": "Impossible de démarrer la connexion avec Google.",
     "Não foi possível enviar o link de recuperação. Tente novamente.": "Impossible d’envoyer le lien de récupération. Veuillez réessayer.",
     "Não foi possível atualizar a palavra-passe. Solicite um novo link de recuperação.": "Impossible de mettre à jour le mot de passe. Demandez un nouveau lien de récupération.",
-    "Sessão autenticada": "Session ouverte",
-    "Email": "E-mail",
-    "Esqueci a palavra-passe": "Mot de passe oublié",
-    "A confirmação do email é necessária para ativar uma conta nova. A palavra-passe é gerida pelo serviço seguro de autenticação.": "La confirmation de l’e-mail est nécessaire pour activer un nouveau compte. Votre mot de passe est géré par notre service d’authentification sécurisé."
   },
   es: {
     "História e património":"Historia y patrimonio",
@@ -552,10 +544,6 @@ const translations: Record<Exclude<Language, "pt">, Record<string, string>> = {
     "Não foi possível iniciar a ligação ao Google.": "No se pudo iniciar la conexión con Google.",
     "Não foi possível enviar o link de recuperação. Tente novamente.": "No se pudo enviar el enlace de recuperación. Inténtalo de nuevo.",
     "Não foi possível atualizar a palavra-passe. Solicite um novo link de recuperação.": "No se pudo actualizar la contraseña. Solicita un nuevo enlace de recuperación.",
-    "Sessão autenticada": "Sesión iniciada",
-    "Email": "Correo electrónico",
-    "Esqueci a palavra-passe": "Olvidé mi contraseña",
-    "A confirmação do email é necessária para ativar uma conta nova. A palavra-passe é gerida pelo serviço seguro de autenticação.": "Es necesario confirmar el correo electrónico para activar una cuenta nueva. Nuestra plataforma segura gestiona tu contraseña."
   },
 };
 
