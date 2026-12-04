@@ -397,8 +397,36 @@ export default function IslandShowcase({
         .island-modal p{margin:0 0 .9rem;color:#D0DCEC;font-size:.92rem;line-height:1.75}
         .island-modal-fact{margin-top:1.1rem;padding:.8rem 1rem;border-left:3px solid #34D399;border-radius:0 9px 9px 0;background:rgba(16,185,129,.1);color:#E5F5EF;font-size:.84rem;line-height:1.55}
         @media(max-width:700px){.island-modal-backdrop{padding:.55rem;align-items:flex-end}.island-modal{max-height:91vh;border-radius:16px 16px 10px 10px}.island-modal p{font-size:.87rem;line-height:1.68}}
-        @media(max-width:700px){.island-card{grid-template-columns:1fr;gap:.55rem;padding:.45rem}.island-image,.island-image img{min-height:190px;max-height:220px}.island-story{padding:.5rem .35rem}.island-story h3{font-size:1.15rem}.island-footer{align-items:flex-start;flex-direction:column}.island-listings-cta{width:100%}}
-        @media(prefers-reduced-motion:reduce){.island-tab,.island-arrow{transition:none}}
+        .island-tab:focus-visible,.island-arrow:focus-visible,.island-read-more:focus-visible,.island-listings-cta:focus-visible,.island-municipality:focus-visible{outline:3px solid #FACC15;outline-offset:3px}
+        @media(max-width:700px){
+          .island-showcase{padding:.8rem;border-radius:15px}
+          .island-tabs{gap:.45rem;margin-right:-.2rem;padding:.2rem .2rem .65rem;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+          .island-tab{min-height:44px;padding:.6rem .85rem;scroll-snap-align:start}
+          .island-card{grid-template-columns:minmax(0,1fr);gap:.7rem;padding:.5rem}
+          .island-image{min-height:0;max-height:none;aspect-ratio:16/10}
+          .island-image img{width:100%;height:100%;min-height:0;max-height:none;object-fit:cover}
+          .island-image-caption{left:.55rem;right:.55rem;bottom:.55rem;padding:.5rem .6rem;font-size:.74rem}
+          .island-photo-controls{min-height:44px;gap:.5rem}
+          .island-photo-controls .island-counter{font-size:.72rem}
+          .island-photo-controls .island-arrow,.island-arrow{width:44px;height:44px;min-width:44px;min-height:44px}
+          .island-story{padding:.55rem .35rem .35rem}
+          .island-story h3{font-size:1.2rem;line-height:1.25}
+          .island-story p{font-size:.9rem;line-height:1.65}
+          .island-fact{font-size:.82rem;line-height:1.55}
+          .island-footer{align-items:stretch;flex-direction:column;gap:.5rem}
+          .island-listings-cta{width:100%;min-height:46px;font-size:.84rem}
+          .island-count{text-align:center;font-size:.74rem}
+          .island-municipalities{gap:.45rem}
+          .island-municipality{min-height:40px;padding:.45rem .7rem}
+        }
+        @media(max-width:380px){
+          .island-showcase{padding:.65rem}
+          .island-title{font-size:1.25rem}
+          .island-card{padding:.4rem}
+          .island-photo-controls .island-counter{font-size:.68rem}
+          .island-image-caption{font-size:.68rem}
+        }
+        @media(prefers-reduced-motion:reduce){.island-tab,.island-arrow{transition:none;scroll-behavior:auto}}
       `}</style>
 
       <div className="island-kicker">{t("Descubra Cabo Verde · Guia por ilhas")}</div>
