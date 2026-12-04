@@ -137,14 +137,14 @@ export default function TranslatedListingContent({ listingId, title, description
   return (
     <div style={{ display: "grid", gap: ".65rem" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-        <h2 style={{ margin: 0, fontSize: "clamp(1.35rem,3vw,2rem)", lineHeight: 1.35, color: "#F8FAFC", flex: "1 1 260px" }}>{visible.title}</h2>
+        <h2 style={{ margin: 0, fontSize: "clamp(1.35rem,3vw,2rem)", lineHeight: 1.35, color: "#F8FAFC", flex: "1 1 260px" }}>{visibleContent.title}</h2>
         {language !== "pt" && translation && (
           <button type="button" onClick={toggle} style={{ border: "1px solid rgba(125,180,255,.45)", borderRadius: 999, padding: ".4rem .7rem", background: "rgba(30,64,175,.18)", color: "#BFDBFE", fontSize: ".78rem", fontWeight: 700, cursor: "pointer" }}>
             {showOriginal ? label.translated : label.original}
           </button>
         )}
       </div>
-      <p style={{ whiteSpace: "pre-wrap", color: "#D7E6F4", lineHeight: 1.7, margin: 0 }}>{visible.description}</p>
+      <p style={{ whiteSpace: "pre-wrap", color: "#D7E6F4", lineHeight: 1.7, margin: 0 }}>{visibleContent.description}</p>
       {language !== "pt" && busy && <span role="status" style={{ color: "#93C5FD", fontSize: ".78rem" }}>{label.loading}</span>}
       {language !== "pt" && failed && !translation && (
         <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
