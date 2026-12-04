@@ -1135,29 +1135,40 @@ header nav button.home-nav-button[aria-current="page"] {
 }
 
 
-/* One consistent premium treatment across every primary navigation button. */
-header nav button.main-nav-button {
-  background: transparent !important;
-  background-color: transparent !important;
-  border: 1px solid rgba(181,195,216,.48) !important;
+/* Identical premium raised treatment for every primary navigation button. */
+header .mobile-nav-shell nav.mobile-nav-marquee button.main-nav-button {
+  appearance: none !important;
+  background: linear-gradient(180deg, #26364F 0%, #18263D 100%) !important;
+  background-color: #1D2B43 !important;
+  border: 1px solid rgba(190, 205, 226, .58) !important;
+  border-radius: 10px !important;
   color: #F8FAFC !important;
-  box-shadow: 0 0 0 2px rgba(56,214,160,.10), 0 5px 16px rgba(15,23,42,.24) !important;
-  font-weight: 800 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    0 2px 3px rgba(0,0,0,.22),
+    0 5px 13px rgba(0,0,0,.28) !important;
+  font-weight: 750 !important;
   transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease !important;
 }
-header nav button.main-nav-button:hover {
-  border-color: rgba(110,231,183,.8) !important;
-  box-shadow: 0 0 0 2px rgba(56,214,160,.16), 0 5px 16px rgba(16,185,129,.2) !important;
+header .mobile-nav-shell nav.mobile-nav-marquee button.main-nav-button[aria-current="page"] {
+  background: linear-gradient(180deg, #26364F 0%, #18263D 100%) !important;
+  background-color: #1D2B43 !important;
+  border-color: rgba(190, 205, 226, .58) !important;
+  color: #F8FAFC !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    0 2px 3px rgba(0,0,0,.22),
+    0 5px 13px rgba(0,0,0,.28) !important;
+}
+header .mobile-nav-shell nav.mobile-nav-marquee button.main-nav-button:hover {
+  border-color: rgba(110,231,183,.82) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.2),
+    0 3px 5px rgba(0,0,0,.25),
+    0 7px 16px rgba(16,185,129,.18) !important;
   transform: translateY(-1px);
 }
-header nav button.main-nav-button[aria-current="page"] {
-  background: transparent !important;
-  background-color: transparent !important;
-  border-color: rgba(110,231,183,.88) !important;
-  color: #FFFFFF !important;
-  box-shadow: inset 0 -2px 0 #6EE7B7, 0 0 0 2px rgba(56,214,160,.16), 0 5px 16px rgba(16,185,129,.2) !important;
-}
-header nav button.main-nav-button:focus-visible {
+header .mobile-nav-shell nav.mobile-nav-marquee button.main-nav-button:focus-visible {
   outline: 3px solid #FDE68A !important;
   outline-offset: 3px !important;
 }
