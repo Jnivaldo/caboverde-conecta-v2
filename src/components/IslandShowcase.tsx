@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 
 type ShowcaseListing = {
   island: string;
@@ -217,6 +217,7 @@ export default function IslandShowcase({
 }: IslandShowcaseProps) {
   const initialIsland = locations.Santiago ? "Santiago" : Object.keys(locations)[0] ?? "Santiago";
   const [guideIsland, setGuideIsland] = useState(initialIsland);
+  const islandTabsRef = useRef<HTMLElement | null>(null);
   const [slideIndex, setSlideIndex] = useState(0);
   const [photoIndex, setPhotoIndex] = useState(0);
   const [showMore, setShowMore] = useState(false);
@@ -350,7 +351,10 @@ export default function IslandShowcase({
         .island-kicker{color:#6EE7B7;font-size:.68rem;font-weight:850;letter-spacing:.14em;text-transform:uppercase}
         .island-title{margin:.25rem 0 0;color:#FACC15;font-size:clamp(1.25rem,2.5vw,1.8rem);font-weight:900;letter-spacing:-.035em;line-height:1.12}
         .island-intro{margin:.4rem 0 .85rem;color:#B5C3D8;font-size:.84rem;line-height:1.5}
-        .island-tabs{display:flex;gap:.45rem;overflow-x:auto;padding:.15rem .05rem .55rem;scrollbar-width:thin}
+        .island-tabs-shell{display:flex;align-items:center;gap:.3rem;min-width:0}
+        .island-tabs-arrow{display:none;flex:0 0 34px;width:34px;height:44px;border:1px solid rgba(250,204,21,.65);border-radius:10px;background:linear-gradient(180deg,#334155,#17243A);color:#FDE68A;font-size:1.6rem;font-weight:900;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+        .island-tabs-arrow:active{background:#FACC15;color:#111827}
+        .island-tabs{display:flex;flex:1 1 auto;min-width:0;gap:.45rem;overflow-x:auto;padding:.15rem .05rem .55rem;scrollbar-width:thin;overscroll-behavior-x:contain;scroll-behavior:smooth}
         .island-tab{flex:0 0 auto;min-height:38px;padding:.5rem .8rem;border:1px solid rgba(181,195,216,.2);border-radius:999px;background:rgba(7,11,24,.45);color:#EAF2FC;font-size:.77rem;font-weight:750;cursor:pointer;white-space:nowrap}
         .island-tab[aria-pressed=true]{border-color:#6EE7B7;background:rgba(16,185,129,.16);color:#A7F3D0}
         .island-card{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:1rem;align-items:stretch;margin-top:.3rem;padding:.65rem;border:1px solid rgba(181,195,216,.14);border-radius:15px;background:rgba(4,10,22,.36)}
@@ -390,7 +394,7 @@ export default function IslandShowcase({
         .island-modal p{margin:0 0 .9rem;color:#D0DCEC;font-size:.92rem;line-height:1.75}
         .island-modal-fact{margin-top:1.1rem;padding:.8rem 1rem;border-left:3px solid #34D399;border-radius:0 9px 9px 0;background:rgba(16,185,129,.1);color:#E5F5EF;font-size:.84rem;line-height:1.55}
         @media(max-width:700px){.island-modal-backdrop{padding:.55rem;align-items:flex-end}.island-modal{max-height:91vh;border-radius:16px 16px 10px 10px}.island-modal p{font-size:.87rem;line-height:1.68}}
-        @media(max-width:700px){.island-card{grid-template-columns:1fr;gap:.55rem;padding:.45rem}.island-image,.island-image img{min-height:190px;max-height:220px}.island-story{padding:.5rem .35rem}.island-story h3{font-size:1.15rem}.island-footer{align-items:flex-start;flex-direction:column}.island-listings-cta{width:100%}}
+        @media(max-width:700px){.island-tabs-shell{gap:.28rem;margin:0 -.1rem}.island-tabs-arrow{display:inline-flex;align-items:center;justify-content:center;flex-basis:34px;width:34px;height:46px;min-width:34px}.island-tabs{gap:.5rem;min-width:0;padding:.2rem .1rem .7rem;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory}.island-tab{min-height:46px;padding:.62rem .9rem;scroll-snap-align:start}.island-card{grid-template-columns:1fr;gap:.55rem;padding:.45rem}.island-image,.island-image img{min-height:190px;max-height:220px}.island-story{padding:.5rem .35rem}.island-story h3{font-size:1.15rem}.island-footer{align-items:flex-start;flex-direction:column}.island-listings-cta{width:100%}}
         @media(prefers-reduced-motion:reduce){.island-tab,.island-arrow{transition:none}}
       `}</style>
 
@@ -398,13 +402,17 @@ export default function IslandShowcase({
       <h2 className="island-title" id="island-showcase-title">Nove ilhas. Mil maneiras de viver Cabo Verde.</h2>
       <p className="island-intro">Escolha uma ilha e percorra, em fotografias, os seus lugares, cultura, sabores e experiências.</p>
 
-      <nav className="island-tabs" aria-label="Escolher ilha">
-        {islands.map((island) => (
-          <button key={island} type="button" className="island-tab" aria-pressed={guideIsland === island} onClick={() => selectIsland(island)}>
-            {island} · {islandCounts(island)}
-          </button>
-        ))}
-      </nav>
+      <div className="island-tabs-shell">
+        <button type="button" className="island-tabs-arrow" aria-label="Ver ilhas anteriores" onClick={() => islandTabsRef.current?.scrollBy({ left: -190, behavior: "smooth" })}>‹</button>
+        <nav ref={islandTabsRef} className="island-tabs" aria-label="Escolher ilha">
+          {islands.map((island) => (
+            <button key={island} type="button" className="island-tab" aria-pressed={guideIsland === island} onClick={() => selectIsland(island)}>
+              {island} · {islandCounts(island)}
+            </button>
+          ))}
+        </nav>
+        <button type="button" className="island-tabs-arrow" aria-label="Ver mais ilhas" onClick={() => islandTabsRef.current?.scrollBy({ left: 190, behavior: "smooth" })}>›</button>
+      </div>
 
       <div className="island-card">
         <div>
