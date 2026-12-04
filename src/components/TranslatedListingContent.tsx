@@ -35,7 +35,7 @@ export default function TranslatedListingContent({ listingId, title, description
   const [failed, setFailed] = useState(false);
   const [showOriginal, setShowOriginal] = useState(false);
   const [attempt, setAttempt] = useState(0);
-  const [visible, setVisible] = useState(!compact);
+  const [isInViewport, setIsInViewport] = useState(!compact);
   const rootRef = useRef<HTMLDivElement | null>(null);
   const label = labels[language];
 
@@ -45,7 +45,7 @@ export default function TranslatedListingContent({ listingId, title, description
     if (!node) return;
     const observer = new IntersectionObserver((entries) => {
       if (entries.some((entry) => entry.isIntersecting)) {
-        setVisible(true);
+        setIsInViewport(true);
         observer.disconnect();
       }
     }, { rootMargin: "180px" });
@@ -58,7 +58,7 @@ export default function TranslatedListingContent({ listingId, title, description
     setTranslation(null);
     setFailed(false);
     setShowOriginal(false);
-    if (language === "pt" || !title.trim() || !visible) return () => { active = false; };
+    if (language === "pt" || !title.trim() || !isInViewport) return () => { active = false; };
 
     const key = cacheKey({ listingId, title, description, language });
     try {
@@ -106,9 +106,9 @@ export default function TranslatedListingContent({ listingId, title, description
       active = false;
       controller.abort();
     };
-  }, [listingId, title, description, language, attempt, visible]);
+  }, [listingId, title, description, language, attempt, isInViewport]);
 
-  const visible = translation && !showOriginal ? translation : { title, description };
+  const visibleContent = translation && !showOriginal ? translation : { title, description };
   const toggle = () => setShowOriginal((value) => !value);
 
   if (compact) {
@@ -119,9 +119,9 @@ export default function TranslatedListingContent({ listingId, title, description
             if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
             onOpen?.();
-          }} style={{ color: "inherit", textDecoration: "none" }}>{visible.title}</a>
+          }} style={{ color: "inherit", textDecoration: "none" }}>{visibleContent.title}</a>
         </h2>
-        <p style={{ margin: 0, fontSize: ".86rem", color: "#B5C3D8", lineHeight: 1.5, display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: 3, overflow: "hidden", whiteSpace: "pre-wrap" }}>{visible.description}</p>
+        <p style={{ margin: 0, fontSize: ".86rem", color: "#B5C3D8", lineHeight: 1.5, display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: 3, overflow: "hidden", whiteSpace: "pre-wrap" }}>{visibleContent.description}</p>
         {language !== "pt" && translation && (
           <button type="button" onClick={toggle} style={{ justifySelf: "start", padding: 0, border: 0, background: "transparent", color: "#7DB4FF", fontSize: ".78rem", fontWeight: 700, cursor: "pointer" }}>{showOriginal ? label.translated : label.original}</button>
         )}
