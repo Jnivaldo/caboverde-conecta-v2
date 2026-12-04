@@ -1180,16 +1180,6 @@ export default function App() {
                         setTab(item.key as typeof tab);
                       }
                     }}
-                    style={{
-                      padding: "0.5rem 0.9rem",
-                      borderRadius: 10,
-                      border: active ? "1px solid rgba(96,165,250,0.65)" : "1px solid rgba(181,195,216,0.18)",
-                      backgroundColor: active ? "#2563EB" : "#151F33",
-                      color: "#F8FAFC",
-                      cursor: "pointer",
-                      fontWeight: 600,
-                      fontSize: "0.85rem",
-                    }}
                   >
                     {item.label}
                   </button>
