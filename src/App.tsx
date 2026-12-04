@@ -2609,7 +2609,7 @@ export default function App() {
               {authLoading ? (
                 <span style={{ color: "#B5C3D8", fontSize: "0.88rem" }}>{t("A verificar sessão segura...")}</span>
               ) : (
-                <React.Suspense fallback={<span style={{ color: "#AFC0D6" }}>{t("A carregar autenticação segura…")}</span>}><AuthPanel user={authUser} onSignedIn={(user) => { setAuthUser(user); setAccountEmail(user.email ?? ""); }} onSignedOut={() => { setAuthUser(null); setAccountEmail(""); setListings([]); }} /></React.Suspense>
+                <React.Suspense fallback={<span style={{ color: "#AFC0D6" }}>{t("A carregar autenticação segura…")}</span>}><AuthPanel language={language} user={authUser} onSignedIn={(user) => { setAuthUser(user); setAccountEmail(user.email ?? ""); }} onSignedOut={() => { setAuthUser(null); setAccountEmail(""); setListings([]); }} /></React.Suspense>
               )}
             </div>
 
