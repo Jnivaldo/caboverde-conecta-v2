@@ -10,6 +10,16 @@ function getAuthRedirectUrl() {
 type AuthLanguage = "pt" | "en" | "fr" | "es";
 
 const authTranslations: Record<string, Partial<Record<Exclude<AuthLanguage, "pt">, string>>> = {
+  "Entrar": { en: "Sign in", fr: "Connexion", es: "Entrar" },
+  "Criar conta": { en: "Create account", fr: "Créer un compte", es: "Crear cuenta" },
+  "{t("Sessão autenticada")}": { en: "Signed in", fr: "Session ouverte", es: "Sesión autenticada" },
+  "Ocultar": { en: "Hide", fr: "Masquer", es: "Ocultar" },
+  "Mostrar": { en: "Show", fr: "Afficher", es: "Mostrar" },
+  "{t("ou com email")}": { en: "or with email", fr: "ou par e-mail", es: "o con correo electrónico" },
+  "Email": { en: "Email", fr: "E-mail", es: "Correo electrónico" },
+  "Palavra-passe": { en: "Password", fr: "Mot de passe", es: "Contraseña" },
+  "{t("Esqueci a palavra-passe")}": { en: "Forgot password?", fr: "Mot de passe oublié ?", es: "¿Olvidaste la contraseña?" },
+  "{t("A confirmação do email é necessária para ativar uma conta nova. A palavra-passe é gerida pelo serviço seguro de autenticação.")}": { en: "Email confirmation is required to activate a new account. Your password is managed by the secure authentication service.", fr: "La confirmation de l’e-mail est nécessaire pour activer un nouveau compte. Le mot de passe est géré par le service d’authentification sécurisé.", es: "La confirmación del correo es necesaria para activar una cuenta nueva. La contraseña es gestionada por el servicio seguro de autenticación." },
   "Conta criada e sessão iniciada.": { en: "Account created and signed in.", fr: "Compte créé et session ouverte.", es: "Cuenta creada y sesión iniciada." },
   "Conta criada. Verifique o seu email e confirme o endereço antes de iniciar sessão.": { en: "Account created. Check your email and confirm your address before signing in.", fr: "Compte créé. Vérifiez votre e-mail et confirmez votre adresse avant de vous connecter.", es: "Cuenta creada. Revisa tu correo y confirma la dirección antes de iniciar sesión." },
   "Sessão iniciada com sucesso.": { en: "Signed in successfully.", fr: "Connexion réussie.", es: "Sesión iniciada correctamente." },
@@ -27,18 +37,18 @@ const authTranslations: Record<string, Partial<Record<Exclude<AuthLanguage, "pt"
   "Mínimo de 8 caracteres": { en: "At least 8 characters", fr: "8 caractères minimum", es: "Mínimo 8 caracteres" },
   "Aguarde...": { en: "Please wait...", fr: "Veuillez patienter...", es: "Espera..." },
   "Guardar nova palavra-passe": { en: "Save new password", fr: "Enregistrer le nouveau mot de passe", es: "Guardar nueva contraseña" },
-  "Sessão autenticada": { en: "Signed in", fr: "Connecté", es: "Sesión iniciada" },
+  "{t("Sessão autenticada")}": { en: "Signed in", fr: "Connecté", es: "Sesión iniciada" },
   "Sair da conta": { en: "Sign out", fr: "Se déconnecter", es: "Cerrar sesión" },
   "Entrar": { en: "Sign in", fr: "Connexion", es: "Entrar" },
   "Criar conta": { en: "Create account", fr: "Créer un compte", es: "Crear cuenta" },
   "A ligar ao Google...": { en: "Connecting to Google...", fr: "Connexion à Google...", es: "Conectando con Google..." },
   "Continuar com Google": { en: "Continue with Google", fr: "Continuer avec Google", es: "Continuar con Google" },
-  "ou com email": { en: "or with email", fr: "ou par e-mail", es: "o con correo electrónico" },
+  "{t("ou com email")}": { en: "or with email", fr: "ou par e-mail", es: "o con correo electrónico" },
   "Email": { en: "Email", fr: "E-mail", es: "Correo electrónico" },
   "Palavra-passe": { en: "Password", fr: "Mot de passe", es: "Contraseña" },
   "Entrar na minha conta": { en: "Sign in to my account", fr: "Se connecter à mon compte", es: "Entrar en mi cuenta" },
-  "Esqueci a palavra-passe": { en: "Forgot password?", fr: "Mot de passe oublié ?", es: "¿Olvidaste la contraseña?" },
-  "A confirmação do email é necessária para ativar uma conta nova. A palavra-passe é gerida pelo serviço seguro de autenticação.": { en: "Email confirmation is required to activate a new account. Your password is managed by the secure authentication service.", fr: "La confirmation de l’e-mail est nécessaire pour activer un nouveau compte. Le mot de passe est géré par le service d’authentification sécurisé.", es: "La confirmación del correo es necesaria para activar una cuenta nueva. La contraseña es gestionada por el servicio seguro de autenticación." }
+  "{t("Esqueci a palavra-passe")}": { en: "Forgot password?", fr: "Mot de passe oublié ?", es: "¿Olvidaste la contraseña?" },
+  "{t("A confirmação do email é necessária para ativar uma conta nova. A palavra-passe é gerida pelo serviço seguro de autenticação.")}": { en: "Email confirmation is required to activate a new account. Your password is managed by the secure authentication service.", fr: "La confirmation de l’e-mail est nécessaire pour activer un nouveau compte. Le mot de passe est géré par le service d’authentification sécurisé.", es: "La confirmación del correo es necesaria para activar una cuenta nueva. La contraseña es gestionada por el servicio seguro de autenticación." }
 };
 
 interface AuthPanelProps {
@@ -165,7 +175,7 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut, language = "p
         <form onSubmit={updateRecoveredPassword} style={{ display: "grid", gap: "0.65rem" }}>
           <label style={labelStyle}>
             Nova palavra-passe
-            <div style={passwordFieldStyle}><input type={showNewPassword ? "text" : "password"} required minLength={8} autoComplete="new-password" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} placeholder=t("Mínimo de 8 caracteres") style={passwordInputStyle} /><button type="button" aria-label={showNewPassword ? t("Ocultar palavra-passe") : t("Mostrar palavra-passe")} aria-pressed={showNewPassword} onClick={() => setShowNewPassword((value) => !value)} style={eyeButtonStyle}>{showNewPassword ? "Ocultar" : "Mostrar"} <span aria-hidden="true">◉</span></button></div>
+            <div style={passwordFieldStyle}><input type={showNewPassword ? "text" : "password"} required minLength={8} autoComplete="new-password" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} placeholder={t("Mínimo de 8 caracteres")} style={passwordInputStyle} /><button type="button" aria-label={showNewPassword ? t("Ocultar palavra-passe") : t("Mostrar palavra-passe")} aria-pressed={showNewPassword} onClick={() => setShowNewPassword((value) => !value)} style={eyeButtonStyle}>{showNewPassword ? t("Ocultar") : t("Mostrar")} <span aria-hidden="true">◉</span></button></div>
           </label>
           <button type="submit" disabled={loading} style={activeButtonStyle}>{loading ? t("Aguarde...") : t("Guardar nova palavra-passe")}</button>
         </form>
@@ -178,7 +188,7 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut, language = "p
     return (
       <div style={{ display: "grid", gap: "0.65rem" }}>
         <div style={{ color: "#38D6A0", fontSize: "0.88rem", fontWeight: 700 }}>
-          Sessão autenticada
+          {t("Sessão autenticada")}
         </div>
         <div style={{ color: "#F8FAFC", fontSize: "0.9rem" }}>{user.email}</div>
         <button type="button" onClick={signOut} disabled={loading} style={logoutButtonStyle}>
@@ -208,7 +218,7 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut, language = "p
         </svg>
         <span>{loading ? t("A ligar ao Google...") : t("Continuar com Google")}</span>
       </button>
-      <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", color: "#8FA2BD", fontSize: "0.75rem" }}><span style={{ height: 1, background: "rgba(181,195,216,.2)", flex: 1 }} />ou com email<span style={{ height: 1, background: "rgba(181,195,216,.2)", flex: 1 }} /></div>
+      <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", color: "#8FA2BD", fontSize: "0.75rem" }}><span style={{ height: 1, background: "rgba(181,195,216,.2)", flex: 1 }} />{t("ou com email")}<span style={{ height: 1, background: "rgba(181,195,216,.2)", flex: 1 }} /></div>
       <form onSubmit={submit} style={{ display: "grid", gap: "0.65rem" }}>
         <label style={labelStyle}>
           Email
@@ -216,20 +226,20 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut, language = "p
         </label>
         <label style={labelStyle}>
           Palavra-passe
-          <div style={passwordFieldStyle}><input type={showPassword ? "text" : "password"} required minLength={8} autoComplete={mode === "signup" ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} placeholder=t("Mínimo de 8 caracteres") style={passwordInputStyle} /><button type="button" aria-label={showPassword ? t("Ocultar palavra-passe") : t("Mostrar palavra-passe")} aria-pressed={showPassword} onClick={() => setShowPassword((value) => !value)} style={eyeButtonStyle}>{showPassword ? "Ocultar" : "Mostrar"} <span aria-hidden="true">◉</span></button></div>
+          <div style={passwordFieldStyle}><input type={showPassword ? "text" : "password"} required minLength={8} autoComplete={mode === "signup" ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} placeholder={t("Mínimo de 8 caracteres")} style={passwordInputStyle} /><button type="button" aria-label={showPassword ? t("Ocultar palavra-passe") : t("Mostrar palavra-passe")} aria-pressed={showPassword} onClick={() => setShowPassword((value) => !value)} style={eyeButtonStyle}>{showPassword ? t("Ocultar") : t("Mostrar")} <span aria-hidden="true">◉</span></button></div>
         </label>
         <button type="submit" disabled={loading} style={activeButtonStyle}>
           {loading ? t("Aguarde...") : mode === "signup" ? t("Criar conta") : t("Entrar na minha conta")}
         </button>
         {mode === "signin" && (
           <button type="button" disabled={loading} onClick={sendRecovery} style={{ ...buttonStyle, textAlign: "left" }}>
-            Esqueci a palavra-passe
+            {t("Esqueci a palavra-passe")}
           </button>
         )}
       </form>
       {feedback && <p role="status" style={messageStyle}>{feedback}</p>}
       <p style={{ margin: 0, color: "#B5C3D8", fontSize: "0.78rem", lineHeight: 1.45 }}>
-        A confirmação do email é necessária para ativar uma conta nova. A palavra-passe é gerida pelo serviço seguro de autenticação.
+        {t("A confirmação do email é necessária para ativar uma conta nova. A palavra-passe é gerida pelo serviço seguro de autenticação.")}
       </p>
     </div>
   );
