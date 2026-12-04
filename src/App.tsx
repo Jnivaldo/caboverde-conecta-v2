@@ -53,7 +53,6 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "A verificar sessão segura...":"Verificando sesión segura...","Consulte estados, edite publicações e acompanhe os seus destaques.":"Consulta estados, edita publicaciones y sigue tus anuncios destacados."
   }
 };
-const markerLanguage = SITE_TRANSLATIONS;
 const shareLinkStyle: React.CSSProperties = { display: "flex", alignItems: "center", justifyContent: "center", minHeight: 46, padding: ".7rem .75rem", border: "1px solid rgba(181,195,216,.24)", borderRadius: 10, color: "#E6EEF8", background: "rgba(255,255,255,.055)", textDecoration: "none", textAlign: "center", fontSize: ".88rem", fontWeight: 750 };
 const AuthPanel = React.lazy(() => import("./components/AuthPanel"));
 const ListingMediaPicker = React.lazy(() => import("./components/ListingMediaPicker"));
@@ -1357,7 +1356,7 @@ export default function App() {
             >
               <div style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem", marginBottom: "0.9rem", color: "#38D6A0", fontSize: "0.76rem", fontWeight: 800, letterSpacing: "0.19em", textTransform: "uppercase" }}>
                 <span style={{ width: 28, height: 2, background: "#38D6A0", borderRadius: 99 }} />
-                O mercado digital de Cabo Verde
+                {t("O mercado digital de Cabo Verde")}
                 <span style={{ width: 28, height: 2, background: "#38D6A0", borderRadius: 99 }} />
               </div>
               <h1 className="site-brand-title" style={{ margin: "0", color: "#F8FAFC", fontSize: "clamp(2.7rem, 8vw, 5.65rem)", lineHeight: 0.98, letterSpacing: "-0.065em", fontWeight: 900, textTransform: "uppercase" }}>
@@ -1366,10 +1365,10 @@ export default function App() {
               </h1>
               <div style={{ width: 76, height: 4, margin: "1.05rem auto 0.95rem", borderRadius: 99, background: "#38D6A0" }} />
               <h2 style={{ margin: "0 auto 0.65rem", maxWidth: 850, color: "#F8FAFC", fontSize: "clamp(1.05rem, 2.5vw, 1.65rem)", lineHeight: 1.25, letterSpacing: "0.035em", fontWeight: 800, textTransform: "uppercase" }}>
-                A plataforma de anúncios de Cabo Verde
+                {t("A plataforma de anúncios de Cabo Verde")}
               </h2>
               <p style={{ margin: "0 auto", maxWidth: 760, color: "#B5C3D8", fontSize: "clamp(0.9rem, 1.6vw, 1.02rem)", lineHeight: 1.65 }}>
-                Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.
+                {t("Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.")}
               </p>
             </section>
 
@@ -1442,10 +1441,10 @@ export default function App() {
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.7rem", flexWrap: "wrap", marginBottom: "1.15rem" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", color: "#38D6A0", fontSize: "0.75rem", fontWeight: 850, letterSpacing: "0.13em", textTransform: "uppercase" }}>
                   <span style={{ width: 8, height: 8, borderRadius: 99, background: "#38D6A0", boxShadow: "0 0 12px rgba(56,214,160,.65)" }} />
-                  Campanha de lançamento
+                  {t("Campanha de lançamento")}
                 </div>
                 <span style={{ padding: "0.38rem 0.72rem", borderRadius: 999, border: "1px solid rgba(56,214,160,.3)", background: "rgba(56,214,160,.09)", color: "#8EF0C8", fontSize: "0.76rem", fontWeight: 750 }}>
-                  50 anúncios gratuitos
+                  {t("50 anúncios gratuitos")}
                 </span>
               </div>
 
@@ -1455,7 +1454,7 @@ export default function App() {
                     <strong style={{ color: "#F8FAFC", fontSize: "clamp(3rem, 8vw, 4.5rem)", lineHeight: 0.95, letterSpacing: "-0.07em", fontWeight: 900, fontVariantNumeric: "tabular-nums" }}>
                       {freeSlotsRemaining}
                     </strong>
-                    <span style={{ color: "#8EF0C8", fontSize: "clamp(1rem, 2.4vw, 1.25rem)", fontWeight: 800 }}>vagas gratuitas restantes</span>
+                    <span style={{ color: "#8EF0C8", fontSize: "clamp(1rem, 2.4vw, 1.25rem)", fontWeight: 800 }}>{t("vagas gratuitas restantes")}</span>
                   </div>
                   <p style={{ margin: "0.55rem 0 0", color: "#B5C3D8", fontSize: "0.86rem", lineHeight: 1.55 }}>
                     {t("Garanta uma das vagas de lançamento para publicar o seu anúncio gratuitamente.")}
@@ -1487,7 +1486,7 @@ export default function App() {
 
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.65rem", flexWrap: "wrap", borderTop: "1px solid rgba(181,195,216,0.13)", marginTop: "1.05rem", paddingTop: "0.85rem" }}>
                 <span style={{ color: "#B5C3D8", fontSize: "0.78rem" }}>
-                  <strong style={{ color: "#F8FAFC" }}>{listings.filter((item) => item.listingStatus === "published").length}</strong> anúncio(s) publicado(s) neste momento
+                  <strong style={{ color: "#F8FAFC" }}>{listings.filter((item) => item.listingStatus === "published").length}</strong> {t("anúncio(s) publicado(s) neste momento")}
                 </span>
                 <span style={{ color: "#9FB0C8", fontSize: "0.78rem" }}>{t("Após a campanha:")} <strong style={{ color: "#F8FAFC" }}>1.500 CVE</strong> por anúncio</span>
               </div>
