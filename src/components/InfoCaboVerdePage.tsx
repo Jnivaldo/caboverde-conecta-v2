@@ -119,6 +119,9 @@ export default function InfoCaboVerdePage() {
         .info-page .island-chip[aria-pressed="true"] { background:#123E3A; border-color:#43D6AC; color:#8FF0CE; }
         .info-page .island-chip:hover { border-color:#43D6AC; }
         .info-page .info-panel { background:#0D1A2B; border:1px solid rgba(148,163,184,.2); border-radius:18px; }
+        .info-page .island-info-card { background:linear-gradient(145deg,#13263B,#0E1B2D); border:1px solid rgba(126,157,190,.22); border-radius:15px; padding:1rem; min-height:148px; display:flex; flex-direction:column; align-items:flex-start; gap:.55rem; }
+        .info-page .island-info-card button { margin-top:auto; border:0; background:transparent; color:#5BE0B5; padding:.2rem 0; font-weight:800; cursor:pointer; }
+        .info-page .status-pill { display:inline-flex; align-items:center; gap:.35rem; border:1px solid rgba(245,190,90,.3); background:rgba(245,190,90,.08); color:#F4CD83; border-radius:999px; padding:.28rem .55rem; font-size:.68rem; font-weight:800; letter-spacing:.03em; }
         .info-page .info-link { display:flex; justify-content:space-between; gap:1rem; align-items:center; color:#E8F1FC; text-decoration:none; border:1px solid rgba(148,163,184,.16); border-radius:12px; padding:.85rem 1rem; background:rgba(255,255,255,.025); }
         .info-page .info-link:hover { border-color:#39C99B; background:rgba(56,214,160,.08); }
         .info-page .info-map { width:100%; height:clamp(420px,67vh,820px); border:0; border-radius:16px; background:#13243A; display:block; }
@@ -172,6 +175,38 @@ export default function InfoCaboVerdePage() {
             </div>
           </div>
           <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap", color: "#8FA5BD", fontSize: ".76rem" }}><span>Mapa fornecido pelo Google Maps.</span><span>•</span><span>Os rastreadores são consultados nas respetivas plataformas enquanto as permissões de integração são avaliadas.</span></div>
+        </section>
+
+        <section className="info-panel" style={{ padding: "1rem", display: "grid", gap: ".85rem" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: ".8rem", flexWrap: "wrap" }}>
+            <div>
+              <div style={{ color: "#48D9AC", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".12em" }}>CENTRO DE INFORMAÇÃO</div>
+              <h2 style={{ margin: ".25rem 0", fontSize: "1.35rem" }}>{selectedIsland ? selectedIsland.name : "Cabo Verde"} <span style={{ color: "#8FA5BD", fontSize: ".92rem", fontWeight: 600 }}>{selectedIsland ? "· " + selectedIsland.town : "· Visão nacional"}</span></h2>
+              <p style={{ margin: 0, color: "#A9BBD0", lineHeight: 1.5, fontSize: ".88rem" }}>Resumo dos serviços e atualizações disponíveis para esta zona.</p>
+            </div>
+            <span className="status-pill">● Ligações de dados em preparação</span>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,220px),1fr))", gap: ".7rem" }}>
+            <article className="island-info-card">
+              <div style={{ color: "#8DE7CB", fontSize: "1.35rem" }}>☀</div>
+              <strong style={{ color: "#F1F6FC" }}>Meteorologia</strong>
+              <span style={{ color: "#A9BBD0", fontSize: ".82rem", lineHeight: 1.45 }}>Previsão e temperaturas mínimas e máximas, assim que a fonte autorizada estiver ligada.</span>
+              <button type="button" onClick={() => setTopic("tempo")}>Consultar fontes meteorológicas →</button>
+            </article>
+            <article className="island-info-card">
+              <div style={{ color: "#8DE7CB", fontSize: "1.35rem" }}>▤</div>
+              <strong style={{ color: "#F1F6FC" }}>Notícias da ilha</strong>
+              <span style={{ color: "#A9BBD0", fontSize: ".82rem", lineHeight: 1.45 }}>Manchetes e resumos com ligação direta às publicações originais.</span>
+              <button type="button" onClick={() => setTopic("noticias")}>Ver fontes de notícias →</button>
+            </article>
+            <article className="island-info-card">
+              <div style={{ color: "#8DE7CB", fontSize: "1.35rem" }}>✚</div>
+              <strong style={{ color: "#F1F6FC" }}>Serviços essenciais</strong>
+              <span style={{ color: "#A9BBD0", fontSize: ".82rem", lineHeight: 1.45 }}>Farmácias, saúde, polícia e bombeiros, com moradas e contactos a validar.</span>
+              <button type="button" onClick={() => setTopic("saude")}>Consultar serviços →</button>
+            </article>
+          </div>
+          <p style={{ margin: 0, color: "#8297AE", fontSize: ".74rem" }}>Não apresentamos temperaturas, horários ou contactos sem confirmação da respetiva fonte. A informação será identificada com a data e hora da atualização.</p>
         </section>
 
         <section className="info-panel" style={{ padding: "1rem", display: "grid", gap: ".85rem" }}>
