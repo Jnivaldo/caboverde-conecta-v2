@@ -122,6 +122,11 @@ export default function InfoCaboVerdePage() {
         .info-page .island-info-card { background:linear-gradient(145deg,#13263B,#0E1B2D); border:1px solid rgba(126,157,190,.22); border-radius:15px; padding:1rem; min-height:148px; display:flex; flex-direction:column; align-items:flex-start; gap:.55rem; }
         .info-page .island-info-card button { margin-top:auto; border:0; background:transparent; color:#5BE0B5; padding:.2rem 0; font-weight:800; cursor:pointer; }
         .info-page .status-pill { display:inline-flex; align-items:center; gap:.35rem; border:1px solid rgba(245,190,90,.3); background:rgba(245,190,90,.08); color:#F4CD83; border-radius:999px; padding:.28rem .55rem; font-size:.68rem; font-weight:800; letter-spacing:.03em; }
+        .info-page .weather-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr)); gap:.65rem; }
+        .info-page .weather-card { text-align:left; display:grid; gap:.55rem; padding:.9rem; border:1px solid rgba(120,158,190,.22); border-radius:14px; background:linear-gradient(145deg,#132840,#0D1B2C); color:#F1F6FC; cursor:pointer; min-height:145px; }
+        .info-page .weather-card[aria-pressed="true"] { border-color:#43D6AC; background:linear-gradient(145deg,#123B3B,#10263A); box-shadow:inset 0 0 0 1px rgba(67,214,172,.15); }
+        .info-page .weather-temp { display:flex; gap:.8rem; color:#B8C8D9; font-size:.78rem; }
+        .info-page .weather-temp strong { color:#F1F6FC; font-size:1rem; }
         .info-page .traffic-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:.75rem; }
         .info-page .traffic-card { display:flex; flex-direction:column; gap:.65rem; padding:1rem; border:1px solid rgba(120,158,190,.24); border-radius:15px; background:linear-gradient(145deg,#132840,#0D1B2C); min-height:190px; }
         .info-page .traffic-card a { margin-top:auto; display:inline-flex; align-items:center; gap:.4rem; color:#65E5BD; text-decoration:none; font-weight:800; }
@@ -201,6 +206,25 @@ export default function InfoCaboVerdePage() {
             </div>
           </div>
           <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap", color: "#8FA5BD", fontSize: ".76rem" }}><span>Mapa fornecido pelo Google Maps.</span><span>•</span><span>Os rastreadores são consultados nas respetivas plataformas enquanto as permissões de integração são avaliadas.</span></div>
+        </section>
+
+        <section className="info-panel" style={{ padding: "1rem", display: "grid", gap: ".85rem" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: ".8rem", flexWrap: "wrap" }}>
+            <div><div style={{ color: "#48D9AC", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".12em" }}>TEMPO NAS ILHAS</div><h2 style={{ margin: ".25rem 0", fontSize: "1.35rem" }}>Meteorologia de Cabo Verde</h2><p style={{ margin: 0, color: "#A9BBD0", fontSize: ".88rem", lineHeight: 1.5 }}>Escolha uma ilha para consultar a previsão e as temperaturas mínimas e máximas quando os dados oficiais estiverem ligados.</p></div>
+            <span className="status-pill">● Fonte meteorológica por integrar</span>
+          </div>
+          <div className="weather-grid">
+            {ISLANDS.map(item => <button key={item.name} type="button" className="weather-card" aria-pressed={island === item.name} onClick={() => { setIsland(item.name); setZoom(10); setTopic("tempo"); }}>
+              <span style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".5rem" }}><strong>{item.name}</strong><span style={{ fontSize: "1.4rem" }}>☀</span></span>
+              <span style={{ color: "#93A9C1", fontSize: ".76rem" }}>{item.town}</span>
+              <span className="weather-temp"><span>Mín. <strong>—°</strong></span><span>Máx. <strong>—°</strong></span></span>
+              <span style={{ color: "#E9C77F", fontSize: ".7rem", fontWeight: 750 }}>A aguardar dados confirmados</span>
+            </button>)}
+          </div>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: ".6rem" }}>
+            <p style={{ margin: 0, color: "#8297AE", fontSize: ".74rem", lineHeight: 1.45 }}>Os traços indicam que ainda não há dados ligados. Não são previsões. Cada atualização futura mostrará a fonte e a hora de recolha.</p>
+            <a href="https://www.inmg.gov.cv/" target="_blank" rel="noopener noreferrer" style={{ color: "#65E5BD", fontWeight: 800, textDecoration: "none" }}>Consultar INMG ↗</a>
+          </div>
         </section>
 
         <section className="info-panel" style={{ padding: "1rem", display: "grid", gap: ".85rem" }}>
