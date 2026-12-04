@@ -131,8 +131,8 @@ const guideLibrary: Record<string, IslandGuide> = {
   }
 };
 
-export default function IslandGuideLibrary({
-  const { t } = useLanguage(); island }: { island: string }) {
+export default function IslandGuideLibrary({ island }: { island: string }) {
+  const { t } = useLanguage();
   const guide = guideLibrary[island];
   const [activeCategory, setActiveCategory] = useState("historia");
   if (!guide) return <section className="discover-guide-library"><h3>{t("Guia de")} {island} {t("em preparação")}</h3><p>{t("Estamos a reunir histórias, cultura, gastronomia, lugares, rotas e informação prática desta ilha. O conteúdo será acrescentado com atenção às referências locais.")}</p></section>;
