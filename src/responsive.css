@@ -1171,3 +1171,72 @@ header nav button.home-nav-button[aria-current="page"] {
   color: #FFFFFF !important;
   box-shadow: inset 0 -2px 0 #6EE7B7 !important;
 }
+
+
+/* Desktop header: keep brand, navigation and utility actions on one compact row. */
+@media (min-width: 1101px) {
+  header > div {
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: .65rem !important;
+  }
+  header .site-brand {
+    flex: 0 0 auto !important;
+    max-width: 270px;
+    gap: .55rem !important;
+  }
+  header .site-brand > img {
+    width: 58px !important;
+    height: 58px !important;
+    flex: 0 0 58px !important;
+  }
+  header .site-brand-title {
+    font-size: 1.12rem !important;
+    white-space: nowrap !important;
+  }
+  header .site-brand-campaign {
+    font-size: .64rem !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+  header .mobile-nav-shell {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+  header nav.mobile-nav-marquee {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
+  }
+  header .mobile-nav-marquee-track {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: .3rem !important;
+    width: auto !important;
+    animation: none !important;
+    transform: none !important;
+  }
+  header .mobile-nav-marquee-track > button {
+    flex: 0 0 auto !important;
+    padding: .42rem .58rem !important;
+    font-size: .75rem !important;
+    white-space: nowrap !important;
+  }
+  header .mobile-nav-arrow {
+    display: none !important;
+  }
+  header .header-utility-group {
+    flex: 0 0 auto !important;
+    gap: .32rem !important;
+  }
+  header .header-utility-group > div[role="status"] {
+    padding: .38rem .5rem !important;
+    font-size: .69rem !important;
+  }
+}
