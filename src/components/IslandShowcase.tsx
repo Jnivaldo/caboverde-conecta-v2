@@ -357,9 +357,13 @@ export default function IslandShowcase({
         .island-kicker{color:#6EE7B7;font-size:.68rem;font-weight:850;letter-spacing:.14em;text-transform:uppercase}
         .island-title{margin:.25rem 0 0;color:#FACC15;font-size:clamp(1.25rem,2.5vw,1.8rem);font-weight:900;letter-spacing:-.035em;line-height:1.12}
         .island-intro{margin:.4rem 0 .85rem;color:#B5C3D8;font-size:.84rem;line-height:1.5}
-        .island-tabs{display:flex;gap:.45rem;overflow-x:auto;padding:.15rem .05rem .55rem;scrollbar-width:thin}
-        .island-tab{flex:0 0 auto;min-height:38px;padding:.5rem .8rem;border:1px solid rgba(181,195,216,.2);border-radius:999px;background:rgba(7,11,24,.45);color:#EAF2FC;font-size:.77rem;font-weight:750;cursor:pointer;white-space:nowrap}
-        .island-tab[aria-pressed=true]{border-color:#6EE7B7;background:rgba(16,185,129,.16);color:#A7F3D0}
+        .island-nav-heading{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:.15rem 0 .45rem}
+        .island-nav-label{color:#F8FAFC;font-size:.7rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+        .island-nav-hint{display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .55rem;border:1px solid rgba(250,204,21,.5);border-radius:999px;background:rgba(250,204,21,.12);color:#FDE68A;font-size:.68rem;font-weight:850;white-space:nowrap}
+        .island-tabs{display:flex;gap:.55rem;overflow-x:auto;padding:.2rem .15rem .65rem;scrollbar-width:thin;scrollbar-color:#6EE7B7 rgba(148,163,184,.18);overscroll-behavior-x:contain}
+        .island-tab{flex:0 0 auto;min-height:44px;padding:.62rem 1rem;border:1px solid rgba(203,213,225,.52);border-radius:12px;background:linear-gradient(180deg,rgba(51,65,85,.88),rgba(30,41,59,.94));color:#F8FAFC;font-size:.82rem;font-weight:850;cursor:pointer;white-space:nowrap;box-shadow:0 2px 7px rgba(0,0,0,.2);transition:background .18s,border-color .18s,transform .18s}
+        .island-tab[aria-pressed=true]{border:2px solid #FDE68A;background:linear-gradient(135deg,#FACC15,#F59E0B);color:#111827;box-shadow:0 0 0 2px rgba(250,204,21,.2),0 5px 14px rgba(0,0,0,.28);transform:translateY(-1px)}
+        .island-tab:not([aria-pressed=true]):hover{border-color:#6EE7B7;background:linear-gradient(180deg,#334155,#1E3A4A)}
         .island-card{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:1rem;align-items:stretch;margin-top:.3rem;padding:.65rem;border:1px solid rgba(181,195,216,.14);border-radius:15px;background:rgba(4,10,22,.36)}
         .island-image{position:relative;min-height:260px;overflow:hidden;border-radius:11px;background:linear-gradient(135deg,#18314b,#0c1728);display:grid;place-items:center}
         .island-image img{display:block;width:100%;height:100%;min-height:260px;max-height:340px;object-fit:cover}
@@ -400,8 +404,12 @@ export default function IslandShowcase({
         .island-tab:focus-visible,.island-arrow:focus-visible,.island-read-more:focus-visible,.island-listings-cta:focus-visible,.island-municipality:focus-visible{outline:3px solid #FACC15;outline-offset:3px}
         @media(max-width:700px){
           .island-showcase{padding:.8rem;border-radius:15px}
-          .island-tabs{gap:.45rem;margin-right:-.2rem;padding:.2rem .2rem .65rem;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
-          .island-tab{min-height:44px;padding:.6rem .85rem;scroll-snap-align:start}
+          .island-nav-heading{align-items:center;margin:.25rem 0 .5rem}
+          .island-nav-label{font-size:.72rem}
+          .island-nav-hint{padding:.38rem .58rem;font-size:.68rem;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+          .island-tabs{gap:.55rem;margin-right:-.2rem;padding:.2rem .25rem .8rem;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:auto}
+          .island-tab{min-height:48px;padding:.7rem 1rem;border-radius:12px;font-size:.86rem;scroll-snap-align:start}
+          .island-tab[aria-pressed=true]{min-height:50px}
           .island-card{grid-template-columns:minmax(0,1fr);gap:.7rem;padding:.5rem}
           .island-image{min-height:0;max-height:none;aspect-ratio:16/10}
           .island-image img{width:100%;height:100%;min-height:0;max-height:none;object-fit:cover}
@@ -433,10 +441,14 @@ export default function IslandShowcase({
       <h2 className="island-title" id="island-showcase-title">{t("Nove ilhas. Mil maneiras de viver Cabo Verde.")}</h2>
       <p className="island-intro">{t("Escolha uma ilha e percorra, em fotografias, os seus lugares, cultura, sabores e experiências.")}</p>
 
+      <div className="island-nav-heading">
+        <span className="island-nav-label">{t("Escolha uma ilha")}</span>
+        <span className="island-nav-hint"><span aria-hidden="true">↔</span> {t("Deslize para ver as 9 ilhas")}</span>
+      </div>
       <nav className="island-tabs" aria-label={t("Escolher ilha")}>
         {islands.map((island) => (
           <button key={island} type="button" className="island-tab" aria-pressed={guideIsland === island} onClick={() => selectIsland(island)}>
-            {island} · {islandCounts(island)}
+            {island}
           </button>
         ))}
       </nav>
