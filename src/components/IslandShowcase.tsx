@@ -6,7 +6,31 @@ type ShowcaseListing = {
   listingStatus: string;
 };
 
+type IslandLanguage = "pt" | "en" | "fr" | "es";
+const translations: Record<string, Partial<Record<Exclude<IslandLanguage, "pt">, string>>> = {
+  "Descubra Cabo Verde · Guia por ilhas": { en: "Discover Cabo Verde · Island guide", fr: "Découvrez le Cap-Vert · Guide des îles", es: "Descubre Cabo Verde · Guía por islas" },
+  "Nove ilhas. Mil maneiras de viver Cabo Verde.": { en: "Nine islands. A thousand ways to experience Cabo Verde.", fr: "Neuf îles. Mille façons de vivre le Cap-Vert.", es: "Nueve islas. Mil maneras de vivir Cabo Verde." },
+  "Escolha uma ilha e percorra, em fotografias, os seus lugares, cultura, sabores e experiências.": { en: "Choose an island and explore its places, culture, flavours and experiences through photos.", fr: "Choisissez une île et découvrez en images ses lieux, sa culture, ses saveurs et ses expériences.", es: "Elige una isla y descubre en fotografías sus lugares, cultura, sabores y experiencias." },
+  "Ver ilhas anteriores": { en: "View previous islands", fr: "Voir les îles précédentes", es: "Ver islas anteriores" },
+  "Escolher ilha": { en: "Choose an island", fr: "Choisir une île", es: "Elegir isla" },
+  "Ver mais ilhas": { en: "View more islands", fr: "Voir plus d’îles", es: "Ver más islas" },
+  "fotografias · passagem automática": { en: "photos · automatic slideshow", fr: "photos · diaporama automatique", es: "fotografías · pase automático" },
+  "Fotografia anterior": { en: "Previous photo", fr: "Photo précédente", es: "Fotografía anterior" },
+  "Fotografia seguinte": { en: "Next photo", fr: "Photo suivante", es: "Fotografía siguiente" },
+  "LER MAIS": { en: "READ MORE", fr: "EN SAVOIR PLUS", es: "LEER MÁS" },
+  "Sabia que?": { en: "Did you know?", fr: "Le saviez-vous ?", es: "¿Sabías que?" },
+  "História ": { en: "Story ", fr: "Histoire ", es: "Historia " },
+  "História anterior": { en: "Previous story", fr: "Histoire précédente", es: "Historia anterior" },
+  "História seguinte": { en: "Next story", fr: "Histoire suivante", es: "Historia siguiente" },
+  "Ver anúncios em ": { en: "View listings in ", fr: "Voir les annonces à ", es: "Ver anuncios en " },
+  " anúncios publicados": { en: " published listings", fr: " annonces publiées", es: " anuncios publicados" },
+  "Concelhos:": { en: "Municipalities:", fr: "Municipalités :", es: "Municipios:" },
+  "Fechar detalhes": { en: "Close details", fr: "Fermer les détails", es: "Cerrar detalles" },
+  "fonte e licença": { en: "source and licence", fr: "source et licence", es: "fuente y licencia" }
+};
+
 type IslandShowcaseProps = {
+  language?: IslandLanguage;
   locations: Record<string, string[]>;
   listings: ShowcaseListing[];
   activeIsland: string;
@@ -214,7 +238,9 @@ export default function IslandShowcase({
   activeMunicipality,
   onSelectIsland,
   onSelectMunicipality,
+  language = "pt",
 }: IslandShowcaseProps) {
+  const t = (value: string) => language === "pt" ? value : translations[value]?.[language] ?? value;
   const initialIsland = locations.Santiago ? "Santiago" : Object.keys(locations)[0] ?? "Santiago";
   const [guideIsland, setGuideIsland] = useState(initialIsland);
   const islandTabsRef = useRef<HTMLElement | null>(null);
@@ -398,20 +424,20 @@ export default function IslandShowcase({
         @media(prefers-reduced-motion:reduce){.island-tab,.island-arrow{transition:none}}
       `}</style>
 
-      <div className="island-kicker">Descubra Cabo Verde · Guia por ilhas</div>
-      <h2 className="island-title" id="island-showcase-title">Nove ilhas. Mil maneiras de viver Cabo Verde.</h2>
-      <p className="island-intro">Escolha uma ilha e percorra, em fotografias, os seus lugares, cultura, sabores e experiências.</p>
+      <div className="island-kicker">{t("Descubra Cabo Verde · Guia por ilhas")}</div>
+      <h2 className="island-title" id="island-showcase-title">{t("Nove ilhas. Mil maneiras de viver Cabo Verde.")}</h2>
+      <p className="island-intro">{t("Escolha uma ilha e percorra, em fotografias, os seus lugares, cultura, sabores e experiências.")}</p>
 
       <div className="island-tabs-shell">
-        <button type="button" className="island-tabs-arrow" aria-label="Ver ilhas anteriores" onClick={() => islandTabsRef.current?.scrollBy({ left: -190, behavior: "smooth" })}>‹</button>
-        <nav ref={islandTabsRef} className="island-tabs" aria-label="Escolher ilha">
+        <button type="button" className="island-tabs-arrow" aria-label={t("Ver ilhas anteriores")} onClick={() => islandTabsRef.current?.scrollBy({ left: -190, behavior: "smooth" })}>‹</button>
+        <nav ref={islandTabsRef} className="island-tabs" aria-label={t("Escolher ilha")}>
           {islands.map((island) => (
             <button key={island} type="button" className="island-tab" aria-pressed={guideIsland === island} onClick={() => selectIsland(island)}>
               {island} · {islandCounts(island)}
             </button>
           ))}
         </nav>
-        <button type="button" className="island-tabs-arrow" aria-label="Ver mais ilhas" onClick={() => islandTabsRef.current?.scrollBy({ left: 190, behavior: "smooth" })}>›</button>
+        <button type="button" className="island-tabs-arrow" aria-label={t("Ver mais ilhas")} onClick={() => islandTabsRef.current?.scrollBy({ left: 190, behavior: "smooth" })}>›</button>
       </div>
 
       <div className="island-card">
@@ -420,12 +446,12 @@ export default function IslandShowcase({
             <img src={currentPhoto.image} alt={currentPhoto.alt} loading="lazy" />
             <span className="island-image-caption">{currentPhoto.caption}</span>
           </div>
-          {currentPhoto.credit && currentPhoto.source && <span className="island-credit">Fotografia: {currentPhoto.credit} · <a href={currentPhoto.source} target="_blank" rel="noreferrer">fonte e licença</a></span>}
+          {currentPhoto.credit && currentPhoto.source && <span className="island-credit">Fotografia: {currentPhoto.credit} · <a href={currentPhoto.source} target="_blank" rel="noreferrer">{t("fonte e licença")}</a></span>}
           <div className="island-photo-controls">
-            <span className="island-counter">{photoIndex + 1} / {photos.length} fotografias · passagem automática</span>
+            <span className="island-counter">{photoIndex + 1} / {photos.length} {t("fotografias · passagem automática")}</span>
             <div className="island-arrows">
-              <button type="button" className="island-arrow" aria-label="Fotografia anterior" onClick={() => movePhoto(-1)}>‹</button>
-              <button type="button" className="island-arrow" aria-label="Fotografia seguinte" onClick={() => movePhoto(1)}>›</button>
+              <button type="button" className="island-arrow" aria-label={t("Fotografia anterior")} onClick={() => movePhoto(-1)}>‹</button>
+              <button type="button" className="island-arrow" aria-label={t("Fotografia seguinte")} onClick={() => movePhoto(1)}>›</button>
             </div>
           </div>
         </div>
@@ -434,22 +460,22 @@ export default function IslandShowcase({
           <span className="island-story-category">{currentSlide.category}</span>
           <h3>{currentSlide.title}</h3>
           <p>{currentSlide.story}</p>
-          <button type="button" className="island-read-more" onClick={() => setShowMore(true)}>LER MAIS <span aria-hidden="true">↗</span></button>
-          <div className="island-fact"><strong>Sabia que?</strong> {currentSlide.fact}</div>
+          <button type="button" className="island-read-more" onClick={() => setShowMore(true)}>{t("LER MAIS")} <span aria-hidden="true">↗</span></button>
+          <div className="island-fact"><strong>{t("Sabia que?")}</strong> {currentSlide.fact}</div>
           <div className="island-controls">
-            <span className="island-counter">História {slideIndex + 1} / {slides.length}</span>
+            <span className="island-counter">{t("História ")}{slideIndex + 1} / {slides.length}</span>
             {slides.length > 1 && <div className="island-arrows">
-              <button type="button" className="island-arrow" aria-label="História anterior" onClick={() => moveSlide(-1)}>‹</button>
-              <button type="button" className="island-arrow" aria-label="História seguinte" onClick={() => moveSlide(1)}>›</button>
+              <button type="button" className="island-arrow" aria-label={t("História anterior")} onClick={() => moveSlide(-1)}>‹</button>
+              <button type="button" className="island-arrow" aria-label={t("História seguinte")} onClick={() => moveSlide(1)}>›</button>
             </div>}
           </div>
           <div className="island-footer">
-            <button type="button" className="island-listings-cta" onClick={() => showListings(guideIsland)}>Ver anúncios em {guideIsland} →</button>
-            <span className="island-count">{islandCounts(guideIsland)} anúncios publicados</span>
+            <button type="button" className="island-listings-cta" onClick={() => showListings(guideIsland)}>{t("Ver anúncios em ")}{guideIsland} →</button>
+            <span className="island-count">{islandCounts(guideIsland)}{t(" anúncios publicados")}</span>
           </div>
           {activeIsland === guideIsland && locations[guideIsland]?.length > 0 && (
             <div className="island-municipalities">
-              <span className="island-municipalities-label">Concelhos:</span>
+              <span className="island-municipalities-label">{t("Concelhos:")}</span>
               {locations[guideIsland].map((municipality) => (
                 <button key={municipality} type="button" className="island-municipality" aria-pressed={activeMunicipality === municipality} onClick={() => onSelectMunicipality(municipality)}>
                   {municipality} ({municipalityCounts(guideIsland, municipality)})
@@ -462,7 +488,7 @@ export default function IslandShowcase({
       {showMore && (
         <div className="island-modal-backdrop" onClick={(event) => { if (event.target === event.currentTarget) setShowMore(false); }}>
           <article className="island-modal" role="dialog" aria-modal="true" aria-labelledby="island-modal-title">
-            <button type="button" className="island-modal-close" aria-label="Fechar detalhes" onClick={() => setShowMore(false)}>×</button>
+            <button type="button" className="island-modal-close" aria-label={t("Fechar detalhes")} onClick={() => setShowMore(false)}>×</button>
             <div className="island-modal-kicker">{guideIsland} · {currentSlide.category}</div>
             <h3 id="island-modal-title">{currentSlide.title}</h3>
             {(extendedStories[currentSlide.title] ?? [currentSlide.story]).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
