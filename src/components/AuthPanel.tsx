@@ -130,8 +130,8 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
       <div style={{ display: "grid", gap: "0.65rem" }}>
         <form onSubmit={updateRecoveredPassword} style={{ display: "grid", gap: "0.65rem" }}>
           <label style={labelStyle}>
-            Nova palavra-passe
-            <div style={passwordFieldStyle}><input type={showNewPassword ? "text" : "password"} required minLength={8} autoComplete="new-password" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} placeholder=t("Mínimo de 8 caracteres") style={passwordInputStyle} /><button type="button" aria-label={showNewPassword ? t("Ocultar palavra-passe") : t("Mostrar palavra-passe")} aria-pressed={showNewPassword} onClick={() => setShowNewPassword((value) => !value)} style={eyeButtonStyle}>{showNewPassword ? "Ocultar" : "Mostrar"} <span aria-hidden="true">◉</span></button></div>
+            {t("Nova palavra-passe")}
+            <div style={passwordFieldStyle}><input type={showNewPassword ? "text" : "password"} required minLength={8} autoComplete="new-password" value={newPassword} onChange={(event) => setNewPassword(event.target.value)} placeholder={t("Mínimo de 8 caracteres")} style={passwordInputStyle} /><button type="button" aria-label={showNewPassword ? t("Ocultar palavra-passe") : t("Mostrar palavra-passe")} aria-pressed={showNewPassword} onClick={() => setShowNewPassword((value) => !value)} style={eyeButtonStyle}>{showNewPassword ? t("Ocultar") : t("Mostrar")} <span aria-hidden="true">◉</span></button></div>
           </label>
           <button type="submit" disabled={loading} style={activeButtonStyle}>{loading ? t("Aguarde...") : t("Guardar nova palavra-passe")}</button>
         </form>
@@ -181,8 +181,8 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut }: AuthPanelPr
           <input type="email" required autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="seu@email.com" style={inputStyle} />
         </label>
         <label style={labelStyle}>
-          Palavra-passe
-          <div style={passwordFieldStyle}><input type={showPassword ? "text" : "password"} required minLength={8} autoComplete={mode === "signup" ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} placeholder=t("Mínimo de 8 caracteres") style={passwordInputStyle} /><button type="button" aria-label={showPassword ? t("Ocultar palavra-passe") : t("Mostrar palavra-passe")} aria-pressed={showPassword} onClick={() => setShowPassword((value) => !value)} style={eyeButtonStyle}>{showPassword ? "Ocultar" : "Mostrar"} <span aria-hidden="true">◉</span></button></div>
+          {t("Palavra-passe")}
+          <div style={passwordFieldStyle}><input type={showPassword ? "text" : "password"} required minLength={8} autoComplete={mode === "signup" ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} placeholder=t("Mínimo de 8 caracteres") style={passwordInputStyle} /><button type="button" aria-label={showPassword ? t("Ocultar palavra-passe") : t("Mostrar palavra-passe")} aria-pressed={showPassword} onClick={() => setShowPassword((value) => !value)} style={eyeButtonStyle}>{showPassword ? t("Ocultar") : t("Mostrar")} <span aria-hidden="true">◉</span></button></div>
         </label>
         <button type="submit" disabled={loading} style={activeButtonStyle}>
           {loading ? t("Aguarde...") : mode === "signup" ? t("Criar conta") : t("Entrar na minha conta")}
