@@ -164,6 +164,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Copie para partilhar:": "Copy to share:",
     "Instagram e YouTube: copie o endereço e cole na descrição, biografia, publicação ou mensagem. A disponibilidade das opções depende da aplicação e do dispositivo.": "Instagram and YouTube: copy the address and paste it into a description, bio, post or message. Available options depend on the app and device.",
     "Fotografia anterior": "Previous photo",
+    "Ver fotografia ": "View photo ",
     "Fotografia seguinte": "Next photo",
     "Abrir fotografia ": "Open photo ",
     "Olá! Tenho interesse no anúncio ": "Hello! I am interested in the listing ",
@@ -639,6 +640,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Fechar galeria": "Fermer la galerie",
     "Conheça o CaboVerde Conecta": "Découvrez CaboVerde Conecta",
     "Fotografia anterior": "Photo précédente",
+    "Ver fotografia ": "Voir la photo ",
     "Fotografia seguinte": "Photo suivante",
     "Abrir fotografia ": "Ouvrir la photo ",
     "Apresentação CaboVerde Conecta": "Présentation de CaboVerde Conecta",
@@ -1046,6 +1048,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Olá! Tenho interesse no anúncio ": "¡Hola! Me interesa el anuncio ",
     " publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!": " publicado en CaboVerde Conecta. Me gustaría recibir más información. ¡Gracias!",
     "Fotografia anterior": "Foto anterior",
+    "Ver fotografia ": "Ver foto ",
     "Fotografia seguinte": "Foto siguiente",
     "Abrir fotografia ": "Abrir foto ",
     "Fechar galeria": "Cerrar galería",
@@ -1492,7 +1495,7 @@ function ListingGallery({ title, images, fallbackImage, onOpen, language = "pt" 
           <button type="button" aria-label={t("Fotografia seguinte")} onClick={() => move(1)} style={{ position: "absolute", right: 6, top: "50%", transform: "translateY(-50%)", width: 20, height: 20, minHeight: 0, padding: 0, borderRadius: "50%", border: "1px solid rgba(255,255,255,.3)", background: "rgba(7,11,24,.48)", color: "#fff", fontSize: 14, lineHeight: 1, cursor: "pointer", display: "grid", placeItems: "center" }}>›</button>
           <div style={{ position: "absolute", left: 0, right: 0, bottom: 6, display: "flex", justifyContent: "center", alignItems: "center", gap: 4 }}>
             {slides.map((slide, index) => (
-              <button key={slide.id} type="button" aria-label={"Ver fotografia " + (index + 1)} onClick={() => setActiveIndex(index)} style={{ width: index === activeIndex ? 10 : 3, height: 3, minHeight: 0, padding: 0, border: 0, borderRadius: 99, background: index === activeIndex ? "#fff" : "rgba(255,255,255,.58)", cursor: "pointer", transition: "all .2s ease" }} />
+              <button key={slide.id} type="button" aria-label={t("Ver fotografia ") + (index + 1)} onClick={() => setActiveIndex(index)} style={{ width: index === activeIndex ? 10 : 3, height: 3, minHeight: 0, padding: 0, border: 0, borderRadius: 99, background: index === activeIndex ? "#fff" : "rgba(255,255,255,.58)", cursor: "pointer", transition: "all .2s ease" }} />
             ))}
           </div>
           <span style={{ position: "absolute", top: 6, right: 6, padding: "2px 5px", borderRadius: 99, background: "rgba(7,11,24,.72)", color: "#fff", fontSize: 11, fontWeight: 650 }}>{activeIndex + 1}/{slides.length}</span>
@@ -3672,7 +3675,7 @@ export default function App() {
 
       {/* Assistente temporariamente oculto; a implementação será preservada para uma revisão posterior. */}
       {selectedListing && (
-        <div role="dialog" aria-modal="true" aria-label={"Detalhes: " + selectedListing.title} onClick={closeListingDetails} style={{ position: "fixed", inset: 0, zIndex: 90, background: "rgba(3,6,15,.88)", backdropFilter: "blur(8px)", overflowY: "auto", padding: "1rem" }}>
+        <div role="dialog" aria-modal="true" aria-label={t("DETALHES DO ANÚNCIO") + ": " + selectedListing.title} onClick={closeListingDetails} style={{ position: "fixed", inset: 0, zIndex: 90, background: "rgba(3,6,15,.88)", backdropFilter: "blur(8px)", overflowY: "auto", padding: "1rem" }}>
           <section onClick={(e) => e.stopPropagation()} style={{ width: "min(920px,100%)", margin: "2rem auto", background: "#10182A", border: "1px solid rgba(181,195,216,.22)", borderRadius: 20, overflow: "hidden", boxShadow: "0 30px 80px rgba(0,0,0,.5)" }}>
             <div style={{ padding: "1rem 1.2rem", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, borderBottom: "1px solid rgba(181,195,216,.14)" }}><span style={{ color: "#93C5FD", fontWeight: 750, fontSize: ".8rem" }} >{t("DETALHES DO ANÚNCIO")}</span><button type="button" onClick={closeListingDetails} style={secondaryBtnStyle}>Fechar ×</button></div>
             <div style={{ padding: "1.1rem", display: "grid", gap: "1rem" }}>
