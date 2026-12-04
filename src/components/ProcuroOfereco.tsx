@@ -142,7 +142,9 @@ const translations: Record<string, Partial<Record<Exclude<ProcurementLanguage, "
   "Máquinas e Equipamentos": { en: "Machinery & Equipment", fr: "Machines et équipements", es: "Maquinaria y equipos" },
   "Desporto e Lazer": { en: "Sports & Leisure", fr: "Sport et loisirs", es: "Deporte y ocio" },
   "Oportunidades": { en: "Opportunities", fr: "Opportunités", es: "Oportunidades" },
-  "Outro": { en: "Other", fr: "Autre", es: "Otro" }
+  "Outro": { en: "Other", fr: "Autre", es: "Otro" },
+  "Todos": { en: "All", fr: "Tous", es: "Todos" },
+  "Todas": { en: "All", fr: "Toutes", es: "Todas" }
 };
 type Props = { user: User | null; canAdmin: boolean; onAuthClick: () => void; focusTarget?: { requestId: string; offerId?: string } | null; language?: ProcurementLanguage };
 
@@ -551,8 +553,8 @@ export default function ProcuroOfereco({ user, canAdmin, onAuthClick, focusTarge
         <div style={{ padding: "1.2rem", borderRadius: 16, border: "1px solid rgba(181,195,216,.2)", background: "#10182A", minHeight: 260 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".5rem", flexWrap: "wrap" }}><div><span style={{ color: "#60A5FA", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".12em" }}>{t("MURAL DE PEDIDOS")}</span><h2 style={{ margin: ".25rem 0", fontSize: "1.35rem" }}>{t("O que as pessoas procuram")}</h2></div><span style={{ color: "#AFC0D6", fontSize: ".8rem" }}>{visibleItems.length} {t("pedido(s)")}</span></div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(145px,1fr))", gap: ".55rem", margin: ".75rem 0 1rem" }}>
-            <label style={labelStyle}>{t("Categoria")}<select aria-label={t("Filtrar pedidos por categoria")} value={filter} onChange={(e) => setFilter(e.target.value)} style={fieldStyle}><option>Todos</option>{categories.map((value) => <option key={value} value={value}>{t(value)}</option>)}</select></label>
-            <label style={labelStyle}>{t("Ilha")}<select aria-label={t("Filtrar pedidos por ilha")} value={filterIsland} onChange={(e) => { setFilterIsland(e.target.value); setFilterMunicipality("Todos"); }} style={fieldStyle}><option>Todas</option>{islandNames.map((value) => <option key={value} value={value}>{t(value)}</option>)}</select></label>
+            <label style={labelStyle}>{t("Categoria")}<select aria-label={t("Filtrar pedidos por categoria")} value={filter} onChange={(e) => setFilter(e.target.value)} style={fieldStyle}><option value="Todos">{t("Todos")}</option>{categories.map((value) => <option key={value} value={value}>{t(value)}</option>)}</select></label>
+            <label style={labelStyle}>{t("Ilha")}<select aria-label={t("Filtrar pedidos por ilha")} value={filterIsland} onChange={(e) => { setFilterIsland(e.target.value); setFilterMunicipality("Todos"); }} style={fieldStyle}><option value="Todas">{t("Todas")}</option>{islandNames.map((value) => <option key={value} value={value}>{t(value)}</option>)}</select></label>
             <label style={labelStyle}>{t("Concelho")}<select aria-label={t("Filtrar pedidos por concelho")} value={filterMunicipality} onChange={(e) => setFilterMunicipality(e.target.value)} style={fieldStyle}><option>Todos</option>{municipalityOptions.map((value) => <option key={value} value={value}>{t(value)}</option>)}</select></label>
           </div>
           {canAdmin && <label style={{ display: "flex", alignItems: "center", gap: ".55rem", margin: "0 0 1rem", padding: ".7rem .8rem", borderRadius: 10, border: "1px solid rgba(248,113,113,.28)", background: "rgba(127,29,29,.13)", color: "#FECACA", fontSize: ".8rem", fontWeight: 750 }}>
