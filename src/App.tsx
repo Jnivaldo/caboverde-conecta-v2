@@ -2599,7 +2599,7 @@ export default function App() {
 
         {tab === "account" && (
           <section style={panelStyle}>
-            {authUser && <React.Suspense fallback={<span style={{ color: "#AFC0D6" }}>{t("A carregar pagamentos…")}</span>}><ListingPaymentsPanel userId={authUser.id} listings={accountListings} canAdmin={false} /></React.Suspense>}
+            {authUser && <React.Suspense fallback={<span style={{ color: "#AFC0D6" }}>{t("A carregar pagamentos…")}</span>}><ListingPaymentsPanel language={language} userId={authUser.id} listings={accountListings} canAdmin={false} /></React.Suspense>}
             <span style={eyebrowStyle("#38D6A0")}>{t("ÁREA DO ANUNCIANTE")}</span>
             <h1 style={{ margin: "0.25rem 0 0.4rem", fontSize: "1.65rem" }}>{t("Minha Conta")}</h1>
             <p style={{ margin: "0 0 1.2rem", color: "#B5C3D8", fontSize: "0.92rem" }}>
