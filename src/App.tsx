@@ -2916,7 +2916,7 @@ export default function App() {
                           <strong className="premium-price">{ad.price || t("Preço sob consulta")}</strong>
                           <div className="premium-card-actions">
                           <button type="button" onClick={() => openListingDetails(ad)} className="premium-details-button">{t("VER ANÚNCIOS COMPLETOS")} <span aria-hidden="true">→</span></button>
-                          {ad.whatsapp ? <a className="premium-whatsapp-button" href={`https://wa.me/${ad.whatsapp.replace(/\\D/g, "")}?text=${encodeURIComponent(t("Olá! Tenho interesse no anúncio ") + ad.title + " " + t("publicado no CaboVerde Conecta. Categoria:").replace(/ Categoria:$/, " Category:"))}`} target="_blank" rel="noopener noreferrer" aria-label={t("Entrar em contacto com o anunciante pelo WhatsApp")}>{t("ENTRAR EM CONTACTO - WHATSAPP")}</a> : <span className="premium-whatsapp-disabled" aria-label={t("Anunciante sem WhatsApp indicado")}>{t("WhatsApp indisponível")}</span>}
+                          {ad.whatsapp ? <a className="premium-whatsapp-button" href={`https://wa.me/${ad.whatsapp.replace(/\\D/g, "")}?text=${encodeURIComponent(t("Olá! Tenho interesse no anúncio ") + ad.title + t(" publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!"))}`} target="_blank" rel="noopener noreferrer" aria-label={t("Entrar em contacto com o anunciante pelo WhatsApp")}>{t("ENTRAR EM CONTACTO - WHATSAPP")}</a> : <span className="premium-whatsapp-disabled" aria-label={t("Anunciante sem WhatsApp indicado")}>{t("WhatsApp indisponível")}</span>}
                         </div>
                         </div>
                       </article>
