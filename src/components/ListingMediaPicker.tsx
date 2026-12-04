@@ -10,8 +10,8 @@ type Props = {
   disabled?: boolean;
 };
 
-export default function ListingMediaPicker({
-  const { t } = useLanguage(); files, onChange, disabled = false }: Props) {
+export default function ListingMediaPicker({ files, onChange, disabled = false }: Props) {
+  const { t } = useLanguage();
   const previews = useMemo(
     () => files.map((file) => ({ file, url: URL.createObjectURL(file), video: file.type.startsWith("video/") })),
     [files]
