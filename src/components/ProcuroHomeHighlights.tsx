@@ -151,7 +151,7 @@ export default function ProcuroHomeHighlights({ onOpen, language = "pt" }: { onO
       <article key={item.id} aria-live="polite" style={{ minWidth: 0, padding: "clamp(1rem,3vw,1.4rem)", borderRadius: 14, border: `1px solid ${palette.border}`, background: palette.surface, boxShadow: `0 12px 30px ${palette.glow}`, animation: "procuroSlideIn .24s ease-out both", willChange: "transform, opacity" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".6rem", flexWrap: "wrap" }}>
           <span style={{ display: "inline-flex", alignItems: "center", padding: ".28rem .62rem", borderRadius: 6, background: palette.badge, color: "#FFFFFF", fontSize: ".72rem", fontWeight: 900, letterSpacing: ".08em", boxShadow: `0 3px 12px ${palette.glow}` }}>{t(highlight.label)}</span>
-          <span style={{ color: "#8EF0C8", fontSize: ".78rem", fontWeight: 750 }}>{item.category}</span>
+          <span style={{ color: "#8EF0C8", fontSize: ".78rem", fontWeight: 750 }}>{t(item.category)}</span>
           <span style={{ color: "#8FA2BD", fontSize: ".75rem" }}>{item.municipality}, {item.island}</span>
         </div>
         <h3 style={{ margin: ".8rem 0 .45rem", color: palette.text, fontSize: "clamp(1.18rem,2.8vw,1.55rem)", lineHeight: 1.3, fontWeight: 850 }}>{highlight.title || item.title}</h3>
