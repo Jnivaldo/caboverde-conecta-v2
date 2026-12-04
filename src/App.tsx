@@ -784,7 +784,7 @@ export default function App() {
       p_subcategory: (useCustomCategory || useCustomSubcategory ? customSubcategory.trim() : pubSubcategory) || "Geral",
       p_island: pubIsland,
       p_municipality: pubMunicipality,
-      p_price: price.trim() || "Preço sob consulta",
+      p_price: price.trim() || t("Preço sob consulta"),
       p_description: description.trim(),
       p_whatsapp: cleanWhatsApp,
       p_phone: cleanPhone,
@@ -1618,7 +1618,7 @@ export default function App() {
                           <h3><a href={`/anuncio/${encodeURIComponent(ad.id)}`} onClick={(event) => { if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); openListingDetails(ad); }} style={{ color: "inherit", textDecoration: "none" }}>{ad.title}</a></h3>
                           {professionalPageSlugs[ad.ownerAccountId] && <a href={"/profissional/" + professionalPageSlugs[ad.ownerAccountId]} style={{ color: "#93C5FD", fontSize: ".78rem", fontWeight: 750, textDecoration: "none" }}>Conhecer empresa / profissional →</a>}
                           <span className="premium-location">⌖ {ad.municipality}{ad.island ? ", " + ad.island : ""}</span>
-                          <strong className="premium-price">{ad.price || "Preço sob consulta"}</strong>
+                          <strong className="premium-price">{ad.price || t("Preço sob consulta")}</strong>
                           <div className="premium-card-actions">
                           <button type="button" onClick={() => openListingDetails(ad)} className="premium-details-button">VER ANÚNCIOS COMPLETOS <span aria-hidden="true">→</span></button>
                           {ad.whatsapp ? <a className="premium-whatsapp-button" href={`https://wa.me/${ad.whatsapp.replace(/\\D/g, "")}?text=${encodeURIComponent("Olá! Tenho interesse no anúncio " + ad.title + " publicado no CaboVerde Conecta.")}`} target="_blank" rel="noopener noreferrer" aria-label="Entrar em contacto com o anunciante pelo WhatsApp">ENTRAR EM CONTACTO - WHATSAPP</a> : <span className="premium-whatsapp-disabled" aria-label="Anunciante sem WhatsApp indicado">WhatsApp indisponível</span>}
@@ -1653,13 +1653,13 @@ export default function App() {
                       <span style={{ padding: "0.32rem 0.65rem", borderRadius: 999, background: "rgba(96,165,250,0.14)", border: "1px solid rgba(96,165,250,0.28)", color: "#BFDBFE", fontSize: "0.76rem", fontWeight: 750 }}>{ad.category}</span>
                       {ad.isFeatured && <span className="listing-featured-badge"><span aria-hidden="true">✦</span> EM DESTAQUE</span>}
                       {query.trim() && getSearchMatch(query, [ad.title, ad.description, ad.category, ad.subcategory, ad.island, ad.municipality]) === "related" && <span title={getRelatedSearchReason(query)} style={{ padding: ".3rem .58rem", borderRadius: 999, background: "rgba(251,191,36,.12)", border: "1px solid rgba(251,191,36,.38)", color: "#FDE68A", fontSize: ".7rem", fontWeight: 800 }}>Alternativa relacionada</span>}
-                      {clockNow - new Date(ad.createdAt).getTime() < 86_400_000 && clockNow >= new Date(ad.createdAt).getTime() && <span style={{ padding: ".28rem .6rem", borderRadius: 999, background: "#FACC15", color: "#172033", fontSize: ".7rem", fontWeight: 900 }}>Novo anúncio</span>}
+                      {clockNow - new Date(ad.createdAt).getTime() < 86_400_000 && clockNow >= new Date(ad.createdAt).getTime() && <span style={{ padding: ".28rem .6rem", borderRadius: 999, background: "#FACC15", color: "#172033", fontSize: ".7rem", fontWeight: 900 }}>{t("Novo anúncio")}</span>}
                       {ad.subcategory && <span style={{ color: "#9FB0C8", fontSize: "0.76rem" }}>{ad.subcategory}</span>}
                     </div>
                     <h2 className="listing-card-title" style={{ margin: 0, fontSize: "1.16rem", lineHeight: 1.4, color: "#F8FAFC", letterSpacing: "-0.01em" }}><a href={`/anuncio/${encodeURIComponent(ad.id)}`} onClick={(event) => { if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); openListingDetails(ad); }} style={{ color: "inherit", textDecoration: "none" }}>{ad.title}</a></h2>
                     <div className="listing-card-location" style={{ display: "flex", alignItems: "center", gap: 6, color: "#B5C3D8", fontSize: "0.84rem" }}><span aria-hidden="true">📍</span><span>{ad.municipality}{ad.island ? ", " + ad.island : ""}</span></div>
                     <div className="listing-card-price" style={{ padding: "0.7rem 0.85rem", borderRadius: 11, background: "linear-gradient(135deg, rgba(56,214,160,0.12), rgba(96,165,250,0.08))", border: "1px solid rgba(56,214,160,0.2)" }}>
-                      <strong style={{ color: "#5EEAD4", fontSize: "1.2rem", lineHeight: 1.3 }}>{ad.price || "Preço sob consulta"}</strong>
+                      <strong style={{ color: "#5EEAD4", fontSize: "1.2rem", lineHeight: 1.3 }}>{ad.price || t("Preço sob consulta")}</strong>
                     </div>
                     <ListingDescription description={ad.description} />
                     <button type="button" onClick={() => openListingDetails(ad)} style={{ ...secondaryBtnStyle, width: "100%", marginTop: "0.15rem", borderColor: "rgba(96,165,250,0.4)", color: "#BFDBFE" }}>Ver detalhes do anúncio <span aria-hidden="true">→</span></button>
@@ -1775,7 +1775,7 @@ export default function App() {
                     style={{ ...inputStyle, opacity: 1 }}
                   >
                     {availableCategories.map((c) => (
-                      <option key={c} value={c}>{c}</option>
+                      <option key={c} value={c}>{t(c)}</option>
                     ))}
                     <option value="__custom_category__">{t("＋ Outra categoria — escrever")}</option>
                   </select>
@@ -1788,7 +1788,7 @@ export default function App() {
                   {!useCustomCategory && (
                     <>
                       <select value={pubSubcategory} disabled={useCustomSubcategory} onChange={(e) => setPubSubcategory(e.target.value)} style={{ ...inputStyle, opacity: useCustomSubcategory ? 0.55 : 1 }}>
-                        {getCategorySubcategories(pubCategory).map((sub) => <option key={sub} value={sub}>{sub}</option>)}
+                        {getCategorySubcategories(pubCategory).map((sub) => <option key={sub} value={sub}>{t(sub)}</option>)}
                       </select>
                       <button type="button" onClick={() => { setUseCustomSubcategory((v) => !v); setCustomSubcategory(""); }} style={{ ...inputStyle, cursor: "pointer", color: "#BFDBFE", border: "1px dashed #60A5FA", background: "rgba(37,99,235,0.10)", textAlign: "left", fontWeight: 650 }}>
                         {useCustomSubcategory ? t("− Usar uma subcategoria da lista") : t("+ Não encontrou o produto ou serviço? Adicionar outro")}
@@ -2121,7 +2121,7 @@ export default function App() {
                         {editFeedback && <div style={feedbackBoxStyle}>{editFeedback}</div>}
                         <div style={{ display: "flex", gap: "0.55rem", flexWrap: "wrap" }}>
                           <button type="submit" style={primaryBtnStyle}>Guardar alterações</button>
-                          <button type="button" style={secondaryBtnStyle} onClick={() => { setEditingListingId(null); setEditDraft(null); setEditFeedback(""); }}>Cancelar</button>
+                          <button type="button" style={secondaryBtnStyle} onClick={() => { setEditingListingId(null); setEditDraft(null); setEditFeedback(""); }}>{t("Cancelar")}</button>
                         </div>
                       </form>
                     )}
@@ -2317,7 +2317,7 @@ export default function App() {
           <section onClick={(event) => event.stopPropagation()} style={{ width: "min(540px,100%)", padding: "clamp(1.1rem,3vw,1.7rem)", background: "#10182A", border: "1px solid rgba(142,240,200,.28)", borderRadius: 18, boxShadow: "0 28px 75px rgba(0,0,0,.5)", color: "#D7E6F4" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: ".6rem" }}>
               <div><span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 800, letterSpacing: ".1em" }}>ESPALHE A CONEXÃO</span><h2 id="share-title" style={{ color: "#F8FAFC", margin: ".25rem 0 0", fontSize: "1.45rem" }}>Partilhar CaboVerde Conecta</h2></div>
-              <button type="button" onClick={() => setShareOpen(false)} aria-label="Fechar partilha" style={{ ...secondaryBtnStyle, width: "auto", padding: ".5rem .75rem" }}>Fechar ×</button>
+              <button type="button" onClick={() => setShareOpen(false)} aria-label="Fechar partilha" style={{ ...secondaryBtnStyle, width: "auto", padding: ".5rem .75rem" }}>{t("Fechar")} ×</button>
             </div>
             <p style={{ color: "#AFC0D5", lineHeight: 1.55, fontSize: ".9rem" }}>Convide amigos, familiares e empresas a conhecer o ponto de encontro entre quem procura e quem oferece em Cabo Verde.</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: ".65rem", marginTop: "1rem" }}>
@@ -2338,7 +2338,7 @@ export default function App() {
           <section onClick={(event) => event.stopPropagation()} style={{ width: "min(820px,100%)", margin: "2rem auto", padding: "clamp(1rem,3vw,2rem)", background: "#10182A", border: "1px solid rgba(181,195,216,.22)", borderRadius: 18, boxShadow: "0 28px 75px rgba(0,0,0,.5)", color: "#D7E6F4", lineHeight: 1.7 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: "1rem" }}>
               <div><span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 800, letterSpacing: ".1em" }}>CABOVERDE CONECTA</span><h2 id="privacy-title" style={{ color: "#F8FAFC", margin: ".2rem 0 0", fontSize: "1.55rem" }}>Política de Privacidade</h2></div>
-              <button type="button" onClick={() => setPrivacyOpen(false)} aria-label="Fechar política de privacidade" style={{ ...secondaryBtnStyle, width: "auto", padding: ".55rem .8rem" }}>Fechar ×</button>
+              <button type="button" onClick={() => setPrivacyOpen(false)} aria-label="Fechar política de privacidade" style={{ ...secondaryBtnStyle, width: "auto", padding: ".55rem .8rem" }}>{t("Fechar")} ×</button>
             </div>
             <p style={{ color: "#AFC0D5", fontSize: ".82rem" }}>Última atualização: 28 de novembro de 2026</p>
             <p>Esta política explica, de forma clara, como o CaboVerde Conecta recolhe, utiliza, conserva e protege informações quando visita a plataforma, cria uma conta, publica um anúncio ou entra em contacto connosco.</p>
@@ -2369,34 +2369,34 @@ export default function App() {
       {selectedListing && (
         <div role="dialog" aria-modal="true" aria-label={"Detalhes: " + selectedListing.title} onClick={closeListingDetails} style={{ position: "fixed", inset: 0, zIndex: 90, background: "rgba(3,6,15,.88)", backdropFilter: "blur(8px)", overflowY: "auto", padding: "1rem" }}>
           <section onClick={(e) => e.stopPropagation()} style={{ width: "min(920px,100%)", margin: "2rem auto", background: "#10182A", border: "1px solid rgba(181,195,216,.22)", borderRadius: 20, overflow: "hidden", boxShadow: "0 30px 80px rgba(0,0,0,.5)" }}>
-            <div style={{ padding: "1rem 1.2rem", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, borderBottom: "1px solid rgba(181,195,216,.14)" }}><span style={{ color: "#93C5FD", fontWeight: 750, fontSize: ".8rem" }}>DETALHES DO ANÚNCIO</span><button type="button" onClick={closeListingDetails} style={secondaryBtnStyle}>Fechar ×</button></div>
+            <div style={{ padding: "1rem 1.2rem", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, borderBottom: "1px solid rgba(181,195,216,.14)" }}><span style={{ color: "#93C5FD", fontWeight: 750, fontSize: ".8rem" }}>{t("DETALHES DO ANÚNCIO")}</span><button type="button" onClick={closeListingDetails} style={secondaryBtnStyle}>{t("Fechar")} ×</button></div>
             <div style={{ padding: "1.1rem", display: "grid", gap: "1rem" }}>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}><span style={{ ...badgeStyle("#1D4ED8"), fontSize: ".8rem" }}>{selectedListing.category}</span>{selectedListing.subcategory && <span style={{ ...badgeStyle("#334155"), fontSize: ".8rem" }}>{selectedListing.subcategory}</span>}{clockNow - new Date(selectedListing.createdAt).getTime() < 86_400_000 && clockNow >= new Date(selectedListing.createdAt).getTime() && <span style={{ ...badgeStyle("#FACC15"), color: "#172033", fontSize: ".8rem" }}>Novo anúncio</span>}</div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}><span style={{ ...badgeStyle("#1D4ED8"), fontSize: ".8rem" }}>{selectedListing.category}</span>{selectedListing.subcategory && <span style={{ ...badgeStyle("#334155"), fontSize: ".8rem" }}>{selectedListing.subcategory}</span>}{clockNow - new Date(selectedListing.createdAt).getTime() < 86_400_000 && clockNow >= new Date(selectedListing.createdAt).getTime() && <span style={{ ...badgeStyle("#FACC15"), color: "#172033", fontSize: ".8rem" }}>{t("Novo anúncio")}</span>}</div>
               <h2 style={{ margin: 0, fontSize: "clamp(1.35rem,3vw,2rem)", lineHeight: 1.35, color: "#F8FAFC" }}>{selectedListing.title}</h2>
               <div style={{ color: "#B5C3D8" }}>📍 {selectedListing.municipality}{selectedListing.island ? ", " + selectedListing.island : ""}</div>
-              <div style={{ padding: "1rem", borderRadius: 14, background: "linear-gradient(135deg,rgba(56,214,160,.13),rgba(96,165,250,.1))", border: "1px solid rgba(56,214,160,.25)" }}><strong style={{ color: "#5EEAD4", fontSize: "1.5rem" }}>{selectedListing.price || "Preço sob consulta"}</strong></div>
+              <div style={{ padding: "1rem", borderRadius: 14, background: "linear-gradient(135deg,rgba(56,214,160,.13),rgba(96,165,250,.1))", border: "1px solid rgba(56,214,160,.25)" }}><strong style={{ color: "#5EEAD4", fontSize: "1.5rem" }}>{selectedListing.price || t("Preço sob consulta")}</strong></div>
               <ListingGallery title={selectedListing.title} images={(mediaByListing[selectedListing.id] || []).filter(m => m.type === "image").sort((a,b)=>a.sort-b.sort)} fallbackImage={selectedListing.image} onOpen={(src,images,index)=>setLightbox({src,title:selectedListing.title,images,index})}/>
-              <h3 style={{ margin: "0.25rem 0 0", color: "#E2E8F0" }}>Descrição</h3><p style={{ whiteSpace: "pre-wrap", color: "#D7E6F4", lineHeight: 1.7, margin: 0 }}>{selectedListing.description}</p>
+              <h3 style={{ margin: "0.25rem 0 0", color: "#E2E8F0" }}>{t("Descrição")}</h3><p style={{ whiteSpace: "pre-wrap", color: "#D7E6F4", lineHeight: 1.7, margin: 0 }}>{selectedListing.description}</p>
               {(mediaByListing[selectedListing.id] || []).filter(m=>m.type==="video").map(m=><video key={m.id} src={m.url} controls style={{ width: "100%", maxHeight: 400, borderRadius: 12, background: "#070B18" }}/>)}
               <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", padding: ".55rem .7rem", border: "1px solid rgba(96,165,250,.28)", borderRadius: 10, background: "rgba(30,64,175,.12)" }}>
-                <span style={{ color: "#BFDBFE", fontSize: ".82rem", fontWeight: 650 }}>Link direto deste anúncio:</span>
+                <span style={{ color: "#BFDBFE", fontSize: ".82rem", fontWeight: 650 }}>{t("Link direto deste anúncio:")}</span>
                 <a href={`https://www.caboverdeconecta.com/anuncio/${encodeURIComponent(selectedListing.id)}`} target="_blank" rel="noopener noreferrer" style={{ color: "#7DD3FC", fontSize: ".82rem", overflowWrap: "anywhere" }}>www.caboverdeconecta.com/anuncio/{selectedListing.id}</a>
-                <button type="button" onClick={() => { void navigator.clipboard?.writeText(`https://www.caboverdeconecta.com/anuncio/${encodeURIComponent(selectedListing.id)}`); setFeedback("Link do anúncio copiado."); }} style={{ ...secondaryBtnStyle, padding: ".4rem .65rem", fontSize: ".78rem" }}>Copiar link</button>
+                <button type="button" onClick={() => { void navigator.clipboard?.writeText(`https://www.caboverdeconecta.com/anuncio/${encodeURIComponent(selectedListing.id)}`); setFeedback("Link do anúncio copiado."); }} style={{ ...secondaryBtnStyle, padding: ".4rem .65rem", fontSize: ".78rem" }}>{t("Copiar link")}</button>
               </div>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap", paddingTop: ".3rem" }}>
-                {selectedListing.whatsapp && <a href={`https://api.whatsapp.com/send?phone=${selectedListing.whatsapp.replace(/\\D/g,"")}&text=${encodeURIComponent("Olá! Tenho interesse no anúncio "+selectedListing.title+" publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!")}`} target="_blank" rel="noopener noreferrer" style={{ ...whatsappBtnStyle, padding: ".85rem", minWidth: 220 }}>Contactar via WhatsApp</a>}
-                {selectedListing.phone && <a href={`tel:${selectedListing.phone.replace(/\\D/g,"")}`} style={{ ...callLinkStyle, padding: ".85rem" }}>Ligar ao anunciante</a>}
+                {selectedListing.whatsapp && <a href={`https://api.whatsapp.com/send?phone=${selectedListing.whatsapp.replace(/\\D/g,"")}&text=${encodeURIComponent("Olá! Tenho interesse no anúncio "+selectedListing.title+" publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!")}`} target="_blank" rel="noopener noreferrer" style={{ ...whatsappBtnStyle, padding: ".85rem", minWidth: 220 }}>{t("Contactar via WhatsApp")}</a>}
+                {selectedListing.phone && <a href={`tel:${selectedListing.phone.replace(/\\D/g,"")}`} style={{ ...callLinkStyle, padding: ".85rem" }}>{t("Ligar ao anunciante")}</a>}
               </div>
-              <p style={{ margin: 0, color: "#94A3B8", fontSize: ".82rem" }}>Contacte diretamente o anunciante e confirme os detalhes antes de qualquer negócio.</p>
+              <p style={{ margin: 0, color: "#94A3B8", fontSize: ".82rem" }}>{t("Contacte diretamente o anunciante e confirme os detalhes antes de qualquer negócio.")}</p>
               {selectedListing.ownerAccountId !== authUser?.id && <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 8, flexWrap: "wrap", borderTop: "1px solid rgba(148,163,184,.14)", paddingTop: ".65rem" }}>
                 {reportFeedback && <span role="status" style={{ color: reportFeedback.startsWith("Denúncia enviada") ? "#86EFAC" : "#FCA5A5", fontSize: ".78rem" }}>{reportFeedback}</span>}
-                <button type="button" onClick={() => { if (!authUser) { setFeedback("Entre na sua conta para denunciar um anúncio."); setSelectedListing(null); setTab("account"); return; } setReportFeedback(""); setReportOpen((value) => !value); }} style={{ border: 0, padding: ".25rem .35rem", background: "transparent", color: "#94A3B8", textDecoration: "underline", fontSize: ".78rem", cursor: "pointer" }}>Denunciar anúncio</button>
+                <button type="button" onClick={() => { if (!authUser) { setFeedback("Entre na sua conta para denunciar um anúncio."); setSelectedListing(null); setTab("account"); return; } setReportFeedback(""); setReportOpen((value) => !value); }} style={{ border: 0, padding: ".25rem .35rem", background: "transparent", color: "#94A3B8", textDecoration: "underline", fontSize: ".78rem", cursor: "pointer" }}>{t("Denunciar anúncio")}</button>
               </div>}
               {reportOpen && <form onSubmit={async (event) => { event.preventDefault(); if (!authUser || reportBusy) return; setReportBusy(true); setReportFeedback(""); const { error } = await supabase.rpc("submit_listing_report", { p_listing_id: selectedListing.id, p_reason: reportReason, p_details: reportDetails.trim() || null }); setReportBusy(false); if (error) setReportFeedback(error.message.includes("Já enviou") ? "Já enviou uma denúncia para este anúncio." : error.message.includes("Limite de 5 denúncias") ? "Limite de 5 denúncias em 24 horas atingido. Tente novamente mais tarde." : "Não foi possível enviar. Tente novamente."); else { setReportFeedback("Denúncia enviada. Obrigado por ajudar a comunidade."); setReportOpen(false); setReportDetails(""); } }} style={{ display: "grid", gap: ".55rem", padding: ".75rem", borderRadius: 10, border: "1px solid rgba(148,163,184,.2)", background: "rgba(7,11,24,.48)" }}>
-                <strong style={{ color: "#E2E8F0", fontSize: ".82rem" }}>Qual é o problema?</strong>
-                <select required value={reportReason} onChange={(event) => setReportReason(event.target.value)} style={{ ...inputStyle, padding: ".55rem .65rem", fontSize: ".82rem" }}><option value="fraude">Suspeita de fraude</option><option value="informacao_falsa">Informação falsa</option><option value="conteudo_inadequado">Conteúdo inadequado</option><option value="anuncio_duplicado">Anúncio duplicado</option><option value="outro">Outro motivo</option></select>
-                <textarea rows={2} maxLength={1000} value={reportDetails} onChange={(event) => setReportDetails(event.target.value)} placeholder="Detalhes adicionais (opcional)" style={{ ...inputStyle, resize: "vertical", fontSize: ".82rem" }} />
-                <div style={{ display: "flex", justifyContent: "flex-end", gap: 7 }}><button type="button" onClick={() => setReportOpen(false)} style={{ ...secondaryBtnStyle, padding: ".45rem .7rem", fontSize: ".78rem" }}>Cancelar</button><button type="submit" disabled={reportBusy} style={{ ...primaryBtnStyle, padding: ".45rem .7rem", fontSize: ".78rem" }}>{reportBusy ? "A enviar…" : "Enviar denúncia"}</button></div>
+                <strong style={{ color: "#E2E8F0", fontSize: ".82rem" }}>{t("Qual é o problema?")}</strong>
+                <select required value={reportReason} onChange={(event) => setReportReason(event.target.value)} style={{ ...inputStyle, padding: ".55rem .65rem", fontSize: ".82rem" }}><option value="fraude">{t("Suspeita de fraude")}</option><option value="informacao_falsa">{t("Informação falsa")}</option><option value="conteudo_inadequado">{t("Conteúdo inadequado")}</option><option value="anuncio_duplicado">{t("Anúncio duplicado")}</option><option value="outro">{t("Outro motivo")}</option></select>
+                <textarea rows={2} maxLength={1000} value={reportDetails} onChange={(event) => setReportDetails(event.target.value)} placeholder={t("Detalhes adicionais (opcional)")} style={{ ...inputStyle, resize: "vertical", fontSize: ".82rem" }} />
+                <div style={{ display: "flex", justifyContent: "flex-end", gap: 7 }}><button type="button" onClick={() => setReportOpen(false)} style={{ ...secondaryBtnStyle, padding: ".45rem .7rem", fontSize: ".78rem" }}>{t("Cancelar")}</button><button type="submit" disabled={reportBusy} style={{ ...primaryBtnStyle, padding: ".45rem .7rem", fontSize: ".78rem" }}>{reportBusy ? t("A enviar…") : t("Enviar denúncia")}</button></div>
               </form>}
             </div>
           </section>
@@ -2421,7 +2421,7 @@ export default function App() {
             onClick={(e) => e.stopPropagation()}
             style={{ position: "relative", width: "min(1100px, 100%)", display: "flex", flexDirection: "column", alignItems: "center", gap: "0.85rem" }}
           >
-            <button type="button" aria-label="Fechar galeria" onClick={() => setLightbox(null)} style={{ position: "fixed", top: "max(12px, env(safe-area-inset-top))", right: "max(12px, env(safe-area-inset-right))", minWidth: 88, height: 44, padding: "0 13px", borderRadius: 999, border: "1px solid rgba(255,255,255,.42)", background: "rgba(21,31,51,.96)", color: "#fff", fontSize: 15, fontWeight: 750, cursor: "pointer", zIndex: 110, boxShadow: "0 4px 18px rgba(0,0,0,.35)" }}>Fechar ×</button>
+            <button type="button" aria-label="Fechar galeria" onClick={() => setLightbox(null)} style={{ position: "fixed", top: "max(12px, env(safe-area-inset-top))", right: "max(12px, env(safe-area-inset-right))", minWidth: 88, height: 44, padding: "0 13px", borderRadius: 999, border: "1px solid rgba(255,255,255,.42)", background: "rgba(21,31,51,.96)", color: "#fff", fontSize: 15, fontWeight: 750, cursor: "pointer", zIndex: 110, boxShadow: "0 4px 18px rgba(0,0,0,.35)" }}>{t("Fechar")} ×</button>
             <div
               onTouchStart={(event) => {
                 const touch = event.touches[0];
@@ -2704,7 +2704,7 @@ function actionBtnStyle(bg: string): React.CSSProperties {
                     style={{ ...inputStyle, opacity: 1 }}
                   >
                     {availableCategories.map((c) => (
-                      <option key={c} value={c}>{c}</option>
+                      <option key={c} value={c}>{t(c)}</option>
                     ))}
                     <option value="__custom_category__">＋ Outra categoria — escrever</option>
                   </select>
@@ -2717,7 +2717,7 @@ function actionBtnStyle(bg: string): React.CSSProperties {
                   {!useCustomCategory && (
                     <>
                       <select value={pubSubcategory} disabled={useCustomSubcategory} onChange={(e) => setPubSubcategory(e.target.value)} style={{ ...inputStyle, opacity: useCustomSubcategory ? 0.55 : 1 }}>
-                        {getCategorySubcategories(pubCategory).map((sub) => <option key={sub} value={sub}>{sub}</option>)}
+                        {getCategorySubcategories(pubCategory).map((sub) => <option key={sub} value={sub}>{t(sub)}</option>)}
                       </select>
                       <button type="button" onClick={() => { setUseCustomSubcategory((v) => !v); setCustomSubcategory(""); }} style={{ ...inputStyle, cursor: "pointer", color: "#BFDBFE", border: "1px dashed #60A5FA", background: "rgba(37,99,235,0.10)", textAlign: "left", fontWeight: 650 }}>
                         {useCustomSubcategory ? "− Usar uma subcategoria da lista" : "+ Não encontrou o produto ou serviço? Adicionar outro"}
@@ -3050,7 +3050,7 @@ function actionBtnStyle(bg: string): React.CSSProperties {
                         {editFeedback && <div style={feedbackBoxStyle}>{editFeedback}</div>}
                         <div style={{ display: "flex", gap: "0.55rem", flexWrap: "wrap" }}>
                           <button type="submit" style={primaryBtnStyle}>Guardar alterações</button>
-                          <button type="button" style={secondaryBtnStyle} onClick={() => { setEditingListingId(null); setEditDraft(null); setEditFeedback(""); }}>Cancelar</button>
+                          <button type="button" style={secondaryBtnStyle} onClick={() => { setEditingListingId(null); setEditDraft(null); setEditFeedback(""); }}>{t("Cancelar")}</button>
                         </div>
                       </form>
                     )}
@@ -3246,7 +3246,7 @@ function actionBtnStyle(bg: string): React.CSSProperties {
           <section onClick={(event) => event.stopPropagation()} style={{ width: "min(540px,100%)", padding: "clamp(1.1rem,3vw,1.7rem)", background: "#10182A", border: "1px solid rgba(142,240,200,.28)", borderRadius: 18, boxShadow: "0 28px 75px rgba(0,0,0,.5)", color: "#D7E6F4" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: ".6rem" }}>
               <div><span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 800, letterSpacing: ".1em" }}>ESPALHE A CONEXÃO</span><h2 id="share-title" style={{ color: "#F8FAFC", margin: ".25rem 0 0", fontSize: "1.45rem" }}>Partilhar CaboVerde Conecta</h2></div>
-              <button type="button" onClick={() => setShareOpen(false)} aria-label="Fechar partilha" style={{ ...secondaryBtnStyle, width: "auto", padding: ".5rem .75rem" }}>Fechar ×</button>
+              <button type="button" onClick={() => setShareOpen(false)} aria-label="Fechar partilha" style={{ ...secondaryBtnStyle, width: "auto", padding: ".5rem .75rem" }}>{t("Fechar")} ×</button>
             </div>
             <p style={{ color: "#AFC0D5", lineHeight: 1.55, fontSize: ".9rem" }}>Convide amigos, familiares e empresas a conhecer o ponto de encontro entre quem procura e quem oferece em Cabo Verde.</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: ".65rem", marginTop: "1rem" }}>
@@ -3267,7 +3267,7 @@ function actionBtnStyle(bg: string): React.CSSProperties {
           <section onClick={(event) => event.stopPropagation()} style={{ width: "min(820px,100%)", margin: "2rem auto", padding: "clamp(1rem,3vw,2rem)", background: "#10182A", border: "1px solid rgba(181,195,216,.22)", borderRadius: 18, boxShadow: "0 28px 75px rgba(0,0,0,.5)", color: "#D7E6F4", lineHeight: 1.7 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: "1rem" }}>
               <div><span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 800, letterSpacing: ".1em" }}>CABOVERDE CONECTA</span><h2 id="privacy-title" style={{ color: "#F8FAFC", margin: ".2rem 0 0", fontSize: "1.55rem" }}>Política de Privacidade</h2></div>
-              <button type="button" onClick={() => setPrivacyOpen(false)} aria-label="Fechar política de privacidade" style={{ ...secondaryBtnStyle, width: "auto", padding: ".55rem .8rem" }}>Fechar ×</button>
+              <button type="button" onClick={() => setPrivacyOpen(false)} aria-label="Fechar política de privacidade" style={{ ...secondaryBtnStyle, width: "auto", padding: ".55rem .8rem" }}>{t("Fechar")} ×</button>
             </div>
             <p style={{ color: "#AFC0D5", fontSize: ".82rem" }}>Última atualização: 28 de novembro de 2026</p>
             <p>Esta política explica, de forma clara, como o CaboVerde Conecta recolhe, utiliza, conserva e protege informações quando visita a plataforma, cria uma conta, publica um anúncio ou entra em contacto connosco.</p>
@@ -3298,34 +3298,34 @@ function actionBtnStyle(bg: string): React.CSSProperties {
       {selectedListing && (
         <div role="dialog" aria-modal="true" aria-label={"Detalhes: " + selectedListing.title} onClick={closeListingDetails} style={{ position: "fixed", inset: 0, zIndex: 90, background: "rgba(3,6,15,.88)", backdropFilter: "blur(8px)", overflowY: "auto", padding: "1rem" }}>
           <section onClick={(e) => e.stopPropagation()} style={{ width: "min(920px,100%)", margin: "2rem auto", background: "#10182A", border: "1px solid rgba(181,195,216,.22)", borderRadius: 20, overflow: "hidden", boxShadow: "0 30px 80px rgba(0,0,0,.5)" }}>
-            <div style={{ padding: "1rem 1.2rem", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, borderBottom: "1px solid rgba(181,195,216,.14)" }}><span style={{ color: "#93C5FD", fontWeight: 750, fontSize: ".8rem" }}>DETALHES DO ANÚNCIO</span><button type="button" onClick={closeListingDetails} style={secondaryBtnStyle}>Fechar ×</button></div>
+            <div style={{ padding: "1rem 1.2rem", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, borderBottom: "1px solid rgba(181,195,216,.14)" }}><span style={{ color: "#93C5FD", fontWeight: 750, fontSize: ".8rem" }}>{t("DETALHES DO ANÚNCIO")}</span><button type="button" onClick={closeListingDetails} style={secondaryBtnStyle}>{t("Fechar")} ×</button></div>
             <div style={{ padding: "1.1rem", display: "grid", gap: "1rem" }}>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}><span style={{ ...badgeStyle("#1D4ED8"), fontSize: ".8rem" }}>{selectedListing.category}</span>{selectedListing.subcategory && <span style={{ ...badgeStyle("#334155"), fontSize: ".8rem" }}>{selectedListing.subcategory}</span>}{clockNow - new Date(selectedListing.createdAt).getTime() < 86_400_000 && clockNow >= new Date(selectedListing.createdAt).getTime() && <span style={{ ...badgeStyle("#FACC15"), color: "#172033", fontSize: ".8rem" }}>Novo anúncio</span>}</div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}><span style={{ ...badgeStyle("#1D4ED8"), fontSize: ".8rem" }}>{selectedListing.category}</span>{selectedListing.subcategory && <span style={{ ...badgeStyle("#334155"), fontSize: ".8rem" }}>{selectedListing.subcategory}</span>}{clockNow - new Date(selectedListing.createdAt).getTime() < 86_400_000 && clockNow >= new Date(selectedListing.createdAt).getTime() && <span style={{ ...badgeStyle("#FACC15"), color: "#172033", fontSize: ".8rem" }}>{t("Novo anúncio")}</span>}</div>
               <h2 style={{ margin: 0, fontSize: "clamp(1.35rem,3vw,2rem)", lineHeight: 1.35, color: "#F8FAFC" }}>{selectedListing.title}</h2>
               <div style={{ color: "#B5C3D8" }}>📍 {selectedListing.municipality}{selectedListing.island ? ", " + selectedListing.island : ""}</div>
-              <div style={{ padding: "1rem", borderRadius: 14, background: "linear-gradient(135deg,rgba(56,214,160,.13),rgba(96,165,250,.1))", border: "1px solid rgba(56,214,160,.25)" }}><strong style={{ color: "#5EEAD4", fontSize: "1.5rem" }}>{selectedListing.price || "Preço sob consulta"}</strong></div>
+              <div style={{ padding: "1rem", borderRadius: 14, background: "linear-gradient(135deg,rgba(56,214,160,.13),rgba(96,165,250,.1))", border: "1px solid rgba(56,214,160,.25)" }}><strong style={{ color: "#5EEAD4", fontSize: "1.5rem" }}>{selectedListing.price || t("Preço sob consulta")}</strong></div>
               <ListingGallery title={selectedListing.title} images={(mediaByListing[selectedListing.id] || []).filter(m => m.type === "image").sort((a,b)=>a.sort-b.sort)} fallbackImage={selectedListing.image} onOpen={(src,images,index)=>setLightbox({src,title:selectedListing.title,images,index})}/>
-              <h3 style={{ margin: "0.25rem 0 0", color: "#E2E8F0" }}>Descrição</h3><p style={{ whiteSpace: "pre-wrap", color: "#D7E6F4", lineHeight: 1.7, margin: 0 }}>{selectedListing.description}</p>
+              <h3 style={{ margin: "0.25rem 0 0", color: "#E2E8F0" }}>{t("Descrição")}</h3><p style={{ whiteSpace: "pre-wrap", color: "#D7E6F4", lineHeight: 1.7, margin: 0 }}>{selectedListing.description}</p>
               {(mediaByListing[selectedListing.id] || []).filter(m=>m.type==="video").map(m=><video key={m.id} src={m.url} controls style={{ width: "100%", maxHeight: 400, borderRadius: 12, background: "#070B18" }}/>)}
               <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", padding: ".55rem .7rem", border: "1px solid rgba(96,165,250,.28)", borderRadius: 10, background: "rgba(30,64,175,.12)" }}>
-                <span style={{ color: "#BFDBFE", fontSize: ".82rem", fontWeight: 650 }}>Link direto deste anúncio:</span>
+                <span style={{ color: "#BFDBFE", fontSize: ".82rem", fontWeight: 650 }}>{t("Link direto deste anúncio:")}</span>
                 <a href={`https://www.caboverdeconecta.com/anuncio/${encodeURIComponent(selectedListing.id)}`} target="_blank" rel="noopener noreferrer" style={{ color: "#7DD3FC", fontSize: ".82rem", overflowWrap: "anywhere" }}>www.caboverdeconecta.com/anuncio/{selectedListing.id}</a>
-                <button type="button" onClick={() => { void navigator.clipboard?.writeText(`https://www.caboverdeconecta.com/anuncio/${encodeURIComponent(selectedListing.id)}`); setFeedback("Link do anúncio copiado."); }} style={{ ...secondaryBtnStyle, padding: ".4rem .65rem", fontSize: ".78rem" }}>Copiar link</button>
+                <button type="button" onClick={() => { void navigator.clipboard?.writeText(`https://www.caboverdeconecta.com/anuncio/${encodeURIComponent(selectedListing.id)}`); setFeedback("Link do anúncio copiado."); }} style={{ ...secondaryBtnStyle, padding: ".4rem .65rem", fontSize: ".78rem" }}>{t("Copiar link")}</button>
               </div>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap", paddingTop: ".3rem" }}>
-                {selectedListing.whatsapp && <a href={`https://api.whatsapp.com/send?phone=${selectedListing.whatsapp.replace(/\\D/g,"")}&text=${encodeURIComponent("Olá! Tenho interesse no anúncio "+selectedListing.title+" publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!")}`} target="_blank" rel="noopener noreferrer" style={{ ...whatsappBtnStyle, padding: ".85rem", minWidth: 220 }}>Contactar via WhatsApp</a>}
-                {selectedListing.phone && <a href={`tel:${selectedListing.phone.replace(/\\D/g,"")}`} style={{ ...callLinkStyle, padding: ".85rem" }}>Ligar ao anunciante</a>}
+                {selectedListing.whatsapp && <a href={`https://api.whatsapp.com/send?phone=${selectedListing.whatsapp.replace(/\\D/g,"")}&text=${encodeURIComponent("Olá! Tenho interesse no anúncio "+selectedListing.title+" publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!")}`} target="_blank" rel="noopener noreferrer" style={{ ...whatsappBtnStyle, padding: ".85rem", minWidth: 220 }}>{t("Contactar via WhatsApp")}</a>}
+                {selectedListing.phone && <a href={`tel:${selectedListing.phone.replace(/\\D/g,"")}`} style={{ ...callLinkStyle, padding: ".85rem" }}>{t("Ligar ao anunciante")}</a>}
               </div>
-              <p style={{ margin: 0, color: "#94A3B8", fontSize: ".82rem" }}>Contacte diretamente o anunciante e confirme os detalhes antes de qualquer negócio.</p>
+              <p style={{ margin: 0, color: "#94A3B8", fontSize: ".82rem" }}>{t("Contacte diretamente o anunciante e confirme os detalhes antes de qualquer negócio.")}</p>
               {selectedListing.ownerAccountId !== authUser?.id && <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 8, flexWrap: "wrap", borderTop: "1px solid rgba(148,163,184,.14)", paddingTop: ".65rem" }}>
                 {reportFeedback && <span role="status" style={{ color: reportFeedback.startsWith("Denúncia enviada") ? "#86EFAC" : "#FCA5A5", fontSize: ".78rem" }}>{reportFeedback}</span>}
-                <button type="button" onClick={() => { if (!authUser) { setFeedback("Entre na sua conta para denunciar um anúncio."); setSelectedListing(null); setTab("account"); return; } setReportFeedback(""); setReportOpen((value) => !value); }} style={{ border: 0, padding: ".25rem .35rem", background: "transparent", color: "#94A3B8", textDecoration: "underline", fontSize: ".78rem", cursor: "pointer" }}>Denunciar anúncio</button>
+                <button type="button" onClick={() => { if (!authUser) { setFeedback("Entre na sua conta para denunciar um anúncio."); setSelectedListing(null); setTab("account"); return; } setReportFeedback(""); setReportOpen((value) => !value); }} style={{ border: 0, padding: ".25rem .35rem", background: "transparent", color: "#94A3B8", textDecoration: "underline", fontSize: ".78rem", cursor: "pointer" }}>{t("Denunciar anúncio")}</button>
               </div>}
               {reportOpen && <form onSubmit={async (event) => { event.preventDefault(); if (!authUser || reportBusy) return; setReportBusy(true); setReportFeedback(""); const { error } = await supabase.rpc("submit_listing_report", { p_listing_id: selectedListing.id, p_reason: reportReason, p_details: reportDetails.trim() || null }); setReportBusy(false); if (error) setReportFeedback(error.message.includes("Já enviou") ? "Já enviou uma denúncia para este anúncio." : error.message.includes("Limite de 5 denúncias") ? "Limite de 5 denúncias em 24 horas atingido. Tente novamente mais tarde." : "Não foi possível enviar. Tente novamente."); else { setReportFeedback("Denúncia enviada. Obrigado por ajudar a comunidade."); setReportOpen(false); setReportDetails(""); } }} style={{ display: "grid", gap: ".55rem", padding: ".75rem", borderRadius: 10, border: "1px solid rgba(148,163,184,.2)", background: "rgba(7,11,24,.48)" }}>
-                <strong style={{ color: "#E2E8F0", fontSize: ".82rem" }}>Qual é o problema?</strong>
-                <select required value={reportReason} onChange={(event) => setReportReason(event.target.value)} style={{ ...inputStyle, padding: ".55rem .65rem", fontSize: ".82rem" }}><option value="fraude">Suspeita de fraude</option><option value="informacao_falsa">Informação falsa</option><option value="conteudo_inadequado">Conteúdo inadequado</option><option value="anuncio_duplicado">Anúncio duplicado</option><option value="outro">Outro motivo</option></select>
-                <textarea rows={2} maxLength={1000} value={reportDetails} onChange={(event) => setReportDetails(event.target.value)} placeholder="Detalhes adicionais (opcional)" style={{ ...inputStyle, resize: "vertical", fontSize: ".82rem" }} />
-                <div style={{ display: "flex", justifyContent: "flex-end", gap: 7 }}><button type="button" onClick={() => setReportOpen(false)} style={{ ...secondaryBtnStyle, padding: ".45rem .7rem", fontSize: ".78rem" }}>Cancelar</button><button type="submit" disabled={reportBusy} style={{ ...primaryBtnStyle, padding: ".45rem .7rem", fontSize: ".78rem" }}>{reportBusy ? "A enviar…" : "Enviar denúncia"}</button></div>
+                <strong style={{ color: "#E2E8F0", fontSize: ".82rem" }}>{t("Qual é o problema?")}</strong>
+                <select required value={reportReason} onChange={(event) => setReportReason(event.target.value)} style={{ ...inputStyle, padding: ".55rem .65rem", fontSize: ".82rem" }}><option value="fraude">{t("Suspeita de fraude")}</option><option value="informacao_falsa">{t("Informação falsa")}</option><option value="conteudo_inadequado">{t("Conteúdo inadequado")}</option><option value="anuncio_duplicado">{t("Anúncio duplicado")}</option><option value="outro">{t("Outro motivo")}</option></select>
+                <textarea rows={2} maxLength={1000} value={reportDetails} onChange={(event) => setReportDetails(event.target.value)} placeholder={t("Detalhes adicionais (opcional)")} style={{ ...inputStyle, resize: "vertical", fontSize: ".82rem" }} />
+                <div style={{ display: "flex", justifyContent: "flex-end", gap: 7 }}><button type="button" onClick={() => setReportOpen(false)} style={{ ...secondaryBtnStyle, padding: ".45rem .7rem", fontSize: ".78rem" }}>{t("Cancelar")}</button><button type="submit" disabled={reportBusy} style={{ ...primaryBtnStyle, padding: ".45rem .7rem", fontSize: ".78rem" }}>{reportBusy ? t("A enviar…") : t("Enviar denúncia")}</button></div>
               </form>}
             </div>
           </section>
@@ -3350,7 +3350,7 @@ function actionBtnStyle(bg: string): React.CSSProperties {
             onClick={(e) => e.stopPropagation()}
             style={{ position: "relative", width: "min(1100px, 100%)", display: "flex", flexDirection: "column", alignItems: "center", gap: "0.85rem" }}
           >
-            <button type="button" aria-label="Fechar galeria" onClick={() => setLightbox(null)} style={{ position: "fixed", top: "max(12px, env(safe-area-inset-top))", right: "max(12px, env(safe-area-inset-right))", minWidth: 88, height: 44, padding: "0 13px", borderRadius: 999, border: "1px solid rgba(255,255,255,.42)", background: "rgba(21,31,51,.96)", color: "#fff", fontSize: 15, fontWeight: 750, cursor: "pointer", zIndex: 110, boxShadow: "0 4px 18px rgba(0,0,0,.35)" }}>Fechar ×</button>
+            <button type="button" aria-label="Fechar galeria" onClick={() => setLightbox(null)} style={{ position: "fixed", top: "max(12px, env(safe-area-inset-top))", right: "max(12px, env(safe-area-inset-right))", minWidth: 88, height: 44, padding: "0 13px", borderRadius: 999, border: "1px solid rgba(255,255,255,.42)", background: "rgba(21,31,51,.96)", color: "#fff", fontSize: 15, fontWeight: 750, cursor: "pointer", zIndex: 110, boxShadow: "0 4px 18px rgba(0,0,0,.35)" }}>{t("Fechar")} ×</button>
             <div
               onTouchStart={(event) => {
                 const touch = event.touches[0];
