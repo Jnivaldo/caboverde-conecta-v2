@@ -28,7 +28,7 @@ const translations: Record<string, Partial<Record<Exclude<NotificationLanguage, 
   "Notificações": { en: "Notifications", fr: "Notifications", es: "Notificaciones" },
   "Inicie sessão para consultar notificações": { en: "Sign in to view notifications", fr: "Connectez-vous pour consulter les notifications", es: "Inicia sesión para consultar las notificaciones" },
   "As suas notificações": { en: "Your notifications", fr: "Vos notifications", es: "Tus notificaciones" },
-  "Avisos": { en: "Alerts", fr: "Alertes", es: t("Avisos") },
+  "Avisos": { en: "Alerts", fr: "Alertes", es: "Avisos" },
   "Centro de notificações": { en: "Notification centre", fr: "Centre de notifications", es: "Centro de notificaciones" },
   " por ler": { en: " unread", fr: " non lu(s)", es: " sin leer" },
   "Tudo em dia": { en: "All caught up", fr: "Tout est à jour", es: "Todo al día" },
@@ -238,7 +238,7 @@ export default function NotificationCenter({ userId, onNavigate, language = "pt"
 
       {open && (
         <section
-          aria-label=t("Centro de notificações")
+          aria-label={t("Centro de notificações")}
           style={{
             position: "absolute", top: "calc(100% + 10px)", right: 0, zIndex: 100,
             width: "min(390px, calc(100vw - 28px))", maxHeight: "min(70vh, 560px)",
