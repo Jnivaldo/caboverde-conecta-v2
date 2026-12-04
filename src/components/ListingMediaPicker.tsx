@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo } from "react";
+import { useLanguage } from "../lib/i18n";
 
 const MAX_FILES = 12;
 const MAX_BYTES = 20 * 1024 * 1024;
