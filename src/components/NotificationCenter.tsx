@@ -255,7 +255,7 @@ export default function NotificationCenter({ userId, onNavigate, language = "pt"
             <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "flex-end", alignItems: "center", gap: ".45rem" }}>
               {unreadCount > 0 && <button type="button" onClick={() => void markAllRead()} style={{ border: 0, background: "transparent", color: "#8EC5FF", fontSize: ".72rem", fontWeight: 750, cursor: "pointer" }}>{t("Marcar todas como lidas")}</button>}
               {items.some((item) => Boolean(item.read_at)) && <button type="button" disabled={deletingRead} onClick={() => void deleteReadNotifications()} style={{ border: "1px solid rgba(248,113,113,.35)", borderRadius: 7, background: "rgba(127,29,29,.2)", color: "#FCA5A5", padding: ".3rem .48rem", fontSize: ".7rem", fontWeight: 750, cursor: deletingRead ? "wait" : "pointer", opacity: deletingRead ? .65 : 1 }}>{deletingRead ? t("A eliminar…") : t("Eliminar lidas")}</button>}
-              <button type="button" aria-label=t("Fechar notificações") onClick={() => setOpen(false)} style={{ border: "1px solid rgba(181,195,216,.2)", borderRadius: 7, background: "#18263D", color: "#E2E8F0", padding: ".2rem .48rem", cursor: "pointer" }}>×</button>
+              <button type="button" aria-label={t("Fechar notificações")} onClick={() => setOpen(false)} style={{ border: "1px solid rgba(181,195,216,.2)", borderRadius: 7, background: "#18263D", color: "#E2E8F0", padding: ".2rem .48rem", cursor: "pointer" }}>×</button>
             </div>
           </div>
           {userId && <div style={{ padding: ".65rem .8rem", borderBottom: "1px solid rgba(181,195,216,.12)" }}><PushNotificationControl userId={userId} /></div>}
