@@ -19,17 +19,17 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Categoria":"Category","Subcategoria":"Subcategory","Ilha":"Island","Concelho":"Municipality","Preço mínimo":"Minimum price","Preço máximo":"Maximum price","Ordenar anúncios":"Sort listings",
     "Entre na sua conta para consultar os anúncios associados ao seu perfil em qualquer dispositivo.":"Sign in to view listings associated with your profile on any device.",
     "A verificar sessão segura...":"Checking secure session...","Consulte estados, edite publicações e acompanhe os seus destaques.":"Check statuses, edit listings and follow your featured promotions."
-        "{t("SUBMISSÃO DE ANÚNCIO")}":"LISTING SUBMISSION",
+        "SUBMISSÃO DE ANÚNCIO":"LISTING SUBMISSION",
     "Publicar Anúncio":"Post a Listing",
-    "{t("Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios gratuitos são publicados automaticamente; a equipa poderá analisá-los depois e pedir melhorias. O pagamento dos anúncios pagos continua sujeito a confirmação.")}":"Publish with just four essentials: title, at least one photo, location and contact details. Free listings are published automatically; our team may review them later and request improvements. Paid listings are published after payment confirmation.",
-    "{t("Anúncio submetido com sucesso!")}":"Listing submitted successfully!",
+    "Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios gratuitos são publicados automaticamente; a equipa poderá analisá-los depois e pedir melhorias. O pagamento dos anúncios pagos continua sujeito a confirmação.":"Publish with just four essentials: title, at least one photo, location and contact details. Free listings are published automatically; our team may review them later and request improvements. Paid listings are published after payment confirmation.",
+    "Anúncio submetido com sucesso!":"Listing submitted successfully!",
     "O anúncio fica visível imediatamente e recebe a indicação «Novo anúncio» durante 24 horas. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário.":"Your listing is visible immediately and marked “New listing” for 24 hours. Our team may review it later and notify you if improvements are needed.",
     "O anúncio será publicado depois da confirmação do pagamento e da validação dos quatro elementos essenciais.":"Your listing will be published after payment is confirmed and the four essential details are validated.",
     "Continuar":"Continue",
-    "{t("1. Dados Principais e Localização")}":"1. Main Details and Location",
+    "1. Dados Principais e Localização":"1. Main Details and Location",
     "Título do anúncio (ex.: Moradia T2 no Tarrafal)":"Listing title (e.g. 2-bedroom house in Tarrafal)",
-    "{t("＋ Outra categoria — escrever")}":"＋ Other category — enter manually",
-    "{t("− Usar uma categoria da lista")}":"− Use a category from the list",
+    "＋ Outra categoria — escrever":"＋ Other category — enter manually",
+    "− Usar uma categoria da lista":"− Use a category from the list",
     "+ Não encontrou a categoria? Adicionar outra":"+ Can't find the category? Add another",
     "Escreva a nova categoria (ex.: Instrumentos náuticos)":"Enter the new category (e.g. nautical equipment)",
     "− Usar uma subcategoria da lista":"− Use a subcategory from the list",
@@ -37,23 +37,23 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Descreva o produto, subproduto ou serviço":"Describe the product, sub-product or service",
     "Escreva o produto, subproduto ou serviço":"Enter the product, sub-product or service",
     "Preço ou valor (opcional — deixe em branco para preço sob consulta)":"Price or value (optional — leave blank for price on request)",
-    "{t("Usaremos automaticamente o email da sua conta para gerir o anúncio. Não precisa de o preencher novamente.")}":"We will automatically use your account email to manage the listing. You do not need to enter it again.",
+    "Usaremos automaticamente o email da sua conta para gerir o anúncio. Não precisa de o preencher novamente.":"We will automatically use your account email to manage the listing. You do not need to enter it again.",
     "URL da imagem (enquadrada em 4:3 com ampliação ao clicar)":"Image URL (4:3 crop, click to enlarge)",
     "Descreva o imóvel, viatura, produto, serviço ou oportunidade...":"Describe the property, vehicle, product, service or opportunity...",
-    "{t("2. Fotografias")}":"2. Photos",
-    "{t("É necessária pelo menos uma fotografia. Vídeos são opcionais.")}":"At least one photo is required. Videos are optional.",
-    "{t("A carregar gestor de fotografias…")}":"Loading photo manager…",
-    "{t("3. Tipo de anúncio e preço")}":"3. Listing type and price",
-    "{t("Campanha de lançamento: anúncio Normal gratuito para os primeiros 50.")}":"Launch campaign: free Standard listing for the first 50.",
-    "{t("Durante a campanha, os destaques Premium são atribuídos gratuitamente pela administração a anúncios selecionados.")}":"During the campaign, Premium highlights are assigned free of charge by the administration to selected listings.",
-    "{t("Escolha uma das duas modalidades. Ambas têm duração de 30 dias.")}":"Choose one of the two options. Both last 30 days.",
-    "{t("Anúncio Normal — 1.500 CVE")}":"Standard Listing — 1,500 CVE",
-    "{t("Publicação durante 30 dias")}":"Published for 30 days",
-    "{t("Anúncio Premium — 2.500 CVE")}":"Premium Listing — 2,500 CVE",
-    "{t("Mais visibilidade e destaque durante 30 dias")}":"More visibility and prominence for 30 days",
-    "{t("Depois de submeter, aceda a Minha Conta para gerar o código CVC e efetuar a transferência. A publicação fica pendente até à confirmação do pagamento e moderação.")}":"After submitting, go to My Account to generate your CVC code and make the transfer. Publication remains pending until payment confirmation and moderation.",
-    "{t("Pré-visualização do anúncio")}":"Listing preview",
-    "{t("Veja como os dados principais ficarão antes de publicar.")}":"See how the main details will look before publishing.",
+    "2. Fotografias":"2. Photos",
+    "É necessária pelo menos uma fotografia. Vídeos são opcionais.":"At least one photo is required. Videos are optional.",
+    "A carregar gestor de fotografias…":"Loading photo manager…",
+    "3. Tipo de anúncio e preço":"3. Listing type and price",
+    "Campanha de lançamento: anúncio Normal gratuito para os primeiros 50.":"Launch campaign: free Standard listing for the first 50.",
+    "Durante a campanha, os destaques Premium são atribuídos gratuitamente pela administração a anúncios selecionados.":"During the campaign, Premium highlights are assigned free of charge by the administration to selected listings.",
+    "Escolha uma das duas modalidades. Ambas têm duração de 30 dias.":"Choose one of the two options. Both last 30 days.",
+    "Anúncio Normal — 1.500 CVE":"Standard Listing — 1,500 CVE",
+    "Publicação durante 30 dias":"Published for 30 days",
+    "Anúncio Premium — 2.500 CVE":"Premium Listing — 2,500 CVE",
+    "Mais visibilidade e destaque durante 30 dias":"More visibility and prominence for 30 days",
+    "Depois de submeter, aceda a Minha Conta para gerar o código CVC e efetuar a transferência. A publicação fica pendente até à confirmação do pagamento e moderação.":"After submitting, go to My Account to generate your CVC code and make the transfer. Publication remains pending until payment confirmation and moderation.",
+    "Pré-visualização do anúncio":"Listing preview",
+    "Veja como os dados principais ficarão antes de publicar.":"See how the main details will look before publishing.",
     "Ocultar pré-visualização":"Hide preview",
     "Ver pré-visualização":"View preview",
     "Preço a indicar":"Price to be confirmed",
@@ -71,7 +71,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Os anúncios aprovados aparecerão aqui. Entretanto, pode explorar Procuro & Ofereço para encontrar oportunidades.":"Approved listings will appear here. In the meantime, explore Requests & Offers to find opportunities.",
     "Ver todos os anúncios":"View all listings",
     "Ver detalhes do anúncio":"View listing details",
-    "{t("Contactar via WhatsApp")}":"Contact via WhatsApp",
+    "Contactar via WhatsApp":"Contact via WhatsApp",
     "Ligar":"Call",
     "Preço sob consulta":"Price on request",
     "EM DESTAQUE":"FEATURED",
@@ -1943,10 +1943,10 @@ export default function App() {
         {tab === "publish" && (
           <section style={panelStyle}>
             <div style={{ marginBottom: "1.1rem" }}>
-              <span style={eyebrowStyle("#8B5CF6")}>SUBMISSÃO DE ANÚNCIO</span>
+              <span style={eyebrowStyle("#8B5CF6")}>{t("SUBMISSÃO DE ANÚNCIO")}</span>
               <h1 style={{ margin: "0.25rem 0 0.4rem", fontSize: "1.65rem" }}>{t("Publicar Anúncio")}</h1>
               <p style={{ margin: 0, color: "#B5C3D8", fontSize: "0.92rem", lineHeight: 1.5 }}>
-                Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios gratuitos são publicados automaticamente; a equipa poderá analisá-los depois e pedir melhorias. O pagamento dos anúncios pagos continua sujeito a confirmação.
+                {t("Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios gratuitos são publicados automaticamente; a equipa poderá analisá-los depois e pedir melhorias. O pagamento dos anúncios pagos continua sujeito a confirmação.")}
               </p>
             </div>
 
@@ -1959,8 +1959,8 @@ export default function App() {
                 </div>
                 <div style={{ position: "relative", zIndex: 1, animation: "conecta-success-pop .45s ease-out both" }}>
                   <div style={{ fontSize: "2.5rem", marginBottom: 5 }}>🎉</div>
-                  <strong style={{ display: "block", color: "#F8FAFC", fontSize: "1.18rem", marginBottom: 7 }}>Anúncio submetido com sucesso!</strong>
-                  <p style={{ margin: "0 auto 0.9rem", maxWidth: 520, color: "#D7E6F4", lineHeight: 1.55, fontSize: "0.92rem" }}>{paymentMethod === "free_launch" ? "O anúncio fica visível imediatamente e recebe a indicação «Novo anúncio» durante 24 horas. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário." : "O anúncio será publicado depois da confirmação do pagamento e da validação dos quatro elementos essenciais."}</p>
+                  <strong style={{ display: "block", color: "#F8FAFC", fontSize: "1.18rem", marginBottom: 7 }}>{t("Anúncio submetido com sucesso!")}</strong>
+                  <p style={{ margin: "0 auto 0.9rem", maxWidth: 520, color: "#D7E6F4", lineHeight: 1.55, fontSize: "0.92rem" }}>{paymentMethod === "free_launch" ? "{t("O anúncio fica visível imediatamente e recebe a indicação «Novo anúncio» durante 24 horas. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário.")}" : "{t("O anúncio será publicado depois da confirmação do pagamento e da validação dos quatro elementos essenciais.")}"}</p>
                   <button type="button" onClick={() => setSubmissionSuccess(false)} style={{ ...secondaryBtnStyle, borderColor: "rgba(56,214,160,0.55)" }}>{t("Continuar")}</button>
                 </div>
               </div>
@@ -1968,7 +1968,7 @@ export default function App() {
 
             <form onSubmit={handlePublishSubmit} style={{ display: "grid", gap: "0.9rem" }}>
               <div style={subCardStyle}>
-                <strong style={{ fontSize: "0.92rem", color: "#F8FAFC" }}>1. Dados Principais e Localização</strong>
+                <strong style={{ fontSize: "0.92rem", color: "#F8FAFC" }}>{t("1. Dados Principais e Localização")}</strong>
                 <input
                   type="text"
                   required
@@ -2008,7 +2008,7 @@ export default function App() {
                     {availableCategories.map((c) => (
                       <option key={c} value={c}>{c}</option>
                     ))}
-                    <option value="__custom_category__">＋ Outra categoria — escrever</option>
+                    <option value="__custom_category__">{t("＋ Outra categoria — escrever")}</option>
                   </select>
                   <button type="button" onClick={() => { setUseCustomCategory((v) => !v); setUseCustomSubcategory(false); setCustomCategory(""); setCustomSubcategory(""); }} style={{ ...inputStyle, cursor: "pointer", color: "#BFDBFE", border: "1px dashed #60A5FA", background: "rgba(37,99,235,0.10)", textAlign: "left", fontWeight: 650 }}>
                     {t(useCustomCategory ? "− Usar uma categoria da lista" : "+ Não encontrou a categoria? Adicionar outra")}
@@ -2081,7 +2081,7 @@ export default function App() {
                   />
                 </div>
 
-                <div style={{ color: "#AFC0D6", fontSize: ".78rem" }}>Usaremos automaticamente o email da sua conta para gerir o anúncio. Não precisa de o preencher novamente.</div>
+                <div style={{ color: "#AFC0D6", fontSize: ".78rem" }}>{t("Usaremos automaticamente o email da sua conta para gerir o anúncio. Não precisa de o preencher novamente.")}</div>
 
                 <input
                   type="url"
@@ -2106,31 +2106,31 @@ export default function App() {
               </div>
 
               <div style={subCardStyle}>
-                <strong style={{ fontSize: "0.92rem", color: "#F8FAFC" }}>2. Fotografias</strong>
-                <p style={{ margin: 0, color: "#AFC0D6", fontSize: ".78rem" }}>É necessária pelo menos uma fotografia. Vídeos são opcionais.</p>
-                <React.Suspense fallback={<span style={{ color: "#AFC0D6" }}>A carregar gestor de fotografias…</span>}><ListingMediaPicker files={mediaFiles} onChange={setMediaFiles} /></React.Suspense>
+                <strong style={{ fontSize: "0.92rem", color: "#F8FAFC" }}>{t("2. Fotografias")}</strong>
+                <p style={{ margin: 0, color: "#AFC0D6", fontSize: ".78rem" }}>{t("É necessária pelo menos uma fotografia. Vídeos são opcionais.")}</p>
+                <React.Suspense fallback={<span style={{ color: "#AFC0D6" }}>{t("A carregar gestor de fotografias…")}</span>}><ListingMediaPicker files={mediaFiles} onChange={setMediaFiles} /></React.Suspense>
               </div>
 
 
               <div style={subCardStyle}>
-                <strong style={{ fontSize: "0.92rem", color: "#F8FAFC" }}>3. Tipo de anúncio e preço</strong>
+                <strong style={{ fontSize: "0.92rem", color: "#F8FAFC" }}>{t("3. Tipo de anúncio e preço")}</strong>
                 {canClaimFreeSlot ? (
                   <>
-                    <div style={{ color: "#86EFAC", fontSize: ".9rem", fontWeight: 750 }}>Campanha de lançamento: anúncio Normal gratuito para os primeiros 50.</div>
-                    <p style={{ margin: 0, color: "#B5C3D8", fontSize: ".82rem", lineHeight: 1.5 }}>Durante a campanha, os destaques Premium são atribuídos gratuitamente pela administração a anúncios selecionados.</p>
+                    <div style={{ color: "#86EFAC", fontSize: ".9rem", fontWeight: 750 }}>{t("Campanha de lançamento: anúncio Normal gratuito para os primeiros 50.")}</div>
+                    <p style={{ margin: 0, color: "#B5C3D8", fontSize: ".82rem", lineHeight: 1.5 }}>{t("Durante a campanha, os destaques Premium são atribuídos gratuitamente pela administração a anúncios selecionados.")}</p>
                   </>
                 ) : (
                   <>
-                    <p style={{ margin: 0, color: "#B5C3D8", fontSize: ".82rem" }}>Escolha uma das duas modalidades. Ambas têm duração de 30 dias.</p>
+                    <p style={{ margin: 0, color: "#B5C3D8", fontSize: ".82rem" }}>{t("Escolha uma das duas modalidades. Ambas têm duração de 30 dias.")}</p>
                     <label style={{ display: "flex", alignItems: "center", gap: ".7rem", border: publicationPlan === "normal" ? "2px solid #60A5FA" : "1px solid rgba(148,163,184,.3)", borderRadius: 11, padding: ".85rem", cursor: "pointer" }}>
                       <input type="radio" name="publicationPlan" value="normal" checked={publicationPlan === "normal"} onChange={() => setPublicationPlan("normal")} />
-                      <span style={{ display: "grid", gap: ".15rem" }}><strong style={{ color: "#F8FAFC" }}>Anúncio Normal — 1.500 CVE</strong><span style={{ color: "#AFC0D6", fontSize: ".78rem" }}>Publicação durante 30 dias</span></span>
+                      <span style={{ display: "grid", gap: ".15rem" }}><strong style={{ color: "#F8FAFC" }}>{t("Anúncio Normal — 1.500 CVE")}</strong><span style={{ color: "#AFC0D6", fontSize: ".78rem" }}>{t("Publicação durante 30 dias")}</span></span>
                     </label>
                     <label style={{ display: "flex", alignItems: "center", gap: ".7rem", border: publicationPlan === "premium" ? "2px solid #D6B45A" : "1px solid rgba(148,163,184,.3)", borderRadius: 11, padding: ".85rem", cursor: "pointer" }}>
                       <input type="radio" name="publicationPlan" value="premium" checked={publicationPlan === "premium"} onChange={() => setPublicationPlan("premium")} />
-                      <span style={{ display: "grid", gap: ".15rem" }}><strong style={{ color: "#FDE68A" }}>Anúncio Premium — 2.500 CVE</strong><span style={{ color: "#AFC0D6", fontSize: ".78rem" }}>Mais visibilidade e destaque durante 30 dias</span></span>
+                      <span style={{ display: "grid", gap: ".15rem" }}><strong style={{ color: "#FDE68A" }}>{t("Anúncio Premium — 2.500 CVE")}</strong><span style={{ color: "#AFC0D6", fontSize: ".78rem" }}>{t("Mais visibilidade e destaque durante 30 dias")}</span></span>
                     </label>
-                    <p style={{ margin: 0, color: "#FDE68A", fontSize: ".78rem" }}>Depois de submeter, aceda a Minha Conta para gerar o código CVC e efetuar a transferência. A publicação fica pendente até à confirmação do pagamento e moderação.</p>
+                    <p style={{ margin: 0, color: "#FDE68A", fontSize: ".78rem" }}>{t("Depois de submeter, aceda a Minha Conta para gerar o código CVC e efetuar a transferência. A publicação fica pendente até à confirmação do pagamento e moderação.")}</p>
                   </>
                 )}
               </div>
@@ -2138,8 +2138,8 @@ export default function App() {
               <div style={{ ...subCardStyle, border: "1px solid rgba(96,165,250,.38)" }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".8rem", flexWrap: "wrap" }}>
                   <div>
-                    <strong style={{ color: "#F8FAFC", fontSize: ".95rem" }}>Pré-visualização do anúncio</strong>
-                    <p style={{ margin: ".25rem 0 0", color: "#AFC0D6", fontSize: ".78rem" }}>Veja como os dados principais ficarão antes de publicar.</p>
+                    <strong style={{ color: "#F8FAFC", fontSize: ".95rem" }}>{t("Pré-visualização do anúncio")}</strong>
+                    <p style={{ margin: ".25rem 0 0", color: "#AFC0D6", fontSize: ".78rem" }}>{t("Veja como os dados principais ficarão antes de publicar.")}</p>
                   </div>
                   <button type="button" onClick={() => setPublicationPreviewOpen((open) => !open)} style={{ ...secondaryBtnStyle, borderColor: "#60A5FA", color: "#BFDBFE" }}>
                     {t(publicationPreviewOpen ? "Ocultar pré-visualização" : "Ver pré-visualização")}
