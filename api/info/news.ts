@@ -58,6 +58,39 @@ function parseFeed(xml: string): NewsItem[] {
   }).filter(item => item.title && item.url && /^https?:\/\//i.test(item.url))
     .filter(item => !Number.isNaN(Date.parse(item.publishedAt)));
 }
+const ARTICLE_HOSTS = ["inforpress.cv", "expressodasilhas.cv", "www.anacao.cv", "anacao.cv", "mindelinsite.cv", "www.mindelinsite.cv"];
+
+function firstParagraph(html: string) {
+  const withoutNoise = html
+    .replace(/<!--[\\s\\S]*?-->/g, " ")
+    .replace(/<script[\\s\\S]*?<\\/script>/gi, " ")
+    .replace(/<style[\\s\\S]*?<\\/style>/gi, " ");
+  const paragraphs = [...withoutNoise.matchAll(/<p\\b[^>]*>([\\s\\S]*?)<\\/p>/gi)];
+  for (const match of paragraphs) {
+    const paragraph = cleanText(match[1]);
+    if (paragraph.length >= 80) return paragraph.slice(0, 650).trim();
+  }
+  return "";
+}
+
+async function addOpeningParagraph(item: NewsItem): Promise<NewsItem> {
+  if (item.description) return { ...item, description: item.description.slice(0, 650) };
+  try {
+    const response = await fetch(item.url, {
+      headers: { Accept: "text/html", "User-Agent": "Mozilla/5.0 (compatible; CaboVerdeConecta/2.1)" },
+      redirect: "follow",
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!response.ok || !response.headers.get("content-type")?.includes("text/html")) return item;
+    const finalHost = new URL(response.url).hostname.toLowerCase();
+    if (!ARTICLE_HOSTS.includes(finalHost)) return item;
+    const paragraph = firstParagraph(await response.text());
+    return paragraph ? { ...item, description: paragraph } : item;
+  } catch {
+    return item;
+  }
+}
+
 async function fetchFeed(query: string): Promise<NewsItem[]> {
   const url = "https://news.google.com/rss/search?q=" + encodeURIComponent(query) + "&hl=pt-PT&gl=CV&ceid=CV:pt-PT";
   const response = await fetch(url, {
@@ -109,6 +142,9 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     const latest = [...unique.values()]
       .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
       .slice(0, 24);
+    // Use only the opening paragraph from approved Cabo Verde publishers when RSS has no excerpt.
+    const enriched = await Promise.all(latest.slice(0, 18).map(addOpeningParagraph));
+    enriched.forEach((item, index) => { latest[index] = item; });
 
     if (latest.length === 0) {
       return res.status(502).json({
@@ -123,7 +159,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       source: "Google News RSS — pesquisa de notícias recentes sobre Cabo Verde",
       sourceUrl: "https://news.google.com/",
       sources: SOURCES,
-      updateNote: "Os resumos são excertos disponibilizados no feed RSS. O artigo integral permanece no site da publicação original.",
+      updateNote: "É apresentado apenas um parágrafo inicial, quando disponibilizado pela publicação. A reportagem integral permanece no site oficial da fonte.",
     });
   } catch {
     return res.status(502).json({
