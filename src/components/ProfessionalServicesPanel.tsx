@@ -60,7 +60,7 @@ export function ProfessionalServicesManager({ page, user }: { page: BusinessPage
   function startEdit(item: Service) {
     setEditing(item.id); setTitle(item.title); setSummary(item.summary);
     setDescription(item.description); setMediaType(item.media_type);
-    setMediaUrl(item.media_type === "video" ? item.media_url : ""); setMediaFile(null);
+    setMediaUrl(item.media_url || ""); setMediaFile(null);
     setFeedback("");
   }
   async function save(event: React.FormEvent) {
