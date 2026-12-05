@@ -1,6 +1,14 @@
 import React, { useEffect, useState } from "react";
 
-const RADAR_ISLANDS = [\n  { name: "Santo Antão", lat: 17.08, lng: -25.17 }, { name: "São Vicente", lat: 16.86, lng: -24.98 },\n  { name: "São Nicolau", lat: 16.62, lng: -24.30 }, { name: "Sal", lat: 16.73, lng: -22.93 },\n  { name: "Boa Vista", lat: 16.14, lng: -22.82 }, { name: "Maio", lat: 15.20, lng: -23.17 },\n  { name: "Santiago", lat: 15.08, lng: -23.62 }, { name: "Fogo", lat: 14.95, lng: -24.35 },\n  { name: "Brava", lat: 14.87, lng: -24.70 },\n];\n\ntype Aircraft = {
+const RADAR_ISLANDS = [
+  { name: "Santo Antão", lat: 17.08, lng: -25.17 }, { name: "São Vicente", lat: 16.86, lng: -24.98 },
+  { name: "São Nicolau", lat: 16.62, lng: -24.30 }, { name: "Sal", lat: 16.73, lng: -22.93 },
+  { name: "Boa Vista", lat: 16.14, lng: -22.82 }, { name: "Maio", lat: 15.20, lng: -23.17 },
+  { name: "Santiago", lat: 15.08, lng: -23.62 }, { name: "Fogo", lat: 14.95, lng: -24.35 },
+  { name: "Brava", lat: 14.87, lng: -24.70 },
+];
+
+type Aircraft = {
   hex: string;
   callsign: string;
   registration: string;
