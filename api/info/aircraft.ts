@@ -70,6 +70,48 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   const fetchedAt = new Date().toISOString();
   const nowSeconds = Math.floor(Date.now() / 1000);
 
+  // Preferred source: FlyItalyADSB. Keep its key server-side in Vercel.
+  const flyItalyKey = process.env.FLYITALYADSB_API_KEY;
+  let flyItalyStatus: number | null = null;
+  if (flyItalyKey) {
+    try {
+      // A 300 km radius around the archipelago covers all main islands within the Free plan's 500 km limit.
+      const response = await fetch("https://api.flyitalyadsb.com/v2/lat/16/lon/-24/dist/300", {
+        headers: {
+          Accept: "application/json",
+          "X-Api-Key": flyItalyKey,
+          "User-Agent": "CaboVerdeConecta/1.0 (+https://www.caboverdeconecta.com)",
+        },
+        signal: AbortSignal.timeout(12000),
+      });
+      flyItalyStatus = response.status;
+      if (response.ok) {
+        const payload = await response.json() as AdsbPayload & { count?: number; total?: number };
+        const raw = Array.isArray(payload.ac) ? payload.ac : Array.isArray(payload.aircraft) ? payload.aircraft : [];
+        const aircraft = normalizeAdsb(raw);
+        if (aircraft.length > 0) {
+          const sourceSeconds = typeof payload.now === "number"
+            ? (payload.now > 1_000_000_000_000 ? payload.now / 1000 : payload.now)
+            : nowSeconds;
+          return res.status(200).json({
+            aircraft,
+            count: aircraft.length,
+            sourceAircraftCount: typeof payload.count === "number" ? payload.count : raw.length,
+            source: "FlyItalyADSB",
+            sourceLicense: "CC BY-SA 4.0 (atribuição obrigatória)",
+            fetchedAt,
+            sourceTimestamp: isoTime(Math.floor(sourceSeconds)),
+            queriedRegions: ["Arquipélago de Cabo Verde (raio de 300 km)"],
+            unavailableRegions: [],
+            coverageNote: "Posições atuais fornecidas pela rede FlyItalyADSB. A cobertura no Atlântico pode variar; ausência de posição não confirma ausência de voos.",
+          });
+        }
+      }
+    } catch {
+      // Continue with independent sources if FlyItalyADSB is temporarily unavailable.
+    }
+  }
+
   // One compact box covers the Cabo Verde archipelago; no credentials are required.
   try {
     const query = new URLSearchParams({
@@ -147,13 +189,13 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       aircraft,
       count: aircraft.length,
       sourceAircraftCount: successfulScans.reduce((total, scan) => total + (scan.rawCount ?? 0), 0),
-      source: "ADS-B.lol (alternativa: OpenSky sem posições)",
+      source: flyItalyStatus === null ? "ADS-B.lol (alternativa: OpenSky sem posições)" : "ADS-B.lol (FlyItalyADSB sem posições; OpenSky alternativa)",
       sourceLicense: "ODbL 1.0",
       fetchedAt,
       sourceTimestamp: isoTime(sourceSeconds === null ? null : Math.floor(sourceSeconds)),
       queriedRegions: successfulScans.map((scan) => scan.region),
       unavailableRegions: scans.filter((scan) => !scan.ok).map((scan) => scan.region),
-      coverageNote: "OpenSky foi consultada primeiro, mas não devolveu posições atuais. ADS-B.lol foi consultada como alternativa. A cobertura no Atlântico é variável.",
+      coverageNote: "FlyItalyADSB foi consultada primeiro" + (flyItalyStatus === null ? "" : " (HTTP " + flyItalyStatus + ")") + "; OpenSky e ADS-B.lol foram usadas como alternativas. Nenhuma fonte devolveu posições atuais. A cobertura no Atlântico é variável.",
     });
   } catch {
     return res.status(503).json({
