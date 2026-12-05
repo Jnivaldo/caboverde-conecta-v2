@@ -4,7 +4,10 @@ import type { User } from "@supabase/supabase-js";
 import { supabase } from "../lib/supabase";
 
 function getAuthRedirectUrl() {
-  return window.location.origin;
+  const params = new URLSearchParams(window.location.search);
+  const requestedPath = params.get("returnTo");
+  const safePath = requestedPath === "/profissional" ? requestedPath : "";
+  return window.location.origin + safePath;
 }
 
 type AuthLanguage = "pt" | "en" | "fr" | "es";
@@ -88,6 +91,8 @@ export default function AuthPanel({ user, onSignedIn, onSignedOut, language = "p
         if (error) throw error;
         if (data.user) onSignedIn(data.user);
         setFeedback(t("Sessão iniciada com sucesso."));
+        const destination = new URL(getAuthRedirectUrl());
+        if (destination.pathname === "/profissional") window.location.assign(destination.toString());
       }
     } catch (error) {
       setFeedback(error instanceof Error ? error.message : t("Não foi possível concluir a autenticação."));
