@@ -11,23 +11,23 @@ const SOURCES = [
 
 function decodeXml(value: string) {
   return value
-    .replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, "$1")
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
     .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"').replace(/&apos;/g, "'")
-    .replace(/&#(\\d+);/g, (_, n: string) => String.fromCodePoint(Number(n)))
+    .replace(/&#(\d+);/g, (_, n: string) => String.fromCodePoint(Number(n)))
     .replace(/&#x([0-9a-f]+);/gi, (_, n: string) => String.fromCodePoint(parseInt(n, 16)))
     .trim();
 }
 function tag(block: string, name: string) {
-  const match = block.match(new RegExp("<" + name + "(?:\\\\s[^>]*)?>([\\\\s\\\\S]*?)</" + name + ">", "i"));
+  const match = block.match(new RegExp("<" + name + "(?:\\s[^>]*)?>([\\s\\S]*?)</" + name + ">", "i"));
   return match ? decodeXml(match[1].replace(/<[^>]+>/g, "")) : "";
 }
 function sourceTag(block: string) {
-  const match = block.match(/<source\\b[^>]*>([\\s\\S]*?)<\\/source>/i);
+  const match = block.match(/<source\b[^>]*>([\s\S]*?)<\/source>/i);
   return match ? decodeXml(match[1].replace(/<[^>]+>/g, "")) : "Fonte noticiosa";
 }
 function parseFeed(xml: string): NewsItem[] {
-  return [...xml.matchAll(/<item\\b[^>]*>([\\s\\S]*?)<\\/item>/gi)].map(match => {
+  return [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)].map(match => {
     const block = match[1];
     return {
       title: tag(block, "title"),
@@ -35,7 +35,7 @@ function parseFeed(xml: string): NewsItem[] {
       source: sourceTag(block),
       publishedAt: tag(block, "pubDate"),
     };
-  }).filter(item => item.title && item.url && /^https?:\\/\\//i.test(item.url))
+  }).filter(item => item.title && item.url && /^https?:\/\//i.test(item.url))
     .filter(item => !Number.isNaN(Date.parse(item.publishedAt)));
 }
 async function fetchFeed(query: string): Promise<NewsItem[]> {
@@ -56,8 +56,6 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return res.status(405).json({ error: "Método não permitido." });
   }
 
-  // Start with a broad Cabo Verde query. If the aggregator rejects it or returns
-  // no recent results, retry with independent publisher-specific searches.
   const queries = [
     '"Cabo Verde" when:2d',
     "site:inforpress.cv Cabo Verde when:3d",
