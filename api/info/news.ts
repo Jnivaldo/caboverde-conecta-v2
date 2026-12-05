@@ -1,6 +1,6 @@
 type ApiRequest = { method?: string; headers?: Record<string, string | string[] | undefined> };
 type ApiResponse = { status: (code: number) => ApiResponse; setHeader: (name: string, value: string) => void; json: (body: unknown) => void };
-type NewsItem = { title: string; url: string; source: string; publishedAt: string };
+type NewsItem = { title: string; url: string; source: string; publishedAt: string; description: string };
 
 const SOURCES = [
   { name: "Inforpress", url: "https://inforpress.cv/pt" },
@@ -18,22 +18,27 @@ function decodeXml(value: string) {
     .replace(/&#x([0-9a-f]+);/gi, (_, n: string) => String.fromCodePoint(parseInt(n, 16)))
     .trim();
 }
+function cleanText(value: string) {
+  return decodeXml(value.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " "));
+}
 function tag(block: string, name: string) {
   const match = block.match(new RegExp("<" + name + "(?:\\s[^>]*)?>([\\s\\S]*?)</" + name + ">", "i"));
   return match ? decodeXml(match[1].replace(/<[^>]+>/g, "")) : "";
 }
 function sourceTag(block: string) {
   const match = block.match(/<source\b[^>]*>([\s\S]*?)<\/source>/i);
-  return match ? decodeXml(match[1].replace(/<[^>]+>/g, "")) : "Fonte noticiosa";
+  return match ? cleanText(match[1]) : "Fonte noticiosa";
 }
 function parseFeed(xml: string): NewsItem[] {
   return [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)].map(match => {
     const block = match[1];
+    const descriptionMatch = block.match(/<description(?:\s[^>]*)?>([\s\S]*?)<\/description>/i);
     return {
       title: tag(block, "title"),
       url: tag(block, "link").replace(/&amp;/g, "&").trim(),
       source: sourceTag(block),
       publishedAt: tag(block, "pubDate"),
+      description: descriptionMatch ? cleanText(descriptionMatch[1]).slice(0, 1200) : "",
     };
   }).filter(item => item.title && item.url && /^https?:\/\//i.test(item.url))
     .filter(item => !Number.isNaN(Date.parse(item.publishedAt)));
@@ -84,7 +89,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     const unique = new Map<string, NewsItem>();
     for (const item of items) {
       const key = item.url.split("?")[0] || item.title.toLowerCase();
-      if (!unique.has(key)) unique.set(key, item);
+      if (!unique.has(key) || (!unique.get(key)?.description && item.description)) unique.set(key, item);
     }
     const latest = [...unique.values()]
       .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
@@ -103,7 +108,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       source: "Google News RSS — pesquisa de notícias recentes sobre Cabo Verde",
       sourceUrl: "https://news.google.com/",
       sources: SOURCES,
-      updateNote: "Manchetes e datas são recolhidas do feed RSS. O artigo completo permanece no site da publicação original.",
+      updateNote: "Os resumos são excertos disponibilizados no feed RSS. O artigo integral permanece no site da publicação original.",
     });
   } catch {
     return res.status(502).json({
