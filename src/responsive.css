@@ -1257,3 +1257,43 @@ header .mobile-nav-shell nav.mobile-nav-marquee button.main-nav-button:focus-vis
     gap: .5rem !important;
   }
 }
+
+
+/* Photo gallery controls: prevent generic mobile section-button rules from stretching arrows to full width. */
+main .listing-gallery-arrow {
+  box-sizing: border-box !important;
+  display: grid !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 32px !important;
+  width: 32px !important;
+  min-width: 32px !important;
+  max-width: 32px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+main .listing-gallery-dot {
+  box-sizing: border-box !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 3px !important;
+  max-width: 10px !important;
+  height: 3px !important;
+  min-height: 3px !important;
+  max-height: 3px !important;
+  padding: 0 !important;
+}
+@media (max-width: 700px) {
+  main .listing-gallery-arrow {
+    flex-basis: 36px !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+  }
+}
