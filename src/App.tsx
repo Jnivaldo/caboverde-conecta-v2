@@ -2430,7 +2430,7 @@ export default function App() {
     return <React.Suspense fallback={<div style={{ padding: 40, color: "#B5C3D8" }}>{t("A carregar…")}</div>}><ProfessionalPagesPanel language={language} user={authUser} isAdmin={canAdmin} onAuthClick={() => { window.history.pushState({}, "", "/mercado?returnTo=%2Fprofissional"); setTab("account"); }} /></React.Suspense>;
   }
 
-  const professionalServiceRouteMatch = window.location.pathname.match(/^\\/profissional\\/([^/]+)\\/servico\\/([^/]+)\\/?$/);
+  const professionalServiceRouteMatch = window.location.pathname.match(/^\/profissional\/([^/]+)\/servico\/([^/]+)\/?$/);
   if (professionalServiceRouteMatch) {
     return <React.Suspense fallback={<div style={{ padding: 40, color: "#B5C3D8" }}>{t("A carregar…")}</div>}><ProfessionalServicePage /></React.Suspense>;
   }
