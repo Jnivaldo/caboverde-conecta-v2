@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import FlightTrafficPanel from "./FlightTrafficPanel";
 import ExchangeRatePanel from "./ExchangeRatePanel";
 import EssentialServicesPanel from "./EssentialServicesPanel";
@@ -105,13 +105,33 @@ export default function InfoCaboVerdePage() {
   const [topic, setTopic] = useState<Topic>("voos");
   const [island, setIsland] = useState("Cabo Verde");
   const [zoom, setZoom] = useState(7);
+  const [mapCenter, setMapCenter] = useState<{ lat: number; lng: number } | null>(null);
+  const dragRef = useRef<{ pointerId: number; x: number; y: number; lat: number; lng: number } | null>(null);
   const active = useMemo(() => SOURCES[topic], [topic]);
   // Coordenadas evitam que o Google Maps abra o cartão de uma ficha de lugar no canto do mapa.
   const selectedIsland = ISLANDS.find(item => item.name === island);
-  const mapLat = selectedIsland?.lat ?? 15.1;
-  const mapLng = selectedIsland?.lng ?? -23.6;
-  const mapCenter = mapLat + "," + mapLng;
-  const mapUrl = "https://maps.google.com/maps?ll=" + mapCenter + "&t=k&z=" + zoom + "&output=embed";
+  const baseLat = selectedIsland?.lat ?? 15.1;
+  const baseLng = selectedIsland?.lng ?? -23.6;
+  const mapLat = mapCenter?.lat ?? baseLat;
+  const mapLng = mapCenter?.lng ?? baseLng;
+  const mapUrl = "https://maps.google.com/maps?ll=" + mapLat + "," + mapLng + "&t=k&z=" + zoom + "&output=embed";
+  const startMapDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+    if ((event.target as HTMLElement).closest(".map-zoom, .aircraft-marker")) return;
+    dragRef.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, lat: mapLat, lng: mapLng };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+  const moveMapDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    const world = 256 * Math.pow(2, zoom);
+    const lng = drag.lng - ((event.clientX - drag.x) / world) * 360;
+    const mercator = Math.log(Math.tan(Math.PI / 4 + (drag.lat * Math.PI / 180) / 2)) - ((event.clientY - drag.y) / world) * 2 * Math.PI;
+    const lat = (2 * Math.atan(Math.exp(mercator)) - Math.PI / 2) * 180 / Math.PI;
+    setMapCenter({ lat: Math.max(-85, Math.min(85, lat)), lng: Math.max(-180, Math.min(180, lng)) });
+  };
+  const endMapDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (dragRef.current?.pointerId === event.pointerId) dragRef.current = null;
+  };
 
   return (
     <main className="info-page" style={{ maxWidth: "none", width: "100%", minHeight: "100vh", padding: "clamp(1rem,2.5vw,2rem)", background: "#07111F", color: "#F8FAFC" }}>
@@ -139,7 +159,7 @@ export default function InfoCaboVerdePage() {
         .info-page .info-link { display:flex; justify-content:space-between; gap:1rem; align-items:center; color:#E8F1FC; text-decoration:none; border:1px solid rgba(148,163,184,.16); border-radius:12px; padding:.85rem 1rem; background:rgba(255,255,255,.025); }
         .info-page .info-link:hover { border-color:#39C99B; background:rgba(56,214,160,.08); }
         .info-page .info-map { width:100%; height:clamp(420px,67vh,820px); border:0; border-radius:16px; background:#13243A; display:block; }
-        .info-page .map-stage { position:relative; width:100%; }
+        .info-page .map-stage { position:relative; width:100%; overflow:hidden; border-radius:16px; }\n        .info-page .map-stage:active { cursor:grabbing !important; }\n        .info-page .map-stage .info-map { pointer-events:none; }
         .info-page .map-zoom { position:absolute; z-index:2; top:14px; right:14px; display:grid; gap:6px; }
         .info-page .map-zoom button { width:44px; height:44px; border:1px solid rgba(15,23,42,.22); border-radius:10px; background:#fff; color:#0F172A; font-size:1.55rem; line-height:1; font-weight:700; box-shadow:0 2px 10px rgba(0,0,0,.24); cursor:pointer; }
         .info-page .map-zoom button:disabled { opacity:.45; cursor:not-allowed; }
@@ -174,26 +194,26 @@ export default function InfoCaboVerdePage() {
         <section className="info-panel" style={{ padding: ".8rem", display: "grid", gap: ".7rem" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".8rem", flexWrap: "wrap", padding: ".2rem .2rem 0" }}>
             <div><h2 style={{ margin: 0, fontSize: "1.15rem" }}>Mapa de Cabo Verde</h2><p style={{ margin: ".25rem 0 0", color: "#91A6BE", fontSize: ".82rem" }}>Vista de satélite · escolha uma ilha para aproximar</p></div>
-            <select value={island} onChange={e => { const next = e.target.value; setIsland(next); setZoom(next === "Cabo Verde" ? 7 : 10); }} aria-label="Escolher ilha" style={{ background: "#14243A", color: "#F8FAFC", border: "1px solid #40536C", borderRadius: 10, padding: ".7rem .85rem", minWidth: 190 }}>
+            <select value={island} onChange={e => { const next = e.target.value; setIsland(next); setMapCenter(null); setZoom(next === "Cabo Verde" ? 7 : 10); }} aria-label="Escolher ilha" style={{ background: "#14243A", color: "#F8FAFC", border: "1px solid #40536C", borderRadius: 10, padding: ".7rem .85rem", minWidth: 190 }}>
               <option value="Cabo Verde">Todo o arquipélago</option>{ISLANDS.map(item => <option key={item.name} value={item.name}>{item.name}</option>)}
             </select>
           </div>
           <div style={{ display: "grid", gap: ".5rem" }}>
             <div style={{ color: "#91A6BE", fontSize: ".76rem", fontWeight: 750, letterSpacing: ".06em" }}>ATALHOS PARA AS ILHAS</div>
             <div style={{ display: "flex", gap: ".45rem", overflowX: "auto", padding: "0 0 .25rem" }} aria-label="Acesso rápido às ilhas">
-              <button type="button" className="island-chip" aria-pressed={island === "Cabo Verde"} onClick={() => { setIsland("Cabo Verde"); setZoom(7); }}>Todo o arquipélago</button>
-              {ISLANDS.map(item => <button key={item.name} type="button" className="island-chip" aria-pressed={island === item.name} onClick={() => { setIsland(item.name); setZoom(10); }}>{item.name}</button>)}
+              <button type="button" className="island-chip" aria-pressed={island === "Cabo Verde"} onClick={() => { setIsland("Cabo Verde"); setMapCenter(null); setZoom(7); }}>Todo o arquipélago</button>
+              {ISLANDS.map(item => <button key={item.name} type="button" className="island-chip" aria-pressed={island === item.name} onClick={() => { setIsland(item.name); setMapCenter(null); setZoom(10); }}>{item.name}</button>)}
             </div>
           </div>
-          <div className="map-stage" id="info-map-stage">
+          <div className="map-stage" id="info-map-stage" onPointerDown={startMapDrag} onPointerMove={moveMapDrag} onPointerUp={endMapDrag} onPointerCancel={endMapDrag} style={{ cursor: "grab", touchAction: "none", userSelect: "none" }}>
             <iframe className="info-map" title="Mapa de satélite de Cabo Verde" src={mapUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen style={{ pointerEvents: "none" }} />
             <FlightTrafficPanel centerLat={mapLat} centerLng={mapLng} zoom={zoom} />
             <div className="map-zoom" aria-label="Controlos de ampliação do mapa">
-              <button type="button" onClick={() => setZoom(current => Math.min(18, current + 1))} disabled={zoom >= 18} aria-label="Aumentar mapa" title="Aumentar mapa">+</button>
-              <button type="button" onClick={() => setZoom(current => Math.max(4, current - 1))} disabled={zoom <= 4} aria-label="Diminuir mapa" title="Diminuir mapa">−</button>
+              <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setZoom(current => Math.min(18, current + 1))} disabled={zoom >= 18} aria-label="Aumentar mapa" title="Aumentar mapa">+</button>
+              <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setZoom(current => Math.max(4, current - 1))} disabled={zoom <= 4} aria-label="Diminuir mapa" title="Diminuir mapa">−</button>
             </div>
           </div>
-          <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap", color: "#8FA5BD", fontSize: ".76rem" }}><span>Mapa fornecido pelo Google Maps.</span><span>•</span><span>Os sinais ADS-B disponíveis são sobrepostos neste mapa; os controlos do portal mantêm a posição dos marcadores alinhada.</span></div>
+          <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap", color: "#8FA5BD", fontSize: ".76rem" }}><span>Mapa fornecido pelo Google Maps.</span><span>•</span><span>Arraste o mapa com o rato ou o dedo; use + e − para ampliar. Os aviões acompanham as coordenadas do mapa.</span></div>
         </section>
 
         <section className="info-panel" style={{ padding: "1rem", display: "grid", gap: ".85rem" }}>
