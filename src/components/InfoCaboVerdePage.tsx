@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import FlightTrafficPanel from "./FlightTrafficPanel";
+import ExchangeRatePanel from "./ExchangeRatePanel";
 
 type Topic = "voos" | "navios" | "tempo" | "farmacias" | "saude" | "seguranca" | "musica" | "noticias" | "cambio";
 
@@ -164,6 +165,7 @@ export default function InfoCaboVerdePage() {
         </section>
 
                 <FlightTrafficPanel />
+                <ExchangeRatePanel />
 
 
 
