@@ -731,7 +731,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
             {publicPage.tagline && <p style={{ color: "#D6A64F", margin: 0, fontWeight: 750 }}>{publicPage.tagline}</p>}</div>
           </div>
           {publicPage.sector && <span style={{ display: "inline-block", color: "#315D86", background: "#EAF1F7", border: "1px solid #D6E1EA", borderRadius: 99, padding: ".35rem .7rem", fontSize: ".82rem", fontWeight: 750 }}>{publicPage.sector}</span>}
-          <p style={{ color: "#34465A", fontSize: "1rem", lineHeight: 1.8, whiteSpace: "pre-wrap", margin: ".9rem 0 1rem" }}>{publicPage.description || tr("Apresentação profissional.")}</p>
+          <p style={{ color: "#1E293B", fontSize: "1rem", fontWeight: 500, lineHeight: 1.8, whiteSpace: "pre-wrap", margin: ".9rem 0 1rem" }}>{publicPage.description || tr("Apresentação profissional.")}</p>
           <p style={{ color: "#315D86", marginBottom: 14, fontWeight: 650 }}>📍 {publicPage.municipality}{publicPage.island ? ", " + publicPage.island : ""}</p>
           {(publicPage.phone || publicPage.business_email || publicPage.website_url || Object.values(publicPage.social_links || {}).some(Boolean)) && <div style={{ display: "flex", gap: 10, flexWrap: "wrap", margin: "1rem 0" }}>
             {publicPage.phone && <a href={"tel:" + publicPage.phone} style={{ color: "#DCE6EF", border: "1px solid #CBD5E1", borderRadius: 9, padding: ".55rem .75rem", textDecoration: "none" }}>Telefone: {publicPage.phone}</a>}
@@ -852,7 +852,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
             <span style={{ color: "#315D86", fontSize: ".7rem", fontWeight: 850, letterSpacing: ".12em" }}>{tr("PERFIL PROFISSIONAL")}</span>
             <h3 style={{ margin: ".35rem 0", fontSize: "1.35rem", overflowWrap: "anywhere" }}>{businessName.trim() || tr("Nome da empresa ou profissional")}</h3>
             <p style={{ color: "#315D86", fontSize: ".82rem", margin: "0 0 .75rem" }}>📍 {municipality || tr("Concelho")}{island ? ", " + island : ""}</p>
-            <p style={{ color: description.trim() ? "#D7E6F4" : "#94A3B8", lineHeight: 1.65, whiteSpace: "pre-wrap", overflowWrap: "anywhere", margin: 0 }}>{description.trim() || tr("A sua apresentação aparecerá aqui. Descreva a sua experiência, os serviços que presta e o que distingue o seu trabalho.")}</p>
+            <p style={{ color: description.trim() ? "#1E293B" : "#64748B", fontWeight: description.trim() ? 500 : 400, lineHeight: 1.7, whiteSpace: "pre-wrap", overflowWrap: "anywhere", margin: 0 }}>{description.trim() || tr("A sua apresentação aparecerá aqui. Descreva a sua experiência, os serviços que presta e o que distingue o seu trabalho.")}</p>
             {servicesText.split(",").map(item => item.trim()).filter(Boolean).length > 0 && <div style={{ display: "flex", flexWrap: "wrap", gap: 7, marginTop: 14 }}>{servicesText.split(",").map(item => item.trim()).filter(Boolean).slice(0,15).map(service => <span key={service} style={{ border: "1px solid #D5E0EA", background: "#EEF4F9", color: "#315D86", padding: ".35rem .6rem", borderRadius: 99, fontSize: ".78rem" }}>{service}</span>)}</div>}
             {whatsapp.trim() && <div style={{ marginTop: 14, color: "#28704F", fontSize: ".82rem", fontWeight: 750 }}>{tr("WhatsApp de contacto configurado")}</div>}
           </div>
