@@ -432,6 +432,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
   const [publicPage, setPublicPage] = useState<Page | null>(null);
   const [adminPages, setAdminPages] = useState<Page[]>([]);
   const [ads, setAds] = useState<PublicListing[]>([]);
+  const [accommodationAds, setAccommodationAds] = useState<PublicListing[]>([]);
   const [ownListings, setOwnListings] = useState<PublicListing[]>([]);
   const [featuredListingId, setFeaturedListingId] = useState("");
   const [businessName, setBusinessName] = useState("");
@@ -540,7 +541,16 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
             .select("id,title,category,subcategory,island,municipality,price,image_url")
             .eq("owner_id", data.owner_id).eq("listing_status", "published")
             .order("created_at", { ascending: false });
-          if (active) setAds((listingRows || []) as PublicListing[]);
+          const { data: pageListingLinks } = await supabase.from("professional_page_listings")
+            .select("listing_id").eq("page_id", data.id).order("sort_order", { ascending: true });
+          const linkedListingIds = (pageListingLinks || []).map((item: { listing_id: string }) => item.listing_id);
+          const linkedAccommodationRows = linkedListingIds.length
+            ? (listingRows || []).filter((item: { id: string }) => linkedListingIds.includes(item.id))
+            : [];
+          if (active) {
+            setAccommodationAds(linkedAccommodationRows as PublicListing[]);
+            setAds(((listingRows || []).filter((item: { id: string }) => !linkedListingIds.includes(item.id))) as PublicListing[]);
+          }
         }
       } else if (user) {
         const { data, error } = await supabase.from("professional_pages").select("*").eq("owner_id", user.id).maybeSingle();
@@ -741,7 +751,25 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
             {Object.entries(publicPage.social_links || {}).filter(([,url]) => Boolean(url)).map(([network,url]) => <a key={network} href={/^https?:\/\//i.test(url) ? url : "https://" + url} target="_blank" rel="noreferrer" style={{ color: "#DCE6EF", border: "1px solid #CBD5E1", borderRadius: 9, padding: ".55rem .75rem", textDecoration: "none" }}>{network[0].toUpperCase()+network.slice(1)} ↗</a>)}
           </div>}
           {publicPage.whatsapp && <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, flexWrap: "wrap", padding: 14, margin: "1rem 0", border: "1px solid rgba(74,222,128,.48)", borderRadius: 14, background: "rgba(21,128,61,.16)" }}><div><strong style={{ display: "block" }}>{tr("Fale diretamente com a empresa")}</strong><span style={{ color: "#E2E8F0", fontSize: ".9rem", fontWeight: 550 }}>{tr("Peça informações sobre serviços e disponibilidade.")}</span></div><a href={"https://wa.me/" + publicPage.whatsapp + "?text=" + encodeURIComponent("Olá! Encontrei a sua página profissional no CaboVerde Conecta.")} target="_blank" rel="noreferrer" style={{ display: "inline-flex", background: "#15803D", color: "#FFFFFF", border: "1px solid #22C55E", borderRadius: 10, padding: ".8rem 1rem", textDecoration: "none", fontWeight: 850, boxShadow: "0 2px 8px rgba(0,0,0,.22)", whiteSpace: "nowrap" }}>{tr("Contactar pelo WhatsApp ↗")}</a></div>}
-          {publicPage.services.length > 0 && <div style={{ margin: "1.25rem 0 .25rem" }}><h2 style={{ fontSize: "1.15rem", margin: "0 0 .75rem" }}>{tr("Serviços oferecidos")}</h2><div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{publicPage.services.flatMap((entry) => entry.split(/[;,]/).map((service) => service.trim()).filter(Boolean)).map((service, index) => <span key={service + "-" + index} style={{ border: "1px solid #3B82F6", borderRadius: 10, padding: ".58rem .9rem", color: "#FFFFFF", fontSize: ".95rem", fontWeight: 850, background: "#16365C", boxShadow: "0 2px 8px rgba(15,23,42,.18)" }}>{service}</span>)}</div></div>}
+          {(publicPage.services.length > 0 || accommodationAds.length > 0) && <div style={{ margin: "1.25rem 0 .25rem" }}>
+            <h2 style={{ fontSize: "1.2rem", margin: "0 0 .75rem" }}>{tr("Serviços oferecidos")}</h2>
+            {publicPage.services.flatMap((entry) => entry.split(/[;,]/).map((service) => service.trim()).filter(Boolean)).length > 0 && <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: accommodationAds.length ? 16 : 0 }}>{publicPage.services.flatMap((entry) => entry.split(/[;,]/).map((service) => service.trim()).filter(Boolean)).map((service, index) => <span key={service + "-" + index} style={{ border: "1px solid #3B82F6", borderRadius: 10, padding: ".58rem .9rem", color: "#FFFFFF", fontSize: ".95rem", fontWeight: 850, background: "#16365C", boxShadow: "0 2px 8px rgba(15,23,42,.18)" }}>{service}</span>)}</div>}
+            {accommodationAds.length > 0 && <div>
+              <h3 style={{ color: "#F8FAFC", fontSize: "1.05rem", margin: "0 0 12px" }}>{tr("Alojamentos disponíveis")}</h3>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(min(100%,250px),1fr))", gap: 14 }}>
+                {accommodationAds.map(ad => <article key={ad.id} style={{ ...panelStyle, padding: 0, overflow: "hidden", borderColor: "#CBD5E1" }}>
+                  {ad.image_url && <img src={ad.image_url} alt={ad.title} loading="lazy" style={{ width: "100%", height: 185, objectFit: "cover", display: "block" }} />}
+                  <div style={{ padding: 15 }}>
+                    <span style={{ color: "#315D86", fontSize: ".76rem", fontWeight: 800 }}>{ad.category}{ad.subcategory ? " · " + ad.subcategory : ""}</span>
+                    <h3 style={{ color: "#10243B", margin: ".4rem 0", fontSize: "1.08rem" }}>{ad.title}</h3>
+                    <p style={{ color: "#526174", fontSize: ".86rem", margin: "0 0 .55rem" }}>{ad.municipality}{ad.island ? ", " + ad.island : ""}</p>
+                    <strong style={{ color: "#0F766E", fontSize: "1rem" }}>{ad.price}</strong>
+                    <p style={{ margin: ".8rem 0 0" }}><a href={"/anuncio/" + encodeURIComponent(ad.id)} style={{ display: "inline-flex", background: "#173B63", color: "#FFFFFF", borderRadius: 9, padding: ".65rem .9rem", textDecoration: "none", fontWeight: 800 }}>{tr("Ver anúncio →")}</a></p>
+                  </div>
+                </article>)}
+              </div>
+            </div>}
+          </div>}
           <ProfessionalServicesManager page={publicPage} user={null} />
         </div>
       </section>
