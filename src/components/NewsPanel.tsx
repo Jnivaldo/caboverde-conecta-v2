@@ -1,17 +1,19 @@
 import React, { useEffect, useState } from "react";
 
-type NewsItem = { title: string; url: string; source: string; publishedAt: string };
+type NewsItem = { title: string; url: string; source: string; publishedAt: string; description?: string };
 type NewsResponse = { items?: NewsItem[]; count?: number; fetchedAt?: string; source?: string; error?: string; sources?: { name: string; url: string }[] };
 function dateLabel(value: string) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "Data não disponível";
-  return new Intl.DateTimeFormat("pt-PT", { timeZone: "Atlantic/Cape_Verde", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }).format(date);
+  return new Intl.DateTimeFormat("pt-PT", { timeZone: "Atlantic/Cape_Verde", day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }).format(date);
 }
 export default function NewsPanel() {
   const [data, setData] = useState<NewsResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [updatedAt, setUpdatedAt] = useState<string | null>(null);
+  const [selected, setSelected] = useState<NewsItem | null>(null);
+
   useEffect(() => {
     let alive = true;
     const load = async () => {
@@ -28,6 +30,19 @@ export default function NewsPanel() {
     const timer = window.setInterval(() => void load(), 900000);
     return () => { alive = false; window.clearInterval(timer); };
   }, []);
+
+  useEffect(() => {
+    if (!selected) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") setSelected(null); };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [selected]);
+
   const items = data?.items || [];
   return (
     <section className="info-panel" style={{ padding: "1rem", display: "grid", gap: ".9rem" }}>
@@ -35,19 +50,20 @@ export default function NewsPanel() {
         <div>
           <div style={{ color: "#48D9AC", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".12em" }}>ATUALIDADE · CABO VERDE</div>
           <h2 style={{ margin: ".25rem 0", fontSize: "1.45rem" }}>Últimas notícias</h2>
-          <p style={{ margin: 0, color: "#A9BBD0", lineHeight: 1.5, fontSize: ".86rem" }}>Manchetes recentes dos principais órgãos de comunicação do país. Abra a notícia para ler o artigo completo na publicação original.</p>
+          <p style={{ margin: 0, color: "#A9BBD0", lineHeight: 1.5, fontSize: ".86rem" }}>Selecione uma notícia para ver o resumo aqui mesmo, sem sair do Cabo Verde Conecta.</p>
         </div>
         <span className="status-pill" style={{ borderColor: "rgba(67,214,172,.35)", color: "#8DE7CB", background: "rgba(67,214,172,.08)" }}>● {loading ? "A atualizar" : error ? "Feed indisponível" : items.length + " manchetes"}</span>
       </div>
       {items.length ? (
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,290px),1fr))", gap: ".65rem" }}>
-          {items.slice(0, 18).map((item, index) => <article key={item.url + index} style={{ display: "flex", flexDirection: "column", gap: ".6rem", padding: "1rem", minHeight: 150, border: "1px solid rgba(120,158,190,.22)", borderRadius: 14, background: "linear-gradient(145deg,#132840,#0D1B2C)" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".5rem", color: "#8DE7CB", fontSize: ".7rem", fontWeight: 850 }}>
+          {items.slice(0, 18).map((item, index) => <button key={item.url + index} type="button" onClick={() => setSelected(item)} aria-label={"Abrir resumo: " + item.title} style={{ textAlign: "left", cursor: "pointer", display: "flex", flexDirection: "column", gap: ".65rem", padding: "1rem", minHeight: 170, border: "1px solid rgba(120,158,190,.28)", borderRadius: 14, background: "linear-gradient(145deg,#132840,#0D1B2C)", color: "inherit", font: "inherit", transition: "border-color .18s, transform .18s" }}>
+            <span style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".5rem", color: "#8DE7CB", fontSize: ".7rem", fontWeight: 850 }}>
               <span>{item.source}</span><span style={{ color: "#91A6BE", fontWeight: 600 }}>{dateLabel(item.publishedAt)}</span>
-            </div>
-            <strong style={{ color: "#F1F6FC", lineHeight: 1.4, fontSize: ".94rem" }}>{item.title}</strong>
-            <a href={item.url} target="_blank" rel="noopener noreferrer" style={{ marginTop: "auto", color: "#65E5BD", textDecoration: "none", fontWeight: 800, fontSize: ".8rem" }}>Ler notícia na fonte ↗</a>
-          </article>)}
+            </span>
+            <strong style={{ color: "#F1F6FC", lineHeight: 1.45, fontSize: ".96rem" }}>{item.title}</strong>
+            {item.description && <span style={{ color: "#A9BBD0", lineHeight: 1.5, fontSize: ".82rem", display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{item.description}</span>}
+            <span style={{ marginTop: "auto", color: "#65E5BD", fontWeight: 850, fontSize: ".8rem" }}>Ver notícia no Cabo Verde Conecta →</span>
+          </button>)}
         </div>
       ) : (
         <div style={{ padding: "1rem", border: "1px solid rgba(120,158,190,.22)", borderRadius: 14, background: "#112238", display: "grid", gap: ".7rem" }}>
@@ -67,7 +83,31 @@ export default function NewsPanel() {
         <span>Feed agregado via Google News RSS · Última recolha {dateLabel(updatedAt || data?.fetchedAt || "")}</span>
         <a href="https://news.google.com/" target="_blank" rel="noopener noreferrer" style={{ color: "#65E5BD", textDecoration: "none" }}>Sobre o feed ↗</a>
       </div>
-      <p style={{ margin: 0, color: "#8297AE", fontSize: ".7rem", lineHeight: 1.45 }}>As manchetes e as datas são atribuídas às respetivas publicações. Os artigos e as fotografias permanecem nos sites originais; a disponibilidade do feed depende das fontes externas.</p>
+      <p style={{ margin: 0, color: "#8297AE", fontSize: ".7rem", lineHeight: 1.45 }}>Os resumos são excertos do feed RSS, com atribuição à publicação. Para ler a reportagem integral, use a ligação para a fonte original.</p>
+
+      {selected && (
+        <div role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setSelected(null); }} style={{ position: "fixed", inset: 0, zIndex: 10000, background: "rgba(2,9,18,.82)", backdropFilter: "blur(7px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "1rem" }}>
+          <section role="dialog" aria-modal="true" aria-labelledby="news-dialog-title" style={{ width: "min(100%,760px)", maxHeight: "min(88vh,850px)", overflowY: "auto", border: "1px solid rgba(101,229,189,.28)", borderRadius: 20, background: "linear-gradient(155deg,#142B43,#091827)", boxShadow: "0 24px 80px rgba(0,0,0,.48)", padding: "clamp(1.1rem,3vw,2rem)", display: "grid", gap: "1rem" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".8rem" }}>
+              <span style={{ color: "#8DE7CB", fontSize: ".75rem", fontWeight: 850, letterSpacing: ".1em" }}>NOTÍCIA · {selected.source.toUpperCase()}</span>
+              <button type="button" onClick={() => setSelected(null)} aria-label="Fechar notícia" style={{ flex: "0 0 auto", width: 40, height: 40, borderRadius: 12, border: "1px solid rgba(169,187,208,.3)", background: "rgba(255,255,255,.06)", color: "#F1F6FC", fontSize: "1.35rem", cursor: "pointer" }}>×</button>
+            </div>
+            <h3 id="news-dialog-title" style={{ color: "#F5F8FC", fontSize: "clamp(1.25rem,3vw,1.8rem)", lineHeight: 1.3, margin: 0 }}>{selected.title}</h3>
+            <span style={{ color: "#91A6BE", fontSize: ".8rem" }}>{dateLabel(selected.publishedAt)} · {selected.source}</span>
+            <div style={{ height: 1, background: "rgba(120,158,190,.22)" }} />
+            <div style={{ color: "#D6E2EF", fontSize: "1rem", lineHeight: 1.8, whiteSpace: "pre-line" }}>
+              {selected.description || "A publicação não disponibilizou um resumo no feed. Pode consultar a reportagem completa diretamente no órgão de comunicação."}
+            </div>
+            <div style={{ borderRadius: 12, padding: ".9rem 1rem", background: "rgba(101,229,189,.07)", border: "1px solid rgba(101,229,189,.18)", color: "#A9BBD0", fontSize: ".8rem", lineHeight: 1.55 }}>
+              Este é o resumo disponibilizado no feed de notícias. Para aprofundar e ler o conteúdo integral, visite a publicação original.
+            </div>
+            <div style={{ display: "flex", gap: ".7rem", flexWrap: "wrap", alignItems: "center" }}>
+              <a href={selected.url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: ".5rem", borderRadius: 12, padding: ".85rem 1.1rem", background: "#48D9AC", color: "#062319", fontWeight: 900, textDecoration: "none" }}>Ler reportagem completa ↗</a>
+              <button type="button" onClick={() => setSelected(null)} style={{ borderRadius: 12, padding: ".85rem 1.1rem", border: "1px solid rgba(169,187,208,.3)", background: "rgba(255,255,255,.04)", color: "#D6E2EF", fontWeight: 750, cursor: "pointer" }}>Voltar às notícias</button>
+            </div>
+          </section>
+        </div>
+      )}
     </section>
   );
 }
