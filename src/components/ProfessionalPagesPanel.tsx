@@ -536,14 +536,20 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
         if (!active) return;
         if (error) setMessage(tr("Não foi possível carregar esta página profissional."));
         setPublicPage((data || null) as Page | null);
+        // Show the professional profile as soon as its own record is available.
+        // Listings are secondary content and must not hold the whole page behind a spinner.
+        if (active) setLoading(false);
         if (data) {
-          const { data: listingRows } = await supabase.from("listings")
-            .select("id,title,category,subcategory,island,municipality,price,image_url")
-            .eq("owner_id", data.owner_id).eq("listing_status", "published")
-            .order("created_at", { ascending: false });
-          const { data: pageListingLinks } = await supabase.from("professional_page_listings")
-            .select("listing_id").eq("page_id", data.id).order("sort_order", { ascending: true });
-          const linkedListingIds = (pageListingLinks || []).map((item: { listing_id: string }) => item.listing_id);
+          const [listingResult, linksResult] = await Promise.all([
+            supabase.from("listings")
+              .select("id,title,category,subcategory,island,municipality,price,image_url")
+              .eq("owner_id", data.owner_id).eq("listing_status", "published")
+              .order("created_at", { ascending: false }),
+            supabase.from("professional_page_listings")
+              .select("listing_id").eq("page_id", data.id).order("sort_order", { ascending: true })
+          ]);
+          const listingRows = listingResult.data;
+          const linkedListingIds = (linksResult.data || []).map((item: { listing_id: string }) => item.listing_id);
           const linkedAccommodationRows = linkedListingIds.length
             ? (listingRows || []).filter((item: { id: string }) => linkedListingIds.includes(item.id))
             : [];
@@ -557,9 +563,15 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
         if (!active) return;
         if (error) setMessage(tr("A área profissional ainda não está disponível. Atualize a página ou contacte o suporte."));
         applyPage((data || null) as Page | null);
-        const { data: ownRows } = await supabase.from("listings").select("id,title,category,subcategory,island,municipality,price,image_url").eq("owner_id", user.id).eq("listing_status", "published").order("created_at", { ascending: false });
-        if (active) setOwnListings((ownRows || []) as PublicListing[]);
-        if (isAdmin) await loadAdminPages();
+        // The editor can render after the profile query; listings/admin data load alongside it.
+        if (active) setLoading(false);
+        const backgroundLoads = [
+          supabase.from("listings").select("id,title,category,subcategory,island,municipality,price,image_url")
+            .eq("owner_id", user.id).eq("listing_status", "published").order("created_at", { ascending: false })
+            .then(({ data: ownRows }) => { if (active) setOwnListings((ownRows || []) as PublicListing[]); })
+        ];
+        if (isAdmin) backgroundLoads.push(loadAdminPages());
+        await Promise.all(backgroundLoads);
       } else {
         setOwnListings([]);
         setMessage(tr("Entre na sua conta para criar a sua página profissional."));
