@@ -12,7 +12,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   fire_station: "Bombeiros",
 };
 
-const ENDPOINTS = [
+const PUBLIC_ENDPOINTS = [
   "https://overpass-api.de/api/interpreter",
   "https://overpass.kumi.systems/api/interpreter",
   "https://overpass.private.coffee/api/interpreter",
@@ -50,24 +50,33 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return res.status(405).json({ error: "Método não permitido." });
   }
 
-  const query = '[out:json][timeout:25];area["ISO3166-1"="CV"][admin_level=2]->.cv;(node["amenity"~"^(pharmacy|hospital|clinic|doctors|police|fire_station)$"](area.cv);way["amenity"~"^(pharmacy|hospital|clinic|doctors|police|fire_station)$"](area.cv);relation["amenity"~"^(pharmacy|hospital|clinic|doctors|police|fire_station)$"](area.cv););out center tags;';
+  const query = '[out:json][timeout:25];area["ISO3166-1"="CV"][admin_level=2]->.cv;(node["amenity"~"^(pharmacy|hospital|clinic|doctors|police|fire_station)$"](area.cv);way["amenity"~"^(pharmacy|hospital|clinic|doctors|police|fire_station)$"](area.cv);relation["amenity"~"^(pharmacy|hospital|clinic|doctors|fire_station)$"](area.cv););out center tags;';
   const failures: string[] = [];
+  const nextgisUrl = process.env.NEXTGIS_OVERPASS_URL?.trim();
+  const endpoints = [
+    ...(nextgisUrl && nextgisUrl.startsWith("https://") ? [{ url: nextgisUrl, source: "NextGIS" }] : []),
+    ...PUBLIC_ENDPOINTS.map((url) => ({ url, source: "OpenStreetMap público" })),
+  ];
 
-  for (const endpoint of ENDPOINTS) {
+  if (!nextgisUrl) failures.push("NEXTGIS_OVERPASS_URL não está configurada no ambiente deste deployment.");
+  else if (!nextgisUrl.startsWith("https://")) failures.push("O endereço NextGIS configurado não usa HTTPS.");
+
+  for (const endpoint of endpoints) {
     try {
-      const upstream = await fetch(endpoint, {
+      const upstream = await fetch(endpoint.url, {
         method: "POST",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
           Accept: "application/json",
-          "User-Agent": "CaboVerdeConecta-Info/1.1 (https://www.caboverdeconecta.com)",
+          "User-Agent": "CaboVerdeConecta-Info/1.2 (https://www.caboverdeconecta.com)",
         },
         body: new URLSearchParams({ data: query }).toString(),
         signal: AbortSignal.timeout(22000),
       });
       const body = await upstream.text();
+      const hostname = new URL(endpoint.url).hostname;
       if (!upstream.ok) {
-        failures.push(new URL(endpoint).hostname + " HTTP " + upstream.status);
+        failures.push(endpoint.source + " (" + hostname + ") HTTP " + upstream.status);
         continue;
       }
       let payload: OsmPayload;
@@ -75,15 +84,15 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         payload = JSON.parse(body) as OsmPayload;
       } catch {
         const contentType = upstream.headers.get("content-type") || "desconhecido";
-        failures.push(new URL(endpoint).hostname + " respondeu formato não JSON (" + contentType + ")");
+        failures.push(endpoint.source + " (" + hostname + ") respondeu formato não JSON (" + contentType + ")");
         continue;
       }
       if (!Array.isArray(payload.elements)) {
-        failures.push(new URL(endpoint).hostname + " não devolveu a lista de elementos");
+        failures.push(endpoint.source + " (" + hostname + ") não devolveu a lista de elementos");
         continue;
       }
       if (payload.remark) {
-        failures.push(new URL(endpoint).hostname + " informou: " + payload.remark.slice(0, 180));
+        failures.push(endpoint.source + " (" + hostname + ") informou: " + payload.remark.slice(0, 180));
         continue;
       }
 
@@ -91,18 +100,20 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       return res.status(200).json({
         services,
         count: services.length,
-        source: "OpenStreetMap contributors",
+        source: endpoint.source === "NextGIS" ? "OpenStreetMap contributors via NextGIS" : "OpenStreetMap contributors",
+        provider: endpoint.source,
         license: "ODbL 1.0",
         fetchedAt: new Date().toISOString(),
         note: "O diretório reflete os registos existentes no OpenStreetMap. A ausência de um local não prova que o serviço não exista. Horários e contactos só aparecem quando estão registados e não equivalem a confirmação em tempo real.",
       });
     } catch (error) {
-      failures.push(new URL(endpoint).hostname + ": " + (error instanceof Error ? error.message : "falha de ligação"));
+      const hostname = (() => { try { return new URL(endpoint.url).hostname; } catch { return "endpoint configurado"; } })();
+      failures.push(endpoint.source + " (" + hostname + "): " + (error instanceof Error ? error.message : "falha de ligação"));
     }
   }
 
   return res.status(503).json({
-    error: "A consulta ao OpenStreetMap está temporariamente indisponível. Foram tentados vários servidores; tente novamente mais tarde.",
+    error: "A consulta ao OpenStreetMap está temporariamente indisponível. Foram tentados o serviço NextGIS e servidores alternativos; tente novamente mais tarde.",
     services: [],
     source: "OpenStreetMap contributors",
     license: "ODbL 1.0",
