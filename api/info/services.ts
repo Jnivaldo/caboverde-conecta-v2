@@ -19,7 +19,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return res.status(405).json({ error: "Método não permitido." });
   }
 
-  const query = '[out:json][timeout:25];area(3600000535774)->.cv;(node["amenity"~"^(pharmacy|hospital|clinic|doctors|police|fire_station)$"](area.cv);way["amenity"~"^(pharmacy|hospital|clinic|doctors|police|fire_station)$"](area.cv);relation["amenity"~"^(pharmacy|hospital|clinic|doctors|police|fire_station)$"](area.cv););out center tags;';
+  const query = '[out:json][timeout:25];area["ISO3166-1"="CV"][admin_level=2]->.cv;(node["amenity"~"^(pharmacy|hospital|clinic|doctors|police|fire_station)$"](area.cv);way["amenity"~"^(pharmacy|hospital|clinic|doctors|police|fire_station)$"](area.cv);relation["amenity"~"^(pharmacy|hospital|clinic|doctors|police|fire_station)$"](area.cv););out center tags;';
   const endpoints = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
   let lastError = "Serviço de consulta cartográfica indisponível.";
   for (const endpoint of endpoints) {
