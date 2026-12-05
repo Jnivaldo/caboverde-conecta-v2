@@ -1172,3 +1172,88 @@ header .mobile-nav-shell nav.mobile-nav-marquee button.main-nav-button:focus-vis
   outline: 3px solid #FDE68A !important;
   outline-offset: 3px !important;
 }
+
+
+/* Mobile navigation fix: keep every destination reachable after language controls were added. */
+@media (max-width: 700px) {
+  header > div {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: .65rem !important;
+  }
+  header .mobile-nav-shell {
+    display: grid !important;
+    grid-template-columns: 34px minmax(0, 1fr) 34px !important;
+    align-items: center !important;
+    gap: .3rem !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex: 0 0 auto !important;
+    order: 2;
+  }
+  header .mobile-nav-shell nav.mobile-nav-marquee {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-behavior: smooth;
+    scrollbar-width: thin !important;
+    -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    padding: .2rem 0 .45rem !important;
+  }
+  header .mobile-nav-shell .mobile-nav-marquee-track {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    width: max-content !important;
+    max-width: none !important;
+    gap: .45rem !important;
+    animation: none !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+  header .mobile-nav-shell .mobile-nav-marquee-track > button.main-nav-button {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    min-height: 44px !important;
+    white-space: nowrap !important;
+  }
+  header .mobile-nav-shell > button.mobile-nav-arrow {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    max-width: 34px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 !important;
+    border: 1px solid rgba(181,195,216,.38) !important;
+    border-radius: 9px !important;
+    background: #1B2B43 !important;
+    color: #F8FAFC !important;
+    font-size: 1.45rem !important;
+    line-height: 1 !important;
+    cursor: pointer;
+  }
+  header .header-utility-group {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    order: 3;
+    gap: .5rem !important;
+  }
+}
