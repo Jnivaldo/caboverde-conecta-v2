@@ -41,7 +41,7 @@ export default function FlightTrafficPanel({ centerLat, centerLng, zoom }: Props
       } finally { if (alive) setLoading(false); }
     };
     void load();
-    const timer = window.setInterval(() => void load(), 60000);
+    const timer = window.setInterval(() => void load(), 600000);
     return () => { alive = false; window.clearInterval(timer); };
   }, []);
 
@@ -91,7 +91,7 @@ export default function FlightTrafficPanel({ centerLat, centerLng, zoom }: Props
         </div>
       )}
       <div style={{ position: "absolute", right: 12, bottom: 12, padding: ".4rem .6rem", borderRadius: 8, background: "rgba(5,17,31,.88)", color: "#DCE7F5", fontSize: ".67rem" }}>
-        ADS-B.lol · atualização {timeLabel(updatedAt)} · consulta a cada minuto
+        ADS-B.lol · atualização {timeLabel(updatedAt)} · consulta a cada 10 minutos
       </div>
     </div>
   );
