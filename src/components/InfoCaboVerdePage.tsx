@@ -170,12 +170,12 @@ export default function InfoCaboVerdePage() {
         .info-page .info-link { display:flex; justify-content:space-between; gap:1rem; align-items:center; color:#E8F1FC; text-decoration:none; border:1px solid rgba(148,163,184,.16); border-radius:12px; padding:.85rem 1rem; background:rgba(255,255,255,.025); }
         .info-page .info-link:hover { border-color:#39C99B; background:rgba(56,214,160,.08); }
         .info-page .info-map { width:100%; height:clamp(420px,67vh,820px); border:0; border-radius:16px; background:#13243A; display:block; }
-        .info-page .map-stage { position:relative; width:100%; overflow:hidden; border-radius:16px; }\n        .info-page .map-stage:active { cursor:grabbing !important; }\n        .info-page .map-content { position:absolute; inset:0; will-change:transform; }\n        .info-page .map-stage .info-map { pointer-events:none; }
+        .info-page .map-stage { position:relative; width:100%; height:clamp(420px,67vh,820px); overflow:hidden; border-radius:16px; }\n        .info-page .map-stage:active { cursor:grabbing !important; }\n        .info-page .map-content { position:absolute; inset:0; will-change:transform; }\n        .info-page .map-stage .info-map { pointer-events:none; }
         .info-page .map-zoom { position:absolute; z-index:2; top:14px; right:14px; display:grid; gap:6px; }
         .info-page .map-zoom button { width:44px; height:44px; border:1px solid rgba(15,23,42,.22); border-radius:10px; background:#fff; color:#0F172A; font-size:1.55rem; line-height:1; font-weight:700; box-shadow:0 2px 10px rgba(0,0,0,.24); cursor:pointer; }
         .info-page .map-zoom button:disabled { opacity:.45; cursor:not-allowed; }
         .info-page button:focus-visible,.info-page a:focus-visible,.info-page select:focus-visible { outline:3px solid #38D6A0; outline-offset:3px; }
-        @media(max-width:700px) { .info-page { padding:.7rem !important; } .info-page .info-map { height:68vh; min-height:470px; border-radius:12px; } .info-page .info-links { grid-template-columns:1fr !important; } }
+        @media(max-width:700px) { .info-page { padding:.7rem !important; } .info-page .map-stage { height:68vh; min-height:470px; } .info-page .info-map { height:100%; min-height:0; border-radius:12px; } .info-page .info-links { grid-template-columns:1fr !important; } }
       `}</style>
 
       <div style={{ maxWidth: 1600, margin: "0 auto", display: "grid", gap: "1rem" }}>
