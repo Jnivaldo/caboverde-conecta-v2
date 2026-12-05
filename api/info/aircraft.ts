@@ -156,7 +156,21 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
           center: "16,-24",
         };
       } else {
-        flyItalyCoverageError = "Consulta de cobertura HTTP " + coverageResponse.status;
+        let detail = "";
+        try {
+          const body = await coverageResponse.json() as { error?: unknown; message?: unknown; detail?: unknown; code?: unknown; max_radius_km?: unknown };
+          const parts = [body.code, body.error, body.message, body.detail, typeof body.max_radius_km === "number" ? "raio máximo " + body.max_radius_km + " km" : null]
+            .filter((part): part is string | number => typeof part === "string" || typeof part === "number");
+          if (parts.length) detail = ": " + parts.join(" · ").slice(0, 220);
+        } catch {
+          try {
+            const text = (await coverageResponse.text()).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+            if (text) detail = ": " + text.slice(0, 160);
+          } catch {
+            // Keep only the HTTP status when the provider sends no readable detail.
+          }
+        }
+        flyItalyCoverageError = "Consulta de cobertura HTTP " + coverageResponse.status + detail;
       }
     } catch (error) {
       flyItalyCoverageError = error instanceof Error ? error.name + ": " + error.message.slice(0, 120) : "Falha ao consultar cobertura.";
