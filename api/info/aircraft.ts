@@ -12,8 +12,32 @@ type UpstreamPayload = {
   now?: number;
 };
 
+const REGIONAL_SCANS = [
+  { name: "Noroeste", lat: 17.08, lon: -25.17 },
+  { name: "Centro", lat: 15.08, lon: -23.62 },
+  { name: "Nordeste", lat: 16.73, lon: -22.93 },
+] as const;
+
+function normalizeAircraft(sourceAircraft: UpstreamAircraft[]) {
+  return sourceAircraft
+    .filter((item) => typeof item.lat === "number" && typeof item.lon === "number")
+    .map((item) => ({
+      hex: typeof item.hex === "string" ? item.hex.toLowerCase() : "",
+      callsign: typeof item.flight === "string" ? item.flight.trim() : "",
+      registration: typeof item.r === "string" ? item.r : "",
+      aircraftType: typeof item.t === "string" ? item.t : "",
+      description: typeof item.desc === "string" ? item.desc : "",
+      latitude: item.lat as number,
+      longitude: item.lon as number,
+      altitudeFeet: typeof item.alt_baro === "number" ? item.alt_baro : null,
+      speedKnots: typeof item.gs === "number" ? item.gs : null,
+      trackDegrees: typeof item.track === "number" ? item.track : null,
+      secondsSincePosition: typeof item.seen_pos === "number" ? item.seen_pos : null,
+    }));
+}
+
 export default async function handler(req: ApiRequest, res: ApiResponse) {
-  // Cache for five minutes to respect the free public API quota.
+  // Three regional scans, cached for ten minutes: at most 432 upstream calls/day.
   res.setHeader("Cache-Control", "s-maxage=600, stale-while-revalidate=1800");
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -24,60 +48,71 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   }
 
   try {
-    const upstream = await fetch("https://api.adsb.lol/v2/point/15.1/-23.6/250", {
-      headers: { Accept: "application/json" },
-      signal: AbortSignal.timeout(10000),
-    });
+    const scans = await Promise.all(REGIONAL_SCANS.map(async (region) => {
+      const response = await fetch(`https://api.adsb.lol/v2/point/${region.lat}/${region.lon}/250`, {
+        headers: { Accept: "application/json" },
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!response.ok) {
+        return { region: region.name, ok: false as const, status: response.status, aircraft: [] as ReturnType<typeof normalizeAircraft>, now: null };
+      }
+      const payload = await response.json() as UpstreamPayload;
+      const raw = Array.isArray(payload.ac)
+        ? payload.ac
+        : Array.isArray(payload.aircraft)
+          ? payload.aircraft
+          : [];
+      return {
+        region: region.name,
+        ok: true as const,
+        status: response.status,
+        aircraft: normalizeAircraft(raw),
+        rawCount: raw.length,
+        now: typeof payload.now === "number" ? payload.now : null,
+      };
+    }));
 
-    if (!upstream.ok) {
-      const retryAfter = upstream.headers.get("Retry-After");
-      if (retryAfter) res.setHeader("Retry-After", retryAfter);
-      return res.status(upstream.status === 429 ? 503 : 502).json({
-        error: upstream.status === 429
+    const successfulScans = scans.filter((scan) => scan.ok);
+    if (successfulScans.length === 0) {
+      const rateLimited = scans.some((scan) => scan.status === 429);
+      return res.status(rateLimited ? 503 : 502).json({
+        error: rateLimited
           ? "Limite temporário da fonte gratuita de aviação atingido. Aguardar a reposição da quota."
           : "A fonte de aviação não está disponível neste momento.",
-        retryAfter,
         source: "ADS-B.lol",
+        regions: scans.map(({ region, status }) => ({ region, status })),
       });
     }
 
-    const payload = await upstream.json() as UpstreamPayload;
-    const sourceAircraft = Array.isArray(payload.ac)
-      ? payload.ac
-      : Array.isArray(payload.aircraft)
-        ? payload.aircraft
-        : [];
+    const unique = new Map<string, ReturnType<typeof normalizeAircraft>[number]>();
+    for (const scan of successfulScans) {
+      for (const aircraft of scan.aircraft) {
+        const key = aircraft.hex || `${aircraft.latitude.toFixed(4)},${aircraft.longitude.toFixed(4)}`;
+        const existing = unique.get(key);
+        if (!existing || (aircraft.secondsSincePosition ?? 9999) < (existing.secondsSincePosition ?? 9999)) {
+          unique.set(key, aircraft);
+        }
+      }
+    }
 
-    const aircraft = sourceAircraft
-      .filter((item) => typeof item.lat === "number" && typeof item.lon === "number")
-      .map((item) => ({
-        hex: typeof item.hex === "string" ? item.hex : "",
-        callsign: typeof item.flight === "string" ? item.flight.trim() : "",
-        registration: typeof item.r === "string" ? item.r : "",
-        aircraftType: typeof item.t === "string" ? item.t : "",
-        description: typeof item.desc === "string" ? item.desc : "",
-        latitude: item.lat as number,
-        longitude: item.lon as number,
-        altitudeFeet: typeof item.alt_baro === "number" ? item.alt_baro : null,
-        speedKnots: typeof item.gs === "number" ? item.gs : null,
-        trackDegrees: typeof item.track === "number" ? item.track : null,
-        secondsSincePosition: typeof item.seen_pos === "number" ? item.seen_pos : null,
-      }))
+    const aircraft = [...unique.values()]
       .sort((a, b) => (a.secondsSincePosition ?? 9999) - (b.secondsSincePosition ?? 9999));
-
-    const sourceTime = typeof payload.now === "number"
-      ? new Date(payload.now > 1_000_000_000_000 ? payload.now : payload.now * 1000).toISOString()
-      : null;
+    const sourceNow = successfulScans.find((scan) => scan.now !== null)?.now ?? null;
+    const sourceTime = sourceNow === null
+      ? null
+      : new Date(sourceNow > 1_000_000_000_000 ? sourceNow : sourceNow * 1000).toISOString();
 
     return res.status(200).json({
       aircraft,
       count: aircraft.length,
-      sourceAircraftCount: sourceAircraft.length,
+      sourceAircraftCount: successfulScans.reduce((total, scan) => total + (scan.rawCount ?? 0), 0),
       source: "ADS-B.lol",
       sourceLicense: "ODbL 1.0",
       fetchedAt: new Date().toISOString(),
       sourceTimestamp: sourceTime,
-      coverageNote: "A cobertura ADS-B sobre o Atlântico é variável. A presença ou ausência de uma aeronave nesta lista não confirma o estado comercial de um voo.",
+      queriedRegions: successfulScans.map((scan) => scan.region),
+      unavailableRegions: scans.filter((scan) => !scan.ok).map((scan) => scan.region),
+      coverageNote: "Foram consultadas três zonas de Cabo Verde, com sobreposição. A cobertura ADS-B sobre o Atlântico continua variável; ausência de posição não confirma ausência de voos.",
     });
   } catch {
     return res.status(503).json({
