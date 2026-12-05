@@ -20,10 +20,10 @@ export default function NewsPanel() {
       try {
         const response = await fetch("/api/info/news", { headers: { Accept: "application/json" } });
         const payload = await response.json() as NewsResponse;
-        if (!response.ok) throw new Error(payload.error || "As notícias estão temporariamente indisponíveis.");
+        if (!response.ok) throw new Error(typeof payload.error === "string" ? payload.error : "O serviço de notícias está temporariamente indisponível.");
         if (alive) { setData(payload); setError(""); setUpdatedAt(new Date().toISOString()); }
       } catch (err) {
-        if (alive) setError(err instanceof Error ? err.message : "Não foi possível atualizar as notícias.");
+        if (alive) setError(err instanceof Error && typeof err.message === "string" ? err.message : "Não foi possível atualizar as notícias. Tente novamente dentro de instantes.");
       } finally { if (alive) setLoading(false); }
     };
     void load();
