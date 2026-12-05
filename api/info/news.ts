@@ -23,8 +23,8 @@ function cleanText(value: string) {
   // RSS descriptions can contain HTML entities encoded more than once.
   for (let pass = 0; pass < 3; pass++) decoded = decodeXml(decoded);
   return decoded
-    .replace(/<script[\\s\\S]*?<\\/script>/gi, " ")
-    .replace(/<style[\\s\\S]*?<\\/style>/gi, " ")
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;|&#160;/gi, " ")
     .replace(/\\s+/g, " ")
@@ -66,7 +66,7 @@ function firstParagraph(html: string) {
   const withoutNoise = html
     .replace(/<!--[\s\S]*?-->/g, " ")
     .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style[\s\S]*?<\/style>/gi, " ");
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
   const paragraphs = [...withoutNoise.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)];
   for (const match of paragraphs) {
     const paragraph = cleanText(match[1]);
