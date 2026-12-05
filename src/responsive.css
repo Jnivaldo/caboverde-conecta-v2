@@ -1172,3 +1172,53 @@ header .mobile-nav-shell nav.mobile-nav-marquee button.main-nav-button:focus-vis
   outline: 3px solid #FDE68A !important;
   outline-offset: 3px !important;
 }
+
+
+/* Desktop navigation: keep every primary action visible after adding language controls.
+   Mobile keeps its existing horizontal navigation and directional arrows unchanged. */
+@media (min-width: 701px) {
+  header .mobile-nav-shell {
+    order: 2 !important;
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  header nav.mobile-nav-marquee {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+    white-space: normal !important;
+  }
+  header nav.mobile-nav-marquee > .mobile-nav-marquee-track {
+    display: flex !important;
+    flex-flow: row wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: .55rem !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    transform: none !important;
+    animation: none !important;
+    overflow: visible !important;
+  }
+  header nav.mobile-nav-marquee > .mobile-nav-marquee-track > button {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: max-content !important;
+    white-space: nowrap !important;
+  }
+  header .mobile-nav-arrow {
+    display: none !important;
+  }
+  header .header-utility-group {
+    order: 3 !important;
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    justify-content: flex-end !important;
+    flex-wrap: wrap !important;
+  }
+}
