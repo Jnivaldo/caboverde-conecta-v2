@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./responsive.css";import type { User } from "@supabase/supabase-js";
 import { supabase } from "./lib/supabase";
 import TranslatedListingContent from "./components/TranslatedListingContent";
-import InfoCaboVerdePage from "./components/InfoCaboVerdePage";
+import CaboVerdeBusinessPage from "./components/CaboVerdeBusinessPage";
 type SiteLanguage = "pt" | "en" | "fr" | "es";
 const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   pt: {},
@@ -2420,7 +2420,8 @@ export default function App() {
     if (auditError) console.error("Não foi possível gravar a auditoria da eliminação:", auditError.message);
   }
 
-  if (window.location.pathname.replace(/\/+$/, "") === "/info") return <InfoCaboVerdePage />;
+  const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
+  if (currentPath === "/" || currentPath === "/info") return <CaboVerdeBusinessPage language={language} />;
 
   if (window.location.pathname === "/encomendas-rotas") return <React.Suspense fallback={<div style={{padding:40}}>{t("A carregar…")}</div>}>{authLoading ? <div role="status" style={{padding:40,color:"#B5C3D8"}}>{t("A verificar a sua sessão…")}</div> : <ConectaEncomendasRotas language={language} user={authUser} isAdmin={canAdmin} onAuthClick={() => { window.history.pushState({}, "", "/"); setTab("account"); }} />}</React.Suspense>;
 
