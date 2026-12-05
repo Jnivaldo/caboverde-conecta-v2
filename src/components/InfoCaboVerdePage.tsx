@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import FlightTrafficPanel from "./FlightTrafficPanel";
 
 type Topic = "voos" | "navios" | "tempo" | "farmacias" | "saude" | "seguranca" | "musica" | "noticias" | "cambio";
 
@@ -162,27 +163,9 @@ export default function InfoCaboVerdePage() {
           </div>
         </section>
 
-        <section className="info-panel" style={{ padding: "1rem", display: "grid", gap: ".85rem" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: ".8rem", flexWrap: "wrap" }}>
-            <div><div style={{ color: "#48D9AC", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".12em" }}>TRÁFEGO NO ATLÂNTICO</div><h2 style={{ margin: ".25rem 0", fontSize: "1.35rem" }}>Voos e ligações marítimas</h2><p style={{ margin: 0, color: "#A9BBD0", fontSize: ".88rem", lineHeight: 1.5 }}>Consulte os movimentos de aeronaves e embarcações relacionados com Cabo Verde nas plataformas de rastreamento.</p></div>
-            <span className="status-pill">● Consulta externa · sem dados próprios em direto</span>
-          </div>
-          <div className="traffic-grid">
-            <article className="traffic-card">
-              <div style={{ display: "flex", alignItems: "center", gap: ".65rem" }}><span style={{ fontSize: "1.7rem" }}>✈</span><strong style={{ fontSize: "1.05rem" }}>Tráfego aéreo</strong></div>
-              <span className="traffic-state">Rastreamento nas plataformas externas</span>
-              <p style={{ margin: 0, color: "#A9BBD0", fontSize: ".82rem", lineHeight: 1.5 }}>Veja aeronaves, identificação do voo e trajetos quando os sinais ADS-B estiverem disponíveis. A cobertura sobre o Atlântico pode ser limitada.</p>
-              <a href="https://www.adsb.lol/" target="_blank" rel="noopener noreferrer">Abrir mapa de voos ↗</a>
-            </article>
-            <article className="traffic-card">
-              <div style={{ display: "flex", alignItems: "center", gap: ".65rem" }}><span style={{ fontSize: "1.7rem" }}>船</span><strong style={{ fontSize: "1.05rem" }}>Tráfego marítimo</strong></div>
-              <span className="traffic-state">Rastreamento nas plataformas externas</span>
-              <p style={{ margin: 0, color: "#A9BBD0", fontSize: ".82rem", lineHeight: 1.5 }}>Consulte embarcações e dados AIS quando houver recetores na zona. Nem todos os navios em mar aberto aparecem nos mapas gratuitos.</p>
-              <a href="https://www.marinetraffic.com/" target="_blank" rel="noopener noreferrer">Abrir mapa de navios ↗</a>
-            </article>
-          </div>
-          <p style={{ margin: 0, color: "#8297AE", fontSize: ".74rem" }}>A posição, o nome e o estado de cada voo ou navio só serão apresentados diretamente nesta página quando existir uma fonte autorizada para integração e redistribuição dos dados. Não simulamos posições em tempo real.</p>
-        </section>
+                <FlightTrafficPanel />
+
+
 
         <section className="info-panel" style={{ padding: ".8rem", display: "grid", gap: ".7rem" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".8rem", flexWrap: "wrap", padding: ".2rem .2rem 0" }}>
