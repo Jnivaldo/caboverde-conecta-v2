@@ -2645,6 +2645,20 @@ export default function App() {
               </p>
             </section>
 
+            <section className="lodging-launch-wrap" aria-label="Nova plataforma premium de alojamento">
+              <div className="lodging-launch-card">
+                <div className="lodging-launch-content">
+                  <span className="lodging-launch-notice">BREVEMENTE</span>
+                  <div className="lodging-launch-copy">
+                    <span className="lodging-launch-kicker">ALOJAMENTO PREMIUM EM CABO VERDE</span>
+                    <h2>O seu alojamento merece mais oportunidades.</h2>
+                    <p>Está a chegar uma nova plataforma premium de alojamento em Cabo Verde, com apenas <strong>7% de comissão sobre o total faturado em reservas durante o mês.</strong></p>
+                    <span className="lodging-launch-footnote">Mais visibilidade para o seu alojamento. Uma comissão competitiva. Uma nova oportunidade para crescer.</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
             <React.Suspense fallback={<div style={{ minHeight: 260 }} />}>
               <HomeSearchSpotlight
                 query={query}
