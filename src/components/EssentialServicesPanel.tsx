@@ -53,7 +53,7 @@ export default function EssentialServicesPanel() {
 
   const services = useMemo(() => (data?.services || []).filter(item =>
     (filter === "all" || item.category === filter) &&
-    (item.name + " " + item.categoryLabel + " " + (item.address || "")).toLocaleLowerCase("pt").includes(search.toLocaleLowerCase("pt"))
+    (item.name + " " + item.categoryLabel + " " + (item.address || "") + " " + (item.phone || "")).toLocaleLowerCase("pt").includes(search.toLocaleLowerCase("pt"))
   ), [data, filter, search]);
 
   return (
@@ -77,9 +77,11 @@ export default function EssentialServicesPanel() {
           <span style={{ color: "#65E5BD", fontSize: ".7rem", fontWeight: 850, letterSpacing: ".04em" }}>{item.categoryLabel.toLocaleUpperCase("pt")}</span>
           <strong style={{ color: "#F1F6FC", fontSize: "1rem" }}>{item.name}</strong>
           {item.address && <span style={{ color: "#B7C8D9", fontSize: ".8rem" }}>⌖ {item.address}</span>}
-          {item.phone && <span style={{ color: "#B7C8D9", fontSize: ".8rem" }}>Telefone: {item.phone}</span>}
+          {item.phone && <div style={{ display: "grid", gap: ".35rem" }}><span style={{ color: "#D5E2EF", fontSize: ".82rem", fontWeight: 700 }}>Telefone: {item.phone}</span><a href={"tel:" + item.phone.replace(/[^+\d]/g, "")} style={{ display: "inline-flex", justifyContent: "center", alignItems: "center", width: "fit-content", padding: ".55rem .85rem", borderRadius: 9, background: "#0F766E", color: "#FFFFFF", fontSize: ".8rem", fontWeight: 800, textDecoration: "none" }}>Ligar agora</a></div>}
+          {!item.phone && item.category === "fire_station" && <div style={{ display: "grid", gap: ".35rem" }}><span style={{ color: "#D5E2EF", fontSize: ".82rem", fontWeight: 700 }}>Emergência nacional: 131</span><a href="tel:131" style={{ display: "inline-flex", justifyContent: "center", alignItems: "center", width: "fit-content", padding: ".55rem .85rem", borderRadius: 9, background: "#B91C1C", color: "#FFFFFF", fontSize: ".8rem", fontWeight: 800, textDecoration: "none" }}>Ligar 131 — Bombeiros</a></div>}
+          {item.category === "fire_station" && item.phone && <a href="tel:131" style={{ display: "inline-flex", justifyContent: "center", alignItems: "center", width: "fit-content", padding: ".5rem .8rem", borderRadius: 9, background: "#B91C1C", color: "#FFFFFF", fontSize: ".78rem", fontWeight: 800, textDecoration: "none" }}>Emergência nacional: 131</a>}
           {item.openingHours && <span style={{ color: "#B7C8D9", fontSize: ".78rem" }}>Horário registado: {item.openingHours}</span>}
-          <span style={{ color: "#8297AE", fontSize: ".72rem" }}>Coordenadas: {item.latitude.toFixed(4)}, {item.longitude.toFixed(4)}</span>
+          {item.website && <a href={item.website} target="_blank" rel="noreferrer" style={{ color: "#8EDCCB", fontSize: ".8rem", fontWeight: 700 }}>Website oficial / contacto online</a>}
         </article>)}
       </div>
       {services.length > 60 && <p style={{ margin: 0, color: "#A9BBD0", fontSize: ".78rem" }}>A mostrar 60 de {services.length} resultados. Refine a pesquisa para encontrar um local.</p>}
