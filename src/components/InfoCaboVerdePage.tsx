@@ -108,7 +108,9 @@ export default function InfoCaboVerdePage() {
   const active = useMemo(() => SOURCES[topic], [topic]);
   // Coordenadas evitam que o Google Maps abra o cartão de uma ficha de lugar no canto do mapa.
   const selectedIsland = ISLANDS.find(item => item.name === island);
-  const mapCenter = selectedIsland ? selectedIsland.lat + "," + selectedIsland.lng : "15.1,-23.6";
+  const mapLat = selectedIsland?.lat ?? 15.1;
+  const mapLng = selectedIsland?.lng ?? -23.6;
+  const mapCenter = mapLat + "," + mapLng;
   const mapUrl = "https://maps.google.com/maps?ll=" + mapCenter + "&t=k&z=" + zoom + "&output=embed";
 
   return (
@@ -165,7 +167,6 @@ export default function InfoCaboVerdePage() {
           </div>
         </section>
 
-                <FlightTrafficPanel />
                 <ExchangeRatePanel />
 
 
@@ -184,14 +185,15 @@ export default function InfoCaboVerdePage() {
               {ISLANDS.map(item => <button key={item.name} type="button" className="island-chip" aria-pressed={island === item.name} onClick={() => { setIsland(item.name); setZoom(10); }}>{item.name}</button>)}
             </div>
           </div>
-          <div className="map-stage">
-            <iframe className="info-map" title="Mapa de satélite de Cabo Verde" src={mapUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+          <div className="map-stage" id="info-map-stage">
+            <iframe className="info-map" title="Mapa de satélite de Cabo Verde" src={mapUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen style={{ pointerEvents: "none" }} />
+            <FlightTrafficPanel centerLat={mapLat} centerLng={mapLng} zoom={zoom} />
             <div className="map-zoom" aria-label="Controlos de ampliação do mapa">
               <button type="button" onClick={() => setZoom(current => Math.min(18, current + 1))} disabled={zoom >= 18} aria-label="Aumentar mapa" title="Aumentar mapa">+</button>
               <button type="button" onClick={() => setZoom(current => Math.max(4, current - 1))} disabled={zoom <= 4} aria-label="Diminuir mapa" title="Diminuir mapa">−</button>
             </div>
           </div>
-          <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap", color: "#8FA5BD", fontSize: ".76rem" }}><span>Mapa fornecido pelo Google Maps.</span><span>•</span><span>Os rastreadores são consultados nas respetivas plataformas enquanto as permissões de integração são avaliadas.</span></div>
+          <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap", color: "#8FA5BD", fontSize: ".76rem" }}><span>Mapa fornecido pelo Google Maps.</span><span>•</span><span>Os sinais ADS-B disponíveis são sobrepostos neste mapa; os controlos do portal mantêm a posição dos marcadores alinhada.</span></div>
         </section>
 
         <section className="info-panel" style={{ padding: "1rem", display: "grid", gap: ".85rem" }}>
