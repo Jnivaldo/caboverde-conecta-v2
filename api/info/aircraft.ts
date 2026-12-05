@@ -73,6 +73,10 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   // Preferred source: FlyItalyADSB. Keep its key server-side in Vercel.
   const flyItalyKey = process.env.FLYITALYADSB_API_KEY;
   let flyItalyStatus: number | null = null;
+  let flyItalyReportedCount: number | null = null;
+  let flyItalyRawCount: number | null = null;
+  let flyItalyNormalizedCount: number | null = null;
+  let flyItalyError: string | null = flyItalyKey ? null : "FLYITALYADSB_API_KEY não está configurada neste deployment.";
   if (flyItalyKey) {
     try {
       // A 300 km radius around the archipelago covers all main islands within the Free plan's 500 km limit.
@@ -89,6 +93,12 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         const payload = await response.json() as AdsbPayload & { count?: number; total?: number };
         const raw = Array.isArray(payload.ac) ? payload.ac : Array.isArray(payload.aircraft) ? payload.aircraft : [];
         const aircraft = normalizeAdsb(raw);
+        flyItalyRawCount = raw.length;
+        flyItalyReportedCount = typeof payload.count === "number" ? payload.count : typeof payload.total === "number" ? payload.total : raw.length;
+        flyItalyNormalizedCount = aircraft.length;
+        if (aircraft.length === 0 && raw.length > 0) {
+          flyItalyError = "A API devolveu registos, mas nenhum tinha coordenadas lat/lon válidas.";
+        }
         if (aircraft.length > 0) {
           const sourceSeconds = typeof payload.now === "number"
             ? (payload.now > 1_000_000_000_000 ? payload.now / 1000 : payload.now)
@@ -106,8 +116,19 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
             coverageNote: "Posições atuais fornecidas pela rede FlyItalyADSB. A cobertura no Atlântico pode variar; ausência de posição não confirma ausência de voos.",
           });
         }
+      } else {
+        let detail = "";
+        try {
+          const body = await response.json() as { error?: unknown; message?: unknown; detail?: unknown };
+          const candidate = body.error ?? body.message ?? body.detail;
+          if (typeof candidate === "string") detail = ": " + candidate.slice(0, 160);
+        } catch {
+          // Do not expose arbitrary upstream response bodies.
+        }
+        flyItalyError = "FlyItalyADSB respondeu HTTP " + response.status + detail;
       }
-    } catch {
+    } catch (error) {
+      flyItalyError = error instanceof Error ? error.name + ": " + error.message.slice(0, 140) : "Falha de ligação à FlyItalyADSB.";
       // Continue with independent sources if FlyItalyADSB is temporarily unavailable.
     }
   }
@@ -169,6 +190,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       return res.status(rateLimited ? 503 : 502).json({
         error: rateLimited ? "Limite temporário das fontes gratuitas de aviação atingido. Aguardar a reposição da quota." : "As fontes de aviação não estão disponíveis neste momento.",
         source: "OpenSky Network + ADS-B.lol",
+        flyItaly: { configured: Boolean(flyItalyKey), status: flyItalyStatus, reportedCount: flyItalyReportedCount, rawCount: flyItalyRawCount, normalizedCount: flyItalyNormalizedCount, diagnostic: flyItalyError },
         regions: scans.map(({ region, status }) => ({ region, status })),
       });
     }
@@ -190,6 +212,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       count: aircraft.length,
       sourceAircraftCount: successfulScans.reduce((total, scan) => total + (scan.rawCount ?? 0), 0),
       source: flyItalyStatus === null ? "ADS-B.lol (alternativa: OpenSky sem posições)" : "ADS-B.lol (FlyItalyADSB sem posições; OpenSky alternativa)",
+      flyItaly: { configured: Boolean(flyItalyKey), status: flyItalyStatus, reportedCount: flyItalyReportedCount, rawCount: flyItalyRawCount, normalizedCount: flyItalyNormalizedCount, diagnostic: flyItalyError },
       sourceLicense: "ODbL 1.0",
       fetchedAt,
       sourceTimestamp: isoTime(sourceSeconds === null ? null : Math.floor(sourceSeconds)),
@@ -201,6 +224,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return res.status(503).json({
       error: "Não foi possível obter dados de aviação neste momento.",
       aircraft: [], count: 0, source: "OpenSky Network + ADS-B.lol", fetchedAt,
+      flyItaly: { configured: Boolean(flyItalyKey), status: flyItalyStatus, reportedCount: flyItalyReportedCount, rawCount: flyItalyRawCount, normalizedCount: flyItalyNormalizedCount, diagnostic: flyItalyError },
     });
   }
 }
