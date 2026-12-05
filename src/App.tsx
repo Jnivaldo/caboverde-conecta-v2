@@ -1307,6 +1307,7 @@ const ListingPaymentsPanel = React.lazy(() => import("./components/ListingPaymen
 const FinancePanel = React.lazy(() => import("./components/FinancePanel"));
 const ListingReportsPanel = React.lazy(() => import("./components/ListingReportsPanel"));
 const ProfessionalPagesPanel = React.lazy(() => import("./components/ProfessionalPagesPanel"));
+const ProfessionalServicePage = React.lazy(() => import("./components/ProfessionalServicesPanel"));
 const ProfessionalDirectoryShowcase = React.lazy(() => import("./components/ProfessionalDirectoryShowcase"));
 const ConectaEncomendasRotas = React.lazy(() => import("./components/ConectaEncomendasRotas"));
 
@@ -2427,6 +2428,11 @@ export default function App() {
 
   if (window.location.pathname.replace(/\/+$/, "") === "/profissional") {
     return <React.Suspense fallback={<div style={{ padding: 40, color: "#B5C3D8" }}>{t("A carregar…")}</div>}><ProfessionalPagesPanel language={language} user={authUser} isAdmin={canAdmin} onAuthClick={() => { window.history.pushState({}, "", "/mercado?returnTo=%2Fprofissional"); setTab("account"); }} /></React.Suspense>;
+  }
+
+  const professionalServiceRouteMatch = window.location.pathname.match(/^\\/profissional\\/([^/]+)\\/servico\\/([^/]+)\\/?$/);
+  if (professionalServiceRouteMatch) {
+    return <React.Suspense fallback={<div style={{ padding: 40, color: "#B5C3D8" }}>{t("A carregar…")}</div>}><ProfessionalServicePage /></React.Suspense>;
   }
 
   const professionalRouteMatch = window.location.pathname.match(/^\/profissional\/([^/]+)\/?$/);
