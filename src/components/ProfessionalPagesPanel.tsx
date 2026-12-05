@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "../lib/supabase";
+import { ProfessionalServicesManager } from "./ProfessionalServicesPanel";
 
 type Page = {
   id: string;
@@ -741,6 +742,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
           </div>}
           {publicPage.whatsapp && <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, flexWrap: "wrap", padding: 14, margin: "1rem 0", border: "1px solid rgba(34,197,94,.28)", borderRadius: 14, background: "rgba(22,163,74,.08)" }}><div><strong style={{ display: "block" }}>{tr("Fale diretamente com a empresa")}</strong><span style={{ color: "#B5C3D8", fontSize: ".86rem" }}>{tr("Peça informações sobre serviços e disponibilidade.")}</span></div><a href={"https://wa.me/" + publicPage.whatsapp + "?text=" + encodeURIComponent("Olá! Encontrei a sua página profissional no CaboVerde Conecta.")} target="_blank" rel="noreferrer" style={{ display: "inline-flex", background: "#16A34A", color: "white", borderRadius: 10, padding: ".8rem 1rem", textDecoration: "none", fontWeight: 800, whiteSpace: "nowrap" }}>{tr("Contactar pelo WhatsApp ↗")}</a></div>}
           {publicPage.services.length > 0 && <div style={{ margin: "1.25rem 0 .25rem" }}><h2 style={{ fontSize: "1.15rem", margin: "0 0 .75rem" }}>{tr("Serviços oferecidos")}</h2><div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{publicPage.services.map((service) => <span key={service} style={{ border: "1px solid rgba(96,165,250,.3)", borderRadius: 99, padding: ".45rem .75rem", color: "#BFDBFE", fontSize: ".86rem", background: "rgba(37,99,235,.08)" }}>{service}</span>)}</div></div>}
+          <ProfessionalServicesManager page={publicPage} user={null} />
         </div>
       </section>
       
@@ -822,6 +824,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
         </div>
         <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("WhatsApp (com indicativo)")}<input value={whatsapp} onChange={e => setWhatsapp(e.target.value)} style={fieldStyle} placeholder="238 991 23 45" inputMode="tel" /></label>
         <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("Serviços oferecidos (separados por vírgulas)")}<input value={servicesText} onChange={e => setServicesText(e.target.value)} style={fieldStyle} placeholder={tr("Eletricidade, manutenção, instalações")} /><small style={{ color: "#64748B" }}>{tr("Até 15 serviços.")}</small></label>
+        {ownPage && <ProfessionalServicesManager page={ownPage} user={user} />}
         <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("Anúncio principal da página")}<select value={featuredListingId} onChange={e => setFeaturedListingId(e.target.value)} disabled={busy || ownPage?.status === "suspended"} style={fieldStyle}>
             <option value="">{tr("Escolher automaticamente o anúncio mais recente")}</option>
             {ownListings.map(ad => <option key={ad.id} value={ad.id}>{ad.title}</option>)}
