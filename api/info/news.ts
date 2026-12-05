@@ -22,7 +22,7 @@ function cleanText(value: string) {
   const decoded = decodeXml(value);
   return decoded
     .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ");
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;|&#160;/gi, " ")
     .replace(/\s+/g, " ")
@@ -64,7 +64,7 @@ function firstParagraph(html: string) {
   const withoutNoise = html
     .replace(/<!--[\s\S]*?-->/g, " ")
     .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style[\s\\S]*?<\\/style>/gi, " ");
+    .replace(/<style[\s\S]*?<\/style>/gi, " ");
   const paragraphs = [...withoutNoise.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)];
   for (const match of paragraphs) {
     const paragraph = cleanText(match[1]);
