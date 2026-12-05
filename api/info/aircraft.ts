@@ -242,7 +242,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       count: aircraft.length,
       sourceAircraftCount: successfulScans.reduce((total, scan) => total + (scan.rawCount ?? 0), 0),
       source: flyItalyStatus === null ? "ADS-B.lol (alternativa: OpenSky sem posições)" : "ADS-B.lol (FlyItalyADSB sem posições; OpenSky alternativa)",
-      flyItaly: { configured: Boolean(flyItalyKey), status: flyItalyStatus, reportedCount: flyItalyReportedCount, rawCount: flyItalyRawCount, normalizedCount: flyItalyNormalizedCount, diagnostic: flyItalyError },
+      flyItaly: { configured: Boolean(flyItalyKey), status: flyItalyStatus, reportedCount: flyItalyReportedCount, rawCount: flyItalyRawCount, normalizedCount: flyItalyNormalizedCount, diagnostic: flyItalyError, coverage: flyItalyCoverage, coverageDiagnostic: flyItalyCoverageError },
       sourceLicense: "ODbL 1.0",
       fetchedAt,
       sourceTimestamp: isoTime(sourceSeconds === null ? null : Math.floor(sourceSeconds)),
