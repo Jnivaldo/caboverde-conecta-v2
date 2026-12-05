@@ -12,6 +12,14 @@ const CATEGORY_LABELS: Record<string, string> = {
   fire_station: "Bombeiros",
 };
 
+const EMERGENCY_CONTACTS: Record<string, { phone: string; label: string }> = {
+  hospital: { phone: "130", label: "Emergência médica nacional" },
+  clinic: { phone: "130", label: "Emergência médica nacional" },
+  doctors: { phone: "130", label: "Emergência médica nacional" },
+  police: { phone: "132", label: "Emergência — Polícia Nacional" },
+  fire_station: { phone: "131", label: "Emergência — Bombeiros" },
+};
+
 const PUBLIC_ENDPOINTS = [
   "https://overpass-api.de/api/interpreter",
   "https://overpass.kumi.systems/api/interpreter",
@@ -26,15 +34,18 @@ function mapElements(elements: OsmElement[]) {
     const point = item.center || (typeof item.lat === "number" && typeof item.lon === "number" ? { lat: item.lat, lon: item.lon } : null);
     if (!point || !CATEGORY_LABELS[amenity]) return [];
     const address = [tags["addr:street"], tags["addr:housenumber"], tags["addr:suburb"], tags["addr:city"]].filter(Boolean).join(", ");
+    const directPhone = tags.phone || tags["contact:phone"] || null;
+    const emergency = EMERGENCY_CONTACTS[amenity] || null;
     return [{
       id: item.type + "-" + item.id,
       name: tags.name || tags["name:pt"] || CATEGORY_LABELS[amenity],
       category: amenity,
       categoryLabel: CATEGORY_LABELS[amenity],
-      latitude: point.lat,
-      longitude: point.lon,
       address: address || null,
-      phone: tags.phone || tags["contact:phone"] || null,
+      phone: directPhone,
+      phoneType: directPhone ? "direct" : null,
+      emergencyPhone: emergency?.phone || null,
+      emergencyLabel: emergency?.label || null,
       openingHours: tags.opening_hours || null,
       website: tags.website || tags["contact:website"] || null,
       sourceUpdated: tags["check_date"] || tags["survey:date"] || null,
@@ -104,7 +115,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
         provider: endpoint.source,
         license: "ODbL 1.0",
         fetchedAt: new Date().toISOString(),
-        note: "O diretório reflete os registos existentes no OpenStreetMap. A ausência de um local não prova que o serviço não exista. Horários e contactos só aparecem quando estão registados e não equivalem a confirmação em tempo real.",
+        note: "Os contactos diretos só aparecem quando estão registados na fonte. Quando não existe telefone direto, o portal apresenta separadamente o número nacional de emergência aplicável; não é um contacto direto do estabelecimento. Farmácias sem telefone publicado ficam sem número até haver confirmação.",
       });
     } catch (error) {
       const hostname = (() => { try { return new URL(endpoint.url).hostname; } catch { return "endpoint configurado"; } })();
