@@ -156,18 +156,23 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
           center: "16,-24",
         };
       } else {
+        // Read the body once: response.json() consumes the stream even when parsing fails.
+        // A second response.text() would then be empty, hiding the provider's actual 403 reason.
+        const rawBody = (await coverageResponse.text()).slice(0, 4000);
         let detail = "";
         try {
-          const body = await coverageResponse.json() as { error?: unknown; message?: unknown; detail?: unknown; code?: unknown; max_radius_km?: unknown };
+          const body = JSON.parse(rawBody) as { error?: unknown; message?: unknown; detail?: unknown; code?: unknown; max_radius_km?: unknown };
           const parts = [body.code, body.error, body.message, body.detail, typeof body.max_radius_km === "number" ? "raio máximo " + body.max_radius_km + " km" : null]
             .filter((part): part is string | number => typeof part === "string" || typeof part === "number");
           if (parts.length) detail = ": " + parts.join(" · ").slice(0, 220);
         } catch {
-          try {
-            const text = (await coverageResponse.text()).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
-            if (text) detail = ": " + text.slice(0, 160);
-          } catch {
-            // Keep only the HTTP status when the provider sends no readable detail.
+          const plain = rawBody.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+          if (/cloudflare|attention required|sorry, you have been blocked|error 1010|error 1020/i.test(plain)) {
+            detail = ": resposta HTML de proteção/Cloudflare (não chegou ao endpoint JSON)";
+            const ray = plain.match(/CF-Ray:\s*([a-z0-9-]+)/i);
+            if (ray) detail += " · CF-Ray " + ray[1];
+          } else if (plain) {
+            detail = ": " + plain.slice(0, 160);
           }
         }
         flyItalyCoverageError = "Consulta de cobertura HTTP " + coverageResponse.status + detail;
