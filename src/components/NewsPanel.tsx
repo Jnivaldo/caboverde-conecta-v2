@@ -96,10 +96,10 @@ export default function NewsPanel() {
             <span style={{ color: "#91A6BE", fontSize: ".8rem" }}>{dateLabel(selected.publishedAt)} · {selected.source}</span>
             <div style={{ height: 1, background: "rgba(120,158,190,.22)" }} />
             <div style={{ color: "#D6E2EF", fontSize: "1rem", lineHeight: 1.8, whiteSpace: "pre-line" }}>
-              {selected.description || "A publicação não disponibilizou um resumo no feed. Pode consultar a reportagem completa diretamente no órgão de comunicação."}
+              {selected.description || "A fonte não disponibilizou um resumo desta reportagem no feed. Para não apresentar texto incompleto ou inventado, mostramos aqui o título, a origem e a data. Pode abrir a publicação original se quiser ler o conteúdo integral."}
             </div>
             <div style={{ borderRadius: 12, padding: ".9rem 1rem", background: "rgba(101,229,189,.07)", border: "1px solid rgba(101,229,189,.18)", color: "#A9BBD0", fontSize: ".8rem", lineHeight: 1.55 }}>
-              Este é o resumo disponibilizado no feed de notícias. Para aprofundar e ler o conteúdo integral, visite a publicação original.
+              {selected.description ? "Este excerto foi disponibilizado no feed de notícias. O conteúdo integral pertence à publicação original." : "Não foi fornecido um resumo editorial para esta notícia."}
             </div>
             <div style={{ display: "flex", gap: ".7rem", flexWrap: "wrap", alignItems: "center" }}>
               <a href={selected.url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: ".5rem", borderRadius: 12, padding: ".85rem 1.1rem", background: "#48D9AC", color: "#062319", fontWeight: 900, textDecoration: "none" }}>Ler reportagem completa ↗</a>
