@@ -72,6 +72,30 @@ export default function FlightTrafficPanel() {
         <strong style={{ color: "#F8FAFC", fontSize: "2rem", lineHeight: 1 }}>{loading ? "…" : data?.error ? "—" : data?.count ?? 0}</strong>
         <span style={{ color: "#A9BBD0", fontSize: ".86rem" }}>aeronaves com posição recebida num raio de 250 milhas náuticas</span>
       </div>
+      {!loading && !data?.error && (
+        <div style={{ display: "grid", gap: ".5rem" }}>
+          <div style={{ color: "#A9BBD0", fontSize: ".76rem", fontWeight: 800, letterSpacing: ".06em" }}>RADAR REGIONAL · POSIÇÕES RECEBIDAS</div>
+          <div style={{ border: "1px solid rgba(120,158,190,.24)", borderRadius: 14, overflow: "hidden", background: "radial-gradient(ellipse at center,#15354A 0%,#0B1B2B 72%)" }}>
+            <svg viewBox="0 0 720 390" role="img" aria-label="Representação regional das posições ADS-B recebidas perto de Cabo Verde" style={{ display: "block", width: "100%", height: "auto", minHeight: 220 }}>
+              {Array.from({ length: 7 }, (_, i) => <line key={"v"+i} x1={60+i*100} y1="24" x2={60+i*100} y2="350" stroke="rgba(148,190,210,.13)" strokeDasharray="4 7" />)}
+              {Array.from({ length: 5 }, (_, i) => <line key={"h"+i} x1="40" y1={45+i*75} x2="680" y2={45+i*75} stroke="rgba(148,190,210,.13)" strokeDasharray="4 7" />)}
+              <text x="60" y="18" fill="#8FA5BD" fontSize="10">27°W</text><text x="350" y="18" fill="#8FA5BD" fontSize="10">23°W</text><text x="635" y="18" fill="#8FA5BD" fontSize="10">19°W</text>
+              {ISLANDS.map((item) => {
+                const x = 60 + ((item.lng + 27) / 8) * 600;
+                const y = 45 + ((18 - item.lat) / 5) * 300;
+                return <g key={item.name}><circle cx={x} cy={y} r="4" fill="#E7C77A" stroke="#FFF0BD" strokeWidth="1" /><text x={x+7} y={y-7} fill="#D7E5F2" fontSize="10">{item.name}</text></g>;
+              })}
+              {aircraft.filter(plane => plane.longitude >= -27 && plane.longitude <= -19 && plane.latitude >= 13 && plane.latitude <= 18).map((plane, index) => {
+                const x = 60 + ((plane.longitude + 27) / 8) * 600;
+                const y = 45 + ((18 - plane.latitude) / 5) * 300;
+                return <g key={plane.hex || index}><circle cx={x} cy={y} r="8" fill="#36D6A5" fillOpacity=".2" /><circle cx={x} cy={y} r="4" fill="#55F0B8" stroke="#E3FFF4" strokeWidth="1.2"><title>{plane.callsign || plane.registration || plane.hex || "Aeronave"} · {plane.latitude.toFixed(3)}, {plane.longitude.toFixed(3)}</title></circle></g>;
+              })}
+              <text x="48" y="376" fill="#8FA5BD" fontSize="10">Representação geográfica simplificada · não substitui carta aeronáutica</text>
+            </svg>
+          </div>
+          <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", color: "#9EB0C5", fontSize: ".72rem" }}><span><span style={{ color: "#55F0B8" }}>●</span> Sinal de aeronave</span><span><span style={{ color: "#E7C77A" }}>●</span> Ilha</span></div>
+        </div>
+      )}
       {data?.error && <p role="status" style={{ margin: 0, padding: ".8rem", borderRadius: 10, background: "rgba(245,158,11,.08)", color: "#F4CD83", fontSize: ".84rem" }}>{data.error}</p>}
       {!loading && !data?.error && aircraft.length === 0 && <p style={{ margin: 0, padding: "1rem", border: "1px solid rgba(148,163,184,.16)", borderRadius: 12, color: "#C4D2E1", fontSize: ".86rem" }}>Neste momento, a fonte não devolveu aeronaves com posição válida nesta área. Isto não significa que não existam voos: a cobertura de recetores sobre o Atlântico pode ser limitada.</p>}
       {aircraft.length > 0 && (
