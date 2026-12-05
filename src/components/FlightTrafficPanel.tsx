@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 
-type Aircraft = {
+const RADAR_ISLANDS = [\n  { name: "Santo Antão", lat: 17.08, lng: -25.17 }, { name: "São Vicente", lat: 16.86, lng: -24.98 },\n  { name: "São Nicolau", lat: 16.62, lng: -24.30 }, { name: "Sal", lat: 16.73, lng: -22.93 },\n  { name: "Boa Vista", lat: 16.14, lng: -22.82 }, { name: "Maio", lat: 15.20, lng: -23.17 },\n  { name: "Santiago", lat: 15.08, lng: -23.62 }, { name: "Fogo", lat: 14.95, lng: -24.35 },\n  { name: "Brava", lat: 14.87, lng: -24.70 },\n];\n\ntype Aircraft = {
   hex: string;
   callsign: string;
   registration: string;
@@ -80,7 +80,7 @@ export default function FlightTrafficPanel() {
               {Array.from({ length: 7 }, (_, i) => <line key={"v"+i} x1={60+i*100} y1="24" x2={60+i*100} y2="350" stroke="rgba(148,190,210,.13)" strokeDasharray="4 7" />)}
               {Array.from({ length: 5 }, (_, i) => <line key={"h"+i} x1="40" y1={45+i*75} x2="680" y2={45+i*75} stroke="rgba(148,190,210,.13)" strokeDasharray="4 7" />)}
               <text x="60" y="18" fill="#8FA5BD" fontSize="10">27°W</text><text x="350" y="18" fill="#8FA5BD" fontSize="10">23°W</text><text x="635" y="18" fill="#8FA5BD" fontSize="10">19°W</text>
-              {ISLANDS.map((item) => {
+              {RADAR_ISLANDS.map((item) => {
                 const x = 60 + ((item.lng + 27) / 8) * 600;
                 const y = 45 + ((18 - item.lat) / 5) * 300;
                 return <g key={item.name}><circle cx={x} cy={y} r="4" fill="#E7C77A" stroke="#FFF0BD" strokeWidth="1" /><text x={x+7} y={y-7} fill="#D7E5F2" fontSize="10">{item.name}</text></g>;
