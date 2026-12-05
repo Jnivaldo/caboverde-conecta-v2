@@ -9,7 +9,7 @@ const ISLANDS = [
   { name: "Boa Vista", town: "Sal Rei", lat: 16.14, lon: -22.82 },
   { name: "Maio", town: "Porto Inglês", lat: 15.20, lon: -23.17 },
   { name: "Santiago", town: "Praia", lat: 15.08, lon: -23.62 },
-  { name: "Fogo", town: "São Filipe", lat: 14.95, lon: -24.35 },
+  { name: "Fogo", town: "São Filipe", lat: 14.90, lon: -24.50 },
   { name: "Brava", town: "Nova Sintra", lat: 14.87, lon: -24.70 },
 ] as const;
 
