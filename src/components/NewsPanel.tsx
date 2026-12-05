@@ -50,7 +50,7 @@ export default function NewsPanel() {
         <div>
           <div style={{ color: "#48D9AC", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".12em" }}>ATUALIDADE · CABO VERDE</div>
           <h2 style={{ margin: ".25rem 0", fontSize: "1.45rem" }}>Últimas notícias</h2>
-          <p style={{ margin: 0, color: "#A9BBD0", lineHeight: 1.5, fontSize: ".86rem" }}>Selecione uma notícia para ver o resumo aqui mesmo, sem sair do Cabo Verde Conecta.</p>
+          <p style={{ margin: 0, color: "#A9BBD0", lineHeight: 1.5, fontSize: ".86rem" }}>Leia o primeiro parágrafo e, para saber mais, continue no site oficial da publicação.</p>
         </div>
         <span className="status-pill" style={{ borderColor: "rgba(67,214,172,.35)", color: "#8DE7CB", background: "rgba(67,214,172,.08)" }}>● {loading ? "A atualizar" : error ? "Feed indisponível" : items.length + " manchetes"}</span>
       </div>
@@ -62,7 +62,7 @@ export default function NewsPanel() {
             </span>
             <strong style={{ color: "#F1F6FC", lineHeight: 1.45, fontSize: ".96rem" }}>{item.title}</strong>
             {item.description && <span style={{ color: "#A9BBD0", lineHeight: 1.5, fontSize: ".82rem", display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{item.description}</span>}
-            <span style={{ marginTop: "auto", color: "#65E5BD", fontWeight: 850, fontSize: ".8rem" }}>Ver notícia no Cabo Verde Conecta →</span>
+            <span style={{ marginTop: "auto", color: "#65E5BD", fontWeight: 850, fontSize: ".8rem" }}>Ler mais no site oficial →</span>
           </button>)}
         </div>
       ) : (
@@ -80,10 +80,10 @@ export default function NewsPanel() {
         </div>
       )}
       <div style={{ display: "flex", justifyContent: "space-between", gap: ".7rem", flexWrap: "wrap", color: "#8297AE", fontSize: ".72rem" }}>
-        <span>Feed agregado via Google News RSS · Última recolha {dateLabel(updatedAt || data?.fetchedAt || "")}</span>
+        <span>Manchetes e excertos das publicações · Última recolha {dateLabel(updatedAt || data?.fetchedAt || "")}</span>
         <a href="https://news.google.com/" target="_blank" rel="noopener noreferrer" style={{ color: "#65E5BD", textDecoration: "none" }}>Sobre o feed ↗</a>
       </div>
-      <p style={{ margin: 0, color: "#8297AE", fontSize: ".7rem", lineHeight: 1.45 }}>Os resumos são excertos do feed RSS, com atribuição à publicação. Para ler a reportagem integral, use a ligação para a fonte original.</p>
+      <p style={{ margin: 0, color: "#8297AE", fontSize: ".7rem", lineHeight: 1.45 }}>Mostramos apenas um parágrafo inicial, quando disponível. A notícia completa é lida no site oficial da publicação.</p>
 
       {selected && (
         <div role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setSelected(null); }} style={{ position: "fixed", inset: 0, zIndex: 10000, background: "rgba(2,9,18,.82)", backdropFilter: "blur(7px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "1rem" }}>
@@ -96,13 +96,13 @@ export default function NewsPanel() {
             <span style={{ color: "#91A6BE", fontSize: ".8rem" }}>{dateLabel(selected.publishedAt)} · {selected.source}</span>
             <div style={{ height: 1, background: "rgba(120,158,190,.22)" }} />
             <div style={{ color: "#D6E2EF", fontSize: "1rem", lineHeight: 1.8, whiteSpace: "pre-line" }}>
-              {selected.description || "A fonte não disponibilizou um resumo desta reportagem no feed. Para não apresentar texto incompleto ou inventado, mostramos aqui o título, a origem e a data. Pode abrir a publicação original se quiser ler o conteúdo integral."}
+              {selected.description || "A publicação não disponibilizou um parágrafo inicial para esta notícia. Pode abrir o site oficial para consultar a reportagem completa."}
             </div>
             <div style={{ borderRadius: 12, padding: ".9rem 1rem", background: "rgba(101,229,189,.07)", border: "1px solid rgba(101,229,189,.18)", color: "#A9BBD0", fontSize: ".8rem", lineHeight: 1.55 }}>
-              {selected.description ? "Este excerto foi disponibilizado no feed de notícias. O conteúdo integral pertence à publicação original." : "Não foi fornecido um resumo editorial para esta notícia."}
+              {selected.description ? "Este é apenas o parágrafo inicial. Para continuar a leitura, visite o site oficial da publicação." : "Não foi possível obter o parágrafo inicial. A reportagem completa está no site oficial."}
             </div>
             <div style={{ display: "flex", gap: ".7rem", flexWrap: "wrap", alignItems: "center" }}>
-              <a href={selected.url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: ".5rem", borderRadius: 12, padding: ".85rem 1.1rem", background: "#48D9AC", color: "#062319", fontWeight: 900, textDecoration: "none" }}>Ler reportagem completa ↗</a>
+              <a href={selected.url} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: ".5rem", borderRadius: 12, padding: ".85rem 1.1rem", background: "#48D9AC", color: "#062319", fontWeight: 900, textDecoration: "none" }}>Ler notícia completa no site oficial ↗</a>
               <button type="button" onClick={() => setSelected(null)} style={{ borderRadius: 12, padding: ".85rem 1.1rem", border: "1px solid rgba(169,187,208,.3)", background: "rgba(255,255,255,.04)", color: "#D6E2EF", fontWeight: 750, cursor: "pointer" }}>Voltar às notícias</button>
             </div>
           </section>
