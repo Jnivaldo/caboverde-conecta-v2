@@ -72,6 +72,7 @@ export default function FlightTrafficPanel({ centerLat, centerLng, zoom }: Props
     }).filter(item => item.left >= 1 && item.left <= 99 && item.top >= 1 && item.top <= 99);
   }, [aircraft, centerLat, centerLng, zoom, size]);
 
+  const sourceLabel = data?.source || "Fontes ADS-B";
   return (
     <div aria-label="Tráfego aéreo sobre o mapa de Cabo Verde" style={{ position: "absolute", inset: 0, zIndex: 3, pointerEvents: "none" }}>
       <div style={{ position: "absolute", left: 12, top: 12, display: "flex", alignItems: "center", gap: ".55rem", flexWrap: "wrap", maxWidth: "calc(100% - 80px)", padding: ".55rem .75rem", borderRadius: 12, background: "rgba(5,17,31,.9)", border: "1px solid rgba(87,220,180,.4)", color: "#F8FAFC", boxShadow: "0 3px 14px rgba(0,0,0,.28)" }}>
@@ -80,18 +81,18 @@ export default function FlightTrafficPanel({ centerLat, centerLng, zoom }: Props
         <span style={{ color: "#D4E1EE", fontSize: ".75rem" }}>{loading ? "A ligar…" : data?.error ? "Fonte indisponível" : markers.length + " aeronaves no enquadramento"}</span>
       </div>
       {markers.map(({ plane, left, top }) => (
-        <div key={plane.hex} title={[plane.callsign || plane.registration || plane.hex, plane.description || plane.aircraftType, plane.altitudeFeet !== null ? plane.altitudeFeet.toLocaleString("pt-PT") + " ft" : ""].filter(Boolean).join(" · ")} style={{ position: "absolute", left: left + "%", top: top + "%", transform: "translate(-50%,-50%)", display: "flex", alignItems: "center", gap: 5, pointerEvents: "auto", filter: "drop-shadow(0 2px 4px rgba(0,0,0,.85))" }}>
+        <div key={plane.hex || plane.callsign + "-" + plane.latitude + "-" + plane.longitude} title={[plane.callsign || plane.registration || plane.hex, plane.description || plane.aircraftType, plane.altitudeFeet !== null ? plane.altitudeFeet.toLocaleString("pt-PT") + " ft" : ""].filter(Boolean).join(" · ")} style={{ position: "absolute", left: left + "%", top: top + "%", transform: "translate(-50%,-50%)", display: "flex", alignItems: "center", gap: 5, pointerEvents: "auto", filter: "drop-shadow(0 2px 4px rgba(0,0,0,.85))" }}>
           <span style={{ display: "grid", placeItems: "center", width: 30, height: 30, borderRadius: 999, color: "#06251D", background: "#66F0BE", border: "2px solid white", fontSize: "1.05rem", transform: "rotate(" + (plane.trackDegrees ?? 0) + "deg)" }}>✈</span>
           <span style={{ color: "white", background: "rgba(5,17,31,.92)", border: "1px solid rgba(102,240,190,.65)", borderRadius: 6, padding: "3px 6px", fontSize: ".68rem", fontWeight: 850, whiteSpace: "nowrap" }}>{plane.callsign || plane.registration || plane.hex}</span>
         </div>
       ))}
       {!loading && !data?.error && markers.length === 0 && (
         <div style={{ position: "absolute", left: 12, bottom: 12, maxWidth: 390, padding: ".55rem .7rem", borderRadius: 10, background: "rgba(5,17,31,.9)", border: "1px solid rgba(255,255,255,.18)", color: "#E3EDF7", fontSize: ".72rem", lineHeight: 1.4 }}>
-          Sem posições ADS-B disponíveis neste enquadramento. Isto não confirma ausência de voos; a cobertura no Atlântico é variável.
+          Sem posições atuais disponíveis neste enquadramento. Isto não confirma ausência de voos; a cobertura ADS-B no Atlântico é variável.
         </div>
       )}
       <div style={{ position: "absolute", right: 12, bottom: 12, padding: ".4rem .6rem", borderRadius: 8, background: "rgba(5,17,31,.88)", color: "#DCE7F5", fontSize: ".67rem" }}>
-        ADS-B.lol · atualização {timeLabel(updatedAt)} · consulta a cada 10 minutos
+        {sourceLabel} · atualização {timeLabel(updatedAt)} · consulta a cada 10 minutos
       </div>
     </div>
   );
