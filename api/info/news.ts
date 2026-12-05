@@ -19,13 +19,15 @@ function decodeXml(value: string) {
     .trim();
 }
 function cleanText(value: string) {
-  const decoded = decodeXml(value);
+  let decoded = value;
+  // RSS descriptions can contain HTML entities encoded more than once.
+  for (let pass = 0; pass < 3; pass++) decoded = decodeXml(decoded);
   return decoded
-    .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style[\s\S]*?<\/style>/gi, " ");
+    .replace(/<script[\\s\\S]*?<\\/script>/gi, " ")
+    .replace(/<style[\\s\\S]*?<\\/style>/gi, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;|&#160;/gi, " ")
-    .replace(/\s+/g, " ")
+    .replace(/\\s+/g, " ")
     .trim();
 }
 function tag(block: string, name: string) {
