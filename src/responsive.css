@@ -1222,3 +1222,93 @@ header .mobile-nav-shell nav.mobile-nav-marquee button.main-nav-button:focus-vis
     flex-wrap: wrap !important;
   }
 }
+
+
+/* Premium lodging launch announcement */
+.lodging-launch-wrap {
+  width: min(100%, 1040px);
+  margin: 0 auto 1.8rem;
+  padding: 2px;
+  border-radius: 22px;
+  background: linear-gradient(115deg, #FFD43B, #F97316, #38D6A0, #60A5FA, #A78BFA, #FFD43B);
+  background-size: 300% 300%;
+  animation: lodging-launch-border-flow 8s linear infinite;
+  box-shadow: 0 12px 34px rgba(0,0,0,.22), 0 0 20px rgba(250,204,21,.10);
+}
+.lodging-launch-card {
+  overflow: hidden;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 100% 0%, rgba(56,214,160,.12), transparent 44%), linear-gradient(135deg, #10233E, #0B1425 72%);
+  color: #F8FAFC;
+}
+.lodging-launch-content {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.15rem;
+  padding: clamp(1.1rem, 3vw, 1.65rem);
+}
+.lodging-launch-notice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: .65rem .9rem;
+  border: 1px solid rgba(255,212,59,.8);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #FFE36B, #FACC15);
+  color: #172033;
+  font-size: .82rem;
+  line-height: 1;
+  font-weight: 950;
+  letter-spacing: .11em;
+  white-space: nowrap;
+  box-shadow: 0 4px 18px rgba(250,204,21,.22);
+}
+.lodging-launch-copy { min-width: 0; }
+.lodging-launch-kicker {
+  display: block;
+  margin-bottom: .35rem;
+  color: #79E6BD;
+  font-size: .72rem;
+  font-weight: 850;
+  letter-spacing: .14em;
+}
+.lodging-launch-copy h2 {
+  margin: 0 0 .45rem;
+  color: #FFFFFF;
+  font-size: clamp(1.15rem, 2.8vw, 1.7rem);
+  line-height: 1.2;
+  font-weight: 850;
+  letter-spacing: -.025em;
+}
+.lodging-launch-copy p {
+  margin: 0;
+  max-width: 790px;
+  color: #DCE7F5;
+  font-size: clamp(.9rem, 1.7vw, 1rem);
+  line-height: 1.6;
+}
+.lodging-launch-copy p strong { color: #FFE36B; font-weight: 850; }
+.lodging-launch-footnote {
+  display: block;
+  margin-top: .55rem;
+  color: #AFC3D9;
+  font-size: .8rem;
+  line-height: 1.45;
+}
+@keyframes lodging-launch-border-flow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+@media (max-width: 700px) {
+  .lodging-launch-wrap { margin-bottom: 1.35rem; border-radius: 17px; }
+  .lodging-launch-card { border-radius: 15px; }
+  .lodging-launch-content { grid-template-columns: 1fr; justify-items: start; gap: .8rem; padding: 1rem; }
+  .lodging-launch-notice { min-height: 36px; padding: .55rem .75rem; font-size: .76rem; }
+  .lodging-launch-kicker { font-size: .66rem; }
+  .lodging-launch-footnote { font-size: .76rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lodging-launch-wrap { animation: none; }
+}
