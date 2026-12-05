@@ -498,6 +498,12 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
   }
 
   function applyPage(page: Page | null) {
+    if (user?.id) {
+      try {
+        if (page) window.sessionStorage.setItem("professional-page:" + user.id, JSON.stringify(page));
+        else window.sessionStorage.removeItem("professional-page:" + user.id);
+      } catch { /* Storage is optional; the live database remains the source of truth. */ }
+    }
     setOwnPage(page);
     setFeaturedListingId(page?.featured_listing_id || "");
     if (!page) return;
@@ -530,8 +536,20 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
   useEffect(() => {
     let active = true;
     async function load() {
-      setLoading(true);
+      if (user && !publicMode) {
+        try {
+          const cached = window.sessionStorage.getItem("professional-page:" + user.id);
+          if (cached) {
+            const cachedPage = JSON.parse(cached) as Page;
+            if (cachedPage?.owner_id === user.id) {
+              applyPage(cachedPage);
+              setLoading(false);
+            }
+          }
+        } catch { /* Ignore expired or invalid local cache and fetch fresh data. */ }
+      }
       if (publicMode && initialSlug) {
+        setLoading(true);
         const { data, error } = await supabase.from("professional_pages").select("*").eq("slug", initialSlug).eq("status", "active").maybeSingle();
         if (!active) return;
         if (error) setMessage(tr("Não foi possível carregar esta página profissional."));
@@ -734,8 +752,8 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
           {publicPage.gallery_urls.length > 1 && <>
             <button type="button" aria-label={tr("Fotografia anterior")} onClick={() => setActivePhotoIndex((activePhotoIndex - 1 + publicPage.gallery_urls.length) % publicPage.gallery_urls.length)} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", border: "1px solid rgba(255,255,255,.55)", borderRadius: 999, width: 42, height: 42, background: "rgba(15,23,42,.72)", color: "white", fontSize: 24, cursor: "pointer" }}>‹</button>
             <button type="button" aria-label={tr("Fotografia seguinte")} onClick={() => setActivePhotoIndex((activePhotoIndex + 1) % publicPage.gallery_urls.length)} style={{ position: "absolute", right: 14, top: "50%", transform: "translateY(-50%)", border: "1px solid rgba(255,255,255,.55)", borderRadius: 999, width: 42, height: 42, background: "rgba(15,23,42,.72)", color: "white", fontSize: 24, cursor: "pointer" }}>›</button>
-            <div style={{ position: "absolute", left: "50%", bottom: 14, transform: "translateX(-50%)", display: "flex", gap: 7, padding: "7px 10px", borderRadius: 99, background: "rgba(15,23,42,.68)" }}>
-              {publicPage.gallery_urls.map((_, index) => <button key={index} type="button" aria-label={tr("Mostrar fotografia ") + (index + 1)} onClick={() => setActivePhotoIndex(index)} style={{ width: index === activePhotoIndex ? 20 : 7, height: 7, border: 0, borderRadius: 99, padding: 0, background: index === activePhotoIndex ? "#FFFFFF" : "rgba(255,255,255,.55)", cursor: "pointer", transition: "all .2s ease" }} />)}
+            <div className="professional-gallery-indicator" aria-label={tr("Galeria de fotografias")}>
+              {publicPage.gallery_urls.map((_, index) => <button className="professional-gallery-dot" key={index} type="button" aria-label={tr("Mostrar fotografia ") + (index + 1)} aria-current={index === activePhotoIndex ? "true" : undefined} onClick={() => setActivePhotoIndex(index)} style={{ width: index === activePhotoIndex ? 12 : 6, height: 5, border: 0, borderRadius: 99, padding: 0, background: index === activePhotoIndex ? "#FFFFFF" : "rgba(255,255,255,.55)", cursor: "pointer", transition: "all .2s ease" }} />)}
             </div>
           </>}
           <span style={{ position: "absolute", right: 14, top: 14, padding: "6px 10px", borderRadius: 99, background: "rgba(15,23,42,.72)", color: "white", fontSize: ".78rem", fontWeight: 700 }}>{activePhotoIndex + 1} / {publicPage.gallery_urls.length}</span>
