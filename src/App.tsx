@@ -2423,17 +2423,17 @@ export default function App() {
   const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
   if (currentPath === "/" || currentPath === "/info") return <CaboVerdeBusinessPage language={language} />;
 
-  if (window.location.pathname === "/encomendas-rotas") return <React.Suspense fallback={<div style={{padding:40}}>{t("A carregar…")}</div>}>{authLoading ? <div role="status" style={{padding:40,color:"#B5C3D8"}}>{t("A verificar a sua sessão…")}</div> : <ConectaEncomendasRotas language={language} user={authUser} isAdmin={canAdmin} onAuthClick={() => { window.history.pushState({}, "", "/mercado"); setTab("account"); }} />}</React.Suspense>;
+  if (window.location.pathname === "/encomendas-rotas") return <React.Suspense fallback={<div style={{padding:40}}>{t("A carregar…")}</div>}>{authLoading ? <div role="status" style={{padding:40,color:"#B5C3D8"}}>{t("A verificar a sua sessão…")}</div> : <ConectaEncomendasRotas language={language} user={authUser} isAdmin={canAdmin} onAuthClick={() => { window.history.pushState({}, "", "/mercado?returnTo=%2Fprofissional"); setTab("account"); }} />}</React.Suspense>;
 
   if (window.location.pathname.replace(/\/+$/, "") === "/profissional") {
-    return <React.Suspense fallback={<div style={{ padding: 40, color: "#B5C3D8" }}>{t("A carregar…")}</div>}><ProfessionalPagesPanel language={language} user={authUser} isAdmin={canAdmin} onAuthClick={() => { window.history.pushState({}, "", "/mercado"); setTab("account"); }} /></React.Suspense>;
+    return <React.Suspense fallback={<div style={{ padding: 40, color: "#B5C3D8" }}>{t("A carregar…")}</div>}><ProfessionalPagesPanel language={language} user={authUser} isAdmin={canAdmin} onAuthClick={() => { window.history.pushState({}, "", "/mercado?returnTo=%2Fprofissional"); setTab("account"); }} /></React.Suspense>;
   }
 
   const professionalRouteMatch = window.location.pathname.match(/^\/profissional\/([^/]+)\/?$/);
   if (professionalRouteMatch) {
     let slug = professionalRouteMatch[1];
     try { slug = decodeURIComponent(slug); } catch { /* keep the path segment as-is */ }
-    return <React.Suspense fallback={<div style={{ padding: 40, color: "#B5C3D8" }}>{t("A carregar…")}</div>}><ProfessionalPagesPanel language={language} user={authUser} isAdmin={canAdmin} initialSlug={slug} onAuthClick={() => { window.history.pushState({}, "", "/mercado"); setTab("account"); }} /></React.Suspense>;
+    return <React.Suspense fallback={<div style={{ padding: 40, color: "#B5C3D8" }}>{t("A carregar…")}</div>}><ProfessionalPagesPanel language={language} user={authUser} isAdmin={canAdmin} initialSlug={slug} onAuthClick={() => { window.history.pushState({}, "", "/mercado?returnTo=%2Fprofissional"); setTab("account"); }} /></React.Suspense>;
   }
 
   const previewCategory = useCustomCategory ? customCategory.trim() : pubCategory;
