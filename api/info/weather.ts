@@ -2,15 +2,15 @@ type ApiRequest = { method?: string; headers?: Record<string, string | string[] 
 type ApiResponse = { status: (code: number) => ApiResponse; setHeader: (name: string, value: string) => void; json: (body: unknown) => void };
 
 const ISLANDS = [
-  { name: "Santo Antão", town: "Porto Novo", lat: 17.08, lon: -25.17 },
-  { name: "São Vicente", town: "Mindelo", lat: 16.86, lon: -24.98 },
-  { name: "São Nicolau", town: "Ribeira Brava", lat: 16.62, lon: -24.30 },
-  { name: "Sal", town: "Espargos", lat: 16.73, lon: -22.93 },
-  { name: "Boa Vista", town: "Sal Rei", lat: 16.14, lon: -22.82 },
-  { name: "Maio", town: "Porto Inglês", lat: 15.20, lon: -23.17 },
-  { name: "Santiago", town: "Praia", lat: 15.08, lon: -23.62 },
-  { name: "Fogo", town: "São Filipe", lat: 14.90, lon: -24.50 },
-  { name: "Brava", town: "Nova Sintra", lat: 14.87, lon: -24.70 },
+  { name: "Santo Antão", town: "Porto Novo", lat: 17.0205, lon: -25.0656, altitude: 9 },
+  { name: "São Vicente", town: "Mindelo", lat: 16.8873, lon: -24.9864, altitude: 44 },
+  { name: "São Nicolau", town: "Ribeira Brava", lat: 16.6158, lon: -24.2983, altitude: 108 },
+  { name: "Sal", town: "Espargos", lat: 16.7578, lon: -22.9432, altitude: 53 },
+  { name: "Boa Vista", town: "Sal Rei", lat: 16.1780, lon: -22.9240, altitude: 5 },
+  { name: "Maio", town: "Porto Inglês", lat: 15.1419, lon: -23.2192, altitude: 10 },
+  { name: "Santiago", town: "Praia", lat: 14.9107, lon: -23.4988, altitude: 10 },
+  { name: "Fogo", town: "São Filipe", lat: 14.8954, lon: -24.4991, altitude: 70 },
+  { name: "Brava", town: "Nova Sintra", lat: 14.8710, lon: -24.6950, altitude: 496 },
 ] as const;
 
 type ForecastPoint = {
@@ -28,7 +28,7 @@ function dayKey(value: string) {
 }
 
 async function loadIsland(island: typeof ISLANDS[number]) {
-  const url = "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=" + island.lat.toFixed(2) + "&lon=" + island.lon.toFixed(2);
+  const url = "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=" + island.lat.toFixed(4) + "&lon=" + island.lon.toFixed(4) + "&altitude=" + island.altitude;
   const response = await fetch(url, {
     headers: {
       Accept: "application/json",
