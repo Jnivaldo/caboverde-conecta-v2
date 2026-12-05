@@ -24,7 +24,6 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   }
 
   try {
-    // Public ADS-B.lol point/radius endpoint; no API key required.
     const upstream = await fetch("https://api.adsb.lol/v2/point/15.1/-23.6/250", {
       headers: { Accept: "application/json" },
       signal: AbortSignal.timeout(10000),
@@ -40,7 +39,6 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     }
 
     const payload = await upstream.json() as UpstreamPayload;
-    // The current API schema uses "ac"; accept "aircraft" for compatibility.
     const sourceAircraft = Array.isArray(payload.ac)
       ? payload.ac
       : Array.isArray(payload.aircraft)
@@ -64,13 +62,18 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       }))
       .sort((a, b) => (a.secondsSincePosition ?? 9999) - (b.secondsSincePosition ?? 9999));
 
+    const sourceTime = typeof payload.now === "number"
+      ? new Date(payload.now > 1_000_000_000_000 ? payload.now : payload.now * 1000).toISOString()
+      : null;
+
     return res.status(200).json({
       aircraft,
       count: aircraft.length,
+      sourceAircraftCount: sourceAircraft.length,
       source: "ADS-B.lol",
       sourceLicense: "ODbL 1.0",
       fetchedAt: new Date().toISOString(),
-      sourceTimestamp: typeof payload.now === "number" ? new Date(payload.now * 1000).toISOString() : null,
+      sourceTimestamp: sourceTime,
       coverageNote: "A cobertura ADS-B sobre o Atlântico é variável. A presença ou ausência de uma aeronave nesta lista não confirma o estado comercial de um voo.",
     });
   } catch {
