@@ -2422,7 +2422,7 @@ export default function App() {
   }
 
   const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
-  if (currentPath === "/" || currentPath === "/info") return <CaboVerdeBusinessPage language={language} />;
+  if (currentPath === "/empresas") return <CaboVerdeBusinessPage language={language} />;
 
   if (window.location.pathname === "/encomendas-rotas") return <React.Suspense fallback={<div style={{padding:40}}>{t("A carregar…")}</div>}>{authLoading ? <div role="status" style={{padding:40,color:"#B5C3D8"}}>{t("A verificar a sua sessão…")}</div> : <ConectaEncomendasRotas language={language} user={authUser} isAdmin={canAdmin} onAuthClick={() => { window.history.pushState({}, "", "/mercado?returnTo=%2Fprofissional"); setTab("account"); }} />}</React.Suspense>;
 
