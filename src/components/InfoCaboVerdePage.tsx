@@ -2,6 +2,8 @@ import React, { useMemo, useRef, useState } from "react";
 import FlightTrafficPanel from "./FlightTrafficPanel";
 import ExchangeRatePanel from "./ExchangeRatePanel";
 import EssentialServicesPanel from "./EssentialServicesPanel";
+import WeatherPanel from "./WeatherPanel";
+import NewsPanel from "./NewsPanel";
 
 type Topic = "voos" | "navios" | "tempo" | "farmacias" | "saude" | "seguranca" | "musica" | "noticias" | "cambio";
 
@@ -229,60 +231,9 @@ export default function InfoCaboVerdePage() {
           <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap", color: "#8FA5BD", fontSize: ".76rem" }}><span>Mapa fornecido pelo Google Maps.</span><span>•</span><span>Arraste o mapa com o rato ou o dedo; o mapa e os aviões deslocam-se juntos. Use + e − para ampliar.</span></div>
         </section>
 
-        <section className="info-panel" style={{ padding: "1rem", display: "grid", gap: ".85rem" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: ".8rem", flexWrap: "wrap" }}>
-            <div><div style={{ color: "#48D9AC", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".12em" }}>TEMPO NAS ILHAS</div><h2 style={{ margin: ".25rem 0", fontSize: "1.35rem" }}>Meteorologia de Cabo Verde</h2><p style={{ margin: 0, color: "#A9BBD0", fontSize: ".88rem", lineHeight: 1.5 }}>Escolha uma ilha para consultar a previsão e as temperaturas mínimas e máximas quando os dados oficiais estiverem ligados.</p></div>
-            <span className="status-pill">● Fonte meteorológica por integrar</span>
-          </div>
-          <div className="weather-grid">
-            {ISLANDS.map(item => <button key={item.name} type="button" className="weather-card" aria-pressed={island === item.name} onClick={() => { setIsland(item.name); setZoom(10); setTopic("tempo"); }}>
-              <span style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".5rem" }}><strong>{item.name}</strong><span style={{ fontSize: "1.4rem" }}>☀</span></span>
-              <span style={{ color: "#93A9C1", fontSize: ".76rem" }}>{item.town}</span>
-              <span className="weather-temp"><span>Mín. <strong>—°</strong></span><span>Máx. <strong>—°</strong></span></span>
-              <span style={{ color: "#E9C77F", fontSize: ".7rem", fontWeight: 750 }}>A aguardar dados confirmados</span>
-            </button>)}
-          </div>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: ".6rem" }}>
-            <p style={{ margin: 0, color: "#8297AE", fontSize: ".74rem", lineHeight: 1.45 }}>Os traços indicam que ainda não há dados ligados. Não são previsões. Cada atualização futura mostrará a fonte e a hora de recolha.</p>
-            <a href="https://www.inmg.gov.cv/" target="_blank" rel="noopener noreferrer" style={{ color: "#65E5BD", fontWeight: 800, textDecoration: "none" }}>Consultar INMG ↗</a>
-          </div>
-        </section>
+        <WeatherPanel selectedIsland={island} onSelectIsland={setIsland} />
 
-        <section className="info-panel" style={{ padding: "1rem", display: "grid", gap: ".9rem" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: ".8rem", flexWrap: "wrap" }}>
-            <div>
-              <div style={{ color: "#48D9AC", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".12em" }}>ATUALIDADE</div>
-              <h2 style={{ margin: ".25rem 0", fontSize: "1.45rem" }}>Notícias</h2>
-              <p style={{ margin: 0, color: "#A9BBD0", lineHeight: 1.5, fontSize: ".88rem" }}>Consulte as publicações de Cabo Verde. Pode escolher uma ilha para orientar a consulta nos jornais.</p>
-            </div>
-            <span className="status-pill">● Manchetes automáticas por integrar</span>
-          </div>
-          <div style={{ display: "flex", alignItems: "center", gap: ".7rem", flexWrap: "wrap" }}>
-            <label htmlFor="news-island" style={{ color: "#DCE7F5", fontWeight: 750, fontSize: ".84rem" }}>Consultar por zona</label>
-            <select id="news-island" value={island} onChange={e => setIsland(e.target.value)} style={{ background: "#14243A", color: "#F8FAFC", border: "1px solid #40536C", borderRadius: 10, padding: ".65rem .8rem", minWidth: 190 }}>
-              <option value="Cabo Verde">Todo o país</option>{ISLANDS.map(item => <option key={item.name} value={item.name}>{item.name}</option>)}
-            </select>
-            <span style={{ color: "#8297AE", fontSize: ".76rem" }}>{island === "Cabo Verde" ? "Visão nacional" : "Zona selecionada: " + island}</span>
-          </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,230px),1fr))", gap: ".7rem" }}>
-            <article className="island-info-card">
-              <strong style={{ color: "#F1F6FC", fontSize: "1rem" }}>Expresso das Ilhas</strong>
-              <span style={{ color: "#A9BBD0", fontSize: ".82rem", lineHeight: 1.45 }}>Notícias, atualidade e análise. Consulte a publicação original e procure informação sobre {island === "Cabo Verde" ? "Cabo Verde" : island}.</span>
-              <a href="https://expressodasilhas.cv/" target="_blank" rel="noopener noreferrer" style={{ marginTop: "auto", color: "#65E5BD", textDecoration: "none", fontWeight: 800 }}>Visitar publicação ↗</a>
-            </article>
-            <article className="island-info-card">
-              <strong style={{ color: "#F1F6FC", fontSize: "1rem" }}>A Nação</strong>
-              <span style={{ color: "#A9BBD0", fontSize: ".82rem", lineHeight: 1.45 }}>Jornal cabo-verdiano com cobertura nacional. Consulte as notícias e os artigos completos na fonte.</span>
-              <a href="https://www.anacao.cv/" target="_blank" rel="noopener noreferrer" style={{ marginTop: "auto", color: "#65E5BD", textDecoration: "none", fontWeight: 800 }}>Visitar publicação ↗</a>
-            </article>
-            <article className="island-info-card">
-              <strong style={{ color: "#F1F6FC", fontSize: "1rem" }}>Inforpress</strong>
-              <span style={{ color: "#A9BBD0", fontSize: ".82rem", lineHeight: 1.45 }}>Agência Cabo-verdiana de Notícias. Consulte os despachos e atualizações publicados.</span>
-              <a href="https://inforpress.cv/" target="_blank" rel="noopener noreferrer" style={{ marginTop: "auto", color: "#65E5BD", textDecoration: "none", fontWeight: 800 }}>Visitar publicação ↗</a>
-            </article>
-          </div>
-          <p style={{ margin: 0, color: "#8297AE", fontSize: ".74rem", lineHeight: 1.45 }}>As manchetes e os resumos ainda não são importados automaticamente. Esta área não apresenta notícias inventadas; a integração será feita apenas com feeds, APIs ou autorização dos editores, mantendo o artigo completo no site de origem.</p>
-        </section>
+        <NewsPanel />
 
         <section className="info-panel" style={{ padding: "1rem", display: "grid", gap: ".85rem" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: ".8rem", flexWrap: "wrap" }}>
