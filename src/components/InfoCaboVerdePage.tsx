@@ -107,6 +107,7 @@ export default function InfoCaboVerdePage() {
   const [zoom, setZoom] = useState(7);
   const [mapCenter, setMapCenter] = useState<{ lat: number; lng: number } | null>(null);
   const dragRef = useRef<{ pointerId: number; x: number; y: number; lat: number; lng: number } | null>(null);
+  const mapContentRef = useRef<HTMLDivElement>(null);
   const active = useMemo(() => SOURCES[topic], [topic]);
   // Coordenadas evitam que o Google Maps abra o cartão de uma ficha de lugar no canto do mapa.
   const selectedIsland = ISLANDS.find(item => item.name === island);
@@ -122,15 +123,25 @@ export default function InfoCaboVerdePage() {
   };
   const moveMapDrag = (event: React.PointerEvent<HTMLDivElement>) => {
     const drag = dragRef.current;
-    if (!drag || drag.pointerId !== event.pointerId) return;
-    const world = 256 * Math.pow(2, zoom);
-    const lng = drag.lng - ((event.clientX - drag.x) / world) * 360;
-    const mercator = Math.log(Math.tan(Math.PI / 4 + (drag.lat * Math.PI / 180) / 2)) - ((event.clientY - drag.y) / world) * 2 * Math.PI;
-    const lat = (2 * Math.atan(Math.exp(mercator)) - Math.PI / 2) * 180 / Math.PI;
-    setMapCenter({ lat: Math.max(-85, Math.min(85, lat)), lng: Math.max(-180, Math.min(180, lng)) });
+    if (!drag || drag.pointerId !== event.pointerId || !mapContentRef.current) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    mapContentRef.current.style.transform = "translate3d(" + dx + "px," + dy + "px,0)";
   };
   const endMapDrag = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (dragRef.current?.pointerId === event.pointerId) dragRef.current = null;
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    const world = 256 * Math.pow(2, zoom);
+    const lng = drag.lng - (dx / world) * 360;
+    const mercator = Math.log(Math.tan(Math.PI / 4 + (drag.lat * Math.PI / 180) / 2)) + (dy / world) * 2 * Math.PI;
+    const lat = (2 * Math.atan(Math.exp(mercator)) - Math.PI / 2) * 180 / Math.PI;
+    dragRef.current = null;
+    if (mapContentRef.current) mapContentRef.current.style.transform = "none";
+    if (Math.abs(dx) > 2 || Math.abs(dy) > 2) {
+      setMapCenter({ lat: Math.max(-85, Math.min(85, lat)), lng: Math.max(-180, Math.min(180, lng)) });
+    }
   };
 
   return (
@@ -159,7 +170,7 @@ export default function InfoCaboVerdePage() {
         .info-page .info-link { display:flex; justify-content:space-between; gap:1rem; align-items:center; color:#E8F1FC; text-decoration:none; border:1px solid rgba(148,163,184,.16); border-radius:12px; padding:.85rem 1rem; background:rgba(255,255,255,.025); }
         .info-page .info-link:hover { border-color:#39C99B; background:rgba(56,214,160,.08); }
         .info-page .info-map { width:100%; height:clamp(420px,67vh,820px); border:0; border-radius:16px; background:#13243A; display:block; }
-        .info-page .map-stage { position:relative; width:100%; overflow:hidden; border-radius:16px; }\n        .info-page .map-stage:active { cursor:grabbing !important; }\n        .info-page .map-stage .info-map { pointer-events:none; }
+        .info-page .map-stage { position:relative; width:100%; overflow:hidden; border-radius:16px; }\n        .info-page .map-stage:active { cursor:grabbing !important; }\n        .info-page .map-content { position:absolute; inset:0; will-change:transform; }\n        .info-page .map-stage .info-map { pointer-events:none; }
         .info-page .map-zoom { position:absolute; z-index:2; top:14px; right:14px; display:grid; gap:6px; }
         .info-page .map-zoom button { width:44px; height:44px; border:1px solid rgba(15,23,42,.22); border-radius:10px; background:#fff; color:#0F172A; font-size:1.55rem; line-height:1; font-weight:700; box-shadow:0 2px 10px rgba(0,0,0,.24); cursor:pointer; }
         .info-page .map-zoom button:disabled { opacity:.45; cursor:not-allowed; }
@@ -206,14 +217,16 @@ export default function InfoCaboVerdePage() {
             </div>
           </div>
           <div className="map-stage" id="info-map-stage" onPointerDown={startMapDrag} onPointerMove={moveMapDrag} onPointerUp={endMapDrag} onPointerCancel={endMapDrag} style={{ cursor: "grab", touchAction: "none", userSelect: "none" }}>
-            <iframe className="info-map" title="Mapa de satélite de Cabo Verde" src={mapUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen style={{ pointerEvents: "none" }} />
-            <FlightTrafficPanel centerLat={mapLat} centerLng={mapLng} zoom={zoom} />
+            <div ref={mapContentRef} className="map-content">
+              <iframe className="info-map" title="Mapa de satélite de Cabo Verde" src={mapUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen style={{ pointerEvents: "none" }} />
+              <FlightTrafficPanel centerLat={mapLat} centerLng={mapLng} zoom={zoom} />
+            </div>
             <div className="map-zoom" aria-label="Controlos de ampliação do mapa">
               <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setZoom(current => Math.min(18, current + 1))} disabled={zoom >= 18} aria-label="Aumentar mapa" title="Aumentar mapa">+</button>
               <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setZoom(current => Math.max(4, current - 1))} disabled={zoom <= 4} aria-label="Diminuir mapa" title="Diminuir mapa">−</button>
             </div>
           </div>
-          <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap", color: "#8FA5BD", fontSize: ".76rem" }}><span>Mapa fornecido pelo Google Maps.</span><span>•</span><span>Arraste o mapa com o rato ou o dedo; use + e − para ampliar. Os aviões acompanham as coordenadas do mapa.</span></div>
+          <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap", color: "#8FA5BD", fontSize: ".76rem" }}><span>Mapa fornecido pelo Google Maps.</span><span>•</span><span>Arraste o mapa com o rato ou o dedo; o mapa e os aviões deslocam-se juntos. Use + e − para ampliar.</span></div>
         </section>
 
         <section className="info-panel" style={{ padding: "1rem", display: "grid", gap: ".85rem" }}>
