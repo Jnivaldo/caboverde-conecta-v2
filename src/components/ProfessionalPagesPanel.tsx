@@ -12,6 +12,13 @@ type Page = {
   island: string;
   municipality: string;
   whatsapp: string;
+  tagline?: string;
+  sector?: string;
+  logo_url?: string;
+  phone?: string;
+  business_email?: string;
+  website_url?: string;
+  social_links?: Record<string, string>;
   services: string[];
   gallery_urls: string[];
   status: "active" | "suspended";
@@ -433,7 +440,15 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
   const [island, setIsland] = useState("Santiago");
   const [municipality, setMunicipality] = useState("Praia");
   const [whatsapp, setWhatsapp] = useState("");
-  const [servicesText, setServicesText] = useState("");
+  const [tagline, setTagline] = useState("");
+  const [sector, setSector] = useState("");
+  const [phone, setPhone] = useState("");
+  const [businessEmail, setBusinessEmail] = useState("");
+  const [websiteUrl, setWebsiteUrl] = useState("");
+  const [instagramUrl, setInstagramUrl] = useState("");
+  const [facebookUrl, setFacebookUrl] = useState("");
+  const [linkedinUrl, setLinkedinUrl] = useState("");
+  const [logoFile, setLogoFile] = useState<File | null>(null);
   const [files, setFiles] = useState<File[]>([]);
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -490,6 +505,15 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
     setIsland(page.island || "Santiago");
     setMunicipality(page.municipality || "Praia");
     setWhatsapp(page.whatsapp || "");
+    setTagline(page.tagline || "");
+    setSector(page.sector || "");
+    setPhone(page.phone || "");
+    setBusinessEmail(page.business_email || "");
+    setWebsiteUrl(page.website_url || "");
+    setInstagramUrl(page.social_links?.instagram || "");
+    setFacebookUrl(page.social_links?.facebook || "");
+    setLinkedinUrl(page.social_links?.linkedin || "");
+    setLogoFile(null);
     setServicesText((page.services || []).join(", "));
   }
 
@@ -557,6 +581,9 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
       owner_id: user.id, business_name: cleanName, slug: cleanSlug,
       featured_listing_id: featuredListingId || null,
       description: description.trim(), island, municipality, whatsapp: cleanWhatsApp,
+      tagline: tagline.trim(), sector: sector.trim(), phone: phone.replace(/[^+0-9]/g, ""),
+      business_email: businessEmail.trim(), website_url: websiteUrl.trim(),
+      social_links: { instagram: instagramUrl.trim(), facebook: facebookUrl.trim(), linkedin: linkedinUrl.trim() },
       services: servicesText.split(",").map((item) => item.trim()).filter(Boolean).slice(0, 15),
       status: "active" as const, updated_at: new Date().toISOString(),
     };
@@ -571,6 +598,16 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
       saved = data as Page;
     }
 
+    if (logoFile) {
+      const extension = logoFile.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
+      const logoPath = user.id + "/" + saved.id + "/logo-" + crypto.randomUUID() + "." + extension;
+      const { error: logoError } = await supabase.storage.from("professional-pages").upload(logoPath, logoFile, { cacheControl: "3600", upsert: false, contentType: logoFile.type });
+      if (logoError) { setBusy(false); setMessage("A página foi guardada, mas o logótipo não foi carregado: " + logoError.message); applyPage(saved); return; }
+      const { data: logoPublic } = supabase.storage.from("professional-pages").getPublicUrl(logoPath);
+      const { data: logoSaved, error: logoSaveError } = await supabase.from("professional_pages").update({ logo_url: logoPublic.publicUrl, updated_at: new Date().toISOString() }).eq("id", saved.id).select("*").maybeSingle();
+      if (logoSaveError || !logoSaved) { setBusy(false); setMessage("A página foi guardada, mas não foi possível associar o logótipo: " + (logoSaveError?.message || "erro desconhecido")); applyPage(saved); return; }
+      saved = logoSaved as Page;
+    }
     const uploadedUrls = [...(saved.gallery_urls || [])];
     for (const file of files) {
       const extension = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
@@ -597,6 +634,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
     }
     applyPage(saved);
     setFiles([]);
+    setLogoFile(null);
     setBusy(false);
     setMessage(tr("Página profissional guardada com sucesso."));
     if (isAdmin) await loadAdminPages();
@@ -685,10 +723,21 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
           {publicPage.gallery_urls.length > 1 && <button type="button" aria-label={tr("Fotografia seguinte")} onClick={(event) => { event.stopPropagation(); setActivePhotoIndex((activePhotoIndex + 1) % publicPage.gallery_urls.length); }} style={{ position: "absolute", right: 14, border: 0, borderRadius: 999, width: 46, height: 46, background: "rgba(255,255,255,.14)", color: "white", fontSize: 26, cursor: "pointer" }}>›</button>}
         </div>}
         <div style={{ padding: "clamp(1rem,3vw,2rem)" }}>
-          <span style={{ color: "#38D6A0", fontWeight: 800, fontSize: ".74rem", letterSpacing: ".12em" }}>{tr("PERFIL PROFISSIONAL")}</span>
-          <h1 style={{ fontSize: "clamp(1.8rem,4vw,2.55rem)", lineHeight: 1.12, letterSpacing: "-.035em", margin: ".35rem 0" }}>{publicPage.business_name}</h1>
+          <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap", marginBottom: 12 }}>
+            {publicPage.logo_url && <img src={publicPage.logo_url} alt={"Logótipo " + publicPage.business_name} style={{ width: 76, height: 76, objectFit: "contain", borderRadius: 14, background: "#fff", padding: 7 }} />}
+            <div><span style={{ color: "#38D6A0", fontWeight: 800, fontSize: ".74rem", letterSpacing: ".12em" }}>{tr("PERFIL PROFISSIONAL")}</span>
+            <h1 style={{ fontSize: "clamp(1.8rem,4vw,2.55rem)", lineHeight: 1.12, letterSpacing: "-.035em", margin: ".35rem 0" }}>{publicPage.business_name}</h1>
+            {publicPage.tagline && <p style={{ color: "#D6A64F", margin: 0, fontWeight: 750 }}>{publicPage.tagline}</p>}</div>
+          </div>
+          {publicPage.sector && <span style={{ display: "inline-block", color: "#315D86", background: "#EAF1F7", border: "1px solid #D6E1EA", borderRadius: 99, padding: ".35rem .7rem", fontSize: ".82rem", fontWeight: 750 }}>{publicPage.sector}</span>}
           <p style={{ color: "#34465A", fontSize: "1rem", lineHeight: 1.8, whiteSpace: "pre-wrap", margin: ".9rem 0 1rem" }}>{publicPage.description || tr("Apresentação profissional.")}</p>
           <p style={{ color: "#315D86", marginBottom: 14, fontWeight: 650 }}>📍 {publicPage.municipality}{publicPage.island ? ", " + publicPage.island : ""}</p>
+          {(publicPage.phone || publicPage.business_email || publicPage.website_url || Object.values(publicPage.social_links || {}).some(Boolean)) && <div style={{ display: "flex", gap: 10, flexWrap: "wrap", margin: "1rem 0" }}>
+            {publicPage.phone && <a href={"tel:" + publicPage.phone} style={{ color: "#DCE6EF", border: "1px solid #CBD5E1", borderRadius: 9, padding: ".55rem .75rem", textDecoration: "none" }}>Telefone: {publicPage.phone}</a>}
+            {publicPage.business_email && <a href={"mailto:" + publicPage.business_email} style={{ color: "#DCE6EF", border: "1px solid #CBD5E1", borderRadius: 9, padding: ".55rem .75rem", textDecoration: "none" }}>Email: {publicPage.business_email}</a>}
+            {publicPage.website_url && <a href={/^https?:\/\//i.test(publicPage.website_url) ? publicPage.website_url : "https://" + publicPage.website_url} target="_blank" rel="noreferrer" style={{ color: "#DCE6EF", border: "1px solid #CBD5E1", borderRadius: 9, padding: ".55rem .75rem", textDecoration: "none" }}>Website ↗</a>}
+            {Object.entries(publicPage.social_links || {}).filter(([,url]) => Boolean(url)).map(([network,url]) => <a key={network} href={/^https?:\/\//i.test(url) ? url : "https://" + url} target="_blank" rel="noreferrer" style={{ color: "#DCE6EF", border: "1px solid #CBD5E1", borderRadius: 9, padding: ".55rem .75rem", textDecoration: "none" }}>{network[0].toUpperCase()+network.slice(1)} ↗</a>)}
+          </div>}
           {publicPage.whatsapp && <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 14, flexWrap: "wrap", padding: 14, margin: "1rem 0", border: "1px solid rgba(34,197,94,.28)", borderRadius: 14, background: "rgba(22,163,74,.08)" }}><div><strong style={{ display: "block" }}>{tr("Fale diretamente com a empresa")}</strong><span style={{ color: "#B5C3D8", fontSize: ".86rem" }}>{tr("Peça informações sobre serviços e disponibilidade.")}</span></div><a href={"https://wa.me/" + publicPage.whatsapp + "?text=" + encodeURIComponent("Olá! Encontrei a sua página profissional no CaboVerde Conecta.")} target="_blank" rel="noreferrer" style={{ display: "inline-flex", background: "#16A34A", color: "white", borderRadius: 10, padding: ".8rem 1rem", textDecoration: "none", fontWeight: 800, whiteSpace: "nowrap" }}>{tr("Contactar pelo WhatsApp ↗")}</a></div>}
           {publicPage.services.length > 0 && <div style={{ margin: "1.25rem 0 .25rem" }}><h2 style={{ fontSize: "1.15rem", margin: "0 0 .75rem" }}>{tr("Serviços oferecidos")}</h2><div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>{publicPage.services.map((service) => <span key={service} style={{ border: "1px solid rgba(96,165,250,.3)", borderRadius: 99, padding: ".45rem .75rem", color: "#BFDBFE", fontSize: ".86rem", background: "rgba(37,99,235,.08)" }}>{service}</span>)}</div></div>}
         </div>
@@ -749,10 +798,26 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
       <form onSubmit={saveProfile} style={{ display: "grid", gap: 12, marginTop: 14 }}>
         <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("Nome da empresa ou profissional")}<input required maxLength={120} value={businessName} onChange={e => updateBusinessName(e.target.value)} style={fieldStyle} placeholder={tr("Ex.: Oficina Santiago Auto")} /></label>
         <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("Endereço da página")}<input required maxLength={70} value={slug} onChange={e => { setSlugTouched(true); setSlug(makeSlug(e.target.value)); }} style={fieldStyle} placeholder={tr("oficina-santiago-auto")} /><small style={{ color: "#64748B" }}>www.caboverdeconecta.com/profissional/{makeSlug(slug) || "nome-da-empresa"}</small></label>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 10 }}>
+          <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>Setor de atividade<input maxLength={100} value={sector} onChange={e => setSector(e.target.value)} style={fieldStyle} placeholder="Ex.: Turismo, comércio, tecnologia" /></label>
+          <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>Frase de apresentação<input maxLength={160} value={tagline} onChange={e => setTagline(e.target.value)} style={fieldStyle} placeholder="Uma frase curta sobre a empresa" /></label>
+        </div>
+        <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>Logótipo da empresa · PNG, JPG ou WEBP até 5 MB<input type="file" accept="image/png,image/jpeg,image/webp,image/avif" disabled={busy || ownPage?.status === "suspended"} onChange={e => { const file=e.target.files?.[0] || null; e.target.value=""; if (file && (!["image/png","image/jpeg","image/webp","image/avif"].includes(file.type) || file.size>5*1024*1024)) { setMessage("Use uma imagem PNG, JPG, WEBP ou AVIF até 5 MB."); return; } setLogoFile(file); }} style={{ color: "#34465A" }} /></label>
+        {logoFile && <span style={{ color: "#315D86", fontSize: ".82rem" }}>Novo logótipo selecionado: {logoFile.name}</span>}
         <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("Apresentação")}<textarea maxLength={1800} rows={5} value={description} onChange={e => setDescription(e.target.value)} style={fieldStyle} placeholder={tr("Conte aos visitantes o que faz, a sua experiência e o que distingue o seu trabalho.")} /></label>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 10 }}>
           <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("Ilha")}<select value={island} onChange={e => { setIsland(e.target.value); setMunicipality(islands[e.target.value]?.[0] || ""); }} style={fieldStyle}>{Object.keys(islands).map(name => <option key={name}>{name}</option>)}</select></label>
           <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("Concelho")}<select value={municipality} onChange={e => setMunicipality(e.target.value)} style={fieldStyle}>{(islands[island] || []).map(name => <option key={name}>{name}</option>)}</select></label>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 10 }}>
+          <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>Telefone<input value={phone} onChange={e => setPhone(e.target.value)} style={fieldStyle} placeholder="+238 991 23 45" inputMode="tel" /></label>
+          <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>Email comercial<input type="email" value={businessEmail} onChange={e => setBusinessEmail(e.target.value)} style={fieldStyle} placeholder="contacto@empresa.cv" /></label>
+        </div>
+        <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>Website<input value={websiteUrl} onChange={e => setWebsiteUrl(e.target.value)} style={fieldStyle} placeholder="https://www.empresa.cv" /></label>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 10 }}>
+          <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>Instagram<input value={instagramUrl} onChange={e => setInstagramUrl(e.target.value)} style={fieldStyle} placeholder="https://instagram.com/empresa" /></label>
+          <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>Facebook<input value={facebookUrl} onChange={e => setFacebookUrl(e.target.value)} style={fieldStyle} placeholder="https://facebook.com/empresa" /></label>
+          <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>LinkedIn<input value={linkedinUrl} onChange={e => setLinkedinUrl(e.target.value)} style={fieldStyle} placeholder="https://linkedin.com/company/empresa" /></label>
         </div>
         <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("WhatsApp (com indicativo)")}<input value={whatsapp} onChange={e => setWhatsapp(e.target.value)} style={fieldStyle} placeholder="238 991 23 45" inputMode="tel" /></label>
         <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("Serviços oferecidos (separados por vírgulas)")}<input value={servicesText} onChange={e => setServicesText(e.target.value)} style={fieldStyle} placeholder={tr("Eletricidade, manutenção, instalações")} /><small style={{ color: "#64748B" }}>{tr("Até 15 serviços.")}</small></label>
