@@ -125,9 +125,9 @@ export function ProfessionalServicesManager({ page, user }: { page: BusinessPage
   const canManage = Boolean(user && user.id === page.owner_id);
   return <section style={{ marginTop: "1.4rem", display: "grid", gap: 14 }}>
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: 10, flexWrap: "wrap" }}>
-      <div><span style={{ color: "#86EFAC", fontSize: ".76rem", fontWeight: 900, letterSpacing: ".12em" }}>CATÁLOGO EMPRESARIAL</span>
-        <h2 style={{ color: "#F8FAFC", fontSize: "1.2rem", margin: ".25rem 0" }}>{canManage ? "Gerir serviços e produtos" : "Serviços e experiências"}</h2>
-        <p style={{ color: "#F1F5F9", fontSize: ".92rem", fontWeight: 550, lineHeight: 1.6, margin: 0 }}>{canManage ? "Cada serviço pode ter uma página própria, fotografias ou vídeo e um link partilhável." : "Explore os serviços e produtos desta empresa."}</p></div>
+      <div style={{ background: "#F8FAFC", border: "1px solid #CBD5E1", borderRadius: 14, padding: "14px 16px", boxShadow: "0 2px 8px rgba(15,23,42,.08)" }}><span style={{ color: "#166534", fontSize: ".76rem", fontWeight: 900, letterSpacing: ".12em" }}>CATÁLOGO EMPRESARIAL</span>
+        <h2 style={{ color: "#10243B", fontSize: "1.25rem", fontWeight: 850, margin: ".3rem 0" }}>{canManage ? "Gerir serviços e produtos" : "Serviços e experiências"}</h2>
+        <p style={{ color: "#334155", fontSize: ".96rem", fontWeight: 650, lineHeight: 1.65, margin: 0 }}>{canManage ? "Cada serviço pode ter uma página própria, fotografias ou vídeo e um link partilhável." : "Explore os serviços e produtos desta empresa."}</p></div>
       {canManage && <span style={{ color: "#E2E8F0", fontSize: ".84rem", fontWeight: 700 }}>{items.length} serviço(s)</span>}
     </div>
     {canManage && <form onSubmit={(event) => void save(event)} style={{ ...card, padding: 16, display: "grid", gap: 10 }}>
