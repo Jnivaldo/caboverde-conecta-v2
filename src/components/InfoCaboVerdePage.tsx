@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import FlightTrafficPanel from "./FlightTrafficPanel";
 import ExchangeRatePanel from "./ExchangeRatePanel";
+import EssentialServicesPanel from "./EssentialServicesPanel";
 
 type Topic = "voos" | "navios" | "tempo" | "farmacias" | "saude" | "seguranca" | "musica" | "noticias" | "cambio";
 
@@ -279,6 +280,8 @@ export default function InfoCaboVerdePage() {
           </div>
           <p style={{ margin: 0, color: "#8297AE", fontSize: ".74rem" }}>Não apresentamos temperaturas, horários ou contactos sem confirmação da respetiva fonte. A informação será identificada com a data e hora da atualização.</p>
         </section>
+
+        <EssentialServicesPanel />
 
         <section className="info-panel" style={{ padding: "1rem", display: "grid", gap: ".85rem" }}>
           <div><div style={{ color: "#48D9AC", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".12em" }}>CONSULTA POR TEMA</div><h2 style={{ margin: ".25rem 0", fontSize: "1.35rem" }}>{active.title}</h2><p style={{ margin: 0, color: "#A9BBD0", lineHeight: 1.55 }}>{active.note}</p></div>
