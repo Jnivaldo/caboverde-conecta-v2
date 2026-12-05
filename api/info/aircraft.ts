@@ -77,6 +77,8 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   let flyItalyRawCount: number | null = null;
   let flyItalyNormalizedCount: number | null = null;
   let flyItalyError: string | null = flyItalyKey ? null : "FLYITALYADSB_API_KEY não está configurada neste deployment.";
+  let flyItalyCoverage: Record<string, unknown> | null = null;
+  let flyItalyCoverageError: string | null = null;
   if (flyItalyKey) {
     try {
       // A 300 km radius around the archipelago covers all main islands within the Free plan's 500 km limit.
@@ -130,6 +132,34 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     } catch (error) {
       flyItalyError = error instanceof Error ? error.name + ": " + error.message.slice(0, 140) : "Falha de ligação à FlyItalyADSB.";
       // Continue with independent sources if FlyItalyADSB is temporarily unavailable.
+    }
+  }
+
+  // Independent, keyless coverage probe distinguishes a quiet sky from a poorly covered area.
+  if (flyItalyStatus === 200 && (flyItalyNormalizedCount ?? 0) === 0) {
+    try {
+      const coverageResponse = await fetch("https://api.flyitalyadsb.com/api/coverage?lat=16&lon=-24&radius=200", {
+        headers: { Accept: "application/json", "User-Agent": "CaboVerdeConecta/1.0 (+https://www.caboverdeconecta.com)" },
+        signal: AbortSignal.timeout(8000),
+      });
+      if (coverageResponse.ok) {
+        const coverage = await coverageResponse.json() as {
+          last_24h?: { aircraft?: number; hourly?: number[] };
+          now?: Record<string, unknown>;
+          receivers?: unknown;
+        };
+        flyItalyCoverage = {
+          last24hAircraft: typeof coverage.last_24h?.aircraft === "number" ? coverage.last_24h.aircraft : null,
+          current: coverage.now ?? null,
+          receiverCells: Array.isArray(coverage.receivers) ? coverage.receivers.length : null,
+          radiusKm: 200,
+          center: "16,-24",
+        };
+      } else {
+        flyItalyCoverageError = "Consulta de cobertura HTTP " + coverageResponse.status;
+      }
+    } catch (error) {
+      flyItalyCoverageError = error instanceof Error ? error.name + ": " + error.message.slice(0, 120) : "Falha ao consultar cobertura.";
     }
   }
 
@@ -190,7 +220,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       return res.status(rateLimited ? 503 : 502).json({
         error: rateLimited ? "Limite temporário das fontes gratuitas de aviação atingido. Aguardar a reposição da quota." : "As fontes de aviação não estão disponíveis neste momento.",
         source: "OpenSky Network + ADS-B.lol",
-        flyItaly: { configured: Boolean(flyItalyKey), status: flyItalyStatus, reportedCount: flyItalyReportedCount, rawCount: flyItalyRawCount, normalizedCount: flyItalyNormalizedCount, diagnostic: flyItalyError },
+        flyItaly: { configured: Boolean(flyItalyKey), status: flyItalyStatus, reportedCount: flyItalyReportedCount, rawCount: flyItalyRawCount, normalizedCount: flyItalyNormalizedCount, diagnostic: flyItalyError, coverage: flyItalyCoverage, coverageDiagnostic: flyItalyCoverageError },
         regions: scans.map(({ region, status }) => ({ region, status })),
       });
     }
