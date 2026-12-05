@@ -5,8 +5,16 @@ type ApiResponse = {
   json: (body: unknown) => void;
 };
 
+type UpstreamAircraft = Record<string, unknown>;
+type UpstreamPayload = {
+  ac?: UpstreamAircraft[];
+  aircraft?: UpstreamAircraft[];
+  now?: number;
+};
+
 export default async function handler(req: ApiRequest, res: ApiResponse) {
-  res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate=120");
+  // Cache for five minutes to respect the free public API quota.
+  res.setHeader("Cache-Control", "s-maxage=300, stale-while-revalidate=600");
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Content-Type", "application/json; charset=utf-8");
 
@@ -16,7 +24,8 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   }
 
   try {
-    const upstream = await fetch("https://api.adsb.lol/v2/lat/15.1/lon/-23.6/dist/250", {
+    // Public ADS-B.lol point/radius endpoint; no API key required.
+    const upstream = await fetch("https://api.adsb.lol/v2/point/15.1/-23.6/250", {
       headers: { Accept: "application/json" },
       signal: AbortSignal.timeout(10000),
     });
@@ -24,13 +33,21 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     if (!upstream.ok) {
       return res.status(upstream.status === 429 ? 503 : 502).json({
         error: upstream.status === 429
-          ? "Limite temporário da fonte de aviação atingido."
+          ? "Limite temporário da fonte gratuita de aviação atingido."
           : "A fonte de aviação não está disponível neste momento.",
+        source: "ADS-B.lol",
       });
     }
 
-    const payload = await upstream.json() as { aircraft?: Array<Record<string, unknown>>; now?: number };
-    const aircraft = (Array.isArray(payload.aircraft) ? payload.aircraft : [])
+    const payload = await upstream.json() as UpstreamPayload;
+    // The current API schema uses "ac"; accept "aircraft" for compatibility.
+    const sourceAircraft = Array.isArray(payload.ac)
+      ? payload.ac
+      : Array.isArray(payload.aircraft)
+        ? payload.aircraft
+        : [];
+
+    const aircraft = sourceAircraft
       .filter((item) => typeof item.lat === "number" && typeof item.lon === "number")
       .map((item) => ({
         hex: typeof item.hex === "string" ? item.hex : "",
