@@ -19,7 +19,14 @@ function decodeXml(value: string) {
     .trim();
 }
 function cleanText(value: string) {
-  return decodeXml(value.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " "));
+  const decoded = decodeXml(value);
+  return decoded
+    .replace(/<script[\\s\\S]*?<\\/script>/gi, " ")
+    .replace(/<style[\\s\\S]*?<\\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;|&#160;/gi, " ")
+    .replace(/\\s+/g, " ")
+    .trim();
 }
 function tag(block: string, name: string) {
   const match = block.match(new RegExp("<" + name + "(?:\\s[^>]*)?>([\\s\\S]*?)</" + name + ">", "i"));
@@ -38,7 +45,15 @@ function parseFeed(xml: string): NewsItem[] {
       url: tag(block, "link").replace(/&amp;/g, "&").trim(),
       source: sourceTag(block),
       publishedAt: tag(block, "pubDate"),
-      description: descriptionMatch ? cleanText(descriptionMatch[1]).slice(0, 1200) : "",
+      description: (() => {
+        if (!descriptionMatch) return "";
+        const text = cleanText(descriptionMatch[1]).slice(0, 1200);
+        // Google News RSS often puts only a linked headline and publisher in description,
+        // not a real article summary. Do not present that as editorial content.
+        const normalizedText = text.toLocaleLowerCase("pt");
+        const normalizedTitle = tag(block, "title").toLocaleLowerCase("pt");
+        return normalizedText.startsWith(normalizedTitle) ? "" : text;
+      })(),
     };
   }).filter(item => item.title && item.url && /^https?:\/\//i.test(item.url))
     .filter(item => !Number.isNaN(Date.parse(item.publishedAt)));
