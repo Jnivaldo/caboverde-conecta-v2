@@ -1,25 +1,51 @@
 type ApiRequest = { method?: string; headers?: Record<string, string | string[] | undefined> };
 type ApiResponse = { status: (code: number) => ApiResponse; setHeader: (name: string, value: string) => void; json: (body: unknown) => void };
+type NewsItem = { title: string; url: string; source: string; publishedAt: string };
+
+const SOURCES = [
+  { name: "Inforpress", url: "https://inforpress.cv/pt" },
+  { name: "Expresso das Ilhas", url: "https://expressodasilhas.cv/" },
+  { name: "A Nação", url: "https://www.anacao.cv/" },
+  { name: "Mindel Insite", url: "https://mindelinsite.cv/" },
+];
 
 function decodeXml(value: string) {
   return value
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+    .replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, "$1")
     .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"').replace(/&apos;/g, "'")
-    .replace(/&#(\d+);/g, (_, n: string) => String.fromCodePoint(Number(n)))
+    .replace(/&#(\\d+);/g, (_, n: string) => String.fromCodePoint(Number(n)))
     .replace(/&#x([0-9a-f]+);/gi, (_, n: string) => String.fromCodePoint(parseInt(n, 16)))
     .trim();
 }
 function tag(block: string, name: string) {
-  const match = block.match(new RegExp("<" + name + "(?:\\s[^>]*)?>([\\s\\S]*?)</" + name + ">", "i"));
+  const match = block.match(new RegExp("<" + name + "(?:\\\\s[^>]*)?>([\\\\s\\\\S]*?)</" + name + ">", "i"));
   return match ? decodeXml(match[1].replace(/<[^>]+>/g, "")) : "";
 }
 function sourceTag(block: string) {
-  const match = block.match(/<source\b[^>]*>([\s\S]*?)<\/source>/i);
+  const match = block.match(/<source\\b[^>]*>([\\s\\S]*?)<\\/source>/i);
   return match ? decodeXml(match[1].replace(/<[^>]+>/g, "")) : "Fonte noticiosa";
 }
-function cleanLink(value: string) {
-  return value.replace(/&amp;/g, "&").trim();
+function parseFeed(xml: string): NewsItem[] {
+  return [...xml.matchAll(/<item\\b[^>]*>([\\s\\S]*?)<\\/item>/gi)].map(match => {
+    const block = match[1];
+    return {
+      title: tag(block, "title"),
+      url: tag(block, "link").replace(/&amp;/g, "&").trim(),
+      source: sourceTag(block),
+      publishedAt: tag(block, "pubDate"),
+    };
+  }).filter(item => item.title && item.url && /^https?:\\/\\//i.test(item.url))
+    .filter(item => !Number.isNaN(Date.parse(item.publishedAt)));
+}
+async function fetchFeed(query: string): Promise<NewsItem[]> {
+  const url = "https://news.google.com/rss/search?q=" + encodeURIComponent(query) + "&hl=pt-PT&gl=CV&ceid=CV:pt-PT";
+  const response = await fetch(url, {
+    headers: { Accept: "application/rss+xml, application/xml, text/xml", "User-Agent": "CaboVerdeConecta/2.1 (+https://www.caboverdeconecta.com)" },
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!response.ok) throw new Error("HTTP " + response.status);
+  return parseFeed(await response.text());
 }
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
@@ -29,46 +55,62 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     res.setHeader("Allow", "GET");
     return res.status(405).json({ error: "Método não permitido." });
   }
-  const query = "(site:inforpress.cv OR site:expressodasilhas.cv OR site:anacao.cv OR site:mindelinsite.cv) Cabo Verde when:2d";
-  const url = "https://news.google.com/rss/search?q=" + encodeURIComponent(query) + "&hl=pt-PT&gl=CV&ceid=CV:pt-PT";
+
+  // Start with a broad Cabo Verde query. If the aggregator rejects it or returns
+  // no recent results, retry with independent publisher-specific searches.
+  const queries = [
+    '"Cabo Verde" when:2d',
+    "site:inforpress.cv Cabo Verde when:3d",
+    "site:expressodasilhas.cv Cabo Verde when:3d",
+    "site:anacao.cv Cabo Verde when:3d",
+    "site:mindelinsite.cv Cabo Verde when:3d",
+  ];
+
   try {
-    const response = await fetch(url, {
-      headers: { Accept: "application/rss+xml, application/xml, text/xml", "User-Agent": "CaboVerdeConecta/2.0 (+https://www.caboverdeconecta.com)" },
-      signal: AbortSignal.timeout(12000),
-    });
-    if (!response.ok) throw new Error("Agregador de notícias respondeu HTTP " + response.status);
-    const xml = await response.text();
-    const items = [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)].map(match => {
-      const block = match[1];
-      const title = tag(block, "title");
-      const link = cleanLink(tag(block, "link"));
-      const publishedAt = tag(block, "pubDate");
-      const source = sourceTag(block);
-      return { title, url: link, source, publishedAt };
-    }).filter(item => item.title && item.url && /^https?:\/\//i.test(item.url))
-      .filter(item => !Number.isNaN(Date.parse(item.publishedAt)))
+    let items: NewsItem[] = [];
+    const failures: string[] = [];
+    try {
+      items = await fetchFeed(queries[0]);
+    } catch (error) {
+      failures.push("Pesquisa geral: " + (error instanceof Error ? error.message : "falha"));
+    }
+
+    if (items.length === 0) {
+      const fallbackResults = await Promise.allSettled(queries.slice(1).map(fetchFeed));
+      fallbackResults.forEach((result, index) => {
+        if (result.status === "fulfilled") items.push(...result.value);
+        else failures.push(SOURCES[index].name + ": " + (result.reason instanceof Error ? result.reason.message : "falha"));
+      });
+    }
+
+    const unique = new Map<string, NewsItem>();
+    for (const item of items) {
+      const key = item.url.split("?")[0] || item.title.toLowerCase();
+      if (!unique.has(key)) unique.set(key, item);
+    }
+    const latest = [...unique.values()]
       .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
       .slice(0, 24);
+
+    if (latest.length === 0) {
+      return res.status(502).json({
+        items: [], count: 0, fetchedAt: new Date().toISOString(),
+        error: failures.length ? "As pesquisas de notícias estão temporariamente indisponíveis." : "Não foram encontradas manchetes recentes.",
+        diagnostics: failures, sources: SOURCES,
+      });
+    }
+
     return res.status(200).json({
-      items,
-      count: items.length,
-      fetchedAt: new Date().toISOString(),
-      source: "Google News RSS — pesquisa de publicações em órgãos de comunicação cabo-verdianos",
+      items: latest, count: latest.length, fetchedAt: new Date().toISOString(),
+      source: "Google News RSS — pesquisa de notícias recentes sobre Cabo Verde",
       sourceUrl: "https://news.google.com/",
+      sources: SOURCES,
       updateNote: "Manchetes e datas são recolhidas do feed RSS. O artigo completo permanece no site da publicação original.",
     });
-  } catch (error) {
+  } catch {
     return res.status(502).json({
-      items: [],
-      count: 0,
-      fetchedAt: new Date().toISOString(),
-      error: error instanceof Error ? error.message : "Não foi possível atualizar as notícias.",
-      sources: [
-        { name: "Inforpress", url: "https://inforpress.cv/pt" },
-        { name: "Expresso das Ilhas", url: "https://expressodasilhas.cv/" },
-        { name: "A Nação", url: "https://www.anacao.cv/" },
-        { name: "Mindel Insite", url: "https://mindelinsite.cv/" },
-      ],
+      items: [], count: 0, fetchedAt: new Date().toISOString(),
+      error: "Não foi possível atualizar as notícias neste momento.", sources: SOURCES,
     });
   }
 }
