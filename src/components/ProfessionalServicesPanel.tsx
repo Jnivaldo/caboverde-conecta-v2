@@ -9,7 +9,7 @@ type Service = {
   sort_order: number; is_active: boolean;
 };
 
-const card: React.CSSProperties = { background: "#151F33", border: "1px solid rgba(181,195,216,.18)", borderRadius: 14, overflow: "hidden" };
+const card: React.CSSProperties = { background: "#17263D", border: "1px solid #647B98", borderRadius: 14, overflow: "hidden", boxShadow: "0 8px 24px rgba(2,6,23,.22)" };
 const field: React.CSSProperties = { width: "100%", boxSizing: "border-box", padding: ".72rem .85rem", borderRadius: 9, border: "1px solid #CBD5E1", background: "#fff", color: "#10243B", font: "inherit" };
 const button: React.CSSProperties = { border: 0, borderRadius: 9, padding: ".65rem .9rem", background: "#2563EB", color: "#fff", fontWeight: 750, cursor: "pointer" };
 
@@ -125,10 +125,10 @@ export function ProfessionalServicesManager({ page, user }: { page: BusinessPage
   const canManage = Boolean(user && user.id === page.owner_id);
   return <section style={{ marginTop: "1.4rem", display: "grid", gap: 14 }}>
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: 10, flexWrap: "wrap" }}>
-      <div><span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".12em" }}>CATÁLOGO EMPRESARIAL</span>
+      <div><span style={{ color: "#86EFAC", fontSize: ".76rem", fontWeight: 900, letterSpacing: ".12em" }}>CATÁLOGO EMPRESARIAL</span>
         <h2 style={{ color: "#F8FAFC", fontSize: "1.2rem", margin: ".25rem 0" }}>{canManage ? "Gerir serviços e produtos" : "Serviços e experiências"}</h2>
-        <p style={{ color: "#B5C3D8", fontSize: ".86rem", margin: 0 }}>{canManage ? "Cada serviço pode ter uma página própria, fotografias ou vídeo e um link partilhável." : "Explore os serviços e produtos desta empresa."}</p></div>
-      {canManage && <span style={{ color: "#94A3B8", fontSize: ".8rem" }}>{items.length} serviço(s)</span>}
+        <p style={{ color: "#F1F5F9", fontSize: ".92rem", fontWeight: 550, lineHeight: 1.6, margin: 0 }}>{canManage ? "Cada serviço pode ter uma página própria, fotografias ou vídeo e um link partilhável." : "Explore os serviços e produtos desta empresa."}</p></div>
+      {canManage && <span style={{ color: "#E2E8F0", fontSize: ".84rem", fontWeight: 700 }}>{items.length} serviço(s)</span>}
     </div>
     {canManage && <form onSubmit={(event) => void save(event)} style={{ ...card, padding: 16, display: "grid", gap: 10 }}>
       <strong style={{ color: "#F8FAFC" }}>{editing ? "Editar serviço ou produto" : "Adicionar serviço ou produto"}</strong>
@@ -140,11 +140,11 @@ export function ProfessionalServicesManager({ page, user }: { page: BusinessPage
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}><button type="submit" disabled={busy} style={button}>{busy ? "A guardar…" : editing ? "Guardar serviço" : "Adicionar serviço"}</button>{editing && <button type="button" onClick={resetForm} style={{ ...button, background: "#334155" }}>Cancelar</button>}</div>
     </form>}
     {feedback && <p role="status" style={{ color: "#86EFAC", margin: 0, fontSize: ".84rem" }}>{feedback}</p>}
-    {loading ? <p style={{ color: "#B5C3D8" }}>A carregar catálogo…</p> : items.length === 0 ? <div style={{ ...card, padding: 18, color: "#B5C3D8" }}>{canManage ? "Ainda não adicionou serviços. Comece por alojamento, excursões ou experiências." : "Esta empresa ainda não publicou serviços individuais."}</div> :
+    {loading ? <p style={{ color: "#F1F5F9", fontWeight: 650 }}>A carregar catálogo…</p> : items.length === 0 ? <div style={{ ...card, padding: 18, color: "#F1F5F9", fontWeight: 600, lineHeight: 1.6 }}>{canManage ? "Ainda não adicionou serviços. Comece por alojamento, excursões ou experiências." : "Esta empresa ainda não publicou serviços individuais."}</div> :
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,250px),1fr))", gap: 12 }}>
         {items.filter(item => canManage || item.is_active).map(item => <article key={item.id} style={card}>
           {item.media_url && (item.media_type === "video" ? (isDirectVideo(item.media_url) ? <video src={item.media_url} controls preload="metadata" style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", background: "#070B18" }}/> : <iframe src={videoEmbed(item.media_url)} title={item.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen style={{ width: "100%", aspectRatio: "16/9", border: 0, background: "#070B18" }}/>) : <img src={item.media_url} alt={item.title} loading="lazy" style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", display: "block" }}/>)}
-          <div style={{ padding: 14, display: "grid", gap: 8 }}><strong style={{ color: "#F8FAFC", fontSize: "1.02rem" }}>{item.title}</strong>{item.summary && <p style={{ color: "#CBD5E1", fontSize: ".86rem", lineHeight: 1.5, margin: 0 }}>{item.summary}</p>}
+          <div style={{ padding: 14, display: "grid", gap: 8 }}><strong style={{ color: "#F8FAFC", fontSize: "1.02rem" }}>{item.title}</strong>{item.summary && <p style={{ color: "#F1F5F9", fontSize: ".9rem", lineHeight: 1.6, margin: 0 }}>{item.summary}</p>}
             <a href={"/profissional/" + page.slug + "/servico/" + item.slug} style={{ color: "#BFDBFE", background: "#243B5A", border: "1px solid #45658B", borderRadius: 9, padding: ".62rem .8rem", display: "inline-flex", width: "fit-content", fontWeight: 850, textDecoration: "none" }}>Ver detalhes →</a>
             {canManage && <div style={{ display: "flex", flexWrap: "wrap", gap: 7, borderTop: "1px solid rgba(181,195,216,.14)", paddingTop: 9 }}><button type="button" disabled={busy} onClick={() => startEdit(item)} style={{ ...button, background: "#334155", padding: ".5rem .7rem" }}>Editar</button><button type="button" disabled={busy} onClick={() => void toggle(item)} style={{ ...button, background: item.is_active ? "#92400E" : "#166534", padding: ".5rem .7rem" }}>{item.is_active ? "Ocultar" : "Publicar"}</button><button type="button" disabled={busy} onClick={() => void remove(item)} style={{ ...button, background: "#991B1B", padding: ".5rem .7rem" }}>Eliminar</button></div>}
             {canManage && <span style={{ color: item.is_active ? "#86EFAC" : "#FCD34D", fontSize: ".76rem" }}>{item.is_active ? "Publicado" : "Oculto"}</span>}
