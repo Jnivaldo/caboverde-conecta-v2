@@ -1,3 +1,5 @@
+declare const process: { env: Record<string, string | undefined> };
+
 type ApiRequest = { method?: string };
 type ApiResponse = { status: (code: number) => ApiResponse; setHeader: (name: string, value: string) => void; json: (body: unknown) => void };
 type OsmElement = { type: string; id: number; lat?: number; lon?: number; center?: { lat: number; lon: number }; tags?: Record<string, string> };
