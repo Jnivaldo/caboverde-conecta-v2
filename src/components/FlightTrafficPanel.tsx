@@ -8,6 +8,7 @@ type Aircraft = {
 type AircraftResponse = {
   aircraft?: Aircraft[]; count?: number; source?: string; fetchedAt?: string;
   sourceTimestamp?: string | null; coverageNote?: string; error?: string;
+  flyItaly?: { configured?: boolean; status?: number | null; reportedCount?: number | null; rawCount?: number | null; normalizedCount?: number | null; diagnostic?: string | null; coverage?: { last24hAircraft?: number | null; current?: unknown; receiverCells?: number | null; radiusKm?: number; center?: string } | null; coverageDiagnostic?: string | null };
 };
 type Props = { centerLat: number; centerLng: number; zoom: number };
 
@@ -78,7 +79,7 @@ export default function FlightTrafficPanel({ centerLat, centerLng, zoom }: Props
       <div style={{ position: "absolute", left: 12, top: 12, display: "flex", alignItems: "center", gap: ".55rem", flexWrap: "wrap", maxWidth: "calc(100% - 80px)", padding: ".55rem .75rem", borderRadius: 12, background: "rgba(5,17,31,.9)", border: "1px solid rgba(87,220,180,.4)", color: "#F8FAFC", boxShadow: "0 3px 14px rgba(0,0,0,.28)" }}>
         <span style={{ color: "#59E6B7", fontSize: ".8rem" }}>●</span>
         <strong style={{ fontSize: ".78rem" }}>VOOS AO VIVO</strong>
-        <span style={{ color: "#D4E1EE", fontSize: ".75rem" }}>{loading ? "A ligar…" : data?.error ? "Fonte indisponível" : markers.length + " aeronaves no enquadramento"}</span>
+        <span style={{ color: "#D4E1EE", fontSize: ".75rem" }}>{loading ? "A ligar…" : data?.error ? "Fonte indisponível" : markers.length > 0 ? markers.length + " aeronaves no enquadramento" : "Sem posições atuais"}</span>
       </div>
       {markers.map(({ plane, left, top }) => (
         <div key={plane.hex || plane.callsign + "-" + plane.latitude + "-" + plane.longitude} title={[plane.callsign || plane.registration || plane.hex, plane.description || plane.aircraftType, plane.altitudeFeet !== null ? plane.altitudeFeet.toLocaleString("pt-PT") + " ft" : ""].filter(Boolean).join(" · ")} style={{ position: "absolute", left: left + "%", top: top + "%", transform: "translate(-50%,-50%)", display: "flex", alignItems: "center", gap: 5, pointerEvents: "auto", filter: "drop-shadow(0 2px 4px rgba(0,0,0,.85))" }}>
@@ -88,7 +89,7 @@ export default function FlightTrafficPanel({ centerLat, centerLng, zoom }: Props
       ))}
       {!loading && !data?.error && markers.length === 0 && (
         <div style={{ position: "absolute", left: 12, bottom: 12, maxWidth: 390, padding: ".55rem .7rem", borderRadius: 10, background: "rgba(5,17,31,.9)", border: "1px solid rgba(255,255,255,.18)", color: "#E3EDF7", fontSize: ".72rem", lineHeight: 1.4 }}>
-          Sem posições atuais disponíveis neste enquadramento. Isto não confirma ausência de voos; a cobertura ADS-B no Atlântico é variável.
+          As fontes responderam, mas não forneceram posições atuais para este enquadramento. Isto não confirma ausência de voos. {data?.flyItaly?.status ? "FlyItalyADSB HTTP " + data.flyItaly.status + ". " : ""}{typeof data?.flyItaly?.coverage?.last24hAircraft === "number" ? "A cobertura registou " + data.flyItaly.coverage.last24hAircraft + " aeronaves nas últimas 24 horas. " : ""}{data?.flyItaly?.coverageDiagnostic ? "Diagnóstico de cobertura: " + data.flyItaly.coverageDiagnostic : ""}
         </div>
       )}
       <div style={{ position: "absolute", right: 12, bottom: 12, padding: ".4rem .6rem", borderRadius: 8, background: "rgba(5,17,31,.88)", color: "#DCE7F5", fontSize: ".67rem" }}>
