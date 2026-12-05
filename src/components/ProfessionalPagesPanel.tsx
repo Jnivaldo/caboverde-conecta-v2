@@ -440,6 +440,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
   const [island, setIsland] = useState("Santiago");
   const [municipality, setMunicipality] = useState("Praia");
   const [whatsapp, setWhatsapp] = useState("");
+  const [servicesText, setServicesText] = useState("");
   const [tagline, setTagline] = useState("");
   const [sector, setSector] = useState("");
   const [phone, setPhone] = useState("");
