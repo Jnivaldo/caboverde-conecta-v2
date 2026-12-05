@@ -82,7 +82,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   if (flyItalyKey) {
     try {
       // A 300 km radius around the archipelago covers all main islands within the Free plan's 500 km limit.
-      const response = await fetch("https://api.flyitalyadsb.com/v2/lat/16/lon/-24/dist/300", {
+      const response = await fetch("https://api.flyitalyadsb.com/v2/lat/16/lon/-24/dist/500", {
         headers: {
           Accept: "application/json",
           "X-Api-Key": flyItalyKey,
@@ -113,7 +113,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
             sourceLicense: "CC BY-SA 4.0 (atribuição obrigatória)",
             fetchedAt,
             sourceTimestamp: isoTime(Math.floor(sourceSeconds)),
-            queriedRegions: ["Arquipélago de Cabo Verde (raio de 300 km)"],
+            queriedRegions: ["Arquipélago de Cabo Verde (raio de 500 km)"],
             unavailableRegions: [],
             coverageNote: "Posições atuais fornecidas pela rede FlyItalyADSB. A cobertura no Atlântico pode variar; ausência de posição não confirma ausência de voos.",
           });
