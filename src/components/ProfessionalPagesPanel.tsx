@@ -343,6 +343,34 @@ const UI_TRANSLATIONS: Record<Exclude<SiteLanguage,"pt">, Record<string,string>>
   }
 };
 
+const BUSINESS_LABELS: Record<SiteLanguage, Record<string, string>> = {
+  pt: {},
+  en: {
+    "CABO VERDE BUSINESS · ÁREA EMPRESARIAL": "CABO VERDE BUSINESS · BUSINESS AREA",
+    "Construa a presença digital da sua empresa": "Build your company's digital presence",
+    "Crie uma apresentação profissional, reúna os seus serviços e publicações e facilite o contacto com clientes e parceiros em qualquer mercado.": "Create a professional presentation, bring your services and listings together, and make it easy for customers and partners in any market to contact you.",
+    "COMPLETUDE DA PÁGINA": "PAGE COMPLETENESS",
+    "A sua página está mais forte quando apresenta informação clara, contactos e boas fotografias.": "Your page is stronger when it includes clear information, contact details and quality photos.",
+    "Voltar à montra empresarial": "Back to the business showcase"
+  },
+  fr: {
+    "CABO VERDE BUSINESS · ÁREA EMPRESARIAL": "CABO VERDE BUSINESS · ESPACE ENTREPRISE",
+    "Construa a presença digital da sua empresa": "Développez la présence numérique de votre entreprise",
+    "Crie uma apresentação profissional, reúna os seus serviços e publicações e facilite o contacto com clientes e parceiros em qualquer mercado.": "Créez une présentation professionnelle, rassemblez vos services et publications et facilitez le contact avec les clients et partenaires sur tous les marchés.",
+    "COMPLETUDE DA PÁGINA": "COMPLÉTUDE DE LA PAGE",
+    "A sua página está mais forte quando apresenta informação clara, contactos e boas fotografias.": "Votre page est plus efficace avec des informations claires, des coordonnées et de bonnes photos.",
+    "Voltar à montra empresarial": "Retour à la vitrine des entreprises"
+  },
+  es: {
+    "CABO VERDE BUSINESS · ÁREA EMPRESARIAL": "CABO VERDE BUSINESS · ÁREA EMPRESARIAL",
+    "Construa a presença digital da sua empresa": "Construya la presencia digital de su empresa",
+    "Crie uma apresentação profissional, reúna os seus serviços e publicações e facilite o contacto com clientes e parceiros em qualquer mercado.": "Cree una presentación profesional, reúna sus servicios y publicaciones y facilite el contacto con clientes y socios en cualquier mercado.",
+    "COMPLETUDE DA PÁGINA": "COMPLETITUD DE LA PÁGINA",
+    "A sua página está mais forte quando apresenta informação clara, contactos e boas fotografias.": "Su página gana fuerza cuando presenta información clara, contactos y buenas fotografías.",
+    "Voltar à montra empresarial": "Volver al escaparate empresarial"
+  }
+};
+
 type Props = {
   language?: SiteLanguage;
   user: User | null;
@@ -388,7 +416,7 @@ function objectPath(url: string) {
 }
 
 export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onAuthClick, language = "pt" }: Props) {
-  const tr = (value: string) => language === "pt" ? value : UI_TRANSLATIONS[language][value] || value;
+  const tr = (value: string) => BUSINESS_LABELS[language][value] || (language === "pt" ? value : UI_TRANSLATIONS[language][value] || value);
   const publicMode = Boolean(initialSlug);
   const [ownPage, setOwnPage] = useState<Page | null>(null);
   const [publicPage, setPublicPage] = useState<Page | null>(null);
@@ -422,6 +450,15 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
   }, [publicMode, publicPage?.gallery_urls.length, lightboxOpen]);
 
   const pageUrl = useMemo(() => ownPage ? "/profissional/" + ownPage.slug : "", [ownPage]);
+  const completionChecks = [
+    businessName.trim().length >= 2,
+    makeSlug(slug).length >= 3,
+    description.trim().length >= 40,
+    Boolean(whatsapp.replace(/\D/g, "")),
+    servicesText.split(",").some((item) => item.trim().length > 0),
+    Boolean((ownPage?.gallery_urls.length || 0) + files.length),
+  ];
+  const completionPercent = Math.round(completionChecks.filter(Boolean).length / completionChecks.length * 100);
 
   async function shareProfessionalPage() {
     const url = window.location.href;
@@ -687,9 +724,24 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
 
   return <div style={{ display: "grid", gap: "1.2rem", fontFamily: "inherit" }}>
     <section style={panelStyle}>
-      <span style={{ color: "#38D6A0", fontSize: ".75rem", fontWeight: 850, letterSpacing: ".13em" }}>{tr("PRESENÇA DIGITAL")}</span>
-      <h1 style={{ margin: ".35rem 0", fontSize: "clamp(1.5rem,3vw,2rem)" }}>{tr("A sua página profissional")}</h1>
-      <p style={{ color: "#B5C3D8", lineHeight: 1.6, marginTop: 0 }}>{tr("Apresente a sua empresa ou atividade, mostre os seus trabalhos e reúna os seus anúncios num endereço fácil de partilhar.")}</p>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16, flexWrap: "wrap", marginBottom: 18 }}>
+        <div style={{ minWidth: 0, flex: "1 1 360px" }}>
+          <span style={{ color: "#E7BD69", fontSize: ".75rem", fontWeight: 900, letterSpacing: ".14em" }}>{tr("CABO VERDE BUSINESS · ÁREA EMPRESARIAL")}</span>
+          <h1 style={{ margin: ".45rem 0 .55rem", fontSize: "clamp(1.65rem,3.4vw,2.35rem)", letterSpacing: "-.035em" }}>{tr("Construa a presença digital da sua empresa")}</h1>
+          <p style={{ color: "#C2CFDE", lineHeight: 1.65, margin: 0 }}>{tr("Crie uma apresentação profissional, reúna os seus serviços e publicações e facilite o contacto com clientes e parceiros em qualquer mercado.")}</p>
+        </div>
+        <a href="/" style={{ color: "#F2D18A", fontWeight: 800, textDecoration: "none", border: "1px solid rgba(231,189,105,.38)", borderRadius: 10, padding: ".7rem .9rem", whiteSpace: "nowrap" }}>{tr("Voltar à montra empresarial")} ↗</a>
+      </div>
+      <div style={{ border: "1px solid rgba(231,189,105,.28)", borderRadius: 13, padding: 14, background: "linear-gradient(115deg,rgba(214,166,79,.10),rgba(37,99,235,.07))", marginBottom: 18 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center", flexWrap: "wrap", marginBottom: 9 }}>
+          <span style={{ color: "#E7BD69", fontSize: ".72rem", fontWeight: 900, letterSpacing: ".12em" }}>{tr("COMPLETUDE DA PÁGINA")}</span>
+          <strong style={{ color: "#F8FAFC", fontSize: "1.05rem", fontVariantNumeric: "tabular-nums" }}>{completionPercent}%</strong>
+        </div>
+        <div role="progressbar" aria-label={tr("COMPLETUDE DA PÁGINA")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={completionPercent} style={{ height: 8, borderRadius: 99, overflow: "hidden", background: "#263449" }}>
+          <div style={{ height: "100%", width: completionPercent + "%", borderRadius: 99, background: "linear-gradient(90deg,#D6A64F,#F6D58E)", transition: "width .2s ease" }} />
+        </div>
+        <p style={{ color: "#AFC0D2", fontSize: ".82rem", margin: "9px 0 0", lineHeight: 1.5 }}>{tr("A sua página está mais forte quando apresenta informação clara, contactos e boas fotografias.")}</p>
+      </div>
       {ownPage?.status === "suspended" && <div role="alert" style={{ padding: 12, border: "1px solid #F59E0B", borderRadius: 10, color: "#FDE68A" }}>{tr("Esta página foi suspensa pela administração. Pode consultar os dados, mas não pode alterá-los enquanto estiver suspensa.")}</div>}
       {message && <p role="status" style={{ color: message.includes("sucesso") || message.includes("guardada") ? "#86EFAC" : "#FDE68A" }}>{message}</p>}
       <form onSubmit={saveProfile} style={{ display: "grid", gap: 12, marginTop: 14 }}>
