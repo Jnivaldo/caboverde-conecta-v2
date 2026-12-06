@@ -827,45 +827,77 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
       {ownPage?.status === "suspended" && <div role="alert" style={{ padding: 12, border: "1px solid #F59E0B", borderRadius: 10, color: "#946516" }}>{tr("Esta página foi suspensa pela administração. Pode consultar os dados, mas não pode alterá-los enquanto estiver suspensa.")}</div>}
       {message && <p role="status" style={{ color: message.includes("sucesso") || message.includes("guardada") ? "#166534" : "#1E293B", background: message.includes("sucesso") || message.includes("guardada") ? "#ECFDF3" : "#FFF7ED", border: "1px solid " + (message.includes("sucesso") || message.includes("guardada") ? "#BBF7D0" : "#FED7AA"), borderRadius: 10, padding: ".75rem .9rem", fontWeight: 650, lineHeight: 1.55, margin: "12px 0" }}>{message}</p>}
       <form onSubmit={saveProfile} style={{ display: "grid", gap: 12, marginTop: 14 }}>
-        <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("Nome da empresa ou profissional")}<input required maxLength={120} value={businessName} onChange={e => updateBusinessName(e.target.value)} style={fieldStyle} placeholder={tr("Ex.: Oficina Santiago Auto")} /></label>
-        <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("Endereço da página")}<input required maxLength={70} value={slug} onChange={e => { setSlugTouched(true); setSlug(makeSlug(e.target.value)); }} style={fieldStyle} placeholder={tr("oficina-santiago-auto")} /><small style={{ color: "#64748B" }}>www.caboverdeconecta.com/profissional/{makeSlug(slug) || "nome-da-empresa"}</small></label>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 10 }}>
-          <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>Setor de atividade<input maxLength={100} value={sector} onChange={e => setSector(e.target.value)} style={fieldStyle} placeholder="Ex.: Turismo, comércio, tecnologia" /></label>
-          <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>Frase de apresentação<input maxLength={160} value={tagline} onChange={e => setTagline(e.target.value)} style={fieldStyle} placeholder="Uma frase curta sobre a empresa" /></label>
-        </div>
-        <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>Logótipo da empresa · PNG, JPG ou WEBP até 5 MB<input type="file" accept="image/png,image/jpeg,image/webp,image/avif" disabled={busy || ownPage?.status === "suspended"} onChange={e => { const file=e.target.files?.[0] || null; e.target.value=""; if (file && (!["image/png","image/jpeg","image/webp","image/avif"].includes(file.type) || file.size>5*1024*1024)) { setMessage("Use uma imagem PNG, JPG, WEBP ou AVIF até 5 MB."); return; } setLogoFile(file); }} style={{ color: "#34465A" }} /></label>
-        {logoFile && <span style={{ color: "#315D86", fontSize: ".82rem" }}>Novo logótipo selecionado: {logoFile.name}</span>}
-        <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("Apresentação")}<textarea maxLength={1800} rows={5} value={description} onChange={e => setDescription(e.target.value)} style={fieldStyle} placeholder={tr("Conte aos visitantes o que faz, a sua experiência e o que distingue o seu trabalho.")} /></label>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 10 }}>
-          <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("Ilha")}<select value={island} onChange={e => { setIsland(e.target.value); setMunicipality(islands[e.target.value]?.[0] || ""); }} style={fieldStyle}>{Object.keys(islands).map(name => <option key={name}>{name}</option>)}</select></label>
-          <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("Concelho")}<select value={municipality} onChange={e => setMunicipality(e.target.value)} style={fieldStyle}>{(islands[island] || []).map(name => <option key={name}>{name}</option>)}</select></label>
-        </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 10 }}>
-          <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>Telefone<input value={phone} onChange={e => setPhone(e.target.value)} style={fieldStyle} placeholder="+238 991 23 45" inputMode="tel" /></label>
-          <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>Email comercial<input type="email" value={businessEmail} onChange={e => setBusinessEmail(e.target.value)} style={fieldStyle} placeholder="contacto@empresa.cv" /></label>
-        </div>
-        <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>Website<input value={websiteUrl} onChange={e => setWebsiteUrl(e.target.value)} style={fieldStyle} placeholder="https://www.empresa.cv" /></label>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 10 }}>
-          <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>Instagram<input value={instagramUrl} onChange={e => setInstagramUrl(e.target.value)} style={fieldStyle} placeholder="https://instagram.com/empresa" /></label>
-          <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>Facebook<input value={facebookUrl} onChange={e => setFacebookUrl(e.target.value)} style={fieldStyle} placeholder="https://facebook.com/empresa" /></label>
-          <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>LinkedIn<input value={linkedinUrl} onChange={e => setLinkedinUrl(e.target.value)} style={fieldStyle} placeholder="https://linkedin.com/company/empresa" /></label>
-        </div>
-        <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("WhatsApp (com indicativo)")}<input value={whatsapp} onChange={e => setWhatsapp(e.target.value)} style={fieldStyle} placeholder="238 991 23 45" inputMode="tel" /></label>
-        <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("Serviços oferecidos (separados por vírgulas)")}<input value={servicesText} onChange={e => setServicesText(e.target.value)} style={fieldStyle} placeholder={tr("Eletricidade, manutenção, instalações")} /><small style={{ color: "#64748B" }}>{tr("Até 15 serviços.")}</small></label>
-        {ownPage && <ProfessionalServicesManager page={ownPage} user={user} />}
-        <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("Anúncio principal da página")}<select value={featuredListingId} onChange={e => setFeaturedListingId(e.target.value)} disabled={busy || ownPage?.status === "suspended"} style={fieldStyle}>
-            <option value="">{tr("Escolher automaticamente o anúncio mais recente")}</option>
-            {ownListings.map(ad => <option key={ad.id} value={ad.id}>{ad.title}</option>)}
-          </select>
-          <small style={{ color: "#64748B" }}>{tr("Só aparecem anúncios publicados na sua própria conta. Os restantes continuam visíveis na página.")}</small>
-        </label>
-        <div style={{ display: "grid", gap: 8, border: "1px solid rgba(148,163,184,.22)", borderRadius: 12, padding: 12 }}>
-          <strong>{tr("Galeria profissional · ")}{ownPage?.gallery_urls.length || 0}/12{tr(" fotografias")}</strong>
-          <p style={{ color: "#64748B", fontSize: ".82rem", margin: 0 }}>{tr("JPG, PNG, WEBP ou AVIF · até 5 MB por fotografia.")}</p>
-          <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple disabled={busy || ownPage?.status === "suspended" || (ownPage?.gallery_urls.length || 0) >= 12} onChange={e => { const chosen = Array.from(e.target.files || []); e.target.value = ""; if (chosen.some(file => !["image/jpeg","image/png","image/webp","image/avif"].includes(file.type) || file.size > 5*1024*1024)) { setMessage(tr("Use apenas imagens JPG, PNG, WEBP ou AVIF até 5 MB cada.")); return; } if (chosen.length + (ownPage?.gallery_urls.length || 0) > 12) { setMessage(tr("A galeria permite no máximo 12 fotografias.")); return; } setFiles(chosen); }} style={{ color: "#34465A" }} />
-          {files.length > 0 && <span style={{ color: "#315D86", fontSize: ".82rem" }}>{files.length}{tr(" fotografia(s) selecionada(s), aguardam gravação.")}</span>}
-          {(ownPage?.gallery_urls || []).length > 0 && <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(115px,1fr))", gap: 8 }}>{ownPage!.gallery_urls.map((url,index) => <div key={url} style={{ position: "relative" }}><img src={url} alt={"Fotografia profissional " + (index+1)} style={{ width: "100%", aspectRatio: "1", objectFit: "cover", borderRadius: 9 }} /><button type="button" disabled={busy || ownPage?.status === "suspended"} onClick={() => void removePhoto(url)} style={{ fontFamily: "inherit", width: "100%", marginTop: 4, background: "#7F1D1D", color: "white", border: 0, borderRadius: 7, padding: ".4rem", cursor: "pointer" }}>{tr("Remover")}</button></div>)}</div>}
-        </div>
+        <details open style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: 14, background: "#FFFFFF" }}>
+          <summary style={{ cursor: "pointer", color: "#10243B", fontWeight: 850, fontSize: "1rem" }}>1. Identidade da empresa</summary>
+          <p style={{ color: "#64748B", fontSize: ".84rem", margin: "8px 0 14px", lineHeight: 1.5 }}>Comece pelo nome, endereço público e imagem que identifica a sua atividade.</p>
+          <div style={{ display: "grid", gap: 12 }}>
+            <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("Nome da empresa ou profissional")}<input required maxLength={120} value={businessName} onChange={e => updateBusinessName(e.target.value)} style={fieldStyle} placeholder={tr("Ex.: Oficina Santiago Auto")} /></label>
+            <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("Endereço da página")}<input required maxLength={70} value={slug} onChange={e => { setSlugTouched(true); setSlug(makeSlug(e.target.value)); }} style={fieldStyle} placeholder={tr("oficina-santiago-auto")} /><small style={{ color: "#64748B" }}>www.caboverdeconecta.com/profissional/{makeSlug(slug) || "nome-da-empresa"}</small></label>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 10 }}>
+              <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>Setor de atividade<input maxLength={100} value={sector} onChange={e => setSector(e.target.value)} style={fieldStyle} placeholder="Ex.: Turismo, comércio, tecnologia" /></label>
+              <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>Frase de apresentação<input maxLength={160} value={tagline} onChange={e => setTagline(e.target.value)} style={fieldStyle} placeholder="Uma frase curta sobre a empresa" /></label>
+            </div>
+            <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>Logótipo da empresa · PNG, JPG ou WEBP até 5 MB<input type="file" accept="image/png,image/jpeg,image/webp,image/avif" disabled={busy || ownPage?.status === "suspended"} onChange={e => { const file=e.target.files?.[0] || null; e.target.value=""; if (file && (!["image/png","image/jpeg","image/webp","image/avif"].includes(file.type) || file.size>5*1024*1024)) { setMessage("Use uma imagem PNG, JPG, WEBP ou AVIF até 5 MB."); return; } setLogoFile(file); }} style={{ color: "#34465A" }} /></label>
+            {logoFile && <span style={{ color: "#315D86", fontSize: ".82rem" }}>Novo logótipo selecionado: {logoFile.name}</span>}
+          </div>
+        </details>
+
+        <details style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: 14, background: "#FFFFFF" }}>
+          <summary style={{ cursor: "pointer", color: "#10243B", fontWeight: 850, fontSize: "1rem" }}>2. Apresentação e localização</summary>
+          <p style={{ color: "#64748B", fontSize: ".84rem", margin: "8px 0 14px", lineHeight: 1.5 }}>Explique o que faz e indique onde os clientes podem encontrar a sua empresa.</p>
+          <div style={{ display: "grid", gap: 12 }}>
+            <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("Apresentação")}<textarea maxLength={1800} rows={5} value={description} onChange={e => setDescription(e.target.value)} style={fieldStyle} placeholder={tr("Conte aos visitantes o que faz, a sua experiência e o que distingue o seu trabalho.")} /></label>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 10 }}>
+              <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("Ilha")}<select value={island} onChange={e => { setIsland(e.target.value); setMunicipality(islands[e.target.value]?.[0] || ""); }} style={fieldStyle}>{Object.keys(islands).map(name => <option key={name}>{name}</option>)}</select></label>
+              <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("Concelho")}<select value={municipality} onChange={e => setMunicipality(e.target.value)} style={fieldStyle}>{(islands[island] || []).map(name => <option key={name}>{name}</option>)}</select></label>
+            </div>
+          </div>
+        </details>
+
+        <details style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: 14, background: "#FFFFFF" }}>
+          <summary style={{ cursor: "pointer", color: "#10243B", fontWeight: 850, fontSize: "1rem" }}>3. Contactos e redes sociais</summary>
+          <p style={{ color: "#64748B", fontSize: ".84rem", margin: "8px 0 14px", lineHeight: 1.5 }}>Adicione os canais que pretende disponibilizar aos visitantes. Preencha apenas os que utiliza.</p>
+          <div style={{ display: "grid", gap: 12 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 10 }}>
+              <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>Telefone<input value={phone} onChange={e => setPhone(e.target.value)} style={fieldStyle} placeholder="+238 991 23 45" inputMode="tel" /></label>
+              <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>Email comercial<input type="email" value={businessEmail} onChange={e => setBusinessEmail(e.target.value)} style={fieldStyle} placeholder="contacto@empresa.cv" /></label>
+            </div>
+            <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>Website<input value={websiteUrl} onChange={e => setWebsiteUrl(e.target.value)} style={fieldStyle} placeholder="https://www.empresa.cv" /></label>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 10 }}>
+              <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>Instagram<input value={instagramUrl} onChange={e => setInstagramUrl(e.target.value)} style={fieldStyle} placeholder="https://instagram.com/empresa" /></label>
+              <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>Facebook<input value={facebookUrl} onChange={e => setFacebookUrl(e.target.value)} style={fieldStyle} placeholder="https://facebook.com/empresa" /></label>
+              <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>LinkedIn<input value={linkedinUrl} onChange={e => setLinkedinUrl(e.target.value)} style={fieldStyle} placeholder="https://linkedin.com/company/empresa" /></label>
+            </div>
+            <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("WhatsApp (com indicativo)")}<input value={whatsapp} onChange={e => setWhatsapp(e.target.value)} style={fieldStyle} placeholder="238 991 23 45" inputMode="tel" /></label>
+          </div>
+        </details>
+
+        <details style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: 14, background: "#FFFFFF" }}>
+          <summary style={{ cursor: "pointer", color: "#10243B", fontWeight: 850, fontSize: "1rem" }}>4. Serviços e anúncios</summary>
+          <p style={{ color: "#64748B", fontSize: ".84rem", margin: "8px 0 14px", lineHeight: 1.5 }}>Mostre os serviços principais e escolha qual anúncio publicado merece maior destaque.</p>
+          <div style={{ display: "grid", gap: 12 }}>
+            <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("Serviços oferecidos (separados por vírgulas)")}<input value={servicesText} onChange={e => setServicesText(e.target.value)} style={fieldStyle} placeholder={tr("Eletricidade, manutenção, instalações")} /><small style={{ color: "#64748B" }}>{tr("Até 15 serviços.")}</small></label>
+            {ownPage && <ProfessionalServicesManager page={ownPage} user={user} />}
+            <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("Anúncio principal da página")}<select value={featuredListingId} onChange={e => setFeaturedListingId(e.target.value)} disabled={busy || ownPage?.status === "suspended"} style={fieldStyle}>
+              <option value="">{tr("Escolher automaticamente o anúncio mais recente")}</option>
+              {ownListings.map(ad => <option key={ad.id} value={ad.id}>{ad.title}</option>)}
+            </select>
+            <small style={{ color: "#64748B" }}>{tr("Só aparecem anúncios publicados na sua própria conta. Os restantes continuam visíveis na página.")}</small>
+            </label>
+          </div>
+        </details>
+
+        <details style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: 14, background: "#FFFFFF" }}>
+          <summary style={{ cursor: "pointer", color: "#10243B", fontWeight: 850, fontSize: "1rem" }}>5. Fotografias da empresa</summary>
+          <p style={{ color: "#64748B", fontSize: ".84rem", margin: "8px 0 14px", lineHeight: 1.5 }}>Escolha imagens reais e nítidas dos seus trabalhos, instalações ou serviços. Pode adicionar até 12 fotografias.</p>
+          <div style={{ display: "grid", gap: 8 }}>
+            <strong>{tr("Galeria profissional · ")}{ownPage?.gallery_urls.length || 0}/12{tr(" fotografias")}</strong>
+            <p style={{ color: "#64748B", fontSize: ".82rem", margin: 0 }}>{tr("JPG, PNG, WEBP ou AVIF · até 5 MB por fotografia.")}</p>
+            <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple disabled={busy || ownPage?.status === "suspended" || (ownPage?.gallery_urls.length || 0) >= 12} onChange={e => { const chosen = Array.from(e.target.files || []); e.target.value = ""; if (chosen.some(file => !["image/jpeg","image/png","image/webp","image/avif"].includes(file.type) || file.size > 5*1024*1024)) { setMessage(tr("Use apenas imagens JPG, PNG, WEBP ou AVIF até 5 MB cada.")); return; } if (chosen.length + (ownPage?.gallery_urls.length || 0) > 12) { setMessage(tr("A galeria permite no máximo 12 fotografias.")); return; } setFiles(chosen); }} style={{ color: "#34465A" }} />
+            {files.length > 0 && <span style={{ color: "#315D86", fontSize: ".82rem" }}>{files.length}{tr(" fotografia(s) selecionada(s), aguardam gravação.")}</span>}
+            {(ownPage?.gallery_urls || []).length > 0 && <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(115px,1fr))", gap: 8 }}>{ownPage!.gallery_urls.map((url,index) => <div key={url} style={{ position: "relative" }}><img src={url} alt={"Fotografia profissional " + (index+1)} style={{ width: "100%", aspectRatio: "1", objectFit: "cover", borderRadius: 9 }} /><button type="button" disabled={busy || ownPage?.status === "suspended"} onClick={() => void removePhoto(url)} style={{ fontFamily: "inherit", width: "100%", marginTop: 4, background: "#7F1D1D", color: "white", border: 0, borderRadius: 7, padding: ".4rem", cursor: "pointer" }}>{tr("Remover")}</button></div>)}</div>}
+          </div>
+        </details>
         <button type="submit" disabled={busy || ownPage?.status === "suspended"} style={{ fontFamily: "inherit", background: busy ? "#64748B" : "#173B63", color: "white", border: 0, borderRadius: 10, padding: ".9rem 1rem", fontWeight: 850, cursor: busy ? "wait" : "pointer" }}>{busy ? tr("A guardar…") : ownPage ? tr("Guardar alterações") : tr("Criar página profissional")}</button>
       </form>
 
