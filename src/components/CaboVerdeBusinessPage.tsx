@@ -142,19 +142,19 @@ export default function CaboVerdeBusinessPage({ language = "pt" }: { language?: 
     <div style={{ minHeight: "100vh", background: "#F4F6F8", color: ink, fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
       <style>{`
         .cvb-header-inner { max-width: 1240px; margin: 0 auto; padding: 12px 24px; min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
-        .cvb-header-nav { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
-        .cvb-header-nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; max-width: 100%; padding: 10px 13px; border: 1px solid rgba(226,185,103,.62); border-radius: 10px; background: rgba(255,255,255,.08); color: #F5F8FC; text-decoration: none; text-align: center; font-size: .84rem; line-height: 1.25; font-weight: 750; overflow-wrap: normal; word-break: normal; transition: background .18s ease, border-color .18s ease; }
-        .cvb-header-nav a:hover, .cvb-header-nav a:focus-visible { background: rgba(214,166,79,.2); border-color: #E2B967; outline: 2px solid transparent; }
+        .cvb-header-nav { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+        .cvb-header-nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; max-width: 100%; padding: 8px 12px; border: 1px solid rgba(220,232,244,.22); border-radius: 999px; background: rgba(255,255,255,.045); color: #E8EFF6; text-decoration: none; text-align: center; font-size: .78rem; line-height: 1.2; font-weight: 650; letter-spacing: .005em; overflow-wrap: normal; word-break: normal; transition: background .18s ease, border-color .18s ease, color .18s ease; }
+        .cvb-header-nav a:hover, .cvb-header-nav a:focus-visible { background: rgba(214,166,79,.13); border-color: rgba(226,185,103,.72); color: #fff; outline: 2px solid transparent; }
         @media (max-width: 760px) {
-          .cvb-header-inner { align-items: stretch; flex-direction: column; gap: 14px; padding: 16px 18px; }
-          .cvb-header-inner > a:first-child { text-align: center; }
-          .cvb-header-inner > a:last-child { width: 100%; box-sizing: border-box; }
-          .cvb-header-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; width: 100%; }
-          .cvb-header-nav a { min-height: 64px; box-sizing: border-box; padding: 10px 9px; font-size: .82rem; }
+          .cvb-header-inner { align-items: flex-start; flex-direction: column; gap: 12px; padding: 14px 18px; }
+          .cvb-header-inner > a:first-child { text-align: left; }
+          .cvb-header-inner > a:last-child { width: auto; max-width: 100%; box-sizing: border-box; align-self: flex-start; }
+          .cvb-header-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; width: 100%; max-width: 520px; }
+          .cvb-header-nav a { min-height: 38px; box-sizing: border-box; padding: 7px 9px; font-size: .73rem; border-radius: 9px; }
         }
         @media (max-width: 360px) {
-          .cvb-header-nav { grid-template-columns: 1fr; }
-          .cvb-header-nav a { min-height: 48px; }
+          .cvb-header-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          .cvb-header-nav a { min-height: 40px; padding: 7px 6px; font-size: .7rem; }
         }
       `}</style>
       <header style={{ position: "sticky", top: 0, zIndex: 30, background: "rgba(12,29,49,.96)", backdropFilter: "blur(14px)", borderBottom: "1px solid rgba(255,255,255,.12)" }}>
