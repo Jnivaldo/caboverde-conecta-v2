@@ -140,17 +140,34 @@ export default function CaboVerdeBusinessPage({ language = "pt" }: { language?: 
 
   return (
     <div style={{ minHeight: "100vh", background: "#F4F6F8", color: ink, fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" }}>
+      <style>{`
+        .cvb-header-inner { max-width: 1240px; margin: 0 auto; padding: 12px 24px; min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+        .cvb-header-nav { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .cvb-header-nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; max-width: 100%; padding: 10px 13px; border: 1px solid rgba(226,185,103,.62); border-radius: 10px; background: rgba(255,255,255,.08); color: #F5F8FC; text-decoration: none; text-align: center; font-size: .84rem; line-height: 1.25; font-weight: 750; overflow-wrap: normal; word-break: normal; transition: background .18s ease, border-color .18s ease; }
+        .cvb-header-nav a:hover, .cvb-header-nav a:focus-visible { background: rgba(214,166,79,.2); border-color: #E2B967; outline: 2px solid transparent; }
+        @media (max-width: 760px) {
+          .cvb-header-inner { align-items: stretch; flex-direction: column; gap: 14px; padding: 16px 18px; }
+          .cvb-header-inner > a:first-child { text-align: center; }
+          .cvb-header-inner > a:last-child { width: 100%; box-sizing: border-box; }
+          .cvb-header-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; width: 100%; }
+          .cvb-header-nav a { min-height: 64px; box-sizing: border-box; padding: 10px 9px; font-size: .82rem; }
+        }
+        @media (max-width: 360px) {
+          .cvb-header-nav { grid-template-columns: 1fr; }
+          .cvb-header-nav a { min-height: 48px; }
+        }
+      `}</style>
       <header style={{ position: "sticky", top: 0, zIndex: 30, background: "rgba(12,29,49,.96)", backdropFilter: "blur(14px)", borderBottom: "1px solid rgba(255,255,255,.12)" }}>
-        <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 24px", minHeight: 76, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 18, flexWrap: "wrap" }}>
+        <div className="cvb-header-inner">
           <a href="/" style={{ color: "#fff", textDecoration: "none", display: "grid", gap: 2 }}>
             <strong style={{ fontSize: "1.18rem", letterSpacing: ".055em", fontWeight: 900 }}>{tr("CABO VERDE BUSINESS")}</strong>
             <span style={{ color: "#D5DFE9", fontSize: ".68rem", letterSpacing: ".11em", fontWeight: 700 }}>{tr("A montra empresarial de Cabo Verde para o mundo.")}</span>
           </a>
-          <nav aria-label="Navegação principal" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 20, flexWrap: "wrap" }}>
-            <a href="#empresas" style={{ color: "#EAF0F6", textDecoration: "none", fontSize: ".88rem", fontWeight: 700 }}>{tr("Descobrir empresas")}</a>
-            <a href="#vantagens" style={{ color: "#EAF0F6", textDecoration: "none", fontSize: ".88rem", fontWeight: 700 }}>{tr("Produtos e serviços")}</a>
-            <a href="#internacional" style={{ color: "#EAF0F6", textDecoration: "none", fontSize: ".88rem", fontWeight: 700 }}>{tr("Visibilidade que pode atravessar fronteiras")}</a>
-            <a href="/mercado" style={{ color: "#EAF0F6", textDecoration: "none", fontSize: ".88rem", fontWeight: 700 }}>{tr("Explorar o marketplace")}</a>
+          <nav className="cvb-header-nav" aria-label="Navegação principal">
+            <a href="#empresas">{tr("Descobrir empresas")}</a>
+            <a href="#vantagens">{tr("Produtos e serviços")}</a>
+            <a href="#internacional">{tr("Visibilidade que pode atravessar fronteiras")}</a>
+            <a href="/mercado">{tr("Explorar o marketplace")}</a>
           </nav>
           <a href="/profissional" style={action}>{tr("Apresentar a minha empresa")}</a>
         </div>
