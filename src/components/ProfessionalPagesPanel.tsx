@@ -826,8 +826,8 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
       </div>
       {ownPage?.status === "suspended" && <div role="alert" style={{ padding: 12, border: "1px solid #F59E0B", borderRadius: 10, color: "#946516" }}>{tr("Esta página foi suspensa pela administração. Pode consultar os dados, mas não pode alterá-los enquanto estiver suspensa.")}</div>}
       {message && <p role="status" style={{ color: message.includes("sucesso") || message.includes("guardada") ? "#166534" : "#1E293B", background: message.includes("sucesso") || message.includes("guardada") ? "#ECFDF3" : "#FFF7ED", border: "1px solid " + (message.includes("sucesso") || message.includes("guardada") ? "#BBF7D0" : "#FED7AA"), borderRadius: 10, padding: ".75rem .9rem", fontWeight: 650, lineHeight: 1.55, margin: "12px 0" }}>{message}</p>}
-      <form onSubmit={saveProfile} style={{ display: "grid", gap: 12, marginTop: 14 }}>
-        <details open style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: 14, background: "#FFFFFF" }}>
+      <form onSubmit={saveProfile} style={{ display: "grid", gap: 16, marginTop: 18 }}>
+        <details open style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: "16px 18px", background: "#FFFFFF", boxShadow: "0 3px 12px rgba(16,36,59,.045)" }}>
           <summary style={{ cursor: "pointer", color: "#10243B", fontWeight: 850, fontSize: "1rem" }}>1. Identidade da empresa</summary>
           <p style={{ color: "#64748B", fontSize: ".84rem", margin: "8px 0 14px", lineHeight: 1.5 }}>Comece pelo nome, endereço público e imagem que identifica a sua atividade.</p>
           <div style={{ display: "grid", gap: 12 }}>
@@ -873,7 +873,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
           <summary style={{ cursor: "pointer", color: "#10243B", fontWeight: 850, fontSize: "1rem" }}>4. Serviços e anúncios</summary>
           <p style={{ color: "#64748B", fontSize: ".84rem", margin: "8px 0 14px", lineHeight: 1.5 }}>Mostre os serviços principais e escolha qual anúncio publicado merece maior destaque.</p>
           <div style={{ display: "grid", gap: 12 }}>
-            <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("Serviços oferecidos (separados por vírgulas)")}<input value={servicesText} onChange={e => setServicesText(e.target.value)} style={fieldStyle} placeholder={tr("Eletricidade, manutenção, instalações")} /><small style={{ color: "#64748B" }}>{tr("Até 15 serviços.")}</small></label>
+            <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("Resumo dos serviços (até 15, separados por vírgulas)")}<input value={servicesText} onChange={e => setServicesText(e.target.value)} style={fieldStyle} placeholder={tr("Eletricidade, manutenção, instalações")} /><small style={{ color: "#64748B" }}>{tr("Até 15 serviços.")}</small></label>
             {ownPage && <ProfessionalServicesManager page={ownPage} user={user} />}
             <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("Anúncio principal da página")}<select value={featuredListingId} onChange={e => setFeaturedListingId(e.target.value)} disabled={busy || ownPage?.status === "suspended"} style={fieldStyle}>
               <option value="">{tr("Escolher automaticamente o anúncio mais recente")}</option>
