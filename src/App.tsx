@@ -2478,7 +2478,7 @@ export default function App() {
             flexWrap: "wrap",
           }}
         >
-          <div className="site-brand" style={{ display: "flex", alignItems: "center", gap: "0.85rem", minWidth: 0 }}>
+          <button type="button" className="site-brand" onClick={() => setTab("home")} aria-label={t("Voltar à página principal")} style={{ display: "flex", alignItems: "center", gap: "0.85rem", minWidth: 0, padding: 0, border: 0, background: "transparent", color: "inherit", textAlign: "left", cursor: "pointer" }}>
             <img
               src="/logo-principal.svg"
               alt={t("Símbolo CaboVerde Conecta")}
@@ -2494,22 +2494,28 @@ export default function App() {
                 {t("Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE")}
               </div>
             </div>
-          </div>
+          </button>
 
           <div className="mobile-nav-shell">
             <button type="button" className="mobile-nav-arrow" aria-label={t("Ver opções anteriores")} onClick={() => mobileNavRef.current?.scrollBy({ left: -190, behavior: "smooth" })}>‹</button>
             <nav ref={mobileNavRef} className="mobile-nav-marquee" aria-label={t("Navegação principal")}>
             <div className="mobile-nav-marquee-track">
-              {[
-                { key: "account", label: t("Minha Conta") },
-                ...(authUser ? [{ key: "myListings", label: t("Os Meus Anúncios") }, { key: "professional", label: t("Página Profissional") }] : []),
-                { key: "home", label: t("Início") },
-                { key: "publish", label: t("Publicar Anúncio") },
-                { key: "requests", label: t("Procuro & Ofereço") },
-                { key: "travel", label: t("Encomendas & Rotas") },
-                { key: "info", label: t("INFO") },
-                ...(canAdmin ? [{ key: "admin", label: t("Administração") }] : []),
-              ].map((item) => {
+              {(tab === "professional"
+                ? [
+                    { key: "home", label: t("Página Principal") },
+                    { key: "professional", label: t("Área Profissional") },
+                    { key: "account", label: t("Minha Conta") },
+                    ...(canAdmin ? [{ key: "admin", label: t("Administração") }] : []),
+                  ]
+                : [
+                    { key: "home", label: t("Início") },
+                    { key: "publish", label: t("Publicar Anúncio") },
+                    { key: "requests", label: t("Procuro & Ofereço") },
+                    { key: "travel", label: t("Encomendas & Rotas") },
+                    ...(authUser ? [{ key: "account", label: t("Minha Conta") }, { key: "myListings", label: t("Os Meus Anúncios") }, { key: "professional", label: t("Área Profissional") }] : [{ key: "account", label: t("Minha Conta") }]),
+                    { key: "info", label: t("INFO") },
+                    ...(canAdmin ? [{ key: "admin", label: t("Administração") }] : []),
+                  ]).map((item) => {
                 const active = tab === item.key;
                 return (
                   <button
@@ -3047,6 +3053,16 @@ export default function App() {
           </>
         )}
 
+        {tab === "professional" && (
+          <section aria-label={t("Área Profissional")} style={{ maxWidth: 1200, margin: "0 auto 1.25rem", padding: "1rem 1.1rem", border: "1px solid rgba(125,180,255,0.28)", borderRadius: 16, background: "linear-gradient(135deg, rgba(24,43,70,0.96), rgba(16,24,42,0.98))", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "0.85rem" }}>
+            <div>
+              <div style={{ color: "#7DB4FF", fontSize: ".72rem", fontWeight: 800, letterSpacing: ".12em", textTransform: "uppercase" }}>{t("CABOVERDE CONECTA")}</div>
+              <h1 style={{ margin: ".2rem 0", color: "#F8FAFC", fontSize: "1.35rem", fontWeight: 800 }}>{t("Área Profissional")}</h1>
+              <p style={{ margin: 0, color: "#CBD5E1", fontSize: ".9rem" }}>{t("Gira a sua página, os seus serviços e a forma como os clientes encontram o seu negócio.")}</p>
+            </div>
+            <button type="button" onClick={() => setTab("home")} style={{ border: "1px solid rgba(125,180,255,.55)", borderRadius: 10, padding: ".7rem 1rem", background: "#172B48", color: "#F8FAFC", fontWeight: 750, cursor: "pointer" }}>{t("← Voltar à página principal")}</button>
+          </section>
+          )}
         {tab === "professional" && (
           <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>{t("A carregar a página profissional…")}</div>}>
             <ProfessionalPagesPanel language={language} user={authUser} isAdmin={canAdmin} onAuthClick={() => setTab("account")} />
