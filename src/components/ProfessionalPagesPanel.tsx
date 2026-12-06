@@ -831,7 +831,21 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
         <div style={{ border: "1px solid #D7E1EB", borderRadius: 12, padding: "13px 14px", background: "#FFFFFF" }}><span style={{ color: "#64748B", fontSize: ".72rem", fontWeight: 800, letterSpacing: ".07em" }}>ANÚNCIOS PUBLICADOS</span><strong style={{ display: "block", color: "#10243B", fontSize: "1.35rem", marginTop: 3 }}>{ownListings.length}</strong></div>
         <div style={{ border: "1px solid #D7E1EB", borderRadius: 12, padding: "13px 14px", background: "#FFFFFF" }}><span style={{ color: "#64748B", fontSize: ".72rem", fontWeight: 800, letterSpacing: ".07em" }}>FOTOGRAFIAS</span><strong style={{ display: "block", color: "#10243B", fontSize: "1.35rem", marginTop: 3 }}>{ownPage?.gallery_urls.length || 0}/12</strong></div>
       </div>
-      <nav aria-label="Secções de gestão profissional" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))", gap: 8, marginBottom: 16 }}>
+      <style>{`
+        .professional-section-nav { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 8px; margin-bottom: 16px; }
+        .professional-section-nav button { box-sizing: border-box; min-width: 0; width: 100%; overflow-wrap: anywhere; }
+        @media (max-width: 560px) {
+          .professional-section-nav { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+          .professional-section-nav button { grid-template-columns: 26px minmax(0,1fr) !important; column-gap: 7px !important; padding: 10px 8px !important; min-height: 62px; }
+          .professional-section-nav button strong { font-size: .76rem !important; line-height: 1.2 !important; }
+          .professional-section-nav button span:last-child { display: none; }
+        }
+        @media (max-width: 359px) {
+          .professional-section-nav { grid-template-columns: minmax(0,1fr); }
+          .professional-section-nav button span:last-child { display: block; }
+        }
+      `}</style>
+      <nav className="professional-section-nav" aria-label="Secções de gestão profissional">
         {([
           ["identity","01","Identidade","Nome, logótipo e endereço"],
           ["presentation","02","Apresentação","Descrição e localização"],
@@ -840,7 +854,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
           ["gallery","05","Galeria","Fotografias da empresa"],
         ] as const).map(([key,number,label,description]) => {
           const selected = activeSection === key;
-          return <button key={key} type="button" onClick={() => setActiveSection(key)} aria-pressed={selected} style={{ display: "grid", gridTemplateColumns: "30px 1fr", alignItems: "center", columnGap: 9, rowGap: 3, textAlign: "left", padding: "12px", border: selected ? "2px solid #173B63" : "1px solid #CBD5E1", borderRadius: 12, background: selected ? "#EAF1F7" : "#FFFFFF", color: "#173B63", cursor: "pointer", fontFamily: "inherit", boxShadow: selected ? "0 3px 10px rgba(23,59,99,.10)" : "none" }}>
+          return <button className="professional-section-tab" key={key} type="button" onClick={() => setActiveSection(key)} aria-pressed={selected} style={{ display: "grid", gridTemplateColumns: "30px 1fr", alignItems: "center", columnGap: 9, rowGap: 3, textAlign: "left", padding: "12px", border: selected ? "2px solid #173B63" : "1px solid #CBD5E1", borderRadius: 12, background: selected ? "#EAF1F7" : "#FFFFFF", color: "#173B63", cursor: "pointer", fontFamily: "inherit", boxShadow: selected ? "0 3px 10px rgba(23,59,99,.10)" : "none" }}>
             <span style={{ gridRow: "span 2", display: "grid", placeItems: "center", width: 29, height: 29, borderRadius: 8, background: selected ? "#173B63" : "#E7EEF5", color: selected ? "#FFFFFF" : "#173B63", fontSize: ".72rem", fontWeight: 900 }}>{number}</span>
             <strong style={{ fontSize: ".86rem", lineHeight: 1.2 }}>{label}</strong>
             <span style={{ color: "#64748B", fontSize: ".7rem", lineHeight: 1.25 }}>{description}</span>
