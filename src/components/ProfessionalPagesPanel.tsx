@@ -824,10 +824,21 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
         </div>
         <p style={{ color: "#64748B", fontSize: ".82rem", margin: "9px 0 0", lineHeight: 1.5 }}>{tr("A sua página está mais forte quando apresenta informação clara, contactos e boas fotografias.")}</p>
       </div>
+      <div aria-label="Resumo da área profissional" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))", gap: 10, margin: "0 0 16px" }}>
+        <div style={{ border: "1px solid #D7E1EB", borderRadius: 12, padding: "13px 14px", background: "#FFFFFF" }}><span style={{ color: "#64748B", fontSize: ".72rem", fontWeight: 800, letterSpacing: ".07em" }}>ESTADO DA PÁGINA</span><strong style={{ display: "block", color: ownPage?.status === "active" ? "#166534" : ownPage?.status === "suspended" ? "#92400E" : "#334155", fontSize: "1rem", marginTop: 5 }}>{ownPage?.status === "active" ? "Publicada" : ownPage?.status === "suspended" ? "Suspensa" : "Por criar"}</strong></div>
+        <div style={{ border: "1px solid #D7E1EB", borderRadius: 12, padding: "13px 14px", background: "#FFFFFF" }}><span style={{ color: "#64748B", fontSize: ".72rem", fontWeight: 800, letterSpacing: ".07em" }}>SERVIÇOS NO PERFIL</span><strong style={{ display: "block", color: "#10243B", fontSize: "1.35rem", marginTop: 3 }}>{servicesText.split(",").filter(item => item.trim()).length}</strong></div>
+        <div style={{ border: "1px solid #D7E1EB", borderRadius: 12, padding: "13px 14px", background: "#FFFFFF" }}><span style={{ color: "#64748B", fontSize: ".72rem", fontWeight: 800, letterSpacing: ".07em" }}>ANÚNCIOS PUBLICADOS</span><strong style={{ display: "block", color: "#10243B", fontSize: "1.35rem", marginTop: 3 }}>{ownListings.length}</strong></div>
+        <div style={{ border: "1px solid #D7E1EB", borderRadius: 12, padding: "13px 14px", background: "#FFFFFF" }}><span style={{ color: "#64748B", fontSize: ".72rem", fontWeight: 800, letterSpacing: ".07em" }}>FOTOGRAFIAS</span><strong style={{ display: "block", color: "#10243B", fontSize: "1.35rem", marginTop: 3 }}>{ownPage?.gallery_urls.length || 0}/12</strong></div>
+      </div>
+      <nav aria-label="Navegação da gestão profissional" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(145px,1fr))", gap: 8, marginBottom: 16 }}>
+        {[
+          ["professional-identity","01","Identidade"],["professional-presentation","02","Apresentação"],["professional-contacts","03","Contactos"],["professional-services","04","Serviços e anúncios"],["professional-gallery","05","Galeria de fotos"],
+        ].map(([id,number,label]) => <a key={id} href={"#" + id} onClick={() => { const target=document.getElementById(id); if (target instanceof HTMLDetailsElement) target.open=true; }} style={{ display: "flex", alignItems: "center", gap: 9, padding: "11px 12px", border: "1px solid #D7E1EB", borderRadius: 10, background: "#F8FAFC", color: "#173B63", fontSize: ".84rem", fontWeight: 800, textDecoration: "none" }}><span style={{ display: "grid", placeItems: "center", width: 27, height: 27, borderRadius: 8, background: "#E7EEF5", color: "#173B63", fontSize: ".72rem" }}>{number}</span>{label}</a>)}
+      </nav>
       {ownPage?.status === "suspended" && <div role="alert" style={{ padding: 12, border: "1px solid #F59E0B", borderRadius: 10, color: "#946516" }}>{tr("Esta página foi suspensa pela administração. Pode consultar os dados, mas não pode alterá-los enquanto estiver suspensa.")}</div>}
       {message && <p role="status" style={{ color: message.includes("sucesso") || message.includes("guardada") ? "#166534" : "#1E293B", background: message.includes("sucesso") || message.includes("guardada") ? "#ECFDF3" : "#FFF7ED", border: "1px solid " + (message.includes("sucesso") || message.includes("guardada") ? "#BBF7D0" : "#FED7AA"), borderRadius: 10, padding: ".75rem .9rem", fontWeight: 650, lineHeight: 1.55, margin: "12px 0" }}>{message}</p>}
       <form onSubmit={saveProfile} style={{ display: "grid", gap: 16, marginTop: 18 }}>
-        <details open style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: "16px 18px", background: "#FFFFFF", boxShadow: "0 3px 12px rgba(16,36,59,.045)" }}>
+        <details id="professional-identity" open style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: "16px 18px", background: "#FFFFFF", boxShadow: "0 3px 12px rgba(16,36,59,.045)" }}>
           <summary style={{ cursor: "pointer", color: "#10243B", fontWeight: 850, fontSize: "1rem" }}>1. Identidade da empresa</summary>
           <p style={{ color: "#64748B", fontSize: ".84rem", margin: "8px 0 14px", lineHeight: 1.5 }}>Comece pelo nome, endereço público e imagem que identifica a sua atividade.</p>
           <div style={{ display: "grid", gap: 12 }}>
@@ -841,7 +852,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
             {logoFile && <span style={{ color: "#315D86", fontSize: ".82rem" }}>Novo logótipo selecionado: {logoFile.name}</span>}
           </div>
         </details>
-        <details style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: 14, background: "#FFFFFF" }}>
+        <details id="professional-presentation" style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: 14, background: "#FFFFFF" }}>
           <summary style={{ cursor: "pointer", color: "#10243B", fontWeight: 850, fontSize: "1rem" }}>2. Apresentação e localização</summary>
           <p style={{ color: "#64748B", fontSize: ".84rem", margin: "8px 0 14px", lineHeight: 1.5 }}>Explique o que faz e indique onde os clientes podem encontrar a sua empresa.</p>
           <div style={{ display: "grid", gap: 12 }}>
@@ -852,7 +863,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
             </div>
           </div>
         </details>
-        <details style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: 14, background: "#FFFFFF" }}>
+        <details id="professional-contacts" style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: 14, background: "#FFFFFF" }}>
           <summary style={{ cursor: "pointer", color: "#10243B", fontWeight: 850, fontSize: "1rem" }}>3. Contactos e redes sociais</summary>
           <p style={{ color: "#64748B", fontSize: ".84rem", margin: "8px 0 14px", lineHeight: 1.5 }}>Adicione os canais que pretende disponibilizar aos visitantes. Preencha apenas os que utiliza.</p>
           <div style={{ display: "grid", gap: 12 }}>
@@ -869,7 +880,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
             <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("WhatsApp (com indicativo)")}<input value={whatsapp} onChange={e => setWhatsapp(e.target.value)} style={fieldStyle} placeholder="238 991 23 45" inputMode="tel" /></label>
           </div>
         </details>
-        <details style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: 14, background: "#FFFFFF" }}>
+        <details id="professional-services" style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: 14, background: "#FFFFFF" }}>
           <summary style={{ cursor: "pointer", color: "#10243B", fontWeight: 850, fontSize: "1rem" }}>4. Serviços e anúncios</summary>
           <p style={{ color: "#64748B", fontSize: ".84rem", margin: "8px 0 14px", lineHeight: 1.5 }}>Mostre os serviços principais e escolha qual anúncio publicado merece maior destaque.</p>
           <div style={{ display: "grid", gap: 12 }}>
@@ -883,7 +894,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
             </label>
           </div>
         </details>
-        <details style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: 14, background: "#FFFFFF" }}>
+        <details id="professional-gallery" style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: 14, background: "#FFFFFF" }}>
           <summary style={{ cursor: "pointer", color: "#10243B", fontWeight: 850, fontSize: "1rem" }}>5. Fotografias da empresa</summary>
           <p style={{ color: "#64748B", fontSize: ".84rem", margin: "8px 0 14px", lineHeight: 1.5 }}>Escolha imagens reais e nítidas dos seus trabalhos, instalações ou serviços. Pode adicionar até 12 fotografias.</p>
           <div style={{ display: "grid", gap: 12 }}>
