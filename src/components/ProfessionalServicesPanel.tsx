@@ -9,9 +9,9 @@ type Service = {
   sort_order: number; is_active: boolean;
 };
 
-const card: React.CSSProperties = { background: "#17263D", border: "1px solid #647B98", borderRadius: 14, overflow: "hidden", boxShadow: "0 8px 24px rgba(2,6,23,.22)" };
+const card: React.CSSProperties = { background: "#FFFFFF", border: "1px solid #D5DEE8", borderRadius: 14, overflow: "hidden", boxShadow: "0 4px 14px rgba(16,36,59,.06)" };
 const field: React.CSSProperties = { width: "100%", boxSizing: "border-box", padding: ".72rem .85rem", borderRadius: 9, border: "1px solid #CBD5E1", background: "#fff", color: "#10243B", font: "inherit" };
-const button: React.CSSProperties = { border: 0, borderRadius: 9, padding: ".65rem .9rem", background: "#2563EB", color: "#fff", fontWeight: 750, cursor: "pointer" };
+const button: React.CSSProperties = { border: 0, borderRadius: 9, padding: ".65rem .9rem", background: "#173B63", color: "#fff", fontWeight: 750, cursor: "pointer" };
 
 function slugify(value: string) {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70);
@@ -128,10 +128,10 @@ export function ProfessionalServicesManager({ page, user }: { page: BusinessPage
       <div style={{ background: "#F8FAFC", border: "1px solid #CBD5E1", borderRadius: 14, padding: "14px 16px", boxShadow: "0 2px 8px rgba(15,23,42,.08)" }}><span style={{ color: "#166534", fontSize: ".76rem", fontWeight: 900, letterSpacing: ".12em" }}>CATÁLOGO EMPRESARIAL</span>
         <h2 style={{ color: "#10243B", fontSize: "1.25rem", fontWeight: 850, margin: ".3rem 0" }}>{canManage ? "Gerir serviços e produtos" : "Serviços e experiências"}</h2>
         <p style={{ color: "#334155", fontSize: ".96rem", fontWeight: 650, lineHeight: 1.65, margin: 0 }}>{canManage ? "Cada serviço pode ter uma página própria, fotografias ou vídeo e um link partilhável." : "Explore os serviços e produtos desta empresa."}</p></div>
-      {canManage && <span style={{ color: "#E2E8F0", fontSize: ".84rem", fontWeight: 700 }}>{items.length} serviço(s)</span>}
+      {canManage && <span style={{ color: "#334155", fontSize: ".84rem", fontWeight: 700 }}>{items.length} serviço(s)</span>}
     </div>
     {canManage && <form onSubmit={(event) => void save(event)} style={{ ...card, padding: 16, display: "grid", gap: 10 }}>
-      <strong style={{ color: "#F8FAFC" }}>{editing ? "Editar serviço ou produto" : "Adicionar serviço ou produto"}</strong>
+      <strong style={{ color: "#10243B" }}>{editing ? "Editar serviço ou produto" : "Adicionar serviço ou produto"}</strong>
       <label style={{ color: "#E2E8F0", fontSize: ".84rem", fontWeight: 700 }}>Nome do serviço / produto<input required maxLength={100} value={title} onChange={e => setTitle(e.target.value)} placeholder="Ex.: Alojamento no Tarrafal" style={field}/></label>
       <label style={{ color: "#E2E8F0", fontSize: ".84rem", fontWeight: 700 }}>Descrição curta<textarea maxLength={220} rows={2} value={summary} onChange={e => setSummary(e.target.value)} placeholder="Uma frase para apresentar este serviço..." style={field}/></label>
       <label style={{ color: "#E2E8F0", fontSize: ".84rem", fontWeight: 700 }}>Descrição completa<textarea maxLength={3000} rows={4} value={description} onChange={e => setDescription(e.target.value)} placeholder="Explique o que está incluído, condições e informações úteis..." style={field}/></label>
@@ -139,13 +139,13 @@ export function ProfessionalServicesManager({ page, user }: { page: BusinessPage
       {mediaType === "image" ? <><label style={{ color: "#E2E8F0", fontSize: ".84rem", fontWeight: 700 }}>Fotografia principal<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={e => setMediaFile(e.target.files?.[0] || null)} style={{ ...field, color: "#E2E8F0", background: "transparent" }}/></label><label style={{ color: "#E2E8F0", fontSize: ".84rem", fontWeight: 700 }}>Ou endereço de imagem (opcional)<input type="url" value={mediaUrl} onChange={e => setMediaUrl(e.target.value)} placeholder="https://..." style={field}/></label></> : <label style={{ color: "#E2E8F0", fontSize: ".84rem", fontWeight: 700 }}>Link do vídeo<input required type="url" value={mediaUrl} onChange={e => setMediaUrl(e.target.value)} placeholder="https://youtube.com/watch?v=..." style={field}/></label>}
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}><button type="submit" disabled={busy} style={button}>{busy ? "A guardar…" : editing ? "Guardar serviço" : "Adicionar serviço"}</button>{editing && <button type="button" onClick={resetForm} style={{ ...button, background: "#334155" }}>Cancelar</button>}</div>
     </form>}
-    {feedback && <p role="status" style={{ color: "#86EFAC", margin: 0, fontSize: ".84rem" }}>{feedback}</p>}
-    {loading ? <p style={{ color: "#F1F5F9", fontWeight: 650 }}>A carregar catálogo…</p> : items.length === 0 ? <div style={{ ...card, padding: 18, color: "#F1F5F9", fontWeight: 600, lineHeight: 1.6 }}>{canManage ? "Ainda não adicionou serviços. Comece por alojamento, excursões ou experiências." : "Esta empresa ainda não publicou serviços individuais."}</div> :
+    {feedback && <p role="status" style={{ color: "#166534", margin: 0, fontSize: ".84rem" }}>{feedback}</p>}
+    {loading ? <p style={{ color: "#334155", fontWeight: 650 }}>A carregar catálogo…</p> : items.length === 0 ? <div style={{ ...card, padding: 18, color: "#F1F5F9", fontWeight: 600, lineHeight: 1.6 }}>{canManage ? "Ainda não adicionou serviços. Comece por alojamento, excursões ou experiências." : "Esta empresa ainda não publicou serviços individuais."}</div> :
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,250px),1fr))", gap: 12 }}>
         {items.filter(item => canManage || item.is_active).map(item => <article key={item.id} style={card}>
           {item.media_url && (item.media_type === "video" ? (isDirectVideo(item.media_url) ? <video src={item.media_url} controls preload="metadata" style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", background: "#070B18" }}/> : <iframe src={videoEmbed(item.media_url)} title={item.title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen style={{ width: "100%", aspectRatio: "16/9", border: 0, background: "#070B18" }}/>) : <img src={item.media_url} alt={item.title} loading="lazy" style={{ width: "100%", aspectRatio: "16/9", objectFit: "cover", display: "block" }}/>)}
           <div style={{ padding: 14, display: "grid", gap: 8 }}><strong style={{ color: "#F8FAFC", fontSize: "1.02rem" }}>{item.title}</strong>{item.summary && <p style={{ color: "#F1F5F9", fontSize: ".9rem", lineHeight: 1.6, margin: 0 }}>{item.summary}</p>}
-            <a href={"/profissional/" + page.slug + "/servico/" + item.slug} style={{ color: "#BFDBFE", background: "#243B5A", border: "1px solid #45658B", borderRadius: 9, padding: ".62rem .8rem", display: "inline-flex", width: "fit-content", fontWeight: 850, textDecoration: "none" }}>Ver detalhes →</a>
+            <a href={"/profissional/" + page.slug + "/servico/" + item.slug} style={{ color: "#173B63", background: "#EEF4F9", border: "1px solid #CBD5E1", borderRadius: 9, padding: ".62rem .8rem", display: "inline-flex", width: "fit-content", fontWeight: 850, textDecoration: "none" }}>Ver detalhes →</a>
             {canManage && <div style={{ display: "flex", flexWrap: "wrap", gap: 7, borderTop: "1px solid rgba(181,195,216,.14)", paddingTop: 9 }}><button type="button" disabled={busy} onClick={() => startEdit(item)} style={{ ...button, background: "#334155", padding: ".5rem .7rem" }}>Editar</button><button type="button" disabled={busy} onClick={() => void toggle(item)} style={{ ...button, background: item.is_active ? "#92400E" : "#166534", padding: ".5rem .7rem" }}>{item.is_active ? "Ocultar" : "Publicar"}</button><button type="button" disabled={busy} onClick={() => void remove(item)} style={{ ...button, background: "#991B1B", padding: ".5rem .7rem" }}>Eliminar</button></div>}
             {canManage && <span style={{ color: item.is_active ? "#86EFAC" : "#FCD34D", fontSize: ".76rem" }}>{item.is_active ? "Publicado" : "Oculto"}</span>}
           </div>
