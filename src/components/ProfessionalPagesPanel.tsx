@@ -460,6 +460,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
   const [activePhotoIndex, setActivePhotoIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [shareMessage, setShareMessage] = useState("");
+  const [activeSection, setActiveSection] = useState<"identity" | "presentation" | "contacts" | "services" | "gallery">("identity");
 
   useEffect(() => {
     if (!publicMode || (publicPage?.gallery_urls.length || 0) < 2 || lightboxOpen) return;
@@ -830,15 +831,30 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
         <div style={{ border: "1px solid #D7E1EB", borderRadius: 12, padding: "13px 14px", background: "#FFFFFF" }}><span style={{ color: "#64748B", fontSize: ".72rem", fontWeight: 800, letterSpacing: ".07em" }}>ANÚNCIOS PUBLICADOS</span><strong style={{ display: "block", color: "#10243B", fontSize: "1.35rem", marginTop: 3 }}>{ownListings.length}</strong></div>
         <div style={{ border: "1px solid #D7E1EB", borderRadius: 12, padding: "13px 14px", background: "#FFFFFF" }}><span style={{ color: "#64748B", fontSize: ".72rem", fontWeight: 800, letterSpacing: ".07em" }}>FOTOGRAFIAS</span><strong style={{ display: "block", color: "#10243B", fontSize: "1.35rem", marginTop: 3 }}>{ownPage?.gallery_urls.length || 0}/12</strong></div>
       </div>
-      <nav aria-label="Navegação da gestão profissional" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(145px,1fr))", gap: 8, marginBottom: 16 }}>
-        {[
-          ["professional-identity","01","Identidade"],["professional-presentation","02","Apresentação"],["professional-contacts","03","Contactos"],["professional-services","04","Serviços e anúncios"],["professional-gallery","05","Galeria de fotos"],
-        ].map(([id,number,label]) => <a key={id} href={"#" + id} onClick={() => { const target=document.getElementById(id); if (target instanceof HTMLDetailsElement) target.open=true; }} style={{ display: "flex", alignItems: "center", gap: 9, padding: "11px 12px", border: "1px solid #D7E1EB", borderRadius: 10, background: "#F8FAFC", color: "#173B63", fontSize: ".84rem", fontWeight: 800, textDecoration: "none" }}><span style={{ display: "grid", placeItems: "center", width: 27, height: 27, borderRadius: 8, background: "#E7EEF5", color: "#173B63", fontSize: ".72rem" }}>{number}</span>{label}</a>)}
+      <nav aria-label="Secções de gestão profissional" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))", gap: 8, marginBottom: 16 }}>
+        {([
+          ["identity","01","Identidade","Nome, logótipo e endereço"],
+          ["presentation","02","Apresentação","Descrição e localização"],
+          ["contacts","03","Contactos","Telefone, WhatsApp e redes"],
+          ["services","04","Serviços e anúncios","Catálogo e destaque"],
+          ["gallery","05","Galeria","Fotografias da empresa"],
+        ] as const).map(([key,number,label,description]) => {
+          const selected = activeSection === key;
+          return <button key={key} type="button" onClick={() => setActiveSection(key)} aria-pressed={selected} style={{ display: "grid", gridTemplateColumns: "30px 1fr", alignItems: "center", columnGap: 9, rowGap: 3, textAlign: "left", padding: "12px", border: selected ? "2px solid #173B63" : "1px solid #CBD5E1", borderRadius: 12, background: selected ? "#EAF1F7" : "#FFFFFF", color: "#173B63", cursor: "pointer", fontFamily: "inherit", boxShadow: selected ? "0 3px 10px rgba(23,59,99,.10)" : "none" }}>
+            <span style={{ gridRow: "span 2", display: "grid", placeItems: "center", width: 29, height: 29, borderRadius: 8, background: selected ? "#173B63" : "#E7EEF5", color: selected ? "#FFFFFF" : "#173B63", fontSize: ".72rem", fontWeight: 900 }}>{number}</span>
+            <strong style={{ fontSize: ".86rem", lineHeight: 1.2 }}>{label}</strong>
+            <span style={{ color: "#64748B", fontSize: ".7rem", lineHeight: 1.25 }}>{description}</span>
+          </button>;
+        })}
       </nav>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap", margin: "0 0 10px" }}>
+        <div><span style={{ color: "#64748B", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".1em" }}>ÁREA DE TRABALHO</span><h2 style={{ margin: ".2rem 0 0", color: "#0F172A", fontSize: "1.2rem" }}>{({identity:"Identidade da empresa",presentation:"Apresentação e localização",contacts:"Contactos e redes sociais",services:"Serviços e anúncios",gallery:"Galeria de fotografias"})[activeSection]}</h2></div>
+        <span style={{ color: "#475569", background: "#F1F5F9", border: "1px solid #CBD5E1", borderRadius: 99, padding: ".4rem .7rem", fontSize: ".76rem", fontWeight: 800 }}>Secção {(["identity","presentation","contacts","services","gallery"] as const).indexOf(activeSection)+1} de 5</span>
+      </div>
       {ownPage?.status === "suspended" && <div role="alert" style={{ padding: 12, border: "1px solid #F59E0B", borderRadius: 10, color: "#946516" }}>{tr("Esta página foi suspensa pela administração. Pode consultar os dados, mas não pode alterá-los enquanto estiver suspensa.")}</div>}
       {message && <p role="status" style={{ color: message.includes("sucesso") || message.includes("guardada") ? "#166534" : "#1E293B", background: message.includes("sucesso") || message.includes("guardada") ? "#ECFDF3" : "#FFF7ED", border: "1px solid " + (message.includes("sucesso") || message.includes("guardada") ? "#BBF7D0" : "#FED7AA"), borderRadius: 10, padding: ".75rem .9rem", fontWeight: 650, lineHeight: 1.55, margin: "12px 0" }}>{message}</p>}
       <form onSubmit={saveProfile} style={{ display: "grid", gap: 16, marginTop: 18 }}>
-        <details id="professional-identity" open style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: "16px 18px", background: "#FFFFFF", boxShadow: "0 3px 12px rgba(16,36,59,.045)" }}>
+        {activeSection === "identity" && (<details id="professional-identity" open style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: "16px 18px", background: "#FFFFFF", boxShadow: "0 3px 12px rgba(16,36,59,.045)" }}>
           <summary style={{ cursor: "pointer", color: "#10243B", fontWeight: 850, fontSize: "1rem" }}>1. Identidade da empresa</summary>
           <p style={{ color: "#64748B", fontSize: ".84rem", margin: "8px 0 14px", lineHeight: 1.5 }}>Comece pelo nome, endereço público e imagem que identifica a sua atividade.</p>
           <div style={{ display: "grid", gap: 12 }}>
@@ -851,8 +867,8 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
             <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>Logótipo da empresa · PNG, JPG ou WEBP até 5 MB<input type="file" accept="image/png,image/jpeg,image/webp,image/avif" disabled={busy || ownPage?.status === "suspended"} onChange={e => { const file=e.target.files?.[0] || null; e.target.value=""; if (file && (!["image/png","image/jpeg","image/webp","image/avif"].includes(file.type) || file.size>5*1024*1024)) { setMessage("Use uma imagem PNG, JPG, WEBP ou AVIF até 5 MB."); return; } setLogoFile(file); }} style={{ color: "#34465A" }} /></label>
             {logoFile && <span style={{ color: "#315D86", fontSize: ".82rem" }}>Novo logótipo selecionado: {logoFile.name}</span>}
           </div>
-        </details>
-        <details id="professional-presentation" style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: 14, background: "#FFFFFF" }}>
+        </details>)}
+        {activeSection === "presentation" && (<details id="professional-presentation" style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: 14, background: "#FFFFFF" }}>
           <summary style={{ cursor: "pointer", color: "#10243B", fontWeight: 850, fontSize: "1rem" }}>2. Apresentação e localização</summary>
           <p style={{ color: "#64748B", fontSize: ".84rem", margin: "8px 0 14px", lineHeight: 1.5 }}>Explique o que faz e indique onde os clientes podem encontrar a sua empresa.</p>
           <div style={{ display: "grid", gap: 12 }}>
@@ -862,8 +878,8 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
               <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("Concelho")}<select value={municipality} onChange={e => setMunicipality(e.target.value)} style={fieldStyle}>{(islands[island] || []).map(name => <option key={name}>{name}</option>)}</select></label>
             </div>
           </div>
-        </details>
-        <details id="professional-contacts" style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: 14, background: "#FFFFFF" }}>
+        </details>)}
+        {activeSection === "contacts" && (<details id="professional-contacts" style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: 14, background: "#FFFFFF" }}>
           <summary style={{ cursor: "pointer", color: "#10243B", fontWeight: 850, fontSize: "1rem" }}>3. Contactos e redes sociais</summary>
           <p style={{ color: "#64748B", fontSize: ".84rem", margin: "8px 0 14px", lineHeight: 1.5 }}>Adicione os canais que pretende disponibilizar aos visitantes. Preencha apenas os que utiliza.</p>
           <div style={{ display: "grid", gap: 12 }}>
@@ -879,8 +895,8 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
             </div>
             <label style={{ display: "grid", gap: 6, color: "#34465A", fontSize: ".86rem", fontWeight: 700 }}>{tr("WhatsApp (com indicativo)")}<input value={whatsapp} onChange={e => setWhatsapp(e.target.value)} style={fieldStyle} placeholder="238 991 23 45" inputMode="tel" /></label>
           </div>
-        </details>
-        <details id="professional-services" style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: 14, background: "#FFFFFF" }}>
+        </details>)}
+        {activeSection === "services" && (<details id="professional-services" style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: 14, background: "#FFFFFF" }}>
           <summary style={{ cursor: "pointer", color: "#10243B", fontWeight: 850, fontSize: "1rem" }}>4. Serviços e anúncios</summary>
           <p style={{ color: "#64748B", fontSize: ".84rem", margin: "8px 0 14px", lineHeight: 1.5 }}>Mostre os serviços principais e escolha qual anúncio publicado merece maior destaque.</p>
           <div style={{ display: "grid", gap: 12 }}>
@@ -893,8 +909,8 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
             <small style={{ color: "#64748B" }}>{tr("Só aparecem anúncios publicados na sua própria conta. Os restantes continuam visíveis na página.")}</small>
             </label>
           </div>
-        </details>
-        <details id="professional-gallery" style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: 14, background: "#FFFFFF" }}>
+        </details>)}
+        {activeSection === "gallery" && (<details id="professional-gallery" style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: 14, background: "#FFFFFF" }}>
           <summary style={{ cursor: "pointer", color: "#10243B", fontWeight: 850, fontSize: "1rem" }}>5. Fotografias da empresa</summary>
           <p style={{ color: "#64748B", fontSize: ".84rem", margin: "8px 0 14px", lineHeight: 1.5 }}>Escolha imagens reais e nítidas dos seus trabalhos, instalações ou serviços. Pode adicionar até 12 fotografias.</p>
           <div style={{ display: "grid", gap: 12 }}>
@@ -904,7 +920,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
             {files.length > 0 && <span style={{ color: "#315D86", fontSize: ".82rem" }}>{files.length}{tr(" fotografia(s) selecionada(s), aguardam gravação.")}</span>}
             {(ownPage?.gallery_urls || []).length > 0 && <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(115px,1fr))", gap: 8 }}>{ownPage!.gallery_urls.map((url,index) => <div key={url} style={{ position: "relative" }}><img src={url} alt={"Fotografia profissional " + (index+1)} style={{ width: "100%", aspectRatio: "1", objectFit: "cover", borderRadius: 9 }} /><button type="button" disabled={busy || ownPage?.status === "suspended"} onClick={() => void removePhoto(url)} style={{ fontFamily: "inherit", width: "100%", marginTop: 4, background: "#7F1D1D", color: "white", border: 0, borderRadius: 7, padding: ".4rem", cursor: "pointer" }}>{tr("Remover")}</button></div>)}</div>}
           </div>
-        </details>
+        </details>)}
         <button type="submit" disabled={busy || ownPage?.status === "suspended"} style={{ fontFamily: "inherit", background: busy ? "#64748B" : "#173B63", color: "white", border: 0, borderRadius: 10, padding: ".9rem 1rem", fontWeight: 850, cursor: busy ? "wait" : "pointer" }}>{busy ? tr("A guardar…") : ownPage ? tr("Guardar alterações") : tr("Criar página profissional")}</button>
       </form>
 
