@@ -168,6 +168,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Abrir fotografia ": "Open photo ",
     " publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!": " published on CaboVerde Conecta. I would like more information. Thank you!",
     "Política de Privacidade": "Privacy Policy",
+    "Empresas & Oportunidades": "Businesses & Opportunities",
     "Feito para ligar Cabo Verde.": "Made to connect Cabo Verde.",
     "Todos os direitos reservados.": "All rights reserved.",
     "A sua conta está autenticada": "Your account is signed in",
@@ -588,6 +589,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Mais opções no telemóvel ↗": "Plus d’options sur mobile ↗",
     "Endereço copiado. Já pode colar no Instagram, YouTube ou onde desejar.": "Adresse copiée. Vous pouvez maintenant la coller sur Instagram, YouTube ou ailleurs.",
     "Política de Privacidade": "Politique de confidentialité",
+    "Empresas & Oportunidades": "Entreprises et opportunités",
     "Feito para ligar Cabo Verde.": "Fait pour connecter le Cabo Verde.",
     "Todos os direitos reservados.": "Tous droits réservés.",
     "A sua conta está autenticada": "Votre compte est connecté",
@@ -1002,6 +1004,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Mais opções no telemóvel ↗": "Más opciones en el móvil ↗",
     "Endereço copiado. Já pode colar no Instagram, YouTube ou onde desejar.": "Dirección copiada. Ya puedes pegarla en Instagram, YouTube o donde quieras.",
     "Política de Privacidade": "Política de privacidad",
+    "Empresas & Oportunidades": "Empresas y oportunidades",
     "Feito para ligar Cabo Verde.": "Hecho para conectar Cabo Verde.",
     "Todos os direitos reservados.": "Todos los derechos reservados.",
     "A sua conta está autenticada": "Tu cuenta está conectada",
@@ -2478,7 +2481,7 @@ export default function App() {
             flexWrap: "wrap",
           }}
         >
-          <div className="site-brand" style={{ display: "flex", alignItems: "center", gap: "0.85rem", minWidth: 0 }}>
+          <button type="button" className="site-brand" onClick={() => setTab("home")} aria-label={t("Voltar à página principal")} style={{ display: "flex", alignItems: "center", gap: "0.85rem", minWidth: 0, padding: 0, border: 0, background: "transparent", color: "inherit", textAlign: "left", cursor: "pointer" }}>
             <img
               src="/logo-principal.svg"
               alt={t("Símbolo CaboVerde Conecta")}
@@ -2494,22 +2497,28 @@ export default function App() {
                 {t("Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE")}
               </div>
             </div>
-          </div>
+          </button>
 
           <div className="mobile-nav-shell">
             <button type="button" className="mobile-nav-arrow" aria-label={t("Ver opções anteriores")} onClick={() => mobileNavRef.current?.scrollBy({ left: -190, behavior: "smooth" })}>‹</button>
             <nav ref={mobileNavRef} className="mobile-nav-marquee" aria-label={t("Navegação principal")}>
             <div className="mobile-nav-marquee-track">
-              {[
-                { key: "account", label: t("Minha Conta") },
-                ...(authUser ? [{ key: "myListings", label: t("Os Meus Anúncios") }, { key: "professional", label: t("Página Profissional") }] : []),
-                { key: "home", label: t("Início") },
-                { key: "publish", label: t("Publicar Anúncio") },
-                { key: "requests", label: t("Procuro & Ofereço") },
-                { key: "travel", label: t("Encomendas & Rotas") },
-                { key: "info", label: t("INFO") },
-                ...(canAdmin ? [{ key: "admin", label: t("Administração") }] : []),
-              ].map((item) => {
+              {(tab === "professional"
+                ? [
+                    { key: "home", label: t("Página Principal") },
+                    { key: "professional", label: t("Área Profissional") },
+                    { key: "account", label: t("Minha Conta") },
+                    ...(canAdmin ? [{ key: "admin", label: t("Administração") }] : []),
+                  ]
+                : [
+                    { key: "home", label: t("Início") },
+                    { key: "publish", label: t("Publicar Anúncio") },
+                    { key: "requests", label: t("Procuro & Ofereço") },
+                    { key: "travel", label: t("Encomendas & Rotas") },
+                    ...(authUser ? [{ key: "account", label: t("Minha Conta") }, { key: "myListings", label: t("Os Meus Anúncios") }, { key: "professional", label: t("Área Profissional") }] : [{ key: "account", label: t("Minha Conta") }]),
+
+                    ...(canAdmin ? [{ key: "admin", label: t("Administração") }] : []),
+                  ]).map((item) => {
                 const active = tab === item.key;
                 return (
                   <button
@@ -2518,9 +2527,7 @@ export default function App() {
                     className="main-nav-button"
                     aria-current={active ? "page" : undefined}
                     onClick={() => {
-                      if (item.key === "info") {
-                        window.location.href = "/info";
-                      } else if (item.key === "travel") {
+                      if (item.key === "travel") {
                         window.location.href = "/encomendas-rotas";
                       } else if (item.key === "myListings") {
                         setTab("account");
@@ -3047,6 +3054,16 @@ export default function App() {
           </>
         )}
 
+        {tab === "professional" && (
+          <section aria-label={t("Área Profissional")} style={{ maxWidth: 1200, margin: "0 auto 1.25rem", padding: "1rem 1.1rem", border: "1px solid rgba(125,180,255,0.28)", borderRadius: 16, background: "linear-gradient(135deg, rgba(24,43,70,0.96), rgba(16,24,42,0.98))", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "0.85rem" }}>
+            <div>
+              <div style={{ color: "#7DB4FF", fontSize: ".72rem", fontWeight: 800, letterSpacing: ".12em", textTransform: "uppercase" }}>{t("CABOVERDE CONECTA")}</div>
+              <h1 style={{ margin: ".2rem 0", color: "#F8FAFC", fontSize: "1.35rem", fontWeight: 800 }}>{t("Área Profissional")}</h1>
+              <p style={{ margin: 0, color: "#CBD5E1", fontSize: ".9rem" }}>{t("Gira a sua página, os seus serviços e a forma como os clientes encontram o seu negócio.")}</p>
+            </div>
+            <button type="button" onClick={() => setTab("home")} style={{ border: "1px solid rgba(125,180,255,.55)", borderRadius: 10, padding: ".7rem 1rem", background: "#172B48", color: "#F8FAFC", fontWeight: 750, cursor: "pointer" }}>{t("← Voltar à página principal")}</button>
+          </section>
+          )}
         {tab === "professional" && (
           <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>{t("A carregar a página profissional…")}</div>}>
             <ProfessionalPagesPanel language={language} user={authUser} isAdmin={canAdmin} onAuthClick={() => setTab("account")} />
@@ -3645,6 +3662,7 @@ export default function App() {
           </div>
           <div style={{ display: "grid", alignContent: "start", gap: ".7rem" }}>
             <strong style={{ color: "#F8FAFC", fontSize: ".9rem", letterSpacing: ".04em" }}>{t("INFORMAÇÃO")}</strong>
+            <a href="/info" style={{ color: "#D7E6F4", textDecoration: "none", fontSize: ".9rem", fontWeight: 700 }}>{t("Empresas & Oportunidades")}</a>
             <button type="button" onClick={() => setPrivacyOpen(true)} style={{ justifySelf: "start", border: 0, padding: 0, background: "transparent", color: "#D7E6F4", textDecoration: "none", fontSize: ".9rem", cursor: "pointer", textAlign: "left" }}>{t("Política de Privacidade")}</button>
             <span style={{ color: "#8192AA", fontSize: ".82rem", lineHeight: 1.55 }}>{t("A sua confiança e a proteção dos seus dados são importantes para nós.")}</span>
           </div>
