@@ -168,6 +168,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Abrir fotografia ": "Open photo ",
     " publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!": " published on CaboVerde Conecta. I would like more information. Thank you!",
     "Política de Privacidade": "Privacy Policy",
+    "Empresas & Oportunidades": "Businesses & Opportunities",
     "Feito para ligar Cabo Verde.": "Made to connect Cabo Verde.",
     "Todos os direitos reservados.": "All rights reserved.",
     "A sua conta está autenticada": "Your account is signed in",
@@ -588,6 +589,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Mais opções no telemóvel ↗": "Plus d’options sur mobile ↗",
     "Endereço copiado. Já pode colar no Instagram, YouTube ou onde desejar.": "Adresse copiée. Vous pouvez maintenant la coller sur Instagram, YouTube ou ailleurs.",
     "Política de Privacidade": "Politique de confidentialité",
+    "Empresas & Oportunidades": "Entreprises et opportunités",
     "Feito para ligar Cabo Verde.": "Fait pour connecter le Cabo Verde.",
     "Todos os direitos reservados.": "Tous droits réservés.",
     "A sua conta está autenticada": "Votre compte est connecté",
@@ -1002,6 +1004,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Mais opções no telemóvel ↗": "Más opciones en el móvil ↗",
     "Endereço copiado. Já pode colar no Instagram, YouTube ou onde desejar.": "Dirección copiada. Ya puedes pegarla en Instagram, YouTube o donde quieras.",
     "Política de Privacidade": "Política de privacidad",
+    "Empresas & Oportunidades": "Empresas y oportunidades",
     "Feito para ligar Cabo Verde.": "Hecho para conectar Cabo Verde.",
     "Todos os direitos reservados.": "Todos los derechos reservados.",
     "A sua conta está autenticada": "Tu cuenta está conectada",
@@ -2513,7 +2516,7 @@ export default function App() {
                     { key: "requests", label: t("Procuro & Ofereço") },
                     { key: "travel", label: t("Encomendas & Rotas") },
                     ...(authUser ? [{ key: "account", label: t("Minha Conta") }, { key: "myListings", label: t("Os Meus Anúncios") }, { key: "professional", label: t("Área Profissional") }] : [{ key: "account", label: t("Minha Conta") }]),
-                    { key: "info", label: t("INFO") },
+
                     ...(canAdmin ? [{ key: "admin", label: t("Administração") }] : []),
                   ]).map((item) => {
                 const active = tab === item.key;
@@ -2524,9 +2527,7 @@ export default function App() {
                     className="main-nav-button"
                     aria-current={active ? "page" : undefined}
                     onClick={() => {
-                      if (item.key === "info") {
-                        window.location.href = "/info";
-                      } else if (item.key === "travel") {
+                      if (item.key === "travel") {
                         window.location.href = "/encomendas-rotas";
                       } else if (item.key === "myListings") {
                         setTab("account");
@@ -3661,6 +3662,7 @@ export default function App() {
           </div>
           <div style={{ display: "grid", alignContent: "start", gap: ".7rem" }}>
             <strong style={{ color: "#F8FAFC", fontSize: ".9rem", letterSpacing: ".04em" }}>{t("INFORMAÇÃO")}</strong>
+            <a href="/info" style={{ color: "#D7E6F4", textDecoration: "none", fontSize: ".9rem", fontWeight: 700 }}>{t("Empresas & Oportunidades")}</a>
             <button type="button" onClick={() => setPrivacyOpen(true)} style={{ justifySelf: "start", border: 0, padding: 0, background: "transparent", color: "#D7E6F4", textDecoration: "none", fontSize: ".9rem", cursor: "pointer", textAlign: "left" }}>{t("Política de Privacidade")}</button>
             <span style={{ color: "#8192AA", fontSize: ".82rem", lineHeight: 1.55 }}>{t("A sua confiança e a proteção dos seus dados são importantes para nós.")}</span>
           </div>
