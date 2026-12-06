@@ -868,7 +868,7 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
       {ownPage?.status === "suspended" && <div role="alert" style={{ padding: 12, border: "1px solid #F59E0B", borderRadius: 10, color: "#946516" }}>{tr("Esta página foi suspensa pela administração. Pode consultar os dados, mas não pode alterá-los enquanto estiver suspensa.")}</div>}
       {message && <p role="status" style={{ color: message.includes("sucesso") || message.includes("guardada") ? "#166534" : "#1E293B", background: message.includes("sucesso") || message.includes("guardada") ? "#ECFDF3" : "#FFF7ED", border: "1px solid " + (message.includes("sucesso") || message.includes("guardada") ? "#BBF7D0" : "#FED7AA"), borderRadius: 10, padding: ".75rem .9rem", fontWeight: 650, lineHeight: 1.55, margin: "12px 0" }}>{message}</p>}
       <form onSubmit={saveProfile} style={{ display: "grid", gap: 16, marginTop: 18 }}>
-        {activeSection === "identity" && (<section id="professional-identity" open style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: "16px 18px", background: "#FFFFFF", boxShadow: "0 3px 12px rgba(16,36,59,.045)" }}>
+        {activeSection === "identity" && (<section id="professional-identity" style={{ border: "1px solid #CBD5E1", borderRadius: 14, padding: "16px 18px", background: "#FFFFFF", boxShadow: "0 3px 12px rgba(16,36,59,.045)" }}>
           <h3 style={{ margin: 0, color: "#0F172A", fontWeight: 850, fontSize: "1.02rem", letterSpacing: "-.01em" }}>1. Identidade da empresa</h3>
           <p style={{ color: "#64748B", fontSize: ".84rem", margin: "8px 0 14px", lineHeight: 1.5 }}>Comece pelo nome, endereço público e imagem que identifica a sua atividade.</p>
           <div style={{ display: "grid", gap: 12 }}>
