@@ -314,7 +314,7 @@ export default function EmployerRecruiterPortal({ user, onAuthClick }: Props) {
                 <span style={{ color: "#334155", fontSize: ".76rem", fontWeight: 850, letterSpacing: ".04em" }}>CANDIDATURA · {new Date(a.created_at).toLocaleDateString("pt-PT")}</span>
                 <span style={{ display: "inline-flex", alignItems: "center", borderRadius: 999, padding: ".32rem .7rem", background: a.status === "hired" ? "#DCFCE7" : a.status === "rejected" ? "#FEE2E2" : a.status === "shortlisted" ? "#FEF3C7" : a.status === "under_review" ? "#DBEAFE" : "#E2E8F0", color: a.status === "hired" ? "#166534" : a.status === "rejected" ? "#991B1B" : a.status === "shortlisted" ? "#92400E" : a.status === "under_review" ? "#1D4ED8" : "#334155", fontSize: ".74rem", fontWeight: 900 }}>{statusLabel(a.status)}</span>
               </div>
-              <div style={{ padding: "1rem", display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(210px,260px)", gap: "1rem", alignItems: "center" }}>
+              <div style={{ padding: "1rem", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: "1rem", alignItems: "center" }}>
                 <div style={{ minWidth: 0 }}>
                   <div style={{ color: "#64748B", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".08em", textTransform: "uppercase" }}>Vaga a que se candidatou</div>
                   <h3 style={{ color: "#0F172A", fontSize: "1.05rem", fontWeight: 900, margin: ".2rem 0 .65rem", lineHeight: 1.35 }}>{a.job_vacancies?.title ?? "Oferta de emprego"}</h3>
