@@ -2610,7 +2610,11 @@ export default function App() {
                   boxShadow: authUser && !authLoading ? "0 0 0 3px rgba(52,211,153,.14)" : "none",
                 }}
               />
-              {authLoading ? t("A verificar sessão...") : authUser ? t("Sessão iniciada") : t("Não autenticado")}
+              {authLoading ? t("A verificar sessão...") : authUser ? (
+                <span style={{ display: "inline-block", maxWidth: 64, whiteSpace: "normal", lineHeight: 1.05, textAlign: "center" }}>
+                  {t("Sessão")}<br />{t("iniciada")}
+                </span>
+              ) : t("Não autenticado")}
             </div>
             <React.Suspense fallback={<span role="status" style={{ color: "#AFC0D6", fontSize: ".78rem" }}>{t("A carregar notificações…")}</span>}><NotificationCenter language={language} userId={authUser?.id ?? null} onNavigate={(nextTab) => setTab(nextTab)} /></React.Suspense>
             </div>
