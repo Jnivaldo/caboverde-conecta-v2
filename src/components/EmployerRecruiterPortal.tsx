@@ -87,7 +87,9 @@ export default function EmployerRecruiterPortal({ user, onAuthClick }: Props) {
     event.preventDefault();
     if (!user || !company) return;
     setSaving(true); setFeedback("");
-    const payload = { ...company, owner_user_id: user.id, updated_at: new Date().toISOString() };
+    const { id, ...companyFields } = company;
+    const payload = { ...companyFields, owner_user_id: user.id, updated_at: new Date().toISOString() };
+    if (id) Object.assign(payload, { id });
     const { data, error } = await supabase.from("employer_companies").upsert(payload, { onConflict: "owner_user_id" }).select("*").single();
     if (error) setFeedback("Não foi possível guardar o perfil da empresa: " + error.message);
     else { setCompany(data as Company); setFeedback("Perfil da empresa guardado com sucesso."); }
