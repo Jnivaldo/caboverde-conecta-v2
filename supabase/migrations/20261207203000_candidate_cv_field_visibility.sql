@@ -8,7 +8,7 @@ alter table public.candidate_profiles
 update public.candidate_profiles
 set public_fields = array(
   select distinct field_name
-  from unnest(coalesce(public_fields, '{}'::text[]) || array['contact_email','contact_phone']) as field_name
+  from unnest(coalesce(public_fields, '{}'::text[]) || array['contact_email','contact_phone']) as fields(field_name)
 )
 where show_contact_details = true;
 
@@ -46,7 +46,7 @@ returns table (
 )
 language sql
 security definer
-set search_path = public
+set search_path = ''
 stable
 as $$
   select
