@@ -4,7 +4,7 @@
 
 -- Move sensitive candidate details out of the publicly-readable CV table.
 create table if not exists public.candidate_profile_private (
-  user_id uuid primary key references auth.users(id) on delete cascade,
+  user_id uuid primary key references public.candidate_profiles(user_id) on delete cascade,
   birth_date date,
   driver_license text not null default '' check (char_length(driver_license) <= 120),
   updated_at timestamptz not null default now()
