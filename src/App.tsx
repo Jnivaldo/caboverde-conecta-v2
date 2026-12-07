@@ -2594,7 +2594,7 @@ export default function App() {
                 border: authUser ? "1px solid rgba(56,214,160,.42)" : "1px solid rgba(181,195,216,.2)",
                 background: authUser ? "rgba(16,185,129,.12)" : "rgba(21,31,51,.72)",
                 color: authUser ? "#6EE7B7" : "#B5C3D8",
-                fontSize: "clamp(0.62rem, 2.7vw, 0.74rem)",
+                fontSize: "clamp(0.54rem, 2.2vw, 0.64rem)",
                 fontWeight: 700,
                 whiteSpace: "nowrap",
               }}
@@ -2611,8 +2611,8 @@ export default function App() {
                 }}
               />
               {authLoading ? t("A verificar sessão...") : authUser ? (
-                <span style={{ display: "inline-block", maxWidth: 64, whiteSpace: "normal", lineHeight: 1.05, textAlign: "center" }}>
-                  {t("Sessão")}<br />{t("iniciada")}
+                <span style={{ display: "inline-block", whiteSpace: "nowrap", lineHeight: 1, textAlign: "center", fontSize: "0.92em", letterSpacing: "-0.015em" }}>
+                  {t("Sessão iniciada")}
                 </span>
               ) : t("Não autenticado")}
             </div>
