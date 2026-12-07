@@ -18,13 +18,11 @@ alter table public.candidate_profile_private
 
 -- Move existing personal data into the owner-only table before removing it from
 -- the publicly readable candidate profile row.
-insert into public.candidate_profile_private (user_id, birth_date, driver_license, nationality, municipality, updated_at)
-select user_id, birth_date, driver_license, coalesce(nationality, ''), coalesce(municipality, ''), now()
+insert into public.candidate_profile_private (user_id, nationality, municipality, updated_at)
+select user_id, coalesce(nationality, ''), coalesce(municipality, ''), now()
 from public.candidate_profiles
 on conflict (user_id) do update
-set birth_date = coalesce(excluded.birth_date, public.candidate_profile_private.birth_date),
-    driver_license = case when excluded.driver_license <> '' then excluded.driver_license else public.candidate_profile_private.driver_license end,
-    nationality = case when excluded.nationality <> '' then excluded.nationality else public.candidate_profile_private.nationality end,
+set nationality = case when excluded.nationality <> '' then excluded.nationality else public.candidate_profile_private.nationality end,
     municipality = case when excluded.municipality <> '' then excluded.municipality else public.candidate_profile_private.municipality end,
     updated_at = now();
 
