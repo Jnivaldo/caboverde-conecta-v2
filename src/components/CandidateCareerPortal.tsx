@@ -137,18 +137,19 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
     async function loadProfile() {
       setLoading(true); setFeedback(""); setPublicNotFound(false);
       const selectFields = "id,user_id,profile_slug,full_name,professional_title,island,municipality,professional_summary,experience,education,skills,availability,is_public,photo_path,show_contact_details,birth_date,nationality,driver_license,experience_entries,education_entries,languages,certifications,created_at,updated_at";
-      const publicSelectFields = "id,user_id,profile_slug,full_name,professional_title,island,municipality,professional_summary,experience,education,skills,availability,is_public,photo_path,show_contact_details,nationality,experience_entries,education_entries,languages,certifications,created_at,updated_at";
       if (cvSlug) {
-        const { data, error } = await supabase.from("candidate_profiles").select(publicSelectFields).eq("profile_slug", cvSlug).eq("is_public", true).maybeSingle();
+        const { data, error } = await supabase.rpc("get_public_candidate_profile", { p_profile_slug: cvSlug });
+        const publicData = Array.isArray(data) ? data[0] : data;
         if (!active) return;
-        if (error || !data) setPublicNotFound(true);
+        if (error || !publicData) setPublicNotFound(true);
         else {
-          setProfile(data as CandidateProfile);
-          if (data.show_contact_details) {
+          const publicProfile = { ...publicData, user_id: "" } as CandidateProfile;
+          setProfile(publicProfile);
+          if (publicData.show_contact_details) {
             const { data: publicContact } = await supabase.rpc("get_public_candidate_contact", { p_profile_slug: cvSlug });
-            if (publicContact?.[0]) setContact({ user_id: data.user_id, contact_email: publicContact[0].contact_email ?? "", contact_phone: publicContact[0].contact_phone ?? "" });
+            if (publicContact?.[0]) setContact({ user_id: "", contact_email: publicContact[0].contact_email ?? "", contact_phone: publicContact[0].contact_phone ?? "" });
           }
-          if (data.photo_path) await refreshPhoto(data.photo_path);
+          if (publicData.photo_path) await refreshPhoto(publicData.photo_path);
         }
         setLoading(false); return;
       }
