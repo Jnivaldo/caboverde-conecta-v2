@@ -1305,8 +1305,6 @@ const MonetizationPanel = React.lazy(() => import("./components/MonetizationPane
 const ListingPaymentsPanel = React.lazy(() => import("./components/ListingPaymentsPanel"));
 const FinancePanel = React.lazy(() => import("./components/FinancePanel"));
 const ListingReportsPanel = React.lazy(() => import("./components/ListingReportsPanel"));
-const ProfessionalPagesPanel = React.lazy(() => import("./components/ProfessionalPagesPanel"));
-const ProfessionalDirectoryShowcase = React.lazy(() => import("./components/ProfessionalDirectoryShowcase"));
 const ConectaEncomendasRotas = React.lazy(() => import("./components/ConectaEncomendasRotas"));
 
 
@@ -2421,17 +2419,6 @@ export default function App() {
 
   if (window.location.pathname === "/encomendas-rotas") return <React.Suspense fallback={<div style={{padding:40}}>{t("A carregar…")}</div>}>{authLoading ? <div role="status" style={{padding:40,color:"#B5C3D8"}}>{t("A verificar a sua sessão…")}</div> : <ConectaEncomendasRotas language={language} user={authUser} isAdmin={canAdmin} onAuthClick={() => { window.history.pushState({}, "", "/"); setTab("account"); }} />}</React.Suspense>;
 
-  if (window.location.pathname.replace(/\/+$/, "") === "/profissional") {
-    return <React.Suspense fallback={<div style={{ padding: 40, color: "#B5C3D8" }}>{t("A carregar…")}</div>}><ProfessionalPagesPanel language={language} user={authUser} isAdmin={canAdmin} onAuthClick={() => { window.history.pushState({}, "", "/"); setTab("account"); }} /></React.Suspense>;
-  }
-
-  const professionalRouteMatch = window.location.pathname.match(/^\/profissional\/([^/]+)\/?$/);
-  if (professionalRouteMatch) {
-    let slug = professionalRouteMatch[1];
-    try { slug = decodeURIComponent(slug); } catch { /* keep the path segment as-is */ }
-    return <React.Suspense fallback={<div style={{ padding: 40, color: "#B5C3D8" }}>{t("A carregar…")}</div>}><ProfessionalPagesPanel language={language} user={authUser} isAdmin={canAdmin} initialSlug={slug} onAuthClick={() => { window.location.href = "/"; setTab("account"); }} /></React.Suspense>;
-  }
-
   const previewCategory = useCustomCategory ? customCategory.trim() : pubCategory;
   const previewSubcategory = useCustomCategory || useCustomSubcategory ? customSubcategory.trim() : pubSubcategory;
   const previewTitle = title.trim() || "O título do seu anúncio aparecerá aqui";
@@ -2492,7 +2479,7 @@ export default function App() {
             <div className="mobile-nav-marquee-track">
               {[
                 { key: "account", label: t("Minha Conta") },
-                ...(authUser ? [{ key: "myListings", label: t("Os Meus Anúncios") }, { key: "professional", label: t("Página Profissional") }] : []),
+                ...(authUser ? [{ key: "myListings", label: t("Os Meus Anúncios") }] : []),
                 { key: "home", label: t("Início") },
                 { key: "publish", label: t("Publicar Anúncio") },
                 { key: "requests", label: t("Procuro & Ofereço") },
@@ -2709,10 +2696,6 @@ export default function App() {
                   document.getElementById("public-listings-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
                 }}
               />
-            </React.Suspense>
-
-            <React.Suspense fallback={<div style={{ minHeight: 180 }} />}>
-              <ProfessionalDirectoryShowcase language={language} />
             </React.Suspense>
 
             <section
@@ -2963,7 +2946,6 @@ export default function App() {
                         <div className="premium-showcase-content">
                           <span className="premium-category">{t(ad.category)}</span>
                           <h3><a href={`/anuncio/${encodeURIComponent(ad.id)}`} onClick={(event) => { if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); openListingDetails(ad); }} style={{ color: "inherit", textDecoration: "none" }}>{ad.title}</a></h3>
-                          {professionalPageSlugs[ad.ownerAccountId] && <a href={"/profissional/" + professionalPageSlugs[ad.ownerAccountId]} style={{ color: "#93C5FD", fontSize: ".78rem", fontWeight: 750, textDecoration: "none" }}>{t("Conhecer empresa / profissional →")}</a>}
                           <span className="premium-location">⌖ {ad.municipality}{ad.island ? ", " + ad.island : ""}</span>
                           <strong className="premium-price">{ad.price || t("Preço sob consulta")}</strong>
                           <div className="premium-card-actions">
@@ -3011,7 +2993,6 @@ export default function App() {
                     </div>
 
                     <button type="button" onClick={() => openListingDetails(ad)} style={{ ...secondaryBtnStyle, width: "100%", marginTop: "0.15rem", borderColor: "rgba(96,165,250,0.4)", color: "#BFDBFE" }}>{t("Ver detalhes do anúncio")} <span aria-hidden="true">→</span></button>
-                    {professionalPageSlugs[ad.ownerAccountId] && <a href={"/profissional/" + professionalPageSlugs[ad.ownerAccountId]} style={{ color: "#93C5FD", fontSize: ".82rem", fontWeight: 750, textDecoration: "none" }}>{t("Conhecer empresa / profissional →")}</a>}
                     {(mediaByListing[ad.id] || []).some((media) => media.type === "video") && (
                       <div style={{ display: "flex", gap: 6, overflowX: "auto" }}>
                         {(mediaByListing[ad.id] || []).filter((media) => media.type === "video").map((media) => (
@@ -3045,12 +3026,6 @@ export default function App() {
               </>
             )}
           </>
-        )}
-
-        {tab === "professional" && (
-          <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>{t("A carregar a página profissional…")}</div>}>
-            <ProfessionalPagesPanel language={language} user={authUser} isAdmin={canAdmin} onAuthClick={() => setTab("account")} />
-          </React.Suspense>
         )}
 
         {tab === "requests" && (
