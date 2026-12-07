@@ -137,29 +137,28 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
     async function loadProfile() {
       setLoading(true); setFeedback(""); setPublicNotFound(false);
       const selectFields = "id,user_id,profile_slug,full_name,professional_title,island,professional_summary,experience,education,skills,availability,is_public,photo_path,show_contact_details,public_fields,experience_entries,education_entries,languages,certifications,created_at,updated_at";
-      const publicSelectFields = "id,profile_slug,full_name,professional_title,island,municipality,professional_summary,experience,education,skills,availability,is_public,photo_path,show_contact_details,nationality,experience_entries,education_entries,languages,certifications,created_at,updated_at";
+      const publicSelectFields = "id,profile_slug,full_name,professional_title,island,professional_summary,experience,education,skills,availability,is_public,photo_path,public_fields,experience_entries,education_entries,languages,certifications,created_at,updated_at";
       if (cvSlug) {
         const { data, error } = await supabase.from("candidate_profiles").select(publicSelectFields).eq("profile_slug", cvSlug).eq("is_public", true).maybeSingle();
         if (!active) return;
         if (error || !data) setPublicNotFound(true);
         else {
-          const publicProfile = { ...data, user_id: "", birth_date: null, driver_license: "" } as CandidateProfile;
+          const { data: publicDetails } = await supabase.rpc("get_public_candidate_details", { p_profile_slug: cvSlug });
+          const details = publicDetails?.[0] ?? {};
+          const publicProfile = { ...data, user_id: "", municipality: details.municipality ?? "", nationality: details.nationality ?? "", birth_date: details.birth_date ?? null, driver_license: details.driver_license ?? "" } as CandidateProfile;
           setProfile(publicProfile);
-          if (data.show_contact_details) {
-            const { data: publicContact } = await supabase.rpc("get_public_candidate_contact", { p_profile_slug: cvSlug });
-            if (publicContact?.[0]) setContact({ user_id: "", contact_email: publicContact[0].contact_email ?? "", contact_phone: publicContact[0].contact_phone ?? "" });
-          }
+          setContact({ user_id: "", contact_email: details.contact_email ?? "", contact_phone: details.contact_phone ?? "" });
           if (data.photo_path) await refreshPhoto(data.photo_path);
         }
         setLoading(false); return;
       }
       if (!user) { setProfile(null); setLoading(false); return; }
       const { data, error } = await supabase.from("candidate_profiles").select(selectFields).eq("user_id", user.id).maybeSingle();
-      const { data: privateData, error: privateError } = await supabase.from("candidate_profile_private").select("birth_date,driver_license").eq("user_id", user.id).maybeSingle();
+      const { data: privateData, error: privateError } = await supabase.from("candidate_profile_private").select("birth_date,driver_license,nationality,municipality").eq("user_id", user.id).maybeSingle();
       if (!active) return;
       if (error) setFeedback("Não foi possível carregar o seu perfil. Tente novamente.");
       if (privateError) setFeedback("Os dados privados do currículo ainda não estão disponíveis. A configuração da área de privacidade precisa de ser aplicada.");
-      const next = data ? { ...data, birth_date: privateData?.birth_date ?? null, driver_license: privateData?.driver_license ?? "" } as CandidateProfile : emptyProfile(user.id, user.email ?? "");
+      const next = data ? { ...data, birth_date: privateData?.birth_date ?? null, driver_license: privateData?.driver_license ?? "", nationality: privateData?.nationality ?? "", municipality: privateData?.municipality ?? "" } as CandidateProfile : emptyProfile(user.id, user.email ?? "");
       if (!next.professional_summary?.trim()) next.professional_summary = DEFAULT_PROFESSIONAL_SUMMARY;
       const { data: ownContact } = await supabase.from("candidate_profile_contacts").select("user_id,contact_email,contact_phone").eq("user_id", user.id).maybeSingle();
       setContact((ownContact as CandidateContact | null) ?? { user_id: user.id, contact_email: user.email ?? "", contact_phone: "" });
