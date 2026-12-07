@@ -15,7 +15,7 @@ type Vacancy = {
 };
 type Candidate = {
   profile_slug: string; full_name: string; professional_title: string; island: string; municipality: string;
-  professional_summary: string; skills: string[]; availability: string; nationality: string;
+  professional_summary: string; skills: string[]; availability: string; municipality?: string | null;
   experience_entries: Array<{ role?: string; company?: string; period?: string; description?: string }>;
   education_entries: Array<{ course?: string; institution?: string; period?: string }>;
   languages: string[]; certifications: string;
@@ -50,6 +50,7 @@ export default function EmployerRecruiterPortal({ user, onAuthClick }: Props) {
   const [schemaMissing, setSchemaMissing] = useState(false);
   const [search, setSearch] = useState("");
   const [island, setIsland] = useState("");
+  const [municipality, setMunicipality] = useState("");
   const [availability, setAvailability] = useState("available");
   const [editingId, setEditingId] = useState("");
   const [vacancyForm, setVacancyForm] = useState({
@@ -130,16 +131,40 @@ export default function EmployerRecruiterPortal({ user, onAuthClick }: Props) {
   }
 
   async function searchCandidates(event?: React.FormEvent) {
-    event?.preventDefault(); setSaving(true); setFeedback("");
-    const publicFields = "profile_slug,full_name,professional_title,island,municipality,professional_summary,skills,availability,nationality,experience_entries,education_entries,languages,certifications";
+    event?.preventDefault();
+    if (!company?.id) {
+      setCandidates([]);
+      setFeedback("Para consultar o Banco de Currículos, guarde primeiro o perfil da sua empresa.");
+      return;
+    }
+    setSaving(true); setFeedback("");
+    // Select only the public CV fields. Municipality and contact details live in
+    // private tables and are retrieved only through the consent-aware RPC.
+    const publicFields = "profile_slug,full_name,professional_title,island,professional_summary,skills,availability,experience_entries,education_entries,languages,certifications";
     let query = supabase.from("candidate_profiles").select(publicFields).eq("is_public", true).order("updated_at", { ascending: false }).limit(60);
     if (island) query = query.eq("island", island);
     if (availability) query = query.eq("availability", availability);
-    const term = search.trim().replace(/[%,_().]/g, " ").replace(/\s+/g, " ").trim();
-    if (term) query = query.or(`full_name.ilike.%${term}%,professional_title.ilike.%${term}%,professional_summary.ilike.%${term}%`);
     const { data, error } = await query;
-    if (error) setFeedback("Não foi possível pesquisar candidatos: " + error.message);
-    else setCandidates((data ?? []) as Candidate[]);
+    if (error) {
+      setFeedback("Não foi possível pesquisar currículos públicos: " + error.message);
+      setCandidates([]);
+      setSaving(false);
+      return;
+    }
+    const term = search.trim().toLocaleLowerCase("pt-PT");
+    const requestedMunicipality = municipality.trim().toLocaleLowerCase("pt-PT");
+    const enriched = await Promise.all((data ?? []).map(async (candidate: any) => {
+      const { data: details } = await supabase.rpc("get_public_candidate_details", { p_profile_slug: candidate.profile_slug });
+      const allowedDetails = Array.isArray(details) ? details[0] : details;
+      return { ...candidate, municipality: allowedDetails?.municipality ?? null } as Candidate;
+    }));
+    const filtered = enriched.filter((candidate) => {
+      const matchesMunicipality = !requestedMunicipality || (candidate.municipality ?? "").toLocaleLowerCase("pt-PT").includes(requestedMunicipality);
+      const searchable = [candidate.full_name, candidate.professional_title, candidate.professional_summary, ...(candidate.skills ?? [])].join(" ").toLocaleLowerCase("pt-PT");
+      return matchesMunicipality && (!term || searchable.includes(term));
+    });
+    setCandidates(filtered);
+    setFeedback(filtered.length === 0 ? "Não foram encontrados currículos públicos com estes critérios." : `${filtered.length} currículo(s) público(s) encontrado(s).`);
     setSaving(false);
   }
 
@@ -160,7 +185,7 @@ export default function EmployerRecruiterPortal({ user, onAuthClick }: Props) {
 
   const tabs = [
     ["company", "Perfil da empresa"], ["vacancies", "Ofertas de emprego"],
-    ["candidates", "Pesquisar candidatos"], ["applications", "Candidaturas"],
+    ["candidates", "Banco de Currículos"], ["applications", "Candidaturas"],
   ] as const;
 
   return (
@@ -172,7 +197,7 @@ export default function EmployerRecruiterPortal({ user, onAuthClick }: Props) {
       </header>
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: ".55rem", margin: "1rem 0" }}>
-        {tabs.map(([key, title]) => <button key={key} type="button" onClick={() => setTab(key)} style={{ ...secondary, background: tab === key ? "#0F766E" : "#FFFFFF", color: tab === key ? "#FFFFFF" : "#0F172A", borderColor: tab === key ? "#0F766E" : "#CBD5E1" }}>{title}</button>)}
+        {tabs.map(([key, title]) => <button key={key} type="button" onClick={() => { setTab(key); if (key === "candidates" && company?.id) void searchCandidates(); }} style={{ ...secondary, background: tab === key ? "#0F766E" : "#FFFFFF", color: tab === key ? "#FFFFFF" : "#0F172A", borderColor: tab === key ? "#0F766E" : "#CBD5E1" }}>{title}</button>)}
       </div>
 
       {feedback && <div role="status" style={{ ...card, marginBottom: "1rem", borderColor: schemaMissing ? "#F59E0B" : "#CBD5E1", color: schemaMissing ? "#92400E" : "#334155" }}>{feedback}</div>}
@@ -227,23 +252,29 @@ export default function EmployerRecruiterPortal({ user, onAuthClick }: Props) {
           </div>}
 
           {tab === "candidates" && <div style={card}>
-            <h2 style={{ margin: "0 0 .3rem", fontSize: "1.2rem" }}>Pesquisar profissionais</h2>
-            <p style={muted}>A pesquisa apresenta apenas currículos que os próprios candidatos decidiram tornar públicos. Dados privados não são incluídos nos resultados.</p>
-            <form onSubmit={searchCandidates} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: ".7rem", marginBottom: "1rem" }}>
-              <label><span style={label}>Nome, profissão ou competência</span><input style={input} value={search} onChange={e => setSearch(e.target.value)} placeholder="Ex.: electricista, contabilista…" /></label>
-              <label><span style={label}>Ilha</span><select style={input} value={island} onChange={e => setIsland(e.target.value)}><option value="">Todas as ilhas</option>{islands.map(x => <option key={x}>{x}</option>)}</select></label>
-              <label><span style={label}>Disponibilidade</span><select style={input} value={availability} onChange={e => setAvailability(e.target.value)}><option value="">Todas</option><option value="available">Disponível</option><option value="employed">Empregado(a)</option><option value="not_looking">Não procura</option></select></label>
-              <div style={{ display: "flex", alignItems: "end" }}><button type="submit" style={primary} disabled={saving}>{saving ? "A pesquisar…" : "Pesquisar candidatos"}</button></div>
-            </form>
-            {candidates.length === 0 ? <p style={muted}>Faça uma pesquisa para consultar os perfis públicos disponíveis.</p> : <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: ".8rem" }}>{candidates.map(c => <article key={c.profile_slug} style={{ border: "1px solid #D8E1EB", borderRadius: 12, padding: ".95rem" }}>
-              <div style={{ color: "#0F766E", fontSize: ".7rem", fontWeight: 900, letterSpacing: ".08em" }}>PERFIL PÚBLICO</div>
-              <h3 style={{ margin: ".3rem 0", color: "#0F172A" }}>{c.full_name}</h3>
-              <strong style={{ color: "#334155" }}>{c.professional_title}</strong>
-              <p style={{ ...muted, margin: ".45rem 0" }}>{[c.municipality,c.island].filter(Boolean).join(" · ") || "Cabo Verde"} · {c.availability === "available" ? "Disponível" : c.availability === "employed" ? "Empregado(a)" : "Não procura neste momento"}</p>
-              <p style={{ ...muted, margin: ".35rem 0" }}>{c.professional_summary}</p>
-              {c.skills?.length > 0 && <p style={{ color: "#475569", fontSize: ".8rem" }}>Competências: {c.skills.slice(0,8).join(" · ")}</p>}
-              <a href={`/?cv=${encodeURIComponent(c.profile_slug)}`} target="_blank" rel="noreferrer" style={{ color: "#0F766E", fontWeight: 850 }}>Consultar currículo público ↗</a>
-            </article>)}</div>}
+            <h2 style={{ margin: "0 0 .3rem", fontSize: "1.2rem" }}>Banco de Currículos</h2>
+            <p style={muted}>Consulte os currículos que os próprios candidatos autorizaram tornar públicos. Os dados pessoais e contactos só aparecem quando o candidato os autorizou.</p>
+            {!company?.id ? <div style={{ padding: "1rem", border: "1px solid #FCD34D", borderRadius: 10, background: "#FFFBEB", color: "#92400E" }}>
+              <strong>Perfil da empresa necessário</strong>
+              <p style={{ margin: ".35rem 0 0", fontSize: ".86rem" }}>Guarde primeiro os dados da empresa no separador “Perfil da empresa”. Depois poderá consultar o Banco de Currículos.</p>
+            </div> : <>
+              <form onSubmit={searchCandidates} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: ".7rem", marginBottom: "1rem" }}>
+                <label><span style={label}>Nome, profissão ou competência</span><input style={input} value={search} onChange={e => setSearch(e.target.value)} placeholder="Ex.: electricista, contabilista…" /></label>
+                <label><span style={label}>Ilha</span><select style={input} value={island} onChange={e => setIsland(e.target.value)}><option value="">Todas as ilhas</option>{islands.map(x => <option key={x}>{x}</option>)}</select></label>
+                <label><span style={label}>Concelho / localidade</span><input style={input} value={municipality} onChange={e => setMunicipality(e.target.value)} placeholder="Ex.: Tarrafal" /></label>
+                <label><span style={label}>Disponibilidade</span><select style={input} value={availability} onChange={e => setAvailability(e.target.value)}><option value="">Todas</option><option value="available">Disponível</option><option value="employed">Empregado(a)</option><option value="not_looking">Não procura</option></select></label>
+                <div style={{ display: "flex", alignItems: "end" }}><button type="submit" style={primary} disabled={saving}>{saving ? "A pesquisar…" : "Pesquisar currículos"}</button></div>
+              </form>
+              {candidates.length === 0 ? <p style={muted}>Ainda não existem resultados para os critérios escolhidos. Experimente retirar algum filtro.</p> : <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: ".8rem" }}>{candidates.map(c => <article key={c.profile_slug} style={{ border: "1px solid #D8E1EB", borderRadius: 12, padding: ".95rem" }}>
+                <div style={{ color: "#0F766E", fontSize: ".7rem", fontWeight: 900, letterSpacing: ".08em" }}>CURRÍCULO AUTORIZADO</div>
+                <h3 style={{ margin: ".3rem 0", color: "#0F172A" }}>{c.full_name}</h3>
+                <strong style={{ color: "#334155" }}>{c.professional_title}</strong>
+                <p style={{ ...muted, margin: ".45rem 0" }}>{[c.municipality,c.island].filter(Boolean).join(" · ") || "Localização não divulgada"} · {c.availability === "available" ? "Disponível" : c.availability === "employed" ? "Empregado(a)" : "Não procura neste momento"}</p>
+                <p style={{ ...muted, margin: ".35rem 0" }}>{c.professional_summary}</p>
+                {c.skills?.length > 0 && <p style={{ color: "#475569", fontSize: ".8rem" }}>Competências: {c.skills.slice(0,8).join(" · ")}</p>}
+                <a href={`/?cv=${encodeURIComponent(c.profile_slug)}`} target="_blank" rel="noreferrer" style={{ color: "#0F766E", fontWeight: 850 }}>Abrir currículo completo ↗</a>
+              </article>)}</div>}
+            </>}
           </div>}
 
           {tab === "applications" && <div style={card}>
