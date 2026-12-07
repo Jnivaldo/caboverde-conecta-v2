@@ -1306,6 +1306,7 @@ const ListingMediaPicker = React.lazy(() => import("./components/ListingMediaPic
 const ListingMediaManager = React.lazy(() => import("./components/ListingMediaManager"));
 const AdminListingMediaManager = React.lazy(() => import("./components/AdminListingMediaManager"));
 const ProcuroOfereco = React.lazy(() => import("./components/ProcuroOfereco"));
+const CandidateCareerPortal = React.lazy(() => import("./components/CandidateCareerPortal"));
 const UnifiedProcurementSearch = React.lazy(() => import("./components/UnifiedProcurementSearch"));
 const ProcuroHomeHighlights = React.lazy(() => import("./components/ProcuroHomeHighlights"));
 const HomeSearchSpotlight = React.lazy(() => import("./components/HomeSearchSpotlight"));
@@ -1550,7 +1551,7 @@ function ListingDescription({ description, language = "pt" }: { description: str
 
 export default function App() {
   useEffect(() => { document.getElementById('homepage-seo-content')?.remove(); }, []);
-  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional">("home");
+  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional" | "careers">(() => new URLSearchParams(window.location.search).has("cv") ? "careers" : "home");
   const [language, setLanguage] = useState<SiteLanguage>(() => {
     try {
       const saved = window.localStorage.getItem("cv-conecta-language");
@@ -2495,6 +2496,7 @@ export default function App() {
                 { key: "home", label: t("Início") },
                 { key: "publish", label: t("Publicar Anúncio") },
                 { key: "requests", label: t("Procuro & Ofereço") },
+                { key: "careers", label: t("Talentos & Carreiras") },
                 { key: "travel", label: t("Encomendas & Rotas") },
                 ...(canAdmin ? [{ key: "admin", label: t("Administração") }] : []),
               ].map((item) => {
@@ -3075,6 +3077,12 @@ export default function App() {
 
         {tab === "requests" && (
           <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>{t("A carregar Procuro & Ofereço…")}</div>}><ProcuroOfereco language={language} user={authUser} canAdmin={canAdmin} onAuthClick={() => setTab("account")} focusTarget={procurementFocus} /></React.Suspense>
+        )}
+
+        {tab === "careers" && (
+          <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>A carregar Talentos & Carreiras…</div>}>
+            <CandidateCareerPortal user={authUser} onAuthClick={() => setTab("account")} />
+          </React.Suspense>
         )}
 
         {tab === "publish" && (
