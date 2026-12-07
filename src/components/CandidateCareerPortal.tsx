@@ -330,7 +330,7 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
     return <CandidatePublicCV profile={profile} photoUrl={photoUrl} contact={contact} />;
   }
   if (!user) return (
-    <section style={{ maxWidth: 920, margin: "1rem auto", padding: "clamp(1.1rem,4vw,2rem)", borderRadius: 18, border: "1px solid #D7E1EC", background: "#FFFFFF", color: "#0F172A" }}>
+    <>\n      <CareerOpportunityBoard user={user} onAuthClick={onAuthClick} />\n      <section style={{ maxWidth: 920, margin: "1rem auto", padding: "clamp(1.1rem,4vw,2rem)", borderRadius: 18, border: "1px solid #D7E1EC", background: "#FFFFFF", color: "#0F172A" }}>
       <span style={{ color: "#0F766E", fontSize: ".72rem", fontWeight: 900, letterSpacing: ".13em" }}>CABOVERDE CONECTA · TALENTOS & CARREIRAS</span>
       <h1 style={{ margin: ".45rem 0", fontSize: "clamp(1.7rem,4vw,2.5rem)" }}>O seu talento merece ser encontrado.</h1>
       <p style={{ color: "#475569", lineHeight: 1.65, maxWidth: 680 }}>Crie gratuitamente o seu perfil profissional, partilhe um currículo digital e apresente as suas competências às empresas de Cabo Verde.</p>
@@ -339,9 +339,7 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
       </div>
       <button type="button" style={primaryButton} onClick={onAuthClick}>Entrar / Criar conta gratuitamente</button>
       <p style={{ color: "#64748B", fontSize: ".75rem", marginTop: ".9rem" }}>O perfil começa privado. Só será divulgado se autorizar expressamente.</p>
-    </section>
-  );
-  if (!profile) return null;
+      </section>\n    </>\n  );\n  if (!profile) return null;
 
   const updateExperience = (index: number, key: keyof ExperienceEntry, value: string) => setProfile({ ...profile, experience_entries: profile.experience_entries.map((entry, i) => i === index ? { ...entry, [key]: value } : entry) });
   const updateEducation = (index: number, key: keyof EducationEntry, value: string) => setProfile({ ...profile, education_entries: profile.education_entries.map((entry, i) => i === index ? { ...entry, [key]: value } : entry) });
