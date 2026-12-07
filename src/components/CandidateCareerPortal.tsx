@@ -2,96 +2,106 @@ import React, { useEffect, useMemo, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "../lib/supabase";
 
+type ExperienceEntry = { role: string; company: string; period: string; description: string };
+type EducationEntry = { course: string; institution: string; period: string };
 type CandidateProfile = {
-  id?: string;
-  user_id: string;
-  profile_slug: string;
-  full_name: string;
-  professional_title: string;
-  island: string;
-  municipality: string;
-  professional_summary: string;
-  experience: string;
-  education: string;
-  skills: string[];
-  availability: "available" | "employed" | "not_looking";
-  is_public: boolean;
-  created_at?: string;
-  updated_at?: string;
+  id?: string; user_id: string; profile_slug: string; full_name: string; professional_title: string;
+  island: string; municipality: string; professional_summary: string; experience: string; education: string;
+  skills: string[]; availability: "available" | "employed" | "not_looking"; is_public: boolean;
+  contact_email: string; contact_phone: string; photo_path: string | null; show_contact_details: boolean;
+  birth_date: string | null; nationality: string; driver_license: string;
+  experience_entries: ExperienceEntry[]; education_entries: EducationEntry[]; languages: string[];
+  certifications: string; created_at?: string; updated_at?: string;
 };
-
 type Props = { user: User | null; onAuthClick: () => void };
 
-const emptyProfile = (userId: string): CandidateProfile => ({
-  user_id: userId, profile_slug: "", full_name: "", professional_title: "",
-  island: "", municipality: "", professional_summary: "", experience: "",
-  education: "", skills: [], availability: "available", is_public: false,
+const emptyProfile = (userId: string, email = ""): CandidateProfile => ({
+  user_id: userId, profile_slug: "", full_name: "", professional_title: "", island: "", municipality: "",
+  professional_summary: "", experience: "", education: "", skills: [], availability: "available",
+  is_public: false, contact_email: email, contact_phone: "", photo_path: null, show_contact_details: false,
+  birth_date: null, nationality: "Cabo-verdiana", driver_license: "",
+  experience_entries: [{ role: "", company: "", period: "", description: "" }],
+  education_entries: [{ course: "", institution: "", period: "" }], languages: [], certifications: "",
 });
 
 const islands = ["Santiago", "São Vicente", "Sal", "Boa Vista", "Santo Antão", "Fogo", "Maio", "São Nicolau", "Brava"];
-
-const fieldStyle: React.CSSProperties = {
-  width: "100%", minWidth: 0, boxSizing: "border-box", padding: ".78rem .85rem",
-  borderRadius: 10, border: "1px solid rgba(148,163,184,.3)", background: "#0B1425",
-  color: "#F8FAFC", font: "inherit", outlineColor: "#38D6A0",
-};
-const labelStyle: React.CSSProperties = {
-  display: "block", marginBottom: ".42rem", color: "#DCE7F5", fontSize: ".82rem", fontWeight: 750,
-};
-const primaryButton: React.CSSProperties = {
-  minHeight: 44, border: 0, borderRadius: 10, padding: ".7rem 1rem",
-  background: "linear-gradient(135deg,#10B981,#059669)", color: "#06251D",
-  fontWeight: 850, cursor: "pointer",
-};
-const secondaryButton: React.CSSProperties = {
-  minHeight: 42, border: "1px solid rgba(148,163,184,.35)", borderRadius: 10,
-  padding: ".65rem .9rem", background: "rgba(255,255,255,.06)", color: "#E2E8F0",
-  fontWeight: 750, cursor: "pointer",
-};
+const fieldStyle: React.CSSProperties = { width: "100%", minWidth: 0, boxSizing: "border-box", padding: ".76rem .85rem", borderRadius: 9, border: "1px solid #CBD5E1", background: "#FFFFFF", color: "#0F172A", font: "inherit", outlineColor: "#0F766E" };
+const labelStyle: React.CSSProperties = { display: "block", marginBottom: ".42rem", color: "#1E293B", fontSize: ".82rem", fontWeight: 750 };
+const primaryButton: React.CSSProperties = { minHeight: 44, border: 0, borderRadius: 9, padding: ".7rem 1rem", background: "#0F766E", color: "#FFFFFF", fontWeight: 850, cursor: "pointer" };
+const secondaryButton: React.CSSProperties = { minHeight: 42, border: "1px solid #CBD5E1", borderRadius: 9, padding: ".65rem .9rem", background: "#FFFFFF", color: "#0F172A", fontWeight: 750, cursor: "pointer" };
+const sectionTitle: React.CSSProperties = { margin: "0 0 .7rem", paddingBottom: ".42rem", borderBottom: "2px solid #0F766E", color: "#0F172A", fontSize: ".88rem", fontWeight: 900, letterSpacing: ".07em", textTransform: "uppercase" };
 
 function slugify(value: string) {
-  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
-
 function availabilityLabel(value: CandidateProfile["availability"]) {
   if (value === "employed") return "Atualmente empregado(a)";
   if (value === "not_looking") return "Não procura emprego neste momento";
   return "Disponível para oportunidades";
 }
-
-function CandidatePublicCV({ profile }: { profile: CandidateProfile }) {
+function CandidatePublicCV({ profile, photoUrl, isOwner = false }: { profile: CandidateProfile; photoUrl: string | null; isOwner?: boolean }) {
+  const showContacts = isOwner || profile.show_contact_details;
+  const experienceItems = (profile.experience_entries ?? []).filter((x) => x.role || x.company || x.period || x.description);
+  const educationItems = (profile.education_entries ?? []).filter((x) => x.course || x.institution || x.period);
+  const legacyExperience = !experienceItems.length && profile.experience.trim();
+  const legacyEducation = !educationItems.length && profile.education.trim();
   return (
-    <section className="candidate-cv-print-root" style={{ maxWidth: 850, margin: "1.5rem auto", padding: "clamp(1rem,4vw,2.2rem)", borderRadius: 20, border: "1px solid rgba(148,163,184,.25)", background: "#111D31", color: "#F8FAFC", boxShadow: "0 20px 55px rgba(0,0,0,.25)" }}>
+    <article className="candidate-cv-print-root" style={{ width: "100%", maxWidth: 900, minHeight: 760, margin: "1.5rem auto", display: "grid", gridTemplateColumns: "minmax(220px, 30%) minmax(0, 1fr)", background: "#FFFFFF", color: "#1E293B", fontFamily: "Arial, Helvetica, sans-serif", boxShadow: "0 16px 48px rgba(15,23,42,.16)", border: "1px solid #E2E8F0" }}>
       <style>{`
+        .candidate-cv-print-root * { box-sizing: border-box; }
+        .candidate-cv-print-root .cv-sidebar { background: #14243A; color: #E2E8F0; padding: 30px 22px; }
+        .candidate-cv-print-root .cv-main { padding: 36px 34px; min-width: 0; }
+        .candidate-cv-print-root .cv-photo { width: 40mm; height: 40mm; max-width: 100%; object-fit: cover; object-position: center; border: 3px solid #FFFFFF; border-radius: 3px; display: block; margin: 0 auto 22px; background: #E2E8F0; }
+        .candidate-cv-print-root .cv-sidebar-title { color: #FFFFFF; font-size: 11px; letter-spacing: .11em; font-weight: 800; text-transform: uppercase; border-bottom: 1px solid rgba(226,232,240,.35); padding-bottom: 7px; margin: 22px 0 10px; }
+        .candidate-cv-print-root .cv-main-title { color: #0F172A; font-size: 12px; letter-spacing: .1em; font-weight: 900; text-transform: uppercase; border-bottom: 2px solid #0F766E; padding-bottom: 7px; margin: 24px 0 12px; }
+        .candidate-cv-print-root .cv-contact { font-size: 10px; line-height: 1.55; color: #E2E8F0; overflow-wrap: anywhere; margin: 0 0 8px; }
+        .candidate-cv-print-root .cv-entry { margin: 0 0 15px; break-inside: avoid; }
+        .candidate-cv-print-root .cv-entry h3 { margin: 0 0 3px; color: #0F172A; font-size: 12px; font-weight: 800; }
+        .candidate-cv-print-root .cv-entry .cv-meta { margin: 0 0 5px; color: #0F766E; font-size: 10px; font-weight: 800; }
+        .candidate-cv-print-root .cv-entry p { margin: 0; color: #475569; font-size: 10.5px; line-height: 1.55; white-space: pre-wrap; }
+        .candidate-cv-print-root .cv-sidebar p { font-size: 10px; line-height: 1.5; margin: 0 0 7px; color: #CBD5E1; overflow-wrap: anywhere; }
+        .candidate-cv-print-root .cv-skill { display: inline-block; margin: 0 4px 5px 0; padding: 4px 7px; border-radius: 3px; background: #E2E8F0; color: #1E293B; font-size: 9px; font-weight: 700; }
+        @media (max-width: 620px) { .candidate-cv-print-root { grid-template-columns: 1fr !important; } .candidate-cv-print-root .cv-sidebar { order: 2; } .candidate-cv-print-root .cv-main { order: 1; padding: 25px 20px; } }
+        @page { size: A4; margin: 0; }
         @media print {
           body * { visibility: hidden !important; }
           .candidate-cv-print-root, .candidate-cv-print-root * { visibility: visible !important; }
-          .candidate-cv-print-root { position: absolute !important; inset: 0 !important; width: 100% !important; max-width: none !important; margin: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: #fff !important; color: #111827 !important; }
-          .candidate-cv-print-root h1,.candidate-cv-print-root h2,.candidate-cv-print-root strong { color: #111827 !important; }
-          .candidate-cv-print-root p,.candidate-cv-print-root li,.candidate-cv-print-root span { color: #374151 !important; }
+          .candidate-cv-print-root { position: absolute !important; left: 0 !important; top: 0 !important; width: 210mm !important; max-width: none !important; min-height: 297mm !important; margin: 0 !important; box-shadow: none !important; border: 0 !important; grid-template-columns: 65mm 1fr !important; }
+          .candidate-cv-print-root .cv-sidebar { padding: 14mm 8mm !important; }
+          .candidate-cv-print-root .cv-main { padding: 15mm 12mm !important; }
+          .candidate-cv-print-root .cv-photo { width: 40mm !important; height: 40mm !important; }
           .candidate-cv-print-actions { display: none !important; }
         }
       `}</style>
-      <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "1rem", flexWrap: "wrap", borderBottom: "1px solid rgba(148,163,184,.25)", paddingBottom: "1.25rem" }}>
-        <div style={{ minWidth: 0 }}>
-          <span style={{ color: "#6EE7B7", fontSize: ".72rem", fontWeight: 900, letterSpacing: ".14em" }}>CABOVERDE CONECTA · TALENTOS & CARREIRAS</span>
-          <h1 style={{ margin: ".5rem 0 .35rem", color: "#F8FAFC", fontSize: "clamp(1.8rem,5vw,2.65rem)", lineHeight: 1.08 }}>{profile.full_name}</h1>
-          <p style={{ margin: 0, color: "#AFC0D6", fontSize: "1.08rem", fontWeight: 750 }}>{profile.professional_title}</p>
-          <p style={{ margin: ".55rem 0 0", color: "#CBD5E1", fontSize: ".88rem" }}>{[profile.municipality, profile.island].filter(Boolean).join(" · ") || "Cabo Verde"}</p>
+      <aside className="cv-sidebar">
+        {photoUrl ? <img className="cv-photo" src={photoUrl} alt={"Fotografia de " + profile.full_name} /> : <div className="cv-photo" style={{ display: "grid", placeItems: "center", color: "#475569", fontSize: 10 }}>FOTOGRAFIA 4 × 4</div>}
+        <h2 className="cv-sidebar-title" style={{ marginTop: 8 }}>Contactos</h2>
+        {showContacts ? <><p className="cv-contact">✉ {profile.contact_email || "Email não indicado"}</p><p className="cv-contact">☎ {profile.contact_phone || "Telemóvel não indicado"}</p></> : <p>Contactos disponibilizados mediante autorização do candidato.</p>}
+        <p className="cv-contact">⌖ {[profile.municipality, profile.island, "Cabo Verde"].filter(Boolean).join(" · ")}</p>
+        {profile.birth_date && <p className="cv-contact">Data de nascimento: {profile.birth_date}</p>}
+        {profile.nationality && <p className="cv-contact">Nacionalidade: {profile.nationality}</p>}
+        {profile.driver_license && <p className="cv-contact">Carta de condução: {profile.driver_license}</p>}
+        {profile.education_entries?.some((x) => x.course || x.institution || x.period) || profile.education.trim() ? <><h2 className="cv-sidebar-title">Formação académica</h2>{educationItems.map((item, i) => <div key={i} style={{ marginBottom: 10 }}><p style={{ color: "#FFFFFF", fontWeight: 800 }}>{item.course}</p><p>{item.institution}</p><p>{item.period}</p></div>)}{legacyEducation && <p style={{ whiteSpace: "pre-wrap" }}>{profile.education}</p>}</> : null}
+        {profile.skills.length > 0 && <><h2 className="cv-sidebar-title">Competências</h2><div>{profile.skills.map((skill) => <span className="cv-skill" key={skill}>{skill}</span>)}</div></>}
+        {profile.languages?.length > 0 && <><h2 className="cv-sidebar-title">Idiomas</h2>{profile.languages.map((language) => <p key={language}>{language}</p>)}</>}
+      </aside>
+      <main className="cv-main">
+        <div style={{ borderBottom: "1px solid #CBD5E1", paddingBottom: 16 }}>
+          <div style={{ color: "#0F766E", fontSize: 9, fontWeight: 900, letterSpacing: ".18em", marginBottom: 10 }}>CURRICULUM VITAE</div>
+          <h1 style={{ color: "#0F172A", fontSize: "clamp(25px,4vw,34px)", lineHeight: 1.08, fontWeight: 900, margin: "0 0 7px", overflowWrap: "anywhere" }}>{profile.full_name || "Nome completo"}</h1>
+          <p style={{ color: "#334155", fontSize: 15, fontWeight: 750, margin: 0 }}>{profile.professional_title}</p>
+          <p style={{ color: "#0F766E", fontSize: 10, fontWeight: 800, margin: "9px 0 0" }}>{availabilityLabel(profile.availability)}</p>
         </div>
-        <span style={{ display: "inline-flex", padding: ".45rem .7rem", borderRadius: 999, background: "rgba(16,185,129,.14)", color: "#6EE7B7", border: "1px solid rgba(16,185,129,.35)", fontSize: ".75rem", fontWeight: 850 }}>{availabilityLabel(profile.availability)}</span>
-      </div>
-      {profile.professional_summary && <section style={{ marginTop: "1.35rem" }}><h2 style={{ color: "#F8FAFC", fontSize: "1rem", margin: "0 0 .45rem" }}>Perfil profissional</h2><p style={{ whiteSpace: "pre-wrap", color: "#CBD5E1", lineHeight: 1.7, margin: 0 }}>{profile.professional_summary}</p></section>}
-      {profile.experience && <section style={{ marginTop: "1.25rem" }}><h2 style={{ color: "#F8FAFC", fontSize: "1rem", margin: "0 0 .45rem" }}>Experiência profissional</h2><p style={{ whiteSpace: "pre-wrap", color: "#CBD5E1", lineHeight: 1.7, margin: 0 }}>{profile.experience}</p></section>}
-      {profile.education && <section style={{ marginTop: "1.25rem" }}><h2 style={{ color: "#F8FAFC", fontSize: "1rem", margin: "0 0 .45rem" }}>Formação académica</h2><p style={{ whiteSpace: "pre-wrap", color: "#CBD5E1", lineHeight: 1.7, margin: 0 }}>{profile.education}</p></section>}
-      {profile.skills.length > 0 && <section style={{ marginTop: "1.25rem" }}><h2 style={{ color: "#F8FAFC", fontSize: "1rem", margin: "0 0 .55rem" }}>Competências</h2><div style={{ display: "flex", flexWrap: "wrap", gap: ".45rem" }}>{profile.skills.map((skill) => <span key={skill} style={{ padding: ".42rem .65rem", borderRadius: 8, background: "rgba(56,214,160,.1)", border: "1px solid rgba(56,214,160,.25)", color: "#A7F3D0", fontSize: ".8rem", fontWeight: 750 }}>{skill}</span>)}</div></section>}
-      <div className="candidate-cv-print-actions" style={{ display: "flex", gap: ".65rem", flexWrap: "wrap", marginTop: "1.7rem", paddingTop: "1rem", borderTop: "1px solid rgba(148,163,184,.2)" }}>
-        <button type="button" style={primaryButton} onClick={() => window.print()}>Guardar currículo em PDF</button>
-        <button type="button" style={secondaryButton} onClick={() => { window.location.href = "/"; }}>Voltar ao CaboVerde Conecta</button>
-      </div>
-      <p style={{ margin: "1.1rem 0 0", color: "#8293AA", fontSize: ".72rem" }}>Currículo digital criado no CaboVerde Conecta. Contactos pessoais não são exibidos nesta página pública.</p>
-    </section>
+        {profile.professional_summary && <section><h2 className="cv-main-title">Perfil profissional</h2><p style={{ color: "#475569", fontSize: 11, lineHeight: 1.65, whiteSpace: "pre-wrap", margin: 0 }}>{profile.professional_summary}</p></section>}
+        {(experienceItems.length > 0 || legacyExperience) && <section><h2 className="cv-main-title">Experiência profissional</h2>{experienceItems.map((item, i) => <div className="cv-entry" key={i}><h3>{item.role || "Função"}</h3><p className="cv-meta">{[item.company, item.period].filter(Boolean).join(" · ")}</p><p>{item.description}</p></div>)}{legacyExperience && <p style={{ color: "#475569", fontSize: 10.5, lineHeight: 1.55, whiteSpace: "pre-wrap" }}>{profile.experience}</p>}</section>}
+        {profile.certifications && <section><h2 className="cv-main-title">Cursos e certificações</h2><p style={{ color: "#475569", fontSize: 10.5, lineHeight: 1.55, whiteSpace: "pre-wrap", margin: 0 }}>{profile.certifications}</p></section>}
+        <div className="candidate-cv-print-actions" style={{ display: "flex", gap: ".65rem", flexWrap: "wrap", marginTop: 24, borderTop: "1px solid #E2E8F0", paddingTop: 14 }}>
+          <button type="button" style={primaryButton} onClick={() => window.print()}>Guardar currículo em PDF</button>
+          <button type="button" style={secondaryButton} onClick={() => { window.location.href = "/"; }}>Voltar ao CaboVerde Conecta</button>
+        </div>
+        <p style={{ color: "#94A3B8", fontSize: 8, marginTop: 18 }}>Currículo criado no CaboVerde Conecta · Talentos & Carreiras</p>
+      </main>
+    </article>
   );
 }
 
@@ -99,136 +109,197 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
   const cvSlug = useMemo(() => new URLSearchParams(window.location.search).get("cv"), []);
   const [profile, setProfile] = useState<CandidateProfile | null>(null);
   const [skillsInput, setSkillsInput] = useState("");
+  const [languagesInput, setLanguagesInput] = useState("");
+  const [photoUrl, setPhotoUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
   const [feedback, setFeedback] = useState("");
   const [publicNotFound, setPublicNotFound] = useState(false);
   const publicUrl = profile?.profile_slug ? `${window.location.origin}/?cv=${encodeURIComponent(profile.profile_slug)}` : "";
 
+  async function refreshPhoto(path: string | null) {
+    if (!path) { setPhotoUrl(null); return; }
+    const { data } = await supabase.storage.from("candidate-cv-photos").createSignedUrl(path, 3600);
+    setPhotoUrl(data?.signedUrl ?? null);
+  }
+
   useEffect(() => {
     let active = true;
     async function loadProfile() {
-      setLoading(true);
-      setFeedback("");
-      setPublicNotFound(false);
+      setLoading(true); setFeedback(""); setPublicNotFound(false);
+      const selectFields = "id,user_id,profile_slug,full_name,professional_title,island,municipality,professional_summary,experience,education,skills,availability,is_public,contact_email,contact_phone,photo_path,show_contact_details,birth_date,nationality,driver_license,experience_entries,education_entries,languages,certifications,created_at,updated_at";
       if (cvSlug) {
-        const { data, error } = await supabase.from("candidate_profiles")
-          .select("id,user_id,profile_slug,full_name,professional_title,island,municipality,professional_summary,experience,education,skills,availability,is_public,created_at,updated_at")
-          .eq("profile_slug", cvSlug).eq("is_public", true).maybeSingle();
+        const { data, error } = await supabase.from("candidate_profiles").select(selectFields).eq("profile_slug", cvSlug).eq("is_public", true).maybeSingle();
         if (!active) return;
         if (error || !data) setPublicNotFound(true);
-        else setProfile(data as CandidateProfile);
-        setLoading(false);
-        return;
+        else { setProfile(data as CandidateProfile); if (data.photo_path) await refreshPhoto(data.photo_path); }
+        setLoading(false); return;
       }
       if (!user) { setProfile(null); setLoading(false); return; }
-      const { data, error } = await supabase.from("candidate_profiles")
-        .select("id,user_id,profile_slug,full_name,professional_title,island,municipality,professional_summary,experience,education,skills,availability,is_public,created_at,updated_at")
-        .eq("user_id", user.id).maybeSingle();
+      const { data, error } = await supabase.from("candidate_profiles").select(selectFields).eq("user_id", user.id).maybeSingle();
       if (!active) return;
       if (error) setFeedback("Não foi possível carregar o seu perfil. Tente novamente.");
-      const next = data ? data as CandidateProfile : emptyProfile(user.id);
-      setProfile(next);
-      setSkillsInput((next.skills ?? []).join(", "));
+      const next = data ? data as CandidateProfile : emptyProfile(user.id, user.email ?? "");
+      if (!next.contact_email && user.email) next.contact_email = user.email;
+      next.experience_entries = next.experience_entries?.length ? next.experience_entries : (next.experience ? [{ role: "", company: "", period: "", description: next.experience }] : [{ role: "", company: "", period: "", description: "" }]);
+      next.education_entries = next.education_entries?.length ? next.education_entries : (next.education ? [{ course: next.education, institution: "", period: "" }] : [{ course: "", institution: "", period: "" }]);
+      setProfile(next); setSkillsInput((next.skills ?? []).join(", ")); setLanguagesInput((next.languages ?? []).join(", "));
+      if (next.photo_path) await refreshPhoto(next.photo_path);
       setLoading(false);
     }
     void loadProfile();
     return () => { active = false; };
   }, [cvSlug, user?.id]);
 
+  async function uploadPhoto(file?: File) {
+    if (!user || !profile || !file) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) { setFeedback("Escolha uma fotografia JPG, PNG ou WebP."); return; }
+    if (file.size > 3 * 1024 * 1024) { setFeedback("A fotografia deve ter no máximo 3 MB."); return; }
+    setUploadingPhoto(true); setFeedback("");
+    const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+    const path = `${user.id}/profile-photo.${extension}`;
+    const { error } = await supabase.storage.from("candidate-cv-photos").upload(path, file, { upsert: true, contentType: file.type });
+    setUploadingPhoto(false);
+    if (error) { setFeedback("Não foi possível carregar a fotografia. Tente novamente."); return; }
+    setProfile({ ...profile, photo_path: path });
+    await refreshPhoto(path);
+    setFeedback("Fotografia carregada. Guarde o currículo para confirmar as alterações.");
+  }
+
   async function saveProfile(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!user || !profile) return;
-    if (profile.full_name.trim().length < 2 || profile.professional_title.trim().length < 2) {
-      setFeedback("Preencha o nome completo e a profissão.");
-      return;
-    }
-    setSaving(true);
-    setFeedback("");
+    if (profile.full_name.trim().length < 2 || profile.professional_title.trim().length < 2) { setFeedback("Preencha o nome completo e a profissão."); return; }
+    if (profile.contact_email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.contact_email)) { setFeedback("Introduza um endereço de email válido."); return; }
+    setSaving(true); setFeedback("");
     const slug = profile.profile_slug || `${slugify(profile.full_name) || "profissional"}-${user.id.slice(0, 6)}`;
+    const experiences = (profile.experience_entries ?? []).filter((x) => x.role || x.company || x.period || x.description);
+    const educations = (profile.education_entries ?? []).filter((x) => x.course || x.institution || x.period);
     const payload = {
-      user_id: user.id,
-      profile_slug: slug,
-      full_name: profile.full_name.trim(),
-      professional_title: profile.professional_title.trim(),
-      island: profile.island,
-      municipality: profile.municipality.trim(),
-      professional_summary: profile.professional_summary.trim(),
-      experience: profile.experience.trim(),
-      education: profile.education.trim(),
-      skills: skillsInput.split(",").map((item) => item.trim()).filter(Boolean).slice(0, 30),
-      availability: profile.availability,
-      is_public: profile.is_public,
+      user_id: user.id, profile_slug: slug, full_name: profile.full_name.trim(), professional_title: profile.professional_title.trim(),
+      island: profile.island, municipality: profile.municipality.trim(), professional_summary: profile.professional_summary.trim(),
+      experience: experiences.map((x) => [x.role, x.company, x.period, x.description].filter(Boolean).join(" · ")).join("\n\n"),
+      education: educations.map((x) => [x.course, x.institution, x.period].filter(Boolean).join(" · ")).join("\n"),
+      experience_entries: experiences, education_entries: educations,
+      skills: skillsInput.split(",").map((x) => x.trim()).filter(Boolean).slice(0, 30),
+      languages: languagesInput.split(",").map((x) => x.trim()).filter(Boolean).slice(0, 20),
+      availability: profile.availability, is_public: profile.is_public,
+      contact_email: profile.contact_email.trim(), contact_phone: profile.contact_phone.trim(),
+      photo_path: profile.photo_path, show_contact_details: profile.show_contact_details,
+      birth_date: profile.birth_date || null, nationality: profile.nationality.trim(),
+      driver_license: profile.driver_license.trim(), certifications: profile.certifications.trim(),
       updated_at: new Date().toISOString(),
     };
-    const { data, error } = await supabase.from("candidate_profiles").upsert(payload, { onConflict: "user_id" })
-      .select("id,user_id,profile_slug,full_name,professional_title,island,municipality,professional_summary,experience,education,skills,availability,is_public,created_at,updated_at")
-      .single();
+    const { data, error } = await supabase.from("candidate_profiles").upsert(payload, { onConflict: "user_id" }).select("*").single();
     setSaving(false);
-    if (error || !data) {
-      setFeedback(error?.code === "23505" ? "Este endereço de currículo já está em uso. Contacte o suporte." : "Não foi possível guardar o currículo. Verifique os dados e tente novamente.");
-      return;
-    }
-    setProfile(data as CandidateProfile);
-    setSkillsInput((data.skills ?? []).join(", "));
+    if (error || !data) { setFeedback(error?.code === "23505" ? "Este endereço de currículo já está em uso." : "Não foi possível guardar o currículo. Verifique os dados e tente novamente."); return; }
+    setProfile(data as CandidateProfile); setSkillsInput((data.skills ?? []).join(", ")); setLanguagesInput((data.languages ?? []).join(", "));
+    if (data.photo_path) await refreshPhoto(data.photo_path);
     setFeedback("Currículo guardado com sucesso.");
   }
 
   if (loading) return <div role="status" style={{ padding: "2rem", color: "#CBD5E1" }}>A preparar Talentos & Carreiras…</div>;
   if (cvSlug) {
-    if (publicNotFound || !profile) return <section style={{ maxWidth: 760, margin: "2rem auto", padding: "2rem", borderRadius: 16, background: "#111D31", color: "#F8FAFC" }}><h1>Currículo não encontrado</h1><p style={{ color: "#B5C3D6" }}>Este currículo não existe ou o candidato ainda não autorizou a sua divulgação pública.</p><button style={secondaryButton} onClick={() => { window.location.href = "/"; }}>Voltar ao início</button></section>;
-    return <CandidatePublicCV profile={profile} />;
+    if (publicNotFound || !profile) return <section style={{ maxWidth: 760, margin: "2rem auto", padding: "2rem", borderRadius: 16, background: "#111D31", color: "#F8FAFC" }}><h1>Currículo não encontrado</h1><p>Este currículo não existe ou o candidato ainda não autorizou a sua divulgação pública.</p><button style={secondaryButton} onClick={() => { window.location.href = "/"; }}>Voltar ao início</button></section>;
+    return <CandidatePublicCV profile={profile} photoUrl={photoUrl} />;
   }
-
   if (!user) return (
-    <section style={{ maxWidth: 920, margin: "1rem auto", padding: "clamp(1.1rem,4vw,2rem)", borderRadius: 20, border: "1px solid rgba(56,214,160,.25)", background: "linear-gradient(145deg,#10182A,#14243A)", color: "#F8FAFC" }}>
-      <span style={{ color: "#6EE7B7", fontSize: ".72rem", fontWeight: 900, letterSpacing: ".13em" }}>CABOVERDE CONECTA · TALENTOS & CARREIRAS</span>
+    <section style={{ maxWidth: 920, margin: "1rem auto", padding: "clamp(1.1rem,4vw,2rem)", borderRadius: 18, border: "1px solid #D7E1EC", background: "#FFFFFF", color: "#0F172A" }}>
+      <span style={{ color: "#0F766E", fontSize: ".72rem", fontWeight: 900, letterSpacing: ".13em" }}>CABOVERDE CONECTA · TALENTOS & CARREIRAS</span>
       <h1 style={{ margin: ".45rem 0", fontSize: "clamp(1.7rem,4vw,2.5rem)" }}>O seu talento merece ser encontrado.</h1>
-      <p style={{ color: "#C5D2E3", lineHeight: 1.65, maxWidth: 680 }}>Crie gratuitamente o seu perfil profissional, partilhe o seu currículo digital e apresente as suas competências às empresas de Cabo Verde.</p>
+      <p style={{ color: "#475569", lineHeight: 1.65, maxWidth: 680 }}>Crie gratuitamente o seu perfil profissional, partilhe um currículo digital e apresente as suas competências às empresas de Cabo Verde.</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(190px,1fr))", gap: ".7rem", margin: "1.2rem 0" }}>
-        {["Perfil profissional gratuito","Currículo digital com link próprio","Guardar ou imprimir em PDF","Controlo sobre a divulgação dos seus dados"].map((item) => <div key={item} style={{ padding: ".85rem", borderRadius: 12, background: "rgba(255,255,255,.05)", border: "1px solid rgba(148,163,184,.18)", color: "#DCE7F5", fontWeight: 750, fontSize: ".85rem" }}>✓ {item}</div>)}
+        {["Currículo profissional estruturado","Fotografia tipo passe 4 × 4","Email e telemóvel no currículo","PDF pronto para entregar às empresas"].map((item) => <div key={item} style={{ padding: ".85rem", borderRadius: 10, background: "#F1F5F9", border: "1px solid #E2E8F0", color: "#1E293B", fontWeight: 750, fontSize: ".85rem" }}>✓ {item}</div>)}
       </div>
       <button type="button" style={primaryButton} onClick={onAuthClick}>Entrar / Criar conta gratuitamente</button>
-      <p style={{ color: "#8FA2BD", fontSize: ".75rem", marginTop: ".9rem" }}>O perfil começa privado. Só será divulgado se autorizar expressamente.</p>
+      <p style={{ color: "#64748B", fontSize: ".75rem", marginTop: ".9rem" }}>O perfil começa privado. Só será divulgado se autorizar expressamente.</p>
     </section>
   );
-
   if (!profile) return null;
+
+  const updateExperience = (index: number, key: keyof ExperienceEntry, value: string) => setProfile({ ...profile, experience_entries: profile.experience_entries.map((entry, i) => i === index ? { ...entry, [key]: value } : entry) });
+  const updateEducation = (index: number, key: keyof EducationEntry, value: string) => setProfile({ ...profile, education_entries: profile.education_entries.map((entry, i) => i === index ? { ...entry, [key]: value } : entry) });
+  const formSection = (title: string, description?: string) => <div style={{ marginTop: ".4rem" }}><h2 style={{ margin: 0, color: "#0F172A", fontSize: "1rem", fontWeight: 900 }}>{title}</h2>{description && <p style={{ margin: ".25rem 0 0", color: "#64748B", fontSize: ".78rem" }}>{description}</p>}<div style={{ height: 1, background: "#E2E8F0", marginTop: ".7rem" }} /></div>;
+
   return (
-    <section style={{ maxWidth: 1040, margin: "1rem auto", padding: "clamp(1rem,3vw,1.6rem)", borderRadius: 20, border: "1px solid rgba(56,214,160,.22)", background: "linear-gradient(145deg,#10182A,#14243A)", color: "#F8FAFC" }}>
+    <section style={{ maxWidth: 1080, margin: "1rem auto", padding: "clamp(1rem,3vw,1.7rem)", borderRadius: 18, border: "1px solid #D7E1EC", background: "#F8FAFC", color: "#0F172A" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "1rem", flexWrap: "wrap", marginBottom: "1.2rem" }}>
-        <div><span style={{ color: "#6EE7B7", fontSize: ".72rem", fontWeight: 900, letterSpacing: ".13em" }}>TALENTOS & CARREIRAS</span><h1 style={{ margin: ".35rem 0", fontSize: "clamp(1.55rem,4vw,2.2rem)" }}>O seu currículo profissional</h1><p style={{ margin: 0, color: "#AFC0D6", lineHeight: 1.55 }}>Preencha os seus dados uma vez e partilhe um currículo digital sempre atualizado.</p></div>
-        <span style={{ padding: ".42rem .65rem", borderRadius: 999, background: profile.is_public ? "rgba(16,185,129,.14)" : "rgba(250,204,21,.12)", border: `1px solid ${profile.is_public ? "rgba(16,185,129,.35)" : "rgba(250,204,21,.3)"}`, color: profile.is_public ? "#6EE7B7" : "#FDE68A", fontSize: ".75rem", fontWeight: 850 }}>{profile.is_public ? "Perfil público" : "Perfil privado"}</span>
+        <div><span style={{ color: "#0F766E", fontSize: ".72rem", fontWeight: 900, letterSpacing: ".13em" }}>TALENTOS & CARREIRAS</span><h1 style={{ margin: ".35rem 0", fontSize: "clamp(1.55rem,4vw,2.2rem)", color: "#0F172A" }}>Construa o seu currículo profissional</h1><p style={{ margin: 0, color: "#475569", lineHeight: 1.55 }}>Preencha os campos. O CaboVerde Conecta organiza automaticamente tudo num currículo formal pronto para entregar.</p></div>
+        <span style={{ padding: ".42rem .65rem", borderRadius: 999, background: profile.is_public ? "#DCFCE7" : "#FEF3C7", color: profile.is_public ? "#166534" : "#92400E", fontSize: ".75rem", fontWeight: 850 }}>{profile.is_public ? "Perfil público" : "Perfil privado"}</span>
       </div>
-      <form onSubmit={saveProfile} style={{ display: "grid", gap: "1rem" }}>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: ".85rem" }}>
-          <label style={labelStyle}>Nome completo *<input required minLength={2} maxLength={120} style={{ ...fieldStyle, display: "block", marginTop: ".4rem" }} value={profile.full_name} onChange={(e) => setProfile({ ...profile, full_name: e.target.value })} placeholder="O seu nome" /></label>
-          <label style={labelStyle}>Profissão / função *<input required minLength={2} maxLength={120} style={{ ...fieldStyle, display: "block", marginTop: ".4rem" }} value={profile.professional_title} onChange={(e) => setProfile({ ...profile, professional_title: e.target.value })} placeholder="Ex.: Técnico de contabilidade" /></label>
-          <label style={labelStyle}>Ilha<select style={{ ...fieldStyle, display: "block", marginTop: ".4rem" }} value={profile.island} onChange={(e) => setProfile({ ...profile, island: e.target.value })}><option value="">Escolher ilha</option>{islands.map((island) => <option key={island} value={island}>{island}</option>)}</select></label>
-          <label style={labelStyle}>Concelho / localidade<input maxLength={80} style={{ ...fieldStyle, display: "block", marginTop: ".4rem" }} value={profile.municipality} onChange={(e) => setProfile({ ...profile, municipality: e.target.value })} placeholder="Ex.: Tarrafal" /></label>
+      <form onSubmit={saveProfile} style={{ display: "grid", gap: "1.05rem" }}>
+        {formSection("1. Dados pessoais e contactos", "Informações essenciais para as empresas entrarem em contacto consigo.")}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(190px,1fr))", gap: ".8rem" }}>
+          <label style={labelStyle}>Nome completo *<input required minLength={2} maxLength={120} style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.full_name} onChange={(e) => setProfile({ ...profile, full_name: e.target.value })} placeholder="Nome e apelido" /></label>
+          <label style={labelStyle}>Profissão / função pretendida *<input required minLength={2} maxLength={120} style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.professional_title} onChange={(e) => setProfile({ ...profile, professional_title: e.target.value })} placeholder="Ex.: Técnico de contabilidade" /></label>
+          <label style={labelStyle}>Email de contacto<input type="email" maxLength={254} style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.contact_email} onChange={(e) => setProfile({ ...profile, contact_email: e.target.value })} placeholder="nome@email.com" /></label>
+          <label style={labelStyle}>Telemóvel<input type="tel" maxLength={40} style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.contact_phone} onChange={(e) => setProfile({ ...profile, contact_phone: e.target.value })} placeholder="+238 000 00 00" /></label>
+          <label style={labelStyle}>Ilha<select style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.island} onChange={(e) => setProfile({ ...profile, island: e.target.value })}><option value="">Selecionar ilha</option>{islands.map((x) => <option key={x} value={x}>{x}</option>)}</select></label>
+          <label style={labelStyle}>Concelho / localidade<input maxLength={80} style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.municipality} onChange={(e) => setProfile({ ...profile, municipality: e.target.value })} placeholder="Ex.: Tarrafal" /></label>
+          <label style={labelStyle}>Data de nascimento<input type="date" style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.birth_date ?? ""} onChange={(e) => setProfile({ ...profile, birth_date: e.target.value || null })} /></label>
+          <label style={labelStyle}>Nacionalidade<input maxLength={80} style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.nationality} onChange={(e) => setProfile({ ...profile, nationality: e.target.value })} /></label>
+          <label style={labelStyle}>Carta de condução<input maxLength={120} style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.driver_license} onChange={(e) => setProfile({ ...profile, driver_license: e.target.value })} placeholder="Ex.: Categoria B (opcional)" /></label>
         </div>
-        <label style={labelStyle}>Apresentação profissional<textarea maxLength={1600} rows={4} style={{ ...fieldStyle, display: "block", marginTop: ".4rem", resize: "vertical" }} value={profile.professional_summary} onChange={(e) => setProfile({ ...profile, professional_summary: e.target.value })} placeholder="Fale brevemente sobre si, as suas qualidades e objetivos profissionais." /></label>
-        <label style={labelStyle}>Experiência profissional<textarea maxLength={2400} rows={5} style={{ ...fieldStyle, display: "block", marginTop: ".4rem", resize: "vertical" }} value={profile.experience} onChange={(e) => setProfile({ ...profile, experience: e.target.value })} placeholder="Funções, empresas, períodos e principais responsabilidades." /></label>
-        <label style={labelStyle}>Formação académica e cursos<textarea maxLength={1600} rows={3} style={{ ...fieldStyle, display: "block", marginTop: ".4rem", resize: "vertical" }} value={profile.education} onChange={(e) => setProfile({ ...profile, education: e.target.value })} placeholder="Escolas, cursos, certificações e formação profissional." /></label>
-        <label style={labelStyle}>Competências (separadas por vírgulas)<input maxLength={1000} style={{ ...fieldStyle, display: "block", marginTop: ".4rem" }} value={skillsInput} onChange={(e) => setSkillsInput(e.target.value)} placeholder="Ex.: Excel, atendimento, eletricidade, gestão de equipa" /></label>
-        <label style={labelStyle}>Disponibilidade<select style={{ ...fieldStyle, display: "block", marginTop: ".4rem" }} value={profile.availability} onChange={(e) => setProfile({ ...profile, availability: e.target.value as CandidateProfile["availability"] })}><option value="available">Disponível para oportunidades</option><option value="employed">Atualmente empregado(a)</option><option value="not_looking">Não procuro emprego neste momento</option></select></label>
-        <label style={{ display: "flex", alignItems: "flex-start", gap: ".65rem", padding: ".9rem", borderRadius: 12, border: "1px solid rgba(148,163,184,.25)", background: "rgba(255,255,255,.04)", color: "#DCE7F5", lineHeight: 1.5, fontSize: ".84rem" }}>
-          <input type="checkbox" checked={profile.is_public} onChange={(e) => setProfile({ ...profile, is_public: e.target.checked })} style={{ marginTop: ".2rem", accentColor: "#10B981" }} />
-          <span><strong style={{ color: "#F8FAFC" }}>Autorizo a publicação do meu currículo.</strong> Ao ativar, qualquer pessoa com o link poderá consultar os dados profissionais acima. O meu telefone e email não são publicados.</span>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,280px))", gap: "1rem", alignItems: "start" }}>
+          <div>
+            <label style={labelStyle}>Fotografia tipo passe 4 × 4</label>
+            <div style={{ width: 160, height: 160, border: "1px dashed #94A3B8", borderRadius: 10, background: "#E2E8F0", display: "grid", placeItems: "center", overflow: "hidden" }}>
+              {photoUrl ? <img src={photoUrl} alt="Pré-visualização da fotografia 4 por 4" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <span style={{ color: "#64748B", fontSize: ".75rem", textAlign: "center", padding: 12 }}>Pré-visualização 4 × 4</span>}
+            </div>
+            <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => void uploadPhoto(e.target.files?.[0])} style={{ display: "block", maxWidth: 260, marginTop: ".6rem", color: "#334155", fontSize: ".78rem" }} />
+            <p style={{ color: "#64748B", fontSize: ".72rem", lineHeight: 1.45 }}>JPG, PNG ou WebP · máximo 3 MB. A imagem será enquadrada em formato quadrado no currículo.</p>
+            {uploadingPhoto && <p role="status" style={{ color: "#0F766E", fontSize: ".8rem" }}>A carregar fotografia…</p>}
+          </div>
+        </div>
+        {formSection("2. Perfil profissional")}
+        <label style={labelStyle}>Resumo / objetivo profissional<textarea maxLength={1600} rows={4} style={{ ...fieldStyle, display: "block", marginTop: ".38rem", resize: "vertical" }} value={profile.professional_summary} onChange={(e) => setProfile({ ...profile, professional_summary: e.target.value })} placeholder="Apresente-se em 4 a 6 linhas: experiência, principais qualidades e o tipo de oportunidade que procura." /></label>
+        {formSection("3. Experiência profissional", "Adicione cada emprego ou experiência separadamente, começando pela mais recente.")}
+        {profile.experience_entries.map((entry, index) => <div key={index} style={{ padding: "1rem", border: "1px solid #CBD5E1", borderRadius: 12, background: "#FFFFFF", display: "grid", gap: ".7rem" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", gap: ".5rem", alignItems: "center" }}><strong style={{ color: "#0F172A", fontSize: ".85rem" }}>Experiência {index + 1}</strong>{profile.experience_entries.length > 1 && <button type="button" style={{ ...secondaryButton, minHeight: 32, padding: ".3rem .55rem", color: "#B91C1C" }} onClick={() => setProfile({ ...profile, experience_entries: profile.experience_entries.filter((_, i) => i !== index) })}>Remover</button>}</div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: ".7rem" }}>
+            <label style={labelStyle}>Cargo / função<input style={{ ...fieldStyle, display: "block", marginTop: ".3rem" }} value={entry.role} onChange={(e) => updateExperience(index, "role", e.target.value)} placeholder="Ex.: Assistente administrativo" /></label>
+            <label style={labelStyle}>Empresa / entidade<input style={{ ...fieldStyle, display: "block", marginTop: ".3rem" }} value={entry.company} onChange={(e) => updateExperience(index, "company", e.target.value)} placeholder="Nome da empresa" /></label>
+            <label style={labelStyle}>Período<input style={{ ...fieldStyle, display: "block", marginTop: ".3rem" }} value={entry.period} onChange={(e) => updateExperience(index, "period", e.target.value)} placeholder="Ex.: 2022 – 2025" /></label>
+          </div>
+          <label style={labelStyle}>Principais tarefas e responsabilidades<textarea rows={3} style={{ ...fieldStyle, display: "block", marginTop: ".3rem", resize: "vertical" }} value={entry.description} onChange={(e) => updateExperience(index, "description", e.target.value)} placeholder="Descreva as funções e resultados mais relevantes." /></label>
+        </div>)}
+        <div><button type="button" style={secondaryButton} onClick={() => setProfile({ ...profile, experience_entries: [...profile.experience_entries, { role: "", company: "", period: "", description: "" }] })}>+ Adicionar experiência</button></div>
+        {formSection("4. Formação académica e profissional")}
+        {profile.education_entries.map((entry, index) => <div key={index} style={{ padding: "1rem", border: "1px solid #CBD5E1", borderRadius: 12, background: "#FFFFFF", display: "grid", gap: ".7rem" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", gap: ".5rem", alignItems: "center" }}><strong style={{ color: "#0F172A", fontSize: ".85rem" }}>Formação {index + 1}</strong>{profile.education_entries.length > 1 && <button type="button" style={{ ...secondaryButton, minHeight: 32, padding: ".3rem .55rem", color: "#B91C1C" }} onClick={() => setProfile({ ...profile, education_entries: profile.education_entries.filter((_, i) => i !== index) })}>Remover</button>}</div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: ".7rem" }}>
+            <label style={labelStyle}>Curso / habilitação<input style={{ ...fieldStyle, display: "block", marginTop: ".3rem" }} value={entry.course} onChange={(e) => updateEducation(index, "course", e.target.value)} placeholder="Ex.: 12.º ano, Gestão" /></label>
+            <label style={labelStyle}>Escola / instituição<input style={{ ...fieldStyle, display: "block", marginTop: ".3rem" }} value={entry.institution} onChange={(e) => updateEducation(index, "institution", e.target.value)} placeholder="Nome da instituição" /></label>
+            <label style={labelStyle}>Ano / período<input style={{ ...fieldStyle, display: "block", marginTop: ".3rem" }} value={entry.period} onChange={(e) => updateEducation(index, "period", e.target.value)} placeholder="Ex.: 2018 – 2021" /></label>
+          </div>
+        </div>)}
+        <div><button type="button" style={secondaryButton} onClick={() => setProfile({ ...profile, education_entries: [...profile.education_entries, { course: "", institution: "", period: "" }] })}>+ Adicionar formação</button></div>
+        {formSection("5. Competências, idiomas e certificados")}
+        <label style={labelStyle}>Competências (separadas por vírgulas)<input style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={skillsInput} onChange={(e) => setSkillsInput(e.target.value)} placeholder="Ex.: Excel, atendimento, eletricidade, gestão de equipa" /></label>
+        <label style={labelStyle}>Idiomas (separados por vírgulas)<input style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={languagesInput} onChange={(e) => setLanguagesInput(e.target.value)} placeholder="Ex.: Português (fluente), Crioulo, Inglês (intermédio)" /></label>
+        <label style={labelStyle}>Cursos complementares e certificações<textarea rows={3} maxLength={2000} style={{ ...fieldStyle, display: "block", marginTop: ".38rem", resize: "vertical" }} value={profile.certifications} onChange={(e) => setProfile({ ...profile, certifications: e.target.value })} placeholder="Formações adicionais, certificados e qualificações relevantes." /></label>
+        {formSection("6. Disponibilidade e privacidade")}
+        <label style={labelStyle}>Disponibilidade<select style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.availability} onChange={(e) => setProfile({ ...profile, availability: e.target.value as CandidateProfile["availability"] })}><option value="available">Disponível para oportunidades</option><option value="employed">Atualmente empregado(a)</option><option value="not_looking">Não procuro emprego neste momento</option></select></label>
+        <label style={{ display: "flex", alignItems: "flex-start", gap: ".65rem", padding: ".9rem", borderRadius: 10, border: "1px solid #CBD5E1", background: "#FFFFFF", color: "#334155", lineHeight: 1.5, fontSize: ".84rem" }}>
+          <input type="checkbox" checked={profile.show_contact_details} onChange={(e) => setProfile({ ...profile, show_contact_details: e.target.checked })} style={{ marginTop: ".2rem", accentColor: "#0F766E" }} />
+          <span><strong style={{ color: "#0F172A" }}>Autorizo mostrar o meu email e telemóvel no currículo público.</strong> Se não ativar, os contactos aparecem apenas no PDF que guardar para uso próprio.</span>
         </label>
-        {feedback && <div role="status" style={{ padding: ".8rem .9rem", borderRadius: 10, background: feedback.includes("sucesso") ? "rgba(16,185,129,.12)" : "rgba(248,113,113,.1)", border: "1px solid rgba(148,163,184,.2)", color: "#E2E8F0" }}>{feedback}</div>}
+        <label style={{ display: "flex", alignItems: "flex-start", gap: ".65rem", padding: ".9rem", borderRadius: 10, border: "1px solid #CBD5E1", background: "#FFFFFF", color: "#334155", lineHeight: 1.5, fontSize: ".84rem" }}>
+          <input type="checkbox" checked={profile.is_public} onChange={(e) => setProfile({ ...profile, is_public: e.target.checked })} style={{ marginTop: ".2rem", accentColor: "#0F766E" }} />
+          <span><strong style={{ color: "#0F172A" }}>Autorizo a publicação do meu currículo.</strong> Ao ativar, qualquer pessoa com o link poderá consultar o meu perfil e a fotografia. Pode retirar esta autorização quando quiser.</span>
+        </label>
+        {feedback && <div role="status" style={{ padding: ".8rem .9rem", borderRadius: 9, background: feedback.includes("sucesso") || feedback.includes("carregada") ? "#DCFCE7" : "#FEE2E2", border: "1px solid #CBD5E1", color: "#1E293B" }}>{feedback}</div>}
         <div style={{ display: "flex", flexWrap: "wrap", gap: ".65rem" }}>
-          <button type="submit" disabled={saving} style={{ ...primaryButton, opacity: saving ? .65 : 1 }}>{saving ? "A guardar…" : "Guardar currículo"}</button>
-          {profile.profile_slug && profile.is_public && <button type="button" style={secondaryButton} onClick={() => window.open(publicUrl, "_blank", "noopener,noreferrer")}>Ver currículo digital</button>}
-          {profile.profile_slug && <button type="button" style={secondaryButton} onClick={() => window.print()}>Guardar / imprimir PDF</button>}
+          <button type="submit" disabled={saving || uploadingPhoto} style={{ ...primaryButton, opacity: saving || uploadingPhoto ? .65 : 1 }}>{saving ? "A guardar…" : "Guardar currículo"}</button>
+          {profile.profile_slug && <button type="button" style={secondaryButton} onClick={() => window.print()}>Guardar PDF profissional</button>}
+          {profile.profile_slug && profile.is_public && <button type="button" style={secondaryButton} onClick={() => window.open(publicUrl, "_blank", "noopener,noreferrer")}>Ver currículo público</button>}
           {profile.profile_slug && profile.is_public && <button type="button" style={secondaryButton} onClick={() => { void navigator.clipboard.writeText(publicUrl).then(() => setFeedback("Link do currículo copiado."), () => setFeedback("Não foi possível copiar automaticamente. Copie o endereço apresentado abaixo.")); }}>Copiar link</button>}
         </div>
-        {profile.profile_slug && profile.is_public && <div style={{ padding: ".85rem", borderRadius: 10, background: "rgba(16,185,129,.08)", border: "1px solid rgba(16,185,129,.22)" }}><span style={{ display: "block", color: "#A7F3D0", fontSize: ".74rem", fontWeight: 850, marginBottom: ".35rem" }}>LINK PÚBLICO DO SEU CURRÍCULO</span><a href={publicUrl} target="_blank" rel="noreferrer" style={{ color: "#E2E8F0", overflowWrap: "anywhere", fontSize: ".86rem" }}>{publicUrl}</a></div>}
+        {profile.profile_slug && profile.is_public && <div style={{ padding: ".85rem", borderRadius: 10, background: "#ECFDF5", border: "1px solid #A7F3D0" }}><span style={{ display: "block", color: "#047857", fontSize: ".74rem", fontWeight: 850, marginBottom: ".35rem" }}>LINK PÚBLICO DO SEU CURRÍCULO</span><a href={publicUrl} target="_blank" rel="noreferrer" style={{ color: "#0F172A", overflowWrap: "anywhere", fontSize: ".86rem" }}>{publicUrl}</a></div>}
       </form>
-      <style>{"@media print { body * { visibility: hidden !important; } .candidate-cv-print-only, .candidate-cv-print-only * { visibility: visible !important; } .candidate-cv-print-only { display: block !important; position: absolute !important; inset: 0 !important; width: 100% !important; } }"}</style>
-      <div className="candidate-cv-print-only" style={{ display: "none" }}>
-        <CandidatePublicCV profile={profile} />
-      </div>
+      <div className="candidate-cv-print-only" style={{ display: "none" }}><CandidatePublicCV profile={profile} photoUrl={photoUrl} isOwner /></div>
+      <style>{"@media print { body * { visibility: hidden !important; } .candidate-cv-print-only, .candidate-cv-print-only * { visibility: visible !important; } .candidate-cv-print-only { display: block !important; position: absolute !important; left: 0 !important; top: 0 !important; width: 210mm !important; } }"}</style>
     </section>
   );
 }
