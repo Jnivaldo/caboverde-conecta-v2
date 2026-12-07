@@ -23,6 +23,7 @@ type Candidate = {
 type Application = {
   id: string; vacancy_id: string; candidate_user_id: string; cover_note: string; status: string;
   created_at: string; job_vacancies?: { title?: string; company_id?: string } | null;
+  candidate?: { full_name?: string; professional_title?: string; profile_slug?: string } | null;
 };
 
 const islands = ["Santiago", "São Vicente", "Sal", "Boa Vista", "Santo Antão", "Fogo", "Maio", "São Nicolau", "Brava"];
@@ -76,8 +77,30 @@ export default function EmployerRecruiterPortal({ user, onAuthClick }: Props) {
       ]);
       if (vacancyResult.error) setFeedback("Não foi possível carregar as ofertas: " + vacancyResult.error.message);
       else setVacancies((vacancyResult.data ?? []) as Vacancy[]);
-      if (applicationResult.error) setFeedback((current) => current || "Não foi possível carregar as candidaturas: " + applicationResult.error.message);
-      else setApplications((applicationResult.data ?? []).filter((a: any) => a.job_vacancies?.company_id === nextCompany.id) as Application[]);
+      if (applicationResult.error) {
+        setFeedback((current) => current || "Não foi possível carregar as candidaturas: " + applicationResult.error.message);
+        setApplications([]);
+      } else {
+        // RLS limits this result to vacancies owned by the signed-in company.
+        // Candidate identity is shown only when the candidate has a public CV.
+        const ownedApplications = (applicationResult.data ?? []).filter((a: any) => a.job_vacancies?.company_id === nextCompany.id) as Application[];
+        const candidateIds = [...new Set(ownedApplications.map((a) => a.candidate_user_id))];
+        if (candidateIds.length > 0) {
+          const { data: publicProfiles, error: profileError } = await supabase
+            .from("candidate_profiles")
+            .select("user_id,full_name,professional_title,profile_slug")
+            .in("user_id", candidateIds)
+            .eq("is_public", true);
+          const profilesByUser = new Map((publicProfiles ?? []).map((p: any) => [p.user_id, p]));
+          setApplications(ownedApplications.map((application) => ({
+            ...application,
+            candidate: profilesByUser.get(application.candidate_user_id) ?? null,
+          })));
+          if (profileError) setFeedback((current) => current || "As candidaturas foram carregadas, mas não foi possível consultar os perfis públicos dos candidatos.");
+        } else {
+          setApplications([]);
+        }
+      }
     } else { setVacancies([]); setApplications([]); }
     setLoading(false);
   }
@@ -287,7 +310,14 @@ export default function EmployerRecruiterPortal({ user, onAuthClick }: Props) {
             <h2 style={{ margin: "0 0 .3rem", fontSize: "1.2rem" }}>Candidaturas recebidas</h2>
             <p style={muted}>Acompanhe cada candidatura e actualize o seu estado. O candidato só vê as candidaturas associadas à sua própria conta.</p>
             {applications.length === 0 ? <p style={muted}>Ainda não recebeu candidaturas para as suas ofertas.</p> : <div style={{ display: "grid", gap: ".7rem" }}>{applications.map(a => <article key={a.id} style={{ border: "1px solid #D8E1EB", borderRadius: 12, padding: ".9rem", display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", gap: ".8rem", alignItems: "center" }}>
-              <div><strong>{a.job_vacancies?.title ?? "Oferta de emprego"}</strong><p style={{ ...muted, margin: ".3rem 0" }}>Recebida em {new Date(a.created_at).toLocaleDateString("pt-PT")} · {statusLabel(a.status)}</p>{a.cover_note && <p style={{ ...muted, margin: 0 }}>{a.cover_note}</p>}</div>
+              <div>
+                <strong>{a.job_vacancies?.title ?? "Oferta de emprego"}</strong>
+                <p style={{ color: "#0F172A", fontWeight: 800, margin: ".35rem 0 .15rem" }}>{a.candidate?.full_name ?? "Candidato com perfil reservado"}</p>
+                {a.candidate?.professional_title && <p style={{ ...muted, margin: "0 0 .25rem" }}>{a.candidate.professional_title}</p>}
+                <p style={{ ...muted, margin: ".2rem 0" }}>Recebida em {new Date(a.created_at).toLocaleDateString("pt-PT")} · {statusLabel(a.status)}</p>
+                {a.cover_note && <p style={{ ...muted, margin: ".35rem 0 0" }}>{a.cover_note}</p>}
+                {a.candidate?.profile_slug && <a href={`/?cv=${encodeURIComponent(a.candidate.profile_slug)}`} target="_blank" rel="noreferrer" style={{ display: "inline-flex", marginTop: ".5rem", color: "#0F766E", fontWeight: 850, textDecoration: "underline" }}>Consultar currículo público ↗</a>}
+              </div>
               <label><span style={label}>Estado</span><select style={{ ...input, minWidth: 170 }} value={a.status} onChange={e => void updateApplicationStatus(a,e.target.value)}>{[["submitted","Recebida"],["under_review","Em análise"],["shortlisted","Pré-seleccionada"],["rejected","Não seleccionada"],["hired","Contratado(a)"]].map(([v,t]) => <option key={v} value={v}>{t}</option>)}</select></label>
             </article>)}</div>}
           </div>}
