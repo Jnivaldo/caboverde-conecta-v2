@@ -2586,13 +2586,15 @@ export default function App() {
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                gap: "0.48rem",
-                padding: "0.48rem 0.72rem",
+                gap: "0.34rem",
+                padding: "0.36rem 0.52rem",
+                minWidth: 0,
+                flexShrink: 1,
                 borderRadius: 999,
                 border: authUser ? "1px solid rgba(56,214,160,.42)" : "1px solid rgba(181,195,216,.2)",
                 background: authUser ? "rgba(16,185,129,.12)" : "rgba(21,31,51,.72)",
                 color: authUser ? "#6EE7B7" : "#B5C3D8",
-                fontSize: "0.78rem",
+                fontSize: "clamp(0.62rem, 2.7vw, 0.74rem)",
                 fontWeight: 700,
                 whiteSpace: "nowrap",
               }}
@@ -2600,8 +2602,9 @@ export default function App() {
               <span
                 aria-hidden="true"
                 style={{
-                  width: 8,
-                  height: 8,
+                  width: 7,
+                  height: 7,
+                  flex: "0 0 7px",
                   borderRadius: "50%",
                   background: authLoading ? "#94A3B8" : authUser ? "#34D399" : "#94A3B8",
                   boxShadow: authUser && !authLoading ? "0 0 0 3px rgba(52,211,153,.14)" : "none",
