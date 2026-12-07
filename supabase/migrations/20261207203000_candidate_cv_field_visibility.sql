@@ -75,7 +75,7 @@ language sql
 security definer
 set search_path = ''
 stable
-as $
+as $legacy$
   select
     case when 'contact_email' = any(coalesce(p.public_fields, '{}'::text[])) then c.contact_email else null end,
     case when 'contact_phone' = any(coalesce(p.public_fields, '{}'::text[])) then c.contact_phone else null end
@@ -84,7 +84,7 @@ as $
   where p.profile_slug = p_profile_slug
     and p.is_public = true
   limit 1;
-$;
+$legacy$;
 
 revoke all on function public.get_public_candidate_contact(text) from public;
 grant execute on function public.get_public_candidate_contact(text) to anon, authenticated;
