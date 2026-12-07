@@ -214,3 +214,31 @@ grant execute on function public.search_public_candidates(text,text,text) to aut
 comment on table public.employer_companies is 'Private employer profile owned by one authenticated account.';
 comment on table public.job_vacancies is 'Job vacancies; only published vacancies are publicly visible.';
 comment on table public.job_applications is 'Applications are visible only to the candidate and the owner of the vacancy.';
+
+
+-- Keep public CV photographs readable without granting public SELECT on candidate_profiles.
+create or replace function public.is_public_candidate_photo(p_object_name text)
+returns boolean
+language sql
+security definer
+set search_path = public
+stable
+as $$
+  select exists (
+    select 1 from public.candidate_profiles p
+    where p.photo_path = p_object_name and p.is_public = true
+  );
+$$;
+revoke all on function public.is_public_candidate_photo(text) from public;
+grant execute on function public.is_public_candidate_photo(text) to anon, authenticated;
+
+drop policy if exists "Candidates and public CV viewers read CV photo" on storage.objects;
+create policy "Candidates and public CV viewers read CV photo"
+on storage.objects for select to anon, authenticated
+using (
+  bucket_id = 'candidate-cv-photos'
+  and (
+    (storage.foldername(name))[1] = (select auth.uid())::text
+    or public.is_public_candidate_photo(name)
+  )
+);
