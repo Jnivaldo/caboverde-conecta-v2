@@ -211,7 +211,7 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
     const { data, error } = await supabase.from("candidate_profiles").upsert(payload, { onConflict: "user_id" }).select("*").single();
     if (!error && data) {
       const { error: privateError } = await supabase.from("candidate_profile_private").upsert({
-        user_id: user.id, birth_date: profile.birth_date || null, driver_license: profile.driver_license.trim(), updated_at: new Date().toISOString(),
+        user_id: user.id, birth_date: profile.birth_date || null, driver_license: profile.driver_license.trim(), nationality: profile.nationality.trim(), municipality: profile.municipality.trim(), updated_at: new Date().toISOString(),
       }, { onConflict: "user_id" });
       if (privateError) { setSaving(false); setFeedback("O currículo foi guardado, mas não foi possível guardar os dados pessoais privados. Tente novamente."); return; }
       const { error: contactError } = await supabase.from("candidate_profile_contacts").upsert({ user_id: user.id, contact_email: contact.contact_email.trim(), contact_phone: contact.contact_phone.trim(), updated_at: new Date().toISOString() }, { onConflict: "user_id" });
