@@ -136,28 +136,30 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
     let active = true;
     async function loadProfile() {
       setLoading(true); setFeedback(""); setPublicNotFound(false);
-      const selectFields = "id,user_id,profile_slug,full_name,professional_title,island,municipality,professional_summary,experience,education,skills,availability,is_public,photo_path,show_contact_details,birth_date,nationality,driver_license,experience_entries,education_entries,languages,certifications,created_at,updated_at";
+      const selectFields = "id,user_id,profile_slug,full_name,professional_title,island,municipality,professional_summary,experience,education,skills,availability,is_public,photo_path,show_contact_details,nationality,experience_entries,education_entries,languages,certifications,created_at,updated_at";
+      const publicSelectFields = "id,profile_slug,full_name,professional_title,island,municipality,professional_summary,experience,education,skills,availability,is_public,photo_path,show_contact_details,nationality,experience_entries,education_entries,languages,certifications,created_at,updated_at";
       if (cvSlug) {
-        const { data, error } = await supabase.rpc("get_public_candidate_profile", { p_profile_slug: cvSlug });
-        const publicData = Array.isArray(data) ? data[0] : data;
+        const { data, error } = await supabase.from("candidate_profiles").select(publicSelectFields).eq("profile_slug", cvSlug).eq("is_public", true).maybeSingle();
         if (!active) return;
-        if (error || !publicData) setPublicNotFound(true);
+        if (error || !data) setPublicNotFound(true);
         else {
-          const publicProfile = { ...publicData, user_id: "" } as CandidateProfile;
+          const publicProfile = { ...data, user_id: "", birth_date: null, driver_license: "" } as CandidateProfile;
           setProfile(publicProfile);
-          if (publicData.show_contact_details) {
+          if (data.show_contact_details) {
             const { data: publicContact } = await supabase.rpc("get_public_candidate_contact", { p_profile_slug: cvSlug });
             if (publicContact?.[0]) setContact({ user_id: "", contact_email: publicContact[0].contact_email ?? "", contact_phone: publicContact[0].contact_phone ?? "" });
           }
-          if (publicData.photo_path) await refreshPhoto(publicData.photo_path);
+          if (data.photo_path) await refreshPhoto(data.photo_path);
         }
         setLoading(false); return;
       }
       if (!user) { setProfile(null); setLoading(false); return; }
       const { data, error } = await supabase.from("candidate_profiles").select(selectFields).eq("user_id", user.id).maybeSingle();
+      const { data: privateData, error: privateError } = await supabase.from("candidate_profile_private").select("birth_date,driver_license").eq("user_id", user.id).maybeSingle();
       if (!active) return;
       if (error) setFeedback("Não foi possível carregar o seu perfil. Tente novamente.");
-      const next = data ? data as CandidateProfile : emptyProfile(user.id, user.email ?? "");
+      if (privateError) setFeedback("Os dados privados do currículo ainda não estão disponíveis. A configuração da área de privacidade precisa de ser aplicada.");
+      const next = data ? { ...data, birth_date: privateData?.birth_date ?? null, driver_license: privateData?.driver_license ?? "" } as CandidateProfile : emptyProfile(user.id, user.email ?? "");
       if (!next.professional_summary?.trim()) next.professional_summary = DEFAULT_PROFESSIONAL_SUMMARY;
       const { data: ownContact } = await supabase.from("candidate_profile_contacts").select("user_id,contact_email,contact_phone").eq("user_id", user.id).maybeSingle();
       setContact((ownContact as CandidateContact | null) ?? { user_id: user.id, contact_email: user.email ?? "", contact_phone: "" });
@@ -204,18 +206,21 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
       languages: languagesInput.split(",").map((x) => x.trim()).filter(Boolean).slice(0, 20),
       availability: profile.availability, is_public: profile.is_public,
       photo_path: profile.photo_path, show_contact_details: profile.show_contact_details,
-      birth_date: profile.birth_date || null, nationality: profile.nationality.trim(),
-      driver_license: profile.driver_license.trim(), certifications: profile.certifications.trim(),
+      nationality: profile.nationality.trim(), certifications: profile.certifications.trim(),
       updated_at: new Date().toISOString(),
     };
     const { data, error } = await supabase.from("candidate_profiles").upsert(payload, { onConflict: "user_id" }).select("*").single();
     if (!error && data) {
+      const { error: privateError } = await supabase.from("candidate_profile_private").upsert({
+        user_id: user.id, birth_date: profile.birth_date || null, driver_license: profile.driver_license.trim(), updated_at: new Date().toISOString(),
+      }, { onConflict: "user_id" });
+      if (privateError) { setSaving(false); setFeedback("O currículo foi guardado, mas não foi possível guardar os dados pessoais privados. Tente novamente."); return; }
       const { error: contactError } = await supabase.from("candidate_profile_contacts").upsert({ user_id: user.id, contact_email: contact.contact_email.trim(), contact_phone: contact.contact_phone.trim(), updated_at: new Date().toISOString() }, { onConflict: "user_id" });
       if (contactError) { setSaving(false); setFeedback("O currículo foi guardado, mas não foi possível guardar os contactos. Tente novamente."); return; }
     }
     setSaving(false);
     if (error || !data) { setFeedback(error?.code === "23505" ? "Este endereço de currículo já está em uso." : "Não foi possível guardar o currículo. Verifique os dados e tente novamente."); return; }
-    setProfile(data as CandidateProfile); setSkillsInput((data.skills ?? []).join(", ")); setLanguagesInput((data.languages ?? []).join(", "));
+    setProfile({ ...profile, ...data, birth_date: profile.birth_date, driver_license: profile.driver_license } as CandidateProfile); setSkillsInput((data.skills ?? []).join(", ")); setLanguagesInput((data.languages ?? []).join(", "));
     if (data.photo_path) await refreshPhoto(data.photo_path);
     setFeedback("Currículo guardado com sucesso.");
   }
