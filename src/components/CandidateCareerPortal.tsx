@@ -8,17 +8,18 @@ type CandidateProfile = {
   id?: string; user_id: string; profile_slug: string; full_name: string; professional_title: string;
   island: string; municipality: string; professional_summary: string; experience: string; education: string;
   skills: string[]; availability: "available" | "employed" | "not_looking"; is_public: boolean;
-  contact_email: string; contact_phone: string; photo_path: string | null; show_contact_details: boolean;
+  photo_path: string | null; show_contact_details: boolean;
   birth_date: string | null; nationality: string; driver_license: string;
   experience_entries: ExperienceEntry[]; education_entries: EducationEntry[]; languages: string[];
   certifications: string; created_at?: string; updated_at?: string;
 };
+type CandidateContact = { user_id: string; contact_email: string; contact_phone: string };
 type Props = { user: User | null; onAuthClick: () => void };
 
 const emptyProfile = (userId: string, email = ""): CandidateProfile => ({
   user_id: userId, profile_slug: "", full_name: "", professional_title: "", island: "", municipality: "",
   professional_summary: "", experience: "", education: "", skills: [], availability: "available",
-  is_public: false, contact_email: email, contact_phone: "", photo_path: null, show_contact_details: false,
+  is_public: false, photo_path: null, show_contact_details: false,
   birth_date: null, nationality: "Cabo-verdiana", driver_license: "",
   experience_entries: [{ role: "", company: "", period: "", description: "" }],
   education_entries: [{ course: "", institution: "", period: "" }], languages: [], certifications: "",
@@ -39,7 +40,7 @@ function availabilityLabel(value: CandidateProfile["availability"]) {
   if (value === "not_looking") return "Não procura emprego neste momento";
   return "Disponível para oportunidades";
 }
-function CandidatePublicCV({ profile, photoUrl, isOwner = false }: { profile: CandidateProfile; photoUrl: string | null; isOwner?: boolean }) {
+function CandidatePublicCV({ profile, photoUrl, contact, isOwner = false }: { profile: CandidateProfile; photoUrl: string | null; contact: CandidateContact; isOwner?: boolean }) {
   const showContacts = isOwner || profile.show_contact_details;
   const experienceItems = (profile.experience_entries ?? []).filter((x) => x.role || x.company || x.period || x.description);
   const educationItems = (profile.education_entries ?? []).filter((x) => x.course || x.institution || x.period);
@@ -76,7 +77,7 @@ function CandidatePublicCV({ profile, photoUrl, isOwner = false }: { profile: Ca
       <aside className="cv-sidebar">
         {photoUrl ? <img className="cv-photo" src={photoUrl} alt={"Fotografia de " + profile.full_name} /> : <div className="cv-photo" style={{ display: "grid", placeItems: "center", color: "#475569", fontSize: 10 }}>FOTOGRAFIA 4 × 4</div>}
         <h2 className="cv-sidebar-title" style={{ marginTop: 8 }}>Contactos</h2>
-        {showContacts ? <><p className="cv-contact">✉ {profile.contact_email || "Email não indicado"}</p><p className="cv-contact">☎ {profile.contact_phone || "Telemóvel não indicado"}</p></> : <p>Contactos disponibilizados mediante autorização do candidato.</p>}
+        {showContacts ? <><p className="cv-contact">✉ {contact.contact_email || "Email não indicado"}</p><p className="cv-contact">☎ {contact.contact_phone || "Telemóvel não indicado"}</p></> : <p>Contactos disponibilizados mediante autorização do candidato.</p>}
         <p className="cv-contact">⌖ {[profile.municipality, profile.island, "Cabo Verde"].filter(Boolean).join(" · ")}</p>
         {profile.birth_date && <p className="cv-contact">Data de nascimento: {profile.birth_date}</p>}
         {profile.nationality && <p className="cv-contact">Nacionalidade: {profile.nationality}</p>}
@@ -108,6 +109,7 @@ function CandidatePublicCV({ profile, photoUrl, isOwner = false }: { profile: Ca
 export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
   const cvSlug = useMemo(() => new URLSearchParams(window.location.search).get("cv"), []);
   const [profile, setProfile] = useState<CandidateProfile | null>(null);
+  const [contact, setContact] = useState<CandidateContact>({ user_id: user?.id ?? "", contact_email: user?.email ?? "", contact_phone: "" });
   const [skillsInput, setSkillsInput] = useState("");
   const [languagesInput, setLanguagesInput] = useState("");
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
@@ -128,12 +130,19 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
     let active = true;
     async function loadProfile() {
       setLoading(true); setFeedback(""); setPublicNotFound(false);
-      const selectFields = "id,user_id,profile_slug,full_name,professional_title,island,municipality,professional_summary,experience,education,skills,availability,is_public,contact_email,contact_phone,photo_path,show_contact_details,birth_date,nationality,driver_license,experience_entries,education_entries,languages,certifications,created_at,updated_at";
+      const selectFields = "id,user_id,profile_slug,full_name,professional_title,island,municipality,professional_summary,experience,education,skills,availability,is_public,photo_path,show_contact_details,birth_date,nationality,driver_license,experience_entries,education_entries,languages,certifications,created_at,updated_at";
       if (cvSlug) {
         const { data, error } = await supabase.from("candidate_profiles").select(selectFields).eq("profile_slug", cvSlug).eq("is_public", true).maybeSingle();
         if (!active) return;
         if (error || !data) setPublicNotFound(true);
-        else { setProfile(data as CandidateProfile); if (data.photo_path) await refreshPhoto(data.photo_path); }
+        else {
+          setProfile(data as CandidateProfile);
+          if (data.show_contact_details) {
+            const { data: publicContact } = await supabase.rpc("get_public_candidate_contact", { p_profile_slug: cvSlug });
+            if (publicContact?.[0]) setContact({ user_id: data.user_id, contact_email: publicContact[0].contact_email ?? "", contact_phone: publicContact[0].contact_phone ?? "" });
+          }
+          if (data.photo_path) await refreshPhoto(data.photo_path);
+        }
         setLoading(false); return;
       }
       if (!user) { setProfile(null); setLoading(false); return; }
@@ -141,7 +150,8 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
       if (!active) return;
       if (error) setFeedback("Não foi possível carregar o seu perfil. Tente novamente.");
       const next = data ? data as CandidateProfile : emptyProfile(user.id, user.email ?? "");
-      if (!next.contact_email && user.email) next.contact_email = user.email;
+      const { data: ownContact } = await supabase.from("candidate_profile_contacts").select("user_id,contact_email,contact_phone").eq("user_id", user.id).maybeSingle();
+      setContact((ownContact as CandidateContact | null) ?? { user_id: user.id, contact_email: user.email ?? "", contact_phone: "" });
       next.experience_entries = next.experience_entries?.length ? next.experience_entries : (next.experience ? [{ role: "", company: "", period: "", description: next.experience }] : [{ role: "", company: "", period: "", description: "" }]);
       next.education_entries = next.education_entries?.length ? next.education_entries : (next.education ? [{ course: next.education, institution: "", period: "" }] : [{ course: "", institution: "", period: "" }]);
       setProfile(next); setSkillsInput((next.skills ?? []).join(", ")); setLanguagesInput((next.languages ?? []).join(", "));
@@ -171,7 +181,7 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
     event.preventDefault();
     if (!user || !profile) return;
     if (profile.full_name.trim().length < 2 || profile.professional_title.trim().length < 2) { setFeedback("Preencha o nome completo e a profissão."); return; }
-    if (profile.contact_email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.contact_email)) { setFeedback("Introduza um endereço de email válido."); return; }
+    if (contact.contact_email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact.contact_email)) { setFeedback("Introduza um endereço de email válido."); return; }
     setSaving(true); setFeedback("");
     const slug = profile.profile_slug || `${slugify(profile.full_name) || "profissional"}-${user.id.slice(0, 6)}`;
     const experiences = (profile.experience_entries ?? []).filter((x) => x.role || x.company || x.period || x.description);
@@ -185,13 +195,16 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
       skills: skillsInput.split(",").map((x) => x.trim()).filter(Boolean).slice(0, 30),
       languages: languagesInput.split(",").map((x) => x.trim()).filter(Boolean).slice(0, 20),
       availability: profile.availability, is_public: profile.is_public,
-      contact_email: profile.contact_email.trim(), contact_phone: profile.contact_phone.trim(),
       photo_path: profile.photo_path, show_contact_details: profile.show_contact_details,
       birth_date: profile.birth_date || null, nationality: profile.nationality.trim(),
       driver_license: profile.driver_license.trim(), certifications: profile.certifications.trim(),
       updated_at: new Date().toISOString(),
     };
     const { data, error } = await supabase.from("candidate_profiles").upsert(payload, { onConflict: "user_id" }).select("*").single();
+    if (!error && data) {
+      const { error: contactError } = await supabase.from("candidate_profile_contacts").upsert({ user_id: user.id, contact_email: contact.contact_email.trim(), contact_phone: contact.contact_phone.trim(), updated_at: new Date().toISOString() }, { onConflict: "user_id" });
+      if (contactError) { setSaving(false); setFeedback("O currículo foi guardado, mas não foi possível guardar os contactos. Tente novamente."); return; }
+    }
     setSaving(false);
     if (error || !data) { setFeedback(error?.code === "23505" ? "Este endereço de currículo já está em uso." : "Não foi possível guardar o currículo. Verifique os dados e tente novamente."); return; }
     setProfile(data as CandidateProfile); setSkillsInput((data.skills ?? []).join(", ")); setLanguagesInput((data.languages ?? []).join(", "));
@@ -202,7 +215,7 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
   if (loading) return <div role="status" style={{ padding: "2rem", color: "#CBD5E1" }}>A preparar Talentos & Carreiras…</div>;
   if (cvSlug) {
     if (publicNotFound || !profile) return <section style={{ maxWidth: 760, margin: "2rem auto", padding: "2rem", borderRadius: 16, background: "#111D31", color: "#F8FAFC" }}><h1>Currículo não encontrado</h1><p>Este currículo não existe ou o candidato ainda não autorizou a sua divulgação pública.</p><button style={secondaryButton} onClick={() => { window.location.href = "/"; }}>Voltar ao início</button></section>;
-    return <CandidatePublicCV profile={profile} photoUrl={photoUrl} />;
+    return <CandidatePublicCV profile={profile} photoUrl={photoUrl} contact={contact} />;
   }
   if (!user) return (
     <section style={{ maxWidth: 920, margin: "1rem auto", padding: "clamp(1.1rem,4vw,2rem)", borderRadius: 18, border: "1px solid #D7E1EC", background: "#FFFFFF", color: "#0F172A" }}>
@@ -233,8 +246,8 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(190px,1fr))", gap: ".8rem" }}>
           <label style={labelStyle}>Nome completo *<input required minLength={2} maxLength={120} style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.full_name} onChange={(e) => setProfile({ ...profile, full_name: e.target.value })} placeholder="Nome e apelido" /></label>
           <label style={labelStyle}>Profissão / função pretendida *<input required minLength={2} maxLength={120} style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.professional_title} onChange={(e) => setProfile({ ...profile, professional_title: e.target.value })} placeholder="Ex.: Técnico de contabilidade" /></label>
-          <label style={labelStyle}>Email de contacto<input type="email" maxLength={254} style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.contact_email} onChange={(e) => setProfile({ ...profile, contact_email: e.target.value })} placeholder="nome@email.com" /></label>
-          <label style={labelStyle}>Telemóvel<input type="tel" maxLength={40} style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.contact_phone} onChange={(e) => setProfile({ ...profile, contact_phone: e.target.value })} placeholder="+238 000 00 00" /></label>
+          <label style={labelStyle}>Email de contacto<input type="email" maxLength={254} style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={contact.contact_email} onChange={(e) => setContact({ ...contact, contact_email: e.target.value })} placeholder="nome@email.com" /></label>
+          <label style={labelStyle}>Telemóvel<input type="tel" maxLength={40} style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={contact.contact_phone} onChange={(e) => setContact({ ...contact, contact_phone: e.target.value })} placeholder="+238 000 00 00" /></label>
           <label style={labelStyle}>Ilha<select style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.island} onChange={(e) => setProfile({ ...profile, island: e.target.value })}><option value="">Selecionar ilha</option>{islands.map((x) => <option key={x} value={x}>{x}</option>)}</select></label>
           <label style={labelStyle}>Concelho / localidade<input maxLength={80} style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.municipality} onChange={(e) => setProfile({ ...profile, municipality: e.target.value })} placeholder="Ex.: Tarrafal" /></label>
           <label style={labelStyle}>Data de nascimento<input type="date" style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.birth_date ?? ""} onChange={(e) => setProfile({ ...profile, birth_date: e.target.value || null })} /></label>
@@ -298,7 +311,7 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
         </div>
         {profile.profile_slug && profile.is_public && <div style={{ padding: ".85rem", borderRadius: 10, background: "#ECFDF5", border: "1px solid #A7F3D0" }}><span style={{ display: "block", color: "#047857", fontSize: ".74rem", fontWeight: 850, marginBottom: ".35rem" }}>LINK PÚBLICO DO SEU CURRÍCULO</span><a href={publicUrl} target="_blank" rel="noreferrer" style={{ color: "#0F172A", overflowWrap: "anywhere", fontSize: ".86rem" }}>{publicUrl}</a></div>}
       </form>
-      <div className="candidate-cv-print-only" style={{ display: "none" }}><CandidatePublicCV profile={profile} photoUrl={photoUrl} isOwner /></div>
+      <div className="candidate-cv-print-only" style={{ display: "none" }}><CandidatePublicCV profile={profile} photoUrl={photoUrl} contact={contact} isOwner /></div>
       <style>{"@media print { body * { visibility: hidden !important; } .candidate-cv-print-only, .candidate-cv-print-only * { visibility: visible !important; } .candidate-cv-print-only { display: block !important; position: absolute !important; left: 0 !important; top: 0 !important; width: 210mm !important; } }"}</style>
     </section>
   );
