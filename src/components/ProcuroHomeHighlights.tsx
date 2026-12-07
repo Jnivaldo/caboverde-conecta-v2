@@ -7,6 +7,10 @@ const translations: Record<string, Partial<Record<Exclude<HighlightLanguage, "pt
   "PROCURO & OFEREÇO": { en: "REQUESTS & OFFERS", fr: "DEMANDES & OFFRES", es: "SOLICITO Y OFREZCO" },
   "O que a comunidade procura e oferece": { en: "What the community is looking for and offering", fr: "Ce que la communauté recherche et propose", es: "Lo que la comunidad busca y ofrece" },
   "Pedidos reais, aprovados pela nossa equipa.": { en: "Real requests, approved by our team.", fr: "Des demandes réelles, approuvées par notre équipe.", es: "Solicitudes reales, aprobadas por nuestro equipo." },
+  "Pedidos da comunidade, aprovados pela equipa — apresentados separadamente dos anúncios comerciais.": { en: "Community requests approved by our team — shown separately from commercial listings.", fr: "Demandes de la communauté approuvées par notre équipe — affichées séparément des annonces commerciales.", es: "Solicitudes de la comunidad aprobadas por nuestro equipo — mostradas por separado de los anuncios comerciales." },
+  "Não há pedidos públicos em destaque neste momento.": { en: "There are no public featured requests right now.", fr: "Aucune demande publique à la une pour le moment.", es: "No hay solicitudes públicas destacadas en este momento." },
+  "Quando houver novos pedidos aprovados, serão apresentados aqui.": { en: "New approved requests will appear here when available.", fr: "Les nouvelles demandes approuvées apparaîtront ici.", es: "Las nuevas solicitudes aprobadas aparecerán aquí." },
+  "Explorar Procuro & Ofereço": { en: "Explore Requests & Offers", fr: "Explorer les demandes et offres", es: "Explorar Busco y Ofrezco" },
   "Ver todos os pedidos": { en: "View all requests", fr: "Voir toutes les demandes", es: "Ver todas las solicitudes" },
   "Orçamento:": { en: "Budget:", fr: "Budget :", es: "Presupuesto:" },
   "Ver pedido e responder →": { en: "View request and reply →", fr: "Voir la demande et répondre →", es: "Ver solicitud y responder →" },
@@ -123,7 +127,29 @@ export default function ProcuroHomeHighlights({ onOpen, language = "pt" }: { onO
     if (activeIndex >= items.length) setActiveIndex(0);
   }, [activeIndex, items.length]);
 
-  if (loading || items.length === 0) return null;
+  if (loading) return null;
+
+  if (items.length === 0) {
+    return (
+      <section
+        aria-label={t("Pedidos Procuro & Ofereço em destaque")}
+        style={{ margin: "0 auto 1.6rem", padding: "clamp(1rem, 2.5vw, 1.5rem)", borderRadius: 18, border: "1px solid rgba(56,214,160,.3)", background: "linear-gradient(135deg,#10182A 0%,#12243A 100%)", boxShadow: "0 14px 32px rgba(0,0,0,.16)" }}
+      >
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".8rem", flexWrap: "wrap" }}>
+          <div>
+            <span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".13em" }}>{t("PROCURO & OFEREÇO")}</span>
+            <h2 style={{ margin: ".25rem 0 0", color: "#FACC15", fontSize: "clamp(1.2rem,2.6vw,1.55rem)" }}>{t("O que a comunidade procura e oferece")}</h2>
+          </div>
+          <button type="button" onClick={() => onOpen()} style={{ border: "1px solid rgba(96,165,250,.45)", borderRadius: 10, padding: ".65rem .9rem", background: "#2563EB", color: "#fff", fontWeight: 750, cursor: "pointer" }}>{t("Explorar Procuro & Ofereço")}</button>
+        </div>
+        <div style={{ marginTop: ".9rem", padding: "1rem", borderRadius: 13, border: "1px dashed rgba(110,231,183,.38)", background: "rgba(7,11,24,.28)" }}>
+          <strong style={{ display: "block", color: "#F8FAFC", fontSize: ".94rem" }}>{t("Não há pedidos públicos em destaque neste momento.")}</strong>
+          <p style={{ margin: ".4rem 0 0", color: "#B5C3D8", fontSize: ".84rem", lineHeight: 1.55 }}>{t("Quando houver novos pedidos aprovados, serão apresentados aqui.")}</p>
+          <p style={{ margin: ".55rem 0 0", color: "#6EE7B7", fontSize: ".76rem", fontWeight: 750 }}>{t("Pedidos da comunidade, aprovados pela equipa — apresentados separadamente dos anúncios comerciais.")}</p>
+        </div>
+      </section>
+    );
+  }
 
   const item = items[activeIndex] ?? items[0];
   const highlight = getRequestHighlight(item.title);
@@ -143,7 +169,7 @@ export default function ProcuroHomeHighlights({ onOpen, language = "pt" }: { onO
         <div>
           <span style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".13em" }}>{t("PROCURO & OFEREÇO")}</span>
           <h2 style={{ margin: ".25rem 0 0", color: "#FACC15", fontSize: "clamp(1.2rem,2.6vw,1.55rem)" }}>{t("O que a comunidade procura e oferece")}</h2>
-          <p style={{ margin: ".3rem 0 0", color: "#B5C3D8", fontSize: ".86rem" }}>{t("Pedidos reais, aprovados pela nossa equipa.")}</p>
+          <p style={{ margin: ".3rem 0 0", color: "#B5C3D8", fontSize: ".86rem" }}>{t("Pedidos da comunidade, aprovados pela equipa — apresentados separadamente dos anúncios comerciais.")}</p>
         </div>
         <button type="button" onClick={() => onOpen()} style={{ border: "1px solid rgba(96,165,250,.45)", borderRadius: 10, padding: ".65rem .9rem", background: "#2563EB", color: "#fff", fontWeight: 750, cursor: "pointer" }}>{t("Ver todos os pedidos")}</button>
       </div>
