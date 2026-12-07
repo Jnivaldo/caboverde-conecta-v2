@@ -3737,6 +3737,39 @@ export default function App() {
           </section>
         </div>
       )}
+      <style>{`
+        @keyframes conecta-whatsapp-pulse {
+          0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .34), 0 10px 28px rgba(0,0,0,.28); }
+          70% { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0), 0 10px 28px rgba(0,0,0,.28); }
+          100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0), 0 10px 28px rgba(0,0,0,.28); }
+        }
+        .conecta-floating-whatsapp {
+          position: fixed; right: max(18px, env(safe-area-inset-right));
+          bottom: max(22px, env(safe-area-inset-bottom)); z-index: 80;
+          width: 62px; height: 62px; display: grid; place-items: center;
+          border-radius: 50%; background: #25D366; color: #fff;
+          border: 3px solid rgba(255,255,255,.96); text-decoration: none;
+          animation: conecta-whatsapp-pulse 2.4s infinite;
+          transition: transform .18s ease, filter .18s ease;
+        }
+        .conecta-floating-whatsapp:hover { transform: translateY(-3px) scale(1.04); filter: brightness(1.04); }
+        .conecta-floating-whatsapp:focus-visible { outline: 3px solid #0F172A; outline-offset: 4px; }
+        .conecta-floating-whatsapp svg { width: 31px; height: 31px; display: block; }
+        @media (max-width: 600px) {
+          .conecta-floating-whatsapp { width: 60px; height: 60px; right: 16px; bottom: max(20px, env(safe-area-inset-bottom)); }
+        }
+        @media (prefers-reduced-motion: reduce) { .conecta-floating-whatsapp { animation: none; transition: none; } }
+      `}</style>
+      <a className="conecta-floating-whatsapp"
+        href="https://wa.me/2389823835?text=Ol%C3%A1!%20Entrei%20em%20contacto%20atrav%C3%A9s%20do%20CaboVerde%20Conecta.%20Gostaria%20de%20obter%20mais%20informa%C3%A7%C3%B5es."
+        target="_blank" rel="noopener noreferrer"
+        aria-label="Fale connosco pelo WhatsApp: +238 982 38 35"
+        title="Fale connosco pelo WhatsApp">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 3.2A12.1 12.1 0 0 0 5.6 21.5L4 28l6.7-1.7A12.1 12.1 0 1 0 16 3.2Z" stroke="currentColor" strokeWidth="2.1" strokeLinejoin="round"/>
+          <path d="M12.1 10.2c-.3-.7-.7-.7-1-.7h-.8c-.3 0-.8.1-1.2.6-.4.5-1.5 1.5-1.5 3.7s1.5 4.3 1.7 4.6c.2.3 2.9 4.6 7.1 6.2 3.5 1.4 4.2 1.1 5 .9.8-.1 2.6-1.1 2.9-2.1.4-1 .4-1.9.3-2.1-.1-.2-.4-.3-.8-.5l-2.6-1.2c-.4-.2-.7-.2-1 .2-.3.4-1.1 1.4-1.4 1.7-.3.3-.5.3-.9.1-.4-.2-1.8-.7-3.4-2.1-1.3-1.1-2.1-2.5-2.4-2.9-.2-.4 0-.6.2-.8l.7-.8c.2-.3.3-.5.5-.8.1-.3 0-.6 0-.8l-1.2-2.9Z" fill="currentColor"/>
+        </svg>
+      </a>
       {lightbox && (
         <div
           onClick={() => setLightbox(null)}
