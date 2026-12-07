@@ -7,7 +7,7 @@ type OpportunityListing = {
   listingStatus: string;
 };
 
-type ProcurementOpportunity = { id: string; title: string; island: string | null; municipality: string | null; description: string | null; expires_at: string | null };
+type ProcurementOpportunity = { id: string; title: string; category: string; island: string | null; municipality: string | null; description: string | null; expires_at: string | null };
 
 type OpportunityShowcaseProps = {
   listings: OpportunityListing[];
@@ -42,25 +42,30 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
     async function loadProcurementOpportunities() {
       const { data, error } = await supabase
         .from("public_procurement_requests")
-        .select("id,title,island,municipality,description,expires_at")
-        .eq("category", "Oportunidades")
+        .select("id,title,category,island,municipality,description,expires_at")
         .eq("status", "active")
         .gt("expires_at", new Date().toISOString())
         .order("created_at", { ascending: false })
-        .limit(6);
+        .limit(100);
       if (!active) return;
       if (error) {
         console.error("Não foi possível carregar oportunidades de Procuro & Ofereço:", error.message);
         return;
       }
-      setProcurementOpportunities((data ?? []) as ProcurementOpportunity[]);
+      const isEmploymentRequest = (request: ProcurementOpportunity) => {
+        const category = normalizeOpportunityText(request.category ?? "");
+        if (category === "oportunidades") return true;
+        const searchableText = normalizeOpportunityText(`${request.title} ${request.description ?? ""}`);
+        return /\b(vaga|vagas|emprego|empregos|contabilista|contabilidade|recrutamento|recrutar|contratar|contratacao|colaborador|colaboradores|estagio|estagios)\b/.test(searchableText);
+      };
+      setProcurementOpportunities(((data ?? []) as ProcurementOpportunity[]).filter(isEmploymentRequest).slice(0, 6));
     }
     void loadProcurementOpportunities();
     return () => { active = false; };
   }, []);
 
   const normalizeOpportunityText = (value: string) =>
-    value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").trim().toLocaleLowerCase("pt-PT");
+    value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLocaleLowerCase("pt-PT");
 
   const isOpportunityCategory = (value: string) => {
     const normalized = normalizeOpportunityText(value);
@@ -168,7 +173,7 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
               type="button"
               className="opportunity-showcase-card"
               onClick={() => {
-                if (normalizeOpportunityText(item.subcategory) === normalizeOpportunityText("Ofertas de trabalho") && procurementOpportunities.length > 0) {
+                if ([ "Emprego", "Ofertas de trabalho" ].some((value) => normalizeOpportunityText(item.subcategory) === normalizeOpportunityText(value)) && procurementOpportunities.length > 0) {
                   document.getElementById("opportunity-procurement-list")?.scrollIntoView({ behavior: "smooth", block: "center" });
                   return;
                 }
@@ -262,7 +267,7 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
           `}</style>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".6rem", flexWrap: "wrap", marginBottom: ".65rem" }}>
             <div style={{ display: "flex", alignItems: "center", gap: ".6rem", flexWrap: "wrap" }}>
-              <strong style={{ color: "#F8FAFC", fontSize: ".9rem" }}>{t("Vagas e pedidos publicados em Procuro & Ofereço")}</strong>
+              <strong style={{ color: "#F87171", fontSize: ".95rem", fontWeight: 900 }}>{t("Vagas e pedidos publicados em Procuro & Ofereço")}</strong>
               <span className="opportunity-alert-badge" role="status" aria-label={t("Alerta: existem oportunidades ativas")}>
                 <span className="opportunity-alert-dot" aria-hidden="true" /> {t("ALERTA")}
               </span>
@@ -272,7 +277,7 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
           <div style={{ display: "grid", gap: ".55rem" }}>
             {procurementOpportunities.map((request) => (
               <button key={request.id} type="button" className="opportunity-request-card" onClick={() => onSelectProcurement(request.id)}>
-                <span style={{ fontWeight: 850, fontSize: ".86rem" }}>{request.title}</span>
+                <span style={{ color: "#F87171", fontWeight: 900, fontSize: ".9rem" }}>{request.title}</span>
                 <span style={{ color: "#AFC0D6", fontSize: ".74rem" }}>{[request.municipality, request.island].filter(Boolean).join(", ") || t("Cabo Verde")} · {t("Ver oportunidade e contacto")}</span>
               </button>
             ))}
