@@ -225,6 +225,10 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
         </div>
         {profile.profile_slug && profile.is_public && <div style={{ padding: ".85rem", borderRadius: 10, background: "rgba(16,185,129,.08)", border: "1px solid rgba(16,185,129,.22)" }}><span style={{ display: "block", color: "#A7F3D0", fontSize: ".74rem", fontWeight: 850, marginBottom: ".35rem" }}>LINK PÚBLICO DO SEU CURRÍCULO</span><a href={publicUrl} target="_blank" rel="noreferrer" style={{ color: "#E2E8F0", overflowWrap: "anywhere", fontSize: ".86rem" }}>{publicUrl}</a></div>}
       </form>
+      <style>{"@media print { body * { visibility: hidden !important; } .candidate-cv-print-only, .candidate-cv-print-only * { visibility: visible !important; } .candidate-cv-print-only { display: block !important; position: absolute !important; inset: 0 !important; width: 100% !important; } }"}</style>
+      <div className="candidate-cv-print-only" style={{ display: "none" }}>
+        <CandidatePublicCV profile={profile} />
+      </div>
     </section>
   );
 }
