@@ -56,7 +56,7 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
         const category = normalizeOpportunityText(request.category ?? "");
         if (category === "oportunidades") return true;
         const searchableText = normalizeOpportunityText(`${request.title} ${request.description ?? ""}`);
-        return /\\b(vaga|vagas|emprego|empregos|contabilista|contabilidade|recrutamento|recrutar|contratar|contratacao|colaborador|colaboradores|estagio|estagios)\\b/.test(searchableText);
+        return /\b(vaga|vagas|emprego|empregos|contabilista|contabilidade|recrutamento|recrutar|contratar|contratacao|colaborador|colaboradores|estagio|estagios)\b/.test(searchableText);
       };
       setProcurementOpportunities(((data ?? []) as ProcurementOpportunity[]).filter(isEmploymentRequest).slice(0, 6));
     }
