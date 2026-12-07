@@ -2586,15 +2586,17 @@ export default function App() {
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                gap: "0.34rem",
-                padding: "0.36rem 0.52rem",
-                minWidth: 0,
-                flexShrink: 1,
+                gap: "0.28rem",
+                padding: "0.32rem 0.46rem",
+                width: "max-content",
+                minWidth: "max-content",
+                maxWidth: "none",
+                flex: "0 0 auto",
                 borderRadius: 999,
                 border: authUser ? "1px solid rgba(56,214,160,.42)" : "1px solid rgba(181,195,216,.2)",
                 background: authUser ? "rgba(16,185,129,.12)" : "rgba(21,31,51,.72)",
                 color: authUser ? "#6EE7B7" : "#B5C3D8",
-                fontSize: "clamp(0.54rem, 2.2vw, 0.64rem)",
+                fontSize: "0.58rem",
                 fontWeight: 700,
                 whiteSpace: "nowrap",
               }}
@@ -2611,7 +2613,7 @@ export default function App() {
                 }}
               />
               {authLoading ? t("A verificar sessão...") : authUser ? (
-                <span style={{ display: "inline-block", whiteSpace: "nowrap", lineHeight: 1, textAlign: "center", fontSize: "0.92em", letterSpacing: "-0.015em" }}>
+                <span style={{ display: "inline-block", flex: "0 0 auto", width: "max-content", whiteSpace: "nowrap", wordBreak: "keep-all", overflowWrap: "normal", lineHeight: 1, textAlign: "center", fontSize: "1em", letterSpacing: "-0.025em" }}>
                   {t("Sessão iniciada")}
                 </span>
               ) : t("Não autenticado")}
