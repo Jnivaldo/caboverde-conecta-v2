@@ -14,8 +14,8 @@ type Vacancy = {
   created_at: string;
 };
 type Candidate = {
-  profile_slug: string; full_name: string; professional_title: string; island: string; municipality: string;
-  professional_summary: string; skills: string[]; availability: string; municipality?: string | null;
+  profile_slug: string; full_name: string; professional_title: string; island: string; municipality: string | null;
+  professional_summary: string; skills: string[]; availability: string;
   experience_entries: Array<{ role?: string; company?: string; period?: string; description?: string }>;
   education_entries: Array<{ course?: string; institution?: string; period?: string }>;
   languages: string[]; certifications: string;
