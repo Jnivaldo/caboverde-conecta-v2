@@ -145,7 +145,7 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
         else {
           const { data: publicDetails } = await supabase.rpc("get_public_candidate_details", { p_profile_slug: cvSlug });
           const details = publicDetails?.[0] ?? {};
-          const publicProfile = { ...data, user_id: "", municipality: details.municipality ?? "", nationality: details.nationality ?? "", birth_date: details.birth_date ?? null, driver_license: details.driver_license ?? "" } as CandidateProfile;
+          const publicProfile = { ...data, user_id: "", municipality: details.municipality ?? "", nationality: details.nationality ?? "", birth_date: details.birth_date ?? null, driver_license: details.driver_license ?? "" } as unknown as CandidateProfile;
           setProfile(publicProfile);
           setContact({ user_id: "", contact_email: details.contact_email ?? "", contact_phone: details.contact_phone ?? "" });
           if (data.photo_path) await refreshPhoto(data.photo_path);
