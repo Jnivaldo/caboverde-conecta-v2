@@ -123,6 +123,14 @@ type CommunityWorkRequest = {
   municipality: string; requester_whatsapp: string | null; show_whatsapp: boolean;
   status: string; expires_at: string; created_at: string;
 };
+type CandidateApplication = {
+  id: string; vacancy_id: string; status: string; created_at: string;
+  job_vacancies?: { title?: string } | null;
+};
+const applicationStatusLabel = (status: string) => ({
+  submitted: "Recebida", under_review: "Em análise", shortlisted: "Pré-selecionada",
+  rejected: "Não selecionada", hired: "Contratado(a)",
+}[status] || status);
 
 function CareerOpportunityBoard({ user, onAuthClick }: Props) {
   const [vacancies, setVacancies] = useState<PublicVacancy[]>([]);
@@ -130,6 +138,7 @@ function CareerOpportunityBoard({ user, onAuthClick }: Props) {
   const [loading, setLoading] = useState(true);
   const [feedback, setFeedback] = useState("");
   const [applying, setApplying] = useState<string | null>(null);
+  const [applications, setApplications] = useState<CandidateApplication[]>([]);
 
   useEffect(() => {
     let active = true;
@@ -140,6 +149,18 @@ function CareerOpportunityBoard({ user, onAuthClick }: Props) {
         supabase.from("public_procurement_requests").select("id,title,category,description,island,municipality,requester_whatsapp,show_whatsapp,status,expires_at,created_at").in("category", ["Oportunidades", "Profissionais"]).in("status", ["active", "negotiating"]).gt("expires_at", new Date().toISOString()).order("created_at", { ascending: false }),
       ]);
       if (!active) return;
+      let ownApplications: CandidateApplication[] = [];
+      if (user) {
+        const { data: applicationData, error: applicationError } = await supabase
+          .from("job_applications")
+          .select("id,vacancy_id,status,created_at,job_vacancies(title)")
+          .eq("candidate_user_id", user.id)
+          .order("created_at", { ascending: false });
+        if (!active) return;
+        if (applicationError) setFeedback("Não foi possível carregar o histórico das suas candidaturas.");
+        else ownApplications = (applicationData ?? []) as CandidateApplication[];
+      }
+      setApplications(ownApplications);
       if (vacancyResult.error || requestResult.error) {
         setFeedback("Não foi possível carregar todas as oportunidades. Atualize a página ou tente novamente mais tarde.");
       } else {
@@ -151,17 +172,37 @@ function CareerOpportunityBoard({ user, onAuthClick }: Props) {
     }
     void load();
     return () => { active = false; };
-  }, []);
+  }, [user?.id]);
 
   async function apply(vacancyId: string) {
     if (!user) { setFeedback("Entre na sua conta para se candidatar a esta vaga."); onAuthClick(); return; }
     if (applying) return;
+    if (applications.some((application) => application.vacancy_id === vacancyId)) {
+      setFeedback("Já apresentou uma candidatura para esta vaga. Pode acompanhar o estado no seu histórico.");
+      return;
+    }
+    const { data: savedProfile, error: profileError } = await supabase
+      .from("candidate_profiles").select("id").eq("user_id", user.id).maybeSingle();
+    if (profileError) { setFeedback("Não foi possível confirmar se o seu currículo está guardado. Tente novamente."); return; }
+    if (!savedProfile) { setFeedback("Antes de se candidatar, preencha e guarde o seu currículo na área Talentos & Carreiras."); return; }
+
     setApplying(vacancyId); setFeedback("");
-    const { error } = await supabase.from("job_applications").insert({ vacancy_id: vacancyId, candidate_user_id: user.id, cover_note: "", status: "submitted" });
+    const { data, error } = await supabase.from("job_applications")
+      .insert({ vacancy_id: vacancyId, candidate_user_id: user.id, cover_note: "", status: "submitted" })
+      .select("id,vacancy_id,status,created_at").single();
     setApplying(null);
-    if (error?.code === "23505") setFeedback("Já apresentou uma candidatura para esta vaga.");
-    else if (error) setFeedback("Não foi possível enviar a candidatura. Tente novamente.");
-    else setFeedback("Candidatura enviada com sucesso. A empresa poderá consultar a sua candidatura na área de recrutamento.");
+    if (error?.code === "23505") {
+      setFeedback("Já apresentou uma candidatura para esta vaga.");
+      const { data: existing } = await supabase.from("job_applications")
+        .select("id,vacancy_id,status,created_at,job_vacancies(title)")
+        .eq("candidate_user_id", user.id).eq("vacancy_id", vacancyId).maybeSingle();
+      if (existing) setApplications((current) => current.some((item) => item.id === existing.id) ? current : [existing as CandidateApplication, ...current]);
+    } else if (error || !data) setFeedback("Não foi possível enviar a candidatura. Tente novamente.");
+    else {
+      const vacancy = vacancies.find((item) => item.id === vacancyId);
+      setApplications((current) => [{ ...data, job_vacancies: { title: vacancy?.title ?? "Oferta de emprego" } }, ...current]);
+      setFeedback("Candidatura enviada com sucesso. Pode acompanhar o estado na secção «As minhas candidaturas».");
+    }
   }
 
   const card: React.CSSProperties = { border: "1px solid #CBD5E1", borderRadius: 13, background: "#FFFFFF", padding: "1rem", display: "grid", gap: ".55rem" };
@@ -190,9 +231,31 @@ function CareerOpportunityBoard({ user, onAuthClick }: Props) {
             <p style={meta}>{[item.municipality, item.island].filter(Boolean).join(" · ")}{item.category ? " · " + item.category : ""}</p>
             <p style={{ margin: 0, color: "#334155", fontSize: ".86rem", lineHeight: 1.55, whiteSpace: "pre-wrap" }}>{item.description}</p>
             {(item.salary_min != null || item.salary_max != null) && <p style={meta}>Remuneração: {item.salary_min != null ? item.salary_min.toLocaleString("pt-PT") : "—"}{item.salary_max != null ? " – " + item.salary_max.toLocaleString("pt-PT") : ""} CVE</p>}
-            <button type="button" style={button} disabled={applying === item.id} onClick={() => void apply(item.id)}>{applying === item.id ? "A enviar candidatura…" : "Candidatar-se"}</button>
+            {(() => {
+              const existingApplication = applications.find((application) => application.vacancy_id === item.id);
+              return <div style={{ display: "grid", gap: ".3rem", justifyItems: "start" }}>
+                <button type="button" style={existingApplication ? { ...button, background: "#475569", cursor: "default" } : button}
+                  disabled={applying === item.id || Boolean(existingApplication)}
+                  onClick={() => void apply(item.id)}>
+                  {applying === item.id ? "A enviar candidatura…" : existingApplication ? "✓ Candidatura enviada" : user ? "Candidatar-se" : "Entrar para candidatar-se"}
+                </button>
+                {existingApplication && <span style={{ color: "#475569", fontSize: ".76rem", fontWeight: 750 }}>Estado: {applicationStatusLabel(existingApplication.status)}</span>}
+              </div>;
+            })()}
           </article>)}
         </div>}
+        {user && <section aria-label="As minhas candidaturas" style={{ margin: "0 0 1.2rem", padding: ".95rem", borderRadius: 12, border: "1px solid #CBD5E1", background: "#FFFFFF" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".6rem", flexWrap: "wrap" }}>
+            <h3 style={{ margin: 0, color: "#0F172A", fontSize: "1rem" }}>As minhas candidaturas ({applications.length})</h3>
+            <span style={{ color: "#64748B", fontSize: ".75rem" }}>Histórico pessoal</span>
+          </div>
+          {applications.length === 0 ? <p style={{ ...meta, marginTop: ".55rem" }}>Ainda não enviou candidaturas para vagas de empresas.</p> : <div style={{ display: "grid", gap: ".55rem", marginTop: ".7rem" }}>
+            {applications.map((application) => <article key={application.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".7rem", flexWrap: "wrap", padding: ".7rem", border: "1px solid #E2E8F0", borderRadius: 9, background: "#F8FAFC" }}>
+              <div><strong style={{ color: "#0F172A", fontSize: ".88rem" }}>{application.job_vacancies?.title ?? "Oferta de emprego"}</strong><p style={{ ...meta, marginTop: ".2rem", fontSize: ".75rem" }}>Enviada em {new Date(application.created_at).toLocaleDateString("pt-PT")}</p></div>
+              <span style={{ padding: ".3rem .6rem", borderRadius: 999, background: application.status === "hired" ? "#DCFCE7" : application.status === "rejected" ? "#FEE2E2" : "#DBEAFE", color: application.status === "hired" ? "#166534" : application.status === "rejected" ? "#991B1B" : "#1D4ED8", fontSize: ".74rem", fontWeight: 850 }}>{applicationStatusLabel(application.status)}</span>
+            </article>)}
+          </div>}
+        </section>}
         <div style={{ display: "flex", justifyContent: "space-between", gap: ".6rem", alignItems: "center", flexWrap: "wrap", marginBottom: ".65rem" }}>
           <h3 style={{ margin: 0, color: "#0F172A", fontSize: "1rem" }}>Pedidos de trabalhadores ({requests.length})</h3>
           <span style={{ color: "#64748B", fontSize: ".75rem" }}>Pedidos da comunidade</span>
