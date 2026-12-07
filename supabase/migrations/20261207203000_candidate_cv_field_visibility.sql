@@ -67,6 +67,28 @@ $$;
 revoke all on function public.get_public_candidate_details(text) from public;
 grant execute on function public.get_public_candidate_details(text) to anon, authenticated;
 
+-- Keep the legacy contact RPC safe as well: older clients may still call it.
+-- It must obey the new per-field allowlist instead of the old all-or-nothing flag.
+create or replace function public.get_public_candidate_contact(p_profile_slug text)
+returns table(contact_email text, contact_phone text)
+language sql
+security definer
+set search_path = ''
+stable
+as $
+  select
+    case when 'contact_email' = any(coalesce(p.public_fields, '{}'::text[])) then c.contact_email else null end,
+    case when 'contact_phone' = any(coalesce(p.public_fields, '{}'::text[])) then c.contact_phone else null end
+  from public.candidate_profiles p
+  join public.candidate_profile_contacts c on c.user_id = p.user_id
+  where p.profile_slug = p_profile_slug
+    and p.is_public = true
+  limit 1;
+$;
+
+revoke all on function public.get_public_candidate_contact(text) from public;
+grant execute on function public.get_public_candidate_contact(text) to anon, authenticated;
+
 comment on column public.candidate_profiles.public_fields is
   'Candidate-controlled allowlist of profile fields explicitly approved for public CV display.';
 comment on function public.get_public_candidate_details(text) is
