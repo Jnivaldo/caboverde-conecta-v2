@@ -225,24 +225,44 @@ function CareerOpportunityBoard({ user, onAuthClick }: Props) {
           <span style={{ color: "#64748B", fontSize: ".75rem" }}>Ofertas formais</span>
         </div>
         {vacancies.length === 0 ? <p style={meta}>Ainda não existem vagas formais publicadas.</p> : <div style={{ display: "grid", gap: ".7rem", marginBottom: "1.2rem" }}>
-          {vacancies.map((item) => <article key={item.id} style={card}>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: ".4rem" }}><span style={{ padding: ".22rem .5rem", borderRadius: 999, background: "#CCFBF1", color: "#115E59", fontSize: ".7rem", fontWeight: 850 }}>Vaga de empresa</span><span style={{ padding: ".22rem .5rem", borderRadius: 999, background: "#E2E8F0", color: "#334155", fontSize: ".7rem", fontWeight: 800 }}>{item.employment_type}</span></div>
-            <h4 style={title}>{item.title}</h4>
-            <p style={meta}>{[item.municipality, item.island].filter(Boolean).join(" · ")}{item.category ? " · " + item.category : ""}</p>
-            <p style={{ margin: 0, color: "#334155", fontSize: ".86rem", lineHeight: 1.55, whiteSpace: "pre-wrap" }}>{item.description}</p>
-            {(item.salary_min != null || item.salary_max != null) && <p style={meta}>Remuneração: {item.salary_min != null ? item.salary_min.toLocaleString("pt-PT") : "—"}{item.salary_max != null ? " – " + item.salary_max.toLocaleString("pt-PT") : ""} CVE</p>}
-            {(() => {
-              const existingApplication = applications.find((application) => application.vacancy_id === item.id);
-              return <div style={{ display: "grid", gap: ".3rem", justifyItems: "start" }}>
-                <button type="button" style={existingApplication ? { ...button, background: "#475569", cursor: "default" } : button}
-                  disabled={applying === item.id || Boolean(existingApplication)}
-                  onClick={() => void apply(item.id)}>
-                  {applying === item.id ? "A enviar candidatura…" : existingApplication ? "✓ Candidatura enviada" : user ? "Candidatar-se" : "Entrar para candidatar-se"}
-                </button>
-                {existingApplication && <span style={{ color: "#475569", fontSize: ".76rem", fontWeight: 750 }}>Estado: {applicationStatusLabel(existingApplication.status)}</span>}
-              </div>;
-            })()}
-          </article>)}
+          {vacancies.map((item) => {
+            const existingApplication = applications.find((application) => application.vacancy_id === item.id);
+            return <article key={item.id} style={{ position: "relative", overflow: "hidden", border: "1px solid #CBD5E1", borderRadius: 18, background: "linear-gradient(155deg,#FFFFFF 0%,#F8FAFC 100%)", boxShadow: "0 12px 30px rgba(15,23,42,.08)", display: "grid", gap: ".85rem" }}>
+              <div style={{ padding: "1rem 1.15rem", background: "linear-gradient(110deg,#0F172A 0%,#183653 100%)", borderBottom: "3px solid #C7A45B" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".7rem", flexWrap: "wrap" }}>
+                  <span style={{ color: "#E8D39B", fontSize: ".68rem", fontWeight: 900, letterSpacing: ".14em" }}>OPORTUNIDADE PROFISSIONAL</span>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: ".35rem", border: "1px solid rgba(226,232,240,.28)", borderRadius: 999, padding: ".3rem .62rem", color: "#F8FAFC", background: "rgba(255,255,255,.09)", fontSize: ".72rem", fontWeight: 800 }}>✦ Vaga de empresa</span>
+                </div>
+                <h4 style={{ margin: ".65rem 0 .1rem", color: "#FFFFFF", fontSize: "clamp(1.2rem,2.5vw,1.55rem)", lineHeight: 1.2, fontWeight: 900, letterSpacing: "-.025em" }}>{item.title}</h4>
+                <p style={{ margin: ".35rem 0 0", color: "#D7E2EF", fontSize: ".82rem", fontWeight: 650 }}>{item.category || "Oportunidade profissional"}</p>
+              </div>
+              <div style={{ padding: "0 1.15rem 1.15rem", display: "grid", gap: ".9rem" }}>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: ".45rem" }}>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: ".35rem", border: "1px solid #DCE5EF", background: "#F8FAFC", borderRadius: 8, padding: ".4rem .62rem", color: "#334155", fontSize: ".78rem", fontWeight: 750 }}>⌖ {[item.municipality, item.island].filter(Boolean).join(" · ") || "Localização não indicada"}</span>
+                  <span style={{ display: "inline-flex", alignItems: "center", border: "1px solid #DCE5EF", background: "#F8FAFC", borderRadius: 8, padding: ".4rem .62rem", color: "#334155", fontSize: ".78rem", fontWeight: 750 }}>◷ {item.employment_type}</span>
+                </div>
+                <div>
+                  <div style={{ color: "#64748B", fontSize: ".68rem", fontWeight: 900, letterSpacing: ".1em", textTransform: "uppercase", marginBottom: ".4rem" }}>Sobre a oportunidade</div>
+                  <p style={{ margin: 0, color: "#334155", fontSize: ".9rem", lineHeight: 1.75, whiteSpace: "pre-wrap" }}>{item.description}</p>
+                </div>
+                {(item.salary_min != null || item.salary_max != null) && <div style={{ padding: ".75rem .85rem", border: "1px solid #D9E6DF", borderRadius: 11, background: "#F0FDF4" }}>
+                  <div style={{ color: "#166534", fontSize: ".67rem", fontWeight: 900, letterSpacing: ".1em", textTransform: "uppercase" }}>Remuneração indicada</div>
+                  <div style={{ color: "#14532D", fontSize: "1.05rem", fontWeight: 900, marginTop: ".2rem" }}>{item.salary_min != null ? item.salary_min.toLocaleString("pt-PT") : "—"}{item.salary_max != null ? " – " + item.salary_max.toLocaleString("pt-PT") : ""} CVE</div>
+                </div>}
+                <div style={{ borderTop: "1px solid #E2E8F0", paddingTop: ".85rem", display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".8rem", flexWrap: "wrap" }}>
+                  {existingApplication ? <div style={{ display: "grid", gap: ".25rem" }}>
+                    <span style={{ color: "#047857", fontSize: ".82rem", fontWeight: 900 }}>✓ Candidatura enviada</span>
+                    <span style={{ color: "#475569", fontSize: ".76rem", fontWeight: 750 }}>Estado: {applicationStatusLabel(existingApplication.status)}</span>
+                  </div> : <span style={{ color: "#64748B", fontSize: ".78rem", fontWeight: 650 }}>Candidate-se através do seu currículo profissional</span>}
+                  <button type="button" style={existingApplication ? { ...button, background: "#E2E8F0", color: "#475569", cursor: "default" } : { ...button, minHeight: 44, padding: ".7rem 1.1rem", borderRadius: 10, boxShadow: "0 5px 12px rgba(15,118,110,.2)" }}
+                    disabled={applying === item.id || Boolean(existingApplication)}
+                    onClick={() => void apply(item.id)}>
+                    {applying === item.id ? "A enviar candidatura…" : existingApplication ? "Candidatura registada" : user ? "Candidatar-se →" : "Entrar para candidatar-se"}
+                  </button>
+                </div>
+              </div>
+            </article>;
+          })}
         </div>}
         {user && <section aria-label="As minhas candidaturas" style={{ margin: "0 0 1.2rem", padding: ".95rem", borderRadius: 12, border: "1px solid #CBD5E1", background: "#FFFFFF" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".6rem", flexWrap: "wrap" }}>
