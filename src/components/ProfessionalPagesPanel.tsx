@@ -832,10 +832,17 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
         <div style={{ border: "1px solid #D7E1EB", borderRadius: 12, padding: "13px 14px", background: "#FFFFFF" }}><span style={{ color: "#64748B", fontSize: ".72rem", fontWeight: 800, letterSpacing: ".07em" }}>FOTOGRAFIAS</span><strong style={{ display: "block", color: "#10243B", fontSize: "1.35rem", marginTop: 3 }}>{ownPage?.gallery_urls.length || 0}/12</strong></div>
       </div>
       <style>{`
-        .professional-section-nav { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 8px; margin-bottom: 16px; }
+        .professional-workspace-layout { display: grid; grid-template-columns: 238px minmax(0,1fr); gap: 20px; align-items: start; }
+        .professional-section-nav { display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; align-content: start; padding: 12px; border: 1px solid #D7E1EB; border-radius: 15px; background: #F8FAFC; }
         .professional-section-nav button { box-sizing: border-box; min-width: 0; width: 100%; overflow-wrap: anywhere; }
+        .professional-editor-main { min-width: 0; }
+        .professional-section-tab[aria-pressed="true"] { background: #EAF1F7; }
+        @media (max-width: 820px) {
+          .professional-workspace-layout { grid-template-columns: minmax(0,1fr); gap: 14px; }
+          .professional-section-nav { grid-template-columns: repeat(2,minmax(0,1fr)); }
+        }
         @media (max-width: 560px) {
-          .professional-section-nav { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+          .professional-section-nav { gap: 7px; padding: 9px; }
           .professional-section-nav button { grid-template-columns: 26px minmax(0,1fr) !important; column-gap: 7px !important; padding: 10px 8px !important; min-height: 62px; }
           .professional-section-nav button strong { font-size: .76rem !important; line-height: 1.2 !important; }
           .professional-section-nav button span:last-child { display: none; }
@@ -845,6 +852,12 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
           .professional-section-nav button span:last-child { display: block; }
         }
       `}</style>
+      <div className="professional-workspace-layout">
+      <aside aria-label="Navegação da gestão profissional">
+        <div style={{ padding: "0 5px 10px" }}>
+          <span style={{ color: "#64748B", fontSize: ".68rem", fontWeight: 900, letterSpacing: ".12em" }}>GESTÃO DA EMPRESA</span>
+          <p style={{ color: "#475569", fontSize: ".78rem", lineHeight: 1.45, margin: "5px 0 0" }}>Organize a informação da sua página por áreas.</p>
+        </div>
       <nav className="professional-section-nav" aria-label="Secções de gestão profissional">
         {([
           ["identity","01","Identidade","Nome, logótipo e endereço"],
@@ -861,6 +874,8 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
           </button>;
         })}
       </nav>
+      </aside>
+      <div className="professional-editor-main">
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap", margin: "0 0 10px" }}>
         <div><span style={{ color: "#64748B", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".1em" }}>ÁREA DE TRABALHO</span><h2 style={{ margin: ".2rem 0 0", color: "#0F172A", fontSize: "1.2rem" }}>{({identity:"Identidade da empresa",presentation:"Apresentação e localização",contacts:"Contactos e redes sociais",services:"Serviços e anúncios",gallery:"Galeria de fotografias"})[activeSection]}</h2></div>
         <span style={{ color: "#475569", background: "#F1F5F9", border: "1px solid #CBD5E1", borderRadius: 99, padding: ".4rem .7rem", fontSize: ".76rem", fontWeight: 800 }}>Secção {(["identity","presentation","contacts","services","gallery"] as const).indexOf(activeSection)+1} de 5</span>
@@ -962,6 +977,8 @@ export default function ProfessionalPagesPanel({ user, isAdmin, initialSlug, onA
         </div>
       </section>
       {ownPage && ownPage.status === "active" && <a href={pageUrl} target="_blank" rel="noreferrer" style={{ display: "inline-block", marginTop: 14, color: "#315D86", fontWeight: 750 }}>{tr("Abrir e partilhar a minha página ↗")}</a>}
+      </div>
+      </div>
     </section>
 
     {isAdmin && <section style={panelStyle}>
