@@ -51,7 +51,7 @@ export default function EmployerRecruiterPortal({ user, onAuthClick }: Props) {
   const [search, setSearch] = useState("");
   const [island, setIsland] = useState("");
   const [municipality, setMunicipality] = useState("");
-  const [availability, setAvailability] = useState("available");
+  const [availability, setAvailability] = useState("");
   const [editingId, setEditingId] = useState("");
   const [vacancyForm, setVacancyForm] = useState({
     title: "", category: "", description: "", island: "", municipality: "",
@@ -141,7 +141,7 @@ export default function EmployerRecruiterPortal({ user, onAuthClick }: Props) {
     // Select only the public CV fields. Municipality and contact details live in
     // private tables and are retrieved only through the consent-aware RPC.
     const publicFields = "profile_slug,full_name,professional_title,island,professional_summary,skills,availability,experience_entries,education_entries,languages,certifications";
-    let query = supabase.from("candidate_profiles").select(publicFields).eq("is_public", true).order("updated_at", { ascending: false }).limit(60);
+    let query = supabase.from("candidate_profiles").select(publicFields).eq("is_public", true).order("updated_at", { ascending: false }).limit(200);
     if (island) query = query.eq("island", island);
     if (availability) query = query.eq("availability", availability);
     const { data, error } = await query;
