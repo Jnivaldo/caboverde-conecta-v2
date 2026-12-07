@@ -265,14 +265,20 @@ export default function EmployerRecruiterPortal({ user, onAuthClick }: Props) {
                 <label><span style={label}>Disponibilidade</span><select style={input} value={availability} onChange={e => setAvailability(e.target.value)}><option value="">Todas</option><option value="available">Disponível</option><option value="employed">Empregado(a)</option><option value="not_looking">Não procura</option></select></label>
                 <div style={{ display: "flex", alignItems: "end" }}><button type="submit" style={primary} disabled={saving}>{saving ? "A pesquisar…" : "Pesquisar currículos"}</button></div>
               </form>
-              {candidates.length === 0 ? <p style={muted}>Ainda não existem resultados para os critérios escolhidos. Experimente retirar algum filtro.</p> : <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: ".8rem" }}>{candidates.map(c => <article key={c.profile_slug} style={{ border: "1px solid #D8E1EB", borderRadius: 12, padding: ".95rem" }}>
-                <div style={{ color: "#0F766E", fontSize: ".7rem", fontWeight: 900, letterSpacing: ".08em" }}>CURRÍCULO AUTORIZADO</div>
-                <h3 style={{ margin: ".3rem 0", color: "#0F172A" }}>{c.full_name}</h3>
-                <strong style={{ color: "#334155" }}>{c.professional_title}</strong>
-                <p style={{ ...muted, margin: ".45rem 0" }}>{[c.municipality,c.island].filter(Boolean).join(" · ") || "Localização não divulgada"} · {c.availability === "available" ? "Disponível" : c.availability === "employed" ? "Empregado(a)" : "Não procura neste momento"}</p>
-                <p style={{ ...muted, margin: ".35rem 0" }}>{c.professional_summary}</p>
-                {c.skills?.length > 0 && <p style={{ color: "#475569", fontSize: ".8rem" }}>Competências: {c.skills.slice(0,8).join(" · ")}</p>}
-                <a href={`/?cv=${encodeURIComponent(c.profile_slug)}`} target="_blank" rel="noreferrer" style={{ color: "#0F766E", fontWeight: 850 }}>Abrir currículo completo ↗</a>
+              {candidates.length === 0 ? <p style={muted}>Ainda não existem resultados para os critérios escolhidos. Experimente retirar algum filtro.</p> : <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: ".8rem" }}>{candidates.map(c => <article key={c.profile_slug} style={{ position: "relative", overflow: "hidden", background: "linear-gradient(145deg,#FFFFFF 0%,#F8FAFC 100%)", border: "1px solid #D6B66A", borderRadius: 16, padding: "1.05rem", boxShadow: "0 8px 24px rgba(15,23,42,.08)", display: "flex", flexDirection: "column", gap: ".35rem" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".5rem", margin: "-1.05rem -1.05rem .45rem", padding: ".65rem 1.05rem", background: "linear-gradient(100deg,#0F172A 0%,#1E3A5F 100%)", color: "#F8FAFC" }}>
+                  <span style={{ fontSize: ".68rem", fontWeight: 900, letterSpacing: ".12em" }}>DESTAQUE PREMIUM</span>
+                  <span style={{ color: "#F5D88A", fontSize: ".68rem", fontWeight: 800 }}>✦ CURRÍCULO PÚBLICO</span>
+                </div>
+                <h3 style={{ margin: ".1rem 0", color: "#0F172A", fontSize: "1.08rem", fontWeight: 850, letterSpacing: "-.02em" }}>{c.full_name}</h3>
+                <div style={{ color: "#9A6B19", fontSize: ".92rem", fontWeight: 800 }}>{c.professional_title}</div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: ".4rem", margin: ".25rem 0" }}>
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: ".3rem", border: "1px solid #E2E8F0", background: "#FFFFFF", borderRadius: 999, padding: ".28rem .55rem", color: "#334155", fontSize: ".74rem", fontWeight: 700 }}>⌖ {[c.municipality,c.island].filter(Boolean).join(" · ") || "Localização não divulgada"}</span>
+                  <span style={{ display: "inline-flex", alignItems: "center", border: "1px solid #DCE8E2", background: "#F0FDF4", borderRadius: 999, padding: ".28rem .55rem", color: "#166534", fontSize: ".74rem", fontWeight: 750 }}>{c.availability === "available" ? "Disponível" : c.availability === "employed" ? "Empregado(a)" : "Não procura neste momento"}</span>
+                </div>
+                {c.professional_summary && <p style={{ color: "#475569", fontSize: ".86rem", lineHeight: 1.6, margin: ".3rem 0" }}>{c.professional_summary}</p>}
+                {c.skills?.length > 0 && <div style={{ marginTop: ".2rem" }}><div style={{ color: "#64748B", fontSize: ".66rem", fontWeight: 850, letterSpacing: ".08em", marginBottom: ".35rem" }}>COMPETÊNCIAS</div><div style={{ display: "flex", flexWrap: "wrap", gap: ".3rem" }}>{c.skills.slice(0,8).map(skill => <span key={skill} style={{ background: "#EEF2F7", color: "#334155", borderRadius: 6, padding: ".25rem .45rem", fontSize: ".72rem", fontWeight: 650 }}>{skill}</span>)}</div></div>}
+                <a href={`/?cv=${encodeURIComponent(c.profile_slug)}`} target="_blank" rel="noreferrer" style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: ".4rem", marginTop: "auto", padding: ".7rem .85rem", borderRadius: 9, background: "#0F172A", color: "#FFFFFF", fontWeight: 850, fontSize: ".84rem", textDecoration: "none" }}>Consultar currículo completo <span aria-hidden="true">↗</span></a>
               </article>)}</div>}
             </>}
           </div>}
