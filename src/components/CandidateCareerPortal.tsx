@@ -95,9 +95,10 @@ function CandidatePublicCV({ profile, photoUrl, contact, isOwner = false }: { pr
           <p style={{ color: "#334155", fontSize: 15, fontWeight: 750, margin: 0 }}>{profile.professional_title}</p>
           <p style={{ color: "#0F766E", fontSize: 10, fontWeight: 800, margin: "9px 0 0" }}>{availabilityLabel(profile.availability)}</p>
         </div>
-        {<section><h2 className="cv-main-title">Perfil profissional</h2><p style={{ color: "#475569", fontSize: 11, lineHeight: 1.65, whiteSpace: "pre-wrap", margin: 0 }}>{profile.professional_summary?.trim() || DEFAULT_PROFESSIONAL_SUMMARY}</p></section>}
+        
         {(experienceItems.length > 0 || legacyExperience) && <section><h2 className="cv-main-title">Experiência profissional</h2>{experienceItems.map((item, i) => <div className="cv-entry" key={i}><h3>{item.role || "Função"}</h3><p className="cv-meta">{[item.company, item.period].filter(Boolean).join(" · ")}</p><p>{item.description}</p></div>)}{legacyExperience && <p style={{ color: "#475569", fontSize: 10.5, lineHeight: 1.55, whiteSpace: "pre-wrap" }}>{profile.experience}</p>}</section>}
         {profile.certifications && <section><h2 className="cv-main-title">Cursos e certificações</h2><p style={{ color: "#475569", fontSize: 10.5, lineHeight: 1.55, whiteSpace: "pre-wrap", margin: 0 }}>{profile.certifications}</p></section>}
+        <section style={{ marginTop: 28, paddingTop: 14, borderTop: "2px solid #0F766E", breakInside: "avoid" }}><h2 className="cv-main-title" style={{ marginTop: 0 }}>Perfil profissional</h2><p style={{ color: "#475569", fontSize: 11, lineHeight: 1.65, whiteSpace: "pre-wrap", margin: 0 }}>{profile.professional_summary?.trim() || DEFAULT_PROFESSIONAL_SUMMARY}</p></section>
         <div className="candidate-cv-print-actions" style={{ display: "flex", gap: ".65rem", flexWrap: "wrap", marginTop: 24, borderTop: "1px solid #E2E8F0", paddingTop: 14 }}>
           <button type="button" style={primaryButton} onClick={() => window.print()}>Guardar currículo em PDF</button>
           <button type="button" style={secondaryButton} onClick={() => { window.location.href = "/"; }}>Voltar ao CaboVerde Conecta</button>
