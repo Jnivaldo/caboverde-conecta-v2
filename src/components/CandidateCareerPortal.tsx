@@ -136,7 +136,7 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
     let active = true;
     async function loadProfile() {
       setLoading(true); setFeedback(""); setPublicNotFound(false);
-      const selectFields = "id,user_id,profile_slug,full_name,professional_title,island,municipality,professional_summary,experience,education,skills,availability,is_public,photo_path,show_contact_details,nationality,experience_entries,education_entries,languages,certifications,created_at,updated_at";
+      const selectFields = "id,user_id,profile_slug,full_name,professional_title,island,professional_summary,experience,education,skills,availability,is_public,photo_path,show_contact_details,public_fields,experience_entries,education_entries,languages,certifications,created_at,updated_at";
       const publicSelectFields = "id,profile_slug,full_name,professional_title,island,municipality,professional_summary,experience,education,skills,availability,is_public,photo_path,show_contact_details,nationality,experience_entries,education_entries,languages,certifications,created_at,updated_at";
       if (cvSlug) {
         const { data, error } = await supabase.from("candidate_profiles").select(publicSelectFields).eq("profile_slug", cvSlug).eq("is_public", true).maybeSingle();
@@ -198,7 +198,7 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
     const educations = (profile.education_entries ?? []).filter((x) => x.course || x.institution || x.period);
     const payload = {
       user_id: user.id, profile_slug: slug, full_name: profile.full_name.trim(), professional_title: profile.professional_title.trim(),
-      island: profile.island, municipality: profile.municipality.trim(), professional_summary: (profile.professional_summary || DEFAULT_PROFESSIONAL_SUMMARY).trim(),
+      island: profile.island, professional_summary: (profile.professional_summary || DEFAULT_PROFESSIONAL_SUMMARY).trim(),
       experience: experiences.map((x) => [x.role, x.company, x.period, x.description].filter(Boolean).join(" · ")).join("\n\n"),
       education: educations.map((x) => [x.course, x.institution, x.period].filter(Boolean).join(" · ")).join("\n"),
       experience_entries: experiences, education_entries: educations,
@@ -247,6 +247,21 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
   const updateExperience = (index: number, key: keyof ExperienceEntry, value: string) => setProfile({ ...profile, experience_entries: profile.experience_entries.map((entry, i) => i === index ? { ...entry, [key]: value } : entry) });
   const updateEducation = (index: number, key: keyof EducationEntry, value: string) => setProfile({ ...profile, education_entries: profile.education_entries.map((entry, i) => i === index ? { ...entry, [key]: value } : entry) });
   const formSection = (title: string, description?: string) => <div style={{ marginTop: ".4rem" }}><h2 style={{ margin: 0, color: "#0F172A", fontSize: "1rem", fontWeight: 900 }}>{title}</h2>{description && <p style={{ margin: ".25rem 0 0", color: "#64748B", fontSize: ".78rem" }}>{description}</p>}<div style={{ height: 1, background: "#E2E8F0", marginTop: ".7rem" }} /></div>;
+  const visibilityFields = [
+    ["contact_email", "Email de contacto"], ["contact_phone", "Telemóvel / WhatsApp"],
+    ["birth_date", "Data de nascimento"], ["nationality", "Nacionalidade"],
+    ["driver_license", "Carta de condução"], ["municipality", "Concelho / localidade"],
+  ] as const;
+  const visibilityControl = (field: string, label: string) => {
+    const isPublic = (profile.public_fields ?? []).includes(field);
+    return <label key={field} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".8rem", padding: ".75rem .85rem", border: "1px solid #CBD5E1", borderRadius: 9, background: "#FFFFFF", color: "#1E293B", fontSize: ".83rem", fontWeight: 750 }}>
+      <span>{label}</span>
+      <span style={{ display: "flex", alignItems: "center", gap: ".45rem", whiteSpace: "nowrap", color: isPublic ? "#166534" : "#64748B", fontSize: ".75rem", fontWeight: 850 }}>
+        <input type="checkbox" checked={isPublic} onChange={(e) => setProfile({ ...profile, public_fields: e.target.checked ? [...(profile.public_fields ?? []), field] : (profile.public_fields ?? []).filter((item) => item !== field) })} style={{ accentColor: "#0F766E" }} />
+        {isPublic ? "Público" : "Privado"}
+      </span>
+    </label>;
+  };
 
   return (
     <section className="candidate-career-portal" style={{ maxWidth: 1080, margin: "1rem auto", padding: "clamp(1rem,3vw,1.7rem)", borderRadius: 18, border: "1px solid #D7E1EC", background: "#F8FAFC", color: "#0F172A" }}>
@@ -307,10 +322,11 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
         <label style={labelStyle}>Cursos complementares e certificações<textarea rows={3} maxLength={2000} style={{ ...fieldStyle, display: "block", marginTop: ".38rem", resize: "vertical" }} value={profile.certifications} onChange={(e) => setProfile({ ...profile, certifications: e.target.value })} placeholder="Formações adicionais, certificados e qualificações relevantes." /></label>
         {formSection("6. Disponibilidade e privacidade")}
         <label style={labelStyle}>Disponibilidade<select style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.availability} onChange={(e) => setProfile({ ...profile, availability: e.target.value as CandidateProfile["availability"] })}><option value="available">Disponível para oportunidades</option><option value="employed">Atualmente empregado(a)</option><option value="not_looking">Não procuro emprego neste momento</option></select></label>
-        <label style={{ display: "flex", alignItems: "flex-start", gap: ".65rem", padding: ".9rem", borderRadius: 10, border: "1px solid #CBD5E1", background: "#FFFFFF", color: "#334155", lineHeight: 1.5, fontSize: ".84rem" }}>
-          <input type="checkbox" checked={profile.show_contact_details} onChange={(e) => setProfile({ ...profile, show_contact_details: e.target.checked })} style={{ marginTop: ".2rem", accentColor: "#0F766E" }} />
-          <span><strong style={{ color: "#0F172A" }}>Autorizo mostrar o meu email e telemóvel no currículo público.</strong> Se não ativar, os contactos aparecem apenas no PDF que guardar para uso próprio.</span>
-        </label>
+        <div style={{ padding: ".9rem", borderRadius: 10, border: "1px solid #CBD5E1", background: "#F1F5F9" }}>
+          <strong style={{ display: "block", color: "#0F172A", marginBottom: ".3rem", fontSize: ".9rem" }}>Escolha campo por campo o que pretende mostrar</strong>
+          <p style={{ margin: "0 0 .75rem", color: "#475569", fontSize: ".78rem", lineHeight: 1.5 }}>Cada decisão é sua. Ative a opção para tornar o campo público ou deixe-a desativada para manter o dado privado. Pode alterar estas escolhas sempre que quiser.</p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: ".55rem" }}>{visibilityFields.map(([field, label]) => visibilityControl(field, label))}</div>
+        </div>
         <label style={{ display: "flex", alignItems: "flex-start", gap: ".65rem", padding: ".9rem", borderRadius: 10, border: "1px solid #CBD5E1", background: "#FFFFFF", color: "#334155", lineHeight: 1.5, fontSize: ".84rem" }}>
           <input type="checkbox" checked={profile.is_public} onChange={(e) => setProfile({ ...profile, is_public: e.target.checked })} style={{ marginTop: ".2rem", accentColor: "#0F766E" }} />
           <span><strong style={{ color: "#0F172A" }}>Autorizo a publicação do meu currículo.</strong> Ao ativar, qualquer pessoa com o link poderá consultar o meu perfil e a fotografia. Pode retirar esta autorização quando quiser.</span>
