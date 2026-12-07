@@ -277,7 +277,7 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
           <div style={{ display: "grid", gap: ".55rem" }}>
             {procurementOpportunities.map((request) => (
               <button key={request.id} type="button" className="opportunity-request-card" onClick={() => onSelectProcurement(request.id)}>
-                <span style={{ fontWeight: 850, fontSize: ".86rem" }}>{request.title}</span>
+                <span style={{ color: "#F87171", fontWeight: 900, fontSize: ".9rem" }}>{request.title}</span>
                 <span style={{ color: "#AFC0D6", fontSize: ".74rem" }}>{[request.municipality, request.island].filter(Boolean).join(", ") || t("Cabo Verde")} · {t("Ver oportunidade e contacto")}</span>
               </button>
             ))}
