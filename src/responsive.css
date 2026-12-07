@@ -1172,3 +1172,11 @@ header .mobile-nav-shell nav.mobile-nav-marquee button.main-nav-button:focus-vis
   outline: 3px solid #FDE68A !important;
   outline-offset: 3px !important;
 }
+
+
+/* Ocultar apenas o lema secundário da apresentação no telemóvel; manter no desktop. */
+@media (max-width: 700px) {
+  main > section[aria-label="Apresentação CaboVerde Conecta"] .mobile-marketplace-tagline {
+    display: none !important;
+  }
+}

@@ -2640,7 +2640,7 @@ export default function App() {
                 padding: "1.1rem 0.5rem 0.25rem",
               }}
             >
-              <div style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem", marginBottom: "0.9rem", color: "#38D6A0", fontSize: "0.76rem", fontWeight: 800, letterSpacing: "0.19em", textTransform: "uppercase" }}>
+              <div className="mobile-marketplace-tagline" style={{ display: "inline-flex", alignItems: "center", gap: "0.55rem", marginBottom: "0.9rem", color: "#38D6A0", fontSize: "0.76rem", fontWeight: 800, letterSpacing: "0.19em", textTransform: "uppercase" }}>
                 <span style={{ width: 28, height: 2, background: "#38D6A0", borderRadius: 99 }} />
                 {t("O mercado digital de Cabo Verde")}
                 <span style={{ width: 28, height: 2, background: "#38D6A0", borderRadius: 99 }} />
