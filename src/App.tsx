@@ -2578,7 +2578,7 @@ export default function App() {
               <span aria-hidden="true" style={{ fontSize: ".9rem", lineHeight: 1 }}>↗</span>
               <span>{t("Partilhar")}</span>
             </button>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: ".45rem", flex: "0 1 auto", minWidth: 0, flexWrap: "nowrap" }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: ".35rem", flex: "0 0 auto", minWidth: "max-content", flexWrap: "nowrap" }}>
             <div
               role="status"
               aria-live="polite"
@@ -2586,10 +2586,10 @@ export default function App() {
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                gap: "0.28rem",
-                padding: "0.32rem 0.46rem",
-                width: "max-content",
-                minWidth: "max-content",
+                gap: "0.22rem",
+                padding: "0.24rem 0.38rem",
+                width: "auto",
+                minWidth: 0,
                 maxWidth: "none",
                 flex: "0 0 auto",
                 borderRadius: 999,
@@ -2613,7 +2613,7 @@ export default function App() {
                 }}
               />
               {authLoading ? t("A verificar sessão...") : authUser ? (
-                <span style={{ display: "inline-block", flex: "0 0 auto", width: "max-content", whiteSpace: "nowrap", wordBreak: "keep-all", overflowWrap: "normal", lineHeight: 1, textAlign: "center", fontSize: "1em", letterSpacing: "-0.025em" }}>
+                <span style={{ display: "inline-block", flex: "0 0 38px", width: 38, whiteSpace: "normal", wordBreak: "normal", overflowWrap: "normal", lineHeight: 1.08, textAlign: "center", fontSize: "1em", letterSpacing: "-0.025em" }}>
                   {t("Sessão iniciada")}
                 </span>
               ) : t("Não autenticado")}
