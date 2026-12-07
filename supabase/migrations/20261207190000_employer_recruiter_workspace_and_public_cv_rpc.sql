@@ -1,51 +1,33 @@
--- Secure public CV access and establish the employer/recruiter workspace.
--- This migration is intentionally committed to the Preview branch only; it is not applied to Supabase here.
+-- Employer/recruiter workspace and private storage for candidate-only CV fields.
+-- This migration is committed to the Preview branch. Apply to Supabase only after the
+-- production/preview rollout sequence is agreed; no live database changes are made here.
 
--- Public users must not read candidate_profiles directly. Authenticated candidates retain
--- table access, constrained by the existing owner-only RLS policies.
-drop policy if exists "Public can view published candidate profiles" on public.candidate_profiles;
-revoke select on table public.candidate_profiles from anon;
-revoke select on table public.candidate_profiles from authenticated;
-grant select on table public.candidate_profiles to authenticated;
+-- Move sensitive candidate details out of the publicly-readable CV table.
+create table if not exists public.candidate_profile_private (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  birth_date date,
+  driver_license text not null default '' check (char_length(driver_license) <= 120),
+  updated_at timestamptz not null default now()
+);
+alter table public.candidate_profile_private enable row level security;
+grant select, insert, update, delete on public.candidate_profile_private to authenticated;
+drop policy if exists "Candidates manage their private CV details" on public.candidate_profile_private;
+create policy "Candidates manage their private CV details"
+on public.candidate_profile_private for all to authenticated
+using ((select auth.uid()) = user_id)
+with check ((select auth.uid()) = user_id);
 
-create or replace function public.get_public_candidate_profile(p_profile_slug text)
-returns table (
-  profile_slug text,
-  full_name text,
-  professional_title text,
-  island text,
-  municipality text,
-  professional_summary text,
-  experience text,
-  education text,
-  skills text[],
-  availability text,
-  photo_path text,
-  show_contact_details boolean,
-  nationality text,
-  experience_entries jsonb,
-  education_entries jsonb,
-  languages text[],
-  certifications text
-)
-language sql
-security definer
-set search_path = public
-stable
-as $$
-  select
-    p.profile_slug, p.full_name, p.professional_title, p.island, p.municipality,
-    p.professional_summary, p.experience, p.education, p.skills, p.availability,
-    p.photo_path, p.show_contact_details, p.nationality, p.experience_entries,
-    p.education_entries, p.languages, p.certifications
-  from public.candidate_profiles p
-  where p.profile_slug = p_profile_slug
-    and p.is_public = true
-  limit 1;
-$$;
+insert into public.candidate_profile_private (user_id, birth_date, driver_license)
+select user_id, birth_date, driver_license
+from public.candidate_profiles
+on conflict (user_id) do update
+set birth_date = excluded.birth_date,
+    driver_license = excluded.driver_license,
+    updated_at = now();
 
-revoke all on function public.get_public_candidate_profile(text) from public;
-grant execute on function public.get_public_candidate_profile(text) to anon, authenticated;
+alter table public.candidate_profiles
+  drop column if exists birth_date,
+  drop column if exists driver_license;
 
 create table if not exists public.employer_companies (
   id uuid primary key default gen_random_uuid(),
@@ -109,7 +91,7 @@ drop policy if exists "Company owners update vacancies" on public.job_vacancies;
 create policy "Company owners update vacancies"
 on public.job_vacancies for update to authenticated
 using (exists (select 1 from public.employer_companies c where c.id = company_id and c.owner_user_id = (select auth.uid())))
-with check (exists (select 1 from public.employer_companies c where c.id = company_id and c.owner_user_id = (select auth.uid())));
+with check (created_by = (select auth.uid()) and exists (select 1 from public.employer_companies c where c.id = company_id and c.owner_user_id = (select auth.uid())));
 drop policy if exists "Company owners delete vacancies" on public.job_vacancies;
 create policy "Company owners delete vacancies"
 on public.job_vacancies for delete to authenticated
@@ -126,7 +108,8 @@ create table if not exists public.job_applications (
   unique (vacancy_id, candidate_user_id)
 );
 alter table public.job_applications enable row level security;
-grant select, insert, update on public.job_applications to authenticated;
+grant select, insert on public.job_applications to authenticated;
+grant update (status, updated_at) on public.job_applications to authenticated;
 drop policy if exists "Candidates view their own applications" on public.job_applications;
 create policy "Candidates view their own applications"
 on public.job_applications for select to authenticated
@@ -146,6 +129,7 @@ create policy "Candidates apply to published vacancies"
 on public.job_applications for insert to authenticated
 with check (
   candidate_user_id = (select auth.uid())
+  and status = 'submitted'
   and exists (select 1 from public.job_vacancies v where v.id = vacancy_id and v.status = 'published')
 );
 drop policy if exists "Employers update application status" on public.job_applications;
@@ -165,80 +149,12 @@ with check (
     where v.id = vacancy_id and c.owner_user_id = (select auth.uid())
   )
 );
+create index if not exists job_vacancies_company_status_created_idx
+  on public.job_vacancies (company_id, status, created_at desc);
+create index if not exists job_applications_vacancy_created_idx
+  on public.job_applications (vacancy_id, created_at desc);
 
-create or replace function public.search_public_candidates(
-  p_search text default '',
-  p_island text default '',
-  p_availability text default 'available'
-)
-returns table (
-  profile_slug text,
-  full_name text,
-  professional_title text,
-  island text,
-  municipality text,
-  professional_summary text,
-  skills text[],
-  availability text,
-  nationality text,
-  experience_entries jsonb,
-  education_entries jsonb,
-  languages text[],
-  certifications text
-)
-language sql
-security definer
-set search_path = public
-stable
-as $$
-  select p.profile_slug, p.full_name, p.professional_title, p.island, p.municipality,
-         p.professional_summary, p.skills, p.availability, p.nationality,
-         p.experience_entries, p.education_entries, p.languages, p.certifications
-  from public.candidate_profiles p
-  where p.is_public = true
-    and (coalesce(p_island, '') = '' or p.island = p_island)
-    and (coalesce(p_availability, '') = '' or p.availability = p_availability)
-    and (
-      coalesce(p_search, '') = ''
-      or p.full_name ilike '%' || p_search || '%'
-      or p.professional_title ilike '%' || p_search || '%'
-      or p.professional_summary ilike '%' || p_search || '%'
-      or exists (select 1 from unnest(p.skills) s where s ilike '%' || p_search || '%')
-    )
-  order by p.updated_at desc
-  limit 60;
-$$;
-revoke all on function public.search_public_candidates(text,text,text) from public;
-grant execute on function public.search_public_candidates(text,text,text) to authenticated;
-
+comment on table public.candidate_profile_private is 'Private candidate-only data; birth date and driving licence are not exposed through public CV queries.';
 comment on table public.employer_companies is 'Private employer profile owned by one authenticated account.';
 comment on table public.job_vacancies is 'Job vacancies; only published vacancies are publicly visible.';
 comment on table public.job_applications is 'Applications are visible only to the candidate and the owner of the vacancy.';
-
-
--- Keep public CV photographs readable without granting public SELECT on candidate_profiles.
-create or replace function public.is_public_candidate_photo(p_object_name text)
-returns boolean
-language sql
-security definer
-set search_path = public
-stable
-as $$
-  select exists (
-    select 1 from public.candidate_profiles p
-    where p.photo_path = p_object_name and p.is_public = true
-  );
-$$;
-revoke all on function public.is_public_candidate_photo(text) from public;
-grant execute on function public.is_public_candidate_photo(text) to anon, authenticated;
-
-drop policy if exists "Candidates and public CV viewers read CV photo" on storage.objects;
-create policy "Candidates and public CV viewers read CV photo"
-on storage.objects for select to anon, authenticated
-using (
-  bucket_id = 'candidate-cv-photos'
-  and (
-    (storage.foldername(name))[1] = (select auth.uid())::text
-    or public.is_public_candidate_photo(name)
-  )
-);
