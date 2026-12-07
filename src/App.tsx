@@ -11,6 +11,10 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "A verificar sessão...":"Checking session...","Sessão iniciada":"Signed in","Não autenticado":"Not signed in","A carregar notificações…":"Loading notifications…",
     "O mercado digital de Cabo Verde":"Cabo Verde's digital marketplace","A plataforma de anúncios de Cabo Verde":"Cabo Verde's marketplace for listings",
     "Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.":"Properties, vehicles, products, services and opportunities — all in one place.",
+    "BREVEMENTE":"COMING SOON",
+    "Uma plataforma premium de alojamento está a chegar a Cabo Verde.":"A premium accommodation platform is coming to Cabo Verde.",
+    "Apenas 7% de comissão sobre o faturamento mensal do seu alojamento.":"Just 7% commission on your accommodation’s monthly revenue.",
+    "Proprietários de alojamento: preparem-se para conhecer uma nova oportunidade.":"Accommodation owners: get ready to discover a new opportunity.",
     "Campanha de lançamento":"Launch campaign","50 anúncios gratuitos":"50 free listings","vagas gratuitas restantes":"free spots remaining",
     "Garanta uma das vagas de lançamento para publicar o seu anúncio gratuitamente.":"Claim one of the launch spots and publish your listing for free.",
     "Vagas já utilizadas":"Spots already used","0 vagas":"0 spots","50 vagas":"50 spots","% preenchido":"% filled",
@@ -472,7 +476,11 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Preço anunciado:": "Prix affiché :",
     "Gostaria de saber se ainda está disponível e obter mais informações. Obrigado(a)!": "Je voudrais savoir si elle est toujours disponible et obtenir plus d’informations. Merci !","Imagem (URL HTTPS)":"Image (URL HTTPS)","Descrição":"Description","Guardar alterações":"Enregistrer les modifications","Cancelar":"Annuler","Pagamento:":"Paiement :","Anúncio:":"Annonce :","Melhorias pedidas pela equipa:":"Modifications demandées par l’équipe :","✦ O seu anúncio foi selecionado para Destaque Premium":"✦ Votre annonce a été sélectionnée pour la mise en avant Premium","Este destaque foi oferecido gratuitamente pela equipa durante a campanha.":"Cette mise en avant a été offerte gratuitement par l’équipe pendant la campagne.","✦ Atualizar para Destaque Premium · +1.000 CVE / 30 dias":"✦ Passer à la mise en avant Premium · +1 000 CVE / 30 jours","Mais visibilidade na página inicial, etiqueta exclusiva e moldura dourada. O destaque só começa após confirmação do pagamento.":"Plus de visibilité sur la page d’accueil, un badge exclusif et un cadre doré. La mise en avant commence après confirmation du paiement.","Destaque ativo até ":"Mise en avant active jusqu’au ","Pedido registado — ":"Demande enregistrée — "," · aguarda pagamento e confirmação":" · en attente du paiement et de sa confirmation","Copiar código":"Copier le code","Banco para transferência":"Banque pour le virement","A registar pedido…":"Enregistrement de la demande…","Atualizar para Premium · 1.000 CVE":"Passer à Premium · 1 000 CVE","A carregar fotografias…":"Chargement des photos…","Sem fotografia":"Aucune photo","A carregar…":"Chargement…","A verificar a sua sessão…":"Vérification de votre session…","A carregar Procuro & Ofereço…":"Chargement de Demandes & Offres…","SELEÇÃO EXCLUSIVA":"SÉLECTION EXCLUSIVE","Destaques Premium":"À la une Premium","Oportunidades selecionadas com visibilidade especial no CaboVerde Conecta":"Des opportunités sélectionnées avec une visibilité spéciale sur CaboVerde Conecta","Conhecer empresa / profissional →":"Découvrir l’entreprise / le professionnel →","VER ANÚNCIOS COMPLETOS":"VOIR L’ANNONCE COMPLÈTE","ENTRAR EM CONTACTO - WHATSAPP":"CONTACTER PAR WHATSAPP","Entrar em contacto com o anunciante pelo WhatsApp":"Contacter l’annonceur par WhatsApp","WhatsApp indisponível":"WhatsApp indisponible","Anunciante sem WhatsApp indicado":"L’annonceur n’a pas indiqué de WhatsApp","A carregar a página profissional…":"Chargement de la page professionnelle…","Navegação principal":"Navigation principale","Partilhar":"Partager",
     "A verificar sessão...":"Vérification de la session...","Sessão iniciada":"Session ouverte","Não autenticado":"Non connecté","A carregar notificações…":"Chargement des notifications…",
-    "O mercado digital de Cabo Verde":"Le marché numérique du Cap-Vert","A plataforma de anúncios de Cabo Verde":"La plateforme d’annonces du Cap-Vert",
+    "O mercado digital de Cabo Verde":"Le marché numérique du Cap-Vert",
+    "BREVEMENTE":"BIENTÔT",
+    "Uma plataforma premium de alojamento está a chegar a Cabo Verde.":"Une plateforme premium d’hébergement arrive bientôt au Cap-Vert.",
+    "Apenas 7% de comissão sobre o faturamento mensal do seu alojamento.":"Seulement 7 % de commission sur le chiffre d’affaires mensuel de votre hébergement.",
+    "Proprietários de alojamento: preparem-se para conhecer uma nova oportunidade.":"Propriétaires d’hébergements : préparez-vous à découvrir une nouvelle opportunité.","A plataforma de anúncios de Cabo Verde":"La plateforme d’annonces du Cap-Vert",
     "Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.":"Immobilier, véhicules, produits, services et opportunités — tout au même endroit.",
     "Campanha de lançamento":"Campagne de lancement","50 anúncios gratuitos":"50 annonces gratuites","vagas gratuitas restantes":"places gratuites restantes",
     "Garanta uma das vagas de lançamento para publicar o seu anúncio gratuitamente.":"Profitez d’une place de lancement pour publier votre annonce gratuitement.",
@@ -886,7 +894,11 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Preço anunciado:": "Precio anunciado:",
     "Gostaria de saber se ainda está disponível e obter mais informações. Obrigado(a)!": "Me gustaría saber si todavía está disponible y obtener más información. ¡Gracias!","Imagem (URL HTTPS)":"Imagen (URL HTTPS)","Descrição":"Descripción","Guardar alterações":"Guardar cambios","Cancelar":"Cancelar","Pagamento:":"Pago:","Anúncio:":"Anuncio:","Melhorias pedidas pela equipa:":"Mejoras solicitadas por el equipo:","✦ O seu anúncio foi selecionado para Destaque Premium":"✦ Tu anuncio ha sido seleccionado para Destacado Premium","Este destaque foi oferecido gratuitamente pela equipa durante a campanha.":"El equipo ofreció este destacado gratuitamente durante la campaña.","✦ Atualizar para Destaque Premium · +1.000 CVE / 30 dias":"✦ Mejorar a Destacado Premium · +1.000 CVE / 30 días","Mais visibilidade na página inicial, etiqueta exclusiva e moldura dourada. O destaque só começa após confirmação do pagamento.":"Más visibilidad en la página principal, una etiqueta exclusiva y un marco dorado. El destacado comienza tras confirmar el pago.","Destaque ativo até ":"Destacado activo hasta ","Pedido registado — ":"Solicitud registrada — "," · aguarda pagamento e confirmação":" · pendiente de pago y confirmación","Copiar código":"Copiar código","Banco para transferência":"Banco para transferencia","A registar pedido…":"Registrando solicitud…","Atualizar para Premium · 1.000 CVE":"Mejorar a Premium · 1.000 CVE","A carregar fotografias…":"Cargando fotografías…","Sem fotografia":"Sin fotografía","A carregar…":"Cargando…","A verificar a sua sessão…":"Verificando su sesión…","A carregar Procuro & Ofereço…":"Cargando Busco y Ofrezco…","SELEÇÃO EXCLUSIVA":"SELECCIÓN EXCLUSIVA","Destaques Premium":"Destacados Premium","Oportunidades selecionadas com visibilidade especial no CaboVerde Conecta":"Oportunidades seleccionadas con visibilidad especial en CaboVerde Conecta","Conhecer empresa / profissional →":"Conocer la empresa / el profesional →","VER ANÚNCIOS COMPLETOS":"VER ANUNCIO COMPLETO","ENTRAR EM CONTACTO - WHATSAPP":"CONTACTAR POR WHATSAPP","Entrar em contacto com o anunciante pelo WhatsApp":"Contactar con el anunciante por WhatsApp","WhatsApp indisponível":"WhatsApp no disponible","Anunciante sem WhatsApp indicado":"El anunciante no ha indicado WhatsApp","A carregar a página profissional…":"Cargando la página profesional…","Navegação principal":"Navegación principal","Partilhar":"Compartir",
     "A verificar sessão...":"Verificando sesión...","Sessão iniciada":"Sesión iniciada","Não autenticado":"No has iniciado sesión","A carregar notificações…":"Cargando notificaciones…",
-    "O mercado digital de Cabo Verde":"El mercado digital de Cabo Verde","A plataforma de anúncios de Cabo Verde":"La plataforma de anuncios de Cabo Verde",
+    "O mercado digital de Cabo Verde":"El mercado digital de Cabo Verde",
+    "BREVEMENTE":"PRÓXIMAMENTE",
+    "Uma plataforma premium de alojamento está a chegar a Cabo Verde.":"Una plataforma premium de alojamiento llega pronto a Cabo Verde.",
+    "Apenas 7% de comissão sobre o faturamento mensal do seu alojamento.":"Solo un 7 % de comisión sobre la facturación mensual de su alojamiento.",
+    "Proprietários de alojamento: preparem-se para conhecer uma nova oportunidade.":"Propietarios de alojamientos: prepárense para descubrir una nueva oportunidad.","A plataforma de anúncios de Cabo Verde":"La plataforma de anuncios de Cabo Verde",
     "Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.":"Inmuebles, vehículos, productos, servicios y oportunidades — todo en un solo lugar.",
     "Campanha de lançamento":"Campaña de lanzamiento","50 anúncios gratuitos":"50 anuncios gratis","vagas gratuitas restantes":"plazas gratuitas restantes",
     "Garanta uma das vagas de lançamento para publicar o seu anúncio gratuitamente.":"Asegura una de las plazas de lanzamiento y publica tu anuncio gratis.",
@@ -2643,6 +2655,39 @@ export default function App() {
               <p style={{ margin: "0 auto", maxWidth: 760, color: "#B5C3D8", fontSize: "clamp(0.9rem, 1.6vw, 1.02rem)", lineHeight: 1.65 }}>
                 {t("Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.")}
               </p>
+            </section>
+
+            <section
+              aria-label={t("BREVEMENTE")}
+              style={{
+                maxWidth: 1040,
+                margin: "0 auto 1.45rem",
+                padding: "clamp(1rem, 2.5vw, 1.35rem)",
+                borderRadius: 16,
+                border: "2px solid #FACC15",
+                background: "linear-gradient(115deg, #17243A 0%, #202B3D 58%, #263247 100%)",
+                boxShadow: "0 12px 30px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.06)",
+                display: "grid",
+                gridTemplateColumns: "auto minmax(0, 1fr)",
+                alignItems: "center",
+                gap: ".85rem 1rem",
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 48, height: 48, borderRadius: 13, background: "#FACC15", color: "#172033", fontSize: "1.55rem", fontWeight: 950, boxShadow: "0 4px 14px rgba(250,204,21,.22)" }} aria-hidden="true">!</div>
+              <div style={{ minWidth: 0 }}>
+                <div style={{ display: "inline-flex", alignItems: "center", gap: ".45rem", marginBottom: ".35rem", color: "#FDE047", fontSize: ".76rem", fontWeight: 950, letterSpacing: ".11em", textTransform: "uppercase" }}>
+                  {t("BREVEMENTE")}
+                </div>
+                <p style={{ margin: "0 0 .28rem", color: "#F8FAFC", fontSize: "clamp(.92rem, 1.8vw, 1.08rem)", lineHeight: 1.45, fontWeight: 650 }}>
+                  {t("Uma plataforma premium de alojamento está a chegar a Cabo Verde.")}
+                </p>
+                <p style={{ margin: "0 0 .3rem", color: "#FDE047", fontSize: "clamp(1.12rem, 2.5vw, 1.55rem)", lineHeight: 1.2, fontWeight: 950, letterSpacing: "-.025em" }}>
+                  {t("Apenas 7% de comissão sobre o faturamento mensal do seu alojamento.")}
+                </p>
+                <p style={{ margin: 0, color: "#CBD5E1", fontSize: ".86rem", lineHeight: 1.5 }}>
+                  {t("Proprietários de alojamento: preparem-se para conhecer uma nova oportunidade.")}
+                </p>
+              </div>
             </section>
 
             <React.Suspense fallback={<div style={{ minHeight: 260 }} />}>
