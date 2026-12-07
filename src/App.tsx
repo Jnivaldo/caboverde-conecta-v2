@@ -2616,7 +2616,11 @@ export default function App() {
                 <span style={{ display: "inline-block", flex: "0 0 38px", width: 38, whiteSpace: "normal", wordBreak: "normal", overflowWrap: "normal", lineHeight: 1.08, textAlign: "center", fontSize: "1em", letterSpacing: "-0.025em" }}>
                   {t("Sessão iniciada")}
                 </span>
-              ) : t("Não autenticado")}
+              ) : (
+                <span style={{ display: "inline-block", flex: "0 0 54px", width: 54, whiteSpace: "normal", wordBreak: "normal", overflowWrap: "normal", lineHeight: 1.08, textAlign: "center", fontSize: "1em", letterSpacing: "-0.025em" }}>
+                  {t("Não")}<br />{t("autenticado")}
+                </span>
+              )}
             </div>
             <React.Suspense fallback={<span role="status" style={{ color: "#AFC0D6", fontSize: ".78rem" }}>{t("A carregar notificações…")}</span>}><NotificationCenter language={language} userId={authUser?.id ?? null} onNavigate={(nextTab) => setTab(nextTab)} /></React.Suspense>
             </div>
