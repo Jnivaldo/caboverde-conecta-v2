@@ -65,7 +65,7 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
   }, []);
 
   const normalizeOpportunityText = (value: string) =>
-    value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").trim().toLocaleLowerCase("pt-PT");
+    value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLocaleLowerCase("pt-PT");
 
   const isOpportunityCategory = (value: string) => {
     const normalized = normalizeOpportunityText(value);
