@@ -205,7 +205,7 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
       languages: languagesInput.split(",").map((x) => x.trim()).filter(Boolean).slice(0, 20),
       availability: profile.availability, is_public: profile.is_public,
       photo_path: profile.photo_path, show_contact_details: profile.show_contact_details,
-      nationality: profile.nationality.trim(), certifications: profile.certifications.trim(),
+      public_fields: profile.public_fields ?? [], certifications: profile.certifications.trim(),
       updated_at: new Date().toISOString(),
     };
     const { data, error } = await supabase.from("candidate_profiles").upsert(payload, { onConflict: "user_id" }).select("*").single();
