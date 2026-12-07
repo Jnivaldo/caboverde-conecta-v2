@@ -72,9 +72,9 @@ function CandidatePublicCV({ profile, photoUrl, contact, isOwner = false }: { pr
           .candidate-cv-print-root, .candidate-cv-print-root * { visibility: visible !important; }
           .candidate-cv-print-root { position: relative !important; inset: auto !important; width: 210mm !important; max-width: none !important; min-height: 297mm !important; height: auto !important; margin: 0 !important; box-shadow: none !important; border: 0 !important; grid-template-columns: 65mm 1fr !important; overflow: visible !important; }
           .candidate-cv-print-root .cv-sidebar { padding: 14mm 8mm !important; }
-          .candidate-cv-print-root .cv-main { display: flex !important; flex-direction: column !important; padding: 15mm 12mm !important; }
+          .candidate-cv-print-root .cv-main { display: block !important; padding: 15mm 12mm !important; }
           .candidate-cv-print-root .cv-photo { width: 40mm !important; height: 40mm !important; }
-          .candidate-cv-print-root .cv-summary-final { margin-top: auto !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+          .candidate-cv-print-root .cv-summary-final { margin-top: 22px !important; break-inside: auto !important; page-break-inside: auto !important; }
           .candidate-cv-print-actions, .candidate-cv-print-footer { display: none !important; }
         }
       `}</style>
@@ -177,8 +177,7 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
     const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
     const path = `${user.id}/profile-photo.${extension}`;
     const { error } = await supabase.storage.from("candidate-cv-photos").upload(path, file, { upsert: true, contentType: file.type });
-    setUploadingPhoto(false);
-    if (error) { setFeedback("Não foi possível carregar a fotografia. Tente novamente."); return; }
+    setUploadingPhoto(false);    if (error) { setFeedback("Não foi possível carregar a fotografia. Tente novamente."); return; }
     setProfile({ ...profile, photo_path: path });
     await refreshPhoto(path);
     setFeedback("Fotografia carregada. Guarde o currículo para confirmar as alterações.");
@@ -243,7 +242,7 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
   const formSection = (title: string, description?: string) => <div style={{ marginTop: ".4rem" }}><h2 style={{ margin: 0, color: "#0F172A", fontSize: "1rem", fontWeight: 900 }}>{title}</h2>{description && <p style={{ margin: ".25rem 0 0", color: "#64748B", fontSize: ".78rem" }}>{description}</p>}<div style={{ height: 1, background: "#E2E8F0", marginTop: ".7rem" }} /></div>;
 
   return (
-    <section style={{ maxWidth: 1080, margin: "1rem auto", padding: "clamp(1rem,3vw,1.7rem)", borderRadius: 18, border: "1px solid #D7E1EC", background: "#F8FAFC", color: "#0F172A" }}>
+    <section className="candidate-career-portal" style={{ maxWidth: 1080, margin: "1rem auto", padding: "clamp(1rem,3vw,1.7rem)", borderRadius: 18, border: "1px solid #D7E1EC", background: "#F8FAFC", color: "#0F172A" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "1rem", flexWrap: "wrap", marginBottom: "1.2rem" }}>
         <div><span style={{ color: "#0F766E", fontSize: ".72rem", fontWeight: 900, letterSpacing: ".13em" }}>TALENTOS & CARREIRAS</span><h1 style={{ margin: ".35rem 0", fontSize: "clamp(1.55rem,4vw,2.2rem)", color: "#0F172A" }}>Construa o seu currículo profissional</h1><p style={{ margin: 0, color: "#475569", lineHeight: 1.55 }}>Preencha os campos. O CaboVerde Conecta organiza automaticamente tudo num currículo formal pronto para entregar.</p></div>
         <span style={{ padding: ".42rem .65rem", borderRadius: 999, background: profile.is_public ? "#DCFCE7" : "#FEF3C7", color: profile.is_public ? "#166534" : "#92400E", fontSize: ".75rem", fontWeight: 850 }}>{profile.is_public ? "Perfil público" : "Perfil privado"}</span>
@@ -319,7 +318,7 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
         {profile.profile_slug && profile.is_public && <div style={{ padding: ".85rem", borderRadius: 10, background: "#ECFDF5", border: "1px solid #A7F3D0" }}><span style={{ display: "block", color: "#047857", fontSize: ".74rem", fontWeight: 850, marginBottom: ".35rem" }}>LINK PÚBLICO DO SEU CURRÍCULO</span><a href={publicUrl} target="_blank" rel="noreferrer" style={{ color: "#0F172A", overflowWrap: "anywhere", fontSize: ".86rem" }}>{publicUrl}</a></div>}
       </form>
       <div className="candidate-cv-print-only" style={{ display: "none" }}><CandidatePublicCV profile={profile} photoUrl={photoUrl} contact={contact} isOwner /></div>
-      <style>{"@page { size: A4; margin: 0; } @media print { html, body, #root { width: 210mm !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; } body * { visibility: hidden !important; } .candidate-cv-print-only, .candidate-cv-print-only * { visibility: visible !important; } .candidate-cv-print-only { display: block !important; position: static !important; width: 210mm !important; height: auto !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; } .candidate-cv-print-only .candidate-cv-print-root { position: relative !important; inset: auto !important; width: 210mm !important; max-width: none !important; min-height: 297mm !important; height: auto !important; margin: 0 !important; box-shadow: none !important; border: 0 !important; grid-template-columns: 65mm 1fr !important; overflow: visible !important; } .candidate-cv-print-only .cv-main { display: flex !important; flex-direction: column !important; padding: 15mm 12mm !important; } .candidate-cv-print-only .cv-sidebar { padding: 14mm 8mm !important; } .candidate-cv-print-only .cv-summary-final { margin-top: auto !important; break-inside: avoid !important; page-break-inside: avoid !important; } .candidate-cv-print-only .candidate-cv-print-actions, .candidate-cv-print-only .candidate-cv-print-footer { display: none !important; } }"}</style>
+      <style>{"@page { size: A4; margin: 0; } @media print { html, body, #root { width: 210mm !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; } body * { visibility: hidden !important; } .candidate-career-portal { max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; } .candidate-career-portal > :not(.candidate-cv-print-only):not(style) { display: none !important; } .candidate-cv-print-only, .candidate-cv-print-only * { visibility: visible !important; } .candidate-cv-print-only { display: block !important; position: relative !important; width: 210mm !important; height: auto !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; } .candidate-cv-print-only .candidate-cv-print-root { position: relative !important; inset: auto !important; width: 210mm !important; max-width: none !important; min-height: 0 !important; height: auto !important; margin: 0 !important; box-shadow: none !important; border: 0 !important; grid-template-columns: 65mm 1fr !important; overflow: visible !important; } .candidate-cv-print-only .cv-main { display: block !important; padding: 15mm 12mm !important; } .candidate-cv-print-only .cv-sidebar { padding: 14mm 8mm !important; } .candidate-cv-print-only .cv-summary-final { margin-top: 22px !important; break-inside: auto !important; page-break-inside: auto !important; } .candidate-cv-print-only .candidate-cv-print-actions, .candidate-cv-print-only .candidate-cv-print-footer { display: none !important; } }"}</style>
     </section>
   );
 }
