@@ -309,16 +309,24 @@ export default function EmployerRecruiterPortal({ user, onAuthClick }: Props) {
           {tab === "applications" && <div style={card}>
             <h2 style={{ margin: "0 0 .3rem", fontSize: "1.2rem" }}>Candidaturas recebidas</h2>
             <p style={muted}>Acompanhe cada candidatura e actualize o seu estado. O candidato só vê as candidaturas associadas à sua própria conta.</p>
-            {applications.length === 0 ? <p style={muted}>Ainda não recebeu candidaturas para as suas ofertas.</p> : <div style={{ display: "grid", gap: ".7rem" }}>{applications.map(a => <article key={a.id} style={{ border: "1px solid #D8E1EB", borderRadius: 12, padding: ".9rem", display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", gap: ".8rem", alignItems: "center" }}>
-              <div>
-                <strong>{a.job_vacancies?.title ?? "Oferta de emprego"}</strong>
-                <p style={{ color: "#0F172A", fontWeight: 800, margin: ".35rem 0 .15rem" }}>{a.candidate?.full_name ?? "Candidato com perfil reservado"}</p>
-                {a.candidate?.professional_title && <p style={{ ...muted, margin: "0 0 .25rem" }}>{a.candidate.professional_title}</p>}
-                <p style={{ ...muted, margin: ".2rem 0" }}>Recebida em {new Date(a.created_at).toLocaleDateString("pt-PT")} · {statusLabel(a.status)}</p>
-                {a.cover_note && <p style={{ ...muted, margin: ".35rem 0 0" }}>{a.cover_note}</p>}
-                {a.candidate?.profile_slug && <a href={`/?cv=${encodeURIComponent(a.candidate.profile_slug)}`} target="_blank" rel="noreferrer" style={{ display: "inline-flex", marginTop: ".5rem", color: "#0F766E", fontWeight: 850, textDecoration: "underline" }}>Consultar currículo público ↗</a>}
+            {applications.length === 0 ? <p style={muted}>Ainda não recebeu candidaturas para as suas ofertas.</p> : <div style={{ display: "grid", gap: ".7rem" }}>{applications.map(a => <article key={a.id} style={{ overflow: "hidden", border: "1px solid #CBD5E1", borderRadius: 16, background: "#FFFFFF", boxShadow: "0 6px 20px rgba(15,23,42,.055)" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: ".6rem", padding: ".7rem 1rem", background: "#F8FAFC", borderBottom: "1px solid #E2E8F0" }}>
+                <span style={{ color: "#334155", fontSize: ".76rem", fontWeight: 850, letterSpacing: ".04em" }}>CANDIDATURA · {new Date(a.created_at).toLocaleDateString("pt-PT")}</span>
+                <span style={{ display: "inline-flex", alignItems: "center", borderRadius: 999, padding: ".32rem .7rem", background: a.status === "hired" ? "#DCFCE7" : a.status === "rejected" ? "#FEE2E2" : a.status === "shortlisted" ? "#FEF3C7" : a.status === "under_review" ? "#DBEAFE" : "#E2E8F0", color: a.status === "hired" ? "#166534" : a.status === "rejected" ? "#991B1B" : a.status === "shortlisted" ? "#92400E" : a.status === "under_review" ? "#1D4ED8" : "#334155", fontSize: ".74rem", fontWeight: 900 }}>{statusLabel(a.status)}</span>
               </div>
-              <label><span style={label}>Estado</span><select style={{ ...input, minWidth: 170 }} value={a.status} onChange={e => void updateApplicationStatus(a,e.target.value)}>{[["submitted","Recebida"],["under_review","Em análise"],["shortlisted","Pré-seleccionada"],["rejected","Não seleccionada"],["hired","Contratado(a)"]].map(([v,t]) => <option key={v} value={v}>{t}</option>)}</select></label>
+              <div style={{ padding: "1rem", display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(210px,260px)", gap: "1rem", alignItems: "center" }}>
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ color: "#64748B", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".08em", textTransform: "uppercase" }}>Vaga a que se candidatou</div>
+                  <h3 style={{ color: "#0F172A", fontSize: "1.05rem", fontWeight: 900, margin: ".2rem 0 .65rem", lineHeight: 1.35 }}>{a.job_vacancies?.title ?? "Oferta de emprego"}</h3>
+                  <p style={{ color: "#0F172A", fontWeight: 850, margin: 0 }}>{a.candidate?.full_name ?? "Candidato com perfil reservado"}</p>
+                  {a.candidate?.professional_title && <p style={{ color: "#475569", fontSize: ".88rem", fontWeight: 650, margin: ".2rem 0" }}>{a.candidate.professional_title}</p>}
+                  {a.cover_note && <div style={{ marginTop: ".7rem", padding: ".7rem .8rem", borderLeft: "3px solid #CBD5E1", borderRadius: "0 8px 8px 0", background: "#F8FAFC", color: "#475569", fontSize: ".86rem", lineHeight: 1.55 }}>{a.cover_note}</div>}
+                  {a.candidate?.profile_slug && <a href={`/?cv=${encodeURIComponent(a.candidate.profile_slug)}`} target="_blank" rel="noreferrer" style={{ display: "inline-flex", marginTop: ".7rem", color: "#0F766E", fontWeight: 850, textDecoration: "none" }}>Consultar currículo público ↗</a>}
+                </div>
+                <div style={{ padding: ".85rem", border: "1px solid #DCE5EF", borderRadius: 12, background: "#F8FAFC" }}>
+                  <label><span style={{ ...label, marginBottom: ".45rem" }}>Actualizar estado</span><select style={{ ...input, minWidth: 0, fontWeight: 750, borderColor: "#B8C7D8" }} value={a.status} onChange={e => void updateApplicationStatus(a,e.target.value)}>{[["submitted","Recebida"],["under_review","Em análise"],["shortlisted","Pré-seleccionada"],["rejected","Não seleccionada"],["hired","Contratado(a)"]].map(([v,t]) => <option key={v} value={v}>{t}</option>)}</select><span style={{ display: "block", color: "#64748B", fontSize: ".72rem", lineHeight: 1.45, marginTop: ".45rem" }}>A alteração será guardada e ficará visível ao candidato na sua conta.</span></label>
+                </div>
+              </div>
             </article>)}</div>}
           </div>}
         </>
