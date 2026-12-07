@@ -83,9 +83,9 @@ function CandidatePublicCV({ profile, photoUrl, contact, isOwner = false }: { pr
         <h2 className="cv-sidebar-title" style={{ marginTop: 8 }}>Contactos</h2>
         {showContacts ? <><p className="cv-contact">✉ {contact.contact_email || "Email não indicado"}</p><p className="cv-contact">☎ {contact.contact_phone || "Telemóvel não indicado"}</p></> : <p>Contactos disponibilizados mediante autorização do candidato.</p>}
         <p className="cv-contact">⌖ {[profile.municipality, profile.island, "Cabo Verde"].filter(Boolean).join(" · ")}</p>
-        {profile.birth_date && <p className="cv-contact">Data de nascimento: {profile.birth_date}</p>}
+        {isOwner && profile.birth_date && <p className="cv-contact">Data de nascimento: {profile.birth_date}</p>}
         {profile.nationality && <p className="cv-contact">Nacionalidade: {profile.nationality}</p>}
-        {profile.driver_license && <p className="cv-contact">Carta de condução: {profile.driver_license}</p>}
+        {isOwner && profile.driver_license && <p className="cv-contact">Carta de condução: {profile.driver_license}</p>}
         {profile.education_entries?.some((x) => x.course || x.institution || x.period) || profile.education.trim() ? <><h2 className="cv-sidebar-title">Formação académica</h2>{educationItems.map((item, i) => <div key={i} style={{ marginBottom: 10 }}><p style={{ color: "#FFFFFF", fontWeight: 800 }}>{item.course}</p><p>{item.institution}</p><p>{item.period}</p></div>)}{legacyEducation && <p style={{ whiteSpace: "pre-wrap" }}>{profile.education}</p>}</> : null}
         {profile.skills.length > 0 && <><h2 className="cv-sidebar-title">Competências</h2><div>{profile.skills.map((skill) => <span className="cv-skill" key={skill}>{skill}</span>)}</div></>}
         {profile.languages?.length > 0 && <><h2 className="cv-sidebar-title">Idiomas</h2>{profile.languages.map((language) => <p key={language}>{language}</p>)}</>}
@@ -137,8 +137,9 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
     async function loadProfile() {
       setLoading(true); setFeedback(""); setPublicNotFound(false);
       const selectFields = "id,user_id,profile_slug,full_name,professional_title,island,municipality,professional_summary,experience,education,skills,availability,is_public,photo_path,show_contact_details,birth_date,nationality,driver_license,experience_entries,education_entries,languages,certifications,created_at,updated_at";
+      const publicSelectFields = "id,user_id,profile_slug,full_name,professional_title,island,municipality,professional_summary,experience,education,skills,availability,is_public,photo_path,show_contact_details,nationality,experience_entries,education_entries,languages,certifications,created_at,updated_at";
       if (cvSlug) {
-        const { data, error } = await supabase.from("candidate_profiles").select(selectFields).eq("profile_slug", cvSlug).eq("is_public", true).maybeSingle();
+        const { data, error } = await supabase.from("candidate_profiles").select(publicSelectFields).eq("profile_slug", cvSlug).eq("is_public", true).maybeSingle();
         if (!active) return;
         if (error || !data) setPublicNotFound(true);
         else {
@@ -256,9 +257,9 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
           <label style={labelStyle}>Telemóvel<input type="tel" maxLength={40} style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={contact.contact_phone} onChange={(e) => setContact({ ...contact, contact_phone: e.target.value })} placeholder="+238 000 00 00" /></label>
           <label style={labelStyle}>Ilha<select style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.island} onChange={(e) => setProfile({ ...profile, island: e.target.value })}><option value="">Selecionar ilha</option>{islands.map((x) => <option key={x} value={x}>{x}</option>)}</select></label>
           <label style={labelStyle}>Concelho / localidade<input maxLength={80} style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.municipality} onChange={(e) => setProfile({ ...profile, municipality: e.target.value })} placeholder="Ex.: Tarrafal" /></label>
-          <label style={labelStyle}>Data de nascimento<input type="date" style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.birth_date ?? ""} onChange={(e) => setProfile({ ...profile, birth_date: e.target.value || null })} /></label>
+          <label style={labelStyle}>Data de nascimento <span style={{ color: "#64748B", fontWeight: 500 }}>(privada; não aparece no currículo público)</span><input type="date" style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.birth_date ?? ""} onChange={(e) => setProfile({ ...profile, birth_date: e.target.value || null })} /></label>
           <label style={labelStyle}>Nacionalidade<input maxLength={80} style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.nationality} onChange={(e) => setProfile({ ...profile, nationality: e.target.value })} /></label>
-          <label style={labelStyle}>Carta de condução<input maxLength={120} style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.driver_license} onChange={(e) => setProfile({ ...profile, driver_license: e.target.value })} placeholder="Ex.: Categoria B (opcional)" /></label>
+          <label style={labelStyle}>Carta de condução <span style={{ color: "#64748B", fontWeight: 500 }}>(privada; não aparece no currículo público)</span><input maxLength={120} style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.driver_license} onChange={(e) => setProfile({ ...profile, driver_license: e.target.value })} placeholder="Ex.: Categoria B (opcional)" /></label>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,280px))", gap: "1rem", alignItems: "start" }}>
           <div>
