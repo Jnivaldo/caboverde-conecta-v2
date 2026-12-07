@@ -16,9 +16,11 @@ type CandidateProfile = {
 type CandidateContact = { user_id: string; contact_email: string; contact_phone: string };
 type Props = { user: User | null; onAuthClick: () => void };
 
+const DEFAULT_PROFESSIONAL_SUMMARY = "Profissional dedicado(a), pontual e com forte sentido de responsabilidade, focado(a) em garantir o bom funcionamento da empresa e a satisfação total dos clientes. Tenho facilidade de comunicação, aprendizagem rápida e postura proativa para resolver problemas do dia a dia sem precisar de supervisão constante. Procuro contribuir diretamente para o crescimento e a organização da equipa, trazendo energia, honestidade e compromisso com resultados desde o primeiro dia.";
+
 const emptyProfile = (userId: string, email = ""): CandidateProfile => ({
   user_id: userId, profile_slug: "", full_name: "", professional_title: "", island: "", municipality: "",
-  professional_summary: "", experience: "", education: "", skills: [], availability: "available",
+  professional_summary: DEFAULT_PROFESSIONAL_SUMMARY, experience: "", education: "", skills: [], availability: "available",
   is_public: false, photo_path: null, show_contact_details: false,
   birth_date: null, nationality: "Cabo-verdiana", driver_license: "",
   experience_entries: [{ role: "", company: "", period: "", description: "" }],
@@ -93,7 +95,7 @@ function CandidatePublicCV({ profile, photoUrl, contact, isOwner = false }: { pr
           <p style={{ color: "#334155", fontSize: 15, fontWeight: 750, margin: 0 }}>{profile.professional_title}</p>
           <p style={{ color: "#0F766E", fontSize: 10, fontWeight: 800, margin: "9px 0 0" }}>{availabilityLabel(profile.availability)}</p>
         </div>
-        {profile.professional_summary && <section><h2 className="cv-main-title">Perfil profissional</h2><p style={{ color: "#475569", fontSize: 11, lineHeight: 1.65, whiteSpace: "pre-wrap", margin: 0 }}>{profile.professional_summary}</p></section>}
+        {<section><h2 className="cv-main-title">Perfil profissional</h2><p style={{ color: "#475569", fontSize: 11, lineHeight: 1.65, whiteSpace: "pre-wrap", margin: 0 }}>{profile.professional_summary?.trim() || DEFAULT_PROFESSIONAL_SUMMARY}</p></section>}
         {(experienceItems.length > 0 || legacyExperience) && <section><h2 className="cv-main-title">Experiência profissional</h2>{experienceItems.map((item, i) => <div className="cv-entry" key={i}><h3>{item.role || "Função"}</h3><p className="cv-meta">{[item.company, item.period].filter(Boolean).join(" · ")}</p><p>{item.description}</p></div>)}{legacyExperience && <p style={{ color: "#475569", fontSize: 10.5, lineHeight: 1.55, whiteSpace: "pre-wrap" }}>{profile.experience}</p>}</section>}
         {profile.certifications && <section><h2 className="cv-main-title">Cursos e certificações</h2><p style={{ color: "#475569", fontSize: 10.5, lineHeight: 1.55, whiteSpace: "pre-wrap", margin: 0 }}>{profile.certifications}</p></section>}
         <div className="candidate-cv-print-actions" style={{ display: "flex", gap: ".65rem", flexWrap: "wrap", marginTop: 24, borderTop: "1px solid #E2E8F0", paddingTop: 14 }}>
@@ -150,6 +152,7 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
       if (!active) return;
       if (error) setFeedback("Não foi possível carregar o seu perfil. Tente novamente.");
       const next = data ? data as CandidateProfile : emptyProfile(user.id, user.email ?? "");
+      if (!next.professional_summary?.trim()) next.professional_summary = DEFAULT_PROFESSIONAL_SUMMARY;
       const { data: ownContact } = await supabase.from("candidate_profile_contacts").select("user_id,contact_email,contact_phone").eq("user_id", user.id).maybeSingle();
       setContact((ownContact as CandidateContact | null) ?? { user_id: user.id, contact_email: user.email ?? "", contact_phone: "" });
       next.experience_entries = next.experience_entries?.length ? next.experience_entries : (next.experience ? [{ role: "", company: "", period: "", description: next.experience }] : [{ role: "", company: "", period: "", description: "" }]);
@@ -188,7 +191,7 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
     const educations = (profile.education_entries ?? []).filter((x) => x.course || x.institution || x.period);
     const payload = {
       user_id: user.id, profile_slug: slug, full_name: profile.full_name.trim(), professional_title: profile.professional_title.trim(),
-      island: profile.island, municipality: profile.municipality.trim(), professional_summary: profile.professional_summary.trim(),
+      island: profile.island, municipality: profile.municipality.trim(), professional_summary: (profile.professional_summary || DEFAULT_PROFESSIONAL_SUMMARY).trim(),
       experience: experiences.map((x) => [x.role, x.company, x.period, x.description].filter(Boolean).join(" · ")).join("\n\n"),
       education: educations.map((x) => [x.course, x.institution, x.period].filter(Boolean).join(" · ")).join("\n"),
       experience_entries: experiences, education_entries: educations,
