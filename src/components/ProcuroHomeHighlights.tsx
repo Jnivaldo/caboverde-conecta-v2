@@ -11,6 +11,7 @@ const translations: Record<string, Partial<Record<Exclude<HighlightLanguage, "pt
   "Não há pedidos públicos em destaque neste momento.": { en: "There are no public featured requests right now.", fr: "Aucune demande publique à la une pour le moment.", es: "No hay solicitudes públicas destacadas en este momento." },
   "Quando houver novos pedidos aprovados, serão apresentados aqui.": { en: "New approved requests will appear here when available.", fr: "Les nouvelles demandes approuvées apparaîtront ici.", es: "Las nuevas solicitudes aprobadas aparecerán aquí." },
   "Explorar Procuro & Ofereço": { en: "Explore Requests & Offers", fr: "Explorer les demandes et offres", es: "Explorar Busco y Ofrezco" },
+  "Não foi possível carregar os pedidos neste momento.": { en: "Requests could not be loaded right now.", fr: "Impossible de charger les demandes pour le moment.", es: "No se pudieron cargar las solicitudes en este momento." },
   "Ver todos os pedidos": { en: "View all requests", fr: "Voir toutes les demandes", es: "Ver todas las solicitudes" },
   "Orçamento:": { en: "Budget:", fr: "Budget :", es: "Presupuesto:" },
   "Ver pedido e responder →": { en: "View request and reply →", fr: "Voir la demande et répondre →", es: "Ver solicitud y responder →" },
@@ -74,6 +75,7 @@ export default function ProcuroHomeHighlights({ onOpen, language = "pt" }: { onO
   const t = (value: string) => language === "pt" ? value : translations[value]?.[language] ?? value;
   const [items, setItems] = useState<PublicRequest[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
@@ -87,8 +89,10 @@ export default function ProcuroHomeHighlights({ onOpen, language = "pt" }: { onO
       if (!active) return;
       if (error) {
         console.error("Não foi possível carregar os pedidos em destaque:", error.message);
+        setLoadError(true);
         setItems([]);
       } else {
+        setLoadError(false);
         const now = Date.now();
         setItems(((data ?? []) as PublicRequest[]).filter((item) =>
           item.status !== "completed" && Date.parse(item.expires_at) > now
@@ -143,8 +147,8 @@ export default function ProcuroHomeHighlights({ onOpen, language = "pt" }: { onO
           <button type="button" onClick={() => onOpen()} style={{ border: "1px solid rgba(96,165,250,.45)", borderRadius: 10, padding: ".65rem .9rem", background: "#2563EB", color: "#fff", fontWeight: 750, cursor: "pointer" }}>{t("Explorar Procuro & Ofereço")}</button>
         </div>
         <div style={{ marginTop: ".9rem", padding: "1rem", borderRadius: 13, border: "1px dashed rgba(110,231,183,.38)", background: "rgba(7,11,24,.28)" }}>
-          <strong style={{ display: "block", color: "#F8FAFC", fontSize: ".94rem" }}>{t("Não há pedidos públicos em destaque neste momento.")}</strong>
-          <p style={{ margin: ".4rem 0 0", color: "#B5C3D8", fontSize: ".84rem", lineHeight: 1.55 }}>{t("Quando houver novos pedidos aprovados, serão apresentados aqui.")}</p>
+          <strong style={{ display: "block", color: "#F8FAFC", fontSize: ".94rem" }}>{t(loadError ? "Não foi possível carregar os pedidos neste momento." : "Não há pedidos públicos em destaque neste momento.")}</strong>
+          <p style={{ margin: ".4rem 0 0", color: "#B5C3D8", fontSize: ".84rem", lineHeight: 1.55 }}>{t(loadError ? "Tente novamente mais tarde." : "Quando houver novos pedidos aprovados, serão apresentados aqui.")}</p>
           <p style={{ margin: ".55rem 0 0", color: "#6EE7B7", fontSize: ".76rem", fontWeight: 750 }}>{t("Pedidos da comunidade, aprovados pela equipa — apresentados separadamente dos anúncios comerciais.")}</p>
         </div>
       </section>
