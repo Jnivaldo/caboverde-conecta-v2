@@ -2578,7 +2578,7 @@ export default function App() {
               <span aria-hidden="true" style={{ fontSize: ".9rem", lineHeight: 1 }}>↗</span>
               <span>{t("Partilhar")}</span>
             </button>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: ".45rem", flex: "0 1 auto", minWidth: 0, flexWrap: "nowrap" }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: ".35rem", flex: "0 0 auto", minWidth: "max-content", flexWrap: "nowrap" }}>
             <div
               role="status"
               aria-live="polite"
@@ -2586,13 +2586,17 @@ export default function App() {
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                gap: "0.48rem",
-                padding: "0.48rem 0.72rem",
+                gap: "0.22rem",
+                padding: "0.24rem 0.38rem",
+                width: "auto",
+                minWidth: 0,
+                maxWidth: "none",
+                flex: "0 0 auto",
                 borderRadius: 999,
                 border: authUser ? "1px solid rgba(56,214,160,.42)" : "1px solid rgba(181,195,216,.2)",
                 background: authUser ? "rgba(16,185,129,.12)" : "rgba(21,31,51,.72)",
                 color: authUser ? "#6EE7B7" : "#B5C3D8",
-                fontSize: "0.78rem",
+                fontSize: "0.58rem",
                 fontWeight: 700,
                 whiteSpace: "nowrap",
               }}
@@ -2600,14 +2604,23 @@ export default function App() {
               <span
                 aria-hidden="true"
                 style={{
-                  width: 8,
-                  height: 8,
+                  width: 7,
+                  height: 7,
+                  flex: "0 0 7px",
                   borderRadius: "50%",
                   background: authLoading ? "#94A3B8" : authUser ? "#34D399" : "#94A3B8",
                   boxShadow: authUser && !authLoading ? "0 0 0 3px rgba(52,211,153,.14)" : "none",
                 }}
               />
-              {authLoading ? t("A verificar sessão...") : authUser ? t("Sessão iniciada") : t("Não autenticado")}
+              {authLoading ? t("A verificar sessão...") : authUser ? (
+                <span style={{ display: "inline-block", flex: "0 0 38px", width: 38, whiteSpace: "normal", wordBreak: "normal", overflowWrap: "normal", lineHeight: 1.08, textAlign: "center", fontSize: "1em", letterSpacing: "-0.025em" }}>
+                  {t("Sessão iniciada")}
+                </span>
+              ) : (
+                <span style={{ display: "inline-block", flex: "0 0 54px", width: 54, whiteSpace: "normal", wordBreak: "normal", overflowWrap: "normal", lineHeight: 1.08, textAlign: "center", fontSize: "1em", letterSpacing: "-0.025em" }}>
+                  {t("Não")}<br />{t("autenticado")}
+                </span>
+              )}
             </div>
             <React.Suspense fallback={<span role="status" style={{ color: "#AFC0D6", fontSize: ".78rem" }}>{t("A carregar notificações…")}</span>}><NotificationCenter language={language} userId={authUser?.id ?? null} onNavigate={(nextTab) => setTab(nextTab)} /></React.Suspense>
             </div>
