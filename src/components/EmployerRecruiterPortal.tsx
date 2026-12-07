@@ -129,9 +129,13 @@ export default function EmployerRecruiterPortal({ user, onAuthClick }: Props) {
 
   async function searchCandidates(event?: React.FormEvent) {
     event?.preventDefault(); setSaving(true); setFeedback("");
-    const { data, error } = await supabase.rpc("search_public_candidates", {
-      p_search: search.trim(), p_island: island, p_availability: availability,
-    });
+    const publicFields = "profile_slug,full_name,professional_title,island,municipality,professional_summary,skills,availability,nationality,experience_entries,education_entries,languages,certifications";
+    let query = supabase.from("candidate_profiles").select(publicFields).eq("is_public", true).order("updated_at", { ascending: false }).limit(60);
+    if (island) query = query.eq("island", island);
+    if (availability) query = query.eq("availability", availability);
+    const term = search.trim().replace(/[%,_().]/g, " ").replace(/\s+/g, " ").trim();
+    if (term) query = query.or(`full_name.ilike.%${term}%,professional_title.ilike.%${term}%,professional_summary.ilike.%${term}%`);
+    const { data, error } = await query;
     if (error) setFeedback("Não foi possível pesquisar candidatos: " + error.message);
     else setCandidates((data ?? []) as Candidate[]);
     setSaving(false);
