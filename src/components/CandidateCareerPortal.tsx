@@ -8,7 +8,7 @@ type CandidateProfile = {
   id?: string; user_id: string; profile_slug: string; full_name: string; professional_title: string;
   island: string; municipality: string; professional_summary: string; experience: string; education: string;
   skills: string[]; availability: "available" | "employed" | "not_looking"; is_public: boolean;
-  photo_path: string | null; show_contact_details: boolean;
+  photo_path: string | null; show_contact_details: boolean; public_fields: string[];
   birth_date: string | null; nationality: string; driver_license: string;
   experience_entries: ExperienceEntry[]; education_entries: EducationEntry[]; languages: string[];
   certifications: string; created_at?: string; updated_at?: string;
@@ -21,7 +21,7 @@ const DEFAULT_PROFESSIONAL_SUMMARY = "Profissional dedicado(a), pontual e com fo
 const emptyProfile = (userId: string, email = ""): CandidateProfile => ({
   user_id: userId, profile_slug: "", full_name: "", professional_title: "", island: "", municipality: "",
   professional_summary: DEFAULT_PROFESSIONAL_SUMMARY, experience: "", education: "", skills: [], availability: "available",
-  is_public: false, photo_path: null, show_contact_details: false,
+  is_public: false, photo_path: null, show_contact_details: false, public_fields: [],
   birth_date: null, nationality: "Cabo-verdiana", driver_license: "",
   experience_entries: [{ role: "", company: "", period: "", description: "" }],
   education_entries: [{ course: "", institution: "", period: "" }], languages: [], certifications: "",
