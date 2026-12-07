@@ -112,6 +112,106 @@ function CandidatePublicCV({ profile, photoUrl, contact, isOwner = false }: { pr
   );
 }
 
+
+type PublicVacancy = {
+  id: string; title: string; category: string; description: string; island: string;
+  municipality: string; employment_type: string; salary_min: number | null;
+  salary_max: number | null; expires_at: string | null; created_at: string;
+};
+type CommunityWorkRequest = {
+  id: string; title: string; category: string; description: string; island: string;
+  municipality: string; requester_whatsapp: string | null; show_whatsapp: boolean;
+  status: string; expires_at: string; created_at: string;
+};
+
+function CareerOpportunityBoard({ user, onAuthClick }: Props) {
+  const [vacancies, setVacancies] = useState<PublicVacancy[]>([]);
+  const [requests, setRequests] = useState<CommunityWorkRequest[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [feedback, setFeedback] = useState("");
+  const [applying, setApplying] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      setLoading(true);
+      const [vacancyResult, requestResult] = await Promise.all([
+        supabase.from("job_vacancies").select("id,title,category,description,island,municipality,employment_type,salary_min,salary_max,expires_at,created_at").eq("status", "published").order("created_at", { ascending: false }),
+        supabase.from("public_procurement_requests").select("id,title,category,description,island,municipality,requester_whatsapp,show_whatsapp,status,expires_at,created_at").in("category", ["Oportunidades", "Profissionais"]).in("status", ["active", "negotiating"]).gt("expires_at", new Date().toISOString()).order("created_at", { ascending: false }),
+      ]);
+      if (!active) return;
+      if (vacancyResult.error || requestResult.error) {
+        setFeedback("Não foi possível carregar todas as oportunidades. Atualize a página ou tente novamente mais tarde.");
+      } else {
+        const today = new Date().toISOString().slice(0, 10);
+        setVacancies(((vacancyResult.data ?? []) as PublicVacancy[]).filter((item) => !item.expires_at || item.expires_at >= today));
+        setRequests((requestResult.data ?? []) as CommunityWorkRequest[]);
+      }
+      setLoading(false);
+    }
+    void load();
+    return () => { active = false; };
+  }, []);
+
+  async function apply(vacancyId: string) {
+    if (!user) { setFeedback("Entre na sua conta para se candidatar a esta vaga."); onAuthClick(); return; }
+    if (applying) return;
+    setApplying(vacancyId); setFeedback("");
+    const { error } = await supabase.from("job_applications").insert({ vacancy_id: vacancyId, candidate_user_id: user.id, cover_note: "", status: "submitted" });
+    setApplying(null);
+    if (error?.code === "23505") setFeedback("Já apresentou uma candidatura para esta vaga.");
+    else if (error) setFeedback("Não foi possível enviar a candidatura. Tente novamente.");
+    else setFeedback("Candidatura enviada com sucesso. A empresa poderá consultar a sua candidatura na área de recrutamento.");
+  }
+
+  const card: React.CSSProperties = { border: "1px solid #CBD5E1", borderRadius: 13, background: "#FFFFFF", padding: "1rem", display: "grid", gap: ".55rem" };
+  const meta: React.CSSProperties = { margin: 0, color: "#475569", fontSize: ".82rem", fontWeight: 650 };
+  const title: React.CSSProperties = { margin: 0, color: "#0F172A", fontSize: "1.05rem", fontWeight: 900 };
+  const button: React.CSSProperties = { minHeight: 40, border: 0, borderRadius: 8, padding: ".6rem .85rem", background: "#0F766E", color: "#FFFFFF", fontWeight: 850, cursor: "pointer", justifySelf: "start" };
+  const wa = (phone: string) => "https://wa.me/" + phone.replace(/[^0-9]/g, "");
+
+  return (
+    <section style={{ marginBottom: "1.4rem", padding: "clamp(1rem,3vw,1.5rem)", borderRadius: 16, border: "1px solid #CBD5E1", background: "#F1F5F9", color: "#0F172A" }}>
+      <div style={{ marginBottom: "1rem" }}>
+        <span style={{ color: "#0F766E", fontSize: ".72rem", fontWeight: 900, letterSpacing: ".13em" }}>OPORTUNIDADES DE TRABALHO</span>
+        <h2 style={{ margin: ".3rem 0", color: "#0F172A", fontSize: "1.45rem" }}>Encontre oportunidades em Cabo Verde</h2>
+        <p style={{ margin: 0, color: "#475569", lineHeight: 1.55 }}>Vagas publicadas por empresas e pedidos reais da comunidade que procuram profissionais disponíveis.</p>
+      </div>
+      {feedback && <div role="status" style={{ marginBottom: ".9rem", padding: ".75rem", borderRadius: 9, background: "#ECFDF5", border: "1px solid #A7F3D0", color: "#065F46", fontSize: ".84rem" }}>{feedback}</div>}
+      {loading ? <p style={meta}>A carregar oportunidades…</p> : <>
+        <div style={{ display: "flex", justifyContent: "space-between", gap: ".6rem", alignItems: "center", flexWrap: "wrap", marginBottom: ".65rem" }}>
+          <h3 style={{ margin: 0, color: "#0F172A", fontSize: "1rem" }}>Vagas publicadas por empresas ({vacancies.length})</h3>
+          <span style={{ color: "#64748B", fontSize: ".75rem" }}>Ofertas formais</span>
+        </div>
+        {vacancies.length === 0 ? <p style={meta}>Ainda não existem vagas formais publicadas.</p> : <div style={{ display: "grid", gap: ".7rem", marginBottom: "1.2rem" }}>
+          {vacancies.map((item) => <article key={item.id} style={card}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: ".4rem" }}><span style={{ padding: ".22rem .5rem", borderRadius: 999, background: "#CCFBF1", color: "#115E59", fontSize: ".7rem", fontWeight: 850 }}>Vaga de empresa</span><span style={{ padding: ".22rem .5rem", borderRadius: 999, background: "#E2E8F0", color: "#334155", fontSize: ".7rem", fontWeight: 800 }}>{item.employment_type}</span></div>
+            <h4 style={title}>{item.title}</h4>
+            <p style={meta}>{[item.municipality, item.island].filter(Boolean).join(" · ")}{item.category ? " · " + item.category : ""}</p>
+            <p style={{ margin: 0, color: "#334155", fontSize: ".86rem", lineHeight: 1.55, whiteSpace: "pre-wrap" }}>{item.description}</p>
+            {(item.salary_min != null || item.salary_max != null) && <p style={meta}>Remuneração: {item.salary_min != null ? item.salary_min.toLocaleString("pt-PT") : "—"}{item.salary_max != null ? " – " + item.salary_max.toLocaleString("pt-PT") : ""} CVE</p>}
+            <button type="button" style={button} disabled={applying === item.id} onClick={() => void apply(item.id)}>{applying === item.id ? "A enviar candidatura…" : "Candidatar-se"}</button>
+          </article>)}
+        </div>}
+        <div style={{ display: "flex", justifyContent: "space-between", gap: ".6rem", alignItems: "center", flexWrap: "wrap", marginBottom: ".65rem" }}>
+          <h3 style={{ margin: 0, color: "#0F172A", fontSize: "1rem" }}>Pedidos de trabalhadores ({requests.length})</h3>
+          <span style={{ color: "#64748B", fontSize: ".75rem" }}>Pedidos da comunidade</span>
+        </div>
+        <p style={{ margin: "0 0 .75rem", color: "#475569", fontSize: ".8rem", lineHeight: 1.5 }}>Estes pedidos foram publicados em Procuro & Ofereço e aprovados pela moderação. Alguns autores não identificaram publicamente a empresa ou pessoa responsável.</p>
+        {requests.length === 0 ? <p style={meta}>Não existem pedidos ativos de trabalhadores neste momento.</p> : <div style={{ display: "grid", gap: ".7rem" }}>
+          {requests.map((item) => <article key={item.id} style={card}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: ".4rem" }}><span style={{ padding: ".22rem .5rem", borderRadius: 999, background: "#DBEAFE", color: "#1D4ED8", fontSize: ".7rem", fontWeight: 850 }}>Pedido da comunidade</span><span style={{ padding: ".22rem .5rem", borderRadius: 999, background: "#E2E8F0", color: "#334155", fontSize: ".7rem", fontWeight: 800 }}>{item.status === "negotiating" ? "Em negociação" : "Ativo"}</span></div>
+            <h4 style={title}>{item.title}</h4>
+            <p style={meta}>{[item.municipality, item.island].filter(Boolean).join(" · ")}</p>
+            <p style={{ margin: 0, color: "#334155", fontSize: ".86rem", lineHeight: 1.55, whiteSpace: "pre-wrap" }}>{item.description}</p>
+            {item.show_whatsapp && item.requester_whatsapp && <a href={wa(item.requester_whatsapp)} target="_blank" rel="noreferrer" style={{ display: "inline-flex", justifySelf: "start", padding: ".6rem .85rem", borderRadius: 8, background: "#15803D", color: "#FFFFFF", textDecoration: "none", fontWeight: 850, fontSize: ".82rem" }}>Contactar pelo WhatsApp</a>}
+          </article>)}
+        </div>}
+      </>}
+    </section>
+  );
+}
+
 export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
   const cvSlug = useMemo(() => new URLSearchParams(window.location.search).get("cv"), []);
   const [profile, setProfile] = useState<CandidateProfile | null>(null);
@@ -264,6 +364,7 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
 
   return (
     <section className="candidate-career-portal" style={{ maxWidth: 1080, margin: "1rem auto", padding: "clamp(1rem,3vw,1.7rem)", borderRadius: 18, border: "1px solid #D7E1EC", background: "#F8FAFC", color: "#0F172A" }}>
+      <CareerOpportunityBoard user={user} onAuthClick={onAuthClick} />
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "1rem", flexWrap: "wrap", marginBottom: "1.2rem" }}>
         <div><span style={{ color: "#0F766E", fontSize: ".72rem", fontWeight: 900, letterSpacing: ".13em" }}>TALENTOS & CARREIRAS</span><h1 style={{ margin: ".35rem 0", fontSize: "clamp(1.55rem,4vw,2.2rem)", color: "#0F172A" }}>Construa o seu currículo profissional</h1><p style={{ margin: 0, color: "#475569", lineHeight: 1.55 }}>Preencha os campos. O CaboVerde Conecta organiza automaticamente tudo num currículo formal pronto para entregar.</p></div>
         <span style={{ padding: ".42rem .65rem", borderRadius: 999, background: profile.is_public ? "#DCFCE7" : "#FEF3C7", color: profile.is_public ? "#166534" : "#92400E", fontSize: ".75rem", fontWeight: 850 }}>{profile.is_public ? "Perfil público" : "Perfil privado"}</span>
