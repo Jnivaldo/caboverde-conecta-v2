@@ -132,6 +132,14 @@ const applicationStatusLabel = (status: string) => ({
   rejected: "Não selecionada", hired: "Contratado(a)",
 }[status] || status);
 
+function formatVacancyDate(value: string) {
+  const dateOnly = /^\\d{4}-\\d{2}-\\d{2}$/.test(value);
+  const date = dateOnly
+    ? (() => { const [year, month, day] = value.split("-").map(Number); return new Date(year, month - 1, day); })()
+    : new Date(value);
+  return Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString("pt-PT", { day: "2-digit", month: "long", year: "numeric" });
+}
+
 function CareerOpportunityBoard({ user, onAuthClick }: Props) {
   const [vacancies, setVacancies] = useState<PublicVacancy[]>([]);
   const [requests, setRequests] = useState<CommunityWorkRequest[]>([]);
@@ -240,6 +248,10 @@ function CareerOpportunityBoard({ user, onAuthClick }: Props) {
                 <div style={{ display: "flex", flexWrap: "wrap", gap: ".45rem" }}>
                   <span style={{ display: "inline-flex", alignItems: "center", gap: ".35rem", border: "1px solid #DCE5EF", background: "#F8FAFC", borderRadius: 8, padding: ".4rem .62rem", color: "#334155", fontSize: ".78rem", fontWeight: 750 }}>⌖ {[item.municipality, item.island].filter(Boolean).join(" · ") || "Localização não indicada"}</span>
                   <span style={{ display: "inline-flex", alignItems: "center", border: "1px solid #DCE5EF", background: "#F8FAFC", borderRadius: 8, padding: ".4rem .62rem", color: "#334155", fontSize: ".78rem", fontWeight: 750 }}>◷ {item.employment_type}</span>
+                </div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: ".5rem .9rem", padding: ".7rem .8rem", border: "1px solid #E2E8F0", borderRadius: 10, background: "#F8FAFC" }}>
+                  <span style={{ color: "#475569", fontSize: ".76rem", fontWeight: 650 }}>Publicada em <strong style={{ color: "#0F172A" }}>{formatVacancyDate(item.created_at)}</strong></span>
+                  {item.expires_at && <span style={{ color: "#475569", fontSize: ".76rem", fontWeight: 650 }}>Candidaturas até <strong style={{ color: "#0F766E" }}>{formatVacancyDate(item.expires_at)}</strong></span>}
                 </div>
                 <div>
                   <div style={{ color: "#64748B", fontSize: ".68rem", fontWeight: 900, letterSpacing: ".1em", textTransform: "uppercase", marginBottom: ".4rem" }}>Sobre a oportunidade</div>
