@@ -366,21 +366,21 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
     const extension = file.type === "application/pdf" ? "pdf" : file.type === "image/png" ? "png" : "jpg";
     const safeName = file.name.replace(/[^a-zA-Z0-9._-]+/g, "-").slice(-90) || "documento";
     const path = user.id + "/" + Date.now() + "-" + safeName.replace(/\.[^.]+$/, "") + "." + extension;
-    const { error: uploadError } = await supabase.storage.from("candidate-documents")
-      .upload(path, file, { upsert: false, contentType: file.type });
-    if (uploadError) {
-      setUploadingDocument(false);
-      setFeedback("Não foi possível carregar o documento. Confirme se a área de documentos já foi ativada no ambiente de testes.");
-      return;
-    }
     const { data: inserted, error: insertError } = await supabase.from("candidate_documents").insert({
       user_id: user.id, display_name: file.name.slice(0, 140), category: documentCategory,
       file_path: path, mime_type: file.type, size_bytes: file.size,
     }).select("id,display_name,category,file_path,mime_type,size_bytes,created_at").single();
     if (insertError || !inserted) {
-      await supabase.storage.from("candidate-documents").remove([path]);
       setUploadingDocument(false);
-      setFeedback(insertError?.code === "23514" ? "O limite de 20 documentos foi atingido." : "O ficheiro foi recebido, mas não foi possível registar os seus dados. Tente novamente.");
+      setFeedback(insertError?.code === "23514" ? "O limite de 20 documentos foi atingido." : "Não foi possível registar o documento. Tente novamente.");
+      return;
+    }
+    const { error: uploadError } = await supabase.storage.from("candidate-documents")
+      .upload(path, file, { upsert: false, contentType: file.type });
+    if (uploadError) {
+      await supabase.from("candidate_documents").delete().eq("id", inserted.id).eq("user_id", user.id);
+      setUploadingDocument(false);
+      setFeedback("Não foi possível carregar o documento. Confirme se a área de documentos já foi ativada no ambiente de testes.");
       return;
     }
     const { data: signed } = await supabase.storage.from("candidate-documents").createSignedUrl(path, 3600);
