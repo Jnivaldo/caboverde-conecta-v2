@@ -91,6 +91,10 @@ create policy "Candidates upload own private documents"
   with check (
     bucket_id = 'candidate-documents'
     and (storage.foldername(name))[1] = (select auth.uid())::text
+    and exists (
+      select 1 from public.candidate_documents d
+      where d.file_path = objects.name and d.user_id = (select auth.uid())
+    )
   );
 
 drop policy if exists "Candidates read own private documents" on storage.objects;
