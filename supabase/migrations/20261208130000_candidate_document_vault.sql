@@ -210,9 +210,9 @@ create or replace function public.submit_job_application(
 )
 returns uuid
 language plpgsql
-security definer
+security invoker
 set search_path = ''
-as $$
+as $
 declare
   v_candidate_id uuid := auth.uid();
   v_application_id uuid;
@@ -259,5 +259,5 @@ begin
 end;
 $$;
 
-revoke all on function public.submit_job_application(uuid, uuid[]) from public;
+revoke all on function public.submit_job_application(uuid, uuid[]) from public, anon, authenticated;
 grant execute on function public.submit_job_application(uuid, uuid[]) to authenticated;
