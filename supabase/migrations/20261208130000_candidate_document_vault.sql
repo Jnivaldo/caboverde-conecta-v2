@@ -21,7 +21,7 @@ alter table public.candidate_documents enable row level security;
 
 -- Defense in depth: the exposed Data API is for signed-in users only.
 revoke all on table public.candidate_documents from anon;
-grant select, insert, update, delete on table public.candidate_documents to authenticated;
+grant select, insert, delete on table public.candidate_documents to authenticated;
 
 drop policy if exists "Candidates view their own documents" on public.candidate_documents;
 create policy "Candidates view their own documents"
@@ -31,15 +31,6 @@ create policy "Candidates view their own documents"
 drop policy if exists "Candidates upload their own documents" on public.candidate_documents;
 create policy "Candidates upload their own documents"
   on public.candidate_documents for insert to authenticated
-  with check (
-    (select auth.uid()) = user_id
-    and file_path like ((select auth.uid())::text || '/%')
-  );
-
-drop policy if exists "Candidates update their own documents" on public.candidate_documents;
-create policy "Candidates update their own documents"
-  on public.candidate_documents for update to authenticated
-  using ((select auth.uid()) = user_id)
   with check (
     (select auth.uid()) = user_id
     and file_path like ((select auth.uid())::text || '/%')
