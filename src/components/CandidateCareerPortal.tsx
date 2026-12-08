@@ -234,7 +234,19 @@ function CareerOpportunityBoard({ user, onAuthClick }: Props) {
       && (!vacancyEmploymentType || item.employment_type === vacancyEmploymentType);
   });
   const vacancyCategories = [...new Set(vacancies.map((item) => item.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-PT"));
-  const vacancyIslands = [...new Set(vacancies.map((item) => item.island).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-PT"));
+  const municipalitiesByIsland: Record<string, string[]> = {
+    "Santiago": ["Praia", "Ribeira Grande de Santiago", "São Domingos", "São Lourenço dos Órgãos", "São Miguel", "São Salvador do Mundo", "Santa Catarina", "Santa Cruz", "Tarrafal"],
+    "Santo Antão": ["Paul", "Porto Novo", "Ribeira Grande"],
+    "São Vicente": ["São Vicente"],
+    "São Nicolau": ["Ribeira Brava", "Tarrafal de São Nicolau"],
+    "Sal": ["Sal"],
+    "Boa Vista": ["Boa Vista"],
+    "Maio": ["Maio"],
+    "Fogo": ["Mosteiros", "Santa Catarina do Fogo", "São Filipe"],
+    "Brava": ["Brava"],
+  };
+  const vacancyIslands = islands;
+  const vacancyMunicipalities = vacancyIsland ? (municipalitiesByIsland[vacancyIsland] ?? []) : [];
   const hasVacancyFilters = Boolean(vacancyKeyword || vacancyCategory || vacancyIsland || vacancyMunicipality || vacancyEmploymentType);
 
   return (
@@ -266,13 +278,16 @@ function CareerOpportunityBoard({ user, onAuthClick }: Props) {
               </select>
             </label>
             <label style={{ display: "grid", gap: ".3rem", color: "#334155", fontSize: ".75rem", fontWeight: 800 }}>Ilha
-              <select value={vacancyIsland} onChange={(event) => setVacancyIsland(event.target.value)} style={{ ...fieldStyle, padding: ".62rem .7rem", fontSize: ".82rem" }}>
+              <select value={vacancyIsland} onChange={(event) => { setVacancyIsland(event.target.value); setVacancyMunicipality(""); }} style={{ ...fieldStyle, padding: ".62rem .7rem", fontSize: ".82rem" }}>
                 <option value="">Todas as ilhas</option>
                 {vacancyIslands.map((island) => <option key={island} value={island}>{island}</option>)}
               </select>
             </label>
-            <label style={{ display: "grid", gap: ".3rem", color: "#334155", fontSize: ".75rem", fontWeight: 800 }}>Concelho / localidade
-              <input value={vacancyMunicipality} onChange={(event) => setVacancyMunicipality(event.target.value)} placeholder="Ex.: Tarrafal" style={{ ...fieldStyle, padding: ".62rem .7rem", fontSize: ".82rem" }} />
+            <label style={{ display: "grid", gap: ".3rem", color: "#334155", fontSize: ".75rem", fontWeight: 800 }}>Concelho
+              <select value={vacancyMunicipality} onChange={(event) => setVacancyMunicipality(event.target.value)} disabled={!vacancyIsland} style={{ ...fieldStyle, padding: ".62rem .7rem", fontSize: ".82rem", opacity: vacancyIsland ? 1 : .65, cursor: vacancyIsland ? "pointer" : "not-allowed" }}>
+                <option value="">{vacancyIsland ? "Todos os concelhos" : "Selecione primeiro a ilha"}</option>
+                {vacancyMunicipalities.map((municipality) => <option key={municipality} value={municipality}>{municipality}</option>)}
+              </select>
             </label>
             <label style={{ display: "grid", gap: ".3rem", color: "#334155", fontSize: ".75rem", fontWeight: 800 }}>Tipo de oportunidade
               <select value={vacancyEmploymentType} onChange={(event) => setVacancyEmploymentType(event.target.value)} style={{ ...fieldStyle, padding: ".62rem .7rem", fontSize: ".82rem" }}>
