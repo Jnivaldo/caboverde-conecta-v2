@@ -133,7 +133,7 @@ const applicationStatusLabel = (status: string) => ({
 }[status] || status);
 
 function formatVacancyDate(value: string) {
-  const dateOnly = /^\\d{4}-\\d{2}-\\d{2}$/.test(value);
+  const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(value);
   const date = dateOnly
     ? (() => { const [year, month, day] = value.split("-").map(Number); return new Date(year, month - 1, day); })()
     : new Date(value);
@@ -147,6 +147,11 @@ function CareerOpportunityBoard({ user, onAuthClick }: Props) {
   const [feedback, setFeedback] = useState("");
   const [applying, setApplying] = useState<string | null>(null);
   const [applications, setApplications] = useState<CandidateApplication[]>([]);
+  const [vacancyKeyword, setVacancyKeyword] = useState("");
+  const [vacancyCategory, setVacancyCategory] = useState("");
+  const [vacancyIsland, setVacancyIsland] = useState("");
+  const [vacancyMunicipality, setVacancyMunicipality] = useState("");
+  const [vacancyEmploymentType, setVacancyEmploymentType] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -218,6 +223,55 @@ function CareerOpportunityBoard({ user, onAuthClick }: Props) {
   const title: React.CSSProperties = { margin: 0, color: "#0F172A", fontSize: "1.05rem", fontWeight: 900 };
   const button: React.CSSProperties = { minHeight: 40, border: 0, borderRadius: 8, padding: ".6rem .85rem", background: "#0F766E", color: "#FFFFFF", fontWeight: 850, cursor: "pointer", justifySelf: "start" };
   const wa = (phone: string) => "https://wa.me/" + phone.replace(/[^0-9]/g, "");
+  const filteredVacancies = vacancies.filter((item) => {
+    const keyword = vacancyKeyword.trim().toLocaleLowerCase("pt-PT");
+    const municipality = vacancyMunicipality.trim().toLocaleLowerCase("pt-PT");
+    const searchable = [item.title, item.category, item.description, item.municipality, item.island].join(" ").toLocaleLowerCase("pt-PT");
+    return (!keyword || searchable.includes(keyword))
+      && (!vacancyCategory || item.category === vacancyCategory)
+      && (!vacancyIsland || item.island === vacancyIsland)
+      && (!municipality || (item.municipality ?? "").toLocaleLowerCase("pt-PT").includes(municipality))
+      && (!vacancyEmploymentType || item.employment_type === vacancyEmploymentType);
+  });
+  const professionalCategoryCatalog = [
+    "Administração e Gestão",
+    "Agricultura e Pesca",
+    "Alimentação e Restauração",
+    "Atendimento ao Cliente",
+    "Comércio e Vendas",
+    "Construção Civil",
+    "Educação e Formação",
+    "Eletricidade e Manutenção",
+    "Hotelaria e Turismo",
+    "Limpeza e Higienização",
+    "Logística e Armazém",
+    "Motoristas e Transportes",
+    "Saúde e Cuidados",
+    "Segurança",
+    "Serviços Administrativos",
+    "Serviços Domésticos",
+    "Tecnologia e Informática",
+    "Técnicos e Oficinas",
+    "Outras Profissões",
+  ];
+  const vacancyCategories = [...new Set([
+    ...professionalCategoryCatalog,
+    ...vacancies.map((item) => item.category).filter(Boolean),
+  ])].sort((a, b) => a.localeCompare(b, "pt-PT"));
+  const municipalitiesByIsland: Record<string, string[]> = {
+    "Santiago": ["Praia", "Ribeira Grande de Santiago", "São Domingos", "São Lourenço dos Órgãos", "São Miguel", "São Salvador do Mundo", "Santa Catarina", "Santa Cruz", "Tarrafal"],
+    "Santo Antão": ["Paul", "Porto Novo", "Ribeira Grande"],
+    "São Vicente": ["São Vicente"],
+    "São Nicolau": ["Ribeira Brava", "Tarrafal de São Nicolau"],
+    "Sal": ["Sal"],
+    "Boa Vista": ["Boa Vista"],
+    "Maio": ["Maio"],
+    "Fogo": ["Mosteiros", "Santa Catarina do Fogo", "São Filipe"],
+    "Brava": ["Brava"],
+  };
+  const vacancyIslands = islands;
+  const vacancyMunicipalities = vacancyIsland ? (municipalitiesByIsland[vacancyIsland] ?? []) : [];
+  const hasVacancyFilters = Boolean(vacancyKeyword || vacancyCategory || vacancyIsland || vacancyMunicipality || vacancyEmploymentType);
 
   return (
     <section style={{ marginBottom: "1.4rem", padding: "clamp(1rem,3vw,1.5rem)", borderRadius: 16, border: "1px solid #CBD5E1", background: "#F1F5F9", color: "#0F172A" }}>
@@ -232,8 +286,44 @@ function CareerOpportunityBoard({ user, onAuthClick }: Props) {
           <h3 style={{ margin: 0, color: "#0F172A", fontSize: "1rem" }}>Vagas publicadas por empresas ({vacancies.length})</h3>
           <span style={{ color: "#64748B", fontSize: ".75rem" }}>Ofertas formais</span>
         </div>
-        {vacancies.length === 0 ? <p style={meta}>Ainda não existem vagas formais publicadas.</p> : <div style={{ display: "grid", gap: ".7rem", marginBottom: "1.2rem" }}>
-          {vacancies.map((item) => {
+        <section aria-label="Pesquisar e filtrar vagas" style={{ display: "grid", gap: ".65rem", padding: ".85rem", marginBottom: ".85rem", border: "1px solid #CBD5E1", borderRadius: 12, background: "#FFFFFF" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".6rem", flexWrap: "wrap" }}>
+            <strong style={{ color: "#0F172A", fontSize: ".88rem" }}>Encontrar a vaga certa</strong>
+            <span style={{ color: "#64748B", fontSize: ".74rem" }}>{filteredVacancies.length} de {vacancies.length} vaga(s)</span>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(175px,1fr))", gap: ".6rem" }}>
+            <label style={{ display: "grid", gap: ".3rem", color: "#334155", fontSize: ".75rem", fontWeight: 800 }}>Palavra-chave
+              <input value={vacancyKeyword} onChange={(event) => setVacancyKeyword(event.target.value)} placeholder="Profissão, função ou termo…" style={{ ...fieldStyle, padding: ".62rem .7rem", fontSize: ".82rem" }} />
+            </label>
+            <label style={{ display: "grid", gap: ".3rem", color: "#334155", fontSize: ".75rem", fontWeight: 800 }}>Categoria profissional
+              <select value={vacancyCategory} onChange={(event) => setVacancyCategory(event.target.value)} style={{ ...fieldStyle, padding: ".62rem .7rem", fontSize: ".82rem" }}>
+                <option value="">Todas as categorias</option>
+                {vacancyCategories.map((category) => <option key={category} value={category}>{category}</option>)}
+              </select>
+            </label>
+            <label style={{ display: "grid", gap: ".3rem", color: "#334155", fontSize: ".75rem", fontWeight: 800 }}>Ilha
+              <select value={vacancyIsland} onChange={(event) => { setVacancyIsland(event.target.value); setVacancyMunicipality(""); }} style={{ ...fieldStyle, padding: ".62rem .7rem", fontSize: ".82rem" }}>
+                <option value="">Todas as ilhas</option>
+                {vacancyIslands.map((island) => <option key={island} value={island}>{island}</option>)}
+              </select>
+            </label>
+            <label style={{ display: "grid", gap: ".3rem", color: "#334155", fontSize: ".75rem", fontWeight: 800 }}>Concelho
+              <select value={vacancyMunicipality} onChange={(event) => setVacancyMunicipality(event.target.value)} disabled={!vacancyIsland} style={{ ...fieldStyle, padding: ".62rem .7rem", fontSize: ".82rem", opacity: vacancyIsland ? 1 : .65, cursor: vacancyIsland ? "pointer" : "not-allowed" }}>
+                <option value="">{vacancyIsland ? "Todos os concelhos" : "Selecione primeiro a ilha"}</option>
+                {vacancyMunicipalities.map((municipality) => <option key={municipality} value={municipality}>{municipality}</option>)}
+              </select>
+            </label>
+            <label style={{ display: "grid", gap: ".3rem", color: "#334155", fontSize: ".75rem", fontWeight: 800 }}>Tipo de oportunidade
+              <select value={vacancyEmploymentType} onChange={(event) => setVacancyEmploymentType(event.target.value)} style={{ ...fieldStyle, padding: ".62rem .7rem", fontSize: ".82rem" }}>
+                <option value="">Todos os tipos</option>
+                {["Tempo inteiro", "Tempo parcial", "Temporário", "Estágio", "Prestação de serviços"].map((type) => <option key={type} value={type}>{type}</option>)}
+              </select>
+            </label>
+          </div>
+          {hasVacancyFilters && <button type="button" onClick={() => { setVacancyKeyword(""); setVacancyCategory(""); setVacancyIsland(""); setVacancyMunicipality(""); setVacancyEmploymentType(""); }} style={{ justifySelf: "start", border: "1px solid #CBD5E1", borderRadius: 8, padding: ".48rem .7rem", background: "#F8FAFC", color: "#334155", fontSize: ".76rem", fontWeight: 800, cursor: "pointer" }}>Limpar filtros</button>}
+        </section>
+        {vacancies.length === 0 ? <p style={meta}>Ainda não existem vagas formais publicadas.</p> : filteredVacancies.length === 0 ? <p style={{ ...meta, padding: ".85rem", border: "1px dashed #CBD5E1", borderRadius: 10, background: "#FFFFFF" }}>Não encontrámos vagas com estes critérios. Experimente alterar ou limpar os filtros.</p> : <div style={{ display: "grid", gap: ".7rem", marginBottom: "1.2rem" }}>
+          {filteredVacancies.map((item) => {
             const existingApplication = applications.find((application) => application.vacancy_id === item.id);
             return <article key={item.id} style={{ position: "relative", overflow: "hidden", border: "1px solid #CBD5E1", borderRadius: 18, background: "linear-gradient(155deg,#FFFFFF 0%,#F8FAFC 100%)", boxShadow: "0 12px 30px rgba(15,23,42,.08)", display: "grid", gap: ".85rem" }}>
               <div style={{ padding: "1rem 1.15rem", background: "linear-gradient(110deg,#0F172A 0%,#183653 100%)", borderBottom: "3px solid #C7A45B" }}>
