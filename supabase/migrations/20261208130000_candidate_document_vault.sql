@@ -111,3 +111,145 @@ create policy "Candidates delete own private documents"
 
 comment on table public.candidate_documents is
   'Private documents uploaded by candidates. Only the owning candidate can access these files.';
+
+
+-- A candidate may explicitly attach selected private documents to a job application.
+create table if not exists public.job_application_documents (
+  id uuid primary key default gen_random_uuid(),
+  application_id uuid not null references public.job_applications(id) on delete cascade,
+  document_id uuid not null references public.candidate_documents(id) on delete cascade,
+  candidate_user_id uuid not null references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now(),
+  unique (application_id, document_id)
+);
+
+create index if not exists job_application_documents_candidate_idx
+  on public.job_application_documents (candidate_user_id, application_id);
+
+alter table public.job_application_documents enable row level security;
+
+drop policy if exists "Candidates and employers view attached application documents" on public.job_application_documents;
+create policy "Candidates and employers view attached application documents"
+  on public.job_application_documents for select to authenticated
+  using (
+    candidate_user_id = (select auth.uid())
+    or exists (
+      select 1
+      from public.job_applications a
+      join public.job_vacancies v on v.id = a.vacancy_id
+      join public.employer_companies c on c.id = v.company_id
+      where a.id = application_id
+        and c.owner_user_id = (select auth.uid())
+    )
+  );
+
+drop policy if exists "Candidates attach their own documents to applications" on public.job_application_documents;
+create policy "Candidates attach their own documents to applications"
+  on public.job_application_documents for insert to authenticated
+  with check (
+    candidate_user_id = (select auth.uid())
+    and exists (
+      select 1 from public.job_applications a
+      where a.id = application_id and a.candidate_user_id = (select auth.uid())
+    )
+    and exists (
+      select 1 from public.candidate_documents d
+      where d.id = document_id and d.user_id = (select auth.uid())
+    )
+  );
+
+drop policy if exists "Candidates revoke their attached documents" on public.job_application_documents;
+create policy "Candidates revoke their attached documents"
+  on public.job_application_documents for delete to authenticated
+  using (candidate_user_id = (select auth.uid()));
+
+drop policy if exists "Employers view documents shared with their applications" on public.candidate_documents;
+create policy "Employers view documents shared with their applications"
+  on public.candidate_documents for select to authenticated
+  using (
+    exists (
+      select 1
+      from public.job_application_documents jad
+      join public.job_applications a on a.id = jad.application_id
+      join public.job_vacancies v on v.id = a.vacancy_id
+      join public.employer_companies c on c.id = v.company_id
+      where jad.document_id = candidate_documents.id
+        and c.owner_user_id = (select auth.uid())
+    )
+  );
+
+drop policy if exists "Employers read documents explicitly attached to their applications" on storage.objects;
+create policy "Employers read documents explicitly attached to their applications"
+  on storage.objects for select to authenticated
+  using (
+    bucket_id = 'candidate-documents'
+    and exists (
+      select 1
+      from public.candidate_documents d
+      join public.job_application_documents jad on jad.document_id = d.id
+      join public.job_applications a on a.id = jad.application_id
+      join public.job_vacancies v on v.id = a.vacancy_id
+      join public.employer_companies c on c.id = v.company_id
+      where d.file_path = objects.name
+        and c.owner_user_id = (select auth.uid())
+    )
+  );
+
+-- Submit an application and its selected documents atomically.
+create or replace function public.submit_job_application(
+  p_vacancy_id uuid,
+  p_document_ids uuid[] default array[]::uuid[]
+)
+returns uuid
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_candidate_id uuid := auth.uid();
+  v_application_id uuid;
+  v_requested_count integer := coalesce(cardinality(p_document_ids), 0);
+  v_owned_count integer;
+begin
+  if v_candidate_id is null then
+    raise exception 'É necessário iniciar sessão para se candidatar.' using errcode = '42501';
+  end if;
+
+  if v_requested_count > 20 then
+    raise exception 'Pode anexar no máximo 20 documentos.' using errcode = 'check_violation';
+  end if;
+
+  if not exists (
+    select 1 from public.job_vacancies
+    where id = p_vacancy_id and status = 'published'
+  ) then
+    raise exception 'Esta vaga já não está disponível.' using errcode = '22023';
+  end if;
+
+  select count(distinct d.id) into v_owned_count
+  from public.candidate_documents d
+  where d.user_id = v_candidate_id
+    and d.id = any(coalesce(p_document_ids, array[]::uuid[]));
+
+  if v_owned_count <> v_requested_count then
+    raise exception 'Um ou mais documentos selecionados não pertencem à sua conta.' using errcode = '42501';
+  end if;
+
+  insert into public.job_applications (vacancy_id, candidate_user_id, cover_note, status)
+  values (p_vacancy_id, v_candidate_id, '', 'submitted')
+  returning id into v_application_id;
+
+  if v_requested_count > 0 then
+    insert into public.job_application_documents (application_id, document_id, candidate_user_id)
+    select v_application_id, d.id, v_candidate_id
+    from public.candidate_documents d
+    where d.user_id = v_candidate_id
+      and d.id = any(p_document_ids);
+  end if;
+
+  return v_application_id;
+end;
+$$;
+
+revoke all on function public.submit_job_application(uuid, uuid[]) from public;
+grant execute on function public.submit_job_application(uuid, uuid[]) to authenticated;
