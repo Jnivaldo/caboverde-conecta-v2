@@ -89,7 +89,7 @@ function CandidatePublicCV({ profile, photoUrl, contact, isOwner = false }: { pr
         {photoUrl ? <img className="cv-photo" src={photoUrl} alt={"Fotografia de " + profile.full_name} /> : <div className="cv-photo" style={{ display: "grid", placeItems: "center", color: "#475569", fontSize: 10 }}>FOTOGRAFIA 4 × 4</div>}
         <h2 className="cv-sidebar-title" style={{ marginTop: 8 }}>Contactos</h2>
         {showContacts ? <><p className="cv-contact">✉ {contact.contact_email || "Email não indicado"}</p><p className="cv-contact">☎ {contact.contact_phone || "Telemóvel não indicado"}</p></> : <p>Contactos disponibilizados mediante autorização do candidato.</p>}
-        <p className="cv-contact">⌖ {[profile.municipality, profile.island, "Cabo Verde"].filter(Boolean).join(" · ")}</p>
+        <p className="cv-contact">⌖ {[profile.locality, profile.municipality, profile.island, "Cabo Verde"].filter(Boolean).join(" · ")}</p>
         {isOwner && profile.birth_date && <p className="cv-contact">Data de nascimento: {profile.birth_date}</p>}
         {profile.nationality && <p className="cv-contact">Nacionalidade: {profile.nationality}</p>}
         {isOwner && profile.driver_license && <p className="cv-contact">Carta de condução: {profile.driver_license}</p>}
@@ -252,7 +252,7 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
         else {
           const { data: publicDetails } = await supabase.rpc("get_public_candidate_details", { p_profile_slug: cvSlug });
           const details = publicDetails?.[0] ?? {};
-          const publicProfile = { ...data, user_id: "", municipality: details.municipality ?? "", nationality: details.nationality ?? "", birth_date: details.birth_date ?? null, driver_license: details.driver_license ?? "" } as unknown as CandidateProfile;
+          const publicProfile = { ...data, user_id: "", municipality: details.municipality ?? "", locality: details.locality ?? "", nationality: details.nationality ?? "", birth_date: details.birth_date ?? null, driver_license: details.driver_license ?? "" } as unknown as CandidateProfile;
           setProfile(publicProfile);
           setContact({ user_id: "", contact_email: details.contact_email ?? "", contact_phone: details.contact_phone ?? "" });
           if (data.photo_path) await refreshPhoto(data.photo_path);
@@ -261,11 +261,11 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
       }
       if (!user) { setProfile(null); setLoading(false); return; }
       const { data, error } = await supabase.from("candidate_profiles").select(selectFields).eq("user_id", user.id).maybeSingle();
-      const { data: privateData, error: privateError } = await supabase.from("candidate_profile_private").select("birth_date,driver_license,nationality,municipality").eq("user_id", user.id).maybeSingle();
+      const { data: privateData, error: privateError } = await supabase.from("candidate_profile_private").select("birth_date,driver_license,nationality,municipality,locality").eq("user_id", user.id).maybeSingle();
       if (!active) return;
       if (error) setFeedback("Não foi possível carregar o seu perfil. Tente novamente.");
       if (privateError) setFeedback("Os dados privados do currículo ainda não estão disponíveis. A configuração da área de privacidade precisa de ser aplicada.");
-      const next = data ? { ...data, birth_date: privateData?.birth_date ?? null, driver_license: privateData?.driver_license ?? "", nationality: privateData?.nationality ?? "", municipality: privateData?.municipality ?? "" } as CandidateProfile : emptyProfile(user.id, user.email ?? "");
+      const next = data ? { ...data, birth_date: privateData?.birth_date ?? null, driver_license: privateData?.driver_license ?? "", nationality: privateData?.nationality ?? "", municipality: privateData?.municipality ?? "", locality: privateData?.locality ?? "" } as CandidateProfile : emptyProfile(user.id, user.email ?? "");
       if (!next.professional_summary?.trim()) next.professional_summary = DEFAULT_PROFESSIONAL_SUMMARY;
       const { data: ownContact } = await supabase.from("candidate_profile_contacts").select("user_id,contact_email,contact_phone").eq("user_id", user.id).maybeSingle();
       setContact((ownContact as CandidateContact | null) ?? { user_id: user.id, contact_email: user.email ?? "", contact_phone: "" });
@@ -318,7 +318,7 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
     const { data, error } = await supabase.from("candidate_profiles").upsert(payload, { onConflict: "user_id" }).select("*").single();
     if (!error && data) {
       const { error: privateError } = await supabase.from("candidate_profile_private").upsert({
-        user_id: user.id, birth_date: profile.birth_date || null, driver_license: profile.driver_license.trim(), nationality: profile.nationality.trim(), municipality: profile.municipality.trim(), updated_at: new Date().toISOString(),
+        user_id: user.id, birth_date: profile.birth_date || null, driver_license: profile.driver_license.trim(), nationality: profile.nationality.trim(), municipality: profile.municipality.trim(), locality: profile.locality.trim(), updated_at: new Date().toISOString(),
       }, { onConflict: "user_id" });
       if (privateError) { setSaving(false); setFeedback("O currículo foi guardado, mas não foi possível guardar os dados pessoais privados. Tente novamente."); return; }
       const { error: contactError } = await supabase.from("candidate_profile_contacts").upsert({ user_id: user.id, contact_email: contact.contact_email.trim(), contact_phone: contact.contact_phone.trim(), updated_at: new Date().toISOString() }, { onConflict: "user_id" });
@@ -386,7 +386,7 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
           <label style={labelStyle}>Profissão / função pretendida *<input required minLength={2} maxLength={120} style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.professional_title} onChange={(e) => setProfile({ ...profile, professional_title: e.target.value })} placeholder="Ex.: Técnico de contabilidade" /></label>
           <label style={labelStyle}>Email de contacto<input type="email" maxLength={254} style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={contact.contact_email} onChange={(e) => setContact({ ...contact, contact_email: e.target.value })} placeholder="nome@email.com" /></label>
           <label style={labelStyle}>Telemóvel<input type="tel" maxLength={40} style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={contact.contact_phone} onChange={(e) => setContact({ ...contact, contact_phone: e.target.value })} placeholder="+238 000 00 00" /></label>
-          <label style={labelStyle}>Ilha<select style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.island} onChange={(e) => setProfile({ ...profile, island: e.target.value })}><option value="">Selecionar ilha</option>{islands.map((x) => <option key={x} value={x}>{x}</option>)}</select></label>
+          <label style={labelStyle}>Ilha<select style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.island} onChange={(e) => setProfile({ ...profile, island: e.target.value, municipality: "" })}><option value="">Selecionar ilha</option>{islands.map((x) => <option key={x} value={x}>{x}</option>)}</select></label>
           <label style={labelStyle}>Concelho<select style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.municipality} onChange={(e) => setProfile({ ...profile, municipality: e.target.value })} disabled={!profile.island}><option value="">Selecionar concelho</option>{(municipalitiesByIsland[profile.island] ?? []).map((x) => <option key={x} value={x}>{x}</option>)}</select></label>
           <label style={labelStyle}>Localidade<input maxLength={80} style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.locality} onChange={(e) => setProfile({ ...profile, locality: e.target.value })} placeholder="Ex.: Achada Baixo, Chão Bom…" /></label>
           <label style={labelStyle}>Data de nascimento <span style={{ color: "#64748B", fontWeight: 500 }}>(privada; não aparece no currículo público)</span><input type="date" style={{ ...fieldStyle, display: "block", marginTop: ".38rem" }} value={profile.birth_date ?? ""} onChange={(e) => setProfile({ ...profile, birth_date: e.target.value || null })} /></label>
