@@ -23,6 +23,7 @@ type Candidate = {
 type Application = {
   id: string; vacancy_id: string; candidate_user_id: string; cover_note: string; status: string;
   created_at: string; job_vacancies?: { title?: string; company_id?: string } | null;
+  documents?: Array<{ id: string; display_name: string; category: string; file_path: string; signedUrl?: string }>;
 };
 
 const islands = ["Santiago", "São Vicente", "Sal", "Boa Vista", "Santo Antão", "Fogo", "Maio", "São Nicolau", "Brava"];
@@ -93,12 +94,43 @@ export default function EmployerRecruiterPortal({ user, onAuthClick }: Props) {
     if (nextCompany.id) {
       const [vacancyResult, applicationResult] = await Promise.all([
         supabase.from("job_vacancies").select("*").eq("company_id", nextCompany.id).order("created_at", { ascending: false }),
+        // Keep the core application query independent from the optional document-vault
+        // tables so existing employer workspaces continue loading before its migration.
         supabase.from("job_applications").select("id,vacancy_id,candidate_user_id,cover_note,status,created_at,job_vacancies(title,company_id)").order("created_at", { ascending: false }),
       ]);
       if (vacancyResult.error) setFeedback("Não foi possível carregar as ofertas: " + vacancyResult.error.message);
       else setVacancies((vacancyResult.data ?? []) as Vacancy[]);
       if (applicationResult.error) setFeedback((current) => current || "Não foi possível carregar as candidaturas: " + applicationResult.error.message);
-      else setApplications((applicationResult.data ?? []).filter((a: any) => a.job_vacancies?.company_id === nextCompany.id) as Application[]);
+      else {
+        const companyApplications = (applicationResult.data ?? []).filter((a: any) => a.job_vacancies?.company_id === nextCompany.id);
+        const linksByApplication = new Map<string, any[]>();
+        if (companyApplications.length > 0) {
+          const { data: documentLinks, error: documentLinksError } = await supabase
+            .from("job_application_documents")
+            .select("application_id,candidate_documents(id,display_name,category,file_path)")
+            .in("application_id", companyApplications.map((application: any) => application.id));
+          if (documentLinksError) {
+            // The migration is intentionally not active yet. Do not let this optional
+            // relationship prevent employers from seeing their existing applications.
+            setFeedback((current) => current || "As candidaturas foram carregadas. Os anexos de documentos ficarão disponíveis quando a estrutura de documentos for ativada na base de dados.");
+          } else {
+            (documentLinks ?? []).forEach((link: any) => {
+              const current = linksByApplication.get(link.application_id) ?? [];
+              if (link.candidate_documents) current.push(link.candidate_documents);
+              linksByApplication.set(link.application_id, current);
+            });
+          }
+        }
+        const withDocumentLinks = await Promise.all(companyApplications.map(async (application: any) => {
+          const documents = linksByApplication.get(application.id) ?? [];
+          const signedDocuments = await Promise.all(documents.map(async (document: any) => {
+            const { data: signed } = await supabase.storage.from("candidate-documents").createSignedUrl(document.file_path, 900);
+            return { ...document, signedUrl: signed?.signedUrl };
+          }));
+          return { ...application, documents: signedDocuments } as Application;
+        }));
+        setApplications(withDocumentLinks);
+      }
     } else { setVacancies([]); setApplications([]); }
     setLoading(false);
   }
@@ -316,7 +348,7 @@ export default function EmployerRecruiterPortal({ user, onAuthClick }: Props) {
             <h2 style={{ margin: "0 0 .3rem", fontSize: "1.2rem" }}>Candidaturas recebidas</h2>
             <p style={muted}>Acompanhe cada candidatura e actualize o seu estado. O candidato só vê as candidaturas associadas à sua própria conta.</p>
             {applications.length === 0 ? <p style={muted}>Ainda não recebeu candidaturas para as suas ofertas.</p> : <div style={{ display: "grid", gap: ".7rem" }}>{applications.map(a => <article key={a.id} style={{ border: "1px solid #D8E1EB", borderRadius: 12, padding: ".9rem", display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", gap: ".8rem", alignItems: "center" }}>
-              <div><strong>{a.job_vacancies?.title ?? "Oferta de emprego"}</strong><p style={{ ...muted, margin: ".3rem 0" }}>Recebida em {new Date(a.created_at).toLocaleDateString("pt-PT")} · {statusLabel(a.status)}</p>{a.cover_note && <p style={{ ...muted, margin: 0 }}>{a.cover_note}</p>}</div>
+              <div><strong>{a.job_vacancies?.title ?? "Oferta de emprego"}</strong><p style={{ ...muted, margin: ".3rem 0" }}>Recebida em {new Date(a.created_at).toLocaleDateString("pt-PT")} · {statusLabel(a.status)}</p>{a.cover_note && <p style={{ ...muted, margin: 0 }}>{a.cover_note}</p>}{a.documents && a.documents.length > 0 && <div style={{ marginTop: ".55rem", padding: ".65rem .75rem", borderRadius: 9, background: "#F1F5F9", border: "1px solid #CBD5E1" }}><strong style={{ display: "block", color: "#0F172A", fontSize: ".8rem", marginBottom: ".4rem" }}>Documentos anexados pelo candidato</strong><div style={{ display: "flex", flexWrap: "wrap", gap: ".5rem" }}>{a.documents.map((document) => document.signedUrl ? <a key={document.id} href={document.signedUrl} target="_blank" rel="noreferrer" style={{ color: "#0F766E", fontSize: ".8rem", fontWeight: 800, textDecoration: "underline", overflowWrap: "anywhere" }}>{document.display_name}</a> : <span key={document.id} style={{ color: "#64748B", fontSize: ".78rem" }}>{document.display_name} (indisponível)</span>)}</div><small style={{ display: "block", color: "#64748B", marginTop: ".4rem" }}>Acesso temporário e limitado aos documentos escolhidos para esta candidatura.</small></div>}</div>
               <label><span style={label}>Estado</span><select style={{ ...input, minWidth: 170 }} value={a.status} onChange={e => void updateApplicationStatus(a,e.target.value)}>{[["submitted","Recebida"],["under_review","Em análise"],["shortlisted","Pré-seleccionada"],["rejected","Não seleccionada"],["hired","Contratado(a)"]].map(([v,t]) => <option key={v} value={v}>{t}</option>)}</select></label>
             </article>)}</div>}
           </div>}
