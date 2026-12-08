@@ -19,6 +19,10 @@ create index if not exists candidate_documents_user_created_idx
 
 alter table public.candidate_documents enable row level security;
 
+-- Defense in depth: the exposed Data API is for signed-in users only.
+revoke all on table public.candidate_documents from anon;
+grant select, insert, update, delete on table public.candidate_documents to authenticated;
+
 drop policy if exists "Candidates view their own documents" on public.candidate_documents;
 create policy "Candidates view their own documents"
   on public.candidate_documents for select to authenticated
@@ -136,6 +140,10 @@ create index if not exists job_application_documents_candidate_idx
   on public.job_application_documents (candidate_user_id, application_id);
 
 alter table public.job_application_documents enable row level security;
+
+-- Application-document links are available only to authenticated candidates and employers.
+revoke all on table public.job_application_documents from anon;
+grant select, insert, delete on table public.job_application_documents to authenticated;
 
 drop policy if exists "Candidates and employers view attached application documents" on public.job_application_documents;
 create policy "Candidates and employers view attached application documents"
