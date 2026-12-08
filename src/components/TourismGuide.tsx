@@ -60,7 +60,7 @@ function PhoneActions({numbers}:{numbers:string}) {
   const [copied,setCopied] = useState<string>("");
   const entries = numbers.split("/").map(value=>value.trim()).filter(Boolean);
   const normalize = (value:string) => {
-    const digits = value.replace(/\\D/g,"");
+    const digits = value.replace(/\D/g,"");
     return digits.startsWith("238") ? `+${digits}` : digits.length===7 ? `+238${digits}` : `+${digits}`;
   };
   const actionButton:React.CSSProperties={display:"inline-flex",alignItems:"center",justifyContent:"center",gap:".35rem",minHeight:36,padding:".42rem .65rem",borderRadius:9,border:"1px solid rgba(148,163,184,.38)",fontSize:".78rem",fontWeight:800,textDecoration:"none",cursor:"pointer",whiteSpace:"nowrap"};
