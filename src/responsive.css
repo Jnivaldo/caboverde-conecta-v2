@@ -1180,3 +1180,29 @@ header .mobile-nav-shell nav.mobile-nav-marquee button.main-nav-button:focus-vis
     display: none !important;
   }
 }
+
+
+/* Restore unmistakable selected state for the active top-level navigation tab. */
+header .mobile-nav-shell nav.mobile-nav-marquee button.main-nav-button[aria-current="page"] {
+  background: linear-gradient(135deg, #34D399 0%, #10B981 100%) !important;
+  background-color: #10B981 !important;
+  border: 2px solid #A7F3D0 !important;
+  color: #052E27 !important;
+  font-weight: 900 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.38), 0 0 0 2px rgba(52,211,153,.22), 0 5px 16px rgba(16,185,129,.28) !important;
+  transform: translateY(-1px);
+}
+header .mobile-nav-shell nav.mobile-nav-marquee button.main-nav-button[aria-current="page"]:hover {
+  background: linear-gradient(135deg, #6EE7B7 0%, #34D399 100%) !important;
+  border-color: #D1FAE5 !important;
+  color: #022C22 !important;
+}
+header .mobile-nav-shell nav.mobile-nav-marquee button.main-nav-button:not([aria-current="page"]) {
+  background: linear-gradient(180deg, #26364F 0%, #18263D 100%) !important;
+  border: 1px solid rgba(190,205,226,.58) !important;
+  color: #F8FAFC !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 2px 3px rgba(0,0,0,.22), 0 5px 13px rgba(0,0,0,.28) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  header .mobile-nav-shell nav.mobile-nav-marquee button.main-nav-button { transition: none !important; transform: none !important; }
+}
