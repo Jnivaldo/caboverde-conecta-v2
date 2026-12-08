@@ -45,9 +45,12 @@ function slugify(value: string) {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 function availabilityLabel(value: CandidateProfile["availability"]) {
-  if (value === "employed") return "Atualmente empregado(a)";
-  if (value === "not_looking") return "Não procura emprego neste momento";
-  return "Disponível para oportunidades";
+  return ({
+    available: "Disponível imediatamente", available_soon: "Disponível para começar em breve",
+    full_time: "Disponível a tempo inteiro", part_time: "Disponível a tempo parcial",
+    temporary: "Disponível para trabalho temporário", remote: "Disponível para trabalho remoto",
+    employed_open: "Empregado(a), mas aberto(a) a propostas", not_looking: "Não procura emprego neste momento",
+  } as Record<CandidateProfile["availability"], string>)[value] ?? "Disponibilidade não indicada";
 }
 function CandidatePublicCV({ profile, photoUrl, contact, isOwner = false }: { profile: CandidateProfile; photoUrl: string | null; contact: CandidateContact; isOwner?: boolean }) {
   const showContacts = isOwner || profile.show_contact_details;
