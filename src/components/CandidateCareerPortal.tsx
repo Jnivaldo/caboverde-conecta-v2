@@ -142,6 +142,7 @@ function CareerOpportunityBoard({ user, onAuthClick }: Props) {
   const [feedback, setFeedback] = useState("");
   const [applying, setApplying] = useState<string | null>(null);
   const [candidateDocuments, setCandidateDocuments] = useState<CandidateDocument[]>([]);
+  const [candidateDocumentVaultAvailable, setCandidateDocumentVaultAvailable] = useState(false);
   const [selectedDocumentsByVacancy, setSelectedDocumentsByVacancy] = useState<Record<string, string[]>>({});
 
   useEffect(() => {
@@ -173,7 +174,10 @@ function CareerOpportunityBoard({ user, onAuthClick }: Props) {
       const { data, error } = await supabase.from("candidate_documents")
         .select("id,display_name,category,file_path,mime_type,size_bytes,created_at")
         .eq("user_id", user.id).order("created_at", { ascending: false });
-      if (active) setCandidateDocuments(error ? [] : (data ?? []) as CandidateDocument[]);
+      if (active) {
+        setCandidateDocumentVaultAvailable(!error);
+        setCandidateDocuments(error ? [] : (data ?? []) as CandidateDocument[]);
+      }
     }
     void loadCandidateDocuments();
     return () => { active = false; };
@@ -183,8 +187,12 @@ function CareerOpportunityBoard({ user, onAuthClick }: Props) {
     if (!user) { setFeedback("Entre na sua conta para se candidatar a esta vaga."); onAuthClick(); return; }
     if (applying) return;
     setApplying(vacancyId); setFeedback("");
-    const documentIds = selectedDocumentsByVacancy[vacancyId] ?? [];
-    const { error } = await supabase.rpc("submit_job_application", { p_vacancy_id: vacancyId, p_document_ids: documentIds });
+    const documentIds = candidateDocumentVaultAvailable ? (selectedDocumentsByVacancy[vacancyId] ?? []) : [];
+    // Until the document-vault migration is activated, preserve the existing application flow.
+    const result = candidateDocumentVaultAvailable
+      ? await supabase.rpc("submit_job_application", { p_vacancy_id: vacancyId, p_document_ids: documentIds })
+      : await supabase.from("job_applications").insert({ vacancy_id: vacancyId, candidate_user_id: user.id, cover_note: "", status: "submitted" });
+    const { error } = result;
     setApplying(null);
     if (error?.code === "23505") setFeedback("Já apresentou uma candidatura para esta vaga.");
     else if (error) setFeedback("Não foi possível enviar a candidatura. Tente novamente.");
@@ -217,7 +225,7 @@ function CareerOpportunityBoard({ user, onAuthClick }: Props) {
             <p style={meta}>{[item.municipality, item.island].filter(Boolean).join(" · ")}{item.category ? " · " + item.category : ""}</p>
             <p style={{ margin: 0, color: "#334155", fontSize: ".86rem", lineHeight: 1.55, whiteSpace: "pre-wrap" }}>{item.description}</p>
             {(item.salary_min != null || item.salary_max != null) && <p style={meta}>Remuneração: {item.salary_min != null ? item.salary_min.toLocaleString("pt-PT") : "—"}{item.salary_max != null ? " – " + item.salary_max.toLocaleString("pt-PT") : ""} CVE</p>}
-            {user && <details style={{ border: "1px solid #CBD5E1", borderRadius: 9, padding: ".65rem .75rem", background: "#F8FAFC" }}>
+            {user && candidateDocumentVaultAvailable && <details style={{ border: "1px solid #CBD5E1", borderRadius: 9, padding: ".65rem .75rem", background: "#F8FAFC" }}>
               <summary style={{ cursor: "pointer", color: "#0F172A", fontSize: ".82rem", fontWeight: 800 }}>Anexar documentos complementares (opcional)</summary>
               {candidateDocuments.length === 0 ? <p style={{ margin: ".55rem 0 0", color: "#64748B", fontSize: ".78rem" }}>Ainda não tem documentos guardados. Pode adicioná-los no seu perfil de candidato.</p> : <div style={{ display: "grid", gap: ".45rem", marginTop: ".65rem" }}>
                 {candidateDocuments.map((doc) => {
@@ -264,6 +272,7 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
   const [languagesInput, setLanguagesInput] = useState("");
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
   const [documents, setDocuments] = useState<CandidateDocument[]>([]);
+  const [documentVaultAvailable, setDocumentVaultAvailable] = useState(false);
   const [documentCategory, setDocumentCategory] = useState("certificate");
   const [uploadingDocument, setUploadingDocument] = useState(false);
   const [deletingDocumentId, setDeletingDocumentId] = useState<string | null>(null);
@@ -328,7 +337,8 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
         .select("id,display_name,category,file_path,mime_type,size_bytes,created_at")
         .eq("user_id", user.id).order("created_at", { ascending: false });
       if (!active) return;
-      if (error) { setDocuments([]); return; }
+      if (error) { setDocuments([]); setDocumentVaultAvailable(false); return; }
+      setDocumentVaultAvailable(true);
       const withLinks = await Promise.all((data ?? []).map(async (doc: CandidateDocument) => {
         const { data: signed } = await supabase.storage.from("candidate-documents").createSignedUrl(doc.file_path, 3600);
         return { ...doc, signedUrl: signed?.signedUrl };
@@ -553,25 +563,28 @@ export default function CandidateCareerPortal({ user, onAuthClick }: Props) {
           <span><strong style={{ color: "#0F172A" }}>Autorizo a publicação do meu currículo.</strong> Ao ativar, qualquer pessoa com o link poderá consultar o meu perfil e a fotografia. Pode retirar esta autorização quando quiser.</span>
         </label>
         <div style={{ marginTop: ".5rem", padding: "1rem", borderRadius: 12, border: "1px solid #CBD5E1", background: "#FFFFFF" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: ".7rem", flexWrap: "wrap" }}>
-            <div><h2 style={{ margin: 0, color: "#0F172A", fontSize: "1rem", fontWeight: 900 }}>7. Os meus documentos</h2>
-              <p style={{ margin: ".3rem 0 0", color: "#64748B", fontSize: ".8rem", lineHeight: 1.5 }}>Guarde diplomas, certificados, declarações de experiência e outros documentos de apoio ao currículo. Ficam privados e só você os pode consultar nesta fase.</p></div>
-            <span style={{ padding: ".35rem .6rem", borderRadius: 999, background: documents.length >= 20 ? "#FEF3C7" : "#E0F2FE", color: documents.length >= 20 ? "#92400E" : "#075985", fontSize: ".75rem", fontWeight: 850 }}>{documents.length} / 20 documentos</span>
-          </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: ".65rem", marginTop: ".9rem", alignItems: "end" }}>
-            <label style={labelStyle}>Tipo de documento<select value={documentCategory} onChange={(e) => setDocumentCategory(e.target.value)} style={{ ...fieldStyle, display: "block", marginTop: ".35rem" }}>
-              <option value="diploma">Diploma / habilitação</option><option value="certificate">Certificado de formação</option><option value="experience">Declaração de experiência</option><option value="identity">Documento de identificação</option><option value="professional">Documento profissional / carteira</option><option value="language">Certificado de idiomas</option><option value="other">Outro documento</option>
-            </select></label>
-            <label style={labelStyle}>Adicionar documento<input type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" disabled={uploadingDocument || documents.length >= 20} onChange={(e) => { void uploadDocument(e.target.files?.[0]); e.currentTarget.value = ""; }} style={{ display: "block", width: "100%", marginTop: ".35rem", color: "#334155", fontSize: ".78rem" }} /></label>
-          </div>
-          <p style={{ margin: ".5rem 0 0", color: "#64748B", fontSize: ".72rem" }}>Até 20 documentos · máximo 5 MB cada · PDF, JPG ou PNG. Evite carregar documentos que não sejam necessários para a candidatura.</p>
-          {uploadingDocument && <p role="status" style={{ color: "#0F766E", fontSize: ".82rem", fontWeight: 750 }}>A guardar documento…</p>}
-          {documents.length === 0 ? <p style={{ margin: ".9rem 0 0", color: "#64748B", fontSize: ".82rem" }}>Ainda não guardou documentos.</p> : <div style={{ display: "grid", gap: ".55rem", marginTop: ".9rem" }}>
-            {documents.map((doc) => <div key={doc.id} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".7rem", flexWrap: "wrap", padding: ".7rem .8rem", border: "1px solid #E2E8F0", borderRadius: 9, background: "#F8FAFC" }}>
-              <div style={{ minWidth: 0, flex: "1 1 200px" }}><strong style={{ display: "block", color: "#0F172A", fontSize: ".84rem", overflowWrap: "anywhere" }}>{doc.display_name}</strong><span style={{ color: "#64748B", fontSize: ".72rem" }}>{({diploma:"Diploma / habilitação",certificate:"Certificado de formação",experience:"Declaração de experiência",identity:"Documento de identificação",professional:"Documento profissional",language:"Certificado de idiomas",other:"Outro documento"} as Record<string,string>)[doc.category] ?? "Documento"} · {(doc.size_bytes / 1024).toFixed(0)} KB</span></div>
-              <div style={{ display: "flex", gap: ".45rem" }}>{doc.signedUrl && <a href={doc.signedUrl} target="_blank" rel="noreferrer" style={{ ...secondaryButton, display: "inline-flex", alignItems: "center", textDecoration: "none", minHeight: 34, padding: ".4rem .65rem", fontSize: ".76rem" }}>Abrir</a>}
-                <button type="button" disabled={deletingDocumentId === doc.id} onClick={() => void deleteDocument(doc)} style={{ ...secondaryButton, minHeight: 34, padding: ".4rem .65rem", color: "#B91C1C", fontSize: ".76rem" }}>{deletingDocumentId === doc.id ? "A eliminar…" : "Eliminar"}</button></div>
-            </div>)}
+          <h2 style={{ margin: 0, color: "#0F172A", fontSize: "1rem", fontWeight: 900 }}>7. Os meus documentos</h2>
+          {documentVaultAvailable ? <>
+            <p style={{ margin: ".3rem 0 0", color: "#64748B", fontSize: ".8rem", lineHeight: 1.5 }}>Guarde diplomas, certificados, declarações de experiência e outros documentos de apoio ao currículo. Ficam privados e só você os pode consultar nesta fase.</p>
+            <div style={{ display: "flex", justifyContent: "flex-end", marginTop: ".6rem" }}><span style={{ padding: ".35rem .6rem", borderRadius: 999, background: documents.length >= 20 ? "#FEF3C7" : "#E0F2FE", color: documents.length >= 20 ? "#92400E" : "#075985", fontSize: ".75rem", fontWeight: 850 }}>{documents.length} / 20 documentos</span></div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: ".65rem", marginTop: ".9rem", alignItems: "end" }}>
+              <label style={labelStyle}>Tipo de documento<select value={documentCategory} onChange={(e) => setDocumentCategory(e.target.value)} style={{ ...fieldStyle, display: "block", marginTop: ".35rem" }}>
+                <option value="diploma">Diploma / habilitação</option><option value="certificate">Certificado de formação</option><option value="experience">Declaração de experiência</option><option value="identity">Documento de identificação</option><option value="professional">Documento profissional / carteira</option><option value="language">Certificado de idiomas</option><option value="other">Outro documento</option>
+              </select></label>
+              <label style={labelStyle}>Adicionar documento<input type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" disabled={uploadingDocument || documents.length >= 20} onChange={(e) => { void uploadDocument(e.target.files?.[0]); e.currentTarget.value = ""; }} style={{ display: "block", width: "100%", marginTop: ".35rem", color: "#334155", fontSize: ".78rem" }} /></label>
+            </div>
+            <p style={{ margin: ".5rem 0 0", color: "#64748B", fontSize: ".72rem" }}>Até 20 documentos · máximo 5 MB cada · PDF, JPG ou PNG. Evite carregar documentos que não sejam necessários para a candidatura.</p>
+            {uploadingDocument && <p role="status" style={{ color: "#0F766E", fontSize: ".82rem", fontWeight: 750 }}>A guardar documento…</p>}
+            {documents.length === 0 ? <p style={{ margin: ".9rem 0 0", color: "#64748B", fontSize: ".82rem" }}>Ainda não guardou documentos.</p> : <div style={{ display: "grid", gap: ".55rem", marginTop: ".9rem" }}>
+              {documents.map((doc) => <div key={doc.id} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".7rem", flexWrap: "wrap", padding: ".7rem .8rem", border: "1px solid #E2E8F0", borderRadius: 9, background: "#F8FAFC" }}>
+                <div style={{ minWidth: 0, flex: "1 1 200px" }}><strong style={{ display: "block", color: "#0F172A", fontSize: ".84rem", overflowWrap: "anywhere" }}>{doc.display_name}</strong><span style={{ color: "#64748B", fontSize: ".72rem" }}>{({diploma:"Diploma / habilitação",certificate:"Certificado de formação",experience:"Declaração de experiência",identity:"Documento de identificação",professional:"Documento profissional",language:"Certificado de idiomas",other:"Outro documento"} as Record<string,string>)[doc.category] ?? "Documento"} · {(doc.size_bytes / 1024).toFixed(0)} KB</span></div>
+                <div style={{ display: "flex", gap: ".45rem" }}>{doc.signedUrl && <a href={doc.signedUrl} target="_blank" rel="noreferrer" style={{ ...secondaryButton, display: "inline-flex", alignItems: "center", textDecoration: "none", minHeight: 34, padding: ".4rem .65rem", fontSize: ".76rem" }}>Abrir</a>}
+                  <button type="button" disabled={deletingDocumentId === doc.id} onClick={() => void deleteDocument(doc)} style={{ ...secondaryButton, minHeight: 34, padding: ".4rem .65rem", color: "#B91C1C", fontSize: ".76rem" }}>{deletingDocumentId === doc.id ? "A eliminar…" : "Eliminar"}</button></div>
+              </div>)}
+            </div>}
+          </> : <div role="status" style={{ marginTop: ".65rem", padding: ".85rem", borderRadius: 9, background: "#EFF6FF", border: "1px solid #BFDBFE", color: "#1E3A8A", fontSize: ".82rem", lineHeight: 1.55 }}>
+            <strong style={{ display: "block", marginBottom: ".25rem" }}>Arquivo privado em preparação</strong>
+            A área de documentos ainda não foi ativada. Estamos a concluir a revisão de segurança e a confirmação dos limites de armazenamento. Por enquanto, pode continuar a preencher e guardar o seu currículo normalmente. Não tente carregar documentos nesta fase.
           </div>}
         </div>
         {feedback && <div role="status" style={{ padding: ".8rem .9rem", borderRadius: 9, background: feedback.includes("sucesso") || feedback.includes("guardado") || feedback.includes("eliminado") || feedback.includes("copiado") ? "#DCFCE7" : "#FEE2E2", border: "1px solid #CBD5E1", color: "#1E293B" }}>{feedback}</div>}
