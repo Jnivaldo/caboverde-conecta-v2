@@ -5,6 +5,10 @@ alter table public.candidate_profile_private
 alter table public.candidate_profiles
   drop constraint if exists candidate_profiles_availability_check;
 
+update public.candidate_profiles
+set availability = case when availability = 'employed' then 'employed_open' else 'available' end
+where availability not in ('available','available_soon','full_time','part_time','temporary','remote','employed_open','not_looking');
+
 alter table public.candidate_profiles
   add constraint candidate_profiles_availability_check
   check (availability in ('available','available_soon','full_time','part_time','temporary','remote','employed_open','not_looking'));
