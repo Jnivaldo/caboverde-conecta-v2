@@ -36,7 +36,10 @@ drop policy if exists "Candidates update their own documents" on public.candidat
 create policy "Candidates update their own documents"
   on public.candidate_documents for update to authenticated
   using ((select auth.uid()) = user_id)
-  with check ((select auth.uid()) = user_id);
+  with check (
+    (select auth.uid()) = user_id
+    and file_path like ((select auth.uid())::text || '/%')
+  );
 
 drop policy if exists "Candidates delete their own documents" on public.candidate_documents;
 create policy "Candidates delete their own documents"
@@ -68,6 +71,8 @@ end;
 $$;
 
 drop trigger if exists candidate_documents_limit_before_insert on public.candidate_documents;
+revoke all on function public.enforce_candidate_document_limit() from public, anon, authenticated;
+
 create trigger candidate_documents_limit_before_insert
   before insert on public.candidate_documents
   for each row execute function public.enforce_candidate_document_limit();
