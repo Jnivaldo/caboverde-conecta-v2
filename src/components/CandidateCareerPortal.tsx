@@ -141,6 +141,8 @@ function CareerOpportunityBoard({ user, onAuthClick }: Props) {
   const [loading, setLoading] = useState(true);
   const [feedback, setFeedback] = useState("");
   const [applying, setApplying] = useState<string | null>(null);
+  const [candidateDocuments, setCandidateDocuments] = useState<CandidateDocument[]>([]);
+  const [selectedDocumentsByVacancy, setSelectedDocumentsByVacancy] = useState<Record<string, string[]>>({});
 
   useEffect(() => {
     let active = true;
@@ -164,15 +166,29 @@ function CareerOpportunityBoard({ user, onAuthClick }: Props) {
     return () => { active = false; };
   }, []);
 
+  useEffect(() => {
+    let active = true;
+    async function loadCandidateDocuments() {
+      if (!user) { setCandidateDocuments([]); return; }
+      const { data, error } = await supabase.from("candidate_documents")
+        .select("id,display_name,category,file_path,mime_type,size_bytes,created_at")
+        .eq("user_id", user.id).order("created_at", { ascending: false });
+      if (active) setCandidateDocuments(error ? [] : (data ?? []) as CandidateDocument[]);
+    }
+    void loadCandidateDocuments();
+    return () => { active = false; };
+  }, [user?.id]);
+
   async function apply(vacancyId: string) {
     if (!user) { setFeedback("Entre na sua conta para se candidatar a esta vaga."); onAuthClick(); return; }
     if (applying) return;
     setApplying(vacancyId); setFeedback("");
-    const { error } = await supabase.from("job_applications").insert({ vacancy_id: vacancyId, candidate_user_id: user.id, cover_note: "", status: "submitted" });
+    const documentIds = selectedDocumentsByVacancy[vacancyId] ?? [];
+    const { error } = await supabase.rpc("submit_job_application", { p_vacancy_id: vacancyId, p_document_ids: documentIds });
     setApplying(null);
     if (error?.code === "23505") setFeedback("Já apresentou uma candidatura para esta vaga.");
     else if (error) setFeedback("Não foi possível enviar a candidatura. Tente novamente.");
-    else setFeedback("Candidatura enviada com sucesso. A empresa poderá consultar a sua candidatura na área de recrutamento.");
+    else { setSelectedDocumentsByVacancy((current) => ({ ...current, [vacancyId]: [] })); setFeedback(documentIds.length ? "Candidatura enviada com " + documentIds.length + " documento(s) anexado(s). A empresa só poderá consultar os ficheiros que selecionou." : "Candidatura enviada com sucesso. A empresa poderá consultar a sua candidatura na área de recrutamento."); }
   }
 
   const card: React.CSSProperties = { border: "1px solid #CBD5E1", borderRadius: 13, background: "#FFFFFF", padding: "1rem", display: "grid", gap: ".55rem" };
@@ -201,6 +217,23 @@ function CareerOpportunityBoard({ user, onAuthClick }: Props) {
             <p style={meta}>{[item.municipality, item.island].filter(Boolean).join(" · ")}{item.category ? " · " + item.category : ""}</p>
             <p style={{ margin: 0, color: "#334155", fontSize: ".86rem", lineHeight: 1.55, whiteSpace: "pre-wrap" }}>{item.description}</p>
             {(item.salary_min != null || item.salary_max != null) && <p style={meta}>Remuneração: {item.salary_min != null ? item.salary_min.toLocaleString("pt-PT") : "—"}{item.salary_max != null ? " – " + item.salary_max.toLocaleString("pt-PT") : ""} CVE</p>}
+            {user && <details style={{ border: "1px solid #CBD5E1", borderRadius: 9, padding: ".65rem .75rem", background: "#F8FAFC" }}>
+              <summary style={{ cursor: "pointer", color: "#0F172A", fontSize: ".82rem", fontWeight: 800 }}>Anexar documentos complementares (opcional)</summary>
+              {candidateDocuments.length === 0 ? <p style={{ margin: ".55rem 0 0", color: "#64748B", fontSize: ".78rem" }}>Ainda não tem documentos guardados. Pode adicioná-los no seu perfil de candidato.</p> : <div style={{ display: "grid", gap: ".45rem", marginTop: ".65rem" }}>
+                {candidateDocuments.map((doc) => {
+                  const selected = selectedDocumentsByVacancy[item.id] ?? [];
+                  const category = ({diploma:"Diploma",certificate:"Certificado",experience:"Experiência",identity:"Identificação",professional:"Documento profissional",language:"Idiomas",other:"Outro"} as Record<string,string>)[doc.category] ?? "Documento";
+                  return <label key={doc.id} style={{ display: "flex", alignItems: "center", gap: ".5rem", color: "#334155", fontSize: ".78rem" }}>
+                    <input type="checkbox" checked={selected.includes(doc.id)} onChange={(e) => setSelectedDocumentsByVacancy((current) => {
+                      const previous = current[item.id] ?? [];
+                      return { ...current, [item.id]: e.target.checked ? [...previous, doc.id] : previous.filter((id) => id !== doc.id) };
+                    })} />
+                    <span>{doc.display_name} <small style={{ color: "#64748B" }}>({category})</small></span>
+                  </label>;
+                })}
+                <small style={{ color: "#64748B" }}>{(selectedDocumentsByVacancy[item.id] ?? []).length} documento(s) selecionado(s)</small>
+              </div>}
+            </details>}
             <button type="button" style={button} disabled={applying === item.id} onClick={() => void apply(item.id)}>{applying === item.id ? "A enviar candidatura…" : "Candidatar-se"}</button>
           </article>)}
         </div>}
