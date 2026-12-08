@@ -94,17 +94,35 @@ export default function EmployerRecruiterPortal({ user, onAuthClick }: Props) {
     if (nextCompany.id) {
       const [vacancyResult, applicationResult] = await Promise.all([
         supabase.from("job_vacancies").select("*").eq("company_id", nextCompany.id).order("created_at", { ascending: false }),
-        supabase.from("job_applications").select("id,vacancy_id,candidate_user_id,cover_note,status,created_at,job_vacancies(title,company_id),job_application_documents(id,candidate_documents(id,display_name,category,file_path))").order("created_at", { ascending: false }),
+        // Keep the core application query independent from the optional document-vault
+        // tables so existing employer workspaces continue loading before its migration.
+        supabase.from("job_applications").select("id,vacancy_id,candidate_user_id,cover_note,status,created_at,job_vacancies(title,company_id)").order("created_at", { ascending: false }),
       ]);
       if (vacancyResult.error) setFeedback("Não foi possível carregar as ofertas: " + vacancyResult.error.message);
       else setVacancies((vacancyResult.data ?? []) as Vacancy[]);
       if (applicationResult.error) setFeedback((current) => current || "Não foi possível carregar as candidaturas: " + applicationResult.error.message);
       else {
         const companyApplications = (applicationResult.data ?? []).filter((a: any) => a.job_vacancies?.company_id === nextCompany.id);
+        const linksByApplication = new Map<string, any[]>();
+        if (companyApplications.length > 0) {
+          const { data: documentLinks, error: documentLinksError } = await supabase
+            .from("job_application_documents")
+            .select("application_id,candidate_documents(id,display_name,category,file_path)")
+            .in("application_id", companyApplications.map((application: any) => application.id));
+          if (documentLinksError) {
+            // The migration is intentionally not active yet. Do not let this optional
+            // relationship prevent employers from seeing their existing applications.
+            setFeedback((current) => current || "As candidaturas foram carregadas. Os anexos de documentos ficarão disponíveis quando a estrutura de documentos for ativada na base de dados.");
+          } else {
+            (documentLinks ?? []).forEach((link: any) => {
+              const current = linksByApplication.get(link.application_id) ?? [];
+              if (link.candidate_documents) current.push(link.candidate_documents);
+              linksByApplication.set(link.application_id, current);
+            });
+          }
+        }
         const withDocumentLinks = await Promise.all(companyApplications.map(async (application: any) => {
-          const documents = (application.job_application_documents ?? [])
-            .map((link: any) => link.candidate_documents)
-            .filter((document: any) => Boolean(document));
+          const documents = linksByApplication.get(application.id) ?? [];
           const signedDocuments = await Promise.all(documents.map(async (document: any) => {
             const { data: signed } = await supabase.storage.from("candidate-documents").createSignedUrl(document.file_path, 900);
             return { ...document, signedUrl: signed?.signedUrl };
