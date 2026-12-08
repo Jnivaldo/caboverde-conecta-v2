@@ -233,7 +233,31 @@ function CareerOpportunityBoard({ user, onAuthClick }: Props) {
       && (!municipality || (item.municipality ?? "").toLocaleLowerCase("pt-PT").includes(municipality))
       && (!vacancyEmploymentType || item.employment_type === vacancyEmploymentType);
   });
-  const vacancyCategories = [...new Set(vacancies.map((item) => item.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-PT"));
+  const professionalCategoryCatalog = [
+    "Administração e Gestão",
+    "Agricultura e Pesca",
+    "Alimentação e Restauração",
+    "Atendimento ao Cliente",
+    "Comércio e Vendas",
+    "Construção Civil",
+    "Educação e Formação",
+    "Eletricidade e Manutenção",
+    "Hotelaria e Turismo",
+    "Limpeza e Higienização",
+    "Logística e Armazém",
+    "Motoristas e Transportes",
+    "Saúde e Cuidados",
+    "Segurança",
+    "Serviços Administrativos",
+    "Serviços Domésticos",
+    "Tecnologia e Informática",
+    "Técnicos e Oficinas",
+    "Outras Profissões",
+  ];
+  const vacancyCategories = [...new Set([
+    ...professionalCategoryCatalog,
+    ...vacancies.map((item) => item.category).filter(Boolean),
+  ])].sort((a, b) => a.localeCompare(b, "pt-PT"));
   const municipalitiesByIsland: Record<string, string[]> = {
     "Santiago": ["Praia", "Ribeira Grande de Santiago", "São Domingos", "São Lourenço dos Órgãos", "São Miguel", "São Salvador do Mundo", "Santa Catarina", "Santa Cruz", "Tarrafal"],
     "Santo Antão": ["Paul", "Porto Novo", "Ribeira Grande"],
