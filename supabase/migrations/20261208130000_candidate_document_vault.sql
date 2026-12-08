@@ -212,7 +212,7 @@ returns uuid
 language plpgsql
 security invoker
 set search_path = ''
-as $
+as $function$
 declare
   v_candidate_id uuid := auth.uid();
   v_application_id uuid;
@@ -257,7 +257,7 @@ begin
 
   return v_application_id;
 end;
-$$;
+$function$;
 
 revoke all on function public.submit_job_application(uuid, uuid[]) from public, anon, authenticated;
 grant execute on function public.submit_job_application(uuid, uuid[]) to authenticated;
