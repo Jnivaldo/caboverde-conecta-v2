@@ -44,7 +44,7 @@ const availabilityOptions = [
   ["not_looking", "Não procura emprego neste momento"],
 ] as const;
 const availabilityLabel = (value: string) => availabilityOptions.find(([key]) => key === value)?.[1] ?? "Disponibilidade não indicada";
-const normalizeSearch = (value: string) => (value ?? "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLocaleLowerCase("pt-PT").trim();
+const normalizeSearch = (value: string) => (value ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-PT").trim();
 const input: React.CSSProperties = { width: "100%", minWidth: 0, boxSizing: "border-box", padding: ".78rem .9rem", border: "1px solid #CBD5E1", borderRadius: 10, background: "#FFFFFF", color: "#0F172A", font: "inherit" };
 const label: React.CSSProperties = { display: "block", marginBottom: 6, color: "#1E293B", fontSize: ".82rem", fontWeight: 800 };
 const primary: React.CSSProperties = { minHeight: 42, border: 0, borderRadius: 9, padding: ".68rem 1rem", background: "#0F766E", color: "#FFFFFF", fontWeight: 850, cursor: "pointer" };
@@ -70,6 +70,7 @@ export default function EmployerRecruiterPortal({ user, onAuthClick }: Props) {
   const [search, setSearch] = useState("");
   const [island, setIsland] = useState("");
   const [municipality, setMunicipality] = useState("");
+  const [locality, setLocality] = useState("");
   const [availability, setAvailability] = useState("");
   const [editingId, setEditingId] = useState("");
   const [vacancyForm, setVacancyForm] = useState({
@@ -170,17 +171,24 @@ export default function EmployerRecruiterPortal({ user, onAuthClick }: Props) {
       setSaving(false);
       return;
     }
-    const term = search.trim().toLocaleLowerCase("pt-PT");
-    const requestedMunicipality = municipality.trim().toLocaleLowerCase("pt-PT");
+    const term = normalizeSearch(search);
+    const requestedMunicipality = normalizeSearch(municipality);
+    const requestedLocality = normalizeSearch(locality);
     const enriched = await Promise.all((data ?? []).map(async (candidate: any) => {
       const { data: details } = await supabase.rpc("get_public_candidate_details", { p_profile_slug: candidate.profile_slug });
       const allowedDetails = Array.isArray(details) ? details[0] : details;
       return { ...candidate, municipality: allowedDetails?.municipality ?? null, locality: allowedDetails?.locality ?? null } as Candidate;
     }));
     const filtered = enriched.filter((candidate) => {
-      const matchesMunicipality = !requestedMunicipality || (candidate.municipality ?? "").toLocaleLowerCase("pt-PT").includes(requestedMunicipality);
-      const searchable = [candidate.full_name, candidate.professional_title, candidate.professional_summary, ...(candidate.skills ?? [])].join(" ").toLocaleLowerCase("pt-PT");
-      return matchesMunicipality && (!term || searchable.includes(term));
+      const matchesMunicipality = !requestedMunicipality || normalizeSearch(candidate.municipality ?? "").includes(requestedMunicipality);
+      const matchesLocality = !requestedLocality || normalizeSearch(candidate.locality ?? "").includes(requestedLocality);
+      const searchable = normalizeSearch([
+        candidate.full_name, candidate.professional_title, candidate.professional_summary,
+        ...(candidate.skills ?? []), ...(candidate.languages ?? []), candidate.certifications,
+        ...(candidate.experience_entries ?? []).flatMap(x => [x.role, x.company, x.description]),
+        ...(candidate.education_entries ?? []).flatMap(x => [x.course, x.institution]),
+      ].filter(Boolean).join(" "));
+      return matchesMunicipality && matchesLocality && (!term || searchable.includes(term));
     });
     setCandidates(filtered);
     setFeedback(filtered.length === 0 ? "Não foram encontrados currículos públicos com estes critérios." : `${filtered.length} currículo(s) público(s) encontrado(s).`);
@@ -279,9 +287,10 @@ export default function EmployerRecruiterPortal({ user, onAuthClick }: Props) {
             </div> : <>
               <form onSubmit={searchCandidates} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: ".7rem", marginBottom: "1rem" }}>
                 <label><span style={label}>Nome, profissão ou competência</span><input style={input} value={search} onChange={e => setSearch(e.target.value)} placeholder="Ex.: electricista, contabilista…" /></label>
-                <label><span style={label}>Ilha</span><select style={input} value={island} onChange={e => setIsland(e.target.value)}><option value="">Todas as ilhas</option>{islands.map(x => <option key={x}>{x}</option>)}</select></label>
-                <label><span style={label}>Concelho / localidade</span><input style={input} value={municipality} onChange={e => setMunicipality(e.target.value)} placeholder="Ex.: Tarrafal" /></label>
-                <label><span style={label}>Disponibilidade</span><select style={input} value={availability} onChange={e => setAvailability(e.target.value)}><option value="">Todas</option><option value="available">Disponível</option><option value="employed">Empregado(a)</option><option value="not_looking">Não procura</option></select></label>
+                <label><span style={label}>Ilha</span><select style={input} value={island} onChange={e => { setIsland(e.target.value); setMunicipality(""); setLocality(""); }}><option value="">Todas as ilhas</option>{islands.map(x => <option key={x} value={x}>{x}</option>)}</select></label>
+                <label><span style={label}>Concelho</span><select style={input} value={municipality} onChange={e => { setMunicipality(e.target.value); setLocality(""); }} disabled={!island}><option value="">Todos os concelhos</option>{(municipalitiesByIsland[island] ?? []).map(x => <option key={x} value={x}>{x}</option>)}</select></label>
+                <label><span style={label}>Localidade</span><select style={input} value={locality} onChange={e => setLocality(e.target.value)}><option value="">Todas as localidades</option>{Array.from(new Set(candidates.map(c => c.locality).filter((x): x is string => Boolean(x)))).sort((a,b) => a.localeCompare(b,"pt")).map(x => <option key={x} value={x}>{x}</option>)}</select><small style={{color:"#64748B"}}>As localidades são carregadas após a primeira pesquisa e só aparecem quando o candidato autorizou a sua divulgação.</small></label>
+                <label><span style={label}>Disponibilidade</span><select style={input} value={availability} onChange={e => setAvailability(e.target.value)}><option value="">Todas as disponibilidades</option>{availabilityOptions.map(([value,title]) => <option key={value} value={value}>{title}</option>)}</select></label>
                 <div style={{ display: "flex", alignItems: "end", gap: ".5rem", flexWrap: "wrap" }}><button type="submit" style={primary} disabled={saving}>{saving ? "A pesquisar…" : "Pesquisar currículos"}</button><button type="button" style={secondary} onClick={() => { setSearch(""); setIsland(""); setMunicipality(""); setLocality(""); setAvailability(""); setCandidates([]); setFeedback("Filtros limpos. Selecione os critérios e pesquise novamente."); }}>Limpar filtros</button></div>
               </form>
               {candidates.length === 0 ? <p style={muted}>Ainda não existem resultados para os critérios escolhidos. Experimente retirar algum filtro.</p> : <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: ".8rem" }}>{candidates.map(c => <article key={c.profile_slug} style={{ position: "relative", overflow: "hidden", background: "linear-gradient(145deg,#FFFFFF 0%,#F8FAFC 100%)", border: "1px solid #D6B66A", borderRadius: 16, padding: "1.05rem", boxShadow: "0 8px 24px rgba(15,23,42,.08)", display: "flex", flexDirection: "column", gap: ".35rem" }}>
