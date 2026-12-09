@@ -48,6 +48,10 @@ using (
       where pp.owner_id = (select auth.uid())
         and pp.status = 'active'
         and p.account_state = 'active'
+        and exists (
+          select 1 from public.listings l
+          where l.owner_id = pp.owner_id and l.listing_status = 'published'
+        )
     )
   )
 );
