@@ -1248,3 +1248,85 @@ header .mobile-nav-shell nav.mobile-nav-marquee button.main-nav-button:not([aria
     text-shadow: 0 1px 8px rgba(250, 204, 21, .16);
   }
 }
+
+
+/* Site-wide card separation system: raised blue surfaces on the near-black canvas. */
+:root {
+  --conecta-card-top: #20334F;
+  --conecta-card-bottom: #172840;
+  --conecta-card-border: rgba(157, 190, 226, .58);
+  --conecta-card-border-hover: rgba(110, 231, 183, .88);
+  --conecta-card-shadow: 0 8px 22px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255,255,255,.09);
+}
+main .info-directory-card,
+main article.listing-card,
+main .premium-showcase-card,
+main [class*="company-card"],
+main [class*="institution-card"],
+main [class*="directory-card"] {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(155deg, var(--conecta-card-top) 0%, var(--conecta-card-bottom) 100%) !important;
+  border: 1px solid var(--conecta-card-border) !important;
+  box-shadow: var(--conecta-card-shadow) !important;
+  border-radius: 16px !important;
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease, background .22s ease !important;
+}
+main .info-directory-card::before,
+main [class*="company-card"]::before,
+main [class*="institution-card"]::before,
+main [class*="directory-card"]::before {
+  content: "";
+  position: absolute;
+  inset: 10px auto 10px 0;
+  width: 3px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, #6EE7B7, #60A5FA);
+  opacity: .82;
+  pointer-events: none;
+}
+main .info-directory-card:nth-child(even),
+main [class*="company-card"]:nth-child(even),
+main [class*="institution-card"]:nth-child(even),
+main [class*="directory-card"]:nth-child(even) {
+  background: linear-gradient(155deg, #243954 0%, #192B43 100%) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  main .info-directory-card:hover,
+  main article.listing-card:hover,
+  main .premium-showcase-card:hover,
+  main [class*="company-card"]:hover,
+  main [class*="institution-card"]:hover,
+  main [class*="directory-card"]:hover {
+    transform: translateY(-3px);
+    border-color: var(--conecta-card-border-hover) !important;
+    box-shadow: 0 14px 30px rgba(0,0,0,.42), 0 0 0 1px rgba(110,231,183,.13), 0 0 18px rgba(96,165,250,.10) !important;
+  }
+}
+main .info-directory-card:focus-within,
+main [class*="company-card"]:focus-within,
+main [class*="institution-card"]:focus-within,
+main [class*="directory-card"]:focus-within {
+  border-color: var(--conecta-card-border-hover) !important;
+  box-shadow: 0 0 0 2px rgba(110,231,183,.18), var(--conecta-card-shadow) !important;
+}
+@media (max-width: 700px) {
+  main .info-directory-card,
+  main [class*="company-card"],
+  main [class*="institution-card"],
+  main [class*="directory-card"] {
+    border-radius: 14px !important;
+    box-shadow: 0 6px 18px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.1) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  main .info-directory-card,
+  main article.listing-card,
+  main .premium-showcase-card,
+  main [class*="company-card"],
+  main [class*="institution-card"],
+  main [class*="directory-card"] {
+    transition: none !important;
+    transform: none !important;
+  }
+}
