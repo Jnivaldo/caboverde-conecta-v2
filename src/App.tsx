@@ -1623,24 +1623,43 @@ export default function App() {
   useEffect(() => {
     let active = true;
     let receivedAuthEvent = false;
-    const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
-      // INITIAL_SESSION is only the first snapshot; do not let an early empty
-      // snapshot suppress the persisted-session lookup below.
-      if (event !== "INITIAL_SESSION") receivedAuthEvent = true;
+    // Never leave the account screen blocked if session recovery stalls.
+    const sessionFallback = window.setTimeout(() => {
       if (!active) return;
+      console.warn("A recuperação da sessão demorou demasiado; a autenticação foi desbloqueada.");
+      setAuthLoading(false);
+    }, 8000);
+
+    const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!active) return;
+      // Ignore a delayed initial snapshot if a newer auth event already arrived.
+      if (event === "INITIAL_SESSION" && receivedAuthEvent) return;
+      if (event !== "INITIAL_SESSION") receivedAuthEvent = true;
+      window.clearTimeout(sessionFallback);
       setAuthUser(session?.user ?? null);
       setAuthLoading(false);
     });
 
-    void supabase.auth.getSession().then(({ data, error }) => {
-      if (!active || receivedAuthEvent) return;
-      if (error) console.error("Falha ao recuperar sessão:", error.message);
-      setAuthUser(data.session?.user ?? null);
-      setAuthLoading(false);
-    });
+    void supabase.auth.getSession()
+      .then(({ data, error }) => {
+        if (!active || receivedAuthEvent) return;
+        if (error) console.error("Falha ao recuperar sessão:", error.message);
+        setAuthUser(data.session?.user ?? null);
+      })
+      .catch((error) => {
+        if (active && !receivedAuthEvent) {
+          console.error("Erro inesperado ao recuperar sessão:", error);
+        }
+      })
+      .finally(() => {
+        if (!active) return;
+        window.clearTimeout(sessionFallback);
+        setAuthLoading(false);
+      });
 
     return () => {
       active = false;
+      window.clearTimeout(sessionFallback);
       listener.subscription.unsubscribe();
     };
   }, []);
