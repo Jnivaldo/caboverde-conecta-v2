@@ -1238,3 +1238,13 @@ header .mobile-nav-shell nav.mobile-nav-marquee button.main-nav-button:not([aria
 @media (max-width:360px) {
   .info-directory-actions { grid-template-columns:minmax(0,1fr) !important; }
 }
+
+
+/* INFO directory on phones: highlight institution and company names in gold. */
+@media (max-width: 700px) {
+  .info-directory-card > div:first-child > strong {
+    color: #FACC15 !important;
+    font-weight: 900 !important;
+    text-shadow: 0 1px 8px rgba(250, 204, 21, .16);
+  }
+}
