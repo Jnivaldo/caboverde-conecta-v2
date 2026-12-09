@@ -2968,6 +2968,53 @@ export default function App() {
               </button>
             </div>
 
+            {(query.trim() || category || subcategory || island || municipality || minPrice || maxPrice) && (
+              <div
+                role="group"
+                aria-label={t("Filtros aplicados")}
+                style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "0.5rem", margin: "-0.75rem 0 1rem", padding: "0.15rem 0" }}
+              >
+                <span style={{ color: "#B5C3D8", fontSize: "0.78rem", fontWeight: 700, marginRight: "0.15rem" }}>{t("Filtros aplicados:")}</span>
+                {[
+                  ...(query.trim() ? [{ key: "query", label: t("Pesquisa:") + " " + query, clear: () => setQuery("") }] : []),
+                  ...(category ? [{ key: "category", label: t(category), clear: () => { setCategory(""); setSubcategory(""); } }] : []),
+                  ...(subcategory ? [{ key: "subcategory", label: t(subcategory), clear: () => setSubcategory("") }] : []),
+                  ...(island ? [{ key: "island", label: island, clear: () => { setIsland(""); setMunicipality(""); } }] : []),
+                  ...(municipality ? [{ key: "municipality", label: municipality, clear: () => setMunicipality("") }] : []),
+                  ...(minPrice ? [{ key: "minPrice", label: t("Mínimo:") + " " + minPrice + " CVE", clear: () => setMinPrice("") }] : []),
+                  ...(maxPrice ? [{ key: "maxPrice", label: t("Máximo:") + " " + maxPrice + " CVE", clear: () => setMaxPrice("") }] : []),
+                ].map((filter) => (
+                  <button
+                    key={filter.key}
+                    type="button"
+                    onClick={filter.clear}
+                    aria-label={t("Remover filtro:") + " " + filter.label}
+                    title={t("Remover filtro")}
+                    style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem", border: "1px solid rgba(96,165,250,.38)", borderRadius: 999, padding: "0.38rem 0.68rem", background: "rgba(37,99,235,.16)", color: "#E6F0FF", fontSize: "0.78rem", fontWeight: 650, cursor: "pointer" }}
+                  >
+                    <span>{filter.label}</span>
+                    <span aria-hidden="true" style={{ color: "#93C5FD", fontSize: "1rem", lineHeight: 1 }}>×</span>
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery("");
+                    setCategory("");
+                    setSubcategory("");
+                    setIsland("");
+                    setMunicipality("");
+                    setMinPrice("");
+                    setMaxPrice("");
+                    setSortOrder("newest");
+                  }}
+                  style={{ border: "none", background: "transparent", color: "#93C5FD", fontSize: "0.78rem", fontWeight: 700, cursor: "pointer", padding: "0.35rem 0.45rem", textDecoration: "underline", textUnderlineOffset: 3 }}
+                >
+                  {t("Limpar todos")}
+                </button>
+              </div>
+            )}
+
             <div className="marketplace-category-rail" aria-label={t("Categorias do Marketplace")}>
               {availableCategories.map((cat) => {
                 const selected = category === cat;
