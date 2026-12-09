@@ -137,11 +137,9 @@ export default function TourismGuide({onExplore,onPublish}:Props) {
           ["CVTelecom","Telecomunicações, internet e soluções de conectividade.","https://www.cvtelecom.cv/","Telecomunicações"],
           ["Unitel T+","Serviços móveis, internet e comunicações.","https://uniteltmais.cv/","Telecomunicações"],
           ["Electra","Serviços de eletricidade e água, informação e apoio ao cliente.","https://www.electra.cv/","Energia e serviços"],
-          ["Cabeólica","Produção de energia eólica em Cabo Verde.","https://www.cabeolica.com/","Energia renovável"],
           ["ENACOL","Combustíveis, lubrificantes e serviços energéticos.","https://www.enacol.cv/","Energia e combustíveis"],
           ["Garantia Seguros","Seguros para particulares e empresas.","https://www.garantia.cv/","Seguros"],
-          ["Impar Seguros","Soluções de seguros para pessoas e empresas.","https://www.impar.cv/","Seguros"],
-          ["Emprofac","Importação e distribuição de medicamentos e produtos de saúde.","https://www.emprofac.cv/","Saúde e distribuição"]
+          ["Impar Seguros","Soluções de seguros para pessoas e empresas.","https://www.impar.cv/","Seguros"]
         ]},
         {title:"Transportes, viagens e mobilidade",items:[
           ["Portal Único GOV.CV","Serviços públicos digitais, documentos, transportes, vistos e serviços para empresas.","https://govt.cv/","Oficial"],
