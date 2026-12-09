@@ -814,6 +814,10 @@ const foodTopics = ["Cachupa","Xerém","Cuscuz cabo-verdiano","Caldo de peixe","
 const placeTopics = ["Santa Maria","Salinas de Pedra de Lume","Buracona e Olho Azul","Praia de Santa Mónica","Deserto de Viana","Cidade Velha","Pelourinho","Rua Banana","Fortaleza Real de São Filipe","Tarrafal","Serra Malagueta","Mindelo","Baía das Gatas","Vale do Paul","Fontainhas","Pico do Fogo","Chã das Caldeiras"];
 
 export default function TourismGuide({onExplore,onPublish,language,listings,onOpenListing}:Props) {
+  const [active,setActive] = useState<string>("overview");
+  const [openFaq,setOpenFaq] = useState<number>(0);
+  const [opportunityIsland,setOpportunityIsland] = useState<string>("all");
+  const [opportunityMunicipality,setOpportunityMunicipality] = useState<string>("all");
   const tr = (value:string) => language === "pt" ? value : (extendedTranslations[language]?.[value] || translations[language]?.[value] || value);
   const publicTravelListings = listings.filter((listing) => {
     if (listing.listingStatus !== "published") return false;
@@ -860,10 +864,6 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
       </div>)}
     </section>;
   };
-  const [active,setActive] = useState<string>("overview");
-  const [openFaq,setOpenFaq] = useState<number>(0);
-  const [opportunityIsland,setOpportunityIsland] = useState<string>("all");
-  const [opportunityMunicipality,setOpportunityMunicipality] = useState<string>("all");
   useEffect(() => { setOpportunityMunicipality("all"); }, [opportunityIsland]);
   const detailImages: Record<string,{src:string;alt:string;credit:string;sourceUrl:string}> = {
     "Santa Maria":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Santa%20Maria%202%20%28Sal%2C%20Cabo%20Verde%29.JPG?width=1200",alt:"Praia e localidade de Santa Maria, ilha do Sal",credit:"Wikimedia Commons · autor e licença na ficha original",sourceUrl:"https://commons.wikimedia.org/wiki/File:Santa_Maria_2_(Sal,_Cabo_Verde).JPG"},
