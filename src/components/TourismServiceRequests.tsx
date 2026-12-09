@@ -18,7 +18,9 @@ type RequestRow = {
 
 type Props = { user: User | null; language: Language; onAuthClick: () => void };
 
-const copy: Record<Language, Record<string, string>> = {
+type Copy = Record<string, string> & { services: string[]; islands: string[]; langs: string[] };
+
+const copy: Record<Language, Copy> = {
   pt: {
     title: "Não encontrou o serviço que procura?",
     intro: "Publique o seu pedido e permita que profissionais locais encontrem uma oportunidade para o ajudar.",
