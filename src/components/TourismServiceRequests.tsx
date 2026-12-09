@@ -187,11 +187,21 @@ export default function TourismServiceRequests({ user, language, onAuthClick }: 
   useEffect(() => {
     let active = true;
     async function load() {
+      // Anonymous visitors must not probe a table protected by authenticated-only RLS.
+      // Wait until the visitor signs in, then check the schema with their real session.
+      if (!user) {
+        setSchemaReady(null);
+        setMine([]);
+        setInbox([]);
+        setIsProvider(false);
+        return;
+      }
+
+      setSchemaReady(null);
       const { error } = await supabase.from("tourism_service_requests").select("id").limit(1);
       if (!active) return;
       if (error) { setSchemaReady(false); return; }
       setSchemaReady(true);
-      if (!user) { setMine([]); setInbox([]); setIsProvider(false); return; }
 
       const [{ data: own }, { data: page }, { data: approvedListing }] = await Promise.all([
         supabase.from("tourism_service_requests")
