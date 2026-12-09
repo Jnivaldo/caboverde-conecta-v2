@@ -131,48 +131,48 @@ export default function TourismGuide({onExplore,onPublish}:Props) {
           ["Banco de Cabo Verde (BCV)","Banco central, supervisão bancária, câmbios e proteção do consumidor financeiro.","https://www.bcv.cv/","Banco central e regulador"],
           ["SISP / Vinti4","Sistemas interbancários e pagamentos eletrónicos em Cabo Verde.","https://www.sisp.cv/","Pagamentos","+238 262 63 10 / 800 24 24"],
           ["Bolsa de Valores de Cabo Verde","Mercado de capitais, emitentes e informação sobre investimentos.","https://www.bvc.cv/","Mercado de capitais"],
-          ["Pró-Garante","Garantias para facilitar o acesso ao financiamento das empresas.","https://progarante.cv/","Apoio empresarial","+238 333 80 63 / 333 80 65"]
+          ["Pró-Garante","Garantias para facilitar o acesso ao financiamento das empresas.","https://progarante.cv/","Apoio empresarial","+238 333 80 12 / 333 80 65"]
         ]},
         {title:"Empresas nacionais, energia e telecomunicações",items:[
           ["CVTelecom","Telecomunicações, internet e soluções de conectividade.","https://www.cvtelecom.cv/","Telecomunicações"],
-          ["Unitel T+","Serviços móveis, internet e comunicações.","https://uniteltmais.cv/","Telecomunicações"],
+          ["Unitel T+","Serviços móveis, internet e comunicações.","https://uniteltmais.cv/","Telecomunicações","+238 330 30 30 / 555"],
           ["Electra","Serviços de eletricidade e água, informação e apoio ao cliente.","https://www.electra.cv/","Energia e serviços"],
-          ["ENACOL","Combustíveis, lubrificantes e serviços energéticos.","https://www.enacol.cv/","Energia e combustíveis"],
-          ["Garantia Seguros","Seguros para particulares e empresas.","https://www.garantia.cv/","Seguros"],
-          ["Impar Seguros","Soluções de seguros para pessoas e empresas.","https://www.impar.cv/","Seguros"]
+          ["ENACOL","Combustíveis, lubrificantes e serviços energéticos.","https://www.enacol.cv/","Energia e combustíveis","+238 260 90 30"],
+          ["Garantia Seguros","Seguros para particulares e empresas.","https://www.garantia.cv/","Seguros","+238 260 86 00"],
+          ["Impar Seguros","Soluções de seguros para pessoas e empresas.","https://www.impar.cv/","Seguros","+238 261 37 65 / 261 14 05 / 261 42 70"]
         ]},
         {title:"Transportes, viagens e mobilidade",items:[
           ["Portal Único GOV.CV","Serviços públicos digitais, documentos, transportes, vistos e serviços para empresas.","https://govt.cv/","Oficial"],
           ["Cabo Verde Airlines","Informações e reservas de voos internacionais.","https://www.caboverdeairlines.com/","Companhia aérea"],
-          ["CVsky","Informações e reservas de ligações aéreas domésticas.","https://www.cvsky.cv/","Companhia aérea"],
-          ["CV Interilhas","Rotas, horários e bilhetes de barco entre ilhas.","https://www.cvinterilhas.cv/","Operador marítimo"],
+          ["CVsky","Informações e reservas de ligações aéreas domésticas.","https://www.cvsky.cv/","Companhia aérea","+238 808 20 26"],
+          ["CV Interilhas","Rotas, horários e bilhetes de barco entre ilhas.","https://www.cvinterilhas.cv/","Operador marítimo","+238 350 03 30"],
           ["Cabo Verde Airports","Aeroportos, informação aos passageiros e companhias aéreas.","https://www.caboverde-airports.cv/","Infraestrutura aeroportuária"],
           ["ENAPOR","Portos de Cabo Verde e informação portuária.","https://www.enapor.cv/","Autoridade portuária"]
         ]},
         {title:"Estado, documentos e comunidade",items:[
           ["Portal Consular","Serviços consulares, passaportes, registos e agendamentos para a diáspora.","https://portalconsular.mnec.gov.cv/","Oficial"],
-          ["INPS","Segurança social, contribuições, prestações e informação aos beneficiários.","https://inps.cv/","Instituição pública"],
+          ["INPS","Segurança social, contribuições, prestações e informação aos beneficiários.","https://inps.cv/","Instituição pública","+238 260 91 57 / 800 20 08"],
           ["Direção Nacional de Receitas do Estado","Informações fiscais e serviços de receitas do Estado.","https://www.dnre.gov.cv/","Instituição pública"],
-          ["NOSI","Tecnologias e serviços digitais da administração pública.","https://www.nosi.cv/","Entidade pública"]
+          ["NOSI","Tecnologias e serviços digitais da administração pública.","https://www.nosi.cv/","Entidade pública","+238 333 62 66 / 333 62 73"]
         ]},
         {title:"Serviços essenciais e utilidades",items:[
           ["Electra","Eletricidade e água: serviços e informações aos clientes.","https://www.electra.cv/","Empresa de serviços"],
           ["Águas de Santiago","Serviços de abastecimento de água na região de Santiago.","https://www.ads.cv/","Empresa de serviços"],
-          ["Correios de Cabo Verde","Serviços postais e informação sobre envios.","https://www.correios.cv/","Empresa pública"],
+          ["Correios de Cabo Verde","Serviços postais e informação sobre envios.","https://www.correios.cv/","Empresa pública","+238 800 10 09"],
           ["CVTelecom","Telecomunicações e serviços de conectividade.","https://www.cvtelecom.cv/","Operador de telecomunicações"]
         ]},
         {title:"Saúde, segurança e informação",items:[
-          ["ERIS","Regulação e informação sobre saúde, medicamentos e segurança sanitária.","https://eris.cv/","Regulador"],
+          ["ERIS","Regulação e informação sobre saúde, medicamentos e segurança sanitária.","https://eris.cv/","Regulador","+238 262 64 10 / 262 24 53 / 231 30 00"],
           ["Proteção Civil e Bombeiros","Alertas, prevenção, informação de risco e emergência.","https://snpcb.cv/","Oficial"],
           ["INMG","Meteorologia, clima e informação meteorológica.","https://www.inmg.gov.cv/","Instituição pública"],
           ["Instituto Nacional de Estatística","Estatísticas oficiais e indicadores de Cabo Verde.","https://ine.cv/","Instituição pública"]
         ]},
         {title:"Economia, finanças e conhecimento",items:[
           ["Banco de Cabo Verde","Banco central, câmbios, supervisão e informação financeira.","https://www.bcv.cv/","Banco central"],
-          ["Bolsa de Valores de Cabo Verde","Mercado de capitais e informação sobre investimentos.","https://www.bvc.cv/","Instituição financeira"],
-          ["Universidade de Cabo Verde","Informações académicas, cursos e candidaturas.","https://www.unicv.edu.cv/","Universidade pública"],
+          ["Bolsa de Valores de Cabo Verde","Mercado de capitais e informação sobre investimentos.","https://www.bvc.cv/","Instituição financeira","+238 260 30 30 / 260 30 31 / 260 30 32"],
+          ["Universidade de Cabo Verde","Informações académicas, cursos e candidaturas.","https://www.unicv.edu.cv/","Universidade pública","+238 334 02 00"],
           ["TechPark Cabo Verde","Ecossistema tecnológico, inovação e oportunidades.","https://techpark.cv/","Inovação e tecnologia"],
-          ["RTC — Rádio e Televisão Cabo-verdiana","Notícias, rádio e televisão pública.","https://rtc.cv/","Comunicação social"],
+          ["RTC — Rádio e Televisão Cabo-verdiana","Notícias, rádio e televisão pública.","https://rtc.cv/","Comunicação social","+238 260 52 00 / 260 52 50 / 260 52 58"],
           ["Inforpress","Agência Cabo-verdiana de Notícias.","https://inforpress.cv/","Agência de notícias"]
         ]}
       ].map(group=><div key={group.title} style={{marginTop:"1.25rem"}}><h3 style={{color:"#6EE7B7",fontSize:"1.12rem",marginBottom:".7rem"}}>{group.title}</h3><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,245px),1fr))",gap:".7rem"}}>{group.items.map(([name,description,url,type,phone])=><article key={name} style={{...card,background:"#101D30",display:"flex",flexDirection:"column",gap:".45rem"}}><div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:".5rem",flexWrap:"wrap"}}><strong style={{fontSize:"1rem"}}>{name}</strong><span style={{fontSize:".68rem",fontWeight:850,color:"#A7F3D0",background:"rgba(16,185,129,.12)",border:"1px solid rgba(52,211,153,.25)",padding:".2rem .45rem",borderRadius:999}}>{type}</span></div><p style={{color:"#CBD5E1",fontSize:".88rem",lineHeight:1.55,margin:"0 0 .2rem"}}>{description}</p>{phone&&<div style={{display:"flex",flexWrap:"wrap",alignItems:"center",gap:".35rem",paddingTop:".1rem"}}><span style={{fontSize:".72rem",fontWeight:800,color:"#A7F3D0"}}>Telefone:</span><PhoneActions numbers={phone}/></div>}<a href={url} target="_blank" rel="noopener noreferrer" style={{marginTop:"auto",display:"inline-flex",alignItems:"center",justifyContent:"center",minHeight:40,padding:".55rem .75rem",borderRadius:10,background:"#0F766E",border:"1px solid #34D399",color:"#ECFDF5",fontWeight:850,fontSize:".84rem",textDecoration:"none"}}>Aceder ao site ↗</a></article>)}</div></div>)}
