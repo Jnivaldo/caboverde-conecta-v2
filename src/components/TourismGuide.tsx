@@ -850,11 +850,24 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
   });
   const normalizePlace = (value:string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLocaleLowerCase("pt");
   const getIslandListings = (islandName:string) => Array.from(new Map(publicTravelListings.filter((listing) => normalizePlace(listing.island) === normalizePlace(islandName)).map((listing) => [listing.id,listing])).values()).sort((left,right) => (left.municipality || "").localeCompare(right.municipality || "","pt"));
+  const islandMunicipalities:Record<string,string[]> = {
+    "santiago":["Praia","Ribeira Grande de Santiago","São Domingos","São Miguel","Santa Catarina","Santa Cruz","São Lourenço dos Órgãos","São Salvador do Mundo","Tarrafal"],
+    "santo antao":["Porto Novo","Ribeira Grande","Paúl"],
+    "sal":["Sal"],
+    "sao vicente":["São Vicente"],
+    "boa vista":["Boa Vista"],
+    "fogo":["São Filipe","Mosteiros","Santa Catarina do Fogo"],
+    "sao nicolau":["Ribeira Brava","Tarrafal de São Nicolau"],
+    "maio":["Maio"],
+    "brava":["Brava"]
+  };
   const renderMunicipalitySelector = (islandName:string) => {
     const islandAds = getIslandListings(islandName);
-    const municipalities = Array.from(new Set(islandAds.map((listing) => (listing.municipality || "").trim()).filter(Boolean))).sort((a,b)=>a.localeCompare(b,"pt"));
+    const knownMunicipalities = islandMunicipalities[normalizePlace(islandName)] || [];
+    const publishedMunicipalities = islandAds.map((listing) => (listing.municipality || "").trim()).filter(Boolean);
+    const municipalities = Array.from(new Set([...knownMunicipalities,...publishedMunicipalities])).sort((a,b)=>a.localeCompare(b,"pt"));
     if (municipalities.length < 1) return null;
-    return <select aria-label={`${tr("Selecionar concelho")} — ${islandName}`} value={municipalityByIsland[normalizePlace(islandName)] || ""} onChange={(event)=>setMunicipalityByIsland(current=>({...current,[normalizePlace(islandName)]:event.target.value}))} style={{maxWidth:"145px",minWidth:0,padding:".32rem .5rem",borderRadius:9,border:"1px solid rgba(148,163,184,.5)",background:"#10243A",color:"#F8FAFC",fontSize:".72rem",fontWeight:700}}>
+    return <select aria-label={`${tr("Selecionar concelho")} — ${islandName}`} value={municipalityByIsland[normalizePlace(islandName)] || ""} onChange={(event)=>setMunicipalityByIsland(current=>({...current,[normalizePlace(islandName)]:event.target.value}))} style={{maxWidth:"165px",minWidth:0,padding:".38rem .55rem",borderRadius:9,border:"1px solid rgba(148,163,184,.65)",background:"#10243A",color:"#F8FAFC",fontSize:".74rem",fontWeight:700,cursor:"pointer"}}>
       <option value="">{tr("Todos os concelhos")}</option>
       {municipalities.map(municipality=><option key={municipality} value={municipality}>{municipality}</option>)}
     </select>;
@@ -869,7 +882,9 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
         <strong style={{fontSize:".82rem",color:"#A7F3D0"}}>{tr("Disponível nesta ilha")}</strong>
         <span style={{fontSize:".72rem",color:"#CBD5E1"}}>{islandAds.length} {tr("anúncios")}</span>
       </div>
-      <IslandAdsCarousel ads={islandAds} islandName={islandName} onOpenListing={onOpenListing} tr={tr}/>
+      {islandAds.length > 0
+        ? <IslandAdsCarousel ads={islandAds} islandName={islandName} onOpenListing={onOpenListing} tr={tr}/>
+        : <p role="status" style={{margin:".4rem 0",padding:".7rem .85rem",borderRadius:9,background:"rgba(148,163,184,.10)",color:"#CBD5E1",fontSize:".78rem"}}>{tr("Ainda não existem anúncios publicados neste concelho.")}</p>}
     </section>;
   };
   const detailImages: Record<string,{src:string;alt:string;credit:string;sourceUrl:string}> = {
