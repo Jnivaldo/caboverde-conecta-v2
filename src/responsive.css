@@ -1524,3 +1524,6 @@ main .listing-card-grid > article.listing-card .listing-card-price {
     padding: .85rem !important;
   }
 }
+
+.culture-detail-link{display:inline-flex;align-items:center;gap:.35rem;max-width:100%;border:1px solid rgba(110,231,183,.48);border-radius:999px;padding:.48rem .72rem;background:rgba(8,47,48,.72);color:#D1FAE5;font:inherit;font-size:.86rem;font-weight:800;line-height:1.25;text-align:left;cursor:pointer;transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.culture-detail-link:hover,.culture-detail-link:focus-visible{background:#0F766E;border-color:#A7F3D0;color:#FFF;outline:2px solid rgba(167,243,208,.45);outline-offset:2px}
