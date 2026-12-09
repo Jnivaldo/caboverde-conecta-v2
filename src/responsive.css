@@ -1586,3 +1586,17 @@ main .listing-card-grid > article.listing-card .listing-card-price {
     line-height: 1.2;
   }
 }
+
+
+/* Premium showcase typography: balanced hierarchy and more room for listing details. */
+main .premium-showcase-card .premium-showcase-content h3 {
+  font-size: 1.06rem !important;
+  line-height: 1.32 !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.015em !important;
+}
+main .premium-showcase-card .premium-showcase-content .premium-price {
+  font-size: 1.08rem !important;
+  line-height: 1.3 !important;
+  font-weight: 800 !important;
+}
