@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
 import type { User } from "@supabase/supabase-js";
-import TourismServiceRequests from "./TourismServiceRequests";
 import type { Listing } from "../data/listingRepository";
 
 type Props = {
@@ -1026,7 +1025,6 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
       <p style={{color:"#94A3B8",fontSize:".8rem",lineHeight:1.55,marginTop:".8rem"}}>{tr("Os endereços e serviços podem mudar. Confirme sempre que está no domínio correto da entidade antes de fornecer dados pessoais ou efetuar pagamentos. Alguns endereços empresariais podem exigir confirmação adicional antes da publicação definitiva.")}</p></div>}
       {active==="faq"&&<><h2 style={{marginTop:0}}>{tr("Perguntas frequentes para turistas")}</h2>{faqs.map(([q,a],i)=><div key={q} style={{borderBottom:"1px solid rgba(148,163,184,.22)",padding:".85rem 0"}}><button onClick={()=>setOpenFaq(openFaq===i?-1:i)} aria-expanded={openFaq===i} style={{display:"flex",justifyContent:"space-between",gap:"1rem",width:"100%",textAlign:"left",border:0,background:"transparent",color:"#F8FAFC",fontWeight:850,fontSize:"1rem",cursor:"pointer",padding:".25rem 0"}}>{tr(q)}<span style={{color:"#6EE7B7"}}>{openFaq===i?"−":"+"}</span></button>{openFaq===i&&<p style={{color:"#CBD5E1",lineHeight:1.7,margin:".55rem 0 .2rem"}}>{tr(a)}</p>}</div>)}</>}
     </section>
-    <TourismServiceRequests user={user} language={language} onAuthClick={onAuthClick} />
     <section style={{...card,marginTop:"1rem",display:"flex",gap:"1rem",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",background:"linear-gradient(110deg,#153B38,#17243A)"}}>
       <div><h2 style={{margin:"0 0 .35rem"}}>{tr("A sua viagem começa com uma conexão.")}</h2><p style={{margin:0,color:"#D4DFEC"}}>{tr("Encontre alojamentos, transfers, viaturas, guias e experiências anunciados no CaboVerde Conecta.")}</p></div>
       <div style={{display:"flex",gap:".55rem",flexWrap:"wrap"}}><button style={{...btn,background:"#10B981",color:"#052E27",borderColor:"#A7F3D0"}} onClick={()=>action("Hospedagem")}>{tr("Ver alojamentos")}</button><button style={btn} onClick={()=>action("Serviços")}>{tr("Ver serviços")}</button></div>
