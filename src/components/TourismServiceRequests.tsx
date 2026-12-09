@@ -41,7 +41,7 @@ const copy: Record<Language, Copy> = {
     privacy: "O seu número não aparece publicamente. Só prestadores com conta ativa, página profissional ativa e pelo menos um anúncio aprovado podem consultar o pedido. O pedido termina automaticamente após 7 dias.",
     close: "Cancelar",
     mine: "Os meus pedidos",
-    inbox: "Pedidos de serviço na sua área",
+    inbox: "Pedidos de serviço disponíveis",
     contact: "Contactar pelo WhatsApp",
     emptyMine: "Ainda não publicou pedidos de serviço.",
     emptyInbox: "Ainda não existem pedidos disponíveis nesta área.",
@@ -74,7 +74,7 @@ const copy: Record<Language, Copy> = {
     privacy: "Your number is not public. Only providers with an active account, professional page and at least one approved listing can view the request. It expires automatically after 7 days.",
     close: "Cancel",
     mine: "My requests",
-    inbox: "Service requests in your area",
+    inbox: "Available service requests",
     contact: "Contact on WhatsApp",
     emptyMine: "You have not published any service requests yet.",
     emptyInbox: "There are no requests available in this area yet.",
@@ -107,7 +107,7 @@ const copy: Record<Language, Copy> = {
     privacy: "Votre numéro n’est pas public. Seuls les prestataires ayant un compte actif, une page professionnelle active et au moins une annonce approuvée peuvent consulter la demande. Elle expire après 7 jours.",
     close: "Annuler",
     mine: "Mes demandes",
-    inbox: "Demandes de service dans votre région",
+    inbox: "Demandes de service disponibles",
     contact: "Contacter par WhatsApp",
     emptyMine: "Vous n’avez pas encore publié de demande.",
     emptyInbox: "Aucune demande n’est disponible dans cette région.",
@@ -140,7 +140,7 @@ const copy: Record<Language, Copy> = {
     privacy: "Su número no es público. Solo proveedores con cuenta activa, página profesional activa y al menos un anuncio aprobado pueden consultar la solicitud. Caduca automáticamente después de 7 días.",
     close: "Cancelar",
     mine: "Mis solicitudes",
-    inbox: "Solicitudes de servicio en su zona",
+    inbox: "Solicitudes de servicio disponibles",
     contact: "Contactar por WhatsApp",
     emptyMine: "Todavía no ha publicado solicitudes.",
     emptyInbox: "Todavía no hay solicitudes disponibles en esta zona.",
@@ -250,7 +250,7 @@ export default function TourismServiceRequests({ user, language, onAuthClick }: 
     if (isProvider) {
       const { data: requests } = await supabase.from("tourism_service_requests")
         .select("id,service_type,island,municipality,requested_date,description,preferred_language,requester_whatsapp,created_at,expires_at")
-        .eq("status", "open").gt("expires_at", new Date().toISOString()).order("created_at", { ascending: false }).limit(50);
+        .eq("status", "open").neq("requester_id", user.id).gt("expires_at", new Date().toISOString()).order("created_at", { ascending: false }).limit(50);
       setInbox((requests ?? []) as RequestRow[]);
     }
   }
@@ -265,9 +265,9 @@ export default function TourismServiceRequests({ user, language, onAuthClick }: 
 
   function contactLink(item: RequestRow) {
     const number = item.requester_whatsapp.replace(/\D/g, "");
-    const message = language === "en" ? "Hello! I saw your service request on CaboVerde Conecta and would like to help." :
-      language === "fr" ? "Bonjour ! J’ai vu votre demande de service sur CaboVerde Conecta et je souhaite vous aider." :
-      language === "es" ? "¡Hola! He visto su solicitud de servicio en CaboVerde Conecta y me gustaría ayudarle." :
+    const message = item.preferred_language === "en" ? "Hello! I saw your service request on CaboVerde Conecta and would like to help." :
+      item.preferred_language === "fr" ? "Bonjour ! J’ai vu votre demande de service sur CaboVerde Conecta et je souhaite vous aider." :
+      item.preferred_language === "es" ? "¡Hola! He visto su solicitud de servicio en CaboVerde Conecta y me gustaría ayudarle." :
       "Olá! Vi o seu pedido de serviço no CaboVerde Conecta e gostaria de o ajudar.";
     return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
   }
