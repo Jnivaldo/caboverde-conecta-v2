@@ -7,7 +7,7 @@ type SiteLanguage = "pt" | "en" | "fr" | "es";
 const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   pt: {},
   en: {
-    "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Launch campaign: up to 50 free listings · After campaign: CVE 1,500",
+    "Campanha de lançamento: até 50 anúncios gratuitos · 3 meses · Após campanha: 1.500 CVE":"Launch campaign: up to 50 free listings · 3 months · After campaign: CVE 1,500",
     "Minha Conta":"My Account","Os Meus Anúncios":"My Listings","Página Profissional":"Professional Page","Início":"Home","Publicar Anúncio":"Post a Listing","Procuro & Ofereço":"Requests & Offers","Encomendas & Rotas":"Deliveries & Routes","Administração":"Administration",
     "A verificar sessão...":"Checking session...","Sessão iniciada":"Signed in","Não autenticado":"Not signed in","A carregar notificações…":"Loading notifications…",
     "O mercado digital de Cabo Verde":"Cabo Verde's digital marketplace","A plataforma de anúncios de Cabo Verde":"Cabo Verde's marketplace for listings",
@@ -16,10 +16,10 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Uma plataforma premium de alojamento está a chegar a Cabo Verde.":"A premium accommodation platform is coming to Cabo Verde.",
     "Apenas 7% de comissão sobre o faturamento mensal do seu alojamento.":"Just 7% commission on your accommodation’s monthly revenue.",
     "Proprietários de alojamento: preparem-se para conhecer uma nova oportunidade.":"Accommodation owners: get ready to discover a new opportunity.",
-    "Campanha de lançamento":"Launch campaign","50 anúncios gratuitos":"50 free listings","vagas gratuitas restantes":"free spots remaining",
-    "Garanta uma das vagas de lançamento para publicar o seu anúncio gratuitamente.":"Claim one of the launch spots and publish your listing for free.",
+    "Campanha de lançamento":"Launch campaign","50 anúncios gratuitos · 3 meses":"50 free listings · 3 months","vagas gratuitas restantes":"free spots remaining",
+    "Garanta uma das 50 vagas de lançamento e publique o seu anúncio gratuitamente durante 3 meses.":"Claim one of the first 50 launch spots and publish your listing free for 3 months.",
     "Vagas já utilizadas":"Spots already used","0 vagas":"0 spots","50 vagas":"50 spots","% preenchido":"% filled",
-    "anúncio(s) publicado(s) neste momento":"listing(s) currently published","Após a campanha:":"After the campaign:","por anúncio":"per listing",
+    "anúncio(s) publicado(s) neste momento":"listing(s) currently published","Após os 3 meses gratuitos:":"After the 3 free months:","por anúncio":"per listing",
     "Todas as categorias":"All categories","Todas as subcategorias":"All subcategories","Todas as ilhas":"All islands","Todos os concelhos":"All municipalities",
     "Categoria":"Category","Subcategoria":"Subcategory","Ilha":"Island","Concelho":"Municipality","Preço mínimo":"Minimum price","Preço máximo":"Maximum price","Ordenar anúncios":"Sort listings",
     "Entre na sua conta para consultar os anúncios associados ao seu perfil em qualquer dispositivo.":"Sign in to view listings associated with your profile on any device.",
@@ -48,9 +48,9 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "É necessária pelo menos uma fotografia. Vídeos são opcionais.":"At least one photo is required. Videos are optional.",
     "A carregar gestor de fotografias…":"Loading photo manager…",
     "3. Tipo de anúncio e preço":"3. Listing type and price",
-    "Campanha de lançamento: anúncio Normal gratuito para os primeiros 50.":"Launch campaign: free Standard listing for the first 50.",
+    "Os primeiros 50 anúncios Normais são gratuitos durante 3 meses a partir da publicação. Após esse período, a renovação custa 1.500 CVE por anúncio.":"The first 50 Standard listings are free for 3 months from publication. After that, renewal costs CVE 1,500 per listing.",
     "Durante a campanha, os destaques Premium são atribuídos gratuitamente pela administração a anúncios selecionados.":"During the campaign, Premium highlights are assigned free of charge by the administration to selected listings.",
-    "Escolha uma das duas modalidades. Ambas têm duração de 30 dias.":"Choose one of the two options. Both last 30 days.",
+    "Depois de esgotadas as 50 vagas gratuitas, cada anúncio Normal custa 1.500 CVE por 30 dias. O anúncio Premium custa 2.500 CVE por 30 dias.":"Once the 50 free launch spots are filled, Standard listings cost CVE 1,500 per 30 days. Premium listings cost CVE 2,500 per 30 days.",
     "Anúncio Normal — 1.500 CVE":"Standard Listing — 1,500 CVE",
     "Publicação durante 30 dias":"Published for 30 days",
     "Anúncio Premium — 2.500 CVE":"Premium Listing — 2,500 CVE",
@@ -466,7 +466,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Outras oportunidades": "Other opportunities",
   },
   fr: {
-    "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Campagne de lancement : jusqu’à 50 annonces gratuites · Après la campagne : 1 500 CVE",
+    "Campanha de lançamento: até 50 anúncios gratuitos · 3 meses · Após campanha: 1.500 CVE":"Campagne de lancement : jusqu’à 50 annonces gratuites · 3 mois · Après les 3 mois gratuits : 1 500 CVE",
     "Minha Conta":"Mon compte","Os Meus Anúncios":"Mes annonces","Página Profissional":"Page professionnelle","Início":"Accueil","Publicar Anúncio":"Publier une annonce","Procuro & Ofereço":"Demandes et offres","Encomendas & Rotas":"Livraisons et itinéraires","Administração":"Administration",
     "Ver opções anteriores":"Voir les options précédentes","Ver mais opções":"Voir plus d’options","Mais recentes":"Les plus récents","Preço mais baixo":"Prix le plus bas","Preço mais alto":"Prix le plus élevé","✦ DESTAQUE PREMIUM":"✦ À LA UNE PREMIUM","EM DESTAQUE":"À LA UNE","Alternativa relacionada":"Résultat associé","Preço sob consulta":"Prix sur demande",
     "Experimente alterar as palavras, aumentar o intervalo de preço ou retirar alguns filtros. Os resultados de Procuro & Ofereço, quando existirem, aparecem separadamente acima.": "Essayez de modifier vos mots-clés, d’élargir la fourchette de prix ou de supprimer certains filtres. Les résultats de Demandes & Offres, le cas échéant, apparaîtront séparément ci-dessus.",
@@ -483,10 +483,10 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Apenas 7% de comissão sobre o faturamento mensal do seu alojamento.":"Seulement 7 % de commission sur le chiffre d’affaires mensuel de votre hébergement.",
     "Proprietários de alojamento: preparem-se para conhecer uma nova oportunidade.":"Propriétaires d’hébergements : préparez-vous à découvrir une nouvelle opportunité.","A plataforma de anúncios de Cabo Verde":"La plateforme d’annonces du Cap-Vert",
     "Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.":"Immobilier, véhicules, produits, services et opportunités — tout au même endroit.",
-    "Campanha de lançamento":"Campagne de lancement","50 anúncios gratuitos":"50 annonces gratuites","vagas gratuitas restantes":"places gratuites restantes",
-    "Garanta uma das vagas de lançamento para publicar o seu anúncio gratuitamente.":"Profitez d’une place de lancement pour publier votre annonce gratuitement.",
+    "Campanha de lançamento":"Campagne de lancement","50 anúncios gratuitos · 3 meses":"50 annonces gratuites · 3 mois","vagas gratuitas restantes":"places gratuites restantes",
+    "Garanta uma das 50 vagas de lançamento e publique o seu anúncio gratuitamente durante 3 meses.":"Profitez de l’une des 50 places de lancement pour publier votre annonce gratuitement pendant 3 mois.",
     "Vagas já utilizadas":"Places déjà utilisées","0 vagas":"0 place","50 vagas":"50 places","% preenchido":"% rempli",
-    "anúncio(s) publicado(s) neste momento":"annonce(s) actuellement publiée(s)","Após a campanha:":"Après la campagne :","por anúncio":"par annonce",
+    "anúncio(s) publicado(s) neste momento":"annonce(s) actuellement publiée(s)","Após os 3 meses gratuitos:":"Après les 3 mois gratuits :","por anúncio":"par annonce",
     "Todas as categorias":"Toutes les catégories","Todas as subcategorias":"Toutes les sous-catégories","Todas as ilhas":"Toutes les îles","Todos os concelhos":"Toutes les communes",
     "Categoria":"Catégorie","Subcategoria":"Sous-catégorie","Ilha":"Île","Concelho":"Commune","Preço mínimo":"Prix minimum","Preço máximo":"Prix maximum","Ordenar anúncios":"Trier les annonces",
     "Entre na sua conta para consultar os anúncios associados ao seu perfil em qualquer dispositivo.":"Connectez-vous pour consulter les annonces associées à votre profil sur n’importe quel appareil.",
@@ -515,9 +515,9 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "É necessária pelo menos uma fotografia. Vídeos são opcionais.":"Au moins une photo est requise. Les vidéos sont facultatives.",
     "A carregar gestor de fotografias…":"Chargement du gestionnaire de photos…",
     "3. Tipo de anúncio e preço":"3. Type d’annonce et prix",
-    "Campanha de lançamento: anúncio Normal gratuito para os primeiros 50.":"Campagne de lancement : annonce Standard gratuite pour les 50 premiers.",
+    "Os primeiros 50 anúncios Normais são gratuitos durante 3 meses a partir da publicação. Após esse período, a renovação custa 1.500 CVE por anúncio.":"Les 50 premières annonces Standard sont gratuites pendant 3 mois à compter de leur publication. Ensuite, le renouvellement coûte 1 500 CVE par annonce.",
     "Durante a campanha, os destaques Premium são atribuídos gratuitamente pela administração a anúncios selecionados.":"Pendant la campagne, les mises en avant Premium sont offertes par l’administration à certaines annonces.",
-    "Escolha uma das duas modalidades. Ambas têm duração de 30 dias.":"Choisissez l’une des deux formules. Toutes deux durent 30 jours.",
+    "Depois de esgotadas as 50 vagas gratuitas, cada anúncio Normal custa 1.500 CVE por 30 dias. O anúncio Premium custa 2.500 CVE por 30 dias.":"Une fois les 50 places gratuites épuisées, l’annonce Standard coûte 1 500 CVE pour 30 jours. L’annonce Premium coûte 2 500 CVE pour 30 jours.",
     "Anúncio Normal — 1.500 CVE":"Annonce Standard — 1 500 CVE",
     "Publicação durante 30 dias":"Publication pendant 30 jours",
     "Anúncio Premium — 2.500 CVE":"Annonce Premium — 2 500 CVE",
@@ -884,7 +884,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Outras oportunidades": "Autres opportunités",
   },
   es: {
-    "Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE":"Campaña de lanzamiento: hasta 50 anuncios gratis · Después de la campaña: 1.500 CVE",
+    "Campanha de lançamento: até 50 anúncios gratuitos · 3 meses · Após campanha: 1.500 CVE":"Campaña de lanzamiento: hasta 50 anuncios gratis · 3 meses · Después de los 3 meses gratis: 1.500 CVE",
     "Minha Conta":"Mi cuenta","Os Meus Anúncios":"Mis anuncios","Página Profissional":"Página profesional","Início":"Inicio","Publicar Anúncio":"Publicar anuncio","Procuro & Ofereço":"Busco y ofrezco","Encomendas & Rotas":"Envíos y rutas","Administração":"Administración",
     "Ver opções anteriores":"Ver opciones anteriores","Ver mais opções":"Ver más opciones","Mais recentes":"Más recientes","Preço mais baixo":"Precio más bajo","Preço mais alto":"Precio más alto","✦ DESTAQUE PREMIUM":"✦ DESTACADO PREMIUM","EM DESTAQUE":"DESTACADO","Alternativa relacionada":"Resultado relacionado","Preço sob consulta":"Precio a consultar",
     "Experimente alterar as palavras, aumentar o intervalo de preço ou retirar alguns filtros. Os resultados de Procuro & Ofereço, quando existirem, aparecem separadamente acima.": "Pruebe a cambiar las palabras, ampliar el rango de precios o quitar algunos filtros. Los resultados de Busco y Ofrezco, si los hay, aparecerán por separado arriba.",
@@ -901,10 +901,10 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Apenas 7% de comissão sobre o faturamento mensal do seu alojamento.":"Solo un 7 % de comisión sobre la facturación mensual de su alojamiento.",
     "Proprietários de alojamento: preparem-se para conhecer uma nova oportunidade.":"Propietarios de alojamientos: prepárense para descubrir una nueva oportunidad.","A plataforma de anúncios de Cabo Verde":"La plataforma de anuncios de Cabo Verde",
     "Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.":"Inmuebles, vehículos, productos, servicios y oportunidades — todo en un solo lugar.",
-    "Campanha de lançamento":"Campaña de lanzamiento","50 anúncios gratuitos":"50 anuncios gratis","vagas gratuitas restantes":"plazas gratuitas restantes",
-    "Garanta uma das vagas de lançamento para publicar o seu anúncio gratuitamente.":"Asegura una de las plazas de lanzamiento y publica tu anuncio gratis.",
+    "Campanha de lançamento":"Campaña de lanzamiento","50 anúncios gratuitos · 3 meses":"50 anuncios gratis · 3 meses","vagas gratuitas restantes":"plazas gratuitas restantes",
+    "Garanta uma das 50 vagas de lançamento e publique o seu anúncio gratuitamente durante 3 meses.":"Asegura una de las primeras 50 plazas y publica tu anuncio gratis durante 3 meses.",
     "Vagas já utilizadas":"Plazas utilizadas","0 vagas":"0 plazas","50 vagas":"50 plazas","% preenchido":"% completado",
-    "anúncio(s) publicado(s) neste momento":"anuncio(s) publicado(s) actualmente","Após a campanha:":"Después de la campaña:","por anúncio":"por anuncio",
+    "anúncio(s) publicado(s) neste momento":"anuncio(s) publicado(s) actualmente","Após os 3 meses gratuitos:":"Después de los 3 meses gratis:","por anúncio":"por anuncio",
     "Todas as categorias":"Todas las categorías","Todas as subcategorias":"Todas las subcategorías","Todas as ilhas":"Todas las islas","Todos os concelhos":"Todos los municipios",
     "Categoria":"Categoría","Subcategoria":"Subcategoría","Ilha":"Isla","Concelho":"Municipio","Preço mínimo":"Precio mínimo","Preço máximo":"Precio máximo","Ordenar anúncios":"Ordenar anuncios",
     "Entre na sua conta para consultar os anúncios associados ao seu perfil em qualquer dispositivo.":"Inicia sesión para consultar los anuncios asociados a tu perfil desde cualquier dispositivo.",
@@ -933,9 +933,9 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "É necessária pelo menos uma fotografia. Vídeos são opcionais.":"Se requiere al menos una fotografía. Los vídeos son opcionales.",
     "A carregar gestor de fotografias…":"Cargando el gestor de fotografías…",
     "3. Tipo de anúncio e preço":"3. Tipo de anuncio y precio",
-    "Campanha de lançamento: anúncio Normal gratuito para os primeiros 50.":"Campaña de lanzamiento: anuncio Estándar gratis para los primeros 50.",
+    "Os primeiros 50 anúncios Normais são gratuitos durante 3 meses a partir da publicação. Após esse período, a renovação custa 1.500 CVE por anúncio.":"Los primeros 50 anuncios Estándar son gratis durante 3 meses desde su publicación. Después, la renovación cuesta 1.500 CVE por anuncio.",
     "Durante a campanha, os destaques Premium são atribuídos gratuitamente pela administração a anúncios selecionados.":"Durante la campaña, la administración ofrece destacados Premium gratuitos a anuncios seleccionados.",
-    "Escolha uma das duas modalidades. Ambas têm duração de 30 dias.":"Elige una de las dos modalidades. Ambas duran 30 días.",
+    "Depois de esgotadas as 50 vagas gratuitas, cada anúncio Normal custa 1.500 CVE por 30 dias. O anúncio Premium custa 2.500 CVE por 30 dias.":"Cuando se agoten las 50 plazas gratuitas, el anuncio Estándar costará 1.500 CVE por 30 días y el Premium 2.500 CVE por 30 días.",
     "Anúncio Normal — 1.500 CVE":"Anuncio Estándar — 1.500 CVE",
     "Publicação durante 30 dias":"Publicado durante 30 días",
     "Anúncio Premium — 2.500 CVE":"Anuncio Premium — 2.500 CVE",
@@ -1944,8 +1944,9 @@ export default function App() {
   // Ativar apenas depois de validar e publicar o fluxo de cobrança.
   const paidListingsEnabled = true;
   const [usedFreeSlots, setUsedFreeSlots] = useState(0);
+  const [campaignStatusLoaded, setCampaignStatusLoaded] = useState(false);
   const freeSlotsRemaining = Math.max(0, totalFreeSlots - usedFreeSlots);
-  const canClaimFreeSlot = freeSlotsRemaining > 0;
+  const canClaimFreeSlot = campaignStatusLoaded && freeSlotsRemaining > 0;
 
   useEffect(() => {
     setPaymentMethod(canClaimFreeSlot ? "free_launch" : "bank_transfer");
@@ -1961,6 +1962,7 @@ export default function App() {
         return;
       }
       setUsedFreeSlots(Number(data?.used ?? 0));
+      setCampaignStatusLoaded(true);
     }
     loadCampaignStatus();
     return () => { active = false; };
@@ -2529,7 +2531,7 @@ export default function App() {
                 <span>CABO</span><span style={{ color: "#38D6A0" }}>VERDE</span> <span style={{ color: "#FFD43B" }}>CONECTA</span>
               </strong>
               <div className="site-brand-campaign" style={{ fontSize: "0.82rem", color: "#38D6A0", fontWeight: 600 }}>
-                {t("Campanha de lançamento: até 50 anúncios gratuitos · Após campanha: 1.500 CVE")}
+                {t("Campanha de lançamento: até 50 anúncios gratuitos · 3 meses · Após campanha: 1.500 CVE")}
               </div>
             </div>
           </div>
@@ -2813,7 +2815,7 @@ export default function App() {
                   {t("Campanha de lançamento")}
                 </div>
                 <span style={{ padding: "0.38rem 0.72rem", borderRadius: 999, border: "1px solid rgba(56,214,160,.3)", background: "rgba(56,214,160,.09)", color: "#8EF0C8", fontSize: "0.76rem", fontWeight: 750 }}>
-                  {t("50 anúncios gratuitos")}
+                  {t("50 anúncios gratuitos · 3 meses")}
                 </span>
               </div>
 
@@ -2821,19 +2823,19 @@ export default function App() {
                 <div style={{ flex: "1 1 220px", minWidth: 0 }}>
                   <div style={{ display: "flex", alignItems: "baseline", gap: "0.65rem", flexWrap: "wrap" }}>
                     <strong style={{ color: "#F8FAFC", fontSize: "clamp(3rem, 8vw, 4.5rem)", lineHeight: 0.95, letterSpacing: "-0.07em", fontWeight: 900, fontVariantNumeric: "tabular-nums" }}>
-                      {freeSlotsRemaining}
+                      {campaignStatusLoaded ? freeSlotsRemaining : "…"}
                     </strong>
                     <span style={{ color: "#8EF0C8", fontSize: "clamp(1rem, 2.4vw, 1.25rem)", fontWeight: 800 }}>{t("vagas gratuitas restantes")}</span>
                   </div>
                   <p style={{ margin: "0.55rem 0 0", color: "#B5C3D8", fontSize: "0.86rem", lineHeight: 1.55 }}>
-                    {t("Garanta uma das vagas de lançamento para publicar o seu anúncio gratuitamente.")}
+                    {t("Garanta uma das 50 vagas de lançamento e publique o seu anúncio gratuitamente durante 3 meses.")}
                   </p>
                 </div>
 
                 <div style={{ flex: "1 1 270px", minWidth: 0, maxWidth: 440, width: "100%", padding: "1rem", borderRadius: 14, border: "1px solid rgba(181,195,216,0.14)", background: "rgba(7,11,24,.34)" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.7rem" }}>
                     <span style={{ color: "#DCE7F5", fontSize: "0.84rem", fontWeight: 700 }}>{t("Vagas já utilizadas")}</span>
-                    <strong style={{ color: "#F8FAFC", fontSize: "1.05rem", fontWeight: 850, fontVariantNumeric: "tabular-nums" }}>{usedFreeSlots} <span style={{ color: "#8FA2BD", fontSize: "0.82rem", fontWeight: 600 }}>/ {totalFreeSlots}</span></strong>
+                    <strong style={{ color: "#F8FAFC", fontSize: "1.05rem", fontWeight: 850, fontVariantNumeric: "tabular-nums" }}>{campaignStatusLoaded ? usedFreeSlots : "…"} <span style={{ color: "#8FA2BD", fontSize: "0.82rem", fontWeight: 600 }}>/ {totalFreeSlots}</span></strong>
                   </div>
                   <div
                     role="progressbar"
@@ -2843,11 +2845,11 @@ export default function App() {
                     aria-valuenow={Math.min(totalFreeSlots, usedFreeSlots)}
                     style={{ height: 11, borderRadius: 99, overflow: "hidden", background: "rgba(181,195,216,.15)", boxShadow: "inset 0 1px 3px rgba(0,0,0,.25)" }}
                   >
-                    <div style={{ width: Math.min(100, (usedFreeSlots / totalFreeSlots) * 100) + "%", height: "100%", borderRadius: 99, background: "linear-gradient(90deg, #38D6A0 0%, #60A5FA 100%)", transition: "width .55s ease" }} />
+                    <div style={{ width: Math.min(100, (campaignStatusLoaded ? usedFreeSlots : 0) / totalFreeSlots * 100) + "%", height: "100%", borderRadius: 99, background: "linear-gradient(90deg, #38D6A0 0%, #60A5FA 100%)", transition: "width .55s ease" }} />
                   </div>
                   <div style={{ display: "flex", justifyContent: "space-between", gap: "0.5rem", marginTop: "0.55rem", color: "#8FA2BD", fontSize: "0.72rem" }}>
                     <span>{t("0 vagas")}</span>
-                    <span>{Math.round(Math.min(100, (usedFreeSlots / totalFreeSlots) * 100))}{t("% preenchido")}</span>
+                    <span>{campaignStatusLoaded ? Math.round(Math.min(100, (usedFreeSlots / totalFreeSlots) * 100)) + t("% preenchido") : "A verificar…"}</span>
                     <span>{t("50 vagas")}</span>
                   </div>
                 </div>
@@ -2857,7 +2859,7 @@ export default function App() {
                 <span style={{ color: "#B5C3D8", fontSize: "0.78rem" }}>
                   <strong style={{ color: "#F8FAFC" }}>{listings.filter((item) => item.listingStatus === "published").length}</strong> {t("anúncio(s) publicado(s) neste momento")}
                 </span>
-                <span style={{ color: "#9FB0C8", fontSize: "0.78rem" }}>{t("Após a campanha:")} <strong style={{ color: "#F8FAFC" }}>1.500 CVE</strong> por anúncio</span>
+                <span style={{ color: "#9FB0C8", fontSize: "0.78rem" }}>{t("Após os 3 meses gratuitos:")} <strong style={{ color: "#F8FAFC" }}>1.500 CVE</strong> por anúncio</span>
               </div>
             </section>
 
@@ -3340,12 +3342,12 @@ export default function App() {
                 <strong style={{ fontSize: "0.92rem", color: "#F8FAFC" }}>{t("3. Tipo de anúncio e preço")}</strong>
                 {canClaimFreeSlot ? (
                   <>
-                    <div style={{ color: "#86EFAC", fontSize: ".9rem", fontWeight: 750 }}>{t("Campanha de lançamento: anúncio Normal gratuito para os primeiros 50.")}</div>
+                    <div style={{ color: "#86EFAC", fontSize: ".9rem", fontWeight: 750 }}>{t("Os primeiros 50 anúncios Normais são gratuitos durante 3 meses a partir da publicação. Após esse período, a renovação custa 1.500 CVE por anúncio.")}</div>
                     <p style={{ margin: 0, color: "#B5C3D8", fontSize: ".82rem", lineHeight: 1.5 }}>{t("Durante a campanha, os destaques Premium são atribuídos gratuitamente pela administração a anúncios selecionados.")}</p>
                   </>
                 ) : (
                   <>
-                    <p style={{ margin: 0, color: "#B5C3D8", fontSize: ".82rem" }}>{t("Escolha uma das duas modalidades. Ambas têm duração de 30 dias.")}</p>
+                    <p style={{ margin: 0, color: "#B5C3D8", fontSize: ".82rem" }}>{t("Depois de esgotadas as 50 vagas gratuitas, cada anúncio Normal custa 1.500 CVE por 30 dias. O anúncio Premium custa 2.500 CVE por 30 dias.")}</p>
                     <label style={{ display: "flex", alignItems: "center", gap: ".7rem", border: publicationPlan === "normal" ? "2px solid #60A5FA" : "1px solid rgba(148,163,184,.3)", borderRadius: 11, padding: ".85rem", cursor: "pointer" }}>
                       <input type="radio" name="publicationPlan" value="normal" checked={publicationPlan === "normal"} onChange={() => setPublicationPlan("normal")} />
                       <span style={{ display: "grid", gap: ".15rem" }}><strong style={{ color: "#F8FAFC" }}>{t("Anúncio Normal — 1.500 CVE")}</strong><span style={{ color: "#AFC0D6", fontSize: ".78rem" }}>{t("Publicação durante 30 dias")}</span></span>
@@ -3388,7 +3390,7 @@ export default function App() {
                 )}
               </div>
 
-              <button type="submit" disabled={isSubmitting} style={{ ...primaryBtnStyle, opacity: isSubmitting ? 0.72 : 1, cursor: isSubmitting ? "wait" : "pointer", minHeight: 48 }}>
+              <button type="submit" disabled={isSubmitting || !campaignStatusLoaded} style={{ ...primaryBtnStyle, opacity: isSubmitting || !campaignStatusLoaded ? 0.72 : 1, cursor: isSubmitting || !campaignStatusLoaded ? "wait" : "pointer", minHeight: 48 }}>
                 {t(isSubmitting ? "A publicar anúncio… Não feche esta página" : "Publicar Anúncio")}
               </button>
             </form>
