@@ -36,7 +36,7 @@ const copy: Record<Language, Record<string, string>> = {
     submit: "Publicar pedido",
     signin: "Iniciar sessão para publicar",
     signinNote: "Para proteger o seu pedido e permitir que o possa cancelar, precisa de entrar na sua conta.",
-    privacy: "O seu número não aparece publicamente. Só prestadores com conta ativa e página profissional ativa podem consultar o pedido. O pedido termina automaticamente após 7 dias.",
+    privacy: "O seu número não aparece publicamente. Só prestadores com conta ativa, página profissional ativa e pelo menos um anúncio aprovado podem consultar o pedido. O pedido termina automaticamente após 7 dias.",
     close: "Cancelar",
     mine: "Os meus pedidos",
     inbox: "Pedidos de serviço na sua área",
@@ -69,7 +69,7 @@ const copy: Record<Language, Record<string, string>> = {
     submit: "Publish request",
     signin: "Sign in to publish",
     signinNote: "Sign in to protect your request and allow you to cancel it.",
-    privacy: "Your number is not public. Only providers with an active account and professional page can view the request. It expires automatically after 7 days.",
+    privacy: "Your number is not public. Only providers with an active account, professional page and at least one approved listing can view the request. It expires automatically after 7 days.",
     close: "Cancel",
     mine: "My requests",
     inbox: "Service requests in your area",
@@ -102,7 +102,7 @@ const copy: Record<Language, Record<string, string>> = {
     submit: "Publier la demande",
     signin: "Se connecter pour publier",
     signinNote: "Connectez-vous pour protéger votre demande et pouvoir l’annuler.",
-    privacy: "Votre numéro n’est pas public. Seuls les prestataires ayant un compte et une page professionnelle actifs peuvent consulter la demande. Elle expire après 7 jours.",
+    privacy: "Votre numéro n’est pas public. Seuls les prestataires ayant un compte actif, une page professionnelle active et au moins une annonce approuvée peuvent consulter la demande. Elle expire après 7 jours.",
     close: "Annuler",
     mine: "Mes demandes",
     inbox: "Demandes de service dans votre région",
@@ -135,7 +135,7 @@ const copy: Record<Language, Record<string, string>> = {
     submit: "Publicar solicitud",
     signin: "Iniciar sesión para publicar",
     signinNote: "Inicie sesión para proteger su solicitud y poder cancelarla.",
-    privacy: "Su número no es público. Solo proveedores con cuenta y página profesional activas pueden consultar la solicitud. Caduca automáticamente después de 7 días.",
+    privacy: "Su número no es público. Solo proveedores con cuenta activa, página profesional activa y al menos un anuncio aprobado pueden consultar la solicitud. Caduca automáticamente después de 7 días.",
     close: "Cancelar",
     mine: "Mis solicitudes",
     inbox: "Solicitudes de servicio en su zona",
@@ -191,15 +191,16 @@ export default function TourismServiceRequests({ user, language, onAuthClick }: 
       setSchemaReady(true);
       if (!user) { setMine([]); setInbox([]); setIsProvider(false); return; }
 
-      const [{ data: own }, { data: page }] = await Promise.all([
+      const [{ data: own }, { data: page }, { data: approvedListing }] = await Promise.all([
         supabase.from("tourism_service_requests")
           .select("id,service_type,island,municipality,requested_date,description,preferred_language,requester_whatsapp,created_at,expires_at")
           .eq("requester_id", user.id).order("created_at", { ascending: false }),
         supabase.from("professional_pages").select("id").eq("owner_id", user.id).eq("status", "active").maybeSingle(),
+        supabase.from("listings").select("id").eq("owner_id", user.id).eq("listing_status", "published").limit(1).maybeSingle(),
       ]);
       if (!active) return;
       setMine((own ?? []) as RequestRow[]);
-      const provider = Boolean(page);
+      const provider = Boolean(page && approvedListing);
       setIsProvider(provider);
       if (provider) {
         const { data: requests } = await supabase.from("tourism_service_requests")
