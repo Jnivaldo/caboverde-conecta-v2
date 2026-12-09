@@ -573,6 +573,28 @@ Object.assign(extendedTranslations.es, {
   "Notícias, rádio e televisão pública.": "Noticias, radio y televisión pública.",
   "Agência Cabo-verdiana de Notícias.": "Agencia Caboverdiana de Noticias."
 });
+
+Object.assign(extendedTranslations.en, {
+  "Turismo e Guia de Viagem de Cabo Verde": "Cabo Verde Tourism and Travel Guide",
+  "Um lugar para começar: Cidade Velha, Santiago": "A place to begin: Cidade Velha, Santiago",
+  "Explore o Pelourinho, a Rua Banana e o Forte Real de São Filipe, respeitando o património e as regras de visita.": "Explore the pillory square, Rua Banana and the Royal Fort of São Filipe, respecting the heritage site and visitor rules.",
+  "Informação geral de apoio ao viajante. Regras de entrada, horários, contactos, disponibilidade de serviços e condições de segurança podem mudar. Confirme sempre com entidades oficiais, transportadoras e prestadores antes de viajar ou reservar.": "General travel information. Entry rules, schedules, contact details, service availability and safety conditions may change. Always confirm with official bodies, transport operators and service providers before travelling or booking.",
+  "Descubra Cabo Verde: guia turístico, ilhas, cultura, roteiros, serviços públicos, transportes, saúde, bancos, telecomunicações e links úteis oficiais.": "Discover Cabo Verde: travel guide, islands, culture, itineraries, public services, transport, healthcare, banks, telecommunications and useful official links."
+});
+Object.assign(extendedTranslations.fr, {
+  "Turismo e Guia de Viagem de Cabo Verde": "Tourisme et guide de voyage du Cap-Vert",
+  "Um lugar para começar: Cidade Velha, Santiago": "Un lieu pour commencer : Cidade Velha, Santiago",
+  "Explore o Pelourinho, a Rua Banana e o Forte Real de São Filipe, respeitando o património e as regras de visita.": "Découvrez le pilori, la rue Banana et le fort royal de São Filipe, dans le respect du patrimoine et des règles de visite.",
+  "Informação geral de apoio ao viajante. Regras de entrada, horários, contactos, disponibilidade de serviços e condições de segurança podem mudar. Confirme sempre com entidades oficiais, transportadoras e prestadores antes de viajar ou reservar.": "Informations générales pour les voyageurs. Les règles d’entrée, horaires, coordonnées, disponibilités et conditions de sécurité peuvent changer. Vérifiez toujours auprès des autorités officielles, transporteurs et prestataires avant de voyager ou de réserver.",
+  "Descubra Cabo Verde: guia turístico, ilhas, cultura, roteiros, serviços públicos, transportes, saúde, bancos, telecomunicações e links úteis oficiais.": "Découvrez le Cap-Vert : guide touristique, îles, culture, itinéraires, services publics, transports, santé, banques, télécommunications et liens officiels utiles."
+});
+Object.assign(extendedTranslations.es, {
+  "Turismo e Guia de Viagem de Cabo Verde": "Turismo y guía de viaje de Cabo Verde",
+  "Um lugar para começar: Cidade Velha, Santiago": "Un lugar para empezar: Cidade Velha, Santiago",
+  "Explore o Pelourinho, a Rua Banana e o Forte Real de São Filipe, respeitando o património e as regras de visita.": "Explore la picota, Rua Banana y el Fuerte Real de São Filipe, respetando el patrimonio y las normas de visita.",
+  "Informação geral de apoio ao viajante. Regras de entrada, horários, contactos, disponibilidade de serviços e condições de segurança podem mudar. Confirme sempre com entidades oficiais, transportadoras e prestadores antes de viajar ou reservar.": "Información general para viajeros. Las normas de entrada, horarios, contactos, disponibilidad de servicios y condiciones de seguridad pueden cambiar. Confirme siempre con organismos oficiales, transportistas y proveedores antes de viajar o reservar.",
+  "Descubra Cabo Verde: guia turístico, ilhas, cultura, roteiros, serviços públicos, transportes, saúde, bancos, telecomunicações e links úteis oficiais.": "Descubra Cabo Verde: guía turística, islas, cultura, itinerarios, servicios públicos, transporte, salud, bancos, telecomunicaciones y enlaces oficiales útiles."
+});
 export default function TourismGuide({onExplore,onPublish,language}:Props) {
   const tr = (value:string) => language === "pt" ? value : (extendedTranslations[language]?.[value] || translations[language]?.[value] || value);
   const [active,setActive] = useState<string>("overview");
@@ -582,7 +604,7 @@ export default function TourismGuide({onExplore,onPublish,language}:Props) {
     document.title = current + " | " + tr("Turismo e Guia de Viagem de Cabo Verde") + " — CaboVerde Conecta";
     let desc = document.querySelector('meta[name="description"]');
     if(!desc){ desc=document.createElement("meta"); desc.setAttribute("name","description"); document.head.appendChild(desc); }
-    desc.setAttribute("content","Descubra Cabo Verde: guia turístico, ilhas, cultura, roteiros, serviços públicos, transportes, saúde, bancos, telecomunicações e links úteis oficiais.");
+    desc.setAttribute("content",tr("Descubra Cabo Verde: guia turístico, ilhas, cultura, roteiros, serviços públicos, transportes, saúde, bancos, telecomunicações e links úteis oficiais."));
     return ()=>{ document.title="CaboVerde Conecta | O mercado digital de Cabo Verde"; };
   },[current,language]);
   const action = (category:string) => onExplore(category);
