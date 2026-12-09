@@ -1381,3 +1381,56 @@ main [class*="directory-card"]:focus-within {
     font-size: .74rem !important;
   }
 }
+
+
+/* INFO directory: clearly differentiated institution cards, without losing contrast. */
+main .info-directory-group .info-directory-card {
+  background: linear-gradient(145deg, #263F60 0%, #1B304B 100%) !important;
+  border: 1px solid rgba(160, 195, 232, .72) !important;
+  border-top: 3px solid #60A5FA !important;
+  box-shadow: 0 9px 24px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255,255,255,.11) !important;
+  padding: 1rem !important;
+}
+main .info-directory-group .info-directory-card:nth-child(4n + 2) {
+  background: linear-gradient(145deg, #254B50 0%, #19383D 100%) !important;
+  border-top-color: #34D399 !important;
+}
+main .info-directory-group .info-directory-card:nth-child(4n + 3) {
+  background: linear-gradient(145deg, #3B4260 0%, #282F49 100%) !important;
+  border-top-color: #A5B4FC !important;
+}
+main .info-directory-group .info-directory-card:nth-child(4n + 4) {
+  background: linear-gradient(145deg, #4A3D35 0%, #332B29 100%) !important;
+  border-top-color: #FBBF24 !important;
+}
+main .info-directory-group .info-directory-card > div:first-child > strong {
+  color: #F8FAFC !important;
+  font-weight: 900 !important;
+  letter-spacing: .005em;
+}
+main .info-directory-group .info-directory-card > p {
+  color: #E2EAF4 !important;
+}
+main .info-directory-group .info-directory-card .info-directory-email,
+main .info-directory-group .info-directory-card .info-directory-email a {
+  color: #F1F5F9 !important;
+}
+main .info-directory-group .info-directory-card .info-directory-actions a:first-child {
+  background: rgba(8, 18, 32, .58) !important;
+  border-color: rgba(203, 213, 225, .62) !important;
+}
+main .info-directory-group .info-directory-card .info-directory-actions a:last-child {
+  background: #087F70 !important;
+  border-color: #6EE7B7 !important;
+}
+@media (max-width: 700px) {
+  main .info-directory-group .info-directory-card {
+    padding: .9rem !important;
+    border-width: 1px !important;
+    border-top-width: 3px !important;
+  }
+  main .info-directory-group .info-directory-card > div:first-child > strong {
+    color: #FACC15 !important;
+    text-shadow: 0 1px 8px rgba(250, 204, 21, .2);
+  }
+}
