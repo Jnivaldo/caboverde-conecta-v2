@@ -3098,6 +3098,8 @@ export default function App() {
 
         {tab === "guide" && (
           <TourismGuide
+            listings={listings}
+            onOpenListing={openListingDetails}
             language={language}
             onExplore={(selectedCategory) => {
               setCategory(selectedCategory);
