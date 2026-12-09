@@ -1330,3 +1330,54 @@ main [class*="directory-card"]:focus-within {
     transform: none !important;
   }
 }
+
+
+/* INFO / tourism section tabs: compact multi-column navigation on phones. */
+@media (max-width: 700px) {
+  main nav[aria-label="Secções do guia de turismo"] {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: .42rem !important;
+    padding: .15rem 0 .8rem !important;
+    align-items: stretch !important;
+  }
+  main nav[aria-label="Secções do guia de turismo"] > button {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: .28rem !important;
+    min-width: 0 !important;
+    min-height: 62px !important;
+    padding: .42rem .25rem !important;
+    border-radius: 10px !important;
+    text-align: center !important;
+    font-size: .72rem !important;
+    line-height: 1.15 !important;
+    font-weight: 800 !important;
+    overflow-wrap: anywhere !important;
+  }
+  main nav[aria-label="Secções do guia de turismo"] > button > span:first-child {
+    flex: 0 0 1.25rem !important;
+    width: 1.25rem !important;
+    height: 1.25rem !important;
+    font-size: .82rem !important;
+    border-radius: 6px !important;
+  }
+  main nav[aria-label="Secções do guia de turismo"] > button > span:last-child {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    text-align: center !important;
+  }
+}
+@media (max-width: 380px) {
+  main nav[aria-label="Secções do guia de turismo"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: .4rem !important;
+  }
+  main nav[aria-label="Secções do guia de turismo"] > button {
+    min-height: 56px !important;
+    font-size: .74rem !important;
+  }
+}
