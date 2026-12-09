@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import type { Listing } from "../data/listingRepository";
 
 type Props = {
@@ -813,6 +813,41 @@ const discoveryDetails: Record<string, {category:string; intro:string; body:stri
 const foodTopics = ["Cachupa","Xerém","Cuscuz cabo-verdiano","Caldo de peixe","Djagacida","Modje de Manel Antóne","Pastel com diabo dentro","Queijo do Fogo"];
 const placeTopics = ["Santa Maria","Salinas de Pedra de Lume","Buracona e Olho Azul","Praia de Santa Mónica","Deserto de Viana","Cidade Velha","Pelourinho","Rua Banana","Fortaleza Real de São Filipe","Tarrafal","Serra Malagueta","Mindelo","Baía das Gatas","Vale do Paul","Fontainhas","Pico do Fogo","Chã das Caldeiras"];
 
+type IslandAdsCarouselProps = {
+  ads: Listing[];
+  islandName: string;
+  onOpenListing: (listing: Listing) => void;
+  tr: (value: string) => string;
+};
+
+function IslandAdsCarousel({ads,islandName,onOpenListing,tr}:IslandAdsCarouselProps) {
+  const railRef = useRef<HTMLDivElement|null>(null);
+  const [paused,setPaused] = useState(false);
+  useEffect(() => {
+    if (paused || ads.length < 2) return;
+    const rail = railRef.current;
+    if (!rail) return;
+    const timer = window.setInterval(() => {
+      const loopWidth = rail.scrollWidth / 2;
+      if (loopWidth <= rail.clientWidth) return;
+      if (rail.scrollLeft >= loopWidth - 1) rail.scrollLeft -= loopWidth;
+      else rail.scrollLeft += 0.65;
+    }, 24);
+    return () => window.clearInterval(timer);
+  }, [ads.length,paused]);
+  const renderCard = (ad:Listing,duplicate=false) => (
+    <button key={duplicate ? `loop-${ad.id}` : ad.id} type="button" tabIndex={duplicate ? -1 : 0} aria-hidden={duplicate || undefined} onClick={()=>!duplicate&&onOpenListing(ad)} style={{flex:"0 0 158px",width:158,minWidth:0,display:"flex",flexDirection:"column",gap:".38rem",padding:".48rem",borderRadius:11,border:"1px solid rgba(148,163,184,.34)",background:"rgba(7,18,32,.78)",color:"#F8FAFC",textAlign:"left",cursor:"pointer",scrollSnapAlign:"start"}}>
+      {ad.image ? <img src={ad.image} alt="" loading="lazy" decoding="async" style={{width:"100%",height:86,objectFit:"cover",borderRadius:8}}/> : <span aria-hidden="true" style={{width:"100%",height:86,borderRadius:8,display:"grid",placeItems:"center",background:"#263F60"}}>⌂</span>}
+      <strong style={{fontSize:".73rem",lineHeight:1.3,overflowWrap:"anywhere"}}>{ad.title}</strong>
+      <span style={{fontSize:".66rem",lineHeight:1.3,color:"#A7F3D0"}}>{tr(ad.category)} · {ad.municipality || islandName}</span>
+    </button>
+  );
+  return <div ref={railRef} role="list" aria-label={tr("Anúncios turísticos nesta ilha")} onPointerEnter={()=>setPaused(true)} onPointerLeave={()=>setPaused(false)} onFocus={()=>setPaused(true)} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget as Node|null))setPaused(false);}} onTouchStart={()=>setPaused(true)} onTouchEnd={()=>setPaused(false)} style={{display:"flex",gap:".6rem",overflowX:"auto",overflowY:"hidden",paddingBottom:".55rem",scrollSnapType:"x proximity",WebkitOverflowScrolling:"touch",scrollbarWidth:"thin",cursor:"grab"}}>
+    {ads.map(ad=>renderCard(ad))}
+    {ads.length>1&&ads.map(ad=>renderCard(ad,true))}
+  </div>;
+}
+
 export default function TourismGuide({onExplore,onPublish,language,listings,onOpenListing}:Props) {
   const [active,setActive] = useState<string>("overview");
   const [openFaq,setOpenFaq] = useState<number>(0);
@@ -841,8 +876,6 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
   const renderIslandListings = (islandName:string) => {
     const islandAds = getIslandListings(islandName);
     if (!islandAds.length) return null;
-    const featured = islandAds[0];
-    const remaining = islandAds.slice(1);
     const expanded = expandedIslandListings === islandName;
     const renderCompactRow = (ad:Listing) => (
       <button key={ad.id} type="button" onClick={()=>onOpenListing(ad)} style={{display:"grid",gridTemplateColumns:"76px minmax(0,1fr)",alignItems:"center",gap:".6rem",padding:".5rem .6rem",borderRadius:10,border:"1px solid rgba(148,163,184,.3)",background:"rgba(7,18,32,.72)",color:"#F8FAFC",textAlign:"left",cursor:"pointer",minWidth:0,width:"100%"}}>
@@ -858,28 +891,8 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
         <strong style={{fontSize:".82rem",color:"#A7F3D0"}}>{tr("Disponível nesta ilha")}</strong>
         <span style={{fontSize:".72rem",color:"#CBD5E1"}}>{islandAds.length} {tr("anúncios")}</span>
       </div>
-      <div style={{marginBottom:".65rem"}}>
-        <div style={{fontSize:".7rem",fontWeight:850,color:"#FBBF24",marginBottom:".35rem"}}>{tr("Destaque")}</div>
-        <button type="button" onClick={()=>onOpenListing(featured)} style={{display:"grid",gridTemplateColumns:"96px minmax(0,1fr)",alignItems:"center",gap:".7rem",padding:".6rem",borderRadius:12,border:"1px solid rgba(110,231,183,.48)",background:"linear-gradient(110deg,rgba(16,185,129,.13),rgba(7,18,32,.78))",color:"#F8FAFC",textAlign:"left",cursor:"pointer",minWidth:0,width:"100%"}}>
-          {featured.image ? <img src={featured.image} alt="" loading="lazy" decoding="async" style={{width:96,height:76,objectFit:"cover",borderRadius:9}}/> : <span aria-hidden="true" style={{width:96,height:76,borderRadius:9,display:"grid",placeItems:"center",background:"#263F60"}}>⌂</span>}
-          <span style={{minWidth:0,display:"grid",gap:".25rem"}}>
-            <strong style={{fontSize:".82rem",lineHeight:1.35,overflowWrap:"anywhere"}}>{featured.title}</strong>
-            <span style={{fontSize:".7rem",color:"#A7F3D0"}}>{tr(featured.category)} · {featured.municipality || islandName}</span>
-            <span style={{fontSize:".68rem",fontWeight:850,color:"#6EE7B7"}}>{tr("Ver anúncio")} ↗</span>
-          </span>
-        </button>
-      </div>
-      {remaining.length>0&&<div>
-        <div style={{fontSize:".7rem",fontWeight:850,color:"#CBD5E1",marginBottom:".4rem"}}>{tr("Mais anúncios")}</div>
-        <div role="list" aria-label={tr("Mais anúncios")} style={{display:"flex",gap:".55rem",overflowX:"auto",overflowY:"hidden",paddingBottom:".5rem",scrollSnapType:"x mandatory",WebkitOverflowScrolling:"touch"}}>
-          {remaining.map(ad=><button key={ad.id} type="button" role="listitem" onClick={()=>onOpenListing(ad)} style={{flex:"0 0 138px",width:138,display:"flex",flexDirection:"column",gap:".35rem",padding:".45rem",borderRadius:11,border:"1px solid rgba(148,163,184,.3)",background:"rgba(7,18,32,.76)",color:"#F8FAFC",textAlign:"left",cursor:"pointer",scrollSnapAlign:"start",minWidth:0}}>
-            {ad.image ? <img src={ad.image} alt="" loading="lazy" decoding="async" style={{width:"100%",height:76,objectFit:"cover",borderRadius:8}}/> : <span aria-hidden="true" style={{width:"100%",height:76,borderRadius:8,display:"grid",placeItems:"center",background:"#263F60"}}>⌂</span>}
-            <strong style={{fontSize:".7rem",lineHeight:1.3,overflowWrap:"anywhere"}}>{ad.title}</strong>
-            <span style={{fontSize:".64rem",lineHeight:1.3,color:"#A7F3D0"}}>{ad.municipality || islandName}</span>
-          </button>)}
-        </div>
-      </div>}
-      {islandAds.length>1&&<div style={{display:"flex",justifyContent:"center",marginTop:".35rem"}}>
+      <IslandAdsCarousel ads={islandAds} islandName={islandName} onOpenListing={onOpenListing} tr={tr}/>
+      {islandAds.length>1&&<div style={{display:"flex",justifyContent:"center",marginTop:".45rem"}}>
         <button type="button" onClick={()=>setExpandedIslandListings(expanded?null:islandName)} aria-expanded={expanded} style={{border:"1px solid rgba(110,231,183,.55)",borderRadius:999,padding:".5rem .9rem",background:"rgba(16,185,129,.12)",color:"#A7F3D0",fontSize:".75rem",fontWeight:850,cursor:"pointer"}}>
           {expanded?tr("Mostrar menos"):tr("Ver todos os anúncios")}
         </button>
@@ -889,7 +902,6 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
       </div>}
     </section>;
   };
-  useEffect(() => { setOpportunityMunicipality("all"); }, [opportunityIsland]);
   const detailImages: Record<string,{src:string;alt:string;credit:string;sourceUrl:string}> = {
     "Santa Maria":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Santa%20Maria%202%20%28Sal%2C%20Cabo%20Verde%29.JPG?width=1200",alt:"Praia e localidade de Santa Maria, ilha do Sal",credit:"Wikimedia Commons · autor e licença na ficha original",sourceUrl:"https://commons.wikimedia.org/wiki/File:Santa_Maria_2_(Sal,_Cabo_Verde).JPG"},
     "Salinas de Pedra de Lume":{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Pedra%20de%20Lume.JPG?width=1200",alt:"Salinas dentro da cratera vulcânica de Pedra de Lume, Sal",credit:"Wikimedia Commons · autor e licença na ficha original",sourceUrl:"https://commons.wikimedia.org/wiki/File:Pedra_de_Lume.JPG"},
