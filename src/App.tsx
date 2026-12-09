@@ -1458,6 +1458,7 @@ function mapDatabaseListing(row: Record<string, unknown>): Listing {
     ownerAccountId: String(row.owner_id ?? ""),
     listingStatus: row.listing_status as ListingStatus,
     isFeatured: row.is_featured === true && (!row.featured_until || new Date(String(row.featured_until)).getTime() > Date.now()),
+    isVerified: row.is_verified === true,
     paymentStatus: (row.payment_status ?? "pending") as PaymentStatus,
     paymentMethod: (row.payment_method ?? "free_launch") as PaymentMethod,
     proofRef: row.proof_ref ? String(row.proof_ref) : undefined,
@@ -1606,6 +1607,8 @@ export default function App() {
   const [featuredPromotions, setFeaturedPromotions] = useState<Array<{ id: string; listing_id: string; owner_id: string; amount_cve: number; duration_days: number; status: string; bank?: "BCA" | "BCN" | null; payment_code?: string | null; payment_reference: string | null; admin_note: string | null; created_at: string; featured_until: string | null }>>([]);
   const [featuredPromotionBusy, setFeaturedPromotionBusy] = useState<string | null>(null);
   const [featuredActionFeedback, setFeaturedActionFeedback] = useState<{ listingId: string; message: string } | null>(null);
+  const [verificationBusy, setVerificationBusy] = useState<string | null>(null);
+  const [verificationFeedback, setVerificationFeedback] = useState<{ listingId: string; message: string } | null>(null);
   const [featuredBank, setFeaturedBank] = useState<"BCA" | "BCN">("BCA");
   const [featuredSchemaAvailable, setFeaturedSchemaAvailable] = useState(false);
   const [auditLogs, setAuditLogs] = useState<string[]>([]);
@@ -2426,6 +2429,29 @@ export default function App() {
     }
   }
 
+  async function toggleListingVerification(item: Listing) {
+    if (!authUser || !canAdmin || item.listingStatus !== "published") return;
+    const nextVerified = !item.isVerified;
+    setVerificationBusy(item.id);
+    setVerificationFeedback({ listingId: item.id, message: nextVerified ? "A registar verificação…" : "A retirar selo…" });
+    try {
+      const { data, error } = await supabase.rpc("set_listing_verified", {
+        p_listing_id: item.id,
+        p_verified: nextVerified,
+      });
+      if (error) throw error;
+      setListings((previous) => previous.map((current) =>
+        current.id === item.id ? { ...current, isVerified: data === true } : current
+      ));
+      addAudit(`Selo de verificação ${nextVerified ? "atribuído" : "retirado"} ao anúncio ${item.id} por ${authUser.email || "administrador"}.`);
+      setVerificationFeedback({ listingId: item.id, message: nextVerified ? "Selo Anúncio Verificado atribuído." : "Selo de verificação retirado." });
+    } catch (error) {
+      setVerificationFeedback({ listingId: item.id, message: "Não foi possível atualizar o selo: " + (error instanceof Error ? error.message : String(error)) });
+    } finally {
+      setVerificationBusy(null);
+    }
+  }
+
   async function deleteListingAsAdmin(item: Listing) {
     if (!authUser || !canAdmin) return;
     const confirmed = window.confirm(
@@ -3091,6 +3117,7 @@ export default function App() {
                         </div>
                         <div className="premium-showcase-content">
                           <span className="premium-category">{t(ad.category)}</span>
+                          {ad.isVerified && <span title="A equipa do CaboVerde Conecta verificou os elementos indicados neste anúncio." style={{ display: "inline-flex", alignItems: "center", gap: ".3rem", marginTop: ".4rem", padding: ".3rem .58rem", borderRadius: 999, background: "rgba(16,185,129,.14)", border: "1px solid rgba(52,211,153,.55)", color: "#6EE7B7", fontSize: ".72rem", fontWeight: 850, width: "fit-content" }}>✓ {t("ANÚNCIO VERIFICADO")}</span>}
                           <h3><a href={`/anuncio/${encodeURIComponent(ad.id)}`} onClick={(event) => { if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); openListingDetails(ad); }} style={{ color: "inherit", textDecoration: "none" }}>{ad.title}</a></h3>
                           <span className="premium-location">⌖ {ad.municipality}{ad.island ? ", " + ad.island : ""}</span>
                           <strong className="premium-price">{ad.price || t("Preço sob consulta")}</strong>
@@ -3128,6 +3155,7 @@ export default function App() {
                     <div className="listing-card-categories" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                       <span style={{ padding: "0.32rem 0.65rem", borderRadius: 999, background: "rgba(96,165,250,0.14)", border: "1px solid rgba(96,165,250,0.28)", color: "#BFDBFE", fontSize: "0.76rem", fontWeight: 750 }}>{t(ad.category)}</span>
                       {ad.isFeatured && <span className="listing-featured-badge"><span aria-hidden="true">✦</span> {t("EM DESTAQUE")}</span>}
+                      {ad.isVerified && <span title="A equipa do CaboVerde Conecta verificou os elementos indicados neste anúncio." style={{ display: "inline-flex", alignItems: "center", gap: ".3rem", padding: ".3rem .58rem", borderRadius: 999, background: "rgba(16,185,129,.14)", border: "1px solid rgba(52,211,153,.55)", color: "#6EE7B7", fontSize: ".72rem", fontWeight: 850, whiteSpace: "nowrap" }}><span aria-hidden="true">✓</span> {t("ANÚNCIO VERIFICADO")}</span>}
                       {query.trim() && getSearchMatch(query, [ad.title, ad.description, ad.category, ad.subcategory, ad.island, ad.municipality]) === "related" && <span title={t(getRelatedSearchReason(query))} style={{ padding: ".3rem .58rem", borderRadius: 999, background: "rgba(251,191,36,.12)", border: "1px solid rgba(251,191,36,.38)", color: "#FDE68A", fontSize: ".7rem", fontWeight: 800 }}>{t("Alternativa relacionada")}</span>}
                       {clockNow - new Date(ad.createdAt).getTime() < 86_400_000 && clockNow >= new Date(ad.createdAt).getTime() && <span style={{ padding: ".28rem .6rem", borderRadius: 999, background: "#FACC15", color: "#172033", fontSize: ".7rem", fontWeight: 900 }} >{t("Novo anúncio")}</span>}
                       {ad.subcategory && <span style={{ color: "#9FB0C8", fontSize: "0.76rem" }}>{t(ad.subcategory)}</span>}
@@ -3704,6 +3732,16 @@ export default function App() {
                   {item.moderationNote && item.listingStatus === "suspended" && <div style={{ color: "#FDE68A", fontSize: ".82rem" }}>Motivo da suspensão: {item.moderationNote}</div>}
 
                   <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginTop: "0.25rem" }}>
+                    <button
+                      type="button"
+                      disabled={item.listingStatus !== "published" || verificationBusy === item.id}
+                      onClick={() => void toggleListingVerification(item)}
+                      title="Atribua o selo apenas depois de confirmar os dados do anúncio."
+                      style={{ ...actionBtnStyle("#0F766E"), opacity: item.listingStatus !== "published" || verificationBusy === item.id ? 0.55 : 1 }}
+                    >
+                      {verificationBusy === item.id ? "A processar…" : item.isVerified ? "Retirar selo de verificado" : "Marcar como verificado"}
+                    </button>
+                    {verificationFeedback?.listingId === item.id && <div role="status" aria-live="polite" style={{ flexBasis: "100%", padding: ".65rem .8rem", borderRadius: 8, border: "1px solid rgba(45,212,191,.35)", background: "rgba(13,148,136,.12)", color: "#99F6E4", fontSize: ".84rem" }}>{verificationFeedback.message}</div>}
                     <button
                       type="button"
                       disabled={!featuredSchemaAvailable || item.listingStatus !== "published" || featuredPromotionBusy === item.id}
