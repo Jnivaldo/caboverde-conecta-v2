@@ -1722,6 +1722,52 @@ export default function App() {
 
   useEffect(() => {
     let active = true;
+    const refreshPublicListings = async () => {
+      const { data, error } = await supabase
+        .from("public_listings")
+        .select("*")
+        .order("created_at", { ascending: false });
+      if (!active || error || !data) {
+        if (error) console.warn("Falha ao atualizar oportunidades públicas em tempo real:", error.message);
+        return;
+      }
+      const published = data
+        .map((row) => mapDatabaseListing(row as Record<string, unknown>))
+        .filter((item) => item.listingStatus === "published");
+      setListings((current) => {
+        const merged = new Map<string, Listing>();
+        for (const item of published) merged.set(item.id, item);
+        if (authUser) {
+          for (const item of current) {
+            if (item.listingStatus !== "published") merged.set(item.id, item);
+          }
+        }
+        return Array.from(merged.values()).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+      });
+    };
+    const channel = supabase
+      .channel("cabo-verde-conecta-info-listings")
+      .on("postgres_changes", { event: "*", schema: "public", table: "listings" }, () => {
+        void refreshPublicListings();
+      })
+      .subscribe();
+    const refreshWhenVisible = () => {
+      if (document.visibilityState === "visible") void refreshPublicListings();
+    };
+    const fallbackTimer = window.setInterval(refreshWhenVisible, 120000);
+    document.addEventListener("visibilitychange", refreshWhenVisible);
+    window.addEventListener("focus", refreshWhenVisible);
+    return () => {
+      active = false;
+      window.clearInterval(fallbackTimer);
+      document.removeEventListener("visibilitychange", refreshWhenVisible);
+      window.removeEventListener("focus", refreshWhenVisible);
+      void supabase.removeChannel(channel);
+    };
+  }, [authUser]);
+
+  useEffect(() => {
+    let active = true;
     async function loadProfessionalPageLinks() {
       const { data, error } = await supabase.from("professional_pages").select("owner_id, slug").eq("status", "active");
       if (!active || error || !data) return;
