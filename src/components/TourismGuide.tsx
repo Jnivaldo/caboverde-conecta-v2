@@ -119,7 +119,7 @@ export default function TourismGuide({onExplore,onPublish}:Props) {
       {[
         {title:"Bancos comerciais autorizados em Cabo Verde",items:[
           ["Banco BAI Cabo Verde","Contas, poupança, crédito, cartões e banca digital.","https://www.bancobai.cv/","Banco comercial","+238 260 23 00"],
-          ["Banco Caboverdiano de Negócios (BCN)","Serviços bancários para particulares e empresas.","https://www.bcn.cv/","Banco comercial"],
+          ["Banco Caboverdiano de Negócios (BCN)","Serviços bancários para particulares e empresas.","https://www.bcn.cv/","Banco comercial","+238 260 49 20 / 800 11 20"],
           ["Banco Comercial do Atlântico (BCA)","Contas, crédito, cartões, serviços digitais e soluções empresariais.","https://www.bca.cv/","Banco comercial","+238 260 09 00"],
           ["BFI Bank","Serviços bancários e soluções financeiras.","https://www.bfibank.com/","Banco comercial","+238 260 40 90"],
           ["Caixa Económica de Cabo Verde","Banca para particulares, empresas, emigrantes e não residentes.","https://www.caixa.cv/","Banco comercial","+238 260 36 00"],
@@ -134,9 +134,9 @@ export default function TourismGuide({onExplore,onPublish}:Props) {
           ["Pró-Garante","Garantias para facilitar o acesso ao financiamento das empresas.","https://progarante.cv/","Apoio empresarial","+238 333 80 12 / 333 80 65"]
         ]},
         {title:"Empresas nacionais, energia e telecomunicações",items:[
-          ["CVTelecom","Telecomunicações, internet e soluções de conectividade.","https://www.cvtelecom.cv/","Telecomunicações"],
+          ["CVTelecom","Telecomunicações, internet e soluções de conectividade.","https://www.cvtelecom.cv/","Telecomunicações","+238 800 10 10"],
           ["Unitel T+","Serviços móveis, internet e comunicações.","https://uniteltmais.cv/","Telecomunicações","+238 330 30 30 / 555"],
-          ["Electra","Serviços de eletricidade e água, informação e apoio ao cliente.","https://www.electra.cv/","Energia e serviços"],
+          ["Electra","Serviços de eletricidade e água, informação e apoio ao cliente.","https://www.electra.cv/","Energia e serviços","+238 800 51 11"],
           ["ENACOL","Combustíveis, lubrificantes e serviços energéticos.","https://www.enacol.cv/","Energia e combustíveis","+238 260 90 30"],
           ["Garantia Seguros","Seguros para particulares e empresas.","https://www.garantia.cv/","Seguros","+238 260 86 00"],
           ["Impar Seguros","Soluções de seguros para pessoas e empresas.","https://www.impar.cv/","Seguros","+238 261 37 65 / 261 14 05 / 261 42 70"]
@@ -147,16 +147,16 @@ export default function TourismGuide({onExplore,onPublish}:Props) {
           ["CVsky","Informações e reservas de ligações aéreas domésticas.","https://www.cvsky.cv/","Companhia aérea","+238 808 20 26"],
           ["CV Interilhas","Rotas, horários e bilhetes de barco entre ilhas.","https://www.cvinterilhas.cv/","Operador marítimo","+238 350 03 30"],
           ["Cabo Verde Airports","Aeroportos, informação aos passageiros e companhias aéreas.","https://www.caboverde-airports.cv/","Infraestrutura aeroportuária"],
-          ["ENAPOR","Portos de Cabo Verde e informação portuária.","https://www.enapor.cv/","Autoridade portuária"]
+          ["ENAPOR","Portos de Cabo Verde e informação portuária.","https://www.enapor.cv/","Autoridade portuária","+238 230 75 00 / 260 90 60"]
         ]},
         {title:"Estado, documentos e comunidade",items:[
           ["Portal Consular","Serviços consulares, passaportes, registos e agendamentos para a diáspora.","https://portalconsular.mnec.gov.cv/","Oficial"],
           ["INPS","Segurança social, contribuições, prestações e informação aos beneficiários.","https://inps.cv/","Instituição pública","+238 260 91 57 / 800 20 08"],
-          ["Direção Nacional de Receitas do Estado","Informações fiscais e serviços de receitas do Estado.","https://www.dnre.gov.cv/","Instituição pública"],
+          ["Direção Nacional de Receitas do Estado","Informações fiscais e serviços de receitas do Estado.","https://www.dnre.gov.cv/","Instituição pública","+238 800 66 66 / 261 77 58 / 261 77 59"],
           ["NOSI","Tecnologias e serviços digitais da administração pública.","https://www.nosi.cv/","Entidade pública","+238 333 62 66 / 333 62 73"]
         ]},
         {title:"Serviços essenciais e utilidades",items:[
-          ["Electra","Eletricidade e água: serviços e informações aos clientes.","https://www.electra.cv/","Empresa de serviços"],
+          ["Electra","Eletricidade e água: serviços e informações aos clientes.","https://www.electra.cv/","Empresa de serviços","+238 800 51 11"],
           ["Águas de Santiago","Serviços de abastecimento de água na região de Santiago.","https://www.ads.cv/","Empresa de serviços"],
           ["Correios de Cabo Verde","Serviços postais e informação sobre envios.","https://www.correios.cv/","Empresa pública","+238 800 10 09"],
           ["CVTelecom","Telecomunicações e serviços de conectividade.","https://www.cvtelecom.cv/","Operador de telecomunicações"]
@@ -164,8 +164,8 @@ export default function TourismGuide({onExplore,onPublish}:Props) {
         {title:"Saúde, segurança e informação",items:[
           ["ERIS","Regulação e informação sobre saúde, medicamentos e segurança sanitária.","https://eris.cv/","Regulador","+238 262 64 10 / 262 24 53 / 231 30 00"],
           ["Proteção Civil e Bombeiros","Alertas, prevenção, informação de risco e emergência.","https://snpcb.cv/","Oficial"],
-          ["INMG","Meteorologia, clima e informação meteorológica.","https://www.inmg.gov.cv/","Instituição pública"],
-          ["Instituto Nacional de Estatística","Estatísticas oficiais e indicadores de Cabo Verde.","https://ine.cv/","Instituição pública"]
+          ["INMG","Meteorologia, clima e informação meteorológica.","https://www.inmg.gov.cv/","Instituição pública","+238 241 16 58 / 241 12 76"],
+          ["Instituto Nacional de Estatística","Estatísticas oficiais e indicadores de Cabo Verde.","https://ine.cv/","Instituição pública","+238 333 65 20"]
         ]},
         {title:"Economia, finanças e conhecimento",items:[
           ["Banco de Cabo Verde","Banco central, câmbios, supervisão e informação financeira.","https://www.bcv.cv/","Banco central"],
