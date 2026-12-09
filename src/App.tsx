@@ -3047,7 +3047,7 @@ export default function App() {
                           <strong className="premium-price">{ad.price || t("Preço sob consulta")}</strong>
                           <div className="premium-card-actions">
                           <button type="button" onClick={() => openListingDetails(ad)} className="premium-details-button">{t("VER ANÚNCIOS COMPLETOS")} <span aria-hidden="true">→</span></button>
-                          {ad.whatsapp ? <a className="premium-whatsapp-button" href={`https://wa.me/${ad.whatsapp.replace(/\\D/g, "")}?text=${encodeURIComponent(t("Olá! Tenho interesse no anúncio ") + ad.title + t(" publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!"))}`} target="_blank" rel="noopener noreferrer" aria-label={t("Entrar em contacto com o anunciante pelo WhatsApp")}>{t("ENTRAR EM CONTACTO - WHATSAPP")}</a> : <span className="premium-whatsapp-disabled" aria-label={t("Anunciante sem WhatsApp indicado")}>{t("WhatsApp indisponível")}</span>}
+                          {ad.whatsapp ? <a className="premium-whatsapp-button" href={`https://wa.me/${ad.whatsapp.replace(/\\D/g, "")}?text=${encodeURIComponent(t("Olá! Tenho interesse no anúncio ") + ad.title + t(" publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!") + "\n\nConheça também o nosso site: https://www.caboverdeconecta.com")}`} target="_blank" rel="noopener noreferrer" aria-label={t("Entrar em contacto com o anunciante pelo WhatsApp")}>{t("ENTRAR EM CONTACTO - WHATSAPP")}</a> : <span className="premium-whatsapp-disabled" aria-label={t("Anunciante sem WhatsApp indicado")}>{t("WhatsApp indisponível")}</span>}
                         </div>
                         </div>
                       </article>
@@ -3101,7 +3101,7 @@ export default function App() {
                       {ad.whatsapp && (
                         <a
                           href={`https://api.whatsapp.com/send?phone=${ad.whatsapp.replace(/\D/g, "")}&text=${encodeURIComponent(
-                            `${t("Olá! Tenho interesse no anúncio ")}"${ad.title}" ${t("publicado no CaboVerde Conecta. Categoria:")} ${t(ad.category)}. ${t("Localização:")} ${ad.municipality}, ${ad.island}. ${ad.price ? `${t("Preço anunciado:")} ${ad.price}. ` : ""}${t("Gostaria de saber se ainda está disponível e obter mais informações. Obrigado(a)!")}`
+                            `${t("Olá! Tenho interesse no anúncio ")}"${ad.title}" ${t("publicado no CaboVerde Conecta. Categoria:")} ${t(ad.category)}. ${t("Localização:")} ${ad.municipality}, ${ad.island}. ${ad.price ? `${t("Preço anunciado:")} ${ad.price}. ` : ""}${t("Gostaria de saber se ainda está disponível e obter mais informações. Obrigado(a)!")}\n\nConheça também o nosso site: https://www.caboverdeconecta.com`
                           )}`}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -3839,7 +3839,7 @@ export default function App() {
                 <button type="button" onClick={() => { void navigator.clipboard?.writeText(`https://www.caboverdeconecta.com/anuncio/${encodeURIComponent(selectedListing.id)}`); setFeedback(t("Link do anúncio copiado.")); }} style={{ ...secondaryBtnStyle, padding: ".4rem .65rem", fontSize: ".78rem" }} >{t("Copiar link")}</button>
               </div>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap", paddingTop: ".3rem" }}>
-                {selectedListing.whatsapp && <a href={`https://api.whatsapp.com/send?phone=${selectedListing.whatsapp.replace(/\\D/g,"")}&text=${encodeURIComponent(t("Olá! Tenho interesse no anúncio ")+selectedListing.title+t(" publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!"))}`} target="_blank" rel="noopener noreferrer" style={{ ...whatsappBtnStyle, padding: ".85rem", minWidth: 220 }}>{t("Contactar via WhatsApp")}</a>}
+                {selectedListing.whatsapp && <a href={`https://api.whatsapp.com/send?phone=${selectedListing.whatsapp.replace(/\\D/g,"")}&text=${encodeURIComponent(t("Olá! Tenho interesse no anúncio ")+selectedListing.title+t(" publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!") + "\n\nConheça também o nosso site: https://www.caboverdeconecta.com")}`} target="_blank" rel="noopener noreferrer" style={{ ...whatsappBtnStyle, padding: ".85rem", minWidth: 220 }}>{t("Contactar via WhatsApp")}</a>}
                 {selectedListing.phone && <a href={`tel:${selectedListing.phone.replace(/\\D/g,"")}`} style={{ ...callLinkStyle, padding: ".85rem" }} >{t("Ligar ao anunciante")}</a>}
               </div>
               <p style={{ margin: 0, color: "#94A3B8", fontSize: ".82rem" }} >{t("Contacte diretamente o anunciante e confirme os detalhes antes de qualquer negócio.")}</p>
