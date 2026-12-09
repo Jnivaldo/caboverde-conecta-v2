@@ -1479,3 +1479,48 @@ main .listing-card-grid > article.listing-card .listing-card-price {
     border-top-width: 3px !important;
   }
 }
+
+
+/* INFO / Tourism Guide: apply the same premium multi-tone finish to every remaining content card. */
+#tourism-content .tourism-info-card {
+  background: linear-gradient(145deg, #263F60 0%, #1B304B 100%) !important;
+  border: 1px solid rgba(160, 195, 232, .72) !important;
+  border-top: 3px solid #60A5FA !important;
+  border-radius: 16px !important;
+  box-shadow: 0 9px 24px rgba(0, 0, 0, .34), inset 0 1px 0 rgba(255,255,255,.11) !important;
+  color: #F8FAFC !important;
+}
+#tourism-content .tourism-info-card:nth-child(4n + 2) {
+  background: linear-gradient(145deg, #254B50 0%, #19383D 100%) !important;
+  border-top-color: #34D399 !important;
+  border-color: rgba(110, 210, 184, .62) !important;
+}
+#tourism-content .tourism-info-card:nth-child(4n + 3) {
+  background: linear-gradient(145deg, #3B4260 0%, #282F49 100%) !important;
+  border-top-color: #A5B4FC !important;
+  border-color: rgba(165, 180, 252, .66) !important;
+}
+#tourism-content .tourism-info-card:nth-child(4n + 4) {
+  background: linear-gradient(145deg, #4A3D35 0%, #332B29 100%) !important;
+  border-top-color: #FBBF24 !important;
+  border-color: rgba(251, 191, 36, .58) !important;
+}
+#tourism-content .tourism-info-card h3,
+#tourism-content .tourism-info-card > strong {
+  color: #F8FAFC !important;
+  font-weight: 850 !important;
+}
+#tourism-content .tourism-info-card p {
+  color: #E2EAF4 !important;
+}
+#tourism-content .tourism-info-card.tourism-alert-card {
+  background: linear-gradient(145deg, #542D38 0%, #351F2A 100%) !important;
+  border: 1px solid rgba(248, 113, 113, .65) !important;
+  border-top: 3px solid #F87171 !important;
+}
+@media (max-width: 700px) {
+  #tourism-content .tourism-info-card {
+    border-radius: 14px !important;
+    padding: .85rem !important;
+  }
+}
