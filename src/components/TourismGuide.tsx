@@ -829,7 +829,7 @@ function IslandAdsCarousel({ads,islandName,onOpenListing,tr}:IslandAdsCarouselPr
     </a>
   );
   return <div className="cvc-island-marquee" role="region" aria-label={tr("Anúncios turísticos nesta ilha")} style={{width:"100%",overflow:"hidden",position:"relative",touchAction:"pan-y"}}>
-    <style>{`@keyframes cvc-island-marquee-motion{from{transform:translateX(0)}to{transform:translateX(-50%)}}.cvc-island-marquee-track{display:flex;width:max-content;flex-wrap:nowrap;gap:.6rem;animation:cvc-island-marquee-motion ${Math.max(ads.length*7,24)}s linear infinite;will-change:transform}.cvc-island-marquee:hover .cvc-island-marquee-track,.cvc-island-marquee:focus-within .cvc-island-marquee-track{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.cvc-island-marquee-track{animation:none;overflow-x:auto;max-width:100%}}`}</style>
+    <style>{`@keyframes cvc-island-marquee-motion{from{transform:translateX(0)}to{transform:translateX(-50%)}}.cvc-island-marquee-track{display:flex;width:max-content;flex-wrap:nowrap;gap:.6rem;animation:${ads.length > 1 ? `cvc-island-marquee-motion ${Math.max(ads.length*7,24)}s linear infinite` : "none"};will-change:transform}.cvc-island-marquee:hover .cvc-island-marquee-track,.cvc-island-marquee:focus-within .cvc-island-marquee-track{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.cvc-island-marquee-track{animation:none;overflow-x:auto;max-width:100%}}`}</style>
     <div className="cvc-island-marquee-track">
       {ads.map(ad=>renderCard(ad))}
       {ads.length > 1 && ads.map(ad=>renderCard(ad,true))}
