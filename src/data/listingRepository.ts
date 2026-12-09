@@ -20,6 +20,8 @@ export interface Listing {
   listingStatus: ListingStatus;
   /** True only when an administrator selects this published listing for premium display. */
   isFeatured?: boolean;
+  /** Assigned only by an active administrator after a manual review. */
+  isVerified?: boolean;
   paymentStatus: PaymentStatus;
   paymentMethod: PaymentMethod;
   proofRef?: string;
