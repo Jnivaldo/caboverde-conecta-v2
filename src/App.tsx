@@ -3149,8 +3149,16 @@ export default function App() {
             language={language}
             onExplore={(selectedCategory) => {
               setCategory(selectedCategory);
+              setSubcategory("");
+              setQuery("");
+              setIsland("");
+              setMunicipality("");
+              setMinPrice("");
+              setMaxPrice("");
               setTab("home");
-              window.scrollTo({ top: 0, behavior: "smooth" });
+              window.setTimeout(() => {
+                document.getElementById("public-listings-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }, 180);
             }}
             onPublish={() => setTab("publish")}
           />
