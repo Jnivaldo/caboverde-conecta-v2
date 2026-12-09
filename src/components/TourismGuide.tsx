@@ -853,7 +853,7 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
   const renderMunicipalitySelector = (islandName:string) => {
     const islandAds = getIslandListings(islandName);
     const municipalities = Array.from(new Set(islandAds.map((listing) => (listing.municipality || "").trim()).filter(Boolean))).sort((a,b)=>a.localeCompare(b,"pt"));
-    if (municipalities.length < 2) return null;
+    if (municipalities.length < 1) return null;
     return <select aria-label={`${tr("Selecionar concelho")} — ${islandName}`} value={municipalityByIsland[normalizePlace(islandName)] || ""} onChange={(event)=>setMunicipalityByIsland(current=>({...current,[normalizePlace(islandName)]:event.target.value}))} style={{maxWidth:"145px",minWidth:0,padding:".32rem .5rem",borderRadius:9,border:"1px solid rgba(148,163,184,.5)",background:"#10243A",color:"#F8FAFC",fontSize:".72rem",fontWeight:700}}>
       <option value="">{tr("Todos os concelhos")}</option>
       {municipalities.map(municipality=><option key={municipality} value={municipality}>{municipality}</option>)}
