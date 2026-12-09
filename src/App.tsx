@@ -3098,6 +3098,7 @@ export default function App() {
 
         {tab === "guide" && (
           <TourismGuide
+            language={language}
             onExplore={(selectedCategory) => {
               setCategory(selectedCategory);
               setTab("home");
