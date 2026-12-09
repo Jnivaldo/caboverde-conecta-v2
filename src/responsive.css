@@ -1434,3 +1434,48 @@ main .info-directory-group .info-directory-card .info-directory-actions a:last-c
     text-shadow: 0 1px 8px rgba(250, 204, 21, .2);
   }
 }
+
+
+/* Premium multi-tone card language extended to the rest of the marketplace. */
+main .listing-card-grid > article.listing-card:nth-child(4n + 1) {
+  background: linear-gradient(145deg, #263F60 0%, #1B304B 100%) !important;
+  border-color: rgba(160, 195, 232, .72) !important;
+  border-top: 3px solid #60A5FA !important;
+}
+main .listing-card-grid > article.listing-card:nth-child(4n + 2) {
+  background: linear-gradient(145deg, #254B50 0%, #19383D 100%) !important;
+  border-color: rgba(110, 210, 184, .62) !important;
+  border-top: 3px solid #34D399 !important;
+}
+main .listing-card-grid > article.listing-card:nth-child(4n + 3) {
+  background: linear-gradient(145deg, #3B4260 0%, #282F49 100%) !important;
+  border-color: rgba(165, 180, 252, .66) !important;
+  border-top: 3px solid #A5B4FC !important;
+}
+main .listing-card-grid > article.listing-card:nth-child(4n + 4) {
+  background: linear-gradient(145deg, #4A3D35 0%, #332B29 100%) !important;
+  border-color: rgba(251, 191, 36, .58) !important;
+  border-top: 3px solid #FBBF24 !important;
+}
+main .listing-card-grid > article.listing-card .listing-card-content {
+  background: transparent !important;
+}
+main .listing-card-grid > article.listing-card .listing-card-title,
+main .listing-card-grid > article.listing-card .listing-card-content h3 {
+  color: #F8FAFC !important;
+  font-weight: 850 !important;
+}
+main .listing-card-grid > article.listing-card .listing-card-location,
+main .listing-card-grid > article.listing-card .listing-card-content p {
+  color: #DCE6F2 !important;
+}
+main .listing-card-grid > article.listing-card .listing-card-price {
+  border-color: rgba(226, 232, 240, .28) !important;
+  background: rgba(5, 14, 27, .38) !important;
+}
+@media (max-width: 700px) {
+  main .listing-card-grid > article.listing-card {
+    border-radius: 15px !important;
+    border-top-width: 3px !important;
+  }
+}
