@@ -1527,3 +1527,62 @@ main .listing-card-grid > article.listing-card .listing-card-price {
 
 .culture-detail-link{display:inline-flex;align-items:center;gap:.35rem;max-width:100%;border:1px solid rgba(110,231,183,.48);border-radius:999px;padding:.48rem .72rem;background:rgba(8,47,48,.72);color:#D1FAE5;font:inherit;font-size:.86rem;font-weight:800;line-height:1.25;text-align:left;cursor:pointer;transition:background .16s ease,border-color .16s ease,transform .16s ease}
 .culture-detail-link:hover,.culture-detail-link:focus-visible{background:#0F766E;border-color:#A7F3D0;color:#FFF;outline:2px solid rgba(167,243,208,.45);outline-offset:2px}
+
+
+/* Accessible mobile search controls: clear focus, comfortable taps and stable layout. */
+.home-search-spotlight .home-search-input,
+.home-search-spotlight .home-search-select,
+.home-search-spotlight .home-search-submit,
+.home-search-spotlight .home-search-chip {
+  -webkit-tap-highlight-color: transparent;
+}
+.home-search-spotlight .home-search-input:focus-visible,
+.home-search-spotlight .home-search-select:focus-visible,
+.home-search-spotlight .home-search-submit:focus-visible,
+.home-search-spotlight .home-search-chip:focus-visible {
+  outline: 3px solid #38D6A0 !important;
+  outline-offset: 3px;
+}
+.home-search-spotlight .home-search-input:focus {
+  box-shadow: inset 0 0 0 2px #2563EB;
+}
+@media (max-width: 760px) {
+  .home-search-spotlight .home-search-input {
+    min-height: 58px;
+    padding-inline: 1rem;
+    font-size: 16px;
+  }
+  .home-search-spotlight .home-search-select {
+    min-height: 50px;
+    font-size: 15px;
+  }
+  .home-search-spotlight .home-search-submit {
+    min-height: 52px;
+    font-size: 1rem;
+  }
+  .home-search-spotlight .home-search-chip {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 420px) {
+  .home-search-spotlight {
+    padding: 1rem !important;
+    border-radius: 17px !important;
+  }
+  .home-search-spotlight .home-search-form {
+    gap: .55rem;
+    padding: .55rem;
+  }
+  .home-search-spotlight .home-search-quick {
+    gap: .45rem;
+  }
+  .home-search-spotlight .home-search-chip {
+    padding-inline: .25rem;
+    line-height: 1.2;
+  }
+}
