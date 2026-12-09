@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./responsive.css";import type { User } from "@supabase/supabase-js";
 import { supabase } from "./lib/supabase";
 import TranslatedListingContent from "./components/TranslatedListingContent";
+import TourismGuide from "./components/TourismGuide";
 type SiteLanguage = "pt" | "en" | "fr" | "es";
 const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   pt: {},
@@ -1552,7 +1553,7 @@ function ListingDescription({ description, language = "pt" }: { description: str
 
 export default function App() {
   useEffect(() => { document.getElementById('homepage-seo-content')?.remove(); }, []);
-  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers">(() => new URLSearchParams(window.location.search).has("cv") ? "careers" : "home");
+  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide">(() => new URLSearchParams(window.location.search).has("cv") ? "careers" : "home");
   const [language, setLanguage] = useState<SiteLanguage>(() => {
     try {
       const saved = window.localStorage.getItem("cv-conecta-language");
@@ -1717,6 +1718,52 @@ export default function App() {
     loadSharedListings();
     loadAccountRole();
     return () => { active = false; };
+  }, [authUser]);
+
+  useEffect(() => {
+    let active = true;
+    const refreshPublicListings = async () => {
+      const { data, error } = await supabase
+        .from("public_listings")
+        .select("*")
+        .order("created_at", { ascending: false });
+      if (!active || error || !data) {
+        if (error) console.warn("Falha ao atualizar oportunidades públicas em tempo real:", error.message);
+        return;
+      }
+      const published = data
+        .map((row) => mapDatabaseListing(row as Record<string, unknown>))
+        .filter((item) => item.listingStatus === "published");
+      setListings((current) => {
+        const merged = new Map<string, Listing>();
+        for (const item of published) merged.set(item.id, item);
+        if (authUser) {
+          for (const item of current) {
+            if (item.listingStatus !== "published") merged.set(item.id, item);
+          }
+        }
+        return Array.from(merged.values()).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+      });
+    };
+    const channel = supabase
+      .channel("cabo-verde-conecta-info-listings")
+      .on("postgres_changes", { event: "*", schema: "public", table: "listings" }, () => {
+        void refreshPublicListings();
+      })
+      .subscribe();
+    const refreshWhenVisible = () => {
+      if (document.visibilityState === "visible") void refreshPublicListings();
+    };
+    const fallbackTimer = window.setInterval(refreshWhenVisible, 120000);
+    document.addEventListener("visibilitychange", refreshWhenVisible);
+    window.addEventListener("focus", refreshWhenVisible);
+    return () => {
+      active = false;
+      window.clearInterval(fallbackTimer);
+      document.removeEventListener("visibilitychange", refreshWhenVisible);
+      window.removeEventListener("focus", refreshWhenVisible);
+      void supabase.removeChannel(channel);
+    };
   }, [authUser]);
 
   useEffect(() => {
@@ -2495,6 +2542,7 @@ export default function App() {
                 { key: "account", label: t("Minha Conta") },
                 ...(authUser ? [{ key: "myListings", label: t("Os Meus Anúncios") }] : []),
                 { key: "home", label: t("Início") },
+                { key: "guide", label: t("INFO · Turismo & Guia") },
                 { key: "publish", label: t("Publicar Anúncio") },
                 { key: "requests", label: t("Procuro & Ofereço") },
                 { key: "careers", label: t("Talentos & Carreiras") },
@@ -3092,6 +3140,28 @@ export default function App() {
           <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>A carregar Empresas & Recrutadores…</div>}>
             <EmployerRecruiterPortal user={authUser} onAuthClick={() => setTab("account")} />
           </React.Suspense>
+        )}
+
+        {tab === "guide" && (
+          <TourismGuide
+            listings={listings}
+            onOpenListing={openListingDetails}
+            language={language}
+            onExplore={(selectedCategory) => {
+              setCategory(selectedCategory);
+              setSubcategory("");
+              setQuery("");
+              setIsland("");
+              setMunicipality("");
+              setMinPrice("");
+              setMaxPrice("");
+              setTab("home");
+              window.setTimeout(() => {
+                document.getElementById("public-listings-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }, 180);
+            }}
+            onPublish={() => setTab("publish")}
+          />
         )}
 
         {tab === "publish" && (
