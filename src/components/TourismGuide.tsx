@@ -822,11 +822,11 @@ type IslandAdsCarouselProps = {
 
 function IslandAdsCarousel({ads,islandName,onOpenListing,tr}:IslandAdsCarouselProps) {
   const renderCard = (ad:Listing,duplicate=false) => (
-    <button key={duplicate ? `loop-${ad.id}` : ad.id} type="button" tabIndex={duplicate ? -1 : 0} aria-hidden={duplicate || undefined} onClick={()=>!duplicate&&onOpenListing(ad)} style={{flex:"0 0 158px",width:158,minWidth:158,display:"flex",flexDirection:"column",gap:".38rem",padding:".48rem",borderRadius:11,border:"1px solid rgba(148,163,184,.34)",background:"rgba(7,18,32,.92)",color:"#F8FAFC",textAlign:"left",cursor:"pointer"}}>
-      {ad.image ? <img src={ad.image} alt="" loading="lazy" decoding="async" style={{width:"100%",height:86,objectFit:"cover",borderRadius:8}}/> : <span aria-hidden="true" style={{width:"100%",height:86,borderRadius:8,display:"grid",placeItems:"center",background:"#263F60"}}>⌂</span>}
-      <strong style={{fontSize:".73rem",lineHeight:1.3,overflowWrap:"anywhere"}}>{ad.title}</strong>
-      <span style={{fontSize:".66rem",lineHeight:1.3,color:"#A7F3D0"}}>{tr(ad.category)} · {ad.municipality || islandName}</span>
-    </button>
+    <a key={duplicate ? `loop-${ad.id}` : ad.id} href={duplicate ? undefined : `/anuncio/${encodeURIComponent(ad.id)}`} tabIndex={duplicate ? -1 : 0} aria-hidden={duplicate || undefined} onClick={duplicate ? (event)=>event.preventDefault() : ()=>onOpenListing(ad)} style={{flex:"0 0 158px",width:158,minWidth:158,display:"flex",flexDirection:"column",gap:".38rem",padding:".48rem",borderRadius:11,border:"1px solid rgba(148,163,184,.34)",background:"rgba(7,18,32,.92)",color:"#F8FAFC",textAlign:"left",textDecoration:"none",cursor:duplicate?"default":"pointer",pointerEvents:duplicate?"none":"auto",position:"relative",zIndex:1}}>
+      {ad.image ? <img src={ad.image} alt="" loading="lazy" decoding="async" draggable={false} style={{width:"100%",height:86,objectFit:"cover",borderRadius:8,pointerEvents:"none"}}/> : <span aria-hidden="true" style={{width:"100%",height:86,borderRadius:8,display:"grid",placeItems:"center",background:"#263F60",pointerEvents:"none"}}>⌂</span>}
+      <strong style={{fontSize:".73rem",lineHeight:1.3,overflowWrap:"anywhere",pointerEvents:"none"}}>{ad.title}</strong>
+      <span style={{fontSize:".66rem",lineHeight:1.3,color:"#A7F3D0",pointerEvents:"none"}}>{tr(ad.category)} · {ad.municipality || islandName}</span>
+    </a>
   );
   return <div className="cvc-island-marquee" role="region" aria-label={tr("Anúncios turísticos nesta ilha")} style={{width:"100%",overflow:"hidden",position:"relative",touchAction:"pan-y"}}>
     <style>{`@keyframes cvc-island-marquee-motion{from{transform:translateX(0)}to{transform:translateX(-50%)}}.cvc-island-marquee-track{display:flex;width:max-content;flex-wrap:nowrap;gap:.6rem;animation:cvc-island-marquee-motion ${Math.max(ads.length*7,24)}s linear infinite;will-change:transform}.cvc-island-marquee:hover .cvc-island-marquee-track,.cvc-island-marquee:focus-within .cvc-island-marquee-track{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.cvc-island-marquee-track{animation:none;overflow-x:auto;max-width:100%}}`}</style>
