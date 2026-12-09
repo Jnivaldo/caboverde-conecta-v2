@@ -831,7 +831,7 @@ function IslandAdsCarousel({ads,islandName,onOpenListing,tr}:IslandAdsCarouselPr
       const loopWidth = rail.scrollWidth / 2;
       if (loopWidth <= rail.clientWidth) return;
       if (rail.scrollLeft >= loopWidth - 1) rail.scrollLeft -= loopWidth;
-      else rail.scrollLeft += 0.65;
+      else rail.scrollLeft += 0.9;
     }, 24);
     return () => window.clearInterval(timer);
   }, [ads.length,paused]);
@@ -851,9 +851,6 @@ function IslandAdsCarousel({ads,islandName,onOpenListing,tr}:IslandAdsCarouselPr
 export default function TourismGuide({onExplore,onPublish,language,listings,onOpenListing}:Props) {
   const [active,setActive] = useState<string>("overview");
   const [openFaq,setOpenFaq] = useState<number>(0);
-  const [opportunityIsland,setOpportunityIsland] = useState<string>("all");
-  const [opportunityMunicipality,setOpportunityMunicipality] = useState<string>("all");
-  const [expandedIslandListings,setExpandedIslandListings] = useState<string|null>(null);
   const tr = (value:string) => language === "pt" ? value : (extendedTranslations[language]?.[value] || translations[language]?.[value] || value);
   const publicTravelListings = listings.filter((listing) => {
     if (listing.listingStatus !== "published") return false;
@@ -862,44 +859,16 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
     return category.includes("hospedagem") || category.includes("turismo") || category.includes("experi") || category.includes("restaurante") || ((category.includes("serviço") || category.includes("servicos")) && /(táxi|taxi|transfer|transporte|guia|excurs|passeio)/i.test(subcategory)) || (category.includes("viatura") && /(aluguer|rent|locação)/i.test(subcategory));
   });
   const normalizePlace = (value:string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLocaleLowerCase("pt");
-  const availableOpportunityIslands = islands.map(([name]) => name).filter((name) => name !== "Santa Luzia");
-  const availableOpportunityMunicipalities = Array.from(new Set(publicTravelListings
-    .filter((listing) => opportunityIsland === "all" || normalizePlace(listing.island) === normalizePlace(opportunityIsland))
-    .map((listing) => listing.municipality?.trim())
-    .filter((municipality): municipality is string => Boolean(municipality))))
-    .sort((a,b) => a.localeCompare(b,"pt"));
-  const filteredOpportunityListings = publicTravelListings.filter((listing) =>
-    (opportunityIsland === "all" || normalizePlace(listing.island) === normalizePlace(opportunityIsland)) &&
-    (opportunityMunicipality === "all" || normalizePlace(listing.municipality) === normalizePlace(opportunityMunicipality))
-  );
   const getIslandListings = (islandName:string) => publicTravelListings.filter((listing) => normalizePlace(listing.island) === normalizePlace(islandName)).sort((left,right) => (left.municipality || "").localeCompare(right.municipality || "","pt"));
   const renderIslandListings = (islandName:string) => {
     const islandAds = getIslandListings(islandName);
     if (!islandAds.length) return null;
-    const expanded = expandedIslandListings === islandName;
-    const renderCompactRow = (ad:Listing) => (
-      <button key={ad.id} type="button" onClick={()=>onOpenListing(ad)} style={{display:"grid",gridTemplateColumns:"76px minmax(0,1fr)",alignItems:"center",gap:".6rem",padding:".5rem .6rem",borderRadius:10,border:"1px solid rgba(148,163,184,.3)",background:"rgba(7,18,32,.72)",color:"#F8FAFC",textAlign:"left",cursor:"pointer",minWidth:0,width:"100%"}}>
-        {ad.image ? <img src={ad.image} alt="" loading="lazy" decoding="async" style={{width:76,height:60,objectFit:"cover",borderRadius:8}}/> : <span aria-hidden="true" style={{width:76,height:60,borderRadius:8,display:"grid",placeItems:"center",background:"#263F60"}}>⌂</span>}
-        <span style={{minWidth:0,display:"grid",gap:".18rem"}}>
-          <strong style={{fontSize:".76rem",lineHeight:1.3,overflowWrap:"anywhere"}}>{ad.title}</strong>
-          <span style={{fontSize:".68rem",color:"#A7F3D0"}}>{tr(ad.category)} · {ad.municipality || islandName}</span>
-        </span>
-      </button>
-    );
     return <section aria-label={tr("Anúncios turísticos nesta ilha")} style={{marginTop:"1rem",paddingTop:".85rem",borderTop:"1px solid rgba(148,163,184,.25)"}}>
       <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:".5rem",marginBottom:".6rem"}}>
         <strong style={{fontSize:".82rem",color:"#A7F3D0"}}>{tr("Disponível nesta ilha")}</strong>
         <span style={{fontSize:".72rem",color:"#CBD5E1"}}>{islandAds.length} {tr("anúncios")}</span>
       </div>
       <IslandAdsCarousel ads={islandAds} islandName={islandName} onOpenListing={onOpenListing} tr={tr}/>
-      {islandAds.length>1&&<div style={{display:"flex",justifyContent:"center",marginTop:".45rem"}}>
-        <button type="button" onClick={()=>setExpandedIslandListings(expanded?null:islandName)} aria-expanded={expanded} style={{border:"1px solid rgba(110,231,183,.55)",borderRadius:999,padding:".5rem .9rem",background:"rgba(16,185,129,.12)",color:"#A7F3D0",fontSize:".75rem",fontWeight:850,cursor:"pointer"}}>
-          {expanded?tr("Mostrar menos"):tr("Ver todos os anúncios")}
-        </button>
-      </div>}
-      {expanded&&<div style={{display:"grid",gridTemplateColumns:"minmax(0,1fr)",gap:".45rem",marginTop:".65rem"}}>
-        {islandAds.map(renderCompactRow)}
-      </div>}
     </section>;
   };
   const detailImages: Record<string,{src:string;alt:string;credit:string;sourceUrl:string}> = {
@@ -964,36 +933,6 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
       {active==="overview"&&<><h2 style={{fontSize:"1.8rem",marginTop:0}}>{tr("Guia de viagem de Cabo Verde")}</h2><p style={{color:"#CBD5E1",lineHeight:1.75}}>{tr("Dez ilhas vulcânicas no Atlântico, uma identidade crioula singular e uma diversidade de experiências que vai das praias de areia clara aos trilhos de montanha. Este guia ajuda a preparar a visita e a descobrir oportunidades locais.")}</p><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(190px,1fr))",gap:".8rem",marginTop:"1rem"}}>{[["10 ilhas","Dois grupos: Barlavento e Sotavento"],["Cidade Velha","Património Mundial da UNESCO"],["2.829 m","Altitude do Pico do Fogo"],["Morabeza","Hospitalidade e acolhimento cabo-verdiano"]].map(([a,b])=><div key={a} className="tourism-info-card" style={{...card,background:"#0F1B2D"}}><strong style={{fontSize:"1.45rem",color:"#6EE7B7"}}>{tr(a)}</strong><p style={{margin:".3rem 0 0",color:"#CBD5E1"}}>{tr(b)}</p></div>)}</div><h3>{tr("Comece a planear")}</h3><div style={{display:"flex",gap:".6rem",flexWrap:"wrap"}}><button style={btn} onClick={()=>setActive("islands")}>{tr("Conhecer as ilhas")}</button><button style={btn} onClick={()=>setActive("routes")}>{tr("Ver roteiros")}</button><button style={btn} onClick={()=>setActive("practical")}>{tr("Preparar a viagem")}</button></div></>}
       {active==="history"&&<><h2 style={{marginTop:0}}>{tr("História de Cabo Verde")}</h2><p style={{lineHeight:1.8,color:"#D4DFEC"}}>{tr("A história documentada do arquipélago começa na segunda metade do século XV, com a chegada de navegadores ao serviço da Coroa portuguesa. As ilhas encontravam-se sem população permanente conhecida e o povoamento iniciou-se em Santiago, com destaque para Ribeira Grande, hoje Cidade Velha — um dos primeiros centros urbanos coloniais europeus nos trópicos.")}</p><p style={{lineHeight:1.8,color:"#D4DFEC"}}>{tr("A posição atlântica transformou Cabo Verde num ponto estratégico das rotas marítimas e do comércio transatlântico, incluindo o tráfico de pessoas escravizadas. Do encontro forçado e continuado de povos africanos e europeus nasceu uma sociedade crioula, com língua, música e identidade próprias. A seca, a emigração e a ligação à diáspora marcaram profundamente a história das ilhas.")}</p><p style={{lineHeight:1.8,color:"#D4DFEC"}}>{tr("No século XX, a luta anticolonial, associada a Amílcar Cabral e ao PAIGC, conduziu à independência em 5 de julho de 1975. Em 1991 ocorreu a transição para o pluralismo político e a democracia multipartidária.")}</p><div className="tourism-info-card" style={card}><strong>{tr("Um lugar para começar: Cidade Velha, Santiago")}</strong><p style={{color:"#CBD5E1"}}>{tr("Explore o Pelourinho, a Rua Banana e o Forte Real de São Filipe, respeitando o património e as regras de visita.")}</p></div></>}
       {active==="islands"&&<><h2 style={{marginTop:0}}>{tr("As dez ilhas de Cabo Verde")}</h2><p style={{color:"#CBD5E1"}}>{tr("O arquipélago divide-se em Barlavento, a norte, e Sotavento, a sul. Santa Luzia é desabitada e protegida.")}</p>
-      <section aria-label={tr("Filtrar oportunidades")} className="tourism-info-card" style={{...card,margin:"1rem 0",padding:"1rem"}}>
-        <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:".7rem",flexWrap:"wrap"}}>
-          <div><h3 style={{margin:"0 0 .25rem"}}>{tr("Filtrar oportunidades")}</h3><p style={{margin:0,color:"#CBD5E1",fontSize:".82rem"}}>{tr("Escolha uma ilha e um concelho para encontrar serviços e experiências anunciados.")}</p></div>
-          <strong style={{color:"#A7F3D0",fontSize:".82rem"}}>{filteredOpportunityListings.length} {tr("Oportunidades encontradas")}</strong>
-        </div>
-        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,210px),1fr))",gap:".7rem",marginTop:".9rem"}}>
-          <label style={{display:"grid",gap:".35rem",fontSize:".78rem",fontWeight:850,color:"#E2EAF4"}}>{tr("Ilha")}
-            <select value={opportunityIsland} onChange={(event)=>setOpportunityIsland(event.target.value)} style={{width:"100%",minHeight:44,padding:".6rem .7rem",borderRadius:10,border:"1px solid rgba(148,163,184,.4)",background:"#101B2D",color:"#F8FAFC"}}>
-              <option value="all">{tr("Todas as ilhas")}</option>
-              {availableOpportunityIslands.map((island)=><option key={island} value={island}>{island}</option>)}
-            </select>
-          </label>
-          <label style={{display:"grid",gap:".35rem",fontSize:".78rem",fontWeight:850,color:"#E2EAF4"}}>{tr("Concelho")}
-            <select value={opportunityMunicipality} onChange={(event)=>setOpportunityMunicipality(event.target.value)} style={{width:"100%",minHeight:44,padding:".6rem .7rem",borderRadius:10,border:"1px solid rgba(148,163,184,.4)",background:"#101B2D",color:"#F8FAFC"}}>
-              <option value="all">{tr("Todos os concelhos")}</option>
-              {availableOpportunityMunicipalities.map((municipality)=><option key={municipality} value={municipality}>{municipality}</option>)}
-            </select>
-          </label>
-        </div>
-        {filteredOpportunityListings.length ? <div style={{display:"grid",gridTemplateColumns:"minmax(0,1fr)",gap:".5rem",marginTop:"1rem"}}>
-          {filteredOpportunityListings.map((ad)=><button key={ad.id} type="button" onClick={()=>onOpenListing(ad)} style={{display:"grid",gridTemplateColumns:"88px minmax(0,1fr)",alignItems:"center",gap:".7rem",padding:".6rem .7rem",borderRadius:12,border:"1px solid rgba(148,163,184,.3)",background:"rgba(7,18,32,.72)",color:"#F8FAFC",textAlign:"left",cursor:"pointer",minWidth:0,width:"100%"}}>
-            {ad.image ? <img src={ad.image} alt="" loading="lazy" decoding="async" style={{width:88,height:70,objectFit:"cover",borderRadius:8}}/> : <span aria-hidden="true" style={{width:88,height:70,borderRadius:8,display:"grid",placeItems:"center",background:"#263F60"}}>⌂</span>}
-            <span style={{minWidth:0,display:"grid",gap:".25rem"}}>
-              <strong style={{fontSize:".78rem",lineHeight:1.3,overflowWrap:"anywhere"}}>{ad.title}</strong>
-              <span style={{fontSize:".68rem",color:"#A7F3D0"}}>{tr(ad.category)}</span>
-              <span style={{fontSize:".67rem",color:"#CBD5E1"}}>{ad.municipality}{ad.island ? " · "+ad.island : ""}</span>
-            </span>
-          </button>)}
-        </div> : <p role="status" style={{margin:".9rem 0 0",color:"#CBD5E1",fontSize:".85rem"}}>{tr("Nenhuma oportunidade corresponde a estes filtros.")}</p>}
-      </section>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:".7rem"}}>{islands.map(([name,group,desc])=><article key={name} className="tourism-info-card" style={card}><span style={{color:"#6EE7B7",fontSize:".72rem",fontWeight:900,textTransform:"uppercase"}}>{tr(group)}</span><h3 style={{margin:".35rem 0"}}>{name}</h3><p style={{color:"#CBD5E1",lineHeight:1.55,margin:0}}>{tr(desc)}</p>{renderIslandListings(name)}</article>)}</div></>}
       {active==="culture"&&<><h2 style={{marginTop:0}}>{tr("Cultura, tradições e literatura")}</h2><p style={{lineHeight:1.75,color:"#D4DFEC"}}>{tr("A cultura cabo-verdiana cruza raízes africanas e europeias e manifesta-se na morabeza, nas festas populares, no artesanato, na dança, na oralidade e na literatura.")}</p><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:".8rem"}}><div className="tourism-info-card" style={card}><h3>{tr("Festas e expressões")}</h3><p style={{color:"#CBD5E1",lineHeight:1.65}}>{tr("Explore as festas, práticas musicais e expressões artísticas de Cabo Verde. Selecione um tema para conhecer a sua origem, significado e contexto.")}</p><div style={{display:"flex",flexWrap:"wrap",gap:".5rem"}}>{culturalTopics.map(name=><button key={name} type="button" className="culture-detail-link" onClick={()=>setSelectedCultureDetail(name)} aria-haspopup="dialog">{tr(name)} <span aria-hidden="true">↗</span></button>)}</div></div><div className="tourism-info-card" style={card}><h3>{tr("Literatura")}</h3><p style={{color:"#CBD5E1",lineHeight:1.65}}>{tr("Conheça alguns dos autores que ajudaram a construir a literatura cabo-verdiana. Selecione um nome para abrir uma breve biografia e descobrir obras de referência.")}</p><div style={{display:"flex",flexWrap:"wrap",gap:".5rem"}}>{literaryFigures.map(name=><button key={name} type="button" className="culture-detail-link" onClick={()=>setSelectedCultureDetail(name)} aria-haspopup="dialog">{name} <span aria-hidden="true">↗</span></button>)}</div></div></div></>}
       {active==="food"&&<><h2 style={{marginTop:0}}>{tr("Gastronomia cabo-verdiana")}</h2><p style={{lineHeight:1.75,color:"#D4DFEC"}}>{tr("A cozinha das ilhas combina produtos do mar e da terra: milho, feijão, mandioca, batata, banana, peixe fresco e mariscos, preparados com receitas e sabores que variam entre famílias e ilhas.")}</p><div className="tourism-info-card" style={card}><h3>{tr("Sabores para descobrir")}</h3><p style={{color:"#CBD5E1",lineHeight:1.65}}>{tr("Selecione um prato ou produto para conhecer os ingredientes, a sua origem e as ilhas onde é tradicional.")}</p><div style={{display:"flex",flexWrap:"wrap",gap:".5rem"}}>{foodTopics.map(name=><button key={name} type="button" className="culture-detail-link" onClick={()=>setSelectedCultureDetail(name)} aria-haspopup="dialog">{tr(name)} <span aria-hidden="true">↗</span></button>)}</div></div><button style={{...btn,marginTop:"1rem"}} onClick={()=>action("Serviços")}>{tr("Descobrir restaurantes e experiências")}</button></>}
