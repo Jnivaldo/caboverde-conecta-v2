@@ -18,7 +18,7 @@ type RequestRow = {
 
 type Props = { user: User | null; language: Language; onAuthClick: () => void };
 
-type Copy = Record<string, string> & { services: string[]; islands: string[]; langs: string[] };
+type Copy = { [key: string]: any; services: string[]; islands: string[]; langs: string[] };
 
 const copy: Record<Language, Copy> = {
   pt: {
@@ -207,7 +207,7 @@ export default function TourismServiceRequests({ user, language, onAuthClick }: 
       if (provider) {
         const { data: requests } = await supabase.from("tourism_service_requests")
           .select("id,service_type,island,municipality,requested_date,description,preferred_language,requester_whatsapp,created_at,expires_at")
-          .eq("status", "open").gt("expires_at", new Date().toISOString()).order("created_at", { ascending: false }).limit(50);
+          .eq("status", "open").neq("requester_id", user.id).gt("expires_at", new Date().toISOString()).order("created_at", { ascending: false }).limit(50);
         if (active) setInbox((requests ?? []) as RequestRow[]);
       } else {
         setInbox([]);
