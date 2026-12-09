@@ -780,7 +780,6 @@ Object.assign(extendedTranslations.en, {
 "Exposições, festivais, espetáculos e residências artísticas têm calendários próprios. Consulte os programas das instituições culturais e dos municípios para descobrir iniciativas em cada ilha.":"Exhibitions, festivals, performances and artistic residencies have their own schedules. Check cultural institutions’ and municipalities’ programmes to discover initiatives on each island."
 });
 
-export default 
 const discoveryDetails: Record<string, {category:string; intro:string; body:string; fact:string; source:string; url:string}> = {
 "Cachupa":{category:"Prato tradicional · Todo o arquipélago",intro:"A cachupa é um dos pratos mais emblemáticos de Cabo Verde e ocupa um lugar especial na vida familiar e comunitária.",body:"Tem como base o milho e o feijão, cozinhados lentamente. Conforme a ilha, a família e a ocasião, pode incluir couves, mandioca, batata-doce, peixe, carne ou enchidos. A cachupa rica costuma levar maior variedade de ingredientes; a cachupa pobre é mais simples. A cachupa refogada aproveita o que sobra, salteado no dia seguinte.",fact:"Não existe uma única receita universal: cada casa guarda a sua maneira de preparar e temperar a cachupa.",source:"Embaixada de Cabo Verde no Brasil",url:"https://www.embcv.org.br/portal/gastronomia/"},
 "Xerém":{category:"Prato à base de milho · Várias ilhas",intro:"O xerém é uma preparação tradicional feita com milho triturado ou pilado.",body:"É cozinhado até obter uma consistência cremosa ou granulada, dependendo da receita. Pode acompanhar peixe, carne ou outros alimentos e faz parte da cozinha quotidiana e festiva de várias comunidades.",fact:"O milho é um dos ingredientes estruturantes da gastronomia cabo-verdiana.",source:"Ministério da Educação de Cabo Verde",url:"https://minedu.gov.cv/media/manuais/2020/10/07/Caderno_Experimental_Hist%C3%B3ria_e_Geografia_de_Cabo_Verde_6%C2%BA_Ano.pdf"},
@@ -811,7 +810,7 @@ const discoveryDetails: Record<string, {category:string; intro:string; body:stri
 const foodTopics = ["Cachupa","Xerém","Cuscuz cabo-verdiano","Caldo de peixe","Djagacida","Modje de Manel Antóne","Pastel com diabo dentro","Queijo do Fogo"];
 const placeTopics = ["Santa Maria","Salinas de Pedra de Lume","Buracona e Olho Azul","Praia de Santa Mónica","Deserto de Viana","Cidade Velha","Pelourinho","Rua Banana","Fortaleza Real de São Filipe","Tarrafal","Serra Malagueta","Mindelo","Baía das Gatas","Vale do Paul","Fontainhas","Pico do Fogo","Chã das Caldeiras"];
 
-function TourismGuide({onExplore,onPublish,language}:Props) {
+export default function TourismGuide({onExplore,onPublish,language}:Props) {
   const tr = (value:string) => language === "pt" ? value : (extendedTranslations[language]?.[value] || translations[language]?.[value] || value);
   const [active,setActive] = useState<string>("overview");
   const [openFaq,setOpenFaq] = useState<number>(0);
