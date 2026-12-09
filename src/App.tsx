@@ -3147,6 +3147,8 @@ export default function App() {
             listings={listings}
             onOpenListing={openListingDetails}
             language={language}
+            user={authUser}
+            onAuthClick={() => setTab("account")}
             onExplore={(selectedCategory) => {
               setCategory(selectedCategory);
               setSubcategory("");
