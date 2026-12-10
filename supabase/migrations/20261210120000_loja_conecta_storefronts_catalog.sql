@@ -35,9 +35,19 @@ create index if not exists conecta_store_products_owner_idx on public.conecta_st
 
 alter table public.conecta_stores enable row level security;
 alter table public.conecta_store_products enable row level security;
-grant select on public.conecta_stores to anon,authenticated;
+-- Public visitors can read only storefront/catalogue fields; owner IDs stay private.
+revoke select on public.conecta_stores from public, anon, authenticated;
+grant select (id,store_name,slug,category,description,island,municipality,whatsapp,phone,cover_path,logo_path,has_transport,status,created_at,updated_at)
+ on public.conecta_stores to anon;
+grant select (id,owner_id,store_name,slug,category,description,island,municipality,whatsapp,phone,cover_path,logo_path,has_transport,status,created_at,updated_at)
+ on public.conecta_stores to authenticated;
 grant insert,update,delete on public.conecta_stores to authenticated;
-grant select on public.conecta_store_products to anon,authenticated;
+
+revoke select on public.conecta_store_products from public, anon, authenticated;
+grant select (id,store_id,name,description,price_cve,image_path,is_available,status,created_at)
+ on public.conecta_store_products to anon;
+grant select (id,store_id,owner_id,name,description,price_cve,image_path,is_available,status,created_at,updated_at)
+ on public.conecta_store_products to authenticated;
 grant insert,update,delete on public.conecta_store_products to authenticated;
 
 create policy "conecta stores public read active" on public.conecta_stores for select to anon using(status='active');
