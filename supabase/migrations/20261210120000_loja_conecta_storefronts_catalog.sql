@@ -86,7 +86,6 @@ create table if not exists public.conecta_store_moderation_log (
 alter table public.conecta_store_moderation_log enable row level security;
 revoke all on public.conecta_store_moderation_log from anon,authenticated;
 grant select,insert on public.conecta_store_moderation_log to authenticated;
-grant usage,select on sequence public.conecta_store_moderation_log_id_seq to authenticated;
 create policy "conecta store moderation admin read" on public.conecta_store_moderation_log for select to authenticated using((select public.is_conecta_admin()));
 create policy "conecta store moderation admin insert" on public.conecta_store_moderation_log for insert to authenticated with check(actor_id=(select auth.uid()) and (select public.is_conecta_admin()));
 
