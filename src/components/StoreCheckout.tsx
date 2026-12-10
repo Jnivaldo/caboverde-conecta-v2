@@ -74,7 +74,7 @@ export default function StoreCheckout({ store, products }: Props) {
         "Entrega: " + (delivery === "store_delivery" ? "Transporte da própria loja (a confirmar)" : delivery === "external_transport" ? "Pretendo combinar transporte externo" : "Pretendo combinar a entrega diretamente com a loja"),
         "Enviarei o comprovativo de pagamento nesta conversa. Sei que o pagamento só será confirmado depois da verificação pela loja."
       ].join("\n");
-      setCompleted({ code: result.order_code, total: Number(result.total_cve), whatsappUrl: "https://wa.me/" + whatsappDigits(store.whatsapp) + "?text=" + encodeURIComponent(message) });
+      setCompleted({ code: result.order_code, total: Number(result.total_cve), whatsappUrl: "https://wa.me/" + normalizeCapeVerdePhone(store.whatsapp) + "?text=" + encodeURIComponent(message) });
       setQuantities({});
     } catch (err) {
       console.error(err);
