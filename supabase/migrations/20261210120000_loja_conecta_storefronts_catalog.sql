@@ -43,7 +43,11 @@ comment on column public.conecta_stores.logo_path is 'Company/store logo shown o
 comment on column public.conecta_stores.has_transport is 'Whether the store offers its own delivery/transport option; this does not confirm availability.';
 
 -- Keep the admin predicate self-contained in the migration chain. It never trusts user-editable metadata.
-create or replace function public.is_conecta_admin()
+create schema if not exists private;
+revoke all on schema private from public, anon, authenticated;
+grant usage on schema private to authenticated;
+
+create or replace function private.is_conecta_admin()
 returns boolean
 language sql
 stable
@@ -58,8 +62,8 @@ as $$
       and p.account_state = 'active'
   );
 $$;
-revoke all on function public.is_conecta_admin() from public, anon, authenticated;
-grant execute on function public.is_conecta_admin() to authenticated;
+revoke all on function private.is_conecta_admin() from public, anon, authenticated;
+grant execute on function private.is_conecta_admin() to authenticated;
 
 alter table public.conecta_stores enable row level security;
 alter table public.conecta_store_products enable row level security;
@@ -79,21 +83,21 @@ grant select (id,store_id,owner_id,name,description,catalog_group,addons,price_c
 grant insert,update,delete on public.conecta_store_products to authenticated;
 
 create policy "conecta stores public read active" on public.conecta_stores for select to anon using(status='active');
-create policy "conecta stores authenticated read" on public.conecta_stores for select to authenticated using(status='active' or owner_id=(select auth.uid()) or (select public.is_conecta_admin()));
+create policy "conecta stores authenticated read" on public.conecta_stores for select to authenticated using(status='active' or owner_id=(select auth.uid()) or (select private.is_conecta_admin()));
 create policy "conecta stores owner insert pending" on public.conecta_stores for insert to authenticated with check(owner_id=(select auth.uid()) and status='pending' and exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.account_state='active'));
 create policy "conecta stores owner update" on public.conecta_stores for update to authenticated using(owner_id=(select auth.uid()) and status<>'suspended') with check(owner_id=(select auth.uid()) and status<>'suspended');
-create policy "conecta stores admin manage" on public.conecta_stores for all to authenticated using((select public.is_conecta_admin())) with check((select public.is_conecta_admin()));
+create policy "conecta stores admin manage" on public.conecta_stores for all to authenticated using((select private.is_conecta_admin())) with check((select private.is_conecta_admin()));
 
 create policy "conecta products public read active" on public.conecta_store_products for select to anon,authenticated using(status='active' and is_available=true and exists(select 1 from public.conecta_stores s where s.id=store_id and s.status='active'));
-create policy "conecta products owner read" on public.conecta_store_products for select to authenticated using(owner_id=(select auth.uid()) or (select public.is_conecta_admin()));
+create policy "conecta products owner read" on public.conecta_store_products for select to authenticated using(owner_id=(select auth.uid()) or (select private.is_conecta_admin()));
 create policy "conecta products owner insert pending" on public.conecta_store_products for insert to authenticated with check(owner_id=(select auth.uid()) and status='pending' and exists(select 1 from public.conecta_stores s where s.id=store_id and s.owner_id=(select auth.uid()) and s.status<>'suspended'));
 create policy "conecta products owner update" on public.conecta_store_products for update to authenticated using(owner_id=(select auth.uid()) and exists(select 1 from public.conecta_stores s where s.id=store_id and s.owner_id=(select auth.uid()) and s.status<>'suspended')) with check(owner_id=(select auth.uid()) and exists(select 1 from public.conecta_stores s where s.id=store_id and s.owner_id=(select auth.uid()) and s.status<>'suspended'));
 create policy "conecta products owner delete" on public.conecta_store_products for delete to authenticated using(owner_id=(select auth.uid()));
-create policy "conecta products admin manage" on public.conecta_store_products for all to authenticated using((select public.is_conecta_admin())) with check((select public.is_conecta_admin()));
+create policy "conecta products admin manage" on public.conecta_store_products for all to authenticated using((select private.is_conecta_admin())) with check((select private.is_conecta_admin()));
 
 create or replace function public.guard_conecta_store_owner_fields() returns trigger language plpgsql security invoker set search_path='' as $$
 begin
- if (select public.is_conecta_admin()) then return new; end if;
+ if (select private.is_conecta_admin()) then return new; end if;
  if new.owner_id is distinct from old.owner_id or new.status is distinct from old.status then
   raise exception 'Store ownership and moderation status are controlled by administration';
  end if;
@@ -101,7 +105,7 @@ begin
 end; $$;
 create or replace function public.guard_conecta_product_owner_fields() returns trigger language plpgsql security invoker set search_path='' as $$
 begin
- if (select public.is_conecta_admin()) then return new; end if;
+ if (select private.is_conecta_admin()) then return new; end if;
  if new.owner_id is distinct from old.owner_id or new.store_id is distinct from old.store_id or new.status is distinct from old.status then
   raise exception 'Product ownership, store and moderation status are controlled by administration';
  end if;
@@ -124,8 +128,8 @@ create table if not exists public.conecta_store_moderation_log (
 alter table public.conecta_store_moderation_log enable row level security;
 revoke all on public.conecta_store_moderation_log from anon,authenticated;
 grant select,insert on public.conecta_store_moderation_log to authenticated;
-create policy "conecta store moderation admin read" on public.conecta_store_moderation_log for select to authenticated using((select public.is_conecta_admin()));
-create policy "conecta store moderation admin insert" on public.conecta_store_moderation_log for insert to authenticated with check(actor_id=(select auth.uid()) and (select public.is_conecta_admin()));
+create policy "conecta store moderation admin read" on public.conecta_store_moderation_log for select to authenticated using((select private.is_conecta_admin()));
+create policy "conecta store moderation admin insert" on public.conecta_store_moderation_log for insert to authenticated with check(actor_id=(select auth.uid()) and (select private.is_conecta_admin()));
 
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
 values('store-media','store-media',true,5242880,array['image/jpeg','image/png','image/webp','image/avif'])
@@ -133,7 +137,7 @@ on conflict(id) do update set public=excluded.public,file_size_limit=excluded.fi
 create policy "conecta store media owner upload" on storage.objects for insert to authenticated with check(bucket_id='store-media' and (storage.foldername(name))[1]=(select auth.uid())::text and exists(select 1 from public.conecta_stores s where s.id::text=(storage.foldername(name))[2] and s.owner_id=(select auth.uid())));
 create policy "conecta store media owner update" on storage.objects for update to authenticated using(bucket_id='store-media' and (storage.foldername(name))[1]=(select auth.uid())::text and exists(select 1 from public.conecta_stores s where s.id::text=(storage.foldername(name))[2] and s.owner_id=(select auth.uid()))) with check(bucket_id='store-media' and (storage.foldername(name))[1]=(select auth.uid())::text and exists(select 1 from public.conecta_stores s where s.id::text=(storage.foldername(name))[2] and s.owner_id=(select auth.uid())));
 create policy "conecta store media owner delete" on storage.objects for delete to authenticated using(bucket_id='store-media' and (storage.foldername(name))[1]=(select auth.uid())::text and exists(select 1 from public.conecta_stores s where s.id::text=(storage.foldername(name))[2] and s.owner_id=(select auth.uid())));
-create policy "conecta store media admin manage" on storage.objects for all to authenticated using(bucket_id='store-media' and (select public.is_conecta_admin())) with check(bucket_id='store-media' and (select public.is_conecta_admin()));
+create policy "conecta store media admin manage" on storage.objects for all to authenticated using(bucket_id='store-media' and (select private.is_conecta_admin())) with check(bucket_id='store-media' and (select private.is_conecta_admin()));
 comment on table public.conecta_stores is 'Independent Loja Conecta storefronts, moderated before publication.';
 comment on table public.conecta_store_products is 'Products belonging to one Loja Conecta store, moderated before publication.';
 
