@@ -15,16 +15,17 @@ const municipalities: Record<string, string[]> = {
   Fogo: ["São Filipe", "Mosteiros", "Santa Catarina do Fogo"], Maio: ["Maio"], "São Nicolau": ["Ribeira Brava", "Tarrafal de São Nicolau"], Brava: ["Brava"]
 };
 const money = (value: number) => new Intl.NumberFormat("pt-CV", { maximumFractionDigits: 0 }).format(value) + " CVE";
-function whatsappDigits(value: string) {
+function normalizeCapeVerdePhone(value: string) {
   const digits = (value || "").replace(/\D/g, "");
   if (!digits) return "";
-  // Store contact numbers entered locally in Cabo Verde are normalized to +238.
   return digits.startsWith("238") ? digits : digits.length >= 7 && digits.length <= 9 ? "238" + digits : digits;
 }
 
 export default function StoreCheckout({ store, products }: Props) {
   const [quantities, setQuantities] = useState<Record<string, number>>({});
-  const [customer, setCustomer] = useState({ name: "", phone: "", island: store.island || "Santiago", municipality: store.municipality || "Praia", locality: "" });
+  const initialIsland = store.island || "Santiago";
+  const initialMunicipality = municipalities[initialIsland]?.includes(store.municipality) ? store.municipality : municipalities[initialIsland]?.[0] || "";
+  const [customer, setCustomer] = useState({ name: "", phone: "", island: initialIsland, municipality: initialMunicipality, locality: "" });
   const [delivery, setDelivery] = useState<"store_delivery" | "external_transport" | "contact_store">(store.has_transport ? "store_delivery" : "contact_store");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -50,7 +51,7 @@ export default function StoreCheckout({ store, products }: Props) {
       const { data, error: rpcError } = await supabase.rpc("create_conecta_order", {
         p_store_id: store.id,
         p_customer_name: customer.name.trim(),
-        p_customer_phone: digits,
+        p_customer_phone: normalizeCapeVerdePhone(digits),
         p_island: customer.island,
         p_municipality: customer.municipality,
         p_locality: customer.locality.trim(),
@@ -68,7 +69,7 @@ export default function StoreCheckout({ store, products }: Props) {
         ...lines,
         "Total calculado pela plataforma: " + money(Number(result.total_cve)),
         "Cliente: " + customer.name.trim(),
-        "Contacto: +" + digits,
+        "Contacto: +" + normalizeCapeVerdePhone(digits),
         "Localização: " + [customer.locality.trim(), customer.municipality, customer.island].filter(Boolean).join(", "),
         "Entrega: " + (delivery === "store_delivery" ? "Transporte da própria loja (a confirmar)" : delivery === "external_transport" ? "Pretendo combinar transporte externo" : "Pretendo combinar a entrega diretamente com a loja"),
         "Enviarei o comprovativo de pagamento nesta conversa. Sei que o pagamento só será confirmado depois da verificação pela loja."
