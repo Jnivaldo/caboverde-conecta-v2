@@ -13,7 +13,7 @@ const copy = {
     waiting: "Estamos a preparar as primeiras lojas.",
     explanation: "Em breve poderá descobrir empresas de várias categorias, consultar os seus produtos e fazer encomendas diretamente a cada loja.",
     empty: "Ainda não existem lojas publicadas. As empresas aparecerão aqui depois de aderirem e serem aprovadas.",
-    back: "Voltar ao início", allPlaces: "VÁRIAS EMPRESAS", categoriesNote: "DIFERENTES CATEGORIAS", country: "NUM SÓ LUGAR",
+    back: "Limpar filtros", allPlaces: "VÁRIAS EMPRESAS", categoriesNote: "DIFERENTES CATEGORIAS", country: "NUM SÓ LUGAR",
     noResults: "Não encontrámos essa categoria.", clear: "Limpar pesquisa",
     categoriesList: [
       ["Eletrónica", "Telefones, computadores e acessórios", "▣"],
@@ -37,7 +37,7 @@ const copy = {
     waiting: "We are preparing the first shops.",
     explanation: "Soon you will be able to discover businesses, browse their products and order directly from each shop.",
     empty: "There are no published shops yet. Businesses will appear here after joining and being approved.",
-    back: "Back to home", allPlaces: "MANY BUSINESSES", categoriesNote: "DIFFERENT CATEGORIES", country: "IN ONE PLACE",
+    back: "Clear filters", allPlaces: "MANY BUSINESSES", categoriesNote: "DIFFERENT CATEGORIES", country: "IN ONE PLACE",
     noResults: "No matching category found.", clear: "Clear search",
     categoriesList: [
       ["Electronics", "Phones, computers and accessories", "▣"],
@@ -61,7 +61,7 @@ const copy = {
     waiting: "Nous préparons les premières boutiques.",
     explanation: "Bientôt, vous pourrez découvrir des entreprises, consulter leurs produits et commander directement auprès de chaque boutique.",
     empty: "Aucune boutique publiée pour le moment. Les entreprises apparaîtront ici après leur inscription et approbation.",
-    back: "Retour à l'accueil", allPlaces: "PLUSIEURS ENTREPRISES", categoriesNote: "DIFFÉRENTES CATÉGORIES", country: "AU MÊME ENDROIT",
+    back: "Effacer les filtres", allPlaces: "PLUSIEURS ENTREPRISES", categoriesNote: "DIFFÉRENTES CATÉGORIES", country: "AU MÊME ENDROIT",
     noResults: "Aucune catégorie trouvée.", clear: "Effacer la recherche",
     categoriesList: [
       ["Électronique", "Téléphones, ordinateurs et accessoires", "▣"],
@@ -85,7 +85,7 @@ const copy = {
     waiting: "Estamos preparando las primeras tiendas.",
     explanation: "Pronto podrás descubrir empresas, consultar sus productos y realizar pedidos directamente a cada tienda.",
     empty: "Todavía no hay tiendas publicadas. Las empresas aparecerán aquí después de registrarse y ser aprobadas.",
-    back: "Volver al inicio", allPlaces: "VARIAS EMPRESAS", categoriesNote: "DIFERENTES CATEGORÍAS", country: "EN UN SOLO LUGAR",
+    back: "Limpiar filtros", allPlaces: "VARIAS EMPRESAS", categoriesNote: "DIFERENTES CATEGORÍAS", country: "EN UN SOLO LUGAR",
     noResults: "No encontramos esa categoría.", clear: "Limpiar búsqueda",
     categoriesList: [
       ["Electrónica", "Teléfonos, ordenadores y accesorios", "▣"],
