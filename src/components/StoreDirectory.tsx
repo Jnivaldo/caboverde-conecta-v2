@@ -23,7 +23,7 @@ const images = [
  "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=90",
  "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1000&q=90",
  "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=1000&q=90",
- "https://images.unsplash.com/photo-1455390582262-044c少?auto=format&fit=crop&w=1000&q=90",
+ "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=90",
  "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=90",
  "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1000&q=90"
 ];
@@ -47,7 +47,18 @@ const slugify=(s:string)=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLo
 const publicImage=(path:string|null)=>path?supabase.storage.from("store-media").getPublicUrl(path).data.publicUrl:"";
 const priceText=(n:number)=>new Intl.NumberFormat("pt-CV",{maximumFractionDigits:0}).format(n)+" CVE";
 const restaurantGroups=["Entradas","Pratos principais","Peixes e mariscos","Carnes","Acompanhamentos","Bebidas","Sobremesas","Menus e combos","Outros"];
-function catalogGroupsFor(category:string){return /restaurante|café|pastelaria|bar|gelataria/i.test(category)?restaurantGroups:["Destaques","Geral","Promoções","Acessórios","Outros"];}
+function catalogGroupsFor(category:string){
+ if(/restaurante|café|pastelaria|bar|gelataria/i.test(category))return restaurantGroups;
+ if(/mercearia|supermercado|bebidas|alimentação/i.test(category))return ["Frutas e legumes","Mercearia","Bebidas","Laticínios","Congelados","Higiene e limpeza","Outros"];
+ if(/moda|vestuário/i.test(category))return ["Vestuário","Calçado","Bolsas e acessórios","Joalharia","Outros"];
+ if(/eletrónica|informática/i.test(category))return ["Telemóveis","Computadores","Áudio e vídeo","Acessórios","Outros"];
+ if(/casa|mobiliário/i.test(category))return ["Móveis","Decoração","Cozinha","Eletrodomésticos","Outros"];
+ if(/beleza|cuidados|saúde|bem-estar/i.test(category))return ["Cabelo","Cuidados da pele","Maquilhagem","Perfumes","Outros"];
+ if(/automóveis|peças/i.test(category))return ["Peças","Acessórios","Pneus","Manutenção","Outros"];
+ if(/construção|ferragens/i.test(category))return ["Materiais","Ferramentas","Canalização","Eletricidade","Outros"];
+ if(/livrarias|papelarias/i.test(category))return ["Livros","Material escolar","Escritório","Outros"];
+ return ["Destaques","Geral","Promoções","Acessórios","Outros"];
+}
 
 
 export default function StoreDirectory({language="pt",user=null,canAdmin=false,onAuthClick}:Props){
@@ -79,6 +90,7 @@ export default function StoreDirectory({language="pt",user=null,canAdmin=false,o
  useEffect(()=>{void refresh();},[refresh]);
  useEffect(()=>{const pop=()=>setSelectedSlug(new URLSearchParams(window.location.search).get("loja")||"");window.addEventListener("popstate",pop);return()=>window.removeEventListener("popstate",pop);},[]);
  useEffect(()=>{if(ownStore)setDraft({store_name:ownStore.store_name,slug:ownStore.slug,category:ownStore.category,description:ownStore.description||"",island:ownStore.island||"Santiago",municipality:ownStore.municipality||"",whatsapp:ownStore.whatsapp||"",phone:ownStore.phone||"",has_transport:!!ownStore.has_transport});},[ownStore?.id,ownStore?.updated_at]);
+ useEffect(()=>{if(ownStore)setProductDraft(current=>({...current,catalog_group:catalogGroupsFor(ownStore.category).includes(current.catalog_group)?current.catalog_group:catalogGroupsFor(ownStore.category)[0]}));},[ownStore?.category]);
  useEffect(()=>{let live=true;async function load(){if(!selectedSlug){setPublicProducts([]);return;}const s=await supabase.from("conecta_stores").select("id").eq("slug",selectedSlug).eq("status","active").maybeSingle();if(!s.data||!live){setPublicProducts([]);return;}const p=await supabase.from("conecta_store_products").select("id,store_id,name,description,catalog_group,price_cve,image_path,is_available,status,created_at").eq("store_id",s.data.id).eq("status","active").eq("is_available",true).order("created_at",{ascending:false});if(live)setPublicProducts((p.data||[]) as Product[]);}void load();return()=>{live=false;};},[selectedSlug]);
  const visibleStores=useMemo(()=>{const q=query.trim().toLowerCase();return stores.filter(s=>(!category||s.category===category)&&(!q||(s.store_name+" "+s.category+" "+s.description+" "+s.municipality).toLowerCase().includes(q)));},[stores,query,category]);
  const selected=stores.find(s=>s.slug===selectedSlug)||null;
