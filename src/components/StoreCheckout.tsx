@@ -15,6 +15,12 @@ const municipalities: Record<string, string[]> = {
   Fogo: ["São Filipe", "Mosteiros", "Santa Catarina do Fogo"], Maio: ["Maio"], "São Nicolau": ["Ribeira Brava", "Tarrafal de São Nicolau"], Brava: ["Brava"]
 };
 const money = (value: number) => new Intl.NumberFormat("pt-CV", { maximumFractionDigits: 0 }).format(value) + " CVE";
+function whatsappDigits(value: string) {
+  const digits = (value || "").replace(/\\D/g, "");
+  if (!digits) return "";
+  // Store contact numbers entered locally in Cabo Verde are normalized to +238.
+  return digits.startsWith("238") ? digits : digits.length >= 7 && digits.length <= 9 ? "238" + digits : digits;
+}
 
 export default function StoreCheckout({ store, products }: Props) {
   const [quantities, setQuantities] = useState<Record<string, number>>({});
@@ -76,7 +82,7 @@ export default function StoreCheckout({ store, products }: Props) {
   }
 
   return <section className="store-checkout" aria-labelledby="store-checkout-title">
-    <div className="store-checkout-heading"><span>COMPRAR NESTA LOJA</span><h2 id="store-checkout-title">Carrinho e finalização</h2><p>O carrinho pertence apenas a {store.store_name}. Os produtos de outras lojas nunca são misturados.</p></div>
+    <div className="store-checkout-heading"><span>COMPRAR NESTA LOJA</span><h2 id="store-checkout-title">Carrinho e finalização</h2><p>O carrinho pertence apenas a {store.store_name}. No final, o WhatsApp desta loja abre com a encomenda pronta a enviar.</p></div>
     <div className="store-checkout-products">
       {products.map(product => <article className="store-checkout-product" key={product.id}>
         <div><strong>{product.name}</strong><small>{money(Number(product.price_cve))}</small></div>
@@ -100,6 +106,6 @@ export default function StoreCheckout({ store, products }: Props) {
       {error && <p className="store-checkout-error" role="alert">{error}</p>}
       <button className="store-checkout-submit" type="submit" disabled={busy || !CHECKOUT_ENABLED}>{busy ? "A criar encomenda…" : CHECKOUT_ENABLED ? "Criar encomenda" : "Checkout em validação"}</button>
     </form>}
-    {completed && <div className="store-checkout-success" role="status"><strong>Encomenda criada: {completed.code}</strong><span>Total confirmado pela plataforma: {money(completed.total)}</span><p>Abra o WhatsApp da loja, envie a mensagem e anexe manualmente o comprovativo. A encomenda continua pendente até a loja confirmar o pagamento.</p><a href={completed.whatsappUrl} target="_blank" rel="noopener noreferrer">Enviar encomenda e comprovativo pelo WhatsApp ↗</a></div>}
+    {completed && <div className="store-checkout-success" role="status"><strong>Encomenda criada: {completed.code}</strong><span>Total confirmado pela plataforma: {money(completed.total)}</span><p>Com um clique, abre-se o WhatsApp oficial da loja com a mensagem já preenchida. Confirme o envio no WhatsApp e anexe o comprovativo, se aplicável. A encomenda continua pendente até a loja confirmar o pagamento.</p><a href={completed.whatsappUrl} target="_blank" rel="noopener noreferrer">Abrir WhatsApp e enviar encomenda ↗</a></div>}
   </section>;
 }
