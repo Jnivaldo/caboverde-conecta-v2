@@ -16,7 +16,7 @@ create table if not exists public.conecta_store_orders (
   municipality text not null check (char_length(municipality) between 2 and 80),
   locality text not null default '' check (char_length(locality) <= 120),
   delivery_method text not null check (delivery_method in ('store_delivery','external_transport','contact_store')),
-  total_cve numeric(12,2) not null check (total_cve >= 0),
+  total_cve numeric(15,2) not null check (total_cve >= 0),
   payment_status text not null default 'awaiting_payment' check (payment_status in ('awaiting_payment','confirmed','rejected','refunded')),
   order_status text not null default 'awaiting_store_review' check (order_status in ('awaiting_store_review','accepted','preparing','ready','completed','cancelled')),
   created_at timestamptz not null default now()
@@ -29,7 +29,7 @@ create table if not exists public.conecta_store_order_items (
   product_name_snapshot text not null,
   unit_price_snapshot numeric(12,2) not null check (unit_price_snapshot >= 0),
   quantity integer not null check (quantity between 1 and 20),
-  line_total numeric(12,2) not null check (line_total >= 0)
+  line_total numeric(15,2) not null check (line_total >= 0)
 );
 
 create index if not exists conecta_store_orders_store_created_idx
@@ -81,14 +81,17 @@ declare
   v_product public.conecta_store_products%rowtype;
   v_product_id uuid;
   v_quantity integer;
-  v_total numeric(12,2) := 0;
+  v_total numeric(15,2) := 0;
   v_order_id uuid;
   v_order_code text;
   v_phone text;
 begin
-  if p_items is null or jsonb_typeof(p_items) <> 'array'
-     or jsonb_array_length(p_items) < 1 or jsonb_array_length(p_items) > 20 then
+  -- Validate the JSON type separately so jsonb_array_length is never called on a scalar/object.
+  if p_items is null or jsonb_typeof(p_items) is distinct from 'array' then
     raise exception 'O carrinho não é válido.';
+  end if;
+  if jsonb_array_length(p_items) < 1 or jsonb_array_length(p_items) > 20 then
+    raise exception 'O carrinho deve conter entre 1 e 20 produtos.';
   end if;
 
   if char_length(btrim(coalesce(p_customer_name,''))) not between 2 and 120
@@ -114,12 +117,7 @@ begin
     raise exception 'Esta loja não declarou transporte próprio.';
   end if;
 
-  if exists (
-    select 1 from jsonb_array_elements(p_items) as items(item)
-    group by item->>'product_id' having count(*) > 1
-  ) then raise exception 'O carrinho contém produtos repetidos.'; end if;
-
-  -- Validate identifiers and quantities before acquiring product locks.
+  -- Validate identifiers and quantities before casting UUIDs in set-based checks or locks.
   for v_item in select value from jsonb_array_elements(p_items) loop
     if jsonb_typeof(v_item) <> 'object' then raise exception 'Um dos produtos do carrinho não é válido.'; end if;
     begin
@@ -132,6 +130,17 @@ begin
       raise exception 'A quantidade de um produto não é válida.';
     end if;
   end loop;
+
+  -- Compare canonical UUID values, so different textual casing cannot bypass duplicate detection.
+  if exists (
+    select 1
+    from (
+      select (item->>'product_id')::uuid as product_id
+      from jsonb_array_elements(p_items) as items(item)
+    ) requested
+    group by product_id
+    having count(*) > 1
+  ) then raise exception 'O carrinho contém produtos repetidos.'; end if;
 
   -- Lock products in stable ID order so concurrent edits cannot change prices
   -- between validation and snapshot creation.
@@ -170,7 +179,7 @@ begin
   end loop;
 
   v_order_code := 'LC-' || to_char(now(), 'YYMMDD') || '-' ||
-    upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 6));
+    upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 10));
 
   insert into public.conecta_store_orders (
     store_id, order_code, customer_name, customer_phone, island,
