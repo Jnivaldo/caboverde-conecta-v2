@@ -3,6 +3,20 @@ import "./StoreDirectory.css";
 
 type StoreDirectoryProps = { language?: "pt" | "en" | "fr" | "es" };
 
+// Temporary editorial imagery. These can later be replaced by approved store/product photos from the catalogue.
+const categoryImages = [
+  { src: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85", alt: "Smartphone and technology" },
+  { src: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=85", alt: "Fresh food and groceries" },
+  { src: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=85", alt: "Modern home furniture" },
+  { src: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85", alt: "Fashion and clothing" },
+  { src: "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=900&q=85", alt: "Construction tools and hardware" },
+  { src: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85", alt: "Beauty and skincare products" },
+  { src: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=900&q=85", alt: "Automotive parts and equipment" },
+  { src: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=85", alt: "Sports and leisure" },
+  { src: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85", alt: "Agriculture and farming" },
+  { src: "https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=900&q=85", alt: "Other retail products" }
+] as const;
+
 const copy = {
   pt: {
     eyebrow: "NOVA ÁREA COMERCIAL", titleA: "LOJA", titleB: "CONECTA",
@@ -141,13 +155,14 @@ export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps)
         </div>
 
         <div className="store-directory-grid">
-          {categories.map(([name, description, icon]) => (
+          {categories.map(([name], index) => (
             <button type="button" key={name} className={"store-directory-category" + (selectedCategory === name ? " selected" : "")}
               onClick={() => setSelectedCategory(current => current === name ? "" : name)} aria-pressed={selectedCategory === name}>
-              <span className="store-directory-icon" aria-hidden="true">{icon}</span>
-              <strong>{name}</strong>
-              <small>{description}</small>
-              <span className="store-directory-arrow" aria-hidden="true">↗</span>
+              <img className="store-directory-category-image" src={categoryImages[index].src} alt={categoryImages[index].alt} loading="lazy" decoding="async" />
+              <span className="store-directory-category-caption">
+                <strong>{name}</strong>
+                <span className="store-directory-arrow" aria-hidden="true">↗</span>
+              </span>
             </button>
           ))}
         </div>
