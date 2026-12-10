@@ -155,16 +155,19 @@ export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps)
         </div>
 
         <div className="store-directory-grid">
-          {categories.map(([name], index) => (
+          {categories.map(([name]) => {
+            const imageIndex = text.categoriesList.findIndex(([categoryName]) => categoryName === name);
+            return (
             <button type="button" key={name} className={"store-directory-category" + (selectedCategory === name ? " selected" : "")}
               onClick={() => setSelectedCategory(current => current === name ? "" : name)} aria-pressed={selectedCategory === name}>
-              <img className="store-directory-category-image" src={categoryImages[index].src} alt={categoryImages[index].alt} loading="lazy" decoding="async" />
+              <img className="store-directory-category-image" src={categoryImages[imageIndex].src} alt={categoryImages[imageIndex].alt} loading="lazy" decoding="async" />
               <span className="store-directory-category-caption">
                 <strong>{name}</strong>
                 <span className="store-directory-arrow" aria-hidden="true">↗</span>
               </span>
             </button>
-          ))}
+          );
+          })}
         </div>
         {categories.length === 0 && <div className="store-directory-no-results"><strong>{text.noResults}</strong><button type="button" onClick={() => { setQuery(""); setSelectedCategory(""); }}>{text.clear}</button></div>}
 
