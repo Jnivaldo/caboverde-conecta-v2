@@ -41,6 +41,8 @@ O comerciante pode escolher a secção apropriada para cada artigo.
 - O comerciante define os extras em linhas no formato Nome | Preço. O cliente escolhe por produto; os preços enviados pelo navegador são ignorados pelo servidor.
 - A mensagem WhatsApp inclui nome, secção e quantidade de cada artigo.
 - O snapshot da encomenda preserva nome, secção, preço unitário, extras selecionados com os respetivos preços e quantidade no momento da compra.
+- Para restaurantes, cafés, pastelarias, bares e gelatarias, o checkout oferece consumo no estabelecimento, levantamento ou entrega. Outros negócios recebem levantamento ou entrega.
+- A modalidade é validada também no servidor; consumo no estabelecimento só é aceite para categorias de restauração.
 - WhatsApp não confirma pagamento. A loja confirma manualmente depois de verificar o pagamento.
 - A abertura do WhatsApp não envia a mensagem automaticamente; o cliente confirma o envio e anexa o comprovativo.
 
@@ -56,3 +58,4 @@ O comerciante pode escolher a secção apropriada para cada artigo.
 - As encomendas continuam isoladas por loja.
 - Não foram criados dados fictícios.
 - A migração ainda não foi aplicada ao Supabase; checkout permanece desativado até integração e validação das etapas anteriores.
+- Os preços dos extras são lidos da configuração guardada no produto no servidor; o cliente envia apenas os nomes escolhidos. A encomenda guarda os preços dos extras no snapshot.
