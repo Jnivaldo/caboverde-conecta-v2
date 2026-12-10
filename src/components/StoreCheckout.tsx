@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 import { supabase } from "../lib/supabase";
 import "./StoreCheckout.css";
 
-type Store = { id: string; store_name: string; whatsapp: string; island: string; municipality: string; has_transport: boolean };
+type Store = { id: string; store_name: string; category: string; whatsapp: string; island: string; municipality: string; has_transport: boolean };
 type Product = { id: string; store_id: string; name: string; description: string; catalog_group?: string; addons?: {name:string;price_cve:number}[]; price_cve: number; image_path: string | null; is_available: boolean; status: "pending" | "active" | "rejected" | "suspended" };
 type Props = { store: Store; products: Product[] };
 type CompletedOrder = { code: string; total: number; whatsappUrl: string };
@@ -26,7 +26,9 @@ export default function StoreCheckout({ store, products }: Props) {
   const [quantities, setQuantities] = useState<Record<string, number>>({});
   const [selectedAddons, setSelectedAddons] = useState<Record<string,string[]>>({});
   const [customer, setCustomer] = useState({ name: "", phone: "", island: store.island || "Santiago", municipality: store.municipality || "Praia", locality: "" });
+  const [fulfillment, setFulfillment] = useState<"dine_in"|"pickup"|"delivery">("delivery");
   const [delivery, setDelivery] = useState<"store_delivery" | "external_transport" | "contact_store">(store.has_transport ? "store_delivery" : "contact_store");
+  const isFoodVenue = /restaurante|café|pastelaria|bar|gelataria/i.test(store.category);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [completed, setCompleted] = useState<CompletedOrder | null>(null);
@@ -38,6 +40,8 @@ export default function StoreCheckout({ store, products }: Props) {
     if(value<=0)setSelectedAddons(current=>({...current,[id]:[]}));
     setCompleted(null);
   }
+
+  function changeFulfillment(value:"dine_in"|"pickup"|"delivery"){setFulfillment(value);if(value!=="delivery")setDelivery("contact_store");}
 
   function toggleAddon(productId:string,name:string,checked:boolean){setSelectedAddons(current=>({...current,[productId]:checked?[...(current[productId]||[]),name]:(current[productId]||[]).filter(x=>x!==name)}));setCompleted(null);}
 
@@ -58,6 +62,7 @@ export default function StoreCheckout({ store, products }: Props) {
         p_island: customer.island,
         p_municipality: customer.municipality,
         p_locality: customer.locality.trim(),
+        p_fulfillment_method: fulfillment,
         p_delivery_method: delivery,
         p_items: items.map(item => ({ product_id: item.id, quantity: item.quantity, addons: selectedAddons[item.id]||[] }))
       });
@@ -74,7 +79,8 @@ export default function StoreCheckout({ store, products }: Props) {
         "Cliente: " + customer.name.trim(),
         "Contacto: +" + digits,
         "Localização: " + [customer.locality.trim(), customer.municipality, customer.island].filter(Boolean).join(", "),
-        "Entrega: " + (delivery === "store_delivery" ? "Transporte da própria loja (a confirmar)" : delivery === "external_transport" ? "Pretendo combinar transporte externo" : "Pretendo combinar a entrega diretamente com a loja"),
+        "Modalidade: " + (fulfillment === "dine_in" ? "Consumo no estabelecimento" : fulfillment === "pickup" ? "Levantamento no estabelecimento" : "Entrega"),
+        ...(fulfillment === "delivery" ? ["Entrega: " + (delivery === "store_delivery" ? "Transporte da própria loja (a confirmar)" : delivery === "external_transport" ? "Pretendo combinar transporte externo" : "Pretendo combinar a entrega diretamente com a loja")] : []),
         "Enviarei o comprovativo de pagamento nesta conversa. Sei que o pagamento só será confirmado depois da verificação pela loja."
       ].join("\n");
       setCompleted({ code: result.order_code, total: Number(result.total_cve), whatsappUrl: "https://wa.me/" + whatsappDigits(store.whatsapp) + "?text=" + encodeURIComponent(message) });
@@ -102,12 +108,17 @@ export default function StoreCheckout({ store, products }: Props) {
       <label>Telefone / WhatsApp<input required type="tel" inputMode="tel" maxLength={24} placeholder="+238 ..." value={customer.phone} onChange={e => setCustomer(v => ({ ...v, phone: e.target.value }))} /></label>
       <div className="store-checkout-location"><label>Ilha<select value={customer.island} onChange={e => setCustomer(v => ({ ...v, island: e.target.value, municipality: municipalities[e.target.value]?.[0] || "" }))}>{islands.map(i => <option key={i}>{i}</option>)}</select></label><label>Concelho<select required value={customer.municipality} onChange={e => setCustomer(v => ({ ...v, municipality: e.target.value }))}>{(municipalities[customer.island] || []).map(m => <option key={m}>{m}</option>)}</select></label></div>
       <label>Localidade / zona (opcional)<input maxLength={120} value={customer.locality} onChange={e => setCustomer(v => ({ ...v, locality: e.target.value }))} placeholder="Bairro, zona ou ponto de referência" /></label>
-      <fieldset><legend>Como pretende receber a encomenda?</legend>
+      <fieldset><legend>Como pretende receber ou consumir?</legend>
+        {isFoodVenue && <label className="store-checkout-radio"><input type="radio" checked={fulfillment === "dine_in"} onChange={() => changeFulfillment("dine_in")} /> Consumir no estabelecimento</label>}
+        <label className="store-checkout-radio"><input type="radio" checked={fulfillment === "pickup"} onChange={() => changeFulfillment("pickup")} /> Levantar no estabelecimento</label>
+        <label className="store-checkout-radio"><input type="radio" checked={fulfillment === "delivery"} onChange={() => changeFulfillment("delivery")} /> Receber por entrega</label>
+      </fieldset>
+      {fulfillment === "delivery" && <fieldset><legend>Como pretende organizar a entrega?</legend>
         {store.has_transport && <label className="store-checkout-radio"><input type="radio" checked={delivery === "store_delivery"} onChange={() => setDelivery("store_delivery")} /> Transporte próprio da loja (a confirmar)</label>}
         <label className="store-checkout-radio"><input type="radio" checked={delivery === "external_transport"} onChange={() => setDelivery("external_transport")} /> Quero combinar transporte externo na minha localidade</label>
         <label className="store-checkout-radio"><input type="radio" checked={delivery === "contact_store"} onChange={() => setDelivery("contact_store")} /> Quero combinar diretamente com a loja</label>
         <small>Escolher uma opção não reserva um táxi nem confirma disponibilidade. A entrega será combinada diretamente com a loja ou transportador.</small>
-      </fieldset>
+      </fieldset>}
       {error && <p className="store-checkout-error" role="alert">{error}</p>}
       <button className="store-checkout-submit" type="submit" disabled={busy || !CHECKOUT_ENABLED}>{busy ? "A criar encomenda…" : CHECKOUT_ENABLED ? "Criar encomenda" : "Checkout em validação"}</button>
     </form>}
