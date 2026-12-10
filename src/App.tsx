@@ -3204,7 +3204,7 @@ export default function App() {
           </>
         )}
 
-        {tab === "stores" && <StoreDirectory language={language} />}
+        {tab === "stores" && <StoreDirectory language={language} user={authUser} canAdmin={canAdmin} onAuthClick={() => setTab("account")} />}
 
         {tab === "requests" && (
           <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>{t("A carregar Procuro & Ofereço…")}</div>}><ProcuroOfereco language={language} user={authUser} canAdmin={canAdmin} onAuthClick={() => setTab("account")} focusTarget={procurementFocus} /></React.Suspense>
