@@ -5,8 +5,8 @@ import "./StoreDirectory.css";
 import StoreCheckout from "./StoreCheckout";
 
 type Lang = "pt" | "en" | "fr" | "es";
-type Store = { id:string; owner_id:string; store_name:string; slug:string; category:string; description:string; island:string; municipality:string; whatsapp:string; phone:string; logo_path:string|null; has_transport:boolean; status:"pending"|"active"|"rejected"|"suspended"; created_at:string; updated_at:string };
-type Product = { id:string; store_id:string; owner_id:string; name:string; description:string; price_cve:number; image_path:string|null; is_available:boolean; status:"pending"|"active"|"rejected"|"suspended"; created_at:string };
+type Store = { id:string; owner_id?:string; store_name:string; slug:string; category:string; description:string; island:string; municipality:string; whatsapp:string; phone:string; logo_path:string|null; has_transport:boolean; status:"pending"|"active"|"rejected"|"suspended"; created_at:string; updated_at:string };
+type Product = { id:string; store_id:string; owner_id?:string; name:string; description:string; price_cve:number; image_path:string|null; is_available:boolean; status:"pending"|"active"|"rejected"|"suspended"; created_at:string };
 type Props = { language?:Lang; user?:User|null; canAdmin?:boolean; onAuthClick?:()=>void };
 
 const images = [
@@ -54,7 +54,7 @@ export default function StoreDirectory({language="pt",user=null,canAdmin=false,o
  const refresh=useCallback(async()=>{
   setLoading(true);
   const [pub,mine]=await Promise.all([
-   supabase.from("conecta_stores").select("id,owner_id,store_name,slug,category,description,island,municipality,whatsapp,phone,logo_path,has_transport,status,created_at").eq("status","active").order("store_name"),
+   supabase.from("conecta_stores").select("id,store_name,slug,category,description,island,municipality,whatsapp,phone,logo_path,has_transport,status,created_at").eq("status","active").order("store_name"),
    user?supabase.from("conecta_stores").select("*").eq("owner_id",user.id).maybeSingle():Promise.resolve({data:null,error:null})
   ]);
   setStores((pub.data||[]) as Store[]); setLoadError(pub.error ? "A área de lojas ainda está a ser ligada à base de dados. Tente novamente mais tarde." : ""); if(pub.error) console.error(pub.error.message);
@@ -70,7 +70,7 @@ export default function StoreDirectory({language="pt",user=null,canAdmin=false,o
  useEffect(()=>{void refresh();},[refresh]);
  useEffect(()=>{const pop=()=>setSelectedSlug(new URLSearchParams(window.location.search).get("loja")||"");window.addEventListener("popstate",pop);return()=>window.removeEventListener("popstate",pop);},[]);
  useEffect(()=>{if(ownStore)setDraft({store_name:ownStore.store_name,slug:ownStore.slug,category:ownStore.category,description:ownStore.description||"",island:ownStore.island||"Santiago",municipality:ownStore.municipality||"",whatsapp:ownStore.whatsapp||"",phone:ownStore.phone||"",has_transport:!!ownStore.has_transport});},[ownStore?.id,ownStore?.updated_at]);
- useEffect(()=>{let live=true;async function load(){if(!selectedSlug){setPublicProducts([]);return;}const s=await supabase.from("conecta_stores").select("id").eq("slug",selectedSlug).eq("status","active").maybeSingle();if(!s.data||!live){setPublicProducts([]);return;}const p=await supabase.from("conecta_store_products").select("*").eq("store_id",s.data.id).eq("status","active").eq("is_available",true).order("created_at",{ascending:false});if(live)setPublicProducts((p.data||[]) as Product[]);}void load();return()=>{live=false;};},[selectedSlug]);
+ useEffect(()=>{let live=true;async function load(){if(!selectedSlug){setPublicProducts([]);return;}const s=await supabase.from("conecta_stores").select("id").eq("slug",selectedSlug).eq("status","active").maybeSingle();if(!s.data||!live){setPublicProducts([]);return;}const p=await supabase.from("conecta_store_products").select("id,store_id,name,description,price_cve,image_path,is_available,status,created_at").eq("store_id",s.data.id).eq("status","active").eq("is_available",true).order("created_at",{ascending:false});if(live)setPublicProducts((p.data||[]) as Product[]);}void load();return()=>{live=false;};},[selectedSlug]);
  const visibleStores=useMemo(()=>{const q=query.trim().toLowerCase();return stores.filter(s=>(!category||s.category===category)&&(!q||(s.store_name+" "+s.category+" "+s.description+" "+s.municipality).toLowerCase().includes(q)));},[stores,query,category]);
  const selected=stores.find(s=>s.slug===selectedSlug)||null;
  function open(slug:string){const p=new URLSearchParams(window.location.search);p.set("loja",slug);window.history.pushState({},"",window.location.pathname+"?"+p.toString());setSelectedSlug(slug);setManager(false);window.scrollTo({top:0,behavior:"smooth"});}
