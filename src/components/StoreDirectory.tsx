@@ -156,7 +156,7 @@ export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps)
 
         <div className="store-directory-grid">
           {categories.map(([name]) => {
-            const imageIndex = text.categoriesList.findIndex(([categoryName]) => categoryName === name);
+            const imageIndex = text.categoriesList.findIndex(category => category[0] === name);
             return (
             <button type="button" key={name} className={"store-directory-category" + (selectedCategory === name ? " selected" : "")}
               onClick={() => setSelectedCategory(current => current === name ? "" : name)} aria-pressed={selectedCategory === name}>
