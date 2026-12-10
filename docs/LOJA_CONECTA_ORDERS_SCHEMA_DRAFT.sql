@@ -3,8 +3,8 @@
 -- This file is not applied to any database.
 
 create schema if not exists private;
-revoke all on schema private from public;
-grant usage on schema private to anon, authenticated;
+-- The private helper is called only by the controlled public RPC below.
+revoke all on schema private from public, anon, authenticated;
 
 create table if not exists public.conecta_store_orders (
   id uuid primary key default gen_random_uuid(),
@@ -41,7 +41,7 @@ create index if not exists conecta_store_order_items_order_idx
 
 alter table public.conecta_store_orders enable row level security;
 alter table public.conecta_store_order_items enable row level security;
-revoke all on public.conecta_store_orders, public.conecta_store_order_items from anon, authenticated;
+revoke all on public.conecta_store_orders, public.conecta_store_order_items from public, anon, authenticated;
 grant select on public.conecta_store_orders, public.conecta_store_order_items to authenticated;
 
 create policy "conecta store owners read their orders"
@@ -72,7 +72,7 @@ create or replace function private.create_conecta_order(
   p_items jsonb
 ) returns jsonb
 language plpgsql
-security definer
+security invoker
 set search_path = ''
 as $$
 declare
@@ -95,7 +95,7 @@ begin
      or char_length(regexp_replace(coalesce(p_customer_phone,''), '[^0-9]', '', 'g')) not between 7 and 15
      or char_length(btrim(coalesce(p_island,''))) not between 2 and 60
      or char_length(btrim(coalesce(p_municipality,''))) not between 2 and 80
-     or char_length(coalesce(p_locality,'')) > 120 then
+     or char_length(btrim(coalesce(p_locality,''))) > 120 then
     raise exception 'Os dados do cliente ou da localização não são válidos.';
   end if;
 
@@ -103,10 +103,11 @@ begin
 
   select * into v_store
   from public.conecta_stores
-  where id = p_store_id and status = 'active';
+  where id = p_store_id and status = 'active'
+  for share;
 
   if not found then raise exception 'Esta loja não está disponível.'; end if;
-  if p_delivery_method not in ('store_delivery','external_transport','contact_store') then
+  if p_delivery_method is null or p_delivery_method not in ('store_delivery','external_transport','contact_store') then
     raise exception 'A opção de entrega não é válida.';
   end if;
   if p_delivery_method = 'store_delivery' and not v_store.has_transport then
@@ -117,6 +118,35 @@ begin
     select 1 from jsonb_array_elements(p_items) as items(item)
     group by item->>'product_id' having count(*) > 1
   ) then raise exception 'O carrinho contém produtos repetidos.'; end if;
+
+  -- Validate identifiers and quantities before acquiring product locks.
+  for v_item in select value from jsonb_array_elements(p_items) loop
+    if jsonb_typeof(v_item) <> 'object' then raise exception 'Um dos produtos do carrinho não é válido.'; end if;
+    begin
+      v_product_id := (v_item->>'product_id')::uuid;
+      v_quantity := (v_item->>'quantity')::integer;
+    exception when others then
+      raise exception 'Um dos produtos do carrinho não é válido.';
+    end;
+    if v_product_id is null or v_quantity not between 1 and 20 then
+      raise exception 'A quantidade de um produto não é válida.';
+    end if;
+  end loop;
+
+  -- Lock products in stable ID order so concurrent edits cannot change prices
+  -- between validation and snapshot creation.
+  perform p.id
+  from public.conecta_store_products p
+  join (
+    select (item->>'product_id')::uuid as product_id
+    from jsonb_array_elements(p_items) as items(item)
+  ) requested on requested.product_id = p.id
+  where p.store_id = p_store_id
+  order by p.id
+  for share of p;
+
+  -- Serialize requests for the same phone to prevent concurrent rate-limit bypass.
+  perform pg_advisory_xact_lock(hashtextextended(v_phone, 0));
 
   if (select count(*) from public.conecta_store_orders
       where customer_phone = v_phone and created_at > now() - interval '15 minutes') >= 3 then
@@ -166,7 +196,6 @@ begin
   end loop;
 
   return jsonb_build_object(
-    'order_id', v_order_id,
     'order_code', v_order_code,
     'total_cve', v_total,
     'payment_status', 'awaiting_payment',
@@ -175,8 +204,7 @@ begin
 end;
 $$;
 
-revoke all on function private.create_conecta_order(uuid,text,text,text,text,text,text,jsonb) from public;
-grant execute on function private.create_conecta_order(uuid,text,text,text,text,text,text,jsonb) to anon, authenticated;
+revoke all on function private.create_conecta_order(uuid,text,text,text,text,text,text,jsonb) from public, anon, authenticated;
 
 create or replace function public.create_conecta_order(
   p_store_id uuid,
@@ -189,7 +217,7 @@ create or replace function public.create_conecta_order(
   p_items jsonb
 ) returns jsonb
 language sql
-security invoker
+security definer
 set search_path = ''
 as $$
   select private.create_conecta_order(
@@ -198,8 +226,9 @@ as $$
   );
 $$;
 
-revoke all on function public.create_conecta_order(uuid,text,text,text,text,text,text,jsonb) from public;
+revoke all on function public.create_conecta_order(uuid,text,text,text,text,text,text,jsonb) from public, anon, authenticated;
 grant execute on function public.create_conecta_order(uuid,text,text,text,text,text,text,jsonb) to anon, authenticated;
 
 comment on table public.conecta_store_orders is 'Guest orders for one Loja Conecta store; payment remains pending until manually confirmed by the store.';
 comment on table public.conecta_store_order_items is 'Immutable product name and price snapshots for each guest order.';
+comment on function public.create_conecta_order(uuid,text,text,text,text,text,text,jsonb) is 'Intentional guest checkout endpoint: SECURITY DEFINER is limited to creating one pending order using server-side active product prices; it exposes no order/customer read or payment-confirmation capability.';
