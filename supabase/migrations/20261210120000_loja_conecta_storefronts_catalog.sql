@@ -37,6 +37,11 @@ create index if not exists conecta_stores_category_status_idx on public.conecta_
 create index if not exists conecta_store_products_public_idx on public.conecta_store_products(store_id,status,is_available,created_at desc);
 create index if not exists conecta_store_products_owner_idx on public.conecta_store_products(owner_id,created_at desc);
 
+-- Add fields before column-level grants and policies reference them.
+alter table public.conecta_stores add column if not exists logo_path text, add column if not exists has_transport boolean not null default false;
+comment on column public.conecta_stores.logo_path is 'Company/store logo shown on directory cards and storefront.';
+comment on column public.conecta_stores.has_transport is 'Whether the store offers its own delivery/transport option; this does not confirm availability.';
+
 alter table public.conecta_stores enable row level security;
 alter table public.conecta_store_products enable row level security;
 -- Public visitors can read only storefront/catalogue fields; owner IDs stay private.
@@ -139,10 +144,5 @@ for each row execute function public.set_conecta_store_updated_at();
 
 create policy "conecta store media owner read"
 on storage.objects for select to authenticated
-using (bucket_id = 'store-media' and (storage.foldername(name))[1] = (select auth.uid())::text);
+using (bucket_id = 'store-media' and (storage.foldername(name))[1] = (select auth.uid())::text and exists(select 1 from public.conecta_stores s where s.id::text=(storage.foldername(name))[2] and s.owner_id=(select auth.uid())));
 
-
--- Additive fields for store identity and delivery capability.
-alter table public.conecta_stores add column if not exists logo_path text, add column if not exists has_transport boolean not null default false;
-comment on column public.conecta_stores.logo_path is 'Company/store logo shown on directory cards and storefront.';
-comment on column public.conecta_stores.has_transport is 'Whether the store offers its own delivery/transport option; this does not confirm availability.';
