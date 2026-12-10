@@ -27,13 +27,17 @@ create table if not exists public.conecta_store_products (
  is_available boolean not null default true,
  status text not null default 'pending' check(status in ('pending','active','rejected','suspended')),
  created_at timestamptz not null default now(),
- updated_at timestamptz not null default now()
+ updated_at timestamptz not null default now(),
+ catalog_group text not null default 'Geral' check(char_length(btrim(catalog_group)) between 2 and 60),
+ addons jsonb not null default '[]'::jsonb check(case when jsonb_typeof(addons)='array' then jsonb_array_length(addons)<=12 else false end)
 );
+alter table public.conecta_store_products add column if not exists catalog_group text not null default 'Geral' check(char_length(btrim(catalog_group)) between 2 and 60);
+alter table public.conecta_store_products add column if not exists addons jsonb not null default '[]'::jsonb check(case when jsonb_typeof(addons)='array' then jsonb_array_length(addons)<=12 else false end);
 create index if not exists conecta_stores_category_status_idx on public.conecta_stores(category,status,store_name);
 create index if not exists conecta_store_products_public_idx on public.conecta_store_products(store_id,status,is_available,created_at desc);
 create index if not exists conecta_store_products_owner_idx on public.conecta_store_products(owner_id,created_at desc);
 
--- Add the fields before column-level grants and policies reference them.
+-- Add fields before column-level grants and policies reference them.
 alter table public.conecta_stores add column if not exists logo_path text, add column if not exists has_transport boolean not null default false;
 comment on column public.conecta_stores.logo_path is 'Company/store logo shown on directory cards and storefront.';
 comment on column public.conecta_stores.has_transport is 'Whether the store offers its own delivery/transport option; this does not confirm availability.';
@@ -49,9 +53,9 @@ grant select (id,owner_id,store_name,slug,category,description,island,municipali
 grant insert,update,delete on public.conecta_stores to authenticated;
 
 revoke select on public.conecta_store_products from public, anon, authenticated;
-grant select (id,store_id,name,description,price_cve,image_path,is_available,status,created_at)
+grant select (id,store_id,name,description,catalog_group,addons,price_cve,image_path,is_available,status,created_at)
  on public.conecta_store_products to anon;
-grant select (id,store_id,owner_id,name,description,price_cve,image_path,is_available,status,created_at,updated_at)
+grant select (id,store_id,owner_id,name,description,catalog_group,addons,price_cve,image_path,is_available,status,created_at,updated_at)
  on public.conecta_store_products to authenticated;
 grant insert,update,delete on public.conecta_store_products to authenticated;
 
@@ -108,8 +112,8 @@ insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
 values('store-media','store-media',true,5242880,array['image/jpeg','image/png','image/webp','image/avif'])
 on conflict(id) do update set public=excluded.public,file_size_limit=excluded.file_size_limit,allowed_mime_types=excluded.allowed_mime_types;
 create policy "conecta store media owner upload" on storage.objects for insert to authenticated with check(bucket_id='store-media' and (storage.foldername(name))[1]=(select auth.uid())::text and exists(select 1 from public.conecta_stores s where s.id::text=(storage.foldername(name))[2] and s.owner_id=(select auth.uid())));
-create policy "conecta store media owner update" on storage.objects for update to authenticated using(bucket_id='store-media' and (storage.foldername(name))[1]=(select auth.uid())::text and exists(select 1 from public.conecta_stores s where s.id::text=(storage.foldername(name))[2] and s.owner_id=(select auth.uid()))) with check(bucket_id='store-media' and (storage.foldername(name))[1]=(select auth.uid())::text and exists(select 1 from public.conecta_stores s where s.id::text=(storage.foldername(name))[2] and s.owner_id=(select auth.uid())));
-create policy "conecta store media owner delete" on storage.objects for delete to authenticated using(bucket_id='store-media' and (storage.foldername(name))[1]=(select auth.uid())::text and exists(select 1 from public.conecta_stores s where s.id::text=(storage.foldername(name))[2] and s.owner_id=(select auth.uid())));
+create policy "conecta store media owner update" on storage.objects for update to authenticated using(bucket_id='store-media' and (storage.foldername(name))[1]=(select auth.uid())::text) with check(bucket_id='store-media' and (storage.foldername(name))[1]=(select auth.uid())::text);
+create policy "conecta store media owner delete" on storage.objects for delete to authenticated using(bucket_id='store-media' and (storage.foldername(name))[1]=(select auth.uid())::text);
 create policy "conecta store media admin manage" on storage.objects for all to authenticated using(bucket_id='store-media' and (select public.is_conecta_admin())) with check(bucket_id='store-media' and (select public.is_conecta_admin()));
 comment on table public.conecta_stores is 'Independent Loja Conecta storefronts, moderated before publication.';
 comment on table public.conecta_store_products is 'Products belonging to one Loja Conecta store, moderated before publication.';
