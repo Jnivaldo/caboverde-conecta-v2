@@ -92,7 +92,8 @@ export default function StoreCheckout({ store, products }: Props) {
     {items.length > 0 && <form className="store-checkout-form" onSubmit={submit}>
       <div className="store-checkout-total"><span>Subtotal estimado</span><strong>{money(estimatedTotal)}</strong></div>
       <p className="store-checkout-note">O valor definitivo será recalculado na base de dados no momento da encomenda. O preço apresentado no navegador não é usado como valor de cobrança.</p>
-      {!CHECKOUT_ENABLED && <p className="store-checkout-disabled-note">O checkout está em validação e ainda não aceita encomendas nesta pré-visualização.</p>}\n      <h3>Dados para entrega (sem criar conta)</h3>
+      {!CHECKOUT_ENABLED && <p className="store-checkout-disabled-note">O checkout está em validação e ainda não aceita encomendas nesta pré-visualização.</p>}
+      <h3>Dados para entrega (sem criar conta)</h3>
       <label>Nome completo<input required minLength={2} maxLength={120} value={customer.name} onChange={e => setCustomer(v => ({ ...v, name: e.target.value }))} /></label>
       <label>Telefone / WhatsApp<input required type="tel" inputMode="tel" maxLength={24} placeholder="+238 ..." value={customer.phone} onChange={e => setCustomer(v => ({ ...v, phone: e.target.value }))} /></label>
       <div className="store-checkout-location"><label>Ilha<select value={customer.island} onChange={e => setCustomer(v => ({ ...v, island: e.target.value, municipality: municipalities[e.target.value]?.[0] || "" }))}>{islands.map(i => <option key={i}>{i}</option>)}</select></label><label>Concelho<select required value={customer.municipality} onChange={e => setCustomer(v => ({ ...v, municipality: e.target.value }))}>{(municipalities[customer.island] || []).map(m => <option key={m}>{m}</option>)}</select></label></div>
