@@ -3,7 +3,7 @@ import { supabase } from "../lib/supabase";
 import "./StoreCheckout.css";
 
 type Store = { id: string; store_name: string; whatsapp: string; island: string; municipality: string; has_transport: boolean };
-type Product = { id: string; store_id: string; name: string; description: string; catalog_group?: string; price_cve: number; image_path: string | null; is_available: boolean; status: "pending" | "active" | "rejected" | "suspended" };
+type Product = { id: string; store_id: string; name: string; description: string; catalog_group?: string; addons?: {name:string;price_cve:number}[]; price_cve: number; image_path: string | null; is_available: boolean; status: "pending" | "active" | "rejected" | "suspended" };
 type Props = { store: Store; products: Product[] };
 type CompletedOrder = { code: string; total: number; whatsappUrl: string };
 
@@ -24,18 +24,22 @@ function whatsappDigits(value: string) {
 
 export default function StoreCheckout({ store, products }: Props) {
   const [quantities, setQuantities] = useState<Record<string, number>>({});
+  const [selectedAddons, setSelectedAddons] = useState<Record<string,string[]>>({});
   const [customer, setCustomer] = useState({ name: "", phone: "", island: store.island || "Santiago", municipality: store.municipality || "Praia", locality: "" });
   const [delivery, setDelivery] = useState<"store_delivery" | "external_transport" | "contact_store">(store.has_transport ? "store_delivery" : "contact_store");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [completed, setCompleted] = useState<CompletedOrder | null>(null);
   const items = useMemo(() => products.filter(p => (quantities[p.id] || 0) > 0).map(p => ({ ...p, quantity: quantities[p.id] || 0 })), [products, quantities]);
-  const estimatedTotal = items.reduce((sum, item) => sum + Number(item.price_cve) * item.quantity, 0);
+  const estimatedTotal = items.reduce((sum, item) => sum + (Number(item.price_cve) + (item.addons||[]).filter(a=>(selectedAddons[item.id]||[]).includes(a.name)).reduce((n,a)=>n+Number(a.price_cve),0)) * item.quantity, 0);
 
   function changeQuantity(id: string, value: number) {
     setQuantities(current => ({ ...current, [id]: Math.max(0, Math.min(20, Math.floor(value) || 0)) }));
+    if(value<=0)setSelectedAddons(current=>({...current,[id]:[]}));
     setCompleted(null);
   }
+
+  function toggleAddon(productId:string,name:string,checked:boolean){setSelectedAddons(current=>({...current,[productId]:checked?[...(current[productId]||[]),name]:(current[productId]||[]).filter(x=>x!==name)}));setCompleted(null);}
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -55,12 +59,12 @@ export default function StoreCheckout({ store, products }: Props) {
         p_municipality: customer.municipality,
         p_locality: customer.locality.trim(),
         p_delivery_method: delivery,
-        p_items: items.map(item => ({ product_id: item.id, quantity: item.quantity }))
+        p_items: items.map(item => ({ product_id: item.id, quantity: item.quantity, addons: selectedAddons[item.id]||[] }))
       });
       if (rpcError) throw rpcError;
       const result = Array.isArray(data) ? data[0] : data;
       if (!result?.order_code || !Number.isFinite(Number(result.total_cve))) throw new Error("A encomenda foi recebida, mas não foi possível obter o código. Contacte a loja antes de repetir.");
-      const lines = items.map(item => "• " + item.quantity + " × " + item.name + (item.catalog_group ? " [" + item.catalog_group + "]" : ""));
+      const lines = items.map(item => {const extras=(item.addons||[]).filter(a=>(selectedAddons[item.id]||[]).includes(a.name));return "• "+item.quantity+" × "+item.name+(item.catalog_group?" ["+item.catalog_group+"]":"")+(extras.length?" — Extras: "+extras.map(a=>a.name).join(", "):"");});
       const message = [
         "Olá! Acabei de criar uma encomenda na Loja Conecta.",
         "Código: " + result.order_code,
@@ -74,7 +78,7 @@ export default function StoreCheckout({ store, products }: Props) {
         "Enviarei o comprovativo de pagamento nesta conversa. Sei que o pagamento só será confirmado depois da verificação pela loja."
       ].join("\n");
       setCompleted({ code: result.order_code, total: Number(result.total_cve), whatsappUrl: "https://wa.me/" + whatsappDigits(store.whatsapp) + "?text=" + encodeURIComponent(message) });
-      setQuantities({});
+      setQuantities({});setSelectedAddons({});
     } catch (err) {
       console.error(err);
       setError(err instanceof Error && err.message.includes("Limite") ? err.message : "Não foi possível criar a encomenda. Confirme a ligação e tente novamente. Se já recebeu um código, não repita a encomenda.");
@@ -86,7 +90,7 @@ export default function StoreCheckout({ store, products }: Props) {
     <div className="store-checkout-products">
       {products.map(product => <article className="store-checkout-product" key={product.id}>
         <div><small className="store-checkout-product-group">{product.catalog_group||"Geral"}</small><strong>{product.name}</strong><small>{money(Number(product.price_cve))}</small></div>
-        <div className="store-quantity-control"><button type="button" aria-label={"Diminuir " + product.name} onClick={() => changeQuantity(product.id, (quantities[product.id] || 0) - 1)}>−</button><output>{quantities[product.id] || 0}</output><button type="button" aria-label={"Adicionar " + product.name} onClick={() => changeQuantity(product.id, (quantities[product.id] || 0) + 1)} disabled={(quantities[product.id] || 0) >= 20}>+</button></div>
+        {!!product.addons?.length&&<div className="store-checkout-addons"><strong>Personalizar {product.name}</strong>{product.addons.map(addon=><label key={addon.name}><input type="checkbox" checked={(selectedAddons[product.id]||[]).includes(addon.name)} onChange={e=>toggleAddon(product.id,addon.name,e.target.checked)}/><span>{addon.name}</span><small>+{money(Number(addon.price_cve))}</small></label>)}</div>}<div className="store-quantity-control"><button type="button" aria-label={"Diminuir " + product.name} onClick={() => changeQuantity(product.id, (quantities[product.id] || 0) - 1)}>−</button><output>{quantities[product.id] || 0}</output><button type="button" aria-label={"Adicionar " + product.name} onClick={() => changeQuantity(product.id, (quantities[product.id] || 0) + 1)} disabled={(quantities[product.id] || 0) >= 20}>+</button></div>
       </article>)}
     </div>
     {items.length > 0 && <form className="store-checkout-form" onSubmit={submit}>
