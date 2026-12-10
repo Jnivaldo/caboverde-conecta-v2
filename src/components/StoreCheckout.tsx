@@ -7,6 +7,7 @@ type Product = { id: string; store_id: string; name: string; description: string
 type Props = { store: Store; products: Product[] };
 type CompletedOrder = { code: string; total: number; whatsappUrl: string };
 
+const CHECKOUT_ENABLED = import.meta.env.VITE_LOJA_CHECKOUT_ENABLED === "true";
 const islands = ["Santiago", "São Vicente", "Santo Antão", "Sal", "Boa Vista", "Fogo", "Maio", "São Nicolau", "Brava"];
 const municipalities: Record<string, string[]> = {
   Santiago: ["Praia", "Santa Catarina", "Santa Cruz", "São Domingos", "São Miguel", "São Salvador do Mundo", "São Lourenço dos Órgãos", "Ribeira Grande de Santiago", "Tarrafal"],
@@ -32,7 +33,7 @@ export default function StoreCheckout({ store, products }: Props) {
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
-    if (busy || !items.length) return;
+    if (busy || !items.length || !CHECKOUT_ENABLED) return;
     const digits = customer.phone.replace(/\D/g, "");
     if (customer.name.trim().length < 2 || digits.length < 7 || digits.length > 15 || !customer.municipality) {
       setError("Verifique o nome, telefone/WhatsApp e a localização.");
@@ -85,7 +86,7 @@ export default function StoreCheckout({ store, products }: Props) {
     {items.length > 0 && <form className="store-checkout-form" onSubmit={submit}>
       <div className="store-checkout-total"><span>Subtotal estimado</span><strong>{money(estimatedTotal)}</strong></div>
       <p className="store-checkout-note">O valor definitivo será recalculado na base de dados no momento da encomenda. O preço apresentado no navegador não é usado como valor de cobrança.</p>
-      <h3>Dados para entrega (sem criar conta)</h3>
+      {!CHECKOUT_ENABLED && <p className="store-checkout-disabled-note">O checkout está em validação e ainda não aceita encomendas nesta pré-visualização.</p>}\n      <h3>Dados para entrega (sem criar conta)</h3>
       <label>Nome completo<input required minLength={2} maxLength={120} value={customer.name} onChange={e => setCustomer(v => ({ ...v, name: e.target.value }))} /></label>
       <label>Telefone / WhatsApp<input required type="tel" inputMode="tel" maxLength={24} placeholder="+238 ..." value={customer.phone} onChange={e => setCustomer(v => ({ ...v, phone: e.target.value }))} /></label>
       <div className="store-checkout-location"><label>Ilha<select value={customer.island} onChange={e => setCustomer(v => ({ ...v, island: e.target.value, municipality: municipalities[e.target.value]?.[0] || "" }))}>{islands.map(i => <option key={i}>{i}</option>)}</select></label><label>Concelho<select required value={customer.municipality} onChange={e => setCustomer(v => ({ ...v, municipality: e.target.value }))}>{(municipalities[customer.island] || []).map(m => <option key={m}>{m}</option>)}</select></label></div>
@@ -97,7 +98,7 @@ export default function StoreCheckout({ store, products }: Props) {
         <small>Escolher uma opção não reserva um táxi nem confirma disponibilidade. A entrega será combinada diretamente com a loja ou transportador.</small>
       </fieldset>
       {error && <p className="store-checkout-error" role="alert">{error}</p>}
-      <button className="store-checkout-submit" type="submit" disabled={busy}>{busy ? "A criar encomenda…" : "Criar encomenda"}</button>
+      <button className="store-checkout-submit" type="submit" disabled={busy || !CHECKOUT_ENABLED}>{busy ? "A criar encomenda…" : CHECKOUT_ENABLED ? "Criar encomenda" : "Checkout em validação"}</button>
     </form>}
     {completed && <div className="store-checkout-success" role="status"><strong>Encomenda criada: {completed.code}</strong><span>Total confirmado pela plataforma: {money(completed.total)}</span><p>Abra o WhatsApp da loja, envie a mensagem e anexe manualmente o comprovativo. A encomenda continua pendente até a loja confirmar o pagamento.</p><a href={completed.whatsappUrl} target="_blank" rel="noopener noreferrer">Enviar encomenda e comprovativo pelo WhatsApp ↗</a></div>}
   </section>;
