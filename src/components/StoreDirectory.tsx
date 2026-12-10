@@ -4,7 +4,7 @@ import { supabase } from "../lib/supabase";
 import "./StoreDirectory.css";
 
 type Lang = "pt" | "en" | "fr" | "es";
-type Store = { id:string; owner_id:string; store_name:string; slug:string; category:string; description:string; island:string; municipality:string; whatsapp:string; phone:string; cover_path:string|null; status:"pending"|"active"|"rejected"|"suspended"; created_at:string };
+type Store = { id:string; owner_id:string; store_name:string; slug:string; category:string; description:string; island:string; municipality:string; whatsapp:string; phone:string; cover_path:string|null; status:"pending"|"active"|"rejected"|"suspended"; created_at:string; updated_at:string };
 type Product = { id:string; store_id:string; owner_id:string; name:string; description:string; price_cve:number; image_path:string|null; is_available:boolean; status:"pending"|"active"|"rejected"|"suspended"; created_at:string };
 type Props = { language?:Lang; user?:User|null; canAdmin?:boolean; onAuthClick?:()=>void };
 
