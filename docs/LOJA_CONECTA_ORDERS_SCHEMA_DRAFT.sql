@@ -103,6 +103,10 @@ begin
   end if;
 
   v_phone := regexp_replace(p_customer_phone, '[^0-9]', '', 'g');
+  -- Normalize local Cabo Verde numbers so order records and WhatsApp contact use +238.
+  if char_length(v_phone) between 7 and 9 and left(v_phone, 3) <> '238' then
+    v_phone := '238' || v_phone;
+  end if;
 
   select * into v_store
   from public.conecta_stores
