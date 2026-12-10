@@ -28,9 +28,11 @@ create table if not exists public.conecta_store_products (
  status text not null default 'pending' check(status in ('pending','active','rejected','suspended')),
  created_at timestamptz not null default now(),
  updated_at timestamptz not null default now(),
- catalog_group text not null default 'Geral' check(char_length(btrim(catalog_group)) between 2 and 60)
+ catalog_group text not null default 'Geral' check(char_length(btrim(catalog_group)) between 2 and 60),
+ addons jsonb not null default '[]'::jsonb check(jsonb_typeof(addons)='array' and jsonb_array_length(addons)<=12)
 );
 alter table public.conecta_store_products add column if not exists catalog_group text not null default 'Geral' check(char_length(btrim(catalog_group)) between 2 and 60);
+alter table public.conecta_store_products add column if not exists addons jsonb not null default '[]'::jsonb check(jsonb_typeof(addons)='array' and jsonb_array_length(addons)<=12);
 create index if not exists conecta_stores_category_status_idx on public.conecta_stores(category,status,store_name);
 create index if not exists conecta_store_products_public_idx on public.conecta_store_products(store_id,status,is_available,created_at desc);
 create index if not exists conecta_store_products_owner_idx on public.conecta_store_products(owner_id,created_at desc);
@@ -46,9 +48,9 @@ grant select (id,owner_id,store_name,slug,category,description,island,municipali
 grant insert,update,delete on public.conecta_stores to authenticated;
 
 revoke select on public.conecta_store_products from public, anon, authenticated;
-grant select (id,store_id,name,description,catalog_group,price_cve,image_path,is_available,status,created_at)
+grant select (id,store_id,name,description,catalog_group,addons,price_cve,image_path,is_available,status,created_at)
  on public.conecta_store_products to anon;
-grant select (id,store_id,owner_id,name,description,catalog_group,price_cve,image_path,is_available,status,created_at,updated_at)
+grant select (id,store_id,owner_id,name,description,catalog_group,addons,price_cve,image_path,is_available,status,created_at,updated_at)
  on public.conecta_store_products to authenticated;
 grant insert,update,delete on public.conecta_store_products to authenticated;
 
