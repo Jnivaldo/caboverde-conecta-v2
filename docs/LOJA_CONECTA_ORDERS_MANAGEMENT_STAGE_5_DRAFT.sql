@@ -76,6 +76,10 @@ begin
     end if;
   end if;
 
+  if new.payment_status = 'confirmed' and old.order_status in ('completed','cancelled') then
+    raise exception 'Não é possível confirmar o pagamento de uma encomenda já encerrada.';
+  end if;
+
   if new.payment_status = 'rejected' then
     new.order_status := 'cancelled';
   end if;
