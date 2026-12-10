@@ -10,7 +10,7 @@ const categoryImages = [
   { src: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=90", alt: "Elegant contemporary home interior and furniture" },
   { src: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=90", alt: "Fashion and clothing shopping" },
   { src: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=90", alt: "Construction work and building materials" },
-  { src: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1000&q=90", alt: "Premium beauty and skincare products" },
+  { src: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1000&q=90", alt: "Elegant beauty products and makeup collection" },
   { src: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=90", alt: "Modern car and automotive products" },
   { src: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1000&q=90", alt: "Sport and active leisure" },
   { src: "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=1000&q=90", alt: "Agriculture and cultivated crops" },
