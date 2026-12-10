@@ -1,0 +1,113 @@
+import React, { useMemo, useState } from "react";
+import { supabase } from "../lib/supabase";
+import "./StoreCheckout.css";
+
+type Store = { id: string; store_name: string; whatsapp: string; island: string; municipality: string; has_transport: boolean };
+type Product = { id: string; store_id: string; name: string; description: string; price_cve: number; image_path: string | null; is_available: boolean; status: "pending" | "active" | "rejected" | "suspended" };
+type Props = { store: Store; products: Product[] };
+type CompletedOrder = { code: string; total: number; whatsappUrl: string };
+
+const CHECKOUT_ENABLED = import.meta.env.VITE_LOJA_CHECKOUT_ENABLED === "true";
+const islands = ["Santiago", "São Vicente", "Santo Antão", "Sal", "Boa Vista", "Fogo", "Maio", "São Nicolau", "Brava"];
+const municipalities: Record<string, string[]> = {
+  Santiago: ["Praia", "Santa Catarina", "Santa Cruz", "São Domingos", "São Miguel", "São Salvador do Mundo", "São Lourenço dos Órgãos", "Ribeira Grande de Santiago", "Tarrafal"],
+  "São Vicente": ["São Vicente"], "Santo Antão": ["Ribeira Grande", "Paúl", "Porto Novo"], Sal: ["Sal"], "Boa Vista": ["Boa Vista"],
+  Fogo: ["São Filipe", "Mosteiros", "Santa Catarina do Fogo"], Maio: ["Maio"], "São Nicolau": ["Ribeira Brava", "Tarrafal de São Nicolau"], Brava: ["Brava"]
+};
+const money = (value: number) => new Intl.NumberFormat("pt-CV", { maximumFractionDigits: 0 }).format(value) + " CVE";
+function normalizeCapeVerdePhone(value: string) {
+  const digits = (value || "").replace(/\D/g, "");
+  if (!digits) return "";
+  return digits.startsWith("238") ? digits : digits.length >= 7 && digits.length <= 9 ? "238" + digits : digits;
+}
+
+export default function StoreCheckout({ store, products }: Props) {
+  const [quantities, setQuantities] = useState<Record<string, number>>({});
+  const initialIsland = store.island || "Santiago";
+  const initialMunicipality = municipalities[initialIsland]?.includes(store.municipality) ? store.municipality : municipalities[initialIsland]?.[0] || "";
+  const [customer, setCustomer] = useState({ name: "", phone: "", island: initialIsland, municipality: initialMunicipality, locality: "" });
+  const [delivery, setDelivery] = useState<"store_delivery" | "external_transport" | "contact_store">(store.has_transport ? "store_delivery" : "contact_store");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [completed, setCompleted] = useState<CompletedOrder | null>(null);
+  const items = useMemo(() => products.filter(p => (quantities[p.id] || 0) > 0).map(p => ({ ...p, quantity: quantities[p.id] || 0 })), [products, quantities]);
+  const estimatedTotal = items.reduce((sum, item) => sum + Number(item.price_cve) * item.quantity, 0);
+
+  function changeQuantity(id: string, value: number) {
+    setQuantities(current => ({ ...current, [id]: Math.max(0, Math.min(20, Math.floor(value) || 0)) }));
+    setCompleted(null);
+  }
+
+  async function submit(event: React.FormEvent) {
+    event.preventDefault();
+    if (busy || !items.length || !CHECKOUT_ENABLED) return;
+    const digits = customer.phone.replace(/\D/g, "");
+    if (customer.name.trim().length < 2 || digits.length < 7 || digits.length > 15 || !customer.municipality) {
+      setError("Verifique o nome, telefone/WhatsApp e a localização.");
+      return;
+    }
+    setBusy(true); setError(""); setCompleted(null);
+    try {
+      const { data, error: rpcError } = await supabase.rpc("create_conecta_order", {
+        p_store_id: store.id,
+        p_customer_name: customer.name.trim(),
+        p_customer_phone: normalizeCapeVerdePhone(digits),
+        p_island: customer.island,
+        p_municipality: customer.municipality,
+        p_locality: customer.locality.trim(),
+        p_delivery_method: delivery,
+        p_items: items.map(item => ({ product_id: item.id, quantity: item.quantity }))
+      });
+      if (rpcError) throw rpcError;
+      const result = Array.isArray(data) ? data[0] : data;
+      if (!result?.order_code || !Number.isFinite(Number(result.total_cve))) throw new Error("A encomenda foi recebida, mas não foi possível obter o código. Contacte a loja antes de repetir.");
+      const lines = items.map(item => "• " + item.quantity + " × " + item.name);
+      const message = [
+        "Olá! Acabei de criar uma encomenda na Loja Conecta.",
+        "Código: " + result.order_code,
+        "Loja: " + store.store_name,
+        ...lines,
+        "Total calculado pela plataforma: " + money(Number(result.total_cve)),
+        "Cliente: " + customer.name.trim(),
+        "Contacto: +" + normalizeCapeVerdePhone(digits),
+        "Localização: " + [customer.locality.trim(), customer.municipality, customer.island].filter(Boolean).join(", "),
+        "Entrega: " + (delivery === "store_delivery" ? "Transporte da própria loja (a confirmar)" : delivery === "external_transport" ? "Pretendo combinar transporte externo" : "Pretendo combinar a entrega diretamente com a loja"),
+        "Enviarei o comprovativo de pagamento nesta conversa. Sei que o pagamento só será confirmado depois da verificação pela loja."
+      ].join("\n");
+      setCompleted({ code: result.order_code, total: Number(result.total_cve), whatsappUrl: "https://wa.me/" + normalizeCapeVerdePhone(store.whatsapp) + "?text=" + encodeURIComponent(message) });
+      setQuantities({});
+    } catch (err) {
+      console.error(err);
+      setError(err instanceof Error && err.message.includes("Limite") ? err.message : "Não foi possível criar a encomenda. Confirme a ligação e tente novamente. Se já recebeu um código, não repita a encomenda.");
+    } finally { setBusy(false); }
+  }
+
+  return <section className="store-checkout" aria-labelledby="store-checkout-title">
+    <div className="store-checkout-heading"><span>COMPRAR NESTA LOJA</span><h2 id="store-checkout-title">Carrinho e finalização</h2><p>O carrinho pertence apenas a {store.store_name}. No final, o WhatsApp desta loja abre com a encomenda pronta a enviar.</p></div>
+    <div className="store-checkout-products">
+      {products.map(product => <article className="store-checkout-product" key={product.id}>
+        <div><strong>{product.name}</strong><small>{money(Number(product.price_cve))}</small></div>
+        <div className="store-quantity-control"><button type="button" aria-label={"Diminuir " + product.name} onClick={() => changeQuantity(product.id, (quantities[product.id] || 0) - 1)}>−</button><output>{quantities[product.id] || 0}</output><button type="button" aria-label={"Adicionar " + product.name} onClick={() => changeQuantity(product.id, (quantities[product.id] || 0) + 1)} disabled={(quantities[product.id] || 0) >= 20}>+</button></div>
+      </article>)}
+    </div>
+    {items.length > 0 && <form className="store-checkout-form" onSubmit={submit}>
+      <div className="store-checkout-total"><span>Subtotal estimado</span><strong>{money(estimatedTotal)}</strong></div>
+      <p className="store-checkout-note">O valor definitivo será recalculado na base de dados no momento da encomenda. O preço apresentado no navegador não é usado como valor de cobrança.</p>
+      {!CHECKOUT_ENABLED && <p className="store-checkout-disabled-note">O checkout está em validação e ainda não aceita encomendas nesta pré-visualização.</p>}
+      <h3>Dados para entrega (sem criar conta)</h3>
+      <label>Nome completo<input required minLength={2} maxLength={120} value={customer.name} onChange={e => setCustomer(v => ({ ...v, name: e.target.value }))} /></label>
+      <label>Telefone / WhatsApp<input required type="tel" inputMode="tel" maxLength={24} placeholder="+238 ..." value={customer.phone} onChange={e => setCustomer(v => ({ ...v, phone: e.target.value }))} /></label>
+      <div className="store-checkout-location"><label>Ilha<select value={customer.island} onChange={e => setCustomer(v => ({ ...v, island: e.target.value, municipality: municipalities[e.target.value]?.[0] || "" }))}>{islands.map(i => <option key={i}>{i}</option>)}</select></label><label>Concelho<select required value={customer.municipality} onChange={e => setCustomer(v => ({ ...v, municipality: e.target.value }))}>{(municipalities[customer.island] || []).map(m => <option key={m}>{m}</option>)}</select></label></div>
+      <label>Localidade / zona (opcional)<input maxLength={120} value={customer.locality} onChange={e => setCustomer(v => ({ ...v, locality: e.target.value }))} placeholder="Bairro, zona ou ponto de referência" /></label>
+      <fieldset><legend>Como pretende receber a encomenda?</legend>
+        {store.has_transport && <label className="store-checkout-radio"><input type="radio" checked={delivery === "store_delivery"} onChange={() => setDelivery("store_delivery")} /> Transporte próprio da loja (a confirmar)</label>}
+        <label className="store-checkout-radio"><input type="radio" checked={delivery === "external_transport"} onChange={() => setDelivery("external_transport")} /> Quero combinar transporte externo na minha localidade</label>
+        <label className="store-checkout-radio"><input type="radio" checked={delivery === "contact_store"} onChange={() => setDelivery("contact_store")} /> Quero combinar diretamente com a loja</label>
+        <small>Escolher uma opção não reserva um táxi nem confirma disponibilidade. A entrega será combinada diretamente com a loja ou transportador.</small>
+      </fieldset>
+      {error && <p className="store-checkout-error" role="alert">{error}</p>}
+      <button className="store-checkout-submit" type="submit" disabled={busy || !CHECKOUT_ENABLED}>{busy ? "A criar encomenda…" : CHECKOUT_ENABLED ? "Criar encomenda" : "Checkout em validação"}</button>
+    </form>}
+    {completed && <div className="store-checkout-success" role="status"><strong>Encomenda criada: {completed.code}</strong><span>Total confirmado pela plataforma: {money(completed.total)}</span><p>Com um clique, abre-se o WhatsApp oficial da loja com a mensagem já preenchida. Confirme o envio no WhatsApp e anexe o comprovativo, se aplicável. A encomenda continua pendente até a loja confirmar o pagamento.</p><a href={completed.whatsappUrl} target="_blank" rel="noopener noreferrer">Abrir WhatsApp e enviar encomenda ↗</a></div>}
+  </section>;
+}
