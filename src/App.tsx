@@ -3,12 +3,13 @@ import "./responsive.css";import type { User } from "@supabase/supabase-js";
 import { supabase } from "./lib/supabase";
 import TranslatedListingContent from "./components/TranslatedListingContent";
 import TourismGuide from "./components/TourismGuide";
+import StoreDirectory from "./components/StoreDirectory";
 type SiteLanguage = "pt" | "en" | "fr" | "es";
 const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   pt: {},
   en: {
     "Campanha de lançamento: até 50 anúncios gratuitos · 3 meses · Após campanha: 1.500 CVE":"Launch campaign: up to 50 free listings · 3 months · After campaign: CVE 1,500",
-    "Minha Conta":"My Account","Os Meus Anúncios":"My Listings","Página Profissional":"Professional Page","Início":"Home","Publicar Anúncio":"Post a Listing","Procuro & Ofereço":"Requests & Offers","Encomendas & Rotas":"Deliveries & Routes","Administração":"Administration",
+    "Minha Conta":"My Account","Loja Conecta":"Connect Shop","Os Meus Anúncios":"My Listings","Página Profissional":"Professional Page","Início":"Home","Publicar Anúncio":"Post a Listing","Procuro & Ofereço":"Requests & Offers","Encomendas & Rotas":"Deliveries & Routes","Administração":"Administration",
     "A verificar sessão...":"Checking session...","Sessão iniciada":"Signed in","Não autenticado":"Not signed in","A carregar notificações…":"Loading notifications…",
     "O mercado digital de Cabo Verde":"Cabo Verde's digital marketplace","A plataforma de anúncios de Cabo Verde":"Cabo Verde's marketplace for listings",
     "Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.":"Properties, vehicles, products, services and opportunities — all in one place.",
@@ -1554,7 +1555,7 @@ function ListingDescription({ description, language = "pt" }: { description: str
 
 export default function App() {
   useEffect(() => { document.getElementById('homepage-seo-content')?.remove(); }, []);
-  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide">(() => new URLSearchParams(window.location.search).has("cv") ? "careers" : "home");
+  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide" | "stores">(() => new URLSearchParams(window.location.search).has("cv") ? "careers" : "home");
   const [language, setLanguage] = useState<SiteLanguage>(() => {
     try {
       const saved = window.localStorage.getItem("cv-conecta-language");
@@ -2570,6 +2571,7 @@ export default function App() {
                 { key: "account", label: t("Minha Conta") },
                 ...(authUser ? [{ key: "myListings", label: t("Os Meus Anúncios") }] : []),
                 { key: "home", label: t("Início") },
+                { key: "stores", label: t("Loja Conecta") },
                 { key: "guide", label: t("INFO · Turismo & Guia") },
                 { key: "publish", label: t("Publicar Anúncio") },
                 { key: "requests", label: t("Procuro & Ofereço") },
@@ -3201,6 +3203,8 @@ export default function App() {
             )}
           </>
         )}
+
+        {tab === "stores" && <StoreDirectory language={language} />}
 
         {tab === "requests" && (
           <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>{t("A carregar Procuro & Ofereço…")}</div>}><ProcuroOfereco language={language} user={authUser} canAdmin={canAdmin} onAuthClick={() => setTab("account")} focusTarget={procurementFocus} /></React.Suspense>
