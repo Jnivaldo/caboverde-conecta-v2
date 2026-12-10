@@ -126,3 +126,9 @@ for each row execute function public.set_conecta_store_updated_at();
 create policy "conecta store media owner read"
 on storage.objects for select to authenticated
 using (bucket_id = 'store-media' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+
+-- Additive fields for store identity and delivery capability.
+alter table public.conecta_stores add column if not exists logo_path text, add column if not exists has_transport boolean not null default false;
+comment on column public.conecta_stores.logo_path is 'Company/store logo shown on directory cards and storefront.';
+comment on column public.conecta_stores.has_transport is 'Whether the store offers its own delivery/transport option; this does not confirm availability.';
