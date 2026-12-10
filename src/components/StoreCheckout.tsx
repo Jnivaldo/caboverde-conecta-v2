@@ -63,7 +63,7 @@ export default function StoreCheckout({ store, products }: Props) {
         p_municipality: customer.municipality,
         p_locality: customer.locality.trim(),
         p_fulfillment_method: fulfillment,
-        p_delivery_method: delivery,
+        p_delivery_method: fulfillment === "delivery" ? delivery : null,
         p_items: items.map(item => ({ product_id: item.id, quantity: item.quantity, addons: selectedAddons[item.id]||[] }))
       });
       if (rpcError) throw rpcError;
