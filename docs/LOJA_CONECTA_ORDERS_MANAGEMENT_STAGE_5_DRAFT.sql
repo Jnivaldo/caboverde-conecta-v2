@@ -29,7 +29,7 @@ using (
     from public.conecta_store_orders o
     join public.conecta_stores s on s.id = o.store_id
     where o.id = order_id
-      and (s.owner_id = (select auth.uid()) or (select public.is_conecta_admin()))
+      and (s.owner_id = (select auth.uid()) or (select private.is_conecta_admin()))
   )
 );
 
@@ -41,14 +41,14 @@ using (
     select 1 from public.conecta_stores s
     where s.id = store_id and s.owner_id = (select auth.uid())
   )
-  or (select public.is_conecta_admin())
+  or (select private.is_conecta_admin())
 )
 with check (
   exists (
     select 1 from public.conecta_stores s
     where s.id = store_id and s.owner_id = (select auth.uid())
   )
-  or (select public.is_conecta_admin())
+  or (select private.is_conecta_admin())
 );
 
 -- Grant only the two status columns; prices, customer details, store ownership,
