@@ -90,6 +90,8 @@ declare
   v_order_code text;
   v_phone text;
   v_addon_total numeric(12,2);
+  v_addon jsonb;
+  v_addon_price numeric(12,2);
   v_selected_addons jsonb;
 begin
   if p_items is null or jsonb_typeof(p_items) <> 'array'
@@ -190,6 +192,16 @@ begin
     where id = v_product_id and store_id = p_store_id
       and status = 'active' and is_available = true;
     if not found then raise exception 'Um produto já não está disponível nesta loja.'; end if;
+    if jsonb_typeof(coalesce(v_product.addons,'[]'::jsonb)) <> 'array' or jsonb_array_length(coalesce(v_product.addons,'[]'::jsonb)) > 12 then
+      raise exception 'As opções adicionais configuradas neste produto não são válidas.';
+    end if;
+    for v_addon in select value from jsonb_array_elements(coalesce(v_product.addons,'[]'::jsonb)) loop
+      if jsonb_typeof(v_addon) <> 'object' or char_length(btrim(coalesce(v_addon->>'name',''))) not between 2 and 60 then
+        raise exception 'Uma opção adicional configurada neste produto não é válida.';
+      end if;
+      begin v_addon_price := (v_addon->>'price_cve')::numeric; exception when others then raise exception 'O preço de uma opção adicional não é válido.'; end;
+      if v_addon_price < 0 or v_addon_price > 100000 then raise exception 'O preço de uma opção adicional não é válido.'; end if;
+    end loop;
     v_addon_total := coalesce((
       select sum((a->>'price_cve')::numeric)
       from jsonb_array_elements(coalesce(v_product.addons,'[]'::jsonb)) a
