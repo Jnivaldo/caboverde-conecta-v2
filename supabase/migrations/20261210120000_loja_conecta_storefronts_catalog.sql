@@ -42,6 +42,25 @@ alter table public.conecta_stores add column if not exists logo_path text, add c
 comment on column public.conecta_stores.logo_path is 'Company/store logo shown on directory cards and storefront.';
 comment on column public.conecta_stores.has_transport is 'Whether the store offers its own delivery/transport option; this does not confirm availability.';
 
+-- Keep the admin predicate self-contained in the migration chain. It never trusts user-editable metadata.
+create or replace function public.is_conecta_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $
+  select exists (
+    select 1
+    from public.profiles p
+    where p.id = (select auth.uid())
+      and p.role in ('moderator','master')
+      and p.account_state = 'active'
+  );
+$;
+revoke all on function public.is_conecta_admin() from public, anon, authenticated;
+grant execute on function public.is_conecta_admin() to authenticated;
+
 alter table public.conecta_stores enable row level security;
 alter table public.conecta_store_products enable row level security;
 -- Public visitors can read only storefront/catalogue fields; owner IDs stay private.
