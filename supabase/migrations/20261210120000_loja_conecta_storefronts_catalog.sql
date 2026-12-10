@@ -98,3 +98,31 @@ create policy "conecta store media owner delete" on storage.objects for delete t
 create policy "conecta store media admin manage" on storage.objects for all to authenticated using(bucket_id='store-media' and (select public.is_conecta_admin())) with check(bucket_id='store-media' and (select public.is_conecta_admin()));
 comment on table public.conecta_stores is 'Independent Loja Conecta storefronts, moderated before publication.';
 comment on table public.conecta_store_products is 'Products belonging to one Loja Conecta store, moderated before publication.';
+
+
+-- Keep update timestamps current and allow secure image replacement (Storage upsert).
+create or replace function public.set_conecta_store_updated_at()
+returns trigger
+language plpgsql
+security invoker
+set search_path = ''
+as $$
+begin
+  new.updated_at = now();
+  return new;
+end;
+$$;
+
+drop trigger if exists set_conecta_store_updated_at on public.conecta_stores;
+create trigger set_conecta_store_updated_at
+before update on public.conecta_stores
+for each row execute function public.set_conecta_store_updated_at();
+
+drop trigger if exists set_conecta_product_updated_at on public.conecta_store_products;
+create trigger set_conecta_product_updated_at
+before update on public.conecta_store_products
+for each row execute function public.set_conecta_store_updated_at();
+
+create policy "conecta store media owner read"
+on storage.objects for select to authenticated
+using (bucket_id = 'store-media' and (storage.foldername(name))[1] = (select auth.uid())::text);
