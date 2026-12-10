@@ -11,23 +11,39 @@ type Product = { id:string; store_id:string; owner_id?:string; name:string; desc
 type Props = { language?:Lang; user?:User|null; canAdmin?:boolean; onAuthClick?:()=>void };
 
 const images = [
+ // 1. Restaurantes — sala de restaurante
  "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=90",
+ // 2. Cafés e pastelarias — cafetaria
  "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=90",
- "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=90",
+ // 3. Bares e gelatarias — gelado e sobremesas
+ "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1000&q=90",
+ // 4. Mercearias e supermercados — frutas e legumes
  "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=90",
- "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=90",
+ // 5. Eletrónica — equipamentos eletrónicos
+ "https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1000&q=90",
+ // 6. Moda e acessórios — vestuário
  "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=90",
+ // 7. Casa e mobiliário — sala mobilada
  "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=90",
+ // 8. Beleza e cuidados — cosméticos
  "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1000&q=90",
+ // 9. Automóveis e peças — automóvel
  "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=90",
+ // 10. Desporto e lazer — corrida e atividade física
  "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1000&q=90",
+ // 11. Construção e ferragens — trabalho de construção
  "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=90",
- "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1000&q=90",
- "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=1000&q=90",
- "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=90",
+ // 12. Agricultura — campos de cultivo
+ "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=90",
+ // 13. Livrarias e papelarias — livros
+ "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=1000&q=90",
+ // 14. Saúde e bem-estar — cuidados de saúde
  "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=90",
+ // 15. Bebidas e distribuição — bebidas
+ "https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?auto=format&fit=crop&w=1000&q=90",
+ // 16. Outros negócios — espaço comercial
  "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1000&q=90"
-];
+];;
 const categories = ["Restaurantes","Cafés e pastelarias","Bares e gelatarias","Mercearias e supermercados","Eletrónica","Moda e acessórios","Casa e mobiliário","Beleza e cuidados","Desporto e lazer","Automóveis e peças","Construção e ferragens","Agricultura","Livrarias e papelarias","Saúde e bem-estar","Bebidas e distribuição","Outros negócios"];
 const categoryNames: Record<Lang,string[]> = {
  pt: categories,
