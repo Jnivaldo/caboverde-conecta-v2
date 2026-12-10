@@ -3,7 +3,7 @@ import { supabase } from "../lib/supabase";
 import "./StoreCheckout.css";
 
 type Store = { id: string; store_name: string; whatsapp: string; island: string; municipality: string; has_transport: boolean };
-type Product = { id: string; store_id: string; name: string; description: string; price_cve: number; image_path: string | null; is_available: boolean; status: "pending" | "active" | "rejected" | "suspended" };
+type Product = { id: string; store_id: string; name: string; description: string; catalog_group?: string; price_cve: number; image_path: string | null; is_available: boolean; status: "pending" | "active" | "rejected" | "suspended" };
 type Props = { store: Store; products: Product[] };
 type CompletedOrder = { code: string; total: number; whatsappUrl: string };
 
@@ -60,7 +60,7 @@ export default function StoreCheckout({ store, products }: Props) {
       if (rpcError) throw rpcError;
       const result = Array.isArray(data) ? data[0] : data;
       if (!result?.order_code || !Number.isFinite(Number(result.total_cve))) throw new Error("A encomenda foi recebida, mas não foi possível obter o código. Contacte a loja antes de repetir.");
-      const lines = items.map(item => "• " + item.quantity + " × " + item.name);
+      const lines = items.map(item => "• " + item.quantity + " × " + item.name + (item.catalog_group ? " [" + item.catalog_group + "]" : ""));
       const message = [
         "Olá! Acabei de criar uma encomenda na Loja Conecta.",
         "Código: " + result.order_code,
@@ -85,7 +85,7 @@ export default function StoreCheckout({ store, products }: Props) {
     <div className="store-checkout-heading"><span>COMPRAR NESTA LOJA</span><h2 id="store-checkout-title">Carrinho e finalização</h2><p>O carrinho pertence apenas a {store.store_name}. No final, o WhatsApp desta loja abre com a encomenda pronta a enviar.</p></div>
     <div className="store-checkout-products">
       {products.map(product => <article className="store-checkout-product" key={product.id}>
-        <div><strong>{product.name}</strong><small>{money(Number(product.price_cve))}</small></div>
+        <div><small className="store-checkout-product-group">{product.catalog_group||"Geral"}</small><strong>{product.name}</strong><small>{money(Number(product.price_cve))}</small></div>
         <div className="store-quantity-control"><button type="button" aria-label={"Diminuir " + product.name} onClick={() => changeQuantity(product.id, (quantities[product.id] || 0) - 1)}>−</button><output>{quantities[product.id] || 0}</output><button type="button" aria-label={"Adicionar " + product.name} onClick={() => changeQuantity(product.id, (quantities[product.id] || 0) + 1)} disabled={(quantities[product.id] || 0) >= 20}>+</button></div>
       </article>)}
     </div>
