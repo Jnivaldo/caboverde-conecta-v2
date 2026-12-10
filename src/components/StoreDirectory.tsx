@@ -1,192 +1,136 @@
-import React, { useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import type { User } from "@supabase/supabase-js";
+import { supabase } from "../lib/supabase";
 import "./StoreDirectory.css";
 
-type StoreDirectoryProps = { language?: "pt" | "en" | "fr" | "es" };
+type Lang = "pt" | "en" | "fr" | "es";
+type Store = { id:string; owner_id:string; store_name:string; slug:string; category:string; description:string; island:string; municipality:string; whatsapp:string; phone:string; cover_path:string|null; status:"pending"|"active"|"rejected"|"suspended"; created_at:string };
+type Product = { id:string; store_id:string; owner_id:string; name:string; description:string; price_cve:number; image_path:string|null; is_available:boolean; status:"pending"|"active"|"rejected"|"suspended"; created_at:string };
+type Props = { language?:Lang; user?:User|null; canAdmin?:boolean; onAuthClick?:()=>void };
 
-// Temporary editorial imagery. These can later be replaced by approved store/product photos from the catalogue.
-const categoryImages = [
-  { src: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=90", alt: "Modern technology and electronics workspace" },
-  { src: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=90", alt: "Fresh colourful food and groceries" },
-  { src: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=90", alt: "Elegant contemporary home interior and furniture" },
-  { src: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=90", alt: "Fashion and clothing shopping" },
-  { src: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=90", alt: "Construction work and building materials" },
-  { src: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1000&q=90", alt: "Elegant beauty products and makeup collection" },
-  { src: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=90", alt: "Modern car and automotive products" },
-  { src: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1000&q=90", alt: "Sport and active leisure" },
-  { src: "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=1000&q=90", alt: "Agriculture and cultivated crops" },
-  { src: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1000&q=90", alt: "Retail shop and shopping products" }
-] as const;
-
-const copy = {
-  pt: {
-    eyebrow: "NOVA ÁREA COMERCIAL", titleA: "LOJA", titleB: "CONECTA",
-    intro: "Um centro comercial digital para descobrir empresas e produtos de Cabo Verde.",
-    search: "Pesquisar categorias de lojas...", categories: "EXPLORAR POR CATEGORIA",
-    heading: "Encontre o que procura", subheading: "Escolha uma categoria para descobrir as lojas disponíveis.",
-    all: "Todas as categorias", businesses: "EMPRESAS PARTICIPANTES", allStores: "Lojas em Cabo Verde",
-    waiting: "Estamos a preparar as primeiras lojas.",
-    explanation: "Em breve poderá descobrir empresas de várias categorias, consultar os seus produtos e fazer encomendas diretamente a cada loja.",
-    empty: "Ainda não existem lojas publicadas. As empresas aparecerão aqui depois de aderirem e serem aprovadas.",
-    back: "Limpar filtros", allPlaces: "VÁRIAS EMPRESAS", categoriesNote: "DIFERENTES CATEGORIAS", country: "NUM SÓ LUGAR",
-    noResults: "Não encontrámos essa categoria.", clear: "Limpar pesquisa",
-    categoriesList: [
-      ["Eletrónica", "Telefones, computadores e acessórios", "▣"],
-      ["Alimentação", "Mercearias, supermercados e produtos alimentares", "◈"],
-      ["Casa e mobiliário", "Móveis, decoração e eletrodomésticos", "⌂"],
-      ["Moda", "Roupa, calçado e acessórios", "◇"],
-      ["Construção e ferragens", "Materiais, ferramentas e equipamentos", "⚒"],
-      ["Beleza e cuidados", "Cosméticos e cuidados pessoais", "✳"],
-      ["Automóveis e peças", "Peças, acessórios e equipamentos auto", "▰"],
-      ["Desporto e lazer", "Equipamentos, jogos e atividades", "◎"],
-      ["Agricultura", "Produtos e equipamentos agrícolas", "♧"],
-      ["Outras lojas", "Descubra outras empresas e produtos", "＋"]
-    ]
-  },
-  en: {
-    eyebrow: "NEW SHOPPING AREA", titleA: "SHOP", titleB: "CONECTA",
-    intro: "A digital shopping centre to discover businesses and products across Cabo Verde.",
-    search: "Search shop categories...", categories: "EXPLORE BY CATEGORY",
-    heading: "Find what you need", subheading: "Choose a category to discover available shops.",
-    all: "All categories", businesses: "PARTICIPATING BUSINESSES", allStores: "Shops in Cabo Verde",
-    waiting: "We are preparing the first shops.",
-    explanation: "Soon you will be able to discover businesses, browse their products and order directly from each shop.",
-    empty: "There are no published shops yet. Businesses will appear here after joining and being approved.",
-    back: "Clear filters", allPlaces: "MANY BUSINESSES", categoriesNote: "DIFFERENT CATEGORIES", country: "IN ONE PLACE",
-    noResults: "No matching category found.", clear: "Clear search",
-    categoriesList: [
-      ["Electronics", "Phones, computers and accessories", "▣"],
-      ["Food & groceries", "Groceries, supermarkets and food products", "◈"],
-      ["Home & furniture", "Furniture, decor and appliances", "⌂"],
-      ["Fashion", "Clothing, footwear and accessories", "◇"],
-      ["Construction & hardware", "Materials, tools and equipment", "⚒"],
-      ["Beauty & care", "Cosmetics and personal care", "✳"],
-      ["Cars & parts", "Parts, accessories and car equipment", "▰"],
-      ["Sports & leisure", "Equipment, games and activities", "◎"],
-      ["Agriculture", "Agricultural products and equipment", "♧"],
-      ["Other shops", "Discover other businesses and products", "＋"]
-    ]
-  },
-  fr: {
-    eyebrow: "NOUVEL ESPACE COMMERCIAL", titleA: "BOUTIQUE", titleB: "CONECTA",
-    intro: "Un centre commercial numérique pour découvrir les entreprises et les produits du Cap-Vert.",
-    search: "Rechercher des catégories...", categories: "EXPLORER PAR CATÉGORIE",
-    heading: "Trouvez ce que vous cherchez", subheading: "Choisissez une catégorie pour découvrir les boutiques disponibles.",
-    all: "Toutes les catégories", businesses: "ENTREPRISES PARTICIPANTES", allStores: "Boutiques au Cap-Vert",
-    waiting: "Nous préparons les premières boutiques.",
-    explanation: "Bientôt, vous pourrez découvrir des entreprises, consulter leurs produits et commander directement auprès de chaque boutique.",
-    empty: "Aucune boutique publiée pour le moment. Les entreprises apparaîtront ici après leur inscription et approbation.",
-    back: "Effacer les filtres", allPlaces: "PLUSIEURS ENTREPRISES", categoriesNote: "DIFFÉRENTES CATÉGORIES", country: "AU MÊME ENDROIT",
-    noResults: "Aucune catégorie trouvée.", clear: "Effacer la recherche",
-    categoriesList: [
-      ["Électronique", "Téléphones, ordinateurs et accessoires", "▣"],
-      ["Alimentation", "Épiceries, supermarchés et produits alimentaires", "◈"],
-      ["Maison et mobilier", "Meubles, décoration et électroménager", "⌂"],
-      ["Mode", "Vêtements, chaussures et accessoires", "◇"],
-      ["Construction et quincaillerie", "Matériaux, outils et équipements", "⚒"],
-      ["Beauté et soins", "Cosmétiques et soins personnels", "✳"],
-      ["Automobiles et pièces", "Pièces, accessoires et équipements auto", "▰"],
-      ["Sport et loisirs", "Équipements, jeux et activités", "◎"],
-      ["Agriculture", "Produits et équipements agricoles", "♧"],
-      ["Autres boutiques", "Découvrez d'autres entreprises et produits", "＋"]
-    ]
-  },
-  es: {
-    eyebrow: "NUEVA ÁREA COMERCIAL", titleA: "TIENDA", titleB: "CONECTA",
-    intro: "Un centro comercial digital para descubrir empresas y productos de Cabo Verde.",
-    search: "Buscar categorías de tiendas...", categories: "EXPLORAR POR CATEGORÍA",
-    heading: "Encuentra lo que buscas", subheading: "Elige una categoría para descubrir las tiendas disponibles.",
-    all: "Todas las categorías", businesses: "EMPRESAS PARTICIPANTES", allStores: "Tiendas en Cabo Verde",
-    waiting: "Estamos preparando las primeras tiendas.",
-    explanation: "Pronto podrás descubrir empresas, consultar sus productos y realizar pedidos directamente a cada tienda.",
-    empty: "Todavía no hay tiendas publicadas. Las empresas aparecerán aquí después de registrarse y ser aprobadas.",
-    back: "Limpiar filtros", allPlaces: "VARIAS EMPRESAS", categoriesNote: "DIFERENTES CATEGORÍAS", country: "EN UN SOLO LUGAR",
-    noResults: "No encontramos esa categoría.", clear: "Limpiar búsqueda",
-    categoriesList: [
-      ["Electrónica", "Teléfonos, ordenadores y accesorios", "▣"],
-      ["Alimentación", "Tiendas, supermercados y productos alimenticios", "◈"],
-      ["Hogar y muebles", "Muebles, decoración y electrodomésticos", "⌂"],
-      ["Moda", "Ropa, calzado y accesorios", "◇"],
-      ["Construcción y ferretería", "Materiales, herramientas y equipos", "⚒"],
-      ["Belleza y cuidado", "Cosméticos y cuidado personal", "✳"],
-      ["Automóviles y piezas", "Piezas, accesorios y equipos para coches", "▰"],
-      ["Deporte y ocio", "Equipos, juegos y actividades", "◎"],
-      ["Agricultura", "Productos y equipos agrícolas", "♧"],
-      ["Otras tiendas", "Descubre otras empresas y productos", "＋"]
-    ]
-  }
+const images = [
+ "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=90",
+ "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=90",
+ "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=90",
+ "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=90",
+ "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=90",
+ "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1000&q=90",
+ "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=90",
+ "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1000&q=90",
+ "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=1000&q=90",
+ "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1000&q=90"
+];
+const categories = ["Eletrónica","Alimentação","Casa e mobiliário","Moda","Construção e ferragens","Beleza e cuidados","Automóveis e peças","Desporto e lazer","Agricultura","Outras lojas"];
+const islands = ["Santiago","São Vicente","Santo Antão","Sal","Boa Vista","Fogo","Maio","São Nicolau","Brava"];
+const labels = {
+ pt:{eyebrow:"NOVA ÁREA COMERCIAL",intro:"Um centro comercial digital para descobrir empresas e produtos de Cabo Verde.",search:"Pesquisar lojas ou categorias...",explore:"EXPLORAR POR CATEGORIA",heading:"Encontre o que procura",subheading:"Escolha uma categoria para descobrir as lojas disponíveis.",all:"Todas as categorias",businesses:"EMPRESAS PARTICIPANTES",allStores:"Lojas em Cabo Verde",waiting:"Estamos a preparar as primeiras lojas.",empty:"Ainda não existem lojas publicadas. As empresas aparecerão aqui depois de aderirem e serem aprovadas.",open:"Ver loja",manage:"A minha loja",create:"Criar a minha loja",login:"Entre na sua conta para criar e gerir a sua loja.",profile:"PERFIL DA LOJA",name:"Nome da empresa / loja",slug:"Endereço público (slug)",category:"Categoria",description:"Apresentação da loja",island:"Ilha",municipality:"Concelho / localidade",whatsapp:"WhatsApp com indicativo",phone:"Telefone (opcional)",photo:"Fotografia da loja",save:"Guardar perfil da loja",saving:"A guardar…",pending:"A loja aguarda aprovação da equipa.",active:"A sua loja está publicada.",rejected:"A loja precisa de alterações antes de ser publicada.",suspended:"Esta loja está suspensa. Contacte a administração.",catalogue:"CATÁLOGO DE PRODUTOS",add:"Adicionar produto",product:"Nome do produto",productDescription:"Descrição do produto",price:"Preço (CVE)",productPhoto:"Fotografia do produto",saveProduct:"Guardar produto",noProducts:"Ainda não adicionou produtos.",delete:"Eliminar",awaiting:"Aguarda aprovação",published:"Publicado",contact:"Contactar loja pelo WhatsApp",back:"Voltar às lojas",admin:"MODERAÇÃO DE LOJAS",pendingStores:"Lojas à espera de aprovação",pendingProducts:"Produtos à espera de aprovação",approve:"Aprovar",reject:"Rejeitar",none:"Não existem itens pendentes de moderação.",status:"Estado",noResults:"Não encontrámos resultados.",error:"Não foi possível concluir. Tente novamente.",saved:"Perfil guardado. A loja aguarda aprovação.",productSaved:"Produto guardado e enviado para aprovação.",photoRequired:"Selecione uma fotografia do produto.",count:"produtos",notAvailable:"Esta loja não está disponível."},
+ en:{eyebrow:"NEW SHOPPING AREA",intro:"A digital shopping centre to discover businesses and products across Cabo Verde.",search:"Search shops or categories...",explore:"EXPLORE BY CATEGORY",heading:"Find what you need",subheading:"Choose a category to discover available shops.",all:"All categories",businesses:"PARTICIPATING BUSINESSES",allStores:"Shops in Cabo Verde",waiting:"We are preparing the first shops.",empty:"There are no published shops yet. Businesses will appear after joining and approval.",open:"View shop",manage:"My shop",create:"Create my shop",login:"Sign in to create and manage your shop.",profile:"SHOP PROFILE",name:"Business / shop name",slug:"Public address",category:"Category",description:"Shop introduction",island:"Island",municipality:"Municipality",whatsapp:"WhatsApp with country code",phone:"Phone (optional)",photo:"Shop photo",save:"Save shop profile",saving:"Saving…",pending:"Your shop is awaiting approval.",active:"Your shop is published.",rejected:"Your shop needs changes before publication.",suspended:"This shop is suspended.",catalogue:"PRODUCT CATALOGUE",add:"Add product",product:"Product name",productDescription:"Product description",price:"Price (CVE)",productPhoto:"Product photo",saveProduct:"Save product",noProducts:"You have not added products yet.",delete:"Delete",awaiting:"Awaiting approval",published:"Published",contact:"Contact shop on WhatsApp",back:"Back to shops",admin:"SHOP MODERATION",pendingStores:"Shops awaiting approval",pendingProducts:"Products awaiting approval",approve:"Approve",reject:"Reject",none:"There are no items awaiting moderation.",status:"Status",noResults:"No results found.",error:"Could not complete the action.",saved:"Profile saved. Your shop is awaiting approval.",productSaved:"Product saved and sent for approval.",photoRequired:"Choose a product photo.",count:"products",notAvailable:"This shop is unavailable."},
+ fr:{eyebrow:"NOUVEL ESPACE COMMERCIAL",intro:"Un centre commercial numérique pour découvrir les entreprises et les produits du Cap-Vert.",search:"Rechercher des boutiques...",explore:"EXPLORER PAR CATÉGORIE",heading:"Trouvez ce que vous cherchez",subheading:"Choisissez une catégorie pour découvrir les boutiques.",all:"Toutes les catégories",businesses:"ENTREPRISES PARTICIPANTES",allStores:"Boutiques au Cap-Vert",waiting:"Nous préparons les premières boutiques.",empty:"Aucune boutique publiée pour le moment.",open:"Voir la boutique",manage:"Ma boutique",create:"Créer ma boutique",login:"Connectez-vous pour gérer votre boutique.",profile:"PROFIL DE LA BOUTIQUE",name:"Nom de la boutique",slug:"Adresse publique",category:"Catégorie",description:"Présentation",island:"Île",municipality:"Municipalité",whatsapp:"WhatsApp avec indicatif",phone:"Téléphone",photo:"Photo de la boutique",save:"Enregistrer",saving:"Enregistrement…",pending:"Votre boutique attend l’approbation.",active:"Votre boutique est publiée.",rejected:"Votre boutique doit être modifiée.",suspended:"Cette boutique est suspendue.",catalogue:"CATALOGUE",add:"Ajouter un produit",product:"Nom du produit",productDescription:"Description",price:"Prix (CVE)",productPhoto:"Photo du produit",saveProduct:"Enregistrer",noProducts:"Aucun produit ajouté.",delete:"Supprimer",awaiting:"En attente",published:"Publié",contact:"Contacter sur WhatsApp",back:"Retour aux boutiques",admin:"MODÉRATION",pendingStores:"Boutiques en attente",pendingProducts:"Produits en attente",approve:"Approuver",reject:"Refuser",none:"Aucun élément en attente.",status:"Statut",noResults:"Aucun résultat.",error:"Impossible de terminer.",saved:"Profil enregistré, en attente d’approbation.",productSaved:"Produit envoyé pour approbation.",photoRequired:"Choisissez une photo.",count:"produits",notAvailable:"Boutique indisponible."},
+ es:{eyebrow:"NUEVA ÁREA COMERCIAL",intro:"Un centro comercial digital para descubrir empresas y productos de Cabo Verde.",search:"Buscar tiendas o categorías...",explore:"EXPLORAR POR CATEGORÍA",heading:"Encuentra lo que buscas",subheading:"Elige una categoría para descubrir tiendas.",all:"Todas las categorías",businesses:"EMPRESAS PARTICIPANTES",allStores:"Tiendas en Cabo Verde",waiting:"Estamos preparando las primeras tiendas.",empty:"Todavía no hay tiendas publicadas.",open:"Ver tienda",manage:"Mi tienda",create:"Crear mi tienda",login:"Inicia sesión para gestionar tu tienda.",profile:"PERFIL DE LA TIENDA",name:"Nombre de la tienda",slug:"Dirección pública",category:"Categoría",description:"Presentación",island:"Isla",municipality:"Municipio",whatsapp:"WhatsApp con prefijo",phone:"Teléfono",photo:"Foto de la tienda",save:"Guardar perfil",saving:"Guardando…",pending:"Tu tienda está pendiente de aprobación.",active:"Tu tienda está publicada.",rejected:"Tu tienda necesita cambios.",suspended:"Esta tienda está suspendida.",catalogue:"CATÁLOGO",add:"Añadir producto",product:"Nombre del producto",productDescription:"Descripción",price:"Precio (CVE)",productPhoto:"Foto del producto",saveProduct:"Guardar",noProducts:"Todavía no has añadido productos.",delete:"Eliminar",awaiting:"Pendiente",published:"Publicado",contact:"Contactar por WhatsApp",back:"Volver a las tiendas",admin:"MODERACIÓN",pendingStores:"Tiendas pendientes",pendingProducts:"Productos pendientes",approve:"Aprobar",reject:"Rechazar",none:"No hay elementos pendientes.",status:"Estado",noResults:"No encontramos resultados.",error:"No se pudo completar.",saved:"Perfil guardado, pendiente de aprobación.",productSaved:"Producto enviado para aprobación.",photoRequired:"Selecciona una foto.",count:"productos",notAvailable:"Tienda no disponible."}
 } as const;
+const slugify=(s:string)=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,65);
+const publicImage=(path:string|null)=>path?supabase.storage.from("store-media").getPublicUrl(path).data.publicUrl:"";
+const priceText=(n:number)=>new Intl.NumberFormat("pt-CV",{maximumFractionDigits:0}).format(n)+" CVE";
 
-export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps) {
-  const [query, setQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("");
-  const text = copy[language];
-  const categories = useMemo(() => {
-    const normalized = query.trim().toLocaleLowerCase(language);
-    return text.categoriesList.filter(([name, description]) =>
-      (!selectedCategory || name === selectedCategory) &&
-      (!normalized || (name + " " + description).toLocaleLowerCase(language).includes(normalized))
-    );
-  }, [language, query, selectedCategory, text.categoriesList]);
-
-  return (
-    <section className="store-directory" aria-labelledby="store-directory-title">
-      <div className="store-directory-hero">
-        <div className="store-directory-hero-inner">
-          <span className="store-directory-eyebrow"><i />{text.eyebrow}</span>
-          <h1 id="store-directory-title">{text.titleA} <span>{text.titleB}</span></h1>
-          <p>{text.intro}</p>
-          <label className="store-directory-search">
-            <span aria-hidden="true">⌕</span>
-            <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder={text.search} aria-label={text.search} />
-            {query && <button type="button" onClick={() => setQuery("")} aria-label={text.clear}>×</button>}
-          </label>
-          <div className="store-directory-proof"><span>{text.allPlaces}</span><i /> <span>{text.categoriesNote}</span><i /> <span>{text.country}</span></div>
-        </div>
-      </div>
-
-      <div className="store-directory-content">
-        <div className="store-directory-heading">
-          <div>
-            <span className="store-directory-overline">{text.categories}</span>
-            <h2>{text.heading}</h2>
-            <p>{text.subheading}</p>
-          </div>
-          {selectedCategory && <button type="button" className="store-directory-clear" onClick={() => setSelectedCategory("")}>{text.all}</button>}
-        </div>
-
-        <div className="store-directory-grid">
-          {categories.map(([name]) => {
-            const imageIndex = text.categoriesList.findIndex(category => category[0] === name);
-            return (
-            <button type="button" key={name} className={"store-directory-category" + (selectedCategory === name ? " selected" : "")}
-              onClick={() => setSelectedCategory(current => current === name ? "" : name)} aria-pressed={selectedCategory === name}>
-              <img className="store-directory-category-image" src={categoryImages[imageIndex].src} alt={categoryImages[imageIndex].alt} loading="lazy" decoding="async" />
-              <span className="store-directory-category-caption">
-                <strong>{name}</strong>
-                <span className="store-directory-arrow" aria-hidden="true">↗</span>
-              </span>
-            </button>
-          );
-          })}
-        </div>
-        {categories.length === 0 && <div className="store-directory-no-results"><strong>{text.noResults}</strong><button type="button" onClick={() => { setQuery(""); setSelectedCategory(""); }}>{text.clear}</button></div>}
-
-        <section className="store-directory-list" aria-live="polite">
-          <div className="store-directory-heading">
-            <div>
-              <span className="store-directory-overline">{text.businesses}</span>
-              <h2>{selectedCategory || text.allStores}</h2>
-            </div>
-          </div>
-          <div className="store-directory-empty">
-            <span aria-hidden="true">▤</span>
-            <h3>{text.waiting}</h3>
-            <p>{text.explanation}</p>
-            <small>{text.empty}</small>
-            <button type="button" onClick={() => { setSelectedCategory(""); setQuery(""); }}>{text.back}</button>
-          </div>
-        </section>
-      </div>
-    </section>
-  );
+export default function StoreDirectory({language="pt",user=null,canAdmin=false,onAuthClick}:Props){
+ const t=labels[language];
+ const [stores,setStores]=useState<Store[]>([]),[ownStore,setOwnStore]=useState<Store|null>(null),[ownProducts,setOwnProducts]=useState<Product[]>([]);
+ const [pendingStores,setPendingStores]=useState<Store[]>([]),[pendingProducts,setPendingProducts]=useState<Product[]>([]);
+ const [publicProducts,setPublicProducts]=useState<Product[]>([]);
+ const [selectedSlug,setSelectedSlug]=useState(()=>new URLSearchParams(window.location.search).get("loja")||"");
+ const [query,setQuery]=useState(""),[category,setCategory]=useState(""),[manager,setManager]=useState(false),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[feedback,setFeedback]=useState("");
+ const [storePhoto,setStorePhoto]=useState<File|null>(null),[productPhoto,setProductPhoto]=useState<File|null>(null);
+ const [draft,setDraft]=useState({store_name:"",slug:"",category:categories[0],description:"",island:"Santiago",municipality:"",whatsapp:"",phone:""});
+ const [productDraft,setProductDraft]=useState({name:"",description:"",price_cve:""});
+ const refresh=useCallback(async()=>{
+  setLoading(true);
+  const [pub,mine]=await Promise.all([
+   supabase.from("conecta_stores").select("id,owner_id,store_name,slug,category,description,island,municipality,whatsapp,phone,cover_path,status,created_at").eq("status","active").order("store_name"),
+   user?supabase.from("conecta_stores").select("*").eq("owner_id",user.id).maybeSingle():Promise.resolve({data:null,error:null})
+  ]);
+  setStores((pub.data||[]) as Store[]); if(pub.error) console.error(pub.error.message);
+  const own=(mine.data||null) as Store|null;setOwnStore(own);
+  if(own){const p=await supabase.from("conecta_store_products").select("*").eq("store_id",own.id).order("created_at",{ascending:false});setOwnProducts((p.data||[]) as Product[]);}
+  else setOwnProducts([]);
+  if(canAdmin){
+   const [s,p]=await Promise.all([supabase.from("conecta_stores").select("*").neq("status","active").order("created_at"),supabase.from("conecta_store_products").select("*").eq("status","pending").order("created_at")]);
+   setPendingStores((s.data||[]) as Store[]);setPendingProducts((p.data||[]) as Product[]);
+  }
+  setLoading(false);
+ },[user?.id,canAdmin]);
+ useEffect(()=>{void refresh();},[refresh]);
+ useEffect(()=>{const pop=()=>setSelectedSlug(new URLSearchParams(window.location.search).get("loja")||"");window.addEventListener("popstate",pop);return()=>window.removeEventListener("popstate",pop);},[]);
+ useEffect(()=>{if(ownStore)setDraft({store_name:ownStore.store_name,slug:ownStore.slug,category:ownStore.category,description:ownStore.description||"",island:ownStore.island||"Santiago",municipality:ownStore.municipality||"",whatsapp:ownStore.whatsapp||"",phone:ownStore.phone||""});},[ownStore?.id,ownStore?.updated_at]);
+ useEffect(()=>{let live=true;async function load(){if(!selectedSlug){setPublicProducts([]);return;}const s=await supabase.from("conecta_stores").select("id").eq("slug",selectedSlug).eq("status","active").maybeSingle();if(!s.data||!live){setPublicProducts([]);return;}const p=await supabase.from("conecta_store_products").select("*").eq("store_id",s.data.id).eq("status","active").eq("is_available",true).order("created_at",{ascending:false});if(live)setPublicProducts((p.data||[]) as Product[]);}void load();return()=>{live=false;};},[selectedSlug]);
+ const visibleStores=useMemo(()=>{const q=query.trim().toLowerCase();return stores.filter(s=>(!category||s.category===category)&&(!q||(s.store_name+" "+s.category+" "+s.description+" "+s.municipality).toLowerCase().includes(q)));},[stores,query,category]);
+ const selected=stores.find(s=>s.slug===selectedSlug)||null;
+ function open(slug:string){const p=new URLSearchParams(window.location.search);p.set("loja",slug);window.history.pushState({},"",window.location.pathname+"?"+p.toString());setSelectedSlug(slug);setManager(false);window.scrollTo({top:0,behavior:"smooth"});}
+ function back(){const p=new URLSearchParams(window.location.search);p.delete("loja");window.history.pushState({},"",window.location.pathname+(p.toString()?"?"+p.toString():""));setSelectedSlug("");}
+ async function saveStore(e:React.FormEvent){
+  e.preventDefault();if(!user){onAuthClick?.();return;}
+  if(draft.store_name.trim().length<2||! /^[a-z0-9]+(-[a-z0-9]+)*$/.test(draft.slug)||draft.description.length>1800||draft.whatsapp.replace(/\D/g,"").length<7||draft.whatsapp.replace(/\D/g,"").length>15){setFeedback("Verifique o nome, endereço público, apresentação e WhatsApp.");return;}
+  setSaving(true);setFeedback("");
+  try{
+   let row:Store;
+   const payload={...draft,store_name:draft.store_name.trim(),description:draft.description.trim(),municipality:draft.municipality.trim(),whatsapp:draft.whatsapp.trim(),phone:draft.phone.trim()};
+   if(ownStore){const r=await supabase.from("conecta_stores").update(payload).eq("id",ownStore.id).select("*").single();if(r.error)throw r.error;row=r.data as Store;}
+   else{const r=await supabase.from("conecta_stores").insert({...payload,owner_id:user.id,status:"pending"}).select("*").single();if(r.error)throw r.error;row=r.data as Store;}
+   if(storePhoto){if(storePhoto.size>5242880)throw new Error("A fotografia deve ter no máximo 5 MB.");const ext=storePhoto.name.split(".").pop()?.toLowerCase()||"jpg";const path=user.id+"/"+row.id+"/cover."+ext;const up=await supabase.storage.from("store-media").upload(path,storePhoto,{upsert:true,contentType:storePhoto.type});if(up.error)throw up.error;const saved=await supabase.from("conecta_stores").update({cover_path:path}).eq("id",row.id);if(saved.error)throw saved.error;}
+   setStorePhoto(null);setFeedback(t.saved);await refresh();
+  }catch(err){console.error(err);setFeedback(err instanceof Error?err.message:t.error);}finally{setSaving(false);}
+ }
+ async function addProduct(e:React.FormEvent){
+  e.preventDefault();if(!user||!ownStore)return;if(!productPhoto){setFeedback(t.photoRequired);return;}
+  const value=Number(productDraft.price_cve.replace(",","."));if(productDraft.name.trim().length<2||!Number.isFinite(value)||value<0||productPhoto.size>5242880){setFeedback("Verifique nome, preço e fotografia (máximo 5 MB).");return;}
+  setSaving(true);setFeedback("");
+  const id=crypto.randomUUID(),ext=productPhoto.name.split(".").pop()?.toLowerCase()||"jpg",path=user.id+"/"+ownStore.id+"/products/"+id+"."+ext;
+  try{const up=await supabase.storage.from("store-media").upload(path,productPhoto,{upsert:false,contentType:productPhoto.type});if(up.error)throw up.error;
+   const ins=await supabase.from("conecta_store_products").insert({id,store_id:ownStore.id,owner_id:user.id,name:productDraft.name.trim(),description:productDraft.description.trim(),price_cve:value,image_path:path,is_available:true,status:"pending"});
+   if(ins.error){await supabase.storage.from("store-media").remove([path]);throw ins.error;}
+   setProductDraft({name:"",description:"",price_cve:""});setProductPhoto(null);setFeedback(t.productSaved);await refresh();
+  }catch(err){console.error(err);setFeedback(err instanceof Error?err.message:t.error);}finally{setSaving(false);}
+ }
+ async function removeProduct(p:Product){if(!window.confirm("Eliminar este produto?"))return;const r=await supabase.from("conecta_store_products").delete().eq("id",p.id);if(r.error){setFeedback(r.error.message);return;}if(p.image_path)await supabase.storage.from("store-media").remove([p.image_path]);await refresh();}
+ async function moderate(table:"conecta_stores"|"conecta_store_products",id:string,status:"active"|"rejected"){
+  const r=await supabase.from(table).update({status}).eq("id",id);if(r.error){setFeedback(r.error.message);return;}
+  const storeId=table==="conecta_stores"?id:pendingProducts.find(p=>p.id===id)?.store_id;
+  await supabase.from("conecta_store_moderation_log").insert({actor_id:user?.id,store_id:storeId||null,product_id:table==="conecta_store_products"?id:null,action:status==="active"?"approved":"rejected",details:{entity:table}});
+  setFeedback("Estado de moderação atualizado.");await refresh();
+ }
+ const statusText=ownStore?(ownStore.status==="active"?t.active:ownStore.status==="rejected"?t.rejected:ownStore.status==="suspended"?t.suspended:t.pending):"";
+ const field="store-form-input";
+ return <section className="store-directory" aria-labelledby="store-directory-title">
+  <div className="store-directory-hero"><div className="store-directory-hero-inner"><span className="store-directory-eyebrow"><i/>{t.eyebrow}</span><h1 id="store-directory-title">LOJA <span>CONECTA</span></h1><p>{t.intro}</p>{!selectedSlug&&<label className="store-directory-search"><span>⌕</span><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={t.search}/>{query&&<button type="button" onClick={()=>setQuery("")}>×</button>}</label>}<div className="store-directory-proof"><span>EMPRESAS DE CABO VERDE</span><i/><span>CATÁLOGOS PRÓPRIOS</span><i/><span>CONTACTO DIRETO</span></div></div></div>
+  {selectedSlug?<div className="store-public-view"><button type="button" className="store-back-link" onClick={back}>← {t.back}</button>{!selected?<div className="store-directory-empty"><h3>{t.notAvailable}</h3></div>:<>
+   <div className="store-public-hero">{selected.cover_path&&<img src={publicImage(selected.cover_path)} alt={selected.store_name}/>}<div><span className="store-directory-overline">{selected.category}</span><h2>{selected.store_name}</h2><p>{selected.description}</p><small>{[selected.municipality,selected.island].filter(Boolean).join(" · ")}</small><a className="store-primary-link" href={"https://wa.me/"+selected.whatsapp.replace(/\D/g,"")+"?text="+encodeURIComponent("Olá! Encontrei a sua loja "+selected.store_name+" no CaboVerde Conecta e gostaria de obter informações sobre os produtos.")} target="_blank" rel="noopener noreferrer">{t.contact} ↗</a></div></div>
+   <div className="store-products-heading"><span className="store-directory-overline">{t.catalogue}</span><h2>{publicProducts.length} {t.count}</h2></div>
+   {publicProducts.length===0?<div className="store-directory-empty"><p>{t.noProducts}</p></div>:<div className="store-products-grid">{publicProducts.map(p=><article className="store-product-card" key={p.id}>{p.image_path&&<img src={publicImage(p.image_path)} alt={p.name}/>}<div><h3>{p.name}</h3><p>{p.description}</p><strong>{priceText(Number(p.price_cve))}</strong></div></article>)}</div>}
+  </>}</div>:<div className="store-directory-content">
+   <div className="store-directory-heading"><div><span className="store-directory-overline">{t.explore}</span><h2>{t.heading}</h2><p>{t.subheading}</p></div>{category&&<button className="store-directory-clear" onClick={()=>setCategory("")}>{t.all}</button>}</div>
+   <div className="store-directory-grid">{categories.map((c,i)=><button type="button" key={c} className={"store-directory-category"+(category===c?" selected":"")} onClick={()=>setCategory(v=>v===c?"":c)}><img className="store-directory-category-image" src={images[i]} alt={c} loading="lazy"/><span className="store-directory-category-caption"><strong>{c}</strong><span className="store-directory-arrow">↗</span></span></button>)}</div>
+   <section className="store-directory-list"><div className="store-directory-heading"><div><span className="store-directory-overline">{t.businesses}</span><h2>{category||t.allStores}</h2></div></div>
+    {loading?<p className="store-loading">A carregar lojas…</p>:visibleStores.length?<div className="store-cards-grid">{visibleStores.map(s=><button type="button" className="store-business-card" key={s.id} onClick={()=>open(s.slug)}>{s.cover_path?<img src={publicImage(s.cover_path)} alt={s.store_name}/>:<div className="store-business-placeholder">✦</div>}<span><small>{s.category}</small><strong>{s.store_name}</strong><em>{[s.municipality,s.island].filter(Boolean).join(" · ")}</em><b>{t.open} →</b></span></button>)}</div>:<div className="store-directory-empty"><span>▤</span><h3>{t.waiting}</h3><p>{t.empty}</p>{(query||category)&&<small>{t.noResults}</small>}</div>}
+   </section>
+  </div>}
+  <section className="store-manager"><div className="store-manager-heading"><div><span className="store-directory-overline">ÁREA COMERCIAL</span><h2>{t.manage}</h2></div><button type="button" className="store-directory-clear" onClick={()=>setManager(v=>!v)}>{manager?"Fechar":t.manage}</button></div>
+   {manager&&(!user?<div className="store-directory-empty"><p>{t.login}</p><button type="button" className="store-primary-link" onClick={onAuthClick}>Minha conta</button></div>:<>
+    {ownStore&&<div className={"store-status store-status-"+ownStore.status}><strong>{statusText}</strong><span>{ownStore.store_name} · {t.status}: {ownStore.status}</span></div>}
+    <form className="store-manager-form" onSubmit={saveStore}><span className="store-directory-overline">{t.profile}</span>
+     <label>{t.name}<input className={field} required minLength={2} maxLength={120} value={draft.store_name} onChange={e=>setDraft(d=>({...d,store_name:e.target.value,slug:d.slug||slugify(e.target.value)}))}/></label>
+     <label>{t.slug}<input className={field} required pattern="[a-z0-9]+(-[a-z0-9]+)*" maxLength={70} value={draft.slug} onChange={e=>setDraft(d=>({...d,slug:slugify(e.target.value)}))}/><small>caboverdeconecta.com/?loja={draft.slug||"a-sua-loja"}</small></label>
+     <label>{t.category}<select className={field} value={draft.category} onChange={e=>setDraft(d=>({...d,category:e.target.value}))}>{categories.map(c=><option key={c}>{c}</option>)}</select></label>
+     <label>{t.description}<textarea className={field} rows={4} maxLength={1800} value={draft.description} onChange={e=>setDraft(d=>({...d,description:e.target.value}))}/></label>
+     <div className="store-form-two"><label>{t.island}<select className={field} value={draft.island} onChange={e=>setDraft(d=>({...d,island:e.target.value}))}>{islands.map(i=><option key={i}>{i}</option>)}</select></label><label>{t.municipality}<input className={field} maxLength={80} value={draft.municipality} onChange={e=>setDraft(d=>({...d,municipality:e.target.value}))}/></label></div>
+     <div className="store-form-two"><label>{t.whatsapp}<input className={field} required value={draft.whatsapp} onChange={e=>setDraft(d=>({...d,whatsapp:e.target.value}))}/></label><label>{t.phone}<input className={field} value={draft.phone} onChange={e=>setDraft(d=>({...d,phone:e.target.value}))}/></label></div>
+     <label>{t.photo}<input className="store-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={e=>setStorePhoto(e.target.files?.[0]||null)}/><small>JPG, PNG, WEBP ou AVIF · máximo 5 MB.</small></label>
+     {feedback&&<div className="store-feedback" role="status">{feedback}</div>}<button className="store-primary-link" disabled={saving}>{saving?t.saving:t.save}</button>
+    </form>
+    {ownStore&&<><div className="store-products-heading"><span className="store-directory-overline">{t.catalogue}</span><h2>{ownProducts.length} {t.count}</h2></div>
+     <form className="store-manager-form" onSubmit={addProduct}><h3>{t.add}</h3><label>{t.product}<input className={field} required minLength={2} maxLength={120} value={productDraft.name} onChange={e=>setProductDraft(d=>({...d,name:e.target.value}))}/></label><label>{t.productDescription}<textarea className={field} rows={3} maxLength={1200} value={productDraft.description} onChange={e=>setProductDraft(d=>({...d,description:e.target.value}))}/></label><label>{t.price}<input className={field} type="number" min="0" step="1" required value={productDraft.price_cve} onChange={e=>setProductDraft(d=>({...d,price_cve:e.target.value}))}/></label><label>{t.productPhoto}<input className="store-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required onChange={e=>setProductPhoto(e.target.files?.[0]||null)}/></label><button className="store-primary-link" disabled={saving}>{saving?t.saving:t.saveProduct}</button></form>
+     {ownProducts.length===0?<p className="store-loading">{t.noProducts}</p>:<div className="store-own-products">{ownProducts.map(p=><article key={p.id}>{p.image_path&&<img src={publicImage(p.image_path)} alt={p.name}/>}<div><strong>{p.name}</strong><small>{priceText(Number(p.price_cve))} · {p.status==="active"?t.published:t.awaiting}</small></div><button type="button" onClick={()=>void removeProduct(p)}>{t.delete}</button></article>)}</div>}
+    </>}
+   </>)}
+  </section>
+  {canAdmin&&<section className="store-manager store-admin"><span className="store-directory-overline">{t.admin}</span><h2>{t.pendingStores}</h2>{pendingStores.length===0?<p>{t.none}</p>:pendingStores.map(s=><article className="store-moderation-row" key={s.id}><div><strong>{s.store_name}</strong><small>{s.category} · {s.slug} · {s.status}</small></div><div><button onClick={()=>void moderate("conecta_stores",s.id,"active")}>{t.approve}</button><button onClick={()=>void moderate("conecta_stores",s.id,"rejected")}>{t.reject}</button></div></article>)}<h2>{t.pendingProducts}</h2>{pendingProducts.length===0?<p>{t.none}</p>:pendingProducts.map(p=><article className="store-moderation-row" key={p.id}><div><strong>{p.name}</strong><small>{priceText(Number(p.price_cve))}</small></div><div><button onClick={()=>void moderate("conecta_store_products",p.id,"active")}>{t.approve}</button><button onClick={()=>void moderate("conecta_store_products",p.id,"rejected")}>{t.reject}</button></div></article>)}</section>}
+ </section>;
 }
