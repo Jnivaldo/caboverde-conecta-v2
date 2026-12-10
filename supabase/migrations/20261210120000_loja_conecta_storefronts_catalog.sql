@@ -33,6 +33,11 @@ create index if not exists conecta_stores_category_status_idx on public.conecta_
 create index if not exists conecta_store_products_public_idx on public.conecta_store_products(store_id,status,is_available,created_at desc);
 create index if not exists conecta_store_products_owner_idx on public.conecta_store_products(owner_id,created_at desc);
 
+-- Add the fields before column-level grants and policies reference them.
+alter table public.conecta_stores add column if not exists logo_path text, add column if not exists has_transport boolean not null default false;
+comment on column public.conecta_stores.logo_path is 'Company/store logo shown on directory cards and storefront.';
+comment on column public.conecta_stores.has_transport is 'Whether the store offers its own delivery/transport option; this does not confirm availability.';
+
 alter table public.conecta_stores enable row level security;
 alter table public.conecta_store_products enable row level security;
 -- Public visitors can read only storefront/catalogue fields; owner IDs stay private.
@@ -103,8 +108,8 @@ insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
 values('store-media','store-media',true,5242880,array['image/jpeg','image/png','image/webp','image/avif'])
 on conflict(id) do update set public=excluded.public,file_size_limit=excluded.file_size_limit,allowed_mime_types=excluded.allowed_mime_types;
 create policy "conecta store media owner upload" on storage.objects for insert to authenticated with check(bucket_id='store-media' and (storage.foldername(name))[1]=(select auth.uid())::text and exists(select 1 from public.conecta_stores s where s.id::text=(storage.foldername(name))[2] and s.owner_id=(select auth.uid())));
-create policy "conecta store media owner update" on storage.objects for update to authenticated using(bucket_id='store-media' and (storage.foldername(name))[1]=(select auth.uid())::text) with check(bucket_id='store-media' and (storage.foldername(name))[1]=(select auth.uid())::text);
-create policy "conecta store media owner delete" on storage.objects for delete to authenticated using(bucket_id='store-media' and (storage.foldername(name))[1]=(select auth.uid())::text);
+create policy "conecta store media owner update" on storage.objects for update to authenticated using(bucket_id='store-media' and (storage.foldername(name))[1]=(select auth.uid())::text and exists(select 1 from public.conecta_stores s where s.id::text=(storage.foldername(name))[2] and s.owner_id=(select auth.uid()))) with check(bucket_id='store-media' and (storage.foldername(name))[1]=(select auth.uid())::text and exists(select 1 from public.conecta_stores s where s.id::text=(storage.foldername(name))[2] and s.owner_id=(select auth.uid())));
+create policy "conecta store media owner delete" on storage.objects for delete to authenticated using(bucket_id='store-media' and (storage.foldername(name))[1]=(select auth.uid())::text and exists(select 1 from public.conecta_stores s where s.id::text=(storage.foldername(name))[2] and s.owner_id=(select auth.uid())));
 create policy "conecta store media admin manage" on storage.objects for all to authenticated using(bucket_id='store-media' and (select public.is_conecta_admin())) with check(bucket_id='store-media' and (select public.is_conecta_admin()));
 comment on table public.conecta_stores is 'Independent Loja Conecta storefronts, moderated before publication.';
 comment on table public.conecta_store_products is 'Products belonging to one Loja Conecta store, moderated before publication.';
@@ -135,10 +140,5 @@ for each row execute function public.set_conecta_store_updated_at();
 
 create policy "conecta store media owner read"
 on storage.objects for select to authenticated
-using (bucket_id = 'store-media' and (storage.foldername(name))[1] = (select auth.uid())::text);
+using (bucket_id = 'store-media' and (storage.foldername(name))[1] = (select auth.uid())::text and exists(select 1 from public.conecta_stores s where s.id::text=(storage.foldername(name))[2] and s.owner_id=(select auth.uid())));
 
-
--- Additive fields for store identity and delivery capability.
-alter table public.conecta_stores add column if not exists logo_path text, add column if not exists has_transport boolean not null default false;
-comment on column public.conecta_stores.logo_path is 'Company/store logo shown on directory cards and storefront.';
-comment on column public.conecta_stores.has_transport is 'Whether the store offers its own delivery/transport option; this does not confirm availability.';
