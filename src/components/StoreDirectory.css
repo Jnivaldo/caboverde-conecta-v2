@@ -92,3 +92,5 @@
 .store-product-group{display:inline-flex;margin-bottom:.25rem;padding:.22rem .5rem;border:1px solid rgba(56,214,160,.28);border-radius:999px;background:rgba(56,214,160,.09);color:#83E3C2!important;font-size:.66rem!important;font-weight:850;letter-spacing:.03em}
 
 .store-addon-hint{display:block;color:#64748B;font-size:.74rem;line-height:1.45;margin-top:-.25rem}
+
+.store-product-options-count{display:block;margin-top:.3rem;color:#168B68;font-size:.72rem;font-weight:800}
