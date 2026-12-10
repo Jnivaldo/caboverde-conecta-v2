@@ -27,6 +27,7 @@ create table if not exists public.conecta_store_order_items (
   order_id uuid not null references public.conecta_store_orders(id) on delete cascade,
   product_id uuid references public.conecta_store_products(id) on delete set null,
   product_name_snapshot text not null,
+  catalog_group_snapshot text not null default 'Geral' check (char_length(btrim(catalog_group_snapshot)) between 2 and 60),
   unit_price_snapshot numeric(12,2) not null check (unit_price_snapshot >= 0),
   quantity integer not null check (quantity between 1 and 20),
   line_total numeric(12,2) not null check (line_total >= 0)
@@ -188,9 +189,9 @@ begin
     where id = v_product_id and store_id = p_store_id
       and status = 'active' and is_available = true;
     insert into public.conecta_store_order_items (
-      order_id, product_id, product_name_snapshot, unit_price_snapshot, quantity, line_total
+      order_id, product_id, product_name_snapshot, catalog_group_snapshot, unit_price_snapshot, quantity, line_total
     ) values (
-      v_order_id, v_product.id, v_product.name, v_product.price_cve,
+      v_order_id, v_product.id, v_product.name, coalesce(v_product.catalog_group, 'Geral'), v_product.price_cve,
       v_quantity, v_product.price_cve * v_quantity
     );
   end loop;
