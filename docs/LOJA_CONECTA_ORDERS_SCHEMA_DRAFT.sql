@@ -114,8 +114,8 @@ begin
   end if;
 
   if exists (
-    select 1 from jsonb_array_elements(p_items) x
-    group by x->>'product_id' having count(*) > 1
+    select 1 from jsonb_array_elements(p_items) as items(item)
+    group by item->>'product_id' having count(*) > 1
   ) then raise exception 'O carrinho contém produtos repetidos.'; end if;
 
   if (select count(*) from public.conecta_store_orders
