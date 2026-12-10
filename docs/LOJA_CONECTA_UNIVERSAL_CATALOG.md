@@ -37,9 +37,10 @@ O comerciante pode escolher a secção apropriada para cada artigo.
 ## Carrinho e encomenda
 - O carrinho pertence a uma única loja.
 - Pratos, bebidas e outros artigos podem ser selecionados em conjunto na mesma loja.
-- O checkout calcula quantidades e subtotal estimado; o valor final é recalculado no servidor a partir dos preços ativos.
+- O checkout calcula quantidades, extras selecionados e subtotal estimado; o valor final é recalculado no servidor a partir dos preços ativos e dos extras efetivamente configurados no produto.
+- O comerciante define os extras em linhas no formato Nome | Preço. O cliente escolhe por produto; os preços enviados pelo navegador são ignorados pelo servidor.
 - A mensagem WhatsApp inclui nome, secção e quantidade de cada artigo.
-- O snapshot da encomenda preserva nome, secção, preço unitário e quantidade no momento da compra.
+- O snapshot da encomenda preserva nome, secção, preço unitário, extras selecionados com os respetivos preços e quantidade no momento da compra.
 - WhatsApp não confirma pagamento. A loja confirma manualmente depois de verificar o pagamento.
 - A abertura do WhatsApp não envia a mensagem automaticamente; o cliente confirma o envio e anexa o comprovativo.
 
