@@ -28,6 +28,7 @@ create table if not exists public.conecta_store_order_items (
   product_id uuid references public.conecta_store_products(id) on delete set null,
   product_name_snapshot text not null,
   catalog_group_snapshot text not null default 'Geral' check (char_length(btrim(catalog_group_snapshot)) between 2 and 60),
+  selected_addons_snapshot jsonb not null default '[]'::jsonb check (jsonb_typeof(selected_addons_snapshot)='array'),
   unit_price_snapshot numeric(12,2) not null check (unit_price_snapshot >= 0),
   quantity integer not null check (quantity between 1 and 20),
   line_total numeric(12,2) not null check (line_total >= 0)
@@ -86,6 +87,8 @@ declare
   v_order_id uuid;
   v_order_code text;
   v_phone text;
+  v_addon_total numeric(12,2);
+  v_selected_addons jsonb;
 begin
   if p_items is null or jsonb_typeof(p_items) <> 'array'
      or jsonb_array_length(p_items) < 1 or jsonb_array_length(p_items) > 20 then
@@ -132,6 +135,15 @@ begin
     if v_product_id is null or v_quantity not between 1 and 20 then
       raise exception 'A quantidade de um produto não é válida.';
     end if;
+    if jsonb_typeof(coalesce(v_item->'addons','[]'::jsonb)) <> 'array' or jsonb_array_length(coalesce(v_item->'addons','[]'::jsonb)) > 12 then
+      raise exception 'As opções adicionais não são válidas.';
+    end if;
+    if exists (select 1 from jsonb_array_elements(coalesce(v_item->'addons','[]'::jsonb)) as a(value) where jsonb_typeof(value) <> 'string') then
+      raise exception 'As opções adicionais não são válidas.';
+    end if;
+    if (select count(*) from jsonb_array_elements_text(coalesce(v_item->'addons','[]'::jsonb))) <> (select count(distinct value) from jsonb_array_elements_text(coalesce(v_item->'addons','[]'::jsonb)) as a(value)) then
+      raise exception 'Não repita a mesma opção adicional.';
+    end if;
   end loop;
 
   -- Lock products in stable ID order so concurrent edits cannot change prices
@@ -167,7 +179,16 @@ begin
     where id = v_product_id and store_id = p_store_id
       and status = 'active' and is_available = true;
     if not found then raise exception 'Um produto já não está disponível nesta loja.'; end if;
-    v_total := v_total + (v_product.price_cve * v_quantity);
+    v_addon_total := coalesce((
+      select sum((a->>'price_cve')::numeric)
+      from jsonb_array_elements(coalesce(v_product.addons,'[]'::jsonb)) a
+      where (a->>'name') in (select jsonb_array_elements_text(coalesce(v_item->'addons','[]'::jsonb)))
+    ),0);
+    if (select count(*) from jsonb_array_elements_text(coalesce(v_item->'addons','[]'::jsonb))) <> (
+      select count(*) from jsonb_array_elements(coalesce(v_product.addons,'[]'::jsonb)) a
+      where (a->>'name') in (select jsonb_array_elements_text(coalesce(v_item->'addons','[]'::jsonb)))
+    ) then raise exception 'Uma opção adicional já não está disponível para este produto.'; end if;
+    v_total := v_total + ((v_product.price_cve + v_addon_total) * v_quantity);
   end loop;
 
   v_order_code := 'LC-' || to_char(now(), 'YYMMDD') || '-' ||
@@ -188,11 +209,17 @@ begin
     select * into v_product from public.conecta_store_products
     where id = v_product_id and store_id = p_store_id
       and status = 'active' and is_available = true;
+    v_selected_addons := coalesce((
+      select jsonb_agg(jsonb_build_object('name',a->>'name','price_cve',(a->>'price_cve')::numeric))
+      from jsonb_array_elements(coalesce(v_product.addons,'[]'::jsonb)) a
+      where (a->>'name') in (select jsonb_array_elements_text(coalesce(v_item->'addons','[]'::jsonb)))
+    ),'[]'::jsonb);
+    v_addon_total := coalesce((select sum((a->>'price_cve')::numeric) from jsonb_array_elements(v_selected_addons) a),0);
     insert into public.conecta_store_order_items (
-      order_id, product_id, product_name_snapshot, catalog_group_snapshot, unit_price_snapshot, quantity, line_total
+      order_id, product_id, product_name_snapshot, catalog_group_snapshot, selected_addons_snapshot, unit_price_snapshot, quantity, line_total
     ) values (
-      v_order_id, v_product.id, v_product.name, coalesce(v_product.catalog_group, 'Geral'), v_product.price_cve,
-      v_quantity, v_product.price_cve * v_quantity
+      v_order_id, v_product.id, v_product.name, coalesce(v_product.catalog_group, 'Geral'), v_selected_addons, v_product.price_cve,
+      v_quantity, (v_product.price_cve + v_addon_total) * v_quantity
     );
   end loop;
 
