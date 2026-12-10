@@ -44,7 +44,7 @@ export default function StoreDirectory({language="pt",user=null,canAdmin=false,o
  const [pendingStores,setPendingStores]=useState<Store[]>([]),[pendingProducts,setPendingProducts]=useState<Product[]>([]);
  const [publicProducts,setPublicProducts]=useState<Product[]>([]);
  const [selectedSlug,setSelectedSlug]=useState(()=>new URLSearchParams(window.location.search).get("loja")||"");
- const [query,setQuery]=useState(""),[category,setCategory]=useState(""),[manager,setManager]=useState(false),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[feedback,setFeedback]=useState("");
+ const [query,setQuery]=useState(""),[category,setCategory]=useState(""),[manager,setManager]=useState(false),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[feedback,setFeedback]=useState(""),[loadError,setLoadError]=useState("");
  const [storePhoto,setStorePhoto]=useState<File|null>(null),[productPhoto,setProductPhoto]=useState<File|null>(null);
  const [draft,setDraft]=useState({store_name:"",slug:"",category:categories[0],description:"",island:"Santiago",municipality:"",whatsapp:"",phone:""});
  const [productDraft,setProductDraft]=useState({name:"",description:"",price_cve:""});
