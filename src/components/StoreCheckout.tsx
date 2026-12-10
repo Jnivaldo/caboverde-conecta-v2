@@ -16,7 +16,7 @@ const municipalities: Record<string, string[]> = {
 };
 const money = (value: number) => new Intl.NumberFormat("pt-CV", { maximumFractionDigits: 0 }).format(value) + " CVE";
 function whatsappDigits(value: string) {
-  const digits = (value || "").replace(/\\D/g, "");
+  const digits = (value || "").replace(/\D/g, "");
   if (!digits) return "";
   // Store contact numbers entered locally in Cabo Verde are normalized to +238.
   return digits.startsWith("238") ? digits : digits.length >= 7 && digits.length <= 9 ? "238" + digits : digits;
@@ -60,7 +60,7 @@ export default function StoreCheckout({ store, products }: Props) {
       if (rpcError) throw rpcError;
       const result = Array.isArray(data) ? data[0] : data;
       if (!result?.order_code || !Number.isFinite(Number(result.total_cve))) throw new Error("A encomenda foi recebida, mas não foi possível obter o código. Contacte a loja antes de repetir.");
-      const lines = items.map(item => "• " + item.quantity + " × " + item.name + " — " + money(Number(item.price_cve) * item.quantity));
+      const lines = items.map(item => "• " + item.quantity + " × " + item.name);
       const message = [
         "Olá! Acabei de criar uma encomenda na Loja Conecta.",
         "Código: " + result.order_code,
@@ -73,7 +73,7 @@ export default function StoreCheckout({ store, products }: Props) {
         "Entrega: " + (delivery === "store_delivery" ? "Transporte da própria loja (a confirmar)" : delivery === "external_transport" ? "Pretendo combinar transporte externo" : "Pretendo combinar a entrega diretamente com a loja"),
         "Enviarei o comprovativo de pagamento nesta conversa. Sei que o pagamento só será confirmado depois da verificação pela loja."
       ].join("\n");
-      setCompleted({ code: result.order_code, total: Number(result.total_cve), whatsappUrl: "https://wa.me/" + store.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(message) });
+      setCompleted({ code: result.order_code, total: Number(result.total_cve), whatsappUrl: "https://wa.me/" + whatsappDigits(store.whatsapp) + "?text=" + encodeURIComponent(message) });
       setQuantities({});
     } catch (err) {
       console.error(err);
