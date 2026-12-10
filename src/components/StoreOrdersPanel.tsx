@@ -56,6 +56,7 @@ export default function StoreOrdersPanel({storeId,isAdmin=false}:Props){
  }
  function contact(order:Order){
   const digits=order.customer_phone.replace(/\D/g,"");
+  const digits=order.customer_phone.replace(/\D/g,"");
   const phone=digits.startsWith("238")?digits:digits.length>=7&&digits.length<=9?"238"+digits:digits;
   const msg="Olá "+order.customer_name+", sobre a sua encomenda "+order.order_code+" na Loja Conecta.";
   window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");
