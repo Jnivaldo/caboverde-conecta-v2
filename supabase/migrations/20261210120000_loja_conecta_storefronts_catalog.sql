@@ -49,7 +49,7 @@ language sql
 stable
 security definer
 set search_path = ''
-as $
+as $$
   select exists (
     select 1
     from public.profiles p
@@ -57,7 +57,7 @@ as $
       and p.role in ('moderator','master')
       and p.account_state = 'active'
   );
-$;
+$$;
 revoke all on function public.is_conecta_admin() from public, anon, authenticated;
 grant execute on function public.is_conecta_admin() to authenticated;
 
