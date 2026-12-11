@@ -104,7 +104,7 @@ export default function StoreDirectory({language="pt",user=null,onAuthClick}:Pro
   if(own){const p=await supabase.from("conecta_store_products").select("*").eq("store_id",own.id).order("created_at",{ascending:false});setOwnProducts((p.data||[]) as Product[]);}
   else setOwnProducts([]);
   setLoading(false);
- },[user?.id,canAdmin]);
+ },[user?.id]);
  useEffect(()=>{void refresh();},[refresh]);
  useEffect(()=>{const pop=()=>setSelectedSlug(new URLSearchParams(window.location.search).get("loja")||"");window.addEventListener("popstate",pop);return()=>window.removeEventListener("popstate",pop);},[]);
  useEffect(()=>{if(ownStore)setDraft({store_name:ownStore.store_name,slug:ownStore.slug,category:ownStore.category,description:ownStore.description||"",island:ownStore.island||"Santiago",municipality:ownStore.municipality||"",whatsapp:ownStore.whatsapp||"",phone:ownStore.phone||"",has_transport:!!ownStore.has_transport});},[ownStore?.id,ownStore?.updated_at]);
