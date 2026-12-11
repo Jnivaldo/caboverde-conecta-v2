@@ -5,6 +5,7 @@ import TranslatedListingContent from "./components/TranslatedListingContent";
 import TourismGuide from "./components/TourismGuide";
 import StoreDirectory from "./components/StoreDirectory";
 import StoreModerationPanel from "./components/StoreModerationPanel";
+import StoreOrdersPanel from "./components/StoreOrdersPanel";
 type SiteLanguage = "pt" | "en" | "fr" | "es";
 const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   pt: {},
@@ -3673,6 +3674,7 @@ export default function App() {
           <section style={panelStyle}>
             <AdminErrorBoundary title="O painel administrativo encontrou um erro ao carregar.">
             <StoreModerationPanel user={authUser} canAdmin={canAdmin} language={language} />
+            <StoreOrdersPanel isAdmin language={language} />
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><FinancePanel canAdmin={canAdmin} /></React.Suspense>
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><MonetizationPanel canAdmin={canAdmin} /></React.Suspense>
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><ListingPaymentsPanel userId={authUser?.id ?? null} listings={accountListings} canAdmin={canAdmin} onPaymentReviewed={(listingId) => {
