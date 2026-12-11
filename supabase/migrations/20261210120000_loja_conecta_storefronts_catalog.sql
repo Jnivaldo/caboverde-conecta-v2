@@ -44,8 +44,8 @@ comment on column public.conecta_stores.has_transport is 'Whether the store offe
 
 -- Keep the admin predicate self-contained in the migration chain. It never trusts user-editable metadata.
 create schema if not exists private;
-revoke all on schema private from public, anon, authenticated;
-grant usage on schema private to authenticated;
+-- Preserve existing private-schema access used by other marketplace features.
+-- Restrict only the new admin predicate function below.
 
 create or replace function private.is_conecta_admin()
 returns boolean
