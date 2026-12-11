@@ -2580,7 +2580,7 @@ export default function App() {
                 { key: "careers", label: t("Talentos & Carreiras") },
                 { key: "employers", label: t("Empresas & Recrutadores") },
                 { key: "travel", label: t("Encomendas & Rotas") },
-                ...(canAdmin ? [{ key: "admin", label: t("Administração") }] : []),
+                ...(authUser ? [{ key: "admin", label: t("Administração") }] : []),
               ].map((item) => {
                 const active = tab === item.key;
                 return (
