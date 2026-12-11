@@ -67,7 +67,6 @@ export default function StoreModerationPanel({ user, canAdmin, language = "pt" }
     await refresh();
   }
 
-  if (!canAdmin) return null;
 
   const panel: React.CSSProperties = { margin: "1rem 0 1.4rem", padding: "1.15rem", border: "1px solid rgba(212,175,55,.42)", borderRadius: 14, background: "#142136", display: "grid", gap: ".8rem" };
   const row: React.CSSProperties = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".8rem", flexWrap: "wrap", padding: ".8rem", border: "1px solid rgba(181,195,216,.2)", borderRadius: 10, background: "#101A2B" };
@@ -78,6 +77,7 @@ export default function StoreModerationPanel({ user, canAdmin, language = "pt" }
     <span style={{ color: "#FDE68A", fontSize: ".76rem", fontWeight: 800, letterSpacing: ".07em" }}>LOJA CONECTA · MODERAÇÃO</span>
     <h2 id="store-moderation-title" style={{ margin: 0, color: "#F8FAFC", fontSize: "1.35rem" }}>{t.title}</h2>
     <p style={{ margin: 0, color: "#C4D1E0", lineHeight: 1.5 }}>{t.intro}</p>
+    {!canAdmin ? <p role="alert" style={{ margin: 0, padding: ".85rem", border: "1px solid #A54A57", borderRadius: 9, background: "#351D29", color: "#FECACA", lineHeight: 1.5 }}>A sessão atual ainda não confirmou a permissão de administrador. A gestão permanece bloqueada por segurança. Atualize a página ou entre novamente com a conta master; se o aviso continuar, a equipa técnica deverá verificar a leitura do perfil.</p> : <>
     {feedback && <p role="status" style={{ margin: 0, color: "#86EFAC", fontWeight: 650 }}>{feedback}</p>}
     {loading ? <p role="status" style={{ color: "#C4D1E0" }}>{t.loading}</p> : error ? <div><p role="alert" style={{ color: "#FCA5A5" }}>{error}</p><button type="button" style={action} onClick={() => void refresh()}>{t.retry}</button></div> : <>
       <div>
@@ -104,6 +104,7 @@ export default function StoreModerationPanel({ user, canAdmin, language = "pt" }
           </div>
         </article>)}
       </div>
+    </>}
     </>}
   </section>;
 }
