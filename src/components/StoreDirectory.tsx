@@ -84,11 +84,10 @@ function catalogGroupsFor(category:string){
 }
 
 
-export default function StoreDirectory({language="pt",user=null,canAdmin=false,onAuthClick}:Props){
+export default function StoreDirectory({language="pt",user=null,onAuthClick}:Props){
  const t=labels[language];
  const [stores,setStores]=useState<Store[]>([]),[ownStore,setOwnStore]=useState<Store|null>(null),[ownProducts,setOwnProducts]=useState<Product[]>([]);
- const [pendingStores,setPendingStores]=useState<Store[]>([]),[pendingProducts,setPendingProducts]=useState<Product[]>([]);
- const [publicProducts,setPublicProducts]=useState<Product[]>([]);
+  const [publicProducts,setPublicProducts]=useState<Product[]>([]);
  const [selectedSlug,setSelectedSlug]=useState(()=>new URLSearchParams(window.location.search).get("loja")||"");
  const [query,setQuery]=useState(""),[category,setCategory]=useState(""),[manager,setManager]=useState(false),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[feedback,setFeedback]=useState(""),[loadError,setLoadError]=useState("");
  const [logoFile,setLogoFile]=useState<File|null>(null),[productPhoto,setProductPhoto]=useState<File|null>(null);
@@ -104,10 +103,6 @@ export default function StoreDirectory({language="pt",user=null,canAdmin=false,o
   const own=(mine.data||null) as Store|null;setOwnStore(own);
   if(own){const p=await supabase.from("conecta_store_products").select("*").eq("store_id",own.id).order("created_at",{ascending:false});setOwnProducts((p.data||[]) as Product[]);}
   else setOwnProducts([]);
-  if(canAdmin){
-   const [s,p]=await Promise.all([supabase.from("conecta_stores").select("*").neq("status","active").order("created_at"),supabase.from("conecta_store_products").select("*").eq("status","pending").order("created_at")]);
-   setPendingStores((s.data||[]) as Store[]);setPendingProducts((p.data||[]) as Product[]);
-  }
   setLoading(false);
  },[user?.id,canAdmin]);
  useEffect(()=>{void refresh();},[refresh]);
@@ -144,12 +139,6 @@ export default function StoreDirectory({language="pt",user=null,canAdmin=false,o
   }catch(err){console.error(err);setFeedback(err instanceof Error?err.message:t.error);}finally{setSaving(false);}
  }
  async function removeProduct(p:Product){if(!window.confirm("Eliminar este produto?"))return;const r=await supabase.from("conecta_store_products").delete().eq("id",p.id);if(r.error){setFeedback(r.error.message);return;}if(p.image_path)await supabase.storage.from("store-media").remove([p.image_path]);await refresh();}
- async function moderate(table:"conecta_stores"|"conecta_store_products",id:string,status:"active"|"rejected"){
-  const r=await supabase.from(table).update({status}).eq("id",id);if(r.error){setFeedback(r.error.message);return;}
-  const storeId=table==="conecta_stores"?id:pendingProducts.find(p=>p.id===id)?.store_id;
-  await supabase.from("conecta_store_moderation_log").insert({actor_id:user?.id,store_id:storeId||null,product_id:table==="conecta_store_products"?id:null,action:status==="active"?"approved":"rejected",details:{entity:table}});
-  setFeedback("Estado de moderação atualizado.");await refresh();
- }
  const statusText=ownStore?(ownStore.status==="active"?t.active:ownStore.status==="rejected"?t.rejected:ownStore.status==="suspended"?t.suspended:t.pending):"";
  const field="store-form-input";
  return <section className="store-directory" aria-labelledby="store-directory-title">
@@ -184,6 +173,5 @@ export default function StoreDirectory({language="pt",user=null,canAdmin=false,o
     </>}
    </>)}
   </section>
-  {canAdmin&&<section className="store-manager store-admin"><StoreOrdersPanel isAdmin language={language}/><span className="store-directory-overline">{t.admin}</span><h2>{t.pendingStores}</h2>{pendingStores.length===0?<p>{t.none}</p>:pendingStores.map(s=><article className="store-moderation-row" key={s.id}><div><strong>{s.store_name}</strong><small>{s.category} · {s.slug} · {s.status}</small></div><div><button onClick={()=>void moderate("conecta_stores",s.id,"active")}>{t.approve}</button><button onClick={()=>void moderate("conecta_stores",s.id,"rejected")}>{t.reject}</button></div></article>)}<h2>{t.pendingProducts}</h2>{pendingProducts.length===0?<p>{t.none}</p>:pendingProducts.map(p=><article className="store-moderation-row" key={p.id}><div><strong>{p.name}</strong><small>{priceText(Number(p.price_cve))}</small></div><div><button onClick={()=>void moderate("conecta_store_products",p.id,"active")}>{t.approve}</button><button onClick={()=>void moderate("conecta_store_products",p.id,"rejected")}>{t.reject}</button></div></article>)}</section>}
  </section>;
 }
