@@ -20,6 +20,7 @@ const primaryUrl = import.meta.env.VITE_PRIMARY_READONLY_SUPABASE_URL as string 
 const primaryKey = import.meta.env.VITE_PRIMARY_READONLY_SUPABASE_PUBLISHABLE_KEY as string | undefined;
 
 // Dedicated client for the main project's public, published-listings view.
+// Build marker: ensure Preview recompiles after the read-only connection variables were added.
 // This client is intentionally used only for SELECT requests in this component.
 const primaryReadOnly = primaryUrl && primaryKey
   ? createClient(primaryUrl, primaryKey, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } })
