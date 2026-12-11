@@ -4,6 +4,9 @@ import { supabase } from "./lib/supabase";
 import TranslatedListingContent from "./components/TranslatedListingContent";
 import TourismGuide from "./components/TourismGuide";
 import StoreDirectory from "./components/StoreDirectory";
+import StoreModerationPanel from "./components/StoreModerationPanel";
+import StoreOrdersPanel from "./components/StoreOrdersPanel";
+import PrimaryListingsReadOnlyPanel from "./components/PrimaryListingsReadOnlyPanel";
 type SiteLanguage = "pt" | "en" | "fr" | "es";
 const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   pt: {},
@@ -1616,6 +1619,7 @@ export default function App() {
   const [authUser, setAuthUser] = useState<User | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
   const [canAdmin, setCanAdmin] = useState(false);
+  const [adminAccessStatus, setAdminAccessStatus] = useState<{ kind: "checking" | "allowed" | "denied" | "error" | "signed_out"; message: string }>({ kind: "checking", message: "A verificar autorização administrativa…" });
   const [accountEmail, setAccountEmail] = useState("");
   const [editingListingId, setEditingListingId] = useState<string | null>(null);
   const [editDraft, setEditDraft] = useState<EditableListingFields | null>(null);
@@ -1653,6 +1657,9 @@ export default function App() {
     setAccountEmail(authUser?.email ?? "");
     setOwnerEmail(authUser?.email ?? "");
     setCanAdmin(false);
+    setAdminAccessStatus(authUser
+      ? { kind: "checking", message: "A verificar o perfil e as permissões desta conta…" }
+      : { kind: "signed_out", message: "Não existe uma sessão iniciada. Entre com a conta administrativa do Preview." });
     let active = true;
     async function loadSharedListings() {
       // Always load the public view so published ads remain visible to every visitor,
@@ -1716,8 +1723,21 @@ export default function App() {
         .select("role, account_state")
         .eq("id", authUser.id)
         .maybeSingle();
-      if (!active || error || !data) return;
-      setCanAdmin(data.account_state === "active" && ["master", "moderator"].includes(data.role));
+      if (!active) return;
+      if (error) {
+        console.error("Falha ao verificar o perfil administrativo:", error.message);
+        setAdminAccessStatus({ kind: "error", message: "Não foi possível consultar o perfil administrativo: " + error.message });
+        return;
+      }
+      if (!data) {
+        setAdminAccessStatus({ kind: "denied", message: "A sessão está iniciada, mas não foi encontrado um perfil associado a este utilizador nesta base de dados do Preview." });
+        return;
+      }
+      const authorized = data.account_state === "active" && ["master", "moderator"].includes(data.role);
+      setCanAdmin(authorized);
+      setAdminAccessStatus(authorized
+        ? { kind: "allowed", message: "Acesso administrativo confirmado para esta conta." }
+        : { kind: "denied", message: "O perfil foi encontrado, mas não tem função administrativa ativa. Função: " + data.role + " · Estado: " + data.account_state + "." });
     }
     loadSharedListings();
     loadAccountRole();
@@ -2578,7 +2598,7 @@ export default function App() {
                 { key: "careers", label: t("Talentos & Carreiras") },
                 { key: "employers", label: t("Empresas & Recrutadores") },
                 { key: "travel", label: t("Encomendas & Rotas") },
-                ...(canAdmin ? [{ key: "admin", label: t("Administração") }] : []),
+                ...(authUser ? [{ key: "admin", label: t("Administração") }] : []),
               ].map((item) => {
                 const active = tab === item.key;
                 return (
@@ -3670,7 +3690,18 @@ export default function App() {
 
         {tab === "admin" && (
           <section style={panelStyle}>
+            <header className="admin-panel-heading" style={{ marginBottom: "1.25rem", padding: "1rem 1.1rem", border: "1px solid rgba(56,214,160,.42)", borderRadius: "14px", background: "linear-gradient(135deg, rgba(20,45,65,.96), rgba(12,25,43,.96))" }}>
+              <span style={{ display: "block", color: "#38D6A0", fontSize: ".76rem", fontWeight: 800, letterSpacing: ".16em", textTransform: "uppercase" }}>ÁREA RESTRITA</span>
+              <h1 style={{ margin: ".35rem 0", color: "#F8FAFC", fontSize: "1.55rem", fontWeight: 850 }}>Administração</h1>
+              <p style={{ margin: 0, color: "#CBD5E1", lineHeight: 1.55 }}>Aprovação e gestão de lojas, produtos e encomendas. Estas ações estão disponíveis apenas para administradores autorizados.</p>
+              <div role="status" aria-live="polite" style={{ marginTop: ".85rem", padding: ".75rem .85rem", borderRadius: 10, border: "1px solid " + (adminAccessStatus.kind === "allowed" ? "rgba(56,214,160,.55)" : adminAccessStatus.kind === "error" ? "rgba(248,113,113,.65)" : "rgba(251,191,36,.5)"), background: adminAccessStatus.kind === "allowed" ? "rgba(6,78,59,.28)" : adminAccessStatus.kind === "error" ? "rgba(127,29,29,.22)" : "rgba(120,83,16,.2)", color: adminAccessStatus.kind === "allowed" ? "#A7F3D0" : adminAccessStatus.kind === "error" ? "#FECACA" : "#FDE68A", fontSize: ".88rem", lineHeight: 1.5 }}>
+                {adminAccessStatus.message}
+              </div>
+            </header>
             <AdminErrorBoundary title="O painel administrativo encontrou um erro ao carregar.">
+            <StoreModerationPanel user={authUser} canAdmin={canAdmin} language={language} />
+            <PrimaryListingsReadOnlyPanel canAdmin={canAdmin} />
+            <StoreOrdersPanel isAdmin language={language} />
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><FinancePanel canAdmin={canAdmin} /></React.Suspense>
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><MonetizationPanel canAdmin={canAdmin} /></React.Suspense>
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><ListingPaymentsPanel userId={authUser?.id ?? null} listings={accountListings} canAdmin={canAdmin} onPaymentReviewed={(listingId) => {

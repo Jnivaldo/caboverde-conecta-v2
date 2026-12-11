@@ -3,6 +3,7 @@ import type { User } from "@supabase/supabase-js";
 import { supabase } from "../lib/supabase";
 import "./StoreDirectory.css";
 import StoreCheckout from "./StoreCheckout";
+import StoreOrdersPanel from "./StoreOrdersPanel";
 
 type Lang = "pt" | "en" | "fr" | "es";
 type Store = { id:string; owner_id?:string; store_name:string; slug:string; category:string; description:string; island:string; municipality:string; whatsapp:string; phone:string; logo_path:string|null; has_transport:boolean; status:"pending"|"active"|"rejected"|"suspended"; created_at:string; updated_at:string };
@@ -10,23 +11,39 @@ type Product = { id:string; store_id:string; owner_id?:string; name:string; desc
 type Props = { language?:Lang; user?:User|null; canAdmin?:boolean; onAuthClick?:()=>void };
 
 const images = [
+ // 1. Restaurantes — sala de restaurante
  "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=90",
+ // 2. Cafés e pastelarias — cafetaria
  "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=90",
- "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=90",
+ // 3. Bares e gelatarias — gelado e sobremesas
+ "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1000&q=90",
+ // 4. Mercearias e supermercados — frutas e legumes
  "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=90",
- "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=90",
+ // 5. Eletrónica — equipamentos eletrónicos
+ "https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1000&q=90",
+ // 6. Moda e acessórios — vestuário
  "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=90",
+ // 7. Casa e mobiliário — sala mobilada
  "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=90",
+ // 8. Beleza e cuidados — cosméticos
  "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1000&q=90",
+ // 9. Automóveis e peças — automóvel
  "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=90",
+ // 10. Desporto e lazer — corrida e atividade física
  "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1000&q=90",
+ // 11. Construção e ferragens — trabalho de construção
  "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=90",
- "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1000&q=90",
- "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=1000&q=90",
- "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=90",
+ // 12. Agricultura — campos de cultivo
+ "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=90",
+ // 13. Livrarias e papelarias — livros
+ "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=1000&q=90",
+ // 14. Saúde e bem-estar — cuidados de saúde
  "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=90",
+ // 15. Bebidas e distribuição — bebidas
+ "https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?auto=format&fit=crop&w=1000&q=90",
+ // 16. Outros negócios — espaço comercial
  "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1000&q=90"
-];
+];;
 const categories = ["Restaurantes","Cafés e pastelarias","Bares e gelatarias","Mercearias e supermercados","Eletrónica","Moda e acessórios","Casa e mobiliário","Beleza e cuidados","Desporto e lazer","Automóveis e peças","Construção e ferragens","Agricultura","Livrarias e papelarias","Saúde e bem-estar","Bebidas e distribuição","Outros negócios"];
 const categoryNames: Record<Lang,string[]> = {
  pt: categories,
@@ -67,11 +84,10 @@ function catalogGroupsFor(category:string){
 }
 
 
-export default function StoreDirectory({language="pt",user=null,canAdmin=false,onAuthClick}:Props){
+export default function StoreDirectory({language="pt",user=null,onAuthClick}:Props){
  const t=labels[language];
  const [stores,setStores]=useState<Store[]>([]),[ownStore,setOwnStore]=useState<Store|null>(null),[ownProducts,setOwnProducts]=useState<Product[]>([]);
- const [pendingStores,setPendingStores]=useState<Store[]>([]),[pendingProducts,setPendingProducts]=useState<Product[]>([]);
- const [publicProducts,setPublicProducts]=useState<Product[]>([]);
+  const [publicProducts,setPublicProducts]=useState<Product[]>([]);
  const [selectedSlug,setSelectedSlug]=useState(()=>new URLSearchParams(window.location.search).get("loja")||"");
  const [query,setQuery]=useState(""),[category,setCategory]=useState(""),[manager,setManager]=useState(false),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[feedback,setFeedback]=useState(""),[loadError,setLoadError]=useState("");
  const [logoFile,setLogoFile]=useState<File|null>(null),[productPhoto,setProductPhoto]=useState<File|null>(null);
@@ -87,12 +103,8 @@ export default function StoreDirectory({language="pt",user=null,canAdmin=false,o
   const own=(mine.data||null) as Store|null;setOwnStore(own);
   if(own){const p=await supabase.from("conecta_store_products").select("*").eq("store_id",own.id).order("created_at",{ascending:false});setOwnProducts((p.data||[]) as Product[]);}
   else setOwnProducts([]);
-  if(canAdmin){
-   const [s,p]=await Promise.all([supabase.from("conecta_stores").select("*").neq("status","active").order("created_at"),supabase.from("conecta_store_products").select("*").eq("status","pending").order("created_at")]);
-   setPendingStores((s.data||[]) as Store[]);setPendingProducts((p.data||[]) as Product[]);
-  }
   setLoading(false);
- },[user?.id,canAdmin]);
+ },[user?.id]);
  useEffect(()=>{void refresh();},[refresh]);
  useEffect(()=>{const pop=()=>setSelectedSlug(new URLSearchParams(window.location.search).get("loja")||"");window.addEventListener("popstate",pop);return()=>window.removeEventListener("popstate",pop);},[]);
  useEffect(()=>{if(ownStore)setDraft({store_name:ownStore.store_name,slug:ownStore.slug,category:ownStore.category,description:ownStore.description||"",island:ownStore.island||"Santiago",municipality:ownStore.municipality||"",whatsapp:ownStore.whatsapp||"",phone:ownStore.phone||"",has_transport:!!ownStore.has_transport});},[ownStore?.id,ownStore?.updated_at]);
@@ -127,12 +139,6 @@ export default function StoreDirectory({language="pt",user=null,canAdmin=false,o
   }catch(err){console.error(err);setFeedback(err instanceof Error?err.message:t.error);}finally{setSaving(false);}
  }
  async function removeProduct(p:Product){if(!window.confirm("Eliminar este produto?"))return;const r=await supabase.from("conecta_store_products").delete().eq("id",p.id);if(r.error){setFeedback(r.error.message);return;}if(p.image_path)await supabase.storage.from("store-media").remove([p.image_path]);await refresh();}
- async function moderate(table:"conecta_stores"|"conecta_store_products",id:string,status:"active"|"rejected"){
-  const r=await supabase.from(table).update({status}).eq("id",id);if(r.error){setFeedback(r.error.message);return;}
-  const storeId=table==="conecta_stores"?id:pendingProducts.find(p=>p.id===id)?.store_id;
-  await supabase.from("conecta_store_moderation_log").insert({actor_id:user?.id,store_id:storeId||null,product_id:table==="conecta_store_products"?id:null,action:status==="active"?"approved":"rejected",details:{entity:table}});
-  setFeedback("Estado de moderação atualizado.");await refresh();
- }
  const statusText=ownStore?(ownStore.status==="active"?t.active:ownStore.status==="rejected"?t.rejected:ownStore.status==="suspended"?t.suspended:t.pending):"";
  const field="store-form-input";
  return <section className="store-directory" aria-labelledby="store-directory-title">
@@ -161,12 +167,11 @@ export default function StoreDirectory({language="pt",user=null,canAdmin=false,o
      <label>{t.photo}<input className="store-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/avif" onChange={e=>setLogoFile(e.target.files?.[0]||null)}/><small>PNG, JPG, WEBP ou AVIF · máximo 5 MB. Se não tiver logótipo, mostramos as iniciais da loja.</small></label><div className="store-transport-toggle"><strong>{t.transportQuestion}</strong><div className="store-transport-options" role="group" aria-label={t.transportQuestion}><button type="button" className={draft.has_transport?"selected":""} aria-pressed={draft.has_transport} onClick={()=>setDraft(d=>({...d,has_transport:true}))}>{t.transportYes}</button><button type="button" className={!draft.has_transport?"selected":""} aria-pressed={!draft.has_transport} onClick={()=>setDraft(d=>({...d,has_transport:false}))}>{t.transportNo}</button></div><small>A indicação não confirma disponibilidade imediata nem uma entrega já combinada.</small></div>
      {feedback&&<div className="store-feedback" role="status">{feedback}</div>}<button className="store-primary-link" disabled={saving}>{saving?t.saving:t.save}</button>
     </form>
-    {ownStore&&<><div className="store-products-heading"><span className="store-directory-overline">{t.catalogue}</span><h2>{ownProducts.length} {t.count}</h2></div>
+    {ownStore&&<><StoreOrdersPanel storeId={ownStore.id} language={language}/><div className="store-products-heading"><span className="store-directory-overline">{t.catalogue}</span><h2>{ownProducts.length} {t.count}</h2></div>
      <form className="store-manager-form" onSubmit={addProduct}><h3>{t.add}</h3><label>{t.product}<input className={field} required minLength={2} maxLength={120} value={productDraft.name} onChange={e=>setProductDraft(d=>({...d,name:e.target.value}))}/></label><label>{t.productDescription}<textarea className={field} rows={3} maxLength={1200} value={productDraft.description} onChange={e=>setProductDraft(d=>({...d,description:e.target.value}))}/></label><label>{t.catalogGroup}<select className={field} value={productDraft.catalog_group} onChange={e=>setProductDraft(d=>({...d,catalog_group:e.target.value}))}>{catalogGroupsFor(ownStore.category).map(group=><option key={group} value={group}>{group}</option>)}</select></label><label>{t.addons}<textarea className={field} rows={3} maxLength={900} value={addonDraft} onChange={e=>setAddonDraft(e.target.value)} placeholder={"Queijo extra | 100\nMolho especial | 50"}/><small className="store-addon-hint">{t.addonsHint}</small></label><label>{t.price}<input className={field} type="number" min="0" step="1" required value={productDraft.price_cve} onChange={e=>setProductDraft(d=>({...d,price_cve:e.target.value}))}/></label><label>{t.productPhoto}<input className="store-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/avif" required onChange={e=>setProductPhoto(e.target.files?.[0]||null)}/></label><button className="store-primary-link" disabled={saving}>{saving?t.saving:t.saveProduct}</button></form>
      {ownProducts.length===0?<p className="store-loading">{t.noProducts}</p>:<div className="store-own-products">{ownProducts.map(p=><article key={p.id}>{p.image_path&&<img src={publicImage(p.image_path)} alt={p.name}/>}<div><strong>{p.name}</strong><small>{p.catalog_group||"Geral"} · {priceText(Number(p.price_cve))} · {p.status==="active"?t.published:t.awaiting}</small></div><button type="button" onClick={()=>void removeProduct(p)}>{t.delete}</button></article>)}</div>}
     </>}
    </>)}
   </section>
-  {canAdmin&&<section className="store-manager store-admin"><span className="store-directory-overline">{t.admin}</span><h2>{t.pendingStores}</h2>{pendingStores.length===0?<p>{t.none}</p>:pendingStores.map(s=><article className="store-moderation-row" key={s.id}><div><strong>{s.store_name}</strong><small>{s.category} · {s.slug} · {s.status}</small></div><div><button onClick={()=>void moderate("conecta_stores",s.id,"active")}>{t.approve}</button><button onClick={()=>void moderate("conecta_stores",s.id,"rejected")}>{t.reject}</button></div></article>)}<h2>{t.pendingProducts}</h2>{pendingProducts.length===0?<p>{t.none}</p>:pendingProducts.map(p=><article className="store-moderation-row" key={p.id}><div><strong>{p.name}</strong><small>{priceText(Number(p.price_cve))}</small></div><div><button onClick={()=>void moderate("conecta_store_products",p.id,"active")}>{t.approve}</button><button onClick={()=>void moderate("conecta_store_products",p.id,"rejected")}>{t.reject}</button></div></article>)}</section>}
  </section>;
 }
