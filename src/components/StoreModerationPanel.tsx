@@ -8,10 +8,10 @@ type Product = { id: string; store_id: string; name: string; price_cve: number; 
 type Props = { user: User | null; canAdmin: boolean; language?: Language };
 
 const copy = {
-  pt: { title: "Gestão de lojas", intro: "Revise os pedidos de adesão à Loja Conecta. Só as lojas aprovadas ficam visíveis ao público.", stores: "Lojas pendentes", products: "Produtos pendentes", approve: "Aprovar loja", reject: "Rejeitar", emptyStores: "Não existem lojas à espera de aprovação.", emptyProducts: "Não existem produtos à espera de aprovação.", loading: "A carregar pedidos…", error: "Não foi possível carregar os pedidos de moderação.", done: "Estado atualizado com sucesso.", failed: "Não foi possível atualizar o estado. Verifique as permissões e tente novamente.", retry: "Tentar novamente", pending: "Pendente", location: "Localização", busy: "A atualizar…" },
-  en: { title: "Shop management", intro: "Review Loja Conecta applications. Only approved shops are visible to the public.", stores: "Pending shops", products: "Pending products", approve: "Approve shop", reject: "Reject", emptyStores: "There are no shops awaiting approval.", emptyProducts: "There are no products awaiting approval.", loading: "Loading requests…", error: "Could not load moderation requests.", done: "Status updated successfully.", failed: "Could not update the status. Check permissions and try again.", retry: "Try again", pending: "Pending", location: "Location", busy: "Updating…" },
-  fr: { title: "Gestion des boutiques", intro: "Examinez les demandes Loja Conecta. Seules les boutiques approuvées sont visibles du public.", stores: "Boutiques en attente", products: "Produits en attente", approve: "Approuver", reject: "Refuser", emptyStores: "Aucune boutique en attente.", emptyProducts: "Aucun produit en attente.", loading: "Chargement…", error: "Impossible de charger les demandes.", done: "Statut mis à jour.", failed: "Impossible de modifier le statut.", retry: "Réessayer", pending: "En attente", location: "Emplacement", busy: "Mise à jour…" },
-  es: { title: "Gestión de tiendas", intro: "Revisa las solicitudes de Loja Conecta. Solo las tiendas aprobadas son visibles al público.", stores: "Tiendas pendientes", products: "Productos pendientes", approve: "Aprobar", reject: "Rechazar", emptyStores: "No hay tiendas pendientes.", emptyProducts: "No hay productos pendientes.", loading: "Cargando solicitudes…", error: "No se pudieron cargar las solicitudes.", done: "Estado actualizado.", failed: "No se pudo actualizar el estado.", retry: "Reintentar", pending: "Pendiente", location: "Ubicación", busy: "Actualizando…" }
+  pt: { title: "Gestão de lojas", intro: "Revise os pedidos de adesão à Loja Conecta. Só as lojas aprovadas ficam visíveis ao público.", stores: "Lojas pendentes", activeStores: "Lojas ativas", products: "Produtos pendentes", approve: "Aprovar loja", reject: "Rejeitar", emptyStores: "Não existem lojas à espera de aprovação.", emptyActiveStores: "Ainda não existem lojas ativas.", emptyProducts: "Não existem produtos à espera de aprovação.", loading: "A carregar pedidos…", error: "Não foi possível carregar os pedidos de moderação.", done: "Estado atualizado com sucesso.", failed: "Não foi possível atualizar o estado. Verifique as permissões e tente novamente.", retry: "Tentar novamente", pending: "Pendente", location: "Localização", busy: "A atualizar…" },
+  en: { title: "Shop management", intro: "Review Loja Conecta applications. Only approved shops are visible to the public.", stores: "Pending shops", activeStores: "Active shops", products: "Pending products", approve: "Approve shop", reject: "Reject", emptyStores: "There are no shops awaiting approval.", emptyActiveStores: "There are no active shops yet.", emptyProducts: "There are no products awaiting approval.", loading: "Loading requests…", error: "Could not load moderation requests.", done: "Status updated successfully.", failed: "Could not update the status. Check permissions and try again.", retry: "Try again", pending: "Pending", location: "Location", busy: "Updating…" },
+  fr: { title: "Gestion des boutiques", intro: "Examinez les demandes Loja Conecta. Seules les boutiques approuvées sont visibles du public.", stores: "Boutiques en attente", activeStores: "Boutiques actives", products: "Produits en attente", approve: "Approuver", reject: "Refuser", emptyStores: "Aucune boutique en attente.", emptyActiveStores: "Aucune boutique active pour le moment.", emptyProducts: "Aucun produit en attente.", loading: "Chargement…", error: "Impossible de charger les demandes.", done: "Statut mis à jour.", failed: "Impossible de modifier le statut.", retry: "Réessayer", pending: "En attente", location: "Emplacement", busy: "Mise à jour…" },
+  es: { title: "Gestión de tiendas", intro: "Revisa las solicitudes de Loja Conecta. Solo las tiendas aprobadas son visibles al público.", stores: "Tiendas pendientes", activeStores: "Tiendas activas", products: "Productos pendientes", approve: "Aprobar", reject: "Rechazar", emptyStores: "No hay tiendas pendientes.", emptyActiveStores: "Todavía no hay tiendas activas.", emptyProducts: "No hay productos pendientes.", loading: "Cargando solicitudes…", error: "No se pudieron cargar las solicitudes.", done: "Estado actualizado.", failed: "No se pudo actualizar el estado.", retry: "Reintentar", pending: "Pendiente", location: "Ubicación", busy: "Actualizando…" }
 } as const;
 
 export default function StoreModerationPanel({ user, canAdmin, language = "pt" }: Props) {
@@ -28,7 +28,7 @@ export default function StoreModerationPanel({ user, canAdmin, language = "pt" }
     setLoading(true);
     setError("");
     const [storeResult, productResult] = await Promise.all([
-      supabase.from("conecta_stores").select("id,store_name,slug,category,island,municipality,status,created_at").eq("status", "pending").order("created_at", { ascending: true }),
+      supabase.from("conecta_stores").select("id,store_name,slug,category,island,municipality,status,created_at").order("created_at", { ascending: true }),
       supabase.from("conecta_store_products").select("id,store_id,name,price_cve,status,created_at").eq("status", "pending").order("created_at", { ascending: true })
     ]);
     if (storeResult.error || productResult.error) {
@@ -92,6 +92,17 @@ export default function StoreModerationPanel({ user, canAdmin, language = "pt" }
             <button type="button" disabled={!!busy} style={action} onClick={() => void moderate("conecta_stores", store.id, "active")}>{busy === store.id ? t.busy : t.approve}</button>
             <button type="button" disabled={!!busy} style={reject} onClick={() => void moderate("conecta_stores", store.id, "rejected")}>{t.reject}</button>
           </div>
+        </article>)}
+      </div>
+      <div>
+        <h3 style={{ color: "#F8FAFC", margin: ".8rem 0 .65rem" }}>{t.activeStores} ({stores.filter((store) => store.status === "active").length})</h3>
+        {stores.filter((store) => store.status === "active").length === 0 ? <p style={{ color: "#AFC0D6" }}>{t.emptyActiveStores}</p> : stores.filter((store) => store.status === "active").map((store) => <article key={store.id} style={row}>
+          <div style={{ display: "grid", gap: ".25rem", minWidth: 0 }}>
+            <strong style={{ color: "#F8FAFC" }}>{store.store_name}</strong>
+            <span style={{ color: "#C4D1E0", fontSize: ".82rem" }}>{store.category} · {store.slug}</span>
+            <small style={{ color: "#AFC0D6" }}>{[store.municipality, store.island].filter(Boolean).join(" · ")}</small>
+          </div>
+          <span style={{ color: "#86EFAC", fontWeight: 750, fontSize: ".82rem" }}>ATIVA</span>
         </article>)}
       </div>
       <div>
