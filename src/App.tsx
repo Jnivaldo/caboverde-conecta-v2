@@ -3672,6 +3672,11 @@ export default function App() {
 
         {tab === "admin" && (
           <section style={panelStyle}>
+            <header className="admin-panel-heading" style={{ marginBottom: "1.25rem", padding: "1rem 1.1rem", border: "1px solid rgba(56,214,160,.42)", borderRadius: "14px", background: "linear-gradient(135deg, rgba(20,45,65,.96), rgba(12,25,43,.96))" }}>
+              <span style={{ display: "block", color: "#38D6A0", fontSize: ".76rem", fontWeight: 800, letterSpacing: ".16em", textTransform: "uppercase" }}>ÁREA RESTRITA</span>
+              <h1 style={{ margin: ".35rem 0", color: "#F8FAFC", fontSize: "1.55rem", fontWeight: 850 }}>Administração</h1>
+              <p style={{ margin: 0, color: "#CBD5E1", lineHeight: 1.55 }}>Aprovação e gestão de lojas, produtos e encomendas. Estas ações estão disponíveis apenas para administradores autorizados.</p>
+            </header>
             <AdminErrorBoundary title="O painel administrativo encontrou um erro ao carregar.">
             <StoreModerationPanel user={authUser} canAdmin={canAdmin} language={language} />
             <StoreOrdersPanel isAdmin language={language} />
