@@ -70,7 +70,10 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
     setBusy(null);
   }
 
-  if (!canAdmin) return null;
+  if (!canAdmin) return <section aria-label="Loja Conecta — acesso administrativo" style={{ margin: "1.2rem 0", border: "1px solid #F59E0B", borderRadius: 14, padding: 16, background: "#FFFBEB", color: "#78350F" }}>
+    <strong style={{ display: "block", marginBottom: 5 }}>Loja Conecta — acesso administrativo</strong>
+    <span>O painel ainda não confirmou as permissões de administrador desta sessão. Confirme que entrou com a conta master e atualize esta área.</span>
+  </section>;
 
   const card: React.CSSProperties = {
     border: "1px solid #CBD5E1", borderRadius: 14, padding: 16,
