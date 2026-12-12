@@ -1,14 +1,15 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
 type Lang = "pt" | "en" | "fr" | "es";
-type Category = { name: string; kind: "bills" | "travel" | "public" | "protection" | "daily"; description: string };
+type Category = { name: string; kind: "bills" | "travel" | "public" | "protection" | "daily" | "logistics"; description: string };
 type Service = { id: string; category: string; title: string; description: string; icon: string; priority?: boolean; url?: string; provider?: string; image?: string };
 const categories: Category[] = [
   { name: "Contas e pagamentos", kind: "bills", description: "Água, eletricidade e telecomunicações" },
   { name: "Viagens e bilhetes", kind: "travel", description: "Avião, barco e mobilidade" },
   { name: "Serviços públicos", kind: "public", description: "Documentos, pedidos e serviços do Estado" },
   { name: "Banca e proteção", kind: "protection", description: "Banca, seguros e pagamentos" },
-  { name: "Compras e quotidiano", kind: "daily", description: "Compras, saúde e formação" }
+  { name: "Compras e quotidiano", kind: "daily", description: "Compras, saúde e formação" },
+  { name: "Encomendas e rastreamento", kind: "logistics", description: "Acompanhar encomendas nacionais e internacionais" }
 ];
 const services: Service[] = [
   { id: "water", category: "Contas e pagamentos", title: "Água", description: "Consultar e pagar faturas de água através de um canal de pagamento disponível.", icon: "💧", priority: true, url: "https://www.pagali.cv", provider: "PagaLi — plataforma de pagamentos" },
@@ -26,7 +27,12 @@ const services: Service[] = [
   { id: "banking", category: "Banca e proteção", title: "Banca e pagamentos", description: "Acesso aos canais digitais das instituições financeiras.", icon: "🏦" },
   { id: "shopping", category: "Compras e quotidiano", title: "Compras online", description: "Descobrir lojas, catálogos e serviços de entrega.", icon: "🛍️" },
   { id: "health", category: "Compras e quotidiano", title: "Saúde e farmácias", description: "Encontrar canais digitais de clínicas, farmácias e laboratórios.", icon: "➕" },
-  { id: "education", category: "Compras e quotidiano", title: "Formação e cursos", description: "Inscrições, cursos, formação profissional e aprendizagem online.", icon: "🎓" }
+  { id: "education", category: "Compras e quotidiano", title: "Formação e cursos", description: "Inscrições, cursos, formação profissional e aprendizagem online.", icon: "🎓" },
+  { id: "atlantic", category: "Encomendas e rastreamento", title: "Atlantic Shipping", description: "Acompanhar cargas e encomendas enviadas dos Estados Unidos para Cabo Verde através da aplicação oficial.", icon: "📦", priority: true, url: "https://play.google.com/store/apps/details?id=com.cargo.atlanticshipping", provider: "Atlantic Shipping — aplicação oficial Android" },
+  { id: "correios", category: "Encomendas e rastreamento", title: "Correios de Cabo Verde", description: "Rastrear objetos postais nacionais e internacionais enviados através dos Correios.", icon: "📮", priority: true, url: "https://correios.cv/ferramentas/tracking", provider: "Correios de Cabo Verde" },
+  { id: "fedex", category: "Encomendas e rastreamento", title: "FedEx", description: "Consultar o estado de expedições internacionais através do número de rastreio.", icon: "🚚", priority: true, url: "https://www.fedex.com/pt-cv/tracking.html", provider: "FedEx Cabo Verde" },
+  { id: "ups", category: "Encomendas e rastreamento", title: "UPS / Praia Express", description: "Rastrear envios UPS. A Praia Express é o prestador autorizado local indicado pela UPS em Cabo Verde.", icon: "📦", priority: true, url: "https://www.ups.com/track", provider: "UPS — agente autorizado Praia Express" },
+  { id: "dhl", category: "Encomendas e rastreamento", title: "DHL Express", description: "Acompanhar expedições internacionais com o número de guia DHL.", icon: "✈️", priority: true, url: "https://www.dhl.com/global-en/home/tracking.html", provider: "DHL Express" }
 ];
 const copy = {
   pt: { eyebrow: "UM PORTAL. MUITOS SERVIÇOS.", title: "SERVIÇOS CONECTA", subtitle: "Resolva necessidades do dia a dia num único ponto de acesso.", search: "Que serviço procura?", all: "Todos", priority: "ACESSO RÁPIDO", categories: "EXPLORAR POR CATEGORIA", soon: "Em preparação", soonText: "Estamos a validar fornecedores e canais oficiais. Nesta fase, os pagamentos são realizados diretamente nos canais dos fornecedores, nunca nesta página.", selected: "Aceder ao serviço", status: "Estado", statusText: "Estamos a preparar a ligação a um canal oficial.", official: "Abrir canal oficial", external: "Vai sair do CaboVerde Conecta e entrar no canal oficial do fornecedor.", verified: "Canal de acesso identificado", safe: "Segurança em primeiro lugar", safeText: "Confirme sempre que está no site oficial antes de introduzir dados pessoais ou bancários. O CaboVerde Conecta não solicita palavras-passe nem dados de cartões nesta página.", empty: "Não encontrámos serviços com essa pesquisa.", footer: "Mais serviços serão adicionados à medida que os canais oficiais forem validados.", explore: "Explorar categoria" },
@@ -40,7 +46,8 @@ const categoryPhotos: Record<ArtKind, string> = {
   travel: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1100&q=85",
   public: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1100&q=85",
   protection: "https://images.unsplash.com/photo-1444653614773-995cb1ef9efa?auto=format&fit=crop&w=1100&q=85",
-  daily: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1100&q=85"
+  daily: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1100&q=85",
+  logistics: "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=1100&q=85"
 };
 const servicePhotos: Record<string, string> = {
   water: "https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&fit=crop&w=1100&q=85",
@@ -56,7 +63,12 @@ const servicePhotos: Record<string, string> = {
   banking: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1100&q=85",
   shopping: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1100&q=85",
   health: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1100&q=85",
-  education: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1100&q=85"
+  education: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1100&q=85",
+  atlantic: "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=1100&q=85",
+  correios: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1100&q=85",
+  fedex: "https://images.unsplash.com/photo-1580674285054-bed31e145f59?auto=format&fit=crop&w=1100&q=85",
+  ups: "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=1100&q=85",
+  dhl: "https://images.unsplash.com/photo-1580674285054-bed31e145f59?auto=format&fit=crop&w=1100&q=85"
 };
 function serviceArt(service: Service) {
   if (service.image) return service.image;
