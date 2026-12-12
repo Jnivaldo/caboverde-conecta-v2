@@ -1,8 +1,11 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import { supabase } from "../lib/supabase";
 import "./StoreDirectory.css";
 import StoreOwnerPortal from "./StoreOwnerPortal";
 
 type StoreDirectoryProps = { language?: "pt" | "en" | "fr" | "es" };
+type PublicStore = { id: string; store_name: string; category: string; description: string; island: string; municipality: string; whatsapp: string; phone: string; cover_path: string | null; has_transport: boolean };
+type PublicProduct = { id: string; store_id: string; name: string; description: string; price_cve: number; image_path: string | null; catalog_group: string };
 
 // Temporary editorial imagery. These can later be replaced by approved store/product photos from the catalogue.
 const categoryImages = [
@@ -120,6 +123,16 @@ const copy = {
 export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps) {
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
+  const [publicStores, setPublicStores] = useState<PublicStore[]>([]);
+  const [publicProducts, setPublicProducts] = useState<PublicProduct[]>([]);
+  const [publicLoading, setPublicLoading] = useState(true);
+  useEffect(() => { let mounted = true; (async () => {
+    const { data: stores } = await supabase.from("conecta_stores").select("id,store_name,category,description,island,municipality,whatsapp,phone,cover_path,has_transport").eq("status","active").order("created_at",{ascending:false});
+    if (!mounted) return;
+    const rows = (stores ?? []) as PublicStore[]; setPublicStores(rows);
+    if (rows.length) { const { data: products } = await supabase.from("conecta_store_products").select("id,store_id,name,description,price_cve,image_path,catalog_group").in("store_id",rows.map(s=>s.id)).eq("status","active").eq("is_available",true).order("created_at",{ascending:false}); if (mounted) setPublicProducts((products ?? []) as PublicProduct[]); }
+    setPublicLoading(false);
+  })(); return () => { mounted = false; }; }, []);
   const text = copy[language];
   const categories = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase(language);
@@ -181,13 +194,28 @@ export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps)
               <h2>{selectedCategory || text.allStores}</h2>
             </div>
           </div>
-          <div className="store-directory-empty">
-            <span aria-hidden="true">▤</span>
-            <h3>{text.waiting}</h3>
-            <p>{text.explanation}</p>
-            <small>{text.empty}</small>
+          {publicLoading ? <div className="store-directory-empty"><h3>A carregar lojas disponíveis…</h3></div> : publicStores.length === 0 ? <div className="store-directory-empty">
+            <span aria-hidden="true">▤</span><h3>{text.waiting}</h3><p>{text.explanation}</p><small>{text.empty}</small>
             <button type="button" onClick={() => { setSelectedCategory(""); setQuery(""); }}>{text.back}</button>
-          </div>
+          </div> : <div className="store-directory-live-grid">
+            {publicStores.filter(store => (!selectedCategory || store.category === selectedCategory) && (!query.trim() || (store.store_name+" "+store.category+" "+store.description+" "+store.municipality).toLocaleLowerCase(language).includes(query.trim().toLocaleLowerCase(language)))).map(store => {
+              const items = publicProducts.filter(product => product.store_id === store.id);
+              const phone = store.whatsapp.replace(/[^0-9]/g,"");
+              return <article className="store-directory-live-card" key={store.id}>
+                {store.cover_path && <img className="store-directory-live-cover" src={store.cover_path} alt={store.store_name} loading="lazy" />}
+                <div className="store-directory-live-body"><span className="store-directory-live-category">{store.category}</span>
+                  <h3>{store.store_name}</h3><p>{store.description}</p>
+                  <small>{store.municipality}{store.island ? " · "+store.island : ""}{store.has_transport ? " · Entrega disponível" : ""}</small>
+                  <div className="store-directory-live-products">{items.map(item => <div className="store-directory-live-product" key={item.id}>
+                    {item.image_path && <img src={item.image_path} alt={item.name} loading="lazy" />}
+                    <div><strong>{item.name}</strong><span>{Number(item.price_cve).toLocaleString("pt-PT")} CVE</span></div>
+                    <a href={`https://wa.me/${phone}?text=${encodeURIComponent("Olá! Tenho interesse no produto "+item.name+" da loja "+store.store_name+". Está disponível?")}`} target="_blank" rel="noreferrer">Encomendar</a>
+                  </div>)}</div>
+                  <a className="store-directory-live-contact" href={`https://wa.me/${phone}?text=${encodeURIComponent("Olá! Gostaria de obter informações sobre a loja "+store.store_name+".")}`} target="_blank" rel="noreferrer">Contactar loja pelo WhatsApp ↗</a>
+                </div>
+              </article>;
+            })}
+          </div>}
         </section>
       </div>
     </section>
