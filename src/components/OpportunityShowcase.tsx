@@ -17,12 +17,36 @@ type OpportunityShowcaseProps = {
 };
 
 const opportunityPhoto = (request: ProcurementOpportunity) => {
-  const text = (request.title + " " + (request.description || "")).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  if (/cozin|chef|culin|cozinha/.test(text)) return "https://www.lloydsbank.com/assets/assets-business-banking/borrowing/jpg/lb-cancara-large-business-loans-900x600.jpg";
-  if (/camareir|hotel|hosped|quarto/.test(text)) return "https://cfp12.edu.ar/regiduria.png";
-  if (/limpez|limpar|higien/.test(text)) return "https://www.stratusclean.com/sites/default/files/2021-09/190510_Stratus_S11_1273.final_.jpg";
-  if (/atendimento|restaurante|empregad|mesa|garcom|garcon/.test(text)) return "https://safetyculture.com/library/_next/image?q=75&url=https%3A%2F%2Fmedia-signed-url-download.au.safetyculture.com%2Fcontent-library%2Foriginals%2F1%2F8%2Fc%2F1%2F18c18004-f455-45bb-a8ab-32d3e5555764&w=1200";
-  return "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85";
+  const text = (request.title + " " + (request.description || "")).normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
+  // Unsplash CDN image URLs are stable and avoid third-party hotlink pages.
+  if (/limpez|limpar|higien|faxin/.test(text)) return {
+    src: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=85",
+    fallback: "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1000&q=85"
+  };
+  if (/camareir|hotel|hosped|quarto|recepcao/.test(text)) return {
+    src: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=85",
+    fallback: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=85"
+  };
+  if (/cozin|chef|culin|cozinha|cozinheir/.test(text)) return {
+    src: "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1000&q=85",
+    fallback: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85"
+  };
+  if (/atendimento|restaurante|empregad|mesa|garcom|garcon|sala/.test(text)) return {
+    src: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=85",
+    fallback: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85"
+  };
+  if (/motorist|taxi|transporte|condutor/.test(text)) return {
+    src: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1000&q=85",
+    fallback: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=85"
+  };
+  if (/constr|pedreir|electric|eletric|canaliz|pintor|mecan/.test(text)) return {
+    src: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=85",
+    fallback: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=85"
+  };
+  return {
+    src: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85",
+    fallback: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=85"
+  };
 };
 
 const OPPORTUNITY_TYPES = [
@@ -46,23 +70,6 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
     es: {"Oportunidades em Cabo Verde":"Oportunidades en Cabo Verde","Emprego & Oportunidades":"Empleo y oportunidades","Encontre trabalho, divulgue vagas, descubra estágios e invista no seu futuro.":"Encuentra trabajo, publica vacantes, descubre prácticas e invierte en tu futuro.","Ver todas as oportunidades →":"Ver todas las oportunidades →","Emprego":"Empleo","Vagas e oportunidades profissionais":"Ofertas y oportunidades profesionales","Ofertas de trabalho":"Ofertas de trabajo","Empresas à procura de colaboradores":"Empresas que buscan empleados","Procura de emprego":"Busco empleo","Pessoas disponíveis para trabalhar":"Personas disponibles para trabajar","Trabalho temporário":"Trabajo temporal","Serviços pontuais e contratos temporários":"Servicios puntuales y contratos temporales","Estágios":"Prácticas","Primeiras experiências profissionais":"Primeras experiencias profesionales","Formação e bolsas":"Formación y becas","Cursos, capacitação e bolsas":"Cursos, capacitación y becas","Voluntariado":"Voluntariado","Projetos e iniciativas para participar":"Proyectos e iniciativas en los que participar","oportunidade publicada":"oportunidad publicada","oportunidades publicadas":"oportunidades publicadas","anúncio publicado":"anuncio publicado","anúncios publicados":"anuncios publicados","oportunidade ativa":"oportunidad activa","oportunidades ativas":"oportunidades activas","Vagas e pedidos publicados em Procuro & Ofereço":"Vacantes y solicitudes publicadas en Busco y Ofrezco","ALERTA":"ALERTA","Alerta: existem oportunidades ativas":"Alerta: hay oportunidades activas","Cabo Verde":"Cabo Verde","Ver oportunidade e contacto":"Ver oportunidad y contacto"}
   };
   const t = (value: string) => language === "pt" ? value : translations[language]?.[value] ?? value;
-
-  useEffect(() => {
-    if (procurementOpportunities.length < 2 || pauseOpportunityRail) return;
-    const rail = procurementRailRef.current;
-    if (!rail || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let frame = 0;
-    const advance = () => {
-      if (rail.scrollWidth > rail.clientWidth) {
-        rail.scrollLeft += 0.55;
-        const loopPoint = rail.scrollWidth / 2;
-        if (loopPoint > 0 && rail.scrollLeft >= loopPoint) rail.scrollLeft -= loopPoint;
-      }
-      frame = window.requestAnimationFrame(advance);
-    };
-    frame = window.requestAnimationFrame(advance);
-    return () => window.cancelAnimationFrame(frame);
-  }, [procurementOpportunities.length, pauseOpportunityRail]);
 
 
   useEffect(() => {
@@ -226,15 +233,10 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
             @keyframes opportunity-border-flow {
               to { --opportunity-border-angle: 360deg; }
             }
-            .opportunity-request-rail {
-              display:flex; align-items:stretch; gap:.85rem; width:100%;
-              overflow-x:auto; overflow-y:hidden; padding:.25rem .12rem .8rem;
-              scroll-snap-type:x proximity; scroll-padding-inline:.12rem;
-              overscroll-behavior-inline:contain; -webkit-overflow-scrolling:touch;
-              scrollbar-width:thin; scrollbar-color:rgba(110,231,183,.55) rgba(255,255,255,.07);
-              cursor:grab;
-            }
-            .opportunity-request-rail:active { cursor:grabbing; }
+            .opportunity-request-viewport { width:100%; overflow:hidden; padding:.25rem .12rem .8rem; }
+            .opportunity-request-rail { display:flex; width:max-content; will-change:transform; animation:opportunity-marquee 42s linear infinite; }
+            .opportunity-request-group { display:flex; align-items:stretch; flex:0 0 auto; gap:.85rem; padding-right:.85rem; }
+            @keyframes opportunity-marquee { from { transform:translate3d(0,0,0); } to { transform:translate3d(-50%,0,0); } }
             .opportunity-request-photo-wrap { position:relative; display:block; width:calc(100% + 2rem); height:112px; margin:-1rem -1rem -.15rem; overflow:hidden; border-radius:15px 15px 0 0; }
             .opportunity-request-photo { display:block; width:100%; height:100%; object-fit:cover; object-position:center 42%; }
             .opportunity-request-photo-wrap:after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(5,14,27,.02) 30%,rgba(11,23,41,.9) 100%); pointer-events:none; }
@@ -248,7 +250,7 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
               justify-content:flex-start; gap:.85rem; min-height:285px; padding:1rem; overflow:hidden;
               border:1px solid rgba(110,231,183,.34); border-radius:16px;
               background:radial-gradient(circle at 100% 0%,rgba(56,214,160,.15),transparent 48%),linear-gradient(145deg,#13263B 0%,#0B1729 68%,#101C30 100%);
-              color:#F8FAFC; text-align:left; cursor:pointer; scroll-snap-align:start;
+              color:#F8FAFC; text-align:left; cursor:pointer;
               animation:opportunity-border-flow 7s linear infinite;
               box-shadow:0 9px 24px rgba(0,0,0,.2);
               transition:box-shadow .2s ease,transform .2s ease,border-color .2s ease;
@@ -286,7 +288,8 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
               outline-offset: 3px;
             }
             @media (prefers-reduced-motion: reduce) {
-              .opportunity-request-card { animation: none; }
+              .opportunity-request-card, .opportunity-request-rail { animation: none; }
+              .opportunity-request-viewport { overflow-x:auto; }
             }
             @keyframes opportunity-alert-pulse {
               0%, 100% { opacity: 1; box-shadow: 0 0 0 1px rgba(245, 190, 35, .22), 0 0 9px 2px rgba(245, 190, 35, .34); filter: brightness(1.03); }
@@ -327,9 +330,7 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
             </div>
           </div>
           <div
-            className="opportunity-request-rail"
-            ref={procurementRailRef}
-            aria-label={t("Vagas e pedidos publicados em Procuro & Ofereço")}
+            className="opportunity-request-viewport"
             onMouseEnter={() => setPauseOpportunityRail(true)}
             onMouseLeave={() => setPauseOpportunityRail(false)}
             onTouchStart={() => setPauseOpportunityRail(true)}
@@ -337,25 +338,31 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
             onFocusCapture={() => setPauseOpportunityRail(true)}
             onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPauseOpportunityRail(false); }}
           >
-            {[...procurementOpportunities, ...procurementOpportunities].map((request, index) => {
-              const repeated = index >= procurementOpportunities.length;
-              return (
-                <button key={request.id + (repeated ? "-loop" : "-main")} type="button" className="opportunity-request-card" onClick={() => onSelectProcurement(request.id)} aria-hidden={repeated || undefined} tabIndex={repeated ? -1 : 0}>
-                  <span className="opportunity-request-photo-wrap">
-                    <img className="opportunity-request-photo" src={opportunityPhoto(request)} alt="" loading="lazy" />
-                  </span>
-                  <span className="opportunity-request-card-content">
-                    <span className="opportunity-request-card-top">
-                      <span className="opportunity-request-kicker">{t("OPORTUNIDADE")}</span>
-                      <span className="opportunity-request-arrow" aria-hidden="true">↗</span>
-                    </span>
-                    <span className="opportunity-request-title">{request.title}</span>
-                    <span className="opportunity-request-location">{[request.municipality, request.island].filter(Boolean).join(", ") || t("Cabo Verde")}</span>
-                    <span className="opportunity-request-cta"><span>{t("Ver oportunidade e contacto")}</span><span aria-hidden="true">→</span></span>
-                  </span>
-                </button>
-              );
-            })}
+            <div className="opportunity-request-rail" style={{ animationPlayState: pauseOpportunityRail ? "paused" : "running" }} aria-label={t("Vagas e pedidos publicados em Procuro & Ofereço")}>
+              {[0, 1].map((groupIndex) => (
+                <div className="opportunity-request-group" key={groupIndex} aria-hidden={groupIndex === 1 || undefined}>
+                  {procurementOpportunities.map((request) => {
+                    const photo = opportunityPhoto(request);
+                    return (
+                      <button key={request.id + (groupIndex ? "-loop" : "-main")} type="button" className="opportunity-request-card" onClick={() => onSelectProcurement(request.id)} tabIndex={groupIndex ? -1 : 0}>
+                        <span className="opportunity-request-photo-wrap">
+                          <img className="opportunity-request-photo" src={photo.src} alt="" loading={groupIndex ? "lazy" : "eager"} onError={(event) => { const image = event.currentTarget; if (image.src !== photo.fallback) image.src = photo.fallback; else image.style.opacity = "0"; }} />
+                        </span>
+                        <span className="opportunity-request-card-content">
+                          <span className="opportunity-request-card-top">
+                            <span className="opportunity-request-kicker">{t("OPORTUNIDADE")}</span>
+                            <span className="opportunity-request-arrow" aria-hidden="true">↗</span>
+                          </span>
+                          <span className="opportunity-request-title">{request.title}</span>
+                          <span className="opportunity-request-location">{[request.municipality, request.island].filter(Boolean).join(", ") || t("Cabo Verde")}</span>
+                          <span className="opportunity-request-cta"><span>{t("Ver oportunidade e contacto")}</span><span aria-hidden="true">→</span></span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       )}
