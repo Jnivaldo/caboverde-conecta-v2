@@ -30,6 +30,12 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
   const [busy, setBusy] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
+  const [revealedBankStores, setRevealedBankStores] = useState<Set<string>>(new Set());
+  const toggleBankVisibility = (storeId: string) => setRevealedBankStores(current => {
+    const next = new Set(current);
+    if (next.has(storeId)) next.delete(storeId); else next.add(storeId);
+    return next;
+  });
 
   const load = useCallback(async () => {
     if (!canAdmin) { setLoading(false); return; }
@@ -93,7 +99,7 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
   const matches = (...values: (string | null | undefined)[]) =>
     !normalizedSearch || values.some(value => (value || "").toLocaleLowerCase("pt-CV").includes(normalizedSearch));
   const bankByStore = new Map(bankDetails.map(item => [item.store_id, item]));
-  const visibleStores = stores.filter(store => { const bank = bankByStore.get(store.id); return matches(store.store_name, store.category, store.municipality, store.island, store.whatsapp, store.phone, store.description, bank?.bank_name, bank?.account_holder, bank?.nib, bank?.iban); });
+  const visibleStores = stores.filter(store => { const bank = bankByStore.get(store.id); return matches(store.store_name, store.category, store.municipality, store.island, store.whatsapp, store.phone, store.description, bank?.bank_name, bank?.account_holder); });
   const visibleActiveStores = activeStores.filter(store => { const bank = bankByStore.get(store.id); return matches(store.store_name, store.category, store.municipality, store.island, store.whatsapp, store.phone, store.description, bank?.bank_name, bank?.account_holder, bank?.nib, bank?.iban); });
   const visibleProducts = products.filter(product => matches(product.name, product.description, product.store?.[0]?.store_name));
 
@@ -143,14 +149,14 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
           </div>
           {store.description && <p style={{ color: "#334155", margin: 0, lineHeight: 1.5 }}>{store.description}</p>}
           <div className="admin-store-bank-details">
-            <strong>Dados bancários para receber pagamentos</strong>
-            {bankByStore.get(store.id) ? <>
+            <div className="admin-bank-heading"><strong>Dados bancários para receber pagamentos</strong>{bankByStore.get(store.id) && <button type="button" className="admin-bank-toggle" aria-expanded={revealedBankStores.has(store.id)} onClick={() => toggleBankVisibility(store.id)}>{revealedBankStores.has(store.id) ? "Ocultar dados" : "Consultar dados"}</button>}</div>
+            {bankByStore.get(store.id) ? revealedBankStores.has(store.id) ? <div className="admin-bank-values">
               <span>Banco: {bankByStore.get(store.id)?.bank_name}</span>
               <span>Titular: {bankByStore.get(store.id)?.account_holder}</span>
               {bankByStore.get(store.id)?.account_number && <span>Número de conta: {bankByStore.get(store.id)?.account_number}</span>}
-            {bankByStore.get(store.id)?.nib && <span>NIB: {bankByStore.get(store.id)?.nib}</span>}
+              {bankByStore.get(store.id)?.nib && <span>NIB: {bankByStore.get(store.id)?.nib}</span>}
               {bankByStore.get(store.id)?.iban && <span>IBAN: {bankByStore.get(store.id)?.iban}</span>}
-            </> : <span className="is-missing">O proprietário ainda não indicou os dados bancários.</span>}
+            </div> : <span className="admin-bank-hidden">Dados protegidos. Se precisar de os consultar, use «Consultar dados».</span> : <span className="is-missing">O proprietário ainda não indicou os dados bancários.</span>}
           </div>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <button type="button" disabled={busy === "store:" + store.id} onClick={() => void moderate("store", store.id, "active")} style={{ ...action, background: "#166534", color: "#FFFFFF" }}>{busy === "store:" + store.id ? "A processar…" : "✓ Aprovar loja"}</button>
@@ -175,11 +181,14 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
           </div>
           {store.description && <p style={{ color: "#334155", margin: 0, lineHeight: 1.5 }}>{store.description}</p>}
           {bankByStore.get(store.id) && <div className="admin-store-bank-details">
-            <strong>Dados bancários registados</strong>
-            <span>Banco: {bankByStore.get(store.id)?.bank_name}</span>
-            <span>Titular: {bankByStore.get(store.id)?.account_holder}</span>
-            {bankByStore.get(store.id)?.nib && <span>NIB: {bankByStore.get(store.id)?.nib}</span>}
-            {bankByStore.get(store.id)?.iban && <span>IBAN: {bankByStore.get(store.id)?.iban}</span>}
+            <div className="admin-bank-heading"><strong>Dados bancários registados</strong><button type="button" className="admin-bank-toggle" aria-expanded={revealedBankStores.has(store.id)} onClick={() => toggleBankVisibility(store.id)}>{revealedBankStores.has(store.id) ? "Ocultar dados" : "Consultar dados"}</button></div>
+            {revealedBankStores.has(store.id) ? <div className="admin-bank-values">
+              <span>Banco: {bankByStore.get(store.id)?.bank_name}</span>
+              <span>Titular: {bankByStore.get(store.id)?.account_holder}</span>
+              {bankByStore.get(store.id)?.account_number && <span>Número de conta: {bankByStore.get(store.id)?.account_number}</span>}
+              {bankByStore.get(store.id)?.nib && <span>NIB: {bankByStore.get(store.id)?.nib}</span>}
+              {bankByStore.get(store.id)?.iban && <span>IBAN: {bankByStore.get(store.id)?.iban}</span>}
+            </div> : <span className="admin-bank-hidden">Dados protegidos. Use «Consultar dados» apenas quando necessário.</span>}
           </div>}
         </article>)}
       </div>
