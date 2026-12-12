@@ -2582,7 +2582,7 @@ export default function App() {
             />
             <div style={{ display: "grid", gap: ".28rem", minWidth: 0 }}>
               <strong className="site-brand-title">
-                <span>CABO</span><span style={{ color: "#38D6A0" }}>VERDE</span><span style={{ color: "#FFD43B" }}>CONECTA</span>
+                <span style={{ color: "#EF4444" }}>CABO</span><span style={{ color: "#38D6A0" }}>VERDE</span><span style={{ color: "#FFD43B" }}>CONECTA</span>
               </strong>
               <div className="site-brand-campaign" style={{ fontSize: "0.82rem", color: "#38D6A0", fontWeight: 600 }}>
                 {t("Campanha de lançamento: até 50 anúncios gratuitos · 3 meses · Após campanha: 1.500 CVE")}
@@ -2667,7 +2667,9 @@ export default function App() {
                 to { transform: translateX(calc(-100% + 100vw)); }
               }
             }
+            .site-brand-title > span:nth-child(1) { color: #EF4444 !important; }
             .site-brand-title > span:nth-child(2) { color: #38D6A0 !important; }
+            .site-brand-title > span:nth-child(3) { color: #FFD43B !important; }
           `}</style>
           <div className="header-utility-group" style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: ".5rem", flex: "0 0 auto", minWidth: 0, position: "relative", zIndex: 50 }}>
             <label style={{ display: "inline-flex", alignItems: "center", gap: ".25rem", color: "#B9C7D9", fontSize: ".72rem", fontWeight: 750, whiteSpace: "nowrap" }}>
@@ -2754,7 +2756,7 @@ export default function App() {
                 <span style={{ width: 28, height: 2, background: "#38D6A0", borderRadius: 99 }} />
               </div>
               <h1 className="site-brand-title" style={{ margin: "0", color: "#F8FAFC", fontSize: "clamp(2.7rem, 8vw, 5.65rem)", lineHeight: 0.98, letterSpacing: "-0.065em", fontWeight: 900, textTransform: "uppercase" }}>
-                <span style={{ display: "inline-block" }}>CABO</span><span style={{ display: "inline-block", color: "#38D6A0" }}>VERDE</span><span style={{ display: "inline-block", color: "#FFD43B" }}>CONECTA</span>
+                <span style={{ display: "inline-block", color: "#EF4444" }}>CABO</span><span style={{ display: "inline-block", color: "#38D6A0" }}>VERDE</span><span style={{ display: "inline-block", color: "#FFD43B" }}>CONECTA</span>
               </h1>
               <div style={{ width: 76, height: 4, margin: "1.05rem auto 0.95rem", borderRadius: 99, background: "#38D6A0" }} />
               <h2 style={{ margin: "0 auto 0.65rem", maxWidth: 850, color: "#F8FAFC", fontSize: "clamp(1.05rem, 2.5vw, 1.65rem)", lineHeight: 1.25, letterSpacing: "0.035em", fontWeight: 800, textTransform: "uppercase" }}>
@@ -3862,7 +3864,7 @@ export default function App() {
               style={{ width: 92, height: 92, objectFit: "contain", flex: "0 0 auto" }}
             />
             <div style={{ minWidth: 0 }}>
-              <strong style={{ display: "block", color: "#F8FAFC", fontSize: "1.12rem", letterSpacing: "-.025em", margin: "0.15rem 0 .45rem" }}>CaboVerde Conecta</strong>
+              <strong style={{ display: "block", color: "#F8FAFC", fontSize: "1.12rem", letterSpacing: "-.025em", margin: "0.15rem 0 .45rem" }}><span style={{ color: "#EF4444" }}>Cabo</span><span style={{ color: "#38D6A0" }}>Verde</span> <span style={{ color: "#FFD43B" }}>Conecta</span></strong>
               <p style={{ margin: 0, color: "#AFC0D5", fontSize: ".88rem", lineHeight: 1.65 }}>{t("O ponto de encontro entre quem procura e quem oferece em Cabo Verde.")}</p>
             </div>
           </div>
