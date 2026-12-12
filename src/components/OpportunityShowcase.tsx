@@ -17,7 +17,7 @@ type OpportunityShowcaseProps = {
 };
 
 const opportunityPhoto = (request: ProcurementOpportunity) => {
-  const text = (request.title + " " + (request.description || "")).normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
+  const text = (request.title + " " + (request.description || "")).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   // Unsplash CDN image URLs are stable and avoid third-party hotlink pages.
   if (/limpez|limpar|higien|faxin/.test(text)) return {
     src: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=85",
@@ -95,7 +95,7 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
   }, []);
 
   const normalizeOpportunityText = (value: string) =>
-    value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").trim().toLocaleLowerCase("pt-PT");
+    value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLocaleLowerCase("pt-PT");
 
   const isOpportunityCategory = (value: string) => {
     const normalized = normalizeOpportunityText(value);
@@ -241,9 +241,6 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
             .opportunity-request-photo { display:block; width:100%; height:100%; object-fit:cover; object-position:center 42%; }
             .opportunity-request-photo-wrap:after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(5,14,27,.02) 30%,rgba(11,23,41,.9) 100%); pointer-events:none; }
             .opportunity-request-card-content { display:flex; flex:1; flex-direction:column; justify-content:space-between; gap:.65rem; position:relative; z-index:1; }
-            .opportunity-request-rail::-webkit-scrollbar { height:7px; }
-            .opportunity-request-rail::-webkit-scrollbar-track { background:rgba(255,255,255,.06); border-radius:99px; }
-            .opportunity-request-rail::-webkit-scrollbar-thumb { background:rgba(110,231,183,.45); border-radius:99px; }
             .opportunity-request-card {
               --request-border-a:#27D7C5; --request-border-b:#3B82F6;
               display:flex; flex:0 0 clamp(265px,31vw,340px); flex-direction:column;
@@ -288,8 +285,7 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
               outline-offset: 3px;
             }
             @media (prefers-reduced-motion: reduce) {
-              .opportunity-request-card, .opportunity-request-rail { animation: none; }
-              .opportunity-request-viewport { overflow-x:auto; }
+              .opportunity-request-card { animation: none; }
             }
             @keyframes opportunity-alert-pulse {
               0%, 100% { opacity: 1; box-shadow: 0 0 0 1px rgba(245, 190, 35, .22), 0 0 9px 2px rgba(245, 190, 35, .34); filter: brightness(1.03); }
