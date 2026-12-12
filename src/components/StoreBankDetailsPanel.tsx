@@ -57,16 +57,18 @@ export default function StoreBankDetailsPanel({ storeId, ownerId }: Props) {
       return;
     }
     setSaving(true); setError(""); setNotice("");
-    const { error: saveError } = await supabase.from("conecta_stores").update({
+    const { data: savedStore, error: saveError } = await supabase.from("conecta_stores").update({
       bank_name,
       bank_account_holder: account_holder,
       bank_nib: nib || null,
       bank_iban: iban || null
-    }).eq("id", storeId).eq("owner_id", ownerId);
+    }).eq("id", storeId).eq("owner_id", ownerId).select("status").single();
     if (saveError) setError(saveError.message || "Não foi possível guardar os dados bancários.");
     else {
       setDraft({ bank_name, account_holder, nib, iban });
-      setNotice("Dados bancários guardados. Não aparecem na montra pública; serão apresentados ao comprador no passo de pagamento quando o checkout estiver ativado. A confirmação da transferência continuará a ser manual.");
+      setNotice(savedStore?.status === "pending"
+        ? "Dados guardados. A alteração das instruções bancárias exige nova aprovação da loja antes de voltar a ficar publicada."
+        : "Dados bancários guardados. Não aparecem na montra pública; serão apresentados ao comprador no passo de pagamento quando o checkout estiver ativado. A confirmação da transferência continuará a ser manual.");
     }
     setSaving(false);
   }
