@@ -12,7 +12,7 @@ type ProductRow = {
   price_cve: number; image_path: string | null; status: string; created_at: string;
   store: { store_name: string }[];
 };
-type BankDetailsRow = { store_id: string; bank_name: string; account_holder: string; nib: string | null; iban: string | null };
+type BankDetailsRow = { store_id: string; bank_name: string; account_holder: string; account_number: string | null; nib: string | null; iban: string | null };
 type ModerationLogRow = { id: number; action: string; created_at: string; details: Record<string, unknown> | null; store: { store_name: string }[]; product: { name: string }[] };
 type Props = { canAdmin: boolean; userId: string | null };
 
@@ -39,7 +39,7 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
       supabase.from("conecta_stores").select("id,store_name,slug,category,description,island,municipality,whatsapp,phone,logo_path,status,created_at").eq("status", "active").order("created_at", { ascending: false }),
       supabase.from("conecta_store_products").select("id,store_id,name,description,price_cve,image_path,status,created_at,store:conecta_stores(store_name)").eq("status", "pending").order("created_at", { ascending: true }),
       supabase.from("conecta_store_moderation_log").select("id,action,created_at,details,store:conecta_stores(store_name),product:conecta_store_products(name)").order("created_at", { ascending: false }).limit(20),
-      supabase.from("conecta_store_bank_details").select("store_id,bank_name,account_holder,nib,iban")
+      supabase.from("conecta_store_bank_details").select("store_id,bank_name,account_holder,account_number,nib,iban")
     ]);
     if (storeResult.error || activeStoreResult.error || productResult.error || historyResult.error || bankResult.error) {
       console.error("Falha ao carregar a moderação da Loja Conecta:", storeResult.error || activeStoreResult.error || productResult.error || historyResult.error || bankResult.error);
@@ -147,7 +147,9 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
             {bankByStore.get(store.id) ? <>
               <span>Banco: {bankByStore.get(store.id)?.bank_name}</span>
               <span>Titular: {bankByStore.get(store.id)?.account_holder}</span>
-              {bankByStore.get(store.id)?.nib && <span>NIB: {bankByStore.get(store.id)?.nib}</span>}
+              {bankByStore.get(store.id)?.account_number && <span>Número de conta: {bankByStore.get(store.id)?.account_number}</span>}
+              {bankByStore.get(store.id)?.account_number && <span>Número de conta: {bankByStore.get(store.id)?.account_number}</span>}
+            {bankByStore.get(store.id)?.nib && <span>NIB: {bankByStore.get(store.id)?.nib}</span>}
               {bankByStore.get(store.id)?.iban && <span>IBAN: {bankByStore.get(store.id)?.iban}</span>}
             </> : <span className="is-missing">O proprietário ainda não indicou os dados bancários.</span>}
           </div>
