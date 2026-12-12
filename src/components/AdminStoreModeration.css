@@ -17,3 +17,5 @@
 .admin-store-bank-details span{font-size:.78rem;overflow-wrap:anywhere}
 .admin-store-bank-details .is-missing{color:#92400E}
 @media(max-width:620px){.admin-store-moderation{padding:.8rem;border-radius:14px}.admin-store-moderation article{padding:.9rem!important}.admin-store-moderation button{flex:1 1 auto}}
+
+.admin-bank-heading{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}.admin-bank-heading>strong{margin:0!important}.admin-bank-toggle{min-height:34px!important;padding:.42rem .72rem!important;border:1px solid #93C5FD!important;border-radius:8px!important;background:#EFF6FF!important;color:#1D4ED8!important;font-size:.76rem!important;font-weight:800!important;box-shadow:none!important}.admin-bank-toggle:hover:not(:disabled){background:#DBEAFE!important;box-shadow:0 2px 7px rgba(37,99,235,.12)!important}.admin-bank-hidden{color:#475569;font-size:.78rem}.admin-bank-values{display:grid;gap:.32rem;padding-top:.2rem}.admin-bank-values span{font-size:.8rem;overflow-wrap:anywhere;color:#334155}
