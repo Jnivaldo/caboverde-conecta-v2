@@ -42,10 +42,25 @@ const categoryPhotos: Record<ArtKind, string> = {
   protection: "https://images.unsplash.com/photo-1444653614773-995cb1ef9efa?auto=format&fit=crop&w=1100&q=85",
   daily: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1100&q=85"
 };
+const servicePhotos: Record<string, string> = {
+  water: "https://images.unsplash.com/photo-1530053969600-caed2596d242?auto=format&fit=crop&w=1100&q=85",
+  electricity: "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=1100&q=85",
+  mobile: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1100&q=85",
+  internet: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1100&q=85",
+  air: "https://images.unsplash.com/photo-1504198322253-cfa87a0ff25f?auto=format&fit=crop&w=1100&q=85",
+  bus: "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1100&q=85",
+  events: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1100&q=85",
+  taxes: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1100&q=85",
+  documents: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1100&q=85",
+  insurance: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1100&q=85",
+  banking: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1100&q=85",
+  shopping: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1100&q=85",
+  health: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1100&q=85",
+  education: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1100&q=85"
+};
 function serviceArt(service: Service) {
   if (service.image) return service.image;
-  const kind = categories.find((item) => item.name === service.category)?.kind || "daily";
-  return categoryPhotos[kind];
+  return servicePhotos[service.id] || categoryPhotos.daily;
 }
 function CategoryArt({ kind }: { kind: ArtKind }) {
   return <div role="img" aria-label="Fotografia representativa da categoria" style={{ width: "100%", height: "100%", backgroundImage: `linear-gradient(90deg,rgba(7,18,34,.12),rgba(7,18,34,.02)),url(${categoryPhotos[kind]})`, backgroundSize: "cover", backgroundPosition: "center", transition: "transform .35s ease" }} />;
@@ -82,7 +97,7 @@ export default function ServicesHub({ language = "pt" }: { language?: Lang }) {
     <section style={{ marginBottom: "1.5rem" }}>
       <div style={{ color: "#FFD43B", fontSize: ".7rem", letterSpacing: ".15em", fontWeight: 900, marginBottom: ".8rem" }}>{t.priority}</div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,220px),1fr))", gap: ".8rem" }}>
-        {(category === "Todos" ? services.filter((service) => service.priority) : services.filter((service) => service.priority && service.category === category)).map((service) => <button key={service.id} type="button" onClick={() => setSelected(service.id)} style={{ ...cardStyle, minHeight: 116, borderColor: "rgba(255,212,59,.32)" }}><div style={{ height: 76, margin: "-1rem -1rem .15rem", borderRadius: "16px 16px 0 0", overflow: "hidden", background: "#fff" }}><img src={serviceArt(service)} alt={service.provider || service.title} loading="lazy" style={{ width: "100%", height: "100%", objectFit: service.image && service.id === "government" ? "contain" : "cover", padding: service.image && service.id === "government" ? 10 : 0 }} /></div><strong>{service.title}</strong><span style={{ color: "#AFC0D6", fontSize: ".8rem" }}>{service.url ? t.verified : service.category}</span></button>)}
+        {(category === "Todos" ? services.filter((service) => service.priority) : services.filter((service) => service.priority && service.category === category)).map((service) => <button key={service.id} type="button" onClick={() => setSelected(service.id)} style={{ ...cardStyle, minHeight: 116, borderColor: "rgba(255,212,59,.32)" }}><span style={{ width: 42, height: 42, display: "grid", placeItems: "center", borderRadius: 12, background: "rgba(255,212,59,.12)", fontSize: "1.5rem" }}>{service.icon}</span><strong>{service.title}</strong><span style={{ color: "#AFC0D6", fontSize: ".8rem" }}>{service.url ? t.verified : service.category}</span></button>)}
       </div>
     </section>
     <section ref={resultsRef} aria-live="polite" style={{ marginBottom: "1.5rem", padding: category === "Todos" ? 0 : "1.15rem", borderRadius: 20, border: category === "Todos" ? "0" : "1px solid rgba(56,214,160,.38)", background: category === "Todos" ? "transparent" : "linear-gradient(145deg,rgba(23,43,67,.98),rgba(17,30,48,.98))", boxShadow: category === "Todos" ? "none" : "0 18px 40px rgba(0,0,0,.18)", scrollMarginTop: "24px" }}>
