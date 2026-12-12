@@ -9,7 +9,7 @@ import StoreBankDetailsPanel from "./StoreBankDetailsPanel";
 type Lang = "pt" | "en" | "fr" | "es";
 type Store = { id:string; owner_id?:string; store_name:string; slug:string; category:string; description:string; island:string; municipality:string; whatsapp:string; phone:string; logo_path:string|null; cover_path:string|null; has_transport:boolean; status:"pending"|"active"|"rejected"|"suspended"; created_at:string; updated_at:string };
 type Product = { id:string; store_id:string; owner_id?:string; name:string; description:string; catalog_group?:string; addons?:{name:string;price_cve:number}[]; price_cve:number; image_path:string|null; is_available:boolean; status:"pending"|"active"|"rejected"|"suspended"; created_at:string };
-type Props = { language?:Lang; user?:User|null; canAdmin?:boolean; onAuthClick?:()=>void };
+type Props = { language?:Lang; user?:User|null; onAuthClick?:()=>void };
 
 const images = [
  // 1. Restaurantes — sala de restaurante
@@ -85,7 +85,7 @@ function catalogGroupsFor(category:string){
 }
 
 
-export default function StoreDirectory({language="pt",user=null,canAdmin=false,onAuthClick}:Props){
+export default function StoreDirectory({language="pt",user=null,onAuthClick}:Props){
  const t=labels[language];
  const buyerCopy = {
   pt:{note:"Só quer comprar? Está no sítio certo. Explore as lojas e contacte diretamente os vendedores — não precisa de criar uma loja nem uma conta de vendedor.",recent:"Novas lojas no Loja Conecta",recentHint:"Conheça as lojas que aderiram mais recentemente.",seller:"Tem uma loja ou negócio?",sellerHint:"Apresente os seus produtos a clientes de todo Cabo Verde.",register:"Registar a minha loja"},
@@ -94,7 +94,6 @@ export default function StoreDirectory({language="pt",user=null,canAdmin=false,o
   es:{note:"¿Solo quieres comprar? Estás en el lugar adecuado. Explora las tiendas y contacta directamente con los vendedores; no necesitas una tienda ni una cuenta de vendedor.",recent:"Nuevas tiendas en Loja Conecta",recentHint:"Conoce las tiendas que se han unido recientemente.",seller:"¿Tienes una tienda o negocio?",sellerHint:"Muestra tus productos a clientes de todo Cabo Verde.",register:"Registrar mi tienda"}
  }[language];
  const [stores,setStores]=useState<Store[]>([]),[ownStore,setOwnStore]=useState<Store|null>(null),[ownProducts,setOwnProducts]=useState<Product[]>([]);
- const [pendingStores,setPendingStores]=useState<Store[]>([]),[pendingProducts,setPendingProducts]=useState<Product[]>([]);
  const [publicProducts,setPublicProducts]=useState<Product[]>([]);
  const [selectedSlug,setSelectedSlug]=useState(()=>new URLSearchParams(window.location.search).get("loja")||"");
  const [query,setQuery]=useState(""),[category,setCategory]=useState(""),[islandFilter,setIslandFilter]=useState(""),[municipalityFilter,setMunicipalityFilter]=useState(""),[manager,setManager]=useState(false),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[feedback,setFeedback]=useState(""),[loadError,setLoadError]=useState("");
@@ -111,12 +110,8 @@ export default function StoreDirectory({language="pt",user=null,canAdmin=false,o
   const own=(mine.data||null) as Store|null;setOwnStore(own);
   if(own){const p=await supabase.from("conecta_store_products").select("*").eq("store_id",own.id).order("created_at",{ascending:false});setOwnProducts((p.data||[]) as Product[]);}
   else setOwnProducts([]);
-  if(canAdmin){
-   const [s,p]=await Promise.all([supabase.from("conecta_stores").select("*").neq("status","active").order("created_at"),supabase.from("conecta_store_products").select("*").eq("status","pending").order("created_at")]);
-   setPendingStores((s.data||[]) as Store[]);setPendingProducts((p.data||[]) as Product[]);
-  }
   setLoading(false);
- },[user?.id,canAdmin]);
+ },[user?.id]);
  useEffect(()=>{void refresh();},[refresh]);
  useEffect(()=>{const pop=()=>setSelectedSlug(new URLSearchParams(window.location.search).get("loja")||"");window.addEventListener("popstate",pop);return()=>window.removeEventListener("popstate",pop);},[]);
  useEffect(()=>{setPublicGroup("");},[selectedSlug]);
@@ -158,12 +153,6 @@ export default function StoreDirectory({language="pt",user=null,canAdmin=false,o
  function cancelProductEdit(){setEditingProductId(null);setProductDraft({name:"",description:"",catalog_group:ownStore?catalogGroupsFor(ownStore.category)[0]:"Geral",price_cve:""});setAddonDraft("");setProductPhoto(null);setFeedback("");}
  async function toggleProductAvailability(p:Product){if(!ownStore)return;const result=await supabase.from("conecta_store_products").update({is_available:!p.is_available}).eq("id",p.id).eq("store_id",ownStore.id).select("id").maybeSingle();if(result.error||!result.data){setFeedback(result.error?.message||t.error);return;}setFeedback(p.is_available?t.productPaused:t.productAvailable);await refresh();}
  async function removeProduct(p:Product){if(!window.confirm("Eliminar este produto?"))return;const r=await supabase.from("conecta_store_products").delete().eq("id",p.id);if(r.error){setFeedback(r.error.message);return;}if(p.image_path)await supabase.storage.from("store-media").remove([p.image_path]);await refresh();}
- async function moderate(table:"conecta_stores"|"conecta_store_products",id:string,status:"active"|"rejected"){
-  const r=await supabase.from(table).update({status}).eq("id",id);if(r.error){setFeedback(r.error.message);return;}
-  const storeId=table==="conecta_stores"?id:pendingProducts.find(p=>p.id===id)?.store_id;
-  await supabase.from("conecta_store_moderation_log").insert({actor_id:user?.id,store_id:storeId||null,product_id:table==="conecta_store_products"?id:null,action:status==="active"?"approved":"rejected",details:{entity:table}});
-  setFeedback("Estado de moderação atualizado.");await refresh();
- }
  const statusText=ownStore?(ownStore.status==="active"?t.active:ownStore.status==="rejected"?t.rejected:ownStore.status==="suspended"?t.suspended:t.pending):"";
  const field="store-form-input";
  return <section className="store-directory" aria-labelledby="store-directory-title">
@@ -195,12 +184,11 @@ export default function StoreDirectory({language="pt",user=null,canAdmin=false,o
      <label>{t.photo}<input className="store-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/avif" onChange={e=>setLogoFile(e.target.files?.[0]||null)}/><small>PNG, JPG, WEBP ou AVIF · máximo 5 MB. Se não tiver logótipo, mostramos as iniciais da loja.</small></label><label>Fotografia de capa da loja (opcional)<input className="store-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={e=>setCoverFile(e.target.files?.[0]||null)}/><small>Imagem horizontal para destacar a sua loja · máximo 5 MB.</small></label><div className="store-transport-toggle"><strong>{t.transportQuestion}</strong><div className="store-transport-options" role="group" aria-label={t.transportQuestion}><button type="button" className={draft.has_transport?"selected":""} aria-pressed={draft.has_transport} onClick={()=>setDraft(d=>({...d,has_transport:true}))}>{t.transportYes}</button><button type="button" className={!draft.has_transport?"selected":""} aria-pressed={!draft.has_transport} onClick={()=>setDraft(d=>({...d,has_transport:false}))}>{t.transportNo}</button></div><small>A indicação não confirma disponibilidade imediata nem uma entrega já combinada.</small></div>
      {feedback&&<div className="store-feedback" role="status">{feedback}</div>}<button className="store-primary-link" disabled={saving}>{saving?t.saving:t.save}</button>
     </form>
-    {ownStore&&<><StoreBankDetailsPanel storeId={ownStore.id} ownerId={user.id}/><StoreOrdersPanel storeId={ownStore.id} language={language}/><div className="store-products-heading"><span className="store-directory-overline">{t.catalogue}</span><h2>{ownProducts.length} {t.count}</h2></div>
+    {ownStore&&<><StoreBankDetailsPanel storeId={ownStore.id} ownerId={user.id} onSaved={refresh}/><StoreOrdersPanel storeId={ownStore.id} language={language}/><div className="store-products-heading"><span className="store-directory-overline">{t.catalogue}</span><h2>{ownProducts.length} {t.count}</h2></div>
      <form className="store-manager-form" onSubmit={addProduct}><h3>{editingProductId?t.editProduct:t.add}</h3><label>{t.product}<input className={field} required minLength={2} maxLength={120} value={productDraft.name} onChange={e=>setProductDraft(d=>({...d,name:e.target.value}))}/></label><label>{t.productDescription}<textarea className={field} rows={3} maxLength={1200} value={productDraft.description} onChange={e=>setProductDraft(d=>({...d,description:e.target.value}))}/></label><label>{t.catalogGroup}<select className={field} value={productDraft.catalog_group} onChange={e=>setProductDraft(d=>({...d,catalog_group:e.target.value}))}>{catalogGroupsFor(ownStore.category).map(group=><option key={group} value={group}>{group}</option>)}</select></label><label>{t.addons}<textarea className={field} rows={3} maxLength={900} value={addonDraft} onChange={e=>setAddonDraft(e.target.value)} placeholder={"Queijo extra | 100\nMolho especial | 50"}/><small className="store-addon-hint">{t.addonsHint}</small></label><label>{t.price}<input className={field} type="text" inputMode="numeric" pattern="[0-9.\\s]+" placeholder="Ex.: 4.000" required value={productDraft.price_cve} onChange={e=>setProductDraft(d=>({...d,price_cve:e.target.value}))}/><small>Introduza o preço em CVE. Pode usar ponto como separador de milhares: 4.000.</small></label><label>{t.productPhoto}<input className="store-file-input" type="file" accept="image/jpeg,image/png,image/webp,image/avif" onChange={e=>setProductPhoto(e.target.files?.[0]||null)}/><small>{editingProductId?"Opcional: selecione uma nova fotografia para substituir a atual.":"PNG, JPG, WEBP ou AVIF · máximo 5 MB."}</small></label><button className="store-primary-link" disabled={saving}>{saving?t.saving:editingProductId?t.updateProduct:t.saveProduct}</button>{editingProductId&&<button type="button" className="store-directory-clear" onClick={cancelProductEdit}>{t.cancelEdit}</button>}</form>
      {ownProducts.length===0?<p className="store-loading">{t.noProducts}</p>:<div className="store-own-products">{ownProducts.map(p=><article key={p.id}>{p.image_path&&<img src={publicImage(p.image_path)} alt={p.name}/>}<div><strong>{p.name}</strong><small>{p.catalog_group||"Geral"} · {priceText(Number(p.price_cve))} · {p.status==="active"?t.published:t.awaiting} · {p.is_available?t.available:t.paused}</small></div><div className="store-product-actions"><button type="button" onClick={()=>editProduct(p)}>{t.editProduct}</button><button type="button" onClick={()=>void toggleProductAvailability(p)}>{p.is_available?t.pauseProduct:t.resumeProduct}</button><button type="button" onClick={()=>void removeProduct(p)}>{t.delete}</button></div></article>)}</div>}
     </>}
    </>)}
   </section>
-  {canAdmin&&!manager&&<section className="store-manager store-admin"><StoreOrdersPanel isAdmin language={language}/><span className="store-directory-overline">{t.admin}</span><h2>{t.pendingStores}</h2>{pendingStores.length===0?<p>{t.none}</p>:pendingStores.map(s=><article className="store-moderation-row" key={s.id}><div><strong>{s.store_name}</strong><small>{s.category} · {s.slug} · {s.status}</small></div><div><button onClick={()=>void moderate("conecta_stores",s.id,"active")}>{t.approve}</button><button onClick={()=>void moderate("conecta_stores",s.id,"rejected")}>{t.reject}</button></div></article>)}<h2>{t.pendingProducts}</h2>{pendingProducts.length===0?<p>{t.none}</p>:pendingProducts.map(p=><article className="store-moderation-row" key={p.id}><div><strong>{p.name}</strong><small>{priceText(Number(p.price_cve))}</small></div><div><button onClick={()=>void moderate("conecta_store_products",p.id,"active")}>{t.approve}</button><button onClick={()=>void moderate("conecta_store_products",p.id,"rejected")}>{t.reject}</button></div></article>)}</section>}
  </section>;
 }
