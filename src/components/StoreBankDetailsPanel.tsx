@@ -7,6 +7,18 @@ type BankDetails = { bank_name: string; account_holder: string; nib: string; iba
 
 const empty: BankDetails = { bank_name: "", account_holder: "", nib: "", iban: "" };
 
+// Instituições bancárias em atividade em Cabo Verde, conforme a informação pública do BCV.
+const BANK_OPTIONS = [
+  "BCA — Banco Comercial do Atlântico",
+  "CECV — Caixa Económica de Cabo Verde",
+  "BCN — Banco Caboverdiano de Negócios",
+  "BAI — Banco BAI Cabo Verde",
+  "CGD Cabo Verde — antigo Banco Interatlântico",
+  "Ecobank Cabo Verde",
+  "BFI Bank",
+  "IIB — Intercontinental Investment Bank"
+];
+
 export default function StoreBankDetailsPanel({ storeId, ownerId, onSaved }: Props) {
   const [draft, setDraft] = useState<BankDetails>(empty);
   const [loading, setLoading] = useState(true);
@@ -74,6 +86,8 @@ export default function StoreBankDetailsPanel({ storeId, ownerId, onSaved }: Pro
     setSaving(false);
   }
 
+  const selectedBank = BANK_OPTIONS.includes(draft.bank_name) ? draft.bank_name : draft.bank_name ? "Outro" : "";
+
   return <section className="store-bank-panel" aria-labelledby="store-bank-title">
     <div className="store-bank-heading">
       <span className="store-bank-icon" aria-hidden="true">⌂</span>
@@ -85,8 +99,16 @@ export default function StoreBankDetailsPanel({ storeId, ownerId, onSaved }: Pro
     </div>
     {loading ? <p className="store-bank-muted">A carregar dados bancários…</p> : <form onSubmit={save} className="store-bank-form">
       <label>Banco
-        <input value={draft.bank_name} maxLength={100} autoComplete="organization" onChange={e => setDraft(v => ({ ...v, bank_name: e.target.value }))} placeholder="Ex.: Banco Comercial do Atlântico" required />
+        <select value={selectedBank} onChange={e => setDraft(v => ({ ...v, bank_name: e.target.value === "Outro" ? "" : e.target.value }))} required>
+          <option value="" disabled>Selecione o banco</option>
+          {BANK_OPTIONS.map(bank => <option key={bank} value={bank}>{bank}</option>)}
+          <option value="Outro">Outro banco — indicar manualmente</option>
+          <option value="Banco BIC Cabo Verde (em liquidação)" disabled>Banco BIC Cabo Verde — em liquidação</option>
+        </select>
       </label>
+      {selectedBank === "Outro" && <label>Nome do banco
+        <input value={draft.bank_name} maxLength={100} autoComplete="organization" onChange={e => setDraft(v => ({ ...v, bank_name: e.target.value }))} placeholder="Escreva o nome do banco" required />
+      </label>}
       <label>Titular da conta
         <input value={draft.account_holder} maxLength={120} autoComplete="name" onChange={e => setDraft(v => ({ ...v, account_holder: e.target.value }))} placeholder="Nome conforme consta no banco" required />
       </label>
