@@ -1,10 +1,11 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { supabase } from "../lib/supabase";
 import "./StoreCheckout.css";
 
 type Store = { id: string; store_name: string; category: string; whatsapp: string; island: string; municipality: string; has_transport: boolean };
 type Product = { id: string; store_id: string; name: string; description: string; catalog_group?: string; addons?: {name:string;price_cve:number}[]; price_cve: number; image_path: string | null; is_available: boolean; status: "pending" | "active" | "rejected" | "suspended" };
 type Props = { store: Store; products: Product[] };
+type Transporter = { id:string; title:string; subcategory:string|null; island:string; municipality:string; price:string|null; description:string|null; whatsapp:string|null; phone:string|null };
 type CompletedOrder = { code: string; total: number; whatsappUrl: string };
 
 const CHECKOUT_ENABLED = import.meta.env.VITE_LOJA_CHECKOUT_ENABLED === "true";
@@ -32,8 +33,11 @@ export default function StoreCheckout({ store, products }: Props) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [completed, setCompleted] = useState<CompletedOrder | null>(null);
+  const [transporters, setTransporters] = useState<Transporter[]>([]);
+  const [transportLoading, setTransportLoading] = useState(false);
+  const [transportError, setTransportError] = useState(false);
   const items = useMemo(() => products.filter(p => (quantities[p.id] || 0) > 0).map(p => ({ ...p, quantity: quantities[p.id] || 0 })), [products, quantities]);
-  const estimatedTotal = items.reduce((sum, item) => sum + (Number(item.price_cve) + (item.addons||[]).filter(a=>(selectedAddons[item.id]||[]).includes(a.name)).reduce((n,a)=>n+Number(a.price_cve),0)) * item.quantity, 0);
+  const estimatedTotal = items.reduce((sum, item) => sum + (Number(item.price_cve) + (item.addons||[]).filter(a=>(selectedAddons[item.id]||[]).includes(a.name)).reduce((n,a)=>n+Number(a.price_cve),0)) * item.quantity, 0);\n\n  useEffect(() => {\n    if (fulfillment !== "delivery" || delivery !== "external_transport") { setTransporters([]); setTransportError(false); return; }\n    let cancelled = false;\n    async function loadTransporters() {\n      setTransportLoading(true); setTransportError(false);\n      const { data, error } = await supabase.from("public_listings")\n        .select("id,title,subcategory,island,municipality,price,description,whatsapp,phone")\n        .eq("listing_status", "published").eq("category", "Serviços")\n        .eq("island", customer.island).eq("municipality", customer.municipality)\n        .or("subcategory.ilike.%táxi%,subcategory.ilike.%taxi%,subcategory.ilike.%transfer%")\n        .order("title", { ascending: true });\n      if (cancelled) return;\n      setTransporters((data || []) as Transporter[]); setTransportError(Boolean(error)); setTransportLoading(false);\n    }\n    void loadTransporters();\n    return () => { cancelled = true; };\n  }, [fulfillment, delivery, customer.island, customer.municipality]);
 
   function changeQuantity(id: string, value: number) {
     setQuantities(current => ({ ...current, [id]: Math.max(0, Math.min(20, Math.floor(value) || 0)) }));
@@ -119,7 +123,7 @@ export default function StoreCheckout({ store, products }: Props) {
         <label className="store-checkout-radio"><input type="radio" checked={delivery === "contact_store"} onChange={() => setDelivery("contact_store")} /> Quero combinar diretamente com a loja</label>
         <small>Escolher uma opção não reserva um táxi nem confirma disponibilidade. A entrega será combinada diretamente com a loja ou transportador.</small>
       </fieldset>}
-      {error && <p className="store-checkout-error" role="alert">{error}</p>}
+      {fulfillment === "delivery" && delivery === "external_transport" && <div className="store-checkout-transporters" aria-live="polite">\n        <strong>Transportadores anunciados nesta localidade</strong>\n        {transportLoading ? <p>A procurar anúncios de táxi e transfer…</p> : transportError ? <p>Não foi possível consultar os anúncios neste momento. Pode combinar diretamente com a loja.</p> : transporters.length ? transporters.map(provider => {\n          const digits = (provider.whatsapp || provider.phone || "").replace(/\\D/g, "");\n          const phone = digits.startsWith("238") ? digits : digits.length >= 7 && digits.length <= 9 ? "238" + digits : digits;\n          const message = "Olá! Encontrei o seu anúncio no CaboVerde Conecta e gostaria de combinar um transporte em " + customer.municipality + ", " + customer.island + ". Pode informar-me sobre disponibilidade e preço?";\n          return <article className="store-checkout-transporter" key={provider.id}>\n            <div><strong>{provider.title}</strong><small>{provider.subcategory || "Táxi e transfer"} · {provider.municipality}, {provider.island}</small></div>\n            {phone ? <a href={"https://wa.me/" + phone + "?text=" + encodeURIComponent(message)} target="_blank" rel="noopener noreferrer">Contactar transportador ↗</a> : <span>Contacto não disponível</span>}\n          </article>;\n        }) : <p>Ainda não há anúncios de táxi ou transfer publicados em {customer.municipality}, {customer.island}. Pode combinar diretamente com a loja.</p>}\n        <small>Os contactos são feitos diretamente. A plataforma não reserva transporte nem confirma disponibilidade ou preço.</small>\n      </div>}\n      {error && <p className="store-checkout-error" role="alert">{error}</p>}
       <button className="store-checkout-submit" type="submit" disabled={busy || !CHECKOUT_ENABLED}>{busy ? "A criar encomenda…" : CHECKOUT_ENABLED ? "Criar encomenda" : "Checkout em validação"}</button>
     </form>}
     {completed && <div className="store-checkout-success" role="status"><strong>Encomenda criada: {completed.code}</strong><span>Total confirmado pela plataforma: {money(completed.total)}</span><p>Com um clique, abre-se o WhatsApp oficial da loja com a mensagem já preenchida. Confirme o envio no WhatsApp e anexe o comprovativo, se aplicável. A encomenda continua pendente até a loja confirmar o pagamento.</p><a href={completed.whatsappUrl} target="_blank" rel="noopener noreferrer">Abrir WhatsApp e enviar encomenda ↗</a></div>}
