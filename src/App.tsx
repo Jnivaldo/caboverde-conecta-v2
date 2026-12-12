@@ -4,6 +4,7 @@ import { supabase } from "./lib/supabase";
 import TranslatedListingContent from "./components/TranslatedListingContent";
 import TourismGuide from "./components/TourismGuide";
 import StoreDirectory from "./components/StoreDirectory";
+import AdminStoreModeration from "./components/AdminStoreModeration";
 type SiteLanguage = "pt" | "en" | "fr" | "es";
 const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   pt: {},
@@ -3702,6 +3703,7 @@ export default function App() {
             <AdminErrorBoundary title="O painel administrativo encontrou um erro ao carregar.">
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><FinancePanel canAdmin={canAdmin} /></React.Suspense>
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><MonetizationPanel canAdmin={canAdmin} /></React.Suspense>
+            {canAdmin && <AdminStoreModeration canAdmin={canAdmin} userId={authUser?.id ?? null} />}
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><ListingPaymentsPanel userId={authUser?.id ?? null} listings={accountListings} canAdmin={canAdmin} onPaymentReviewed={(listingId) => {
               void supabase.from("listings").select("*").eq("id", listingId).maybeSingle().then(({ data, error }) => {
                 if (error) { console.error("Falha ao atualizar o anúncio após rever pagamento:", error.message); return; }
