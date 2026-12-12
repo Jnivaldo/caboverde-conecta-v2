@@ -2,12 +2,12 @@ import React, { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 import "./StoreBankDetailsPanel.css";
 
-type Props = { storeId: string; ownerId: string };
+type Props = { storeId: string; ownerId: string; onSaved?: () => void };
 type BankDetails = { bank_name: string; account_holder: string; nib: string; iban: string };
 
 const empty: BankDetails = { bank_name: "", account_holder: "", nib: "", iban: "" };
 
-export default function StoreBankDetailsPanel({ storeId, ownerId }: Props) {
+export default function StoreBankDetailsPanel({ storeId, ownerId, onSaved }: Props) {
   const [draft, setDraft] = useState<BankDetails>(empty);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -66,6 +66,7 @@ export default function StoreBankDetailsPanel({ storeId, ownerId }: Props) {
     if (saveError) setError(saveError.message || "Não foi possível guardar os dados bancários.");
     else {
       setDraft({ bank_name, account_holder, nib, iban });
+      onSaved?.();
       setNotice(savedStore?.status === "pending"
         ? "Dados guardados. A alteração das instruções bancárias exige nova aprovação da loja antes de voltar a ficar publicada."
         : "Dados bancários guardados. Não aparecem na montra pública; serão apresentados ao comprador no passo de pagamento quando o checkout estiver ativado. A confirmação da transferência continuará a ser manual.");
