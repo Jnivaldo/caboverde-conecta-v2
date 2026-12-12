@@ -144,12 +144,12 @@ export default function StoreCheckout({ store, products }: Props) {
       {fulfillment === "delivery" && delivery === "external_transport" && <div className="store-checkout-transporters" aria-live="polite">
         <strong>Transportadores anunciados nesta localidade</strong>
         {transportLoading ? <p>A procurar anúncios de táxi e transfer…</p> : transportError ? <p>Não foi possível consultar os anúncios neste momento. Pode combinar diretamente com a loja.</p> : transporters.length ? transporters.map(provider => {
-          const digits = (provider.whatsapp || provider.phone || "").replace(/\D/g, "");
-          const phone = digits.startsWith("238") ? digits : digits.length >= 7 && digits.length <= 9 ? "238" + digits : digits;
+          const whatsapp = whatsappDigits(provider.whatsapp || "");
+          const phone = whatsappDigits(provider.phone || "");
           const message = "Olá! Encontrei o seu anúncio no CaboVerde Conecta e gostaria de combinar um transporte em " + customer.municipality + ", " + customer.island + ". Pode informar-me sobre disponibilidade e preço?";
           return <article className="store-checkout-transporter" key={provider.id}>
             <div><strong>{provider.title}</strong><small>{provider.subcategory || "Táxi e transfer"} · {provider.municipality}, {provider.island}</small></div>
-            {phone ? <a href={"https://wa.me/" + phone + "?text=" + encodeURIComponent(message)} target="_blank" rel="noopener noreferrer">Contactar transportador ↗</a> : <span>Contacto não disponível</span>}
+            {whatsapp ? <a href={"https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(message)} target="_blank" rel="noopener noreferrer">Contactar por WhatsApp ↗</a> : phone ? <a href={"tel:+" + phone}>Ligar para o transportador ↗</a> : <span>Contacto não disponível</span>}
           </article>;
         }) : <p>Ainda não há anúncios de táxi ou transfer publicados em {customer.municipality}, {customer.island}. Pode combinar diretamente com a loja.</p>}
         <small>Os contactos são feitos diretamente. A plataforma não reserva transporte nem confirma disponibilidade ou preço.</small>
