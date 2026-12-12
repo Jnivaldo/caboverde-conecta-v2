@@ -42,7 +42,12 @@ const categoryPhotos: Record<ArtKind, string> = {
   protection: "https://images.unsplash.com/photo-1444653614773-995cb1ef9efa?auto=format&fit=crop&w=1100&q=85",
   daily: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1100&q=85"
 };
-function serviceArt(service: Service) {\n  if (service.image) return service.image;\n  const kind = categories.find((item) => item.name === service.category)?.kind || "daily";\n  return categoryPhotos[kind];\n}\nfunction CategoryArt({ kind }: { kind: ArtKind }) {
+function serviceArt(service: Service) {
+  if (service.image) return service.image;
+  const kind = categories.find((item) => item.name === service.category)?.kind || "daily";
+  return categoryPhotos[kind];
+}
+function CategoryArt({ kind }: { kind: ArtKind }) {
   return <div role="img" aria-label="Fotografia representativa da categoria" style={{ width: "100%", height: "100%", backgroundImage: `linear-gradient(90deg,rgba(7,18,34,.12),rgba(7,18,34,.02)),url(${categoryPhotos[kind]})`, backgroundSize: "cover", backgroundPosition: "center", transition: "transform .35s ease" }} />;
 }
 export default function ServicesHub({ language = "pt" }: { language?: Lang }) {
