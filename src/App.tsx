@@ -2,9 +2,9 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./responsive.css";import type { User } from "@supabase/supabase-js";
 import { supabase } from "./lib/supabase";
 import TranslatedListingContent from "./components/TranslatedListingContent";
-import TourismGuide from "./components/TourismGuide";
-import StoreDirectory from "./components/StoreDirectory";
-import AdminStoreModeration from "./components/AdminStoreModeration";
+const TourismGuide = React.lazy(() => import("./components/TourismGuide"));
+const StoreDirectory = React.lazy(() => import("./components/StoreDirectory"));
+const AdminStoreModeration = React.lazy(() => import("./components/AdminStoreModeration"));
 type SiteLanguage = "pt" | "en" | "fr" | "es";
 const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   pt: {},
@@ -2582,7 +2582,7 @@ export default function App() {
             />
             <div style={{ display: "grid", gap: ".28rem", minWidth: 0 }}>
               <strong className="site-brand-title">
-                <span>CABO</span><span style={{ color: "#38D6A0" }}>VERDE</span> <span style={{ color: "#FFD43B" }}>CONECTA</span>
+                <span>CABO</span><span style={{ color: "#38D6A0" }}>VERDE</span><span style={{ color: "#FFD43B" }}>CONECTA</span>
               </strong>
               <div className="site-brand-campaign" style={{ fontSize: "0.82rem", color: "#38D6A0", fontWeight: 600 }}>
                 {t("Campanha de lançamento: até 50 anúncios gratuitos · 3 meses · Após campanha: 1.500 CVE")}
@@ -2754,8 +2754,7 @@ export default function App() {
                 <span style={{ width: 28, height: 2, background: "#38D6A0", borderRadius: 99 }} />
               </div>
               <h1 className="site-brand-title" style={{ margin: "0", color: "#F8FAFC", fontSize: "clamp(2.7rem, 8vw, 5.65rem)", lineHeight: 0.98, letterSpacing: "-0.065em", fontWeight: 900, textTransform: "uppercase" }}>
-                <span style={{ display: "inline-block" }}>CABO</span><span style={{ display: "inline-block", color: "#38D6A0" }}>VERDE</span>{" "}
-                <span style={{ display: "inline-block", color: "#FFD43B" }}>CONECTA</span>
+                <span style={{ display: "inline-block" }}>CABO</span><span style={{ display: "inline-block", color: "#38D6A0" }}>VERDE</span><span style={{ display: "inline-block", color: "#FFD43B" }}>CONECTA</span>
               </h1>
               <div style={{ width: 76, height: 4, margin: "1.05rem auto 0.95rem", borderRadius: 99, background: "#38D6A0" }} />
               <h2 style={{ margin: "0 auto 0.65rem", maxWidth: 850, color: "#F8FAFC", fontSize: "clamp(1.05rem, 2.5vw, 1.65rem)", lineHeight: 1.25, letterSpacing: "0.035em", fontWeight: 800, textTransform: "uppercase" }}>
@@ -3231,7 +3230,7 @@ export default function App() {
           </>
         )}
 
-        {tab === "stores" && <StoreDirectory language={language} user={authUser} canAdmin={canAdmin} onAuthClick={() => setTab("account")} />}
+        {tab === "stores" && <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>A carregar lojas…</div>}><StoreDirectory language={language} user={authUser} onAuthClick={() => setTab("account")} /></React.Suspense>}
 
         {tab === "requests" && (
           <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>{t("A carregar Procuro & Ofereço…")}</div>}><ProcuroOfereco language={language} user={authUser} canAdmin={canAdmin} onAuthClick={() => setTab("account")} focusTarget={procurementFocus} /></React.Suspense>
@@ -3251,6 +3250,7 @@ export default function App() {
         )}
 
         {tab === "guide" && (
+          <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>A carregar guia turístico…</div>}>
           <TourismGuide
             listings={listings}
             onOpenListing={openListingDetails}
@@ -3270,6 +3270,7 @@ export default function App() {
             }}
             onPublish={() => setTab("publish")}
           />
+          </React.Suspense>
         )}
 
         {tab === "publish" && (
@@ -3700,10 +3701,10 @@ export default function App() {
 
         {tab === "admin" && (
           <section style={panelStyle}>
-            <AdminErrorBoundary title="O painel administrativo encontrou um erro ao carregar.">
+            <AdminErrorBoundary title="A moderação da Loja Conecta encontrou um erro ao carregar."><React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>A carregar moderação…</div>}><AdminStoreModeration canAdmin={canAdmin} userId={authUser?.id ?? null} /></React.Suspense></AdminErrorBoundary>
+            <AdminErrorBoundary title="Os restantes módulos administrativos encontraram um erro ao carregar.">
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><FinancePanel canAdmin={canAdmin} /></React.Suspense>
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><MonetizationPanel canAdmin={canAdmin} /></React.Suspense>
-            {canAdmin && <AdminStoreModeration canAdmin={canAdmin} userId={authUser?.id ?? null} />}
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><ListingPaymentsPanel userId={authUser?.id ?? null} listings={accountListings} canAdmin={canAdmin} onPaymentReviewed={(listingId) => {
               void supabase.from("listings").select("*").eq("id", listingId).maybeSingle().then(({ data, error }) => {
                 if (error) { console.error("Falha ao atualizar o anúncio após rever pagamento:", error.message); return; }

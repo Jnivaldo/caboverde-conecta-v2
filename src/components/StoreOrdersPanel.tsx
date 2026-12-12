@@ -4,8 +4,8 @@ import "./StoreOrdersPanel.css";
 
 type Lang = "pt"|"en"|"fr"|"es";
 type Props = { storeId?: string; isAdmin?: boolean; language?:Lang };
-type OrderItem = { id:string; order_id:string; product_name_snapshot:string; catalog_group_snapshot:string; selected_addons_snapshot:{name:string;price_cve:number}[]; unit_price_snapshot:number; quantity:number; line_total:number };
-type Order = { id:string; store_id:string; order_code:string; customer_name:string; customer_phone:string; island:string; municipality:string; locality:string; fulfillment_method:"dine_in"|"pickup"|"delivery"; delivery_method:"store_delivery"|"external_transport"|"contact_store"; total_cve:number; payment_status:"awaiting_payment"|"confirmed"|"rejected"; order_status:"awaiting_store_review"|"accepted"|"preparing"|"ready"|"completed"|"cancelled"; created_at:string; items?:OrderItem[] };
+type OrderItem = { id:string; order_id:string; product_name_snapshot:string; catalog_group_snapshot:string; addons_snapshot:{name:string;price_cve:number}[]; unit_price_snapshot:number; quantity:number; line_total:number };
+type Order = { id:string; store_id:string; order_code:string; customer_name:string; customer_phone:string; island:string; municipality:string; locality:string; fulfillment_method:"dine_in"|"pickup"|"delivery"; delivery_method:"store_delivery"|"external_transport"|"contact_store"; total_cve:number; payment_status:"awaiting_payment"|"confirmed"|"rejected"; order_status:"awaiting_store_review"|"accepted"|"preparing"|"ready"|"completed"|"cancelled"; payment_bank_name_snapshot?:string|null; payment_account_holder_snapshot?:string|null; payment_nib_snapshot?:string|null; payment_iban_snapshot?:string|null; created_at:string; items?:OrderItem[] };
 type Event = { id:string; order_id:string; actor_id:string|null; event_type:"payment_status"|"order_status"; from_status:string; to_status:string; note:string; created_at:string };
 
 const money=(v:number)=>new Intl.NumberFormat("pt-CV",{maximumFractionDigits:0}).format(Number(v)||0)+" CVE";
@@ -33,7 +33,7 @@ export default function StoreOrdersPanel({storeId,isAdmin=false,language="pt"}:P
  const [expanded,setExpanded]=useState<string>("");
  const refresh=useCallback(async()=>{
   setLoading(true);setError("");
-  let q=supabase.from("conecta_store_orders").select("id,store_id,order_code,customer_name,customer_phone,island,municipality,locality,fulfillment_method,delivery_method,total_cve,payment_status,order_status,created_at").order("created_at",{ascending:false}).limit(100);
+  let q=supabase.from("conecta_store_orders").select("id,store_id,order_code,customer_name,customer_phone,island,municipality,locality,fulfillment_method,delivery_method,total_cve,payment_status,order_status,payment_bank_name_snapshot,payment_account_holder_snapshot,payment_nib_snapshot,payment_iban_snapshot,created_at").order("created_at",{ascending:false}).limit(100);
   if(storeId)q=q.eq("store_id",storeId);
   const r=await q;
   if(r.error){setError(t.loadError);setOrders([]);setEvents([]);setLoading(false);return;}
@@ -41,7 +41,7 @@ export default function StoreOrdersPanel({storeId,isAdmin=false,language="pt"}:P
   if(rows.length){
    const ids=rows.map(x=>x.id);
    const [items,history]=await Promise.all([
-    supabase.from("conecta_store_order_items").select("id,order_id,product_name_snapshot,catalog_group_snapshot,selected_addons_snapshot,unit_price_snapshot,quantity,line_total").in("order_id",ids),
+    supabase.from("conecta_store_order_items").select("id,order_id,product_name_snapshot,addons_snapshot,unit_price_snapshot,quantity,line_total").in("order_id",ids),
     supabase.from("conecta_store_order_events").select("id,order_id,actor_id,event_type,from_status,to_status,note,created_at").in("order_id",ids).order("created_at",{ascending:false})
    ]);
    if(items.error||history.error){setError(t.detailError);}
@@ -67,6 +67,7 @@ export default function StoreOrdersPanel({storeId,isAdmin=false,language="pt"}:P
   window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");
  }
  const visibleEvents=(id:string)=>events.filter(e=>e.order_id===id);
+ const statusLabel=(type:Event["event_type"],value:string)=>type==="payment_status"?((t.payment as Record<string,string>)[value]||value):((t.order as Record<string,string>)[value]||value);
  return <section className="store-orders-panel" aria-labelledby="store-orders-title">
   <div className="store-orders-heading"><div><span className="store-directory-overline">GESTÃO COMERCIAL</span><h3 id="store-orders-title">{isAdmin?t.admin:t.merchant}</h3><p>{t.intro}</p></div><button type="button" className="store-orders-refresh" onClick={()=>void refresh()} disabled={loading}>{t.refresh}</button></div>
   {notice&&<p className="store-orders-notice" role="status">{notice}</p>}
@@ -74,9 +75,9 @@ export default function StoreOrdersPanel({storeId,isAdmin=false,language="pt"}:P
   {loading?<p className="store-orders-empty">{t.loading}</p>:orders.length===0?<div className="store-orders-empty"><strong>{t.empty}</strong><span>{t.emptyHint}</span></div>:<div className="store-orders-list">
    {orders.map(order=><article className="store-order-card" key={order.id}>
     <div className="store-order-top"><div><strong>{order.order_code}</strong><small>{date(order.created_at,language)}{isAdmin?" · Loja "+order.store_id.slice(0,8):""}</small></div><strong className="store-order-total">{money(Number(order.total_cve))}</strong></div>
-    <div className="store-order-badges"><span className={"store-order-payment is-"+order.payment_status}>{t.payment[order.payment_status]}</span><span className={"store-order-state is-"+order.order_status}>{t.order[order.order_status]}</span></div>
+    <div className="store-order-badges"><span className={"store-order-payment is-"+order.payment_status}>{t.payment[order.payment_status]}</span><span className={"store-order-state is-"+order.order_status}>{t.order[order.order_status]}</span></div>\n    {(order.payment_bank_name_snapshot||order.payment_nib_snapshot||order.payment_iban_snapshot)&&<div className="store-order-payment-account"><strong>Dados bancários apresentados ao comprador</strong>{order.payment_bank_name_snapshot&&<span>{order.payment_bank_name_snapshot}</span>}{order.payment_account_holder_snapshot&&<span>Titular: {order.payment_account_holder_snapshot}</span>}{order.payment_nib_snapshot&&<span>NIB: {order.payment_nib_snapshot}</span>}{order.payment_iban_snapshot&&<span>IBAN: {order.payment_iban_snapshot}</span>}</div>}
     <div className="store-order-customer"><strong>{order.customer_name}</strong><span>{order.customer_phone}</span><span>{[order.municipality,order.island,order.locality].filter(Boolean).join(" · ")}</span><span>{order.fulfillment_method==="dine_in"?t.dine:order.fulfillment_method==="pickup"?t.pickup:t.delivery}{order.fulfillment_method==="delivery"?" · "+(order.delivery_method==="store_delivery"?t.storeDelivery:order.delivery_method==="external_transport"?t.external:t.arrange):""}</span></div>
-    <div className="store-order-items">{(order.items||[]).map(item=><div key={item.id}><span><b>{item.quantity}×</b> {item.product_name_snapshot}{item.selected_addons_snapshot?.length? " · "+item.selected_addons_snapshot.map(a=>a.name).join(", "):""}</span><strong>{money(Number(item.line_total))}</strong></div>)}</div>
+    <div className="store-order-items">{(order.items||[]).map(item=><div key={item.id}><span><b>{item.quantity}×</b> {item.product_name_snapshot}{item.addons_snapshot?.length? " · Extras: "+item.addons_snapshot.map(a=>a.name+" (+"+money(Number(a.price_cve))+")").join(", "):""}</span><strong>{money(Number(item.line_total))}</strong></div>)}</div>
     <div className="store-order-actions">
      {order.payment_status==="awaiting_payment"&&!["completed","cancelled"].includes(order.order_status)&&<><button type="button" className="store-order-confirm" disabled={busy===order.id} onClick={()=>void update(order,{payment_status:"confirmed"},t.payment.confirmed)}>{t.confirm}</button><button type="button" className="store-order-reject" disabled={busy===order.id} onClick={()=>void update(order,{payment_status:"rejected"},t.payment.rejected+" — "+t.order.cancelled)}>{t.reject}</button></>}
      {order.payment_status==="confirmed"&&order.order_status==="awaiting_store_review"&&<button type="button" className="store-order-confirm" disabled={busy===order.id} onClick={()=>void update(order,{order_status:"accepted"},t.order.accepted)}>{t.accept}</button>}
@@ -85,7 +86,7 @@ export default function StoreOrdersPanel({storeId,isAdmin=false,language="pt"}:P
      <button type="button" className="store-order-contact" onClick={()=>contact(order)}>{t.contact}</button>
      <button type="button" className="store-order-history-toggle" onClick={()=>setExpanded(v=>v===order.id?"":order.id)}>{expanded===order.id?t.hide:t.history}</button>
     </div>
-    {expanded===order.id&&<div className="store-order-history"><strong>{t.historyTitle}</strong>{visibleEvents(order.id).length?visibleEvents(order.id).map(event=><div key={event.id}><span>{event.event_type==="payment_status"?t.paymentEvent:t.orderEvent}: {event.from_status} → {event.to_status}</span><small>{date(event.created_at,language)}{event.note?" · "+event.note:""}</small></div>):<small>{t.noHistory}</small>}</div>}
+    {expanded===order.id&&<div className="store-order-history"><strong>{t.historyTitle}</strong>{visibleEvents(order.id).length?visibleEvents(order.id).map(event=><div key={event.id}><span>{event.event_type==="payment_status"?t.paymentEvent:t.orderEvent}: {statusLabel(event.event_type,event.from_status)} → {statusLabel(event.event_type,event.to_status)}</span><small>{date(event.created_at,language)}{event.note?" · "+event.note:""}</small></div>):<small>{t.noHistory}</small>}</div>}
    </article>)}
   </div>}
   <p className="store-orders-footnote">{t.footnote}</p>
