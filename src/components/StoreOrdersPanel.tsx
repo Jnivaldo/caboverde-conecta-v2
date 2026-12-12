@@ -4,7 +4,7 @@ import "./StoreOrdersPanel.css";
 
 type Lang = "pt"|"en"|"fr"|"es";
 type Props = { storeId?: string; isAdmin?: boolean; language?:Lang };
-type OrderItem = { id:string; order_id:string; product_name_snapshot:string; catalog_group_snapshot:string; selected_addons_snapshot:{name:string;price_cve:number}[]; unit_price_snapshot:number; quantity:number; line_total:number };
+type OrderItem = { id:string; order_id:string; product_name_snapshot:string; catalog_group_snapshot:string; addons_snapshot:{name:string;price_cve:number}[]; unit_price_snapshot:number; quantity:number; line_total:number };
 type Order = { id:string; store_id:string; order_code:string; customer_name:string; customer_phone:string; island:string; municipality:string; locality:string; fulfillment_method:"dine_in"|"pickup"|"delivery"; delivery_method:"store_delivery"|"external_transport"|"contact_store"; total_cve:number; payment_status:"awaiting_payment"|"confirmed"|"rejected"; order_status:"awaiting_store_review"|"accepted"|"preparing"|"ready"|"completed"|"cancelled"; created_at:string; items?:OrderItem[] };
 type Event = { id:string; order_id:string; actor_id:string|null; event_type:"payment_status"|"order_status"; from_status:string; to_status:string; note:string; created_at:string };
 
@@ -41,7 +41,7 @@ export default function StoreOrdersPanel({storeId,isAdmin=false,language="pt"}:P
   if(rows.length){
    const ids=rows.map(x=>x.id);
    const [items,history]=await Promise.all([
-    supabase.from("conecta_store_order_items").select("id,order_id,product_name_snapshot,catalog_group_snapshot,selected_addons_snapshot,unit_price_snapshot,quantity,line_total").in("order_id",ids),
+    supabase.from("conecta_store_order_items").select("id,order_id,product_name_snapshot,addons_snapshot,unit_price_snapshot,quantity,line_total").in("order_id",ids),
     supabase.from("conecta_store_order_events").select("id,order_id,actor_id,event_type,from_status,to_status,note,created_at").in("order_id",ids).order("created_at",{ascending:false})
    ]);
    if(items.error||history.error){setError(t.detailError);}
@@ -76,7 +76,7 @@ export default function StoreOrdersPanel({storeId,isAdmin=false,language="pt"}:P
     <div className="store-order-top"><div><strong>{order.order_code}</strong><small>{date(order.created_at,language)}{isAdmin?" · Loja "+order.store_id.slice(0,8):""}</small></div><strong className="store-order-total">{money(Number(order.total_cve))}</strong></div>
     <div className="store-order-badges"><span className={"store-order-payment is-"+order.payment_status}>{t.payment[order.payment_status]}</span><span className={"store-order-state is-"+order.order_status}>{t.order[order.order_status]}</span></div>
     <div className="store-order-customer"><strong>{order.customer_name}</strong><span>{order.customer_phone}</span><span>{[order.municipality,order.island,order.locality].filter(Boolean).join(" · ")}</span><span>{order.fulfillment_method==="dine_in"?t.dine:order.fulfillment_method==="pickup"?t.pickup:t.delivery}{order.fulfillment_method==="delivery"?" · "+(order.delivery_method==="store_delivery"?t.storeDelivery:order.delivery_method==="external_transport"?t.external:t.arrange):""}</span></div>
-    <div className="store-order-items">{(order.items||[]).map(item=><div key={item.id}><span><b>{item.quantity}×</b> {item.product_name_snapshot}{item.selected_addons_snapshot?.length? " · "+item.selected_addons_snapshot.map(a=>a.name).join(", "):""}</span><strong>{money(Number(item.line_total))}</strong></div>)}</div>
+    <div className="store-order-items">{(order.items||[]).map(item=><div key={item.id}><span><b>{item.quantity}×</b> {item.product_name_snapshot}{item.addons_snapshot?.length? " · "+item.addons_snapshot.map(a=>a.name).join(", "):""}</span><strong>{money(Number(item.line_total))}</strong></div>)}</div>
     <div className="store-order-actions">
      {order.payment_status==="awaiting_payment"&&!["completed","cancelled"].includes(order.order_status)&&<><button type="button" className="store-order-confirm" disabled={busy===order.id} onClick={()=>void update(order,{payment_status:"confirmed"},t.payment.confirmed)}>{t.confirm}</button><button type="button" className="store-order-reject" disabled={busy===order.id} onClick={()=>void update(order,{payment_status:"rejected"},t.payment.rejected+" — "+t.order.cancelled)}>{t.reject}</button></>}
      {order.payment_status==="confirmed"&&order.order_status==="awaiting_store_review"&&<button type="button" className="store-order-confirm" disabled={busy===order.id} onClick={()=>void update(order,{order_status:"accepted"},t.order.accepted)}>{t.accept}</button>}
