@@ -17,7 +17,7 @@ type OpportunityShowcaseProps = {
 };
 
 const opportunityPhoto = (request: ProcurementOpportunity) => {
-  const text = (request.title + " " + (request.description || "")).normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
+  const text = (request.title + " " + (request.description || "")).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   if (/cozin|chef|culin|cozinha/.test(text)) return "https://www.lloydsbank.com/assets/assets-business-banking/borrowing/jpg/lb-cancara-large-business-loans-900x600.jpg";
   if (/camareir|hotel|hosped|quarto/.test(text)) return "https://cfp12.edu.ar/regiduria.png";
   if (/limpez|limpar|higien/.test(text)) return "https://www.stratusclean.com/sites/default/files/2021-09/190510_Stratus_S11_1273.final_.jpg";
@@ -38,7 +38,6 @@ const OPPORTUNITY_TYPES = [
 export default function OpportunityShowcase({ listings, onSelectOpportunity, onSelectProcurement, language = "pt" }: OpportunityShowcaseProps) {
   const [procurementOpportunities, setProcurementOpportunities] = useState<ProcurementOpportunity[]>([]);
   const [pauseOpportunityRail, setPauseOpportunityRail] = useState(false);
-  const procurementRailRef = useRef<HTMLDivElement | null>(null);
   const procurementRailRef = useRef<HTMLDivElement | null>(null);
 
   const translations: Record<string, Record<string, string>> = {
