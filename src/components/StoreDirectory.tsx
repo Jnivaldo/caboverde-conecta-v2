@@ -3,6 +3,7 @@ import type { User } from "@supabase/supabase-js";
 import { supabase } from "../lib/supabase";
 import "./StoreDirectory.css";
 import StoreCheckout from "./StoreCheckout";
+import StoreOrdersPanel from "./StoreOrdersPanel";
 
 type Lang = "pt" | "en" | "fr" | "es";
 type Store = { id:string; owner_id?:string; store_name:string; slug:string; category:string; description:string; island:string; municipality:string; whatsapp:string; phone:string; bank_name?:string|null; bank_account_holder?:string|null; bank_nib?:string|null; bank_iban?:string|null; logo_path:string|null; cover_path:string|null; has_transport:boolean; status:"pending"|"active"|"rejected"|"suspended"; created_at:string; updated_at:string };
