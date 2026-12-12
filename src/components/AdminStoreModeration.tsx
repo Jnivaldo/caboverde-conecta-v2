@@ -11,7 +11,7 @@ type ProductRow = {
   price_cve: number; image_path: string | null; status: string; created_at: string;
   store: { store_name: string }[];
 };
-type ModerationLogRow = { id: number; action: string; created_at: string; details: Record<string, unknown> | null; store: { store_name: string } | null; product: { name: string }[] };
+type ModerationLogRow = { id: number; action: string; created_at: string; details: Record<string, unknown> | null; store: { store_name: string }[]; product: { name: string }[] };
 type Props = { canAdmin: boolean; userId: string | null };
 
 const dateLabel = (value: string) => new Intl.DateTimeFormat("pt-CV", {
