@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import "./StoreDirectory.css";
+import StoreOwnerPortal from "./StoreOwnerPortal";
 
 type StoreDirectoryProps = { language?: "pt" | "en" | "fr" | "es" };
 
@@ -143,6 +144,8 @@ export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps)
           <div className="store-directory-proof"><span>{text.allPlaces}</span><i /> <span>{text.categoriesNote}</span><i /> <span>{text.country}</span></div>
         </div>
       </div>
+
+      <StoreOwnerPortal />
 
       <div className="store-directory-content">
         <div className="store-directory-heading">
