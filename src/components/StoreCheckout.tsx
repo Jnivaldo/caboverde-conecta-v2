@@ -2,11 +2,11 @@ import React, { useEffect, useMemo, useState } from "react";
 import { supabase } from "../lib/supabase";
 import "./StoreCheckout.css";
 
-type Store = { id: string; store_name: string; category: string; whatsapp: string; island: string; municipality: string; has_transport: boolean };
+type Store = { id: string; store_name: string; category: string; whatsapp: string; island: string; municipality: string; has_transport: boolean; bank_name?:string|null; bank_account_holder?:string|null; bank_nib?:string|null; bank_iban?:string|null };
 type Product = { id: string; store_id: string; name: string; description: string; catalog_group?: string; addons?: {name:string;price_cve:number}[]; price_cve: number; image_path: string | null; is_available: boolean; status: "pending" | "active" | "rejected" | "suspended" };
 type Props = { store: Store; products: Product[] };
 type Transporter = { id:string; title:string; subcategory:string|null; island:string; municipality:string; price:string|null; description:string|null; whatsapp:string|null; phone:string|null };
-type CompletedOrder = { code: string; total: number; whatsappUrl: string };
+type CompletedOrder = { code: string; total: number; whatsappUrl: string; bankName:string; accountHolder:string; nib:string; iban:string };
 
 const CHECKOUT_ENABLED = import.meta.env.VITE_LOJA_CHECKOUT_ENABLED === "true";
 const islands = ["Santiago", "São Vicente", "Santo Antão", "Sal", "Boa Vista", "Fogo", "Maio", "São Nicolau", "Brava"];
@@ -71,7 +71,7 @@ export default function StoreCheckout({ store, products }: Props) {
     event.preventDefault();
     if (busy || !items.length || !CHECKOUT_ENABLED) return;
     const digits = customer.phone.replace(/\D/g, "");
-    if (customer.name.trim().length < 2 || digits.length < 7 || digits.length > 15 || !customer.municipality) {
+    if (!store.bank_name?.trim() || !store.bank_account_holder?.trim() || !(store.bank_nib?.trim() || store.bank_iban?.trim())) {\n      setError("Esta loja ainda não configurou os dados bancários. Contacte o vendedor antes de concluir a encomenda.");\n      return;\n    }\n    if (customer.name.trim().length < 2 || digits.length < 7 || digits.length > 15 || !customer.municipality) {
       setError("Verifique o nome, telefone/WhatsApp e a localização.");
       return;
     }
@@ -105,7 +105,7 @@ export default function StoreCheckout({ store, products }: Props) {
         ...(fulfillment === "delivery" ? ["Entrega: " + (delivery === "store_delivery" ? "Transporte da própria loja (a confirmar)" : delivery === "external_transport" ? "Pretendo combinar transporte externo" : "Pretendo combinar a entrega diretamente com a loja")] : []),
         "Enviarei o comprovativo de pagamento nesta conversa. Sei que o pagamento só será confirmado depois da verificação pela loja."
       ].join("\n");
-      setCompleted({ code: result.order_code, total: Number(result.total_cve), whatsappUrl: "https://wa.me/" + whatsappDigits(store.whatsapp) + "?text=" + encodeURIComponent(message) });
+      setCompleted({ code: result.order_code, total: Number(result.total_cve), whatsappUrl: "https://wa.me/" + whatsappDigits(store.whatsapp) + "?text=" + encodeURIComponent(message), bankName:store.bank_name||"", accountHolder:store.bank_account_holder||"", nib:store.bank_nib||"", iban:store.bank_iban||"" });
       setQuantities({});setSelectedAddons({});
     } catch (err) {
       console.error(err);
@@ -163,6 +163,6 @@ export default function StoreCheckout({ store, products }: Props) {
       {error && <p className="store-checkout-error" role="alert">{error}</p>}
       <button className="store-checkout-submit" type="submit" disabled={busy || !CHECKOUT_ENABLED}>{busy ? "A criar encomenda…" : CHECKOUT_ENABLED ? "Criar encomenda" : "Checkout em validação"}</button>
     </form>}
-    {completed && <div className="store-checkout-success" role="status"><strong>Encomenda criada: {completed.code}</strong><span>Total confirmado pela plataforma: {money(completed.total)}</span><p>Com um clique, abre-se o WhatsApp oficial da loja com a mensagem já preenchida. Confirme o envio no WhatsApp e anexe o comprovativo, se aplicável. A encomenda continua pendente até a loja confirmar o pagamento.</p><a href={completed.whatsappUrl} target="_blank" rel="noopener noreferrer">Abrir WhatsApp e enviar encomenda ↗</a></div>}
+    {completed && <div className="store-checkout-success" role="status"><strong>Encomenda criada: {completed.code}</strong><span>Total confirmado pela plataforma: {money(completed.total)}</span><div className="store-payment-instructions"><h3>Dados para transferência bancária</h3><p>Transfira diretamente para a conta da loja. Não envie dinheiro para o CaboVerde Conecta.</p><dl><dt>Banco</dt><dd>{completed.bankName}</dd><dt>Titular da conta</dt><dd>{completed.accountHolder}</dd>{completed.nib&&<><dt>NIB</dt><dd>{completed.nib}</dd></>}{completed.iban&&<><dt>IBAN</dt><dd>{completed.iban}</dd></>}</dl><p>Indique o código <strong>{completed.code}</strong> na descrição da transferência, se o seu banco permitir.</p></div><p>Depois da transferência, envie o comprovativo à loja pelo WhatsApp. A encomenda continua pendente até o vendedor confirmar manualmente que recebeu o dinheiro. O CaboVerde Conecta não processa nem garante a transferência.</p><a href={completed.whatsappUrl} target="_blank" rel="noopener noreferrer">Abrir WhatsApp e enviar encomenda ↗</a></div>}
   </section>;
 }
