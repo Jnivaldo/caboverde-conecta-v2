@@ -32,9 +32,9 @@ export default function StoreBankDetailsPanel({ storeId, ownerId, onSaved }: Pro
     async function load() {
       setLoading(true);
       const { data, error: loadError } = await supabase
-        .from("conecta_stores")
-        .select("bank_name,bank_account_holder,bank_nib,bank_iban")
-        .eq("id", storeId)
+        .from("conecta_store_bank_details")
+        .select("bank_name,account_holder,nib,iban")
+        .eq("store_id", storeId)
         .maybeSingle();
       if (!live) return;
       if (loadError) setError("Não foi possível carregar os dados bancários. Confirme se a atualização da base de dados já foi instalada.");
@@ -43,9 +43,9 @@ export default function StoreBankDetailsPanel({ storeId, ownerId, onSaved }: Pro
         setOtherBankSelected(Boolean(bankName) && !BANK_OPTIONS.includes(bankName));
         setDraft({
         bank_name: bankName,
-        account_holder: data.bank_account_holder || "",
-        nib: data.bank_nib || "",
-        iban: data.bank_iban || ""
+        account_holder: data.account_holder || "",
+        nib: data.nib || "",
+        iban: data.iban || ""
       });
       }
       setLoading(false);
@@ -74,19 +74,20 @@ export default function StoreBankDetailsPanel({ storeId, ownerId, onSaved }: Pro
       return;
     }
     setSaving(true); setError(""); setNotice("");
-    const { data: savedStore, error: saveError } = await supabase.from("conecta_stores").update({
+    const { error: saveError } = await supabase.from("conecta_store_bank_details").upsert({
+      store_id: storeId,
+      owner_id: ownerId,
       bank_name,
-      bank_account_holder: account_holder,
-      bank_nib: nib || null,
-      bank_iban: iban || null
-    }).eq("id", storeId).eq("owner_id", ownerId).select("status").single();
+      account_holder,
+      nib: nib || null,
+      iban: iban || null,
+      updated_at: new Date().toISOString()
+    }, { onConflict: "store_id" });
     if (saveError) setError(saveError.message || "Não foi possível guardar os dados bancários.");
     else {
       setDraft({ bank_name, account_holder, nib, iban });
       onSaved?.();
-      setNotice(savedStore?.status === "pending"
-        ? "Dados guardados. A alteração das instruções bancárias exige nova aprovação da loja antes de voltar a ficar publicada."
-        : "Dados bancários guardados. Não aparecem na montra pública; serão apresentados ao comprador no passo de pagamento quando o checkout estiver ativado. A confirmação da transferência continuará a ser manual.");
+      setNotice("Dados bancários guardados com segurança. Só o proprietário e a Administração autorizada podem consultá-los. Não aparecem na montra pública. A confirmação da transferência continuará a ser manual.");
     }
     setSaving(false);
   }
