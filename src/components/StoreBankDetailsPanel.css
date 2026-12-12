@@ -1,0 +1,18 @@
+.store-bank-panel{display:grid;gap:1rem;margin:1.1rem 0;padding:1.2rem;border:1px solid rgba(131,227,194,.24);border-radius:16px;background:linear-gradient(145deg,#14263d,#101a2b);box-shadow:0 14px 34px rgba(0,0,0,.14)}
+.store-bank-heading{display:flex;align-items:center;gap:.85rem}
+.store-bank-icon{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border:1px solid rgba(131,227,194,.25);border-radius:13px;background:rgba(30,155,115,.15);color:#9DEBD0;font-size:1.35rem}
+.store-bank-heading h3{margin:.25rem 0;color:#F8FAFC;font-size:1.12rem;letter-spacing:-.02em}
+.store-bank-heading p,.store-bank-muted{margin:0;color:#B8C8DA;font-size:.82rem;line-height:1.5}
+.store-bank-form{display:grid;gap:.85rem;padding:1rem;border:1px solid rgba(181,195,216,.16);border-radius:12px;background:rgba(8,18,32,.45)}
+.store-bank-form label{display:grid;gap:.35rem;color:#E6EEF7;font-size:.78rem;font-weight:800}
+.store-bank-form input{box-sizing:border-box;width:100%;min-height:44px;padding:.68rem .78rem;border:1px solid #526780;border-radius:9px;background:#0C1728;color:#F8FAFC;font:inherit;font-size:.88rem}
+.store-bank-form input:focus{outline:3px solid rgba(83,202,161,.2);border-color:#53CAA1}
+.store-bank-fields{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.store-bank-form>small{color:#AFC0D6;font-size:.72rem;line-height:1.55}
+.store-bank-form button{justify-self:start;min-height:44px;padding:.72rem 1rem;border:0;border-radius:9px;background:#168B68;color:#fff;font-weight:850;cursor:pointer}
+.store-bank-form button:disabled{opacity:.55;cursor:wait}
+.store-bank-notice,.store-bank-error{margin:0;padding:.72rem .85rem;border-radius:9px;font-size:.8rem;line-height:1.5}
+.store-bank-notice{border:1px solid #28785F;background:#12352E;color:#D1FAE5}
+.store-bank-error{border:1px solid #9F4259;background:#3A1D28;color:#FFE4E6}
+.store-bank-footnote{margin:0;color:#91A4BC;font-size:.72rem;line-height:1.5}
+@media(max-width:620px){.store-bank-panel{padding:.9rem}.store-bank-fields{grid-template-columns:1fr}.store-bank-form button{width:100%}}
