@@ -1,0 +1,138 @@
+import React, { useCallback, useEffect, useState } from "react";
+import { supabase } from "../lib/supabase";
+
+type StoreRow = {
+  id: string; store_name: string; slug: string; category: string;
+  description: string; island: string; municipality: string; whatsapp: string;
+  phone: string; logo_path: string | null; status: string; created_at: string;
+};
+type ProductRow = {
+  id: string; store_id: string; name: string; description: string;
+  price_cve: number; image_path: string | null; status: string; created_at: string;
+};
+type Props = { canAdmin: boolean; userId: string | null };
+
+const dateLabel = (value: string) => new Intl.DateTimeFormat("pt-CV", {
+  dateStyle: "medium", timeStyle: "short"
+}).format(new Date(value));
+
+export default function AdminStoreModeration({ canAdmin, userId }: Props) {
+  const [stores, setStores] = useState<StoreRow[]>([]);
+  const [products, setProducts] = useState<ProductRow[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [notice, setNotice] = useState("");
+
+  const load = useCallback(async () => {
+    if (!canAdmin) { setLoading(false); return; }
+    setLoading(true);
+    const [storeResult, productResult] = await Promise.all([
+      supabase.from("conecta_stores").select("id,store_name,slug,category,description,island,municipality,whatsapp,phone,logo_path,status,created_at").eq("status", "pending").order("created_at", { ascending: true }),
+      supabase.from("conecta_store_products").select("id,store_id,name,description,price_cve,image_path,status,created_at").eq("status", "pending").order("created_at", { ascending: true })
+    ]);
+    if (storeResult.error || productResult.error) {
+      console.error("Falha ao carregar a moderação da Loja Conecta:", storeResult.error || productResult.error);
+      setNotice("Não foi possível carregar a fila de moderação. Confirme a sessão da conta master e tente atualizar.");
+    } else {
+      setStores((storeResult.data || []) as StoreRow[]);
+      setProducts((productResult.data || []) as ProductRow[]);
+      setNotice("");
+    }
+    setLoading(false);
+  }, [canAdmin]);
+
+  useEffect(() => { void load(); }, [load]);
+
+  async function moderate(kind: "store" | "product", id: string, status: "active" | "rejected") {
+    if (!canAdmin || !userId) return;
+    const key = kind + ":" + id;
+    setBusy(key); setNotice("");
+    const table = kind === "store" ? "conecta_stores" : "conecta_store_products";
+    const result = await supabase.from(table).update({ status }).eq("id", id).eq("status", "pending").select("id").maybeSingle();
+    if (result.error || !result.data) {
+      setNotice(result.error?.message || "Este item já não está pendente. Atualize a lista.");
+      setBusy(null); return;
+    }
+    const audit = await supabase.from("conecta_store_moderation_log").insert({
+      actor_id: userId,
+      store_id: kind === "store" ? id : (products.find(item => item.id === id)?.store_id || null),
+      product_id: kind === "product" ? id : null,
+      action: status === "active" ? "approved" : "rejected",
+      details: { entity: table }
+    });
+    if (audit.error) {
+      console.error("O estado foi atualizado, mas o registo de auditoria falhou:", audit.error);
+      setNotice("Estado atualizado, mas não foi possível gravar o registo de auditoria. Avise a equipa técnica.");
+    } else {
+      setNotice(status === "active" ? "Aprovação concluída." : "Item rejeitado.");
+    }
+    await load();
+    setBusy(null);
+  }
+
+  if (!canAdmin) return null;
+
+  const card: React.CSSProperties = {
+    border: "1px solid #CBD5E1", borderRadius: 14, padding: 16,
+    background: "#FFFFFF", color: "#0F172A", display: "grid", gap: 10
+  };
+  const action: React.CSSProperties = {
+    border: 0, borderRadius: 9, padding: "10px 14px", fontWeight: 750,
+    cursor: "pointer", minHeight: 40
+  };
+
+  return <section aria-labelledby="admin-store-moderation-title" style={{ margin: "1.2rem 0", display: "grid", gap: 16 }}>
+    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+      <div>
+        <span style={{ color: "#2563EB", fontSize: 12, fontWeight: 800, letterSpacing: ".12em" }}>LOJA CONECTA · CONTROLO ADMINISTRATIVO</span>
+        <h2 id="admin-store-moderation-title" style={{ color: "#0F172A", margin: "5px 0", fontSize: "1.45rem" }}>Aprovação de lojas e produtos</h2>
+        <p style={{ color: "#475569", margin: 0 }}>Analise os dados enviados pelas empresas antes de os publicar no diretório.</p>
+      </div>
+      <button type="button" onClick={() => void load()} disabled={loading} style={{ ...action, background: "#E2E8F0", color: "#0F172A" }}>↻ Atualizar fila</button>
+    </div>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))", gap: 10 }}>
+      <div style={{ ...card, background: "#EFF6FF", borderColor: "#93C5FD" }}><span style={{ color: "#1E40AF", fontWeight: 700 }}>Lojas pendentes</span><strong style={{ fontSize: 28, color: "#0F172A" }}>{stores.length}</strong></div>
+      <div style={{ ...card, background: "#F8FAFC" }}><span style={{ color: "#334155", fontWeight: 700 }}>Produtos pendentes</span><strong style={{ fontSize: 28, color: "#0F172A" }}>{products.length}</strong></div>
+    </div>
+    {notice && <div role="status" style={{ border: "1px solid #93C5FD", background: "#EFF6FF", color: "#1E3A8A", borderRadius: 10, padding: 12 }}>{notice}</div>}
+    {loading ? <p style={{ color: "#475569" }}>A carregar pedidos de aprovação…</p> : <>
+      <div style={{ display: "grid", gap: 10 }}>
+        <h3 style={{ color: "#0F172A", margin: "4px 0" }}>Lojas à espera de aprovação</h3>
+        {stores.length === 0 ? <div style={card}><strong>Não há lojas pendentes.</strong><span style={{ color: "#475569" }}>Quando uma empresa submeter o perfil, aparecerá aqui para análise.</span></div> : stores.map(store => <article key={store.id} style={card}>
+          <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
+            <div style={{ display: "grid", gap: 4 }}>
+              <strong style={{ fontSize: 18 }}>{store.store_name}</strong>
+              <span style={{ color: "#475569" }}>{store.category} · {store.municipality}, {store.island}</span>
+              <span style={{ color: "#475569", fontSize: 13 }}>/{store.slug} · WhatsApp: {store.whatsapp}</span>
+              <span style={{ color: "#64748B", fontSize: 12 }}>Submetida em {dateLabel(store.created_at)}</span>
+            </div>
+            <span style={{ alignSelf: "start", background: "#FEF3C7", color: "#92400E", borderRadius: 99, padding: "5px 10px", fontSize: 12, fontWeight: 800 }}>PENDENTE</span>
+          </div>
+          {store.description && <p style={{ color: "#334155", margin: 0, lineHeight: 1.5 }}>{store.description}</p>}
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <button type="button" disabled={busy === "store:" + store.id} onClick={() => void moderate("store", store.id, "active")} style={{ ...action, background: "#166534", color: "#FFFFFF" }}>{busy === "store:" + store.id ? "A processar…" : "✓ Aprovar loja"}</button>
+            <button type="button" disabled={busy === "store:" + store.id} onClick={() => void moderate("store", store.id, "rejected")} style={{ ...action, background: "#FEE2E2", color: "#991B1B" }}>Rejeitar</button>
+          </div>
+        </article>)}
+      </div>
+      <div style={{ display: "grid", gap: 10 }}>
+        <h3 style={{ color: "#0F172A", margin: "4px 0" }}>Produtos à espera de aprovação</h3>
+        {products.length === 0 ? <div style={card}><strong>Não há produtos pendentes.</strong></div> : products.map(product => <article key={product.id} style={card}>
+          <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
+            <div style={{ display: "grid", gap: 4 }}>
+              <strong style={{ fontSize: 17 }}>{product.name}</strong>
+              <span style={{ color: "#475569" }}>{new Intl.NumberFormat("pt-CV").format(Number(product.price_cve))} CVE</span>
+              <span style={{ color: "#64748B", fontSize: 12 }}>Submetido em {dateLabel(product.created_at)}</span>
+            </div>
+            <span style={{ alignSelf: "start", background: "#FEF3C7", color: "#92400E", borderRadius: 99, padding: "5px 10px", fontSize: 12, fontWeight: 800 }}>PENDENTE</span>
+          </div>
+          {product.description && <p style={{ color: "#334155", margin: 0, lineHeight: 1.5 }}>{product.description}</p>}
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <button type="button" disabled={busy === "product:" + product.id} onClick={() => void moderate("product", product.id, "active")} style={{ ...action, background: "#166534", color: "#FFFFFF" }}>{busy === "product:" + product.id ? "A processar…" : "✓ Aprovar produto"}</button>
+            <button type="button" disabled={busy === "product:" + product.id} onClick={() => void moderate("product", product.id, "rejected")} style={{ ...action, background: "#FEE2E2", color: "#991B1B" }}>Rejeitar</button>
+          </div>
+        </article>)}
+      </div>
+    </>}
+  </section>;
+}
