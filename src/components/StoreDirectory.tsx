@@ -11,40 +11,24 @@ type Store = { id:string; owner_id?:string; store_name:string; slug:string; cate
 type Product = { id:string; store_id:string; owner_id?:string; name:string; description:string; catalog_group?:string; addons?:{name:string;price_cve:number}[]; price_cve:number; image_path:string|null; is_available:boolean; status:"pending"|"active"|"rejected"|"suspended"; created_at:string };
 type Props = { language?:Lang; user?:User|null; onAuthClick?:()=>void };
 
-const images = [
- // 1. Restaurantes — sala de restaurante
- "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=90",
- // 2. Cafés e pastelarias — cafetaria
- "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=90",
- // 3. Bares e gelatarias — gelado e sobremesas
- "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1000&q=90",
- // 4. Mercearias e supermercados — frutas e legumes
- "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=90",
- // 5. Eletrónica — equipamentos eletrónicos
- "https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1000&q=90",
- // 6. Moda e acessórios — vestuário
- "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=90",
- // 7. Casa e mobiliário — sala mobilada
- "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=90",
- // 8. Beleza e cuidados — cosméticos
- "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1000&q=90",
- // 9. Automóveis e peças — automóvel
- "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=90",
- // 10. Desporto e lazer — corrida e atividade física
- "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1000&q=90",
- // 11. Construção e ferragens — trabalho de construção
- "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=90",
- // 12. Agricultura — campos de cultivo
- "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=90",
- // 13. Livrarias e papelarias — livros
- "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=1000&q=90",
- // 14. Saúde e bem-estar — cuidados de saúde
- "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=90",
- // 15. Bebidas e distribuição — bebidas
- "https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?auto=format&fit=crop&w=1000&q=90",
- // 16. Outros negócios — espaço comercial
- "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1000&q=90"
-];;
+const images: Record<string,string> = {
+ "Restaurantes": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=90",
+ "Cafés e pastelarias": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=90",
+ "Bares e gelatarias": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1000&q=90",
+ "Mercearias e supermercados": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=90",
+ "Eletrónica": "https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1000&q=90",
+ "Moda e acessórios": "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=90",
+ "Casa e mobiliário": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=90",
+ "Beleza e cuidados": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1000&q=90",
+ "Desporto e lazer": "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1000&q=90",
+ "Automóveis e peças": "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=90",
+ "Construção e ferragens": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=90",
+ "Agricultura": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=90",
+ "Livrarias e papelarias": "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=1000&q=90",
+ "Saúde e bem-estar": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=90",
+ "Bebidas e distribuição": "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=1000&q=90",
+ "Outros negócios": "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1000&q=90"
+};
 const categories = ["Restaurantes","Cafés e pastelarias","Bares e gelatarias","Mercearias e supermercados","Eletrónica","Moda e acessórios","Casa e mobiliário","Beleza e cuidados","Desporto e lazer","Automóveis e peças","Construção e ferragens","Agricultura","Livrarias e papelarias","Saúde e bem-estar","Bebidas e distribuição","Outros negócios"];
 const categoryNames: Record<Lang,string[]> = {
  pt: categories,
@@ -164,7 +148,7 @@ export default function StoreDirectory({language="pt",user=null,onAuthClick}:Pro
   </>}</div>:<div className="store-directory-content">
    <div className="store-buyer-note"><span aria-hidden="true">🛍️</span><p>{buyerCopy.note}</p></div>
    <div className="store-directory-heading"><div><span className="store-directory-overline">{t.explore}</span><h2>{t.heading}</h2><p>{t.subheading}</p></div>{category&&<button className="store-directory-clear" onClick={()=>setCategory("")}>{t.all}</button>}</div>
-   <div className="store-directory-grid">{categories.map((c,i)=><button type="button" key={c} className={"store-directory-category"+(category===c?" selected":"")} onClick={()=>setCategory(v=>v===c?"":c)}><img className="store-directory-category-image" src={images[i]} alt={c} loading="lazy"/><span className="store-directory-category-caption"><strong>{categoryNames[language][i]}</strong><span className="store-directory-arrow">↗</span></span></button>)}</div>
+   <div className="store-directory-grid">{categories.map((c,i)=><button type="button" key={c} className={"store-directory-category"+(category===c?" selected":"")} onClick={()=>setCategory(v=>v===c?"":c)}><img className="store-directory-category-image" src={images[c]} alt={c} loading="lazy" onError={(event)=>{const image=event.currentTarget;if(c==="Bebidas e distribuição"&&!image.dataset.fallback){image.dataset.fallback="true";image.src="https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?auto=format&fit=crop&w=1000&q=90";}}}/><span className="store-directory-category-caption"><strong>{categoryNames[language][i]}</strong><span className="store-directory-arrow">↗</span></span></button>)}</div>
    {!category&&!query&&recentStores.length>0&&<section className="store-directory-list store-recent-list"><div className="store-directory-heading"><div><span className="store-directory-overline">NOVIDADES</span><h2>{buyerCopy.recent}</h2><p>{buyerCopy.recentHint}</p></div></div><div className="store-cards-grid">{recentStores.map(s=><button type="button" className="store-business-card" key={"recent-"+s.id} onClick={()=>open(s.slug)}><div className="store-business-logo">{s.logo_path?<img src={publicImage(s.logo_path)} alt={"Logótipo "+s.store_name}/>:<span>{s.store_name.slice(0,2).toUpperCase()}</span>}</div><span><small>{s.category}</small><strong>{s.store_name}</strong><em>{[s.municipality,s.island].filter(Boolean).join(" · ")}</em>{s.has_transport&&<small className="store-own-delivery">✓ {t.transportYes}</small>}<b>{t.open} →</b></span></button>)}</div></section>}
    <section className="store-directory-list"><div className="store-directory-heading"><div><span className="store-directory-overline">{t.businesses}</span><h2>{category||t.allStores}</h2><p>{language==="en"?`${visibleStores.length} shops found`:language==="fr"?`${visibleStores.length} boutiques trouvées`:language==="es"?`${visibleStores.length} tiendas encontradas`:`${visibleStores.length} lojas encontradas`}</p></div></div>
     <div className="store-buyer-filters"><label><span>{language==="en"?"Island":language==="fr"?"Île":language==="es"?"Isla":"Ilha"}</span><select value={islandFilter} onChange={e=>{setIslandFilter(e.target.value);setMunicipalityFilter("");}}><option value="">{language==="en"?"All islands":language==="fr"?"Toutes les îles":language==="es"?"Todas las islas":"Todas as ilhas"}</option>{islands.map(i=><option key={i} value={i}>{i}</option>)}</select></label><label><span>{language==="en"?"Municipality":language==="fr"?"Municipalité":language==="es"?"Municipio":"Concelho"}</span><select value={municipalityFilter} onChange={e=>setMunicipalityFilter(e.target.value)}><option value="">{language==="en"?"All municipalities":language==="fr"?"Toutes les municipalités":language==="es"?"Todos los municipios":"Todos os concelhos"}</option>{availableMunicipalities.map(m=><option key={m} value={m}>{m}</option>)}</select></label>{(islandFilter||municipalityFilter||category||query)&&<button type="button" onClick={()=>{setIslandFilter("");setMunicipalityFilter("");setCategory("");setQuery("");}}>{language==="en"?"Clear filters":language==="fr"?"Effacer les filtres":language==="es"?"Limpiar filtros":"Limpar filtros"}</button>}</div>
