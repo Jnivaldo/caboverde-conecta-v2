@@ -25,6 +25,7 @@ export default function StoreBankDetailsPanel({ storeId, ownerId, onSaved }: Pro
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
+  const [otherBankSelected, setOtherBankSelected] = useState(false);
 
   useEffect(() => {
     let live = true;
@@ -37,12 +38,16 @@ export default function StoreBankDetailsPanel({ storeId, ownerId, onSaved }: Pro
         .maybeSingle();
       if (!live) return;
       if (loadError) setError("Não foi possível carregar os dados bancários. Confirme se a atualização da base de dados já foi instalada.");
-      else if (data) setDraft({
-        bank_name: data.bank_name || "",
+      else if (data) {
+        const bankName = data.bank_name || "";
+        setOtherBankSelected(Boolean(bankName) && !BANK_OPTIONS.includes(bankName));
+        setDraft({
+        bank_name: bankName,
         account_holder: data.bank_account_holder || "",
         nib: data.bank_nib || "",
         iban: data.bank_iban || ""
       });
+      }
       setLoading(false);
     }
     void load();
@@ -86,7 +91,7 @@ export default function StoreBankDetailsPanel({ storeId, ownerId, onSaved }: Pro
     setSaving(false);
   }
 
-  const selectedBank = BANK_OPTIONS.includes(draft.bank_name) ? draft.bank_name : draft.bank_name ? "Outro" : "";
+  const selectedBank = otherBankSelected ? "Outro" : BANK_OPTIONS.includes(draft.bank_name) ? draft.bank_name : "";
 
   return <section className="store-bank-panel" aria-labelledby="store-bank-title">
     <div className="store-bank-heading">
@@ -99,14 +104,14 @@ export default function StoreBankDetailsPanel({ storeId, ownerId, onSaved }: Pro
     </div>
     {loading ? <p className="store-bank-muted">A carregar dados bancários…</p> : <form onSubmit={save} className="store-bank-form">
       <label>Banco
-        <select value={selectedBank} onChange={e => setDraft(v => ({ ...v, bank_name: e.target.value === "Outro" ? "" : e.target.value }))} required>
+        <select value={selectedBank} onChange={e => { const value = e.target.value; setOtherBankSelected(value === "Outro"); setDraft(v => ({ ...v, bank_name: value === "Outro" ? "" : value })); }} required>
           <option value="" disabled>Selecione o banco</option>
           {BANK_OPTIONS.map(bank => <option key={bank} value={bank}>{bank}</option>)}
           <option value="Outro">Outro banco — indicar manualmente</option>
           <option value="Banco BIC Cabo Verde (em liquidação)" disabled>Banco BIC Cabo Verde — em liquidação</option>
         </select>
       </label>
-      {selectedBank === "Outro" && <label>Nome do banco
+      {otherBankSelected && <label>Nome do banco
         <input value={draft.bank_name} maxLength={100} autoComplete="organization" onChange={e => setDraft(v => ({ ...v, bank_name: e.target.value }))} placeholder="Escreva o nome do banco" required />
       </label>}
       <label>Titular da conta
