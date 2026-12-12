@@ -3700,7 +3700,7 @@ export default function App() {
 
         {tab === "admin" && (
           <section style={panelStyle}>
-            {canAdmin && <AdminErrorBoundary title="A moderação da Loja Conecta encontrou um erro ao carregar."><AdminStoreModeration canAdmin={canAdmin} userId={authUser?.id ?? null} /></AdminErrorBoundary>}
+            <AdminErrorBoundary title="A moderação da Loja Conecta encontrou um erro ao carregar."><AdminStoreModeration canAdmin={canAdmin} userId={authUser?.id ?? null} /></AdminErrorBoundary>
             <AdminErrorBoundary title="Os restantes módulos administrativos encontraram um erro ao carregar.">
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><FinancePanel canAdmin={canAdmin} /></React.Suspense>
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><MonetizationPanel canAdmin={canAdmin} /></React.Suspense>
