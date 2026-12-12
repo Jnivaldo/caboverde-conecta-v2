@@ -4,7 +4,7 @@ import { supabase } from "../lib/supabase";
 type StoreRow = {
   id: string; store_name: string; slug: string; category: string;
   description: string; island: string; municipality: string; whatsapp: string;
-  phone: string; logo_path: string | null; status: string; created_at: string;
+  phone: string; bank_name:string|null; bank_account_holder:string|null; bank_nib:string|null; bank_iban:string|null; logo_path: string | null; status: string; created_at: string;
 };
 type ProductRow = {
   id: string; store_id: string; name: string; description: string;
@@ -32,7 +32,7 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
     if (!canAdmin) { setLoading(false); return; }
     setLoading(true);
     const [storeResult, activeStoreResult, productResult, historyResult] = await Promise.all([
-      supabase.from("conecta_stores").select("id,store_name,slug,category,description,island,municipality,whatsapp,phone,logo_path,status,created_at").eq("status", "pending").order("created_at", { ascending: true }),
+      supabase.from("conecta_stores").select("id,store_name,slug,category,description,island,municipality,whatsapp,phone,bank_name,bank_account_holder,bank_nib,bank_iban,logo_path,status,created_at").eq("status", "pending").order("created_at", { ascending: true }),
       supabase.from("conecta_stores").select("id,store_name,slug,category,description,island,municipality,whatsapp,phone,logo_path,status,created_at").eq("status", "active").order("created_at", { ascending: false }),
       supabase.from("conecta_store_products").select("id,store_id,name,description,price_cve,image_path,status,created_at,store:conecta_stores(store_name)").eq("status", "pending").order("created_at", { ascending: true }),
       supabase.from("conecta_store_moderation_log").select("id,action,created_at,details,store:conecta_stores(store_name),product:conecta_store_products(name)").order("created_at", { ascending: false }).limit(20)
@@ -87,7 +87,7 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
   const normalizedSearch = searchTerm.trim().toLocaleLowerCase("pt-CV");
   const matches = (...values: (string | null | undefined)[]) =>
     !normalizedSearch || values.some(value => (value || "").toLocaleLowerCase("pt-CV").includes(normalizedSearch));
-  const visibleStores = stores.filter(store => matches(store.store_name, store.category, store.municipality, store.island, store.whatsapp, store.phone, store.description));
+  const visibleStores = stores.filter(store => matches(store.store_name, store.category, store.municipality, store.island, store.whatsapp, store.phone, store.description, store.bank_name, store.bank_account_holder, store.bank_nib, store.bank_iban));
   const visibleActiveStores = activeStores.filter(store => matches(store.store_name, store.category, store.municipality, store.island, store.whatsapp, store.phone, store.description));
   const visibleProducts = products.filter(product => matches(product.name, product.description, product.store?.[0]?.store_name));
 
@@ -136,6 +136,7 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
             <span style={{ alignSelf: "start", background: "#FEF3C7", color: "#92400E", borderRadius: 99, padding: "5px 10px", fontSize: 12, fontWeight: 800 }}>PENDENTE</span>
           </div>
           {store.description && <p style={{ color: "#334155", margin: 0, lineHeight: 1.5 }}>{store.description}</p>}
+          {(store.bank_name || store.bank_account_holder || store.bank_nib || store.bank_iban) && <div style={{ display:"grid", gap:4, padding:12, border:"1px solid #CBD5E1", borderRadius:10, background:"#F8FAFC" }}><strong style={{color:"#0F172A"}}>Dados bancários para pagamento</strong>{store.bank_name && <span style={{color:"#334155"}}>Banco: {store.bank_name}</span>}{store.bank_account_holder && <span style={{color:"#334155"}}>Titular: {store.bank_account_holder}</span>}{store.bank_nib && <span style={{color:"#334155"}}>NIB: {store.bank_nib}</span>}{store.bank_iban && <span style={{color:"#334155"}}>IBAN: {store.bank_iban}</span>}</div>}
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <button type="button" disabled={busy === "store:" + store.id} onClick={() => void moderate("store", store.id, "active")} style={{ ...action, background: "#166534", color: "#FFFFFF" }}>{busy === "store:" + store.id ? "A processar…" : "✓ Aprovar loja"}</button>
             <button type="button" disabled={busy === "store:" + store.id} onClick={() => void moderate("store", store.id, "rejected")} style={{ ...action, background: "#FEE2E2", color: "#991B1B" }}>Rejeitar</button>
