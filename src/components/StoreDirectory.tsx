@@ -97,7 +97,7 @@ export default function StoreDirectory({language="pt",user=null,canAdmin=false,o
  const refresh=useCallback(async()=>{
   setLoading(true);
   const [pub,mine]=await Promise.all([
-   supabase.from("conecta_stores").select("id,store_name,slug,category,description,island,municipality,whatsapp,phone,logo_path,has_transport,status,created_at").eq("status","active").order("store_name"),
+   supabase.from("conecta_stores").select("id,store_name,slug,category,description,island,municipality,whatsapp,phone,logo_path,cover_path,has_transport,status,created_at").eq("status","active").order("store_name"),
    user?supabase.from("conecta_stores").select("*").eq("owner_id",user.id).maybeSingle():Promise.resolve({data:null,error:null})
   ]);
   setStores((pub.data||[]) as Store[]); setLoadError(pub.error ? "A área de lojas ainda está a ser ligada à base de dados. Tente novamente mais tarde." : ""); if(pub.error) console.error(pub.error.message);
