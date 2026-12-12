@@ -4,6 +4,7 @@ import { supabase } from "./lib/supabase";
 import TranslatedListingContent from "./components/TranslatedListingContent";
 const TourismGuide = React.lazy(() => import("./components/TourismGuide"));
 const StoreDirectory = React.lazy(() => import("./components/StoreDirectory"));
+const ServicesHub = React.lazy(() => import("./components/ServicesHub"));
 const AdminStoreModeration = React.lazy(() => import("./components/AdminStoreModeration"));
 type SiteLanguage = "pt" | "en" | "fr" | "es";
 const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
@@ -1556,7 +1557,7 @@ function ListingDescription({ description, language = "pt" }: { description: str
 
 export default function App() {
   useEffect(() => { document.getElementById('homepage-seo-content')?.remove(); }, []);
-  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide" | "stores">(() => { const params = new URLSearchParams(window.location.search); return params.has("cv") ? "careers" : params.has("loja") ? "stores" : "home"; });
+  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide" | "stores" | "services">(() => { const params = new URLSearchParams(window.location.search); return params.has("cv") ? "careers" : params.has("loja") ? "stores" : params.has("servicos") ? "services" : "home"; });
   const [language, setLanguage] = useState<SiteLanguage>(() => {
     try {
       const saved = window.localStorage.getItem("cv-conecta-language");
@@ -2599,6 +2600,7 @@ export default function App() {
                 ...(authUser ? [{ key: "myListings", label: t("Os Meus Anúncios") }] : []),
                 { key: "home", label: t("Início") },
                 { key: "stores", label: t("Loja Conecta") },
+                { key: "services", label: t("Serviços Conecta") },
                 { key: "guide", label: t("INFO · Turismo & Guia") },
                 { key: "publish", label: t("Publicar Anúncio") },
                 { key: "requests", label: t("Procuro & Ofereço") },
@@ -3233,6 +3235,8 @@ export default function App() {
         )}
 
         {tab === "stores" && <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>A carregar lojas…</div>}><StoreDirectory language={language} user={authUser} onAuthClick={() => setTab("account")} /></React.Suspense>}
+
+        {tab === "services" && <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>A carregar Serviços Conecta…</div>}><ServicesHub language={language} /></React.Suspense>}
 
         {tab === "requests" && (
           <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>{t("A carregar Procuro & Ofereço…")}</div>}><ProcuroOfereco language={language} user={authUser} canAdmin={canAdmin} onAuthClick={() => setTab("account")} focusTarget={procurementFocus} /></React.Suspense>
