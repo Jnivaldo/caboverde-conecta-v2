@@ -3,12 +3,14 @@ create table if not exists public.conecta_store_bank_details (
   owner_id uuid not null references auth.users(id) on delete cascade,
   bank_name text not null,
   account_holder text not null,
+  account_number text,
   nib text,
   iban text,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   constraint conecta_store_bank_details_identifier_required check (
-    nullif(trim(coalesce(nib, '')), '') is not null
+    nullif(trim(coalesce(account_number, '')), '') is not null
+    or nullif(trim(coalesce(nib, '')), '') is not null
     or nullif(trim(coalesce(iban, '')), '') is not null
   )
 );
