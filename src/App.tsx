@@ -2,9 +2,9 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./responsive.css";import type { User } from "@supabase/supabase-js";
 import { supabase } from "./lib/supabase";
 import TranslatedListingContent from "./components/TranslatedListingContent";
-import TourismGuide from "./components/TourismGuide";
-import StoreDirectory from "./components/StoreDirectory";
-import AdminStoreModeration from "./components/AdminStoreModeration";
+const TourismGuide = React.lazy(() => import("./components/TourismGuide"));
+const StoreDirectory = React.lazy(() => import("./components/StoreDirectory"));
+const AdminStoreModeration = React.lazy(() => import("./components/AdminStoreModeration"));
 type SiteLanguage = "pt" | "en" | "fr" | "es";
 const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   pt: {},
@@ -3230,7 +3230,7 @@ export default function App() {
           </>
         )}
 
-        {tab === "stores" && <StoreDirectory language={language} user={authUser} canAdmin={canAdmin} onAuthClick={() => setTab("account")} />}
+        {tab === "stores" && <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>A carregar lojas…</div>}><StoreDirectory language={language} user={authUser} canAdmin={canAdmin} onAuthClick={() => setTab("account")} /></React.Suspense>}
 
         {tab === "requests" && (
           <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>{t("A carregar Procuro & Ofereço…")}</div>}><ProcuroOfereco language={language} user={authUser} canAdmin={canAdmin} onAuthClick={() => setTab("account")} focusTarget={procurementFocus} /></React.Suspense>
@@ -3250,6 +3250,7 @@ export default function App() {
         )}
 
         {tab === "guide" && (
+          <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>A carregar guia turístico…</div>}>
           <TourismGuide
             listings={listings}
             onOpenListing={openListingDetails}
@@ -3269,6 +3270,7 @@ export default function App() {
             }}
             onPublish={() => setTab("publish")}
           />
+          </React.Suspense>
         )}
 
         {tab === "publish" && (
@@ -3699,7 +3701,7 @@ export default function App() {
 
         {tab === "admin" && (
           <section style={panelStyle}>
-            <AdminErrorBoundary title="A moderação da Loja Conecta encontrou um erro ao carregar."><AdminStoreModeration canAdmin={canAdmin} userId={authUser?.id ?? null} /></AdminErrorBoundary>
+            <AdminErrorBoundary title="A moderação da Loja Conecta encontrou um erro ao carregar."><React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>A carregar moderação…</div>}><AdminStoreModeration canAdmin={canAdmin} userId={authUser?.id ?? null} /></React.Suspense></AdminErrorBoundary>
             <AdminErrorBoundary title="Os restantes módulos administrativos encontraram um erro ao carregar.">
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><FinancePanel canAdmin={canAdmin} /></React.Suspense>
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><MonetizationPanel canAdmin={canAdmin} /></React.Suspense>
