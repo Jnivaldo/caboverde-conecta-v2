@@ -188,6 +188,5 @@ export default function StoreDirectory({language="pt",user=null,onAuthClick}:Pro
     </>}
    </>)}
   </section>
-}
  </section>;
 }
