@@ -51,7 +51,8 @@ export default function ServicesHub({ language = "pt" }: { language?: Lang }) {
   const [category, setCategory] = useState("Todos");
   const [selected, setSelected] = useState<string | null>(null);
   const resultsRef = useRef<HTMLElement | null>(null);
-  const detailRef = useRef<HTMLElement | null>(null);\n  useEffect(() => { if (selected && detailRef.current) detailRef.current.scrollIntoView({ behavior: "smooth", block: "center" }); }, [selected]);
+  const detailRef = useRef<HTMLElement | null>(null);
+  useEffect(() => { if (selected && detailRef.current) detailRef.current.scrollIntoView({ behavior: "smooth", block: "center" }); }, [selected]);
   const filtered = useMemo(() => services.filter((service) => (category === "Todos" || service.category === category) && (service.title + " " + service.description + " " + service.category).toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())), [query, category]);
   const selectedService = services.find((service) => service.id === selected);
   const cardStyle: React.CSSProperties = { background: "linear-gradient(145deg,#17243a,#111c2e)", border: "1px solid rgba(148,163,184,.24)", borderRadius: 16, color: "#F8FAFC", textAlign: "left", cursor: "pointer", padding: "1rem", minHeight: 148, display: "flex", flexDirection: "column", gap: ".65rem", transition: "border-color .18s, transform .18s" };
