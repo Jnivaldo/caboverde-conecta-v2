@@ -148,7 +148,6 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
               <span>Banco: {bankByStore.get(store.id)?.bank_name}</span>
               <span>Titular: {bankByStore.get(store.id)?.account_holder}</span>
               {bankByStore.get(store.id)?.account_number && <span>Número de conta: {bankByStore.get(store.id)?.account_number}</span>}
-              {bankByStore.get(store.id)?.account_number && <span>Número de conta: {bankByStore.get(store.id)?.account_number}</span>}
             {bankByStore.get(store.id)?.nib && <span>NIB: {bankByStore.get(store.id)?.nib}</span>}
               {bankByStore.get(store.id)?.iban && <span>IBAN: {bankByStore.get(store.id)?.iban}</span>}
             </> : <span className="is-missing">O proprietário ainda não indicou os dados bancários.</span>}
