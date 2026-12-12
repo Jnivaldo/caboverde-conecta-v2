@@ -1043,6 +1043,49 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
             <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.query+" "+infoDirectoryIsland+" Cabo Verde")}`} target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",minHeight:38,padding:".5rem .7rem",borderRadius:9,background:"#0F766E",border:"1px solid #34D399",color:"#ECFDF5",fontWeight:850,fontSize:".8rem",textDecoration:"none"}}>{tr("Pesquisar nesta ilha ↗")}</a>
           </article>)}
         </div>
+        <div style={{marginTop:"1.1rem"}}>
+          <h4 style={{color:"#A7F3D0",fontSize:"1.02rem",margin:"0 0 .35rem"}}>{tr("Locais de culto identificados no Google Maps")}</h4>
+          <p style={{color:"#94A3B8",fontSize:".78rem",lineHeight:1.55,margin:"0 0 .8rem"}}>{tr("Diretório inicial de locais com ficha pública no Google Maps. A morada pode incluir Plus Code para facilitar a navegação. O telefone só aparece quando foi publicado; confirme sempre os dados e horários antes de se deslocar. A presença de uma ficha no Maps não significa que o Google tenha confirmado oficialmente a identidade do proprietário.")}</p>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,245px),1fr))",gap:".65rem"}}>
+            {[
+              {name:"Salão do Reino das Testemunhas de Jeová",denomination:"Testemunhas de Jeová",address:"WFGV+666, Praia, Santiago",phone:"",island:"Santiago"},
+              {name:"Salão do Reino das Testemunhas de Jeová",denomination:"Testemunhas de Jeová",address:"WFFH+992, Praia, Santiago",phone:"",island:"Santiago"},
+              {name:"Igreja Adventista do Sétimo Dia — Associação Cabo Verde",denomination:"Adventista do Sétimo Dia",address:"Avenida Amílcar Cabral 33, Plateau, Praia, Santiago",phone:"+238 261 39 63",island:"Santiago"},
+              {name:"Igreja Adventista do Sétimo Dia — Palmarejo",denomination:"Adventista do Sétimo Dia",address:"WF7C+XR2, Palmarejo, Praia, Santiago",phone:"",island:"Santiago"},
+              {name:"Igreja Adventista do 7.º Dia — Achadinha",denomination:"Adventista do Sétimo Dia",address:"WFFQ+HX5, Avenida Cidade de Lisboa, Praia, Santiago",phone:"",island:"Santiago"},
+              {name:"Igreja Adventista — Achada São Filipe",denomination:"Adventista do Sétimo Dia",address:"XF4J+WQM, Achada São Filipe, Praia, Santiago",phone:"+238 987 55 64",island:"Santiago"},
+              {name:"Igreja Adventista — ASA II",denomination:"Adventista do Sétimo Dia",address:"WF7J+M9P, Largo Kobom, Achada Santo António, Praia, Santiago",phone:"+238 981 38 02",island:"Santiago"},
+              {name:"Igreja do Nazareno — Plateau",denomination:"Igreja do Nazareno",address:"WFCV+FGW, Rua Abílio Macedo, Plateau, Praia, Santiago",phone:"+238 261 78 82",island:"Santiago"},
+              {name:"Igreja do Nazareno — Achada Santo António",denomination:"Igreja do Nazareno",address:"WF5M+R74, Rua 13 de Janeiro, Praia, Santiago",phone:"+238 586 70 96",island:"Santiago"},
+              {name:"Igreja do Nazareno — Palmarejo",denomination:"Igreja do Nazareno",address:"Palmarejo, Praia, Santiago",phone:"",island:"Santiago"},
+              {name:"Igreja Nova Apostólica — Fazenda",denomination:"Igreja Nova Apostólica",address:"WFFR+X9, Avenida Cidade de Lisboa, Fazenda, Praia, Santiago",phone:"+238 261 18 78",island:"Santiago"},
+              {name:"A Igreja de Jesus Cristo dos Santos dos Últimos Dias",denomination:"Santos dos Últimos Dias",address:"Edifício Império 2, Avenida Santiago, Praia, Santiago",phone:"",island:"Santiago"},
+              {name:"Praia Cape Verde Temple",denomination:"Santos dos Últimos Dias — templo",address:"Avenida Cidade de Lisboa, Praia, Santiago",phone:"+238 350 06 00",island:"Santiago"},
+              {name:"Shalom Cabo Verde",denomination:"Comunidade Católica Shalom",address:"Rua São Nicolau, n.º 79, Palmarejo, Praia, Santiago",phone:"+238 992 09 00",island:"Santiago"},
+              {name:"Salão do Reino das Testemunhas de Jeová — Espargos",denomination:"Testemunhas de Jeová",address:"Q356+5XJ, Espargos, Sal",phone:"",island:"Sal"},
+              {name:"Igreja Adventista do 7.º Dia — Espargos",denomination:"Adventista do Sétimo Dia",address:"Q345+894, Espargos, Sal",phone:"+238 975 94 64",island:"Sal"},
+              {name:"Igreja do Nazareno — Espargos",denomination:"Igreja do Nazareno",address:"Q334+R26, Espargos, Sal",phone:"+238 585 79 73",island:"Sal"},
+              {name:"Salão do Reino das Testemunhas de Jeová — Sal Rei",denomination:"Testemunhas de Jeová",address:"53GP+VJ3, Sal Rei, Boa Vista",phone:"+238 595 98 47",island:"Boa Vista"},
+              {name:"Igreja Adventista do Sétimo Dia — Sal Rei",denomination:"Adventista do Sétimo Dia",address:"53FP+W46, Sal Rei, Boa Vista",phone:"",island:"Boa Vista"},
+              {name:"Igreja do Nazareno — Riba d'Olte",denomination:"Igreja do Nazareno",address:"53GJ+WCX, Riba d'Olte, Sal Rei, Boa Vista",phone:"",island:"Boa Vista"},
+              {name:"Igreja Adventista do Sétimo Dia — Mindelo",denomination:"Adventista do Sétimo Dia",address:"V2Q6+WPC, Avenida 5 de Julho, Mindelo, São Vicente",phone:"+238 232 52 04",island:"São Vicente"},
+              {name:"Igreja do Nazareno de Mindelo",denomination:"Igreja do Nazareno",address:"V2R7+55Q, Largo Poeta José Lopes, Monte Sossego, Mindelo, São Vicente",phone:"+238 231 16 90",island:"São Vicente"},
+              {name:"Salão do Reino das Testemunhas de Jeová — Mindelo",denomination:"Testemunhas de Jeová",address:"V2HF+PG4, Mindelo, São Vicente",phone:"",island:"São Vicente"},
+              {name:"Salão do Reino das Testemunhas de Jeová — Bela Vista",denomination:"Testemunhas de Jeová",address:"V2JC+35, Bela Vista, Mindelo, São Vicente",phone:"",island:"São Vicente"},
+              {name:"A Igreja de Jesus Cristo dos Santos dos Últimos Dias — Mindelo",denomination:"Santos dos Últimos Dias",address:"Largo Medina Boé, Centro Histórico, Mindelo, São Vicente",phone:"",island:"São Vicente"},
+              {name:"Salão do Reino das Testemunhas de Jeová — São Filipe",denomination:"Testemunhas de Jeová",address:"VGW4+WP2, São Filipe, Fogo",phone:"",island:"Fogo"},
+              {name:"Igreja do Nazareno — São Filipe",denomination:"Igreja do Nazareno",address:"VGW2+V6M, Rua do Tribunal, São Filipe, Fogo",phone:"",island:"Fogo"},
+              {name:"Igreja Adventista do 7.º Dia — São Filipe",denomination:"Adventista do Sétimo Dia",address:"VGX6+35C, São Filipe, Fogo",phone:"",island:"Fogo"}
+            ].filter(place=>place.island===infoDirectoryIsland).map((place,index)=><article key={place.name+"-"+place.address} style={{display:"flex",flexDirection:"column",gap:".38rem",padding:".75rem",borderRadius:12,background:"#0B1728",border:"1px solid rgba(148,163,184,.28)"}}>
+              <span style={{fontSize:".67rem",fontWeight:850,color:"#6EE7B7",textTransform:"uppercase",letterSpacing:".04em"}}>{tr(place.denomination)}</span>
+              <strong style={{fontSize:".88rem",color:"#F8FAFC",lineHeight:1.4}}>{place.name}</strong>
+              <span style={{fontSize:".78rem",color:"#CBD5E1",lineHeight:1.45}}>{place.address}</span>
+              {place.phone&&<div style={{display:"flex",alignItems:"center",gap:".35rem",flexWrap:"wrap"}}><span style={{fontSize:".73rem",color:"#A7F3D0",fontWeight:800}}>{tr("Telefone:")}</span><PhoneActions numbers={place.phone} t={tr}/></div>}
+              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.name+" "+place.address+" Cabo Verde")}`} target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",minHeight:35,marginTop:".15rem",padding:".4rem .65rem",borderRadius:9,background:"#1E293B",border:"1px solid rgba(148,163,184,.45)",color:"#F8FAFC",fontWeight:800,fontSize:".77rem",textDecoration:"none"}}>{tr("Abrir no Google Maps ↗")}</a>
+            </article>)}
+          </div>
+          {![ "Santiago","Sal","Boa Vista","São Vicente","Fogo"].includes(infoDirectoryIsland)&&<p style={{color:"#CBD5E1",fontSize:".84rem",margin:".5rem 0 0"}}>{tr("Ainda estamos a confirmar fichas públicas de locais de culto nesta ilha. Use a pesquisa geral do Google Maps acima ou contacte a organização religiosa.")}</p>}
+        </div>
         <div style={{marginTop:".9rem",padding:".85rem",borderRadius:12,background:"rgba(15,23,42,.72)",border:"1px solid rgba(148,163,184,.3)"}}>
           <strong style={{display:"block",color:"#A7F3D0",marginBottom:".45rem"}}>{tr("Contactos e localizadores oficiais")}</strong>
           <div style={{display:"flex",gap:".5rem",flexWrap:"wrap",alignItems:"center"}}>
