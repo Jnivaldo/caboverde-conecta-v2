@@ -1,0 +1,109 @@
+import React, { useEffect, useState } from "react";
+import { supabase } from "../lib/supabase";
+import "./StoreBankDetailsPanel.css";
+
+type Props = { storeId: string; ownerId: string; storeStatus: string };
+type BankDetails = { bank_name: string; account_holder: string; nib: string; iban: string };
+
+const empty: BankDetails = { bank_name: "", account_holder: "", nib: "", iban: "" };
+
+export default function StoreBankDetailsPanel({ storeId, ownerId, storeStatus }: Props) {
+  const [draft, setDraft] = useState<BankDetails>(empty);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let live = true;
+    async function load() {
+      setLoading(true);
+      const { data, error: loadError } = await supabase
+        .from("conecta_store_bank_accounts")
+        .select("bank_name,account_holder,nib,iban")
+        .eq("store_id", storeId)
+        .maybeSingle();
+      if (!live) return;
+      if (loadError) setError("Não foi possível carregar os dados bancários. Confirme se a atualização da base de dados já foi instalada.");
+      else if (data) setDraft({
+        bank_name: data.bank_name || "",
+        account_holder: data.account_holder || "",
+        nib: data.nib || "",
+        iban: data.iban || ""
+      });
+      setLoading(false);
+    }
+    void load();
+    return () => { live = false; };
+  }, [storeId]);
+
+  async function save(event: React.FormEvent) {
+    event.preventDefault();
+    if (saving) return;
+    const bank_name = draft.bank_name.trim();
+    const account_holder = draft.account_holder.trim();
+    const nib = draft.nib.replace(/\s/g, "");
+    const iban = draft.iban.replace(/\s/g, "").toUpperCase();
+    if (bank_name.length < 2 || account_holder.length < 2 || (!nib && !iban)) {
+      setError("Indique o banco, o titular e pelo menos um identificador: NIB ou IBAN.");
+      return;
+    }
+    if (nib && !/^\d{10,40}$/.test(nib)) {
+      setError("O NIB deve conter apenas números (entre 10 e 40 dígitos).");
+      return;
+    }
+    if (iban && !/^CV[0-9A-Z]{20,40}$/.test(iban)) {
+      setError("Verifique o IBAN. Para Cabo Verde, deve começar por CV.");
+      return;
+    }
+    setSaving(true); setError(""); setNotice("");
+    const { error: saveError } = await supabase.from("conecta_store_bank_accounts").upsert({
+      store_id: storeId,
+      owner_id: ownerId,
+      bank_name,
+      account_holder,
+      nib: nib || null,
+      iban: iban || null
+    }, { onConflict: "store_id" });
+    if (saveError) setError(saveError.message || "Não foi possível guardar os dados bancários.");
+    else {
+      setDraft({ bank_name, account_holder, nib, iban });
+      setNotice(storeStatus === "active"
+        ? "Dados guardados. A loja voltou a aguardar aprovação para validar as novas instruções de pagamento."
+        : "Dados bancários guardados com segurança. A confirmação de pagamentos continuará a ser manual.");
+    }
+    setSaving(false);
+  }
+
+  return <section className="store-bank-panel" aria-labelledby="store-bank-title">
+    <div className="store-bank-heading">
+      <span className="store-bank-icon" aria-hidden="true">⌂</span>
+      <div>
+        <span className="store-directory-overline">RECEBIMENTOS DA LOJA</span>
+        <h3 id="store-bank-title">Dados bancários para receber pagamentos</h3>
+        <p>Indique a conta bancária da própria empresa ou loja.</p>
+      </div>
+    </div>
+    {loading ? <p className="store-bank-muted">A carregar dados bancários…</p> : <form onSubmit={save} className="store-bank-form">
+      <label>Banco
+        <input value={draft.bank_name} maxLength={100} autoComplete="organization" onChange={e => setDraft(v => ({ ...v, bank_name: e.target.value }))} placeholder="Ex.: Banco Comercial do Atlântico" required />
+      </label>
+      <label>Titular da conta
+        <input value={draft.account_holder} maxLength={120} autoComplete="name" onChange={e => setDraft(v => ({ ...v, account_holder: e.target.value }))} placeholder="Nome conforme consta no banco" required />
+      </label>
+      <div className="store-bank-fields">
+        <label>NIB
+          <input value={draft.nib} inputMode="numeric" maxLength={40} onChange={e => setDraft(v => ({ ...v, nib: e.target.value.replace(/[^0-9 ]/g, "") }))} placeholder="Número de identificação bancária" />
+        </label>
+        <label>IBAN
+          <input value={draft.iban} maxLength={42} autoCapitalize="characters" onChange={e => setDraft(v => ({ ...v, iban: e.target.value.toUpperCase() }))} placeholder="CV…" />
+        </label>
+      </div>
+      <small>Preencha pelo menos o NIB ou o IBAN. Estes dados não aparecem na montra pública. Serão usados apenas no fluxo de pagamento autorizado. Nunca introduza números de cartão, PIN ou palavras-passe.</small>
+      {error && <p className="store-bank-error" role="alert">{error}</p>}
+      {notice && <p className="store-bank-notice" role="status">{notice}</p>}
+      <button type="submit" disabled={saving}>{saving ? "A guardar…" : "Guardar dados bancários"}</button>
+    </form>}
+    <p className="store-bank-footnote">A transferência é feita diretamente para a conta da loja. O pagamento só será considerado confirmado depois da verificação manual do crédito bancário.</p>
+  </section>;
+}
