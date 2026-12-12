@@ -16,37 +16,91 @@ type OpportunityShowcaseProps = {
   language?: "pt" | "en" | "fr" | "es";
 };
 
-const opportunityPhoto = (request: ProcurementOpportunity) => {
-  const text = (request.title + " " + (request.description || "")).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  // Unsplash CDN image URLs are stable and avoid third-party hotlink pages.
-  if (/limpez|limpar|higien|faxin/.test(text)) return {
-    src: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=85",
-    fallback: "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1000&q=85"
-  };
-  if (/camareir|hotel|hosped|quarto|recepcao/.test(text)) return {
-    src: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=85",
-    fallback: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=85"
-  };
-  if (/cozin|chef|culin|cozinha|cozinheir/.test(text)) return {
-    src: "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1000&q=85",
-    fallback: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85"
-  };
-  if (/atendimento|restaurante|empregad|mesa|garcom|garcon|sala/.test(text)) return {
-    src: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=85",
-    fallback: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85"
-  };
-  if (/motorist|taxi|transporte|condutor/.test(text)) return {
-    src: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1000&q=85",
-    fallback: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=85"
-  };
-  if (/constr|pedreir|electric|eletric|canaliz|pintor|mecan/.test(text)) return {
-    src: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=85",
-    fallback: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=85"
-  };
-  return {
-    src: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85",
-    fallback: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=85"
-  };
+const opportunityPhoto = (request: ProcurementOpportunity, index: number) => {
+  const text = (request.title + " " + (request.description || "")).normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
+  // Each active flyer gets its own image slot. Similar job titles use different
+  // photographs, while the duplicated marquee copy reuses the same flyer image.
+  const photoSets = [
+    {
+      match: /limpez|limpar|higien|faxin/,
+      photos: [
+        "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1528740561666-dc2479dc08ab?auto=format&fit=crop&w=1000&q=85"
+      ]
+    },
+    {
+      match: /camareir|hotel|hosped|quarto|recepcao/,
+      photos: [
+        "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1000&q=85"
+      ]
+    },
+    {
+      match: /cozin|chef|culin/,
+      photos: [
+        "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1556909190-eccf4a8bf3f0?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85&sat=-10"
+      ]
+    },
+    {
+      match: /atendimento|restaurante|empregad|mesa|garcom|garcon|sala/,
+      photos: [
+        "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1000&q=85"
+      ]
+    },
+    {
+      match: /motorist|taxi|transporte|condutor/,
+      photos: [
+        "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1000&q=85"
+      ]
+    },
+    {
+      match: /constr|pedreir|electric|eletric|canaliz|pintor|mecan/,
+      photos: [
+        "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1503387762-592a5858b0d4?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=85&sat=-15",
+        "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1000&q=85",
+        "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1000&q=85"
+      ]
+    }
+  ];
+  const set = photoSets.find((candidate) => candidate.match.test(text));
+  const generalPhotos = [
+    "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85",
+    "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1000&q=85",
+    "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85",
+    "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=85",
+    "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=85",
+    "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85&sat=-15"
+  ];
+  const photos = set?.photos ?? generalPhotos;
+  const fallbacks = generalPhotos;
+  const slot = index % photos.length;
+  return { src: photos[slot], fallback: fallbacks[index % fallbacks.length] };
 };
 
 const OPPORTUNITY_TYPES = [
@@ -338,7 +392,7 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
               {[0, 1].map((groupIndex) => (
                 <div className="opportunity-request-group" key={groupIndex} aria-hidden={groupIndex === 1 || undefined}>
                   {procurementOpportunities.map((request) => {
-                    const photo = opportunityPhoto(request);
+                    const photo = opportunityPhoto(request, procurementOpportunities.findIndex((item) => item.id === request.id));
                     return (
                       <button key={request.id + (groupIndex ? "-loop" : "-main")} type="button" className="opportunity-request-card" onClick={() => onSelectProcurement(request.id)} tabIndex={groupIndex ? -1 : 0}>
                         <span className="opportunity-request-photo-wrap">
