@@ -2,12 +2,12 @@ import React, { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 import "./StoreBankDetailsPanel.css";
 
-type Props = { storeId: string; ownerId: string; storeStatus: string };
+type Props = { storeId: string; ownerId: string };
 type BankDetails = { bank_name: string; account_holder: string; nib: string; iban: string };
 
 const empty: BankDetails = { bank_name: "", account_holder: "", nib: "", iban: "" };
 
-export default function StoreBankDetailsPanel({ storeId, ownerId, storeStatus }: Props) {
+export default function StoreBankDetailsPanel({ storeId, ownerId }: Props) {
   const [draft, setDraft] = useState<BankDetails>(empty);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -19,17 +19,17 @@ export default function StoreBankDetailsPanel({ storeId, ownerId, storeStatus }:
     async function load() {
       setLoading(true);
       const { data, error: loadError } = await supabase
-        .from("conecta_store_bank_accounts")
-        .select("bank_name,account_holder,nib,iban")
-        .eq("store_id", storeId)
+        .from("conecta_stores")
+        .select("bank_name,bank_account_holder,bank_nib,bank_iban")
+        .eq("id", storeId)
         .maybeSingle();
       if (!live) return;
       if (loadError) setError("Não foi possível carregar os dados bancários. Confirme se a atualização da base de dados já foi instalada.");
       else if (data) setDraft({
         bank_name: data.bank_name || "",
-        account_holder: data.account_holder || "",
-        nib: data.nib || "",
-        iban: data.iban || ""
+        account_holder: data.bank_account_holder || "",
+        nib: data.bank_nib || "",
+        iban: data.bank_iban || ""
       });
       setLoading(false);
     }
@@ -57,20 +57,16 @@ export default function StoreBankDetailsPanel({ storeId, ownerId, storeStatus }:
       return;
     }
     setSaving(true); setError(""); setNotice("");
-    const { error: saveError } = await supabase.from("conecta_store_bank_accounts").upsert({
-      store_id: storeId,
-      owner_id: ownerId,
+    const { error: saveError } = await supabase.from("conecta_stores").update({
       bank_name,
-      account_holder,
-      nib: nib || null,
-      iban: iban || null
-    }, { onConflict: "store_id" });
+      bank_account_holder: account_holder,
+      bank_nib: nib || null,
+      bank_iban: iban || null
+    }).eq("id", storeId).eq("owner_id", ownerId);
     if (saveError) setError(saveError.message || "Não foi possível guardar os dados bancários.");
     else {
       setDraft({ bank_name, account_holder, nib, iban });
-      setNotice(storeStatus === "active"
-        ? "Dados guardados. A loja voltou a aguardar aprovação para validar as novas instruções de pagamento."
-        : "Dados bancários guardados com segurança. A confirmação de pagamentos continuará a ser manual.");
+      setNotice("Dados bancários guardados. Não aparecem na montra pública; serão apresentados ao comprador no passo de pagamento quando o checkout estiver ativado. A confirmação da transferência continuará a ser manual.");
     }
     setSaving(false);
   }
@@ -99,7 +95,7 @@ export default function StoreBankDetailsPanel({ storeId, ownerId, storeStatus }:
           <input value={draft.iban} maxLength={42} autoCapitalize="characters" onChange={e => setDraft(v => ({ ...v, iban: e.target.value.toUpperCase() }))} placeholder="CV…" />
         </label>
       </div>
-      <small>Preencha pelo menos o NIB ou o IBAN. Estes dados não aparecem na montra pública. Serão usados apenas no fluxo de pagamento autorizado. Nunca introduza números de cartão, PIN ou palavras-passe.</small>
+      <small>Preencha pelo menos o NIB ou o IBAN. Estes dados não aparecem na montra pública. Serão apresentados ao comprador no fluxo de pagamento da encomenda, depois de o checkout ser ativado. Nunca introduza números de cartão, PIN ou palavras-passe.</small>
       {error && <p className="store-bank-error" role="alert">{error}</p>}
       {notice && <p className="store-bank-notice" role="status">{notice}</p>}
       <button type="submit" disabled={saving}>{saving ? "A guardar…" : "Guardar dados bancários"}</button>
