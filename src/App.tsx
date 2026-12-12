@@ -1618,6 +1618,7 @@ export default function App() {
   const [auditLogs, setAuditLogs] = useState<string[]>([]);
   const [authUser, setAuthUser] = useState<User | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
+  const [authInitIssue, setAuthInitIssue] = useState(false);
   const [canAdmin, setCanAdmin] = useState(false);
   const [adminAccessStatus, setAdminAccessStatus] = useState<{ kind: "checking" | "allowed" | "denied" | "error" | "signed_out"; message: string }>({ kind: "checking", message: "A verificar autorização administrativa…" });
   const [accountEmail, setAccountEmail] = useState("");
@@ -1631,24 +1632,49 @@ export default function App() {
   useEffect(() => {
     let active = true;
     let receivedAuthEvent = false;
+    const sessionInitTimeout = window.setTimeout(() => {
+      if (!active || receivedAuthEvent) return;
+      console.error("Tempo limite ao inicializar a sessão Supabase. A interface foi desbloqueada sem assumir que o utilizador está autenticado.");
+      setAuthInitIssue(true);
+      setAuthLoading(false);
+    }, 15000);
+
     const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
       // INITIAL_SESSION is only the first snapshot; do not let an early empty
       // snapshot suppress the persisted-session lookup below.
       if (event !== "INITIAL_SESSION") receivedAuthEvent = true;
       if (!active) return;
+      window.clearTimeout(sessionInitTimeout);
+      setAuthInitIssue(false);
       setAuthUser(session?.user ?? null);
       setAuthLoading(false);
     });
 
-    void supabase.auth.getSession().then(({ data, error }) => {
-      if (!active || receivedAuthEvent) return;
-      if (error) console.error("Falha ao recuperar sessão:", error.message);
-      setAuthUser(data.session?.user ?? null);
-      setAuthLoading(false);
-    });
+    void supabase.auth.getSession()
+      .then(({ data, error }) => {
+        if (!active || receivedAuthEvent) return;
+        window.clearTimeout(sessionInitTimeout);
+        if (error) {
+          console.error("Falha ao recuperar sessão:", error.message);
+          setAuthInitIssue(true);
+        } else {
+          setAuthInitIssue(false);
+        }
+        setAuthUser(data.session?.user ?? null);
+        setAuthLoading(false);
+      })
+      .catch((error: unknown) => {
+        if (!active || receivedAuthEvent) return;
+        window.clearTimeout(sessionInitTimeout);
+        console.error("Erro inesperado ao recuperar sessão:", error);
+        setAuthInitIssue(true);
+        setAuthUser(null);
+        setAuthLoading(false);
+      });
 
     return () => {
       active = false;
+      window.clearTimeout(sessionInitTimeout);
       listener.subscription.unsubscribe();
     };
   }, []);
@@ -3509,7 +3535,10 @@ export default function App() {
               {authLoading ? (
                 <span style={{ color: "#B5C3D8", fontSize: "0.88rem" }}>{t("A verificar sessão segura...")}</span>
               ) : (
-                <React.Suspense fallback={<span style={{ color: "#AFC0D6" }}>{t("A carregar autenticação segura…")}</span>}><AuthPanel language={language} user={authUser} onSignedIn={(user) => { setAuthUser(user); setAccountEmail(user.email ?? ""); }} onSignedOut={() => { setAuthUser(null); setAccountEmail(""); setListings([]); }} /></React.Suspense>
+                <>
+                  {authInitIssue && <p role="alert" style={{ margin: "0 0 0.75rem", color: "#FBBF24", fontSize: "0.85rem", lineHeight: 1.5 }}>Não foi possível confirmar a sessão automaticamente. A área de autenticação foi desbloqueada; atualize a página e tente novamente. Se o problema continuar, envie apenas a mensagem de erro da Consola, sem tokens nem URLs de autenticação.</p>}
+                  <React.Suspense fallback={<span style={{ color: "#AFC0D6" }}>{t("A carregar autenticação segura…")}</span>}><AuthPanel language={language} user={authUser} onSignedIn={(user) => { setAuthUser(user); setAccountEmail(user.email ?? ""); }} onSignedOut={() => { setAuthUser(null); setAccountEmail(""); setListings([]); }} /></React.Suspense>
+                </>
               )}
             </div>
 
