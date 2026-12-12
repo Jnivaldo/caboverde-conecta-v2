@@ -130,16 +130,18 @@ export default function StoreCheckout({ store, products }: Props) {
       <label>Telefone / WhatsApp<input required type="tel" inputMode="tel" maxLength={24} placeholder="+238 ..." value={customer.phone} onChange={e => setCustomer(v => ({ ...v, phone: e.target.value }))} /></label>
       <div className="store-checkout-location"><label>Ilha<select value={customer.island} onChange={e => setCustomer(v => ({ ...v, island: e.target.value, municipality: municipalities[e.target.value]?.[0] || "" }))}>{islands.map(i => <option key={i}>{i}</option>)}</select></label><label>Concelho<select required value={customer.municipality} onChange={e => setCustomer(v => ({ ...v, municipality: e.target.value }))}>{(municipalities[customer.island] || []).map(m => <option key={m}>{m}</option>)}</select></label></div>
       <label>Localidade / zona (opcional)<input maxLength={120} value={customer.locality} onChange={e => setCustomer(v => ({ ...v, locality: e.target.value }))} placeholder="Bairro, zona ou ponto de referência" /></label>
-      <fieldset><legend>Como pretende receber ou consumir?</legend>
-        {isFoodVenue && <label className="store-checkout-radio"><input type="radio" checked={fulfillment === "dine_in"} onChange={() => changeFulfillment("dine_in")} /> Consumir no estabelecimento</label>}
-        <label className="store-checkout-radio"><input type="radio" checked={fulfillment === "pickup"} onChange={() => changeFulfillment("pickup")} /> Levantar no estabelecimento</label>
-        <label className="store-checkout-radio"><input type="radio" checked={fulfillment === "delivery"} onChange={() => changeFulfillment("delivery")} /> Receber por entrega</label>
+      <fieldset className="store-checkout-choice-group"><legend>Como pretende receber ou consumir?</legend>
+        <p className="store-checkout-group-hint">Escolha a forma mais conveniente para si.</p>
+        {isFoodVenue && <label className="store-checkout-radio store-checkout-choice store-checkout-choice--dine"><input type="radio" checked={fulfillment === "dine_in"} onChange={() => changeFulfillment("dine_in")} /><span className="store-checkout-choice-copy"><strong>Consumir no estabelecimento</strong><small>Desfrute da sua compra no local.</small></span><span className="store-checkout-choice-mark" aria-hidden="true">✓</span></label>}
+        <label className="store-checkout-radio store-checkout-choice store-checkout-choice--pickup"><input type="radio" checked={fulfillment === "pickup"} onChange={() => changeFulfillment("pickup")} /><span className="store-checkout-choice-copy"><strong>Levantar no estabelecimento</strong><small>Recolha a encomenda diretamente na loja.</small></span><span className="store-checkout-choice-mark" aria-hidden="true">✓</span></label>
+        <label className="store-checkout-radio store-checkout-choice store-checkout-choice--delivery"><input type="radio" checked={fulfillment === "delivery"} onChange={() => changeFulfillment("delivery")} /><span className="store-checkout-choice-copy"><strong>Receber por entrega</strong><small>Combine a entrega na sua localidade.</small></span><span className="store-checkout-choice-mark" aria-hidden="true">✓</span></label>
       </fieldset>
-      {fulfillment === "delivery" && <fieldset><legend>Como pretende organizar a entrega?</legend>
-        {store.has_transport && <label className="store-checkout-radio"><input type="radio" checked={delivery === "store_delivery"} onChange={() => setDelivery("store_delivery")} /> Transporte próprio da loja (a confirmar)</label>}
-        <label className="store-checkout-radio"><input type="radio" checked={delivery === "external_transport"} onChange={() => setDelivery("external_transport")} /> Quero combinar transporte externo na minha localidade</label>
-        <label className="store-checkout-radio"><input type="radio" checked={delivery === "contact_store"} onChange={() => setDelivery("contact_store")} /> Quero combinar diretamente com a loja</label>
-        <small>Escolher uma opção não reserva um táxi nem confirma disponibilidade. A entrega será combinada diretamente com a loja ou transportador.</small>
+      {fulfillment === "delivery" && <fieldset className="store-checkout-choice-group store-checkout-delivery-group"><legend>Como pretende organizar a entrega?</legend>
+        <p className="store-checkout-group-hint">A escolha ajuda a loja a perceber como prefere receber a encomenda.</p>
+        {store.has_transport && <label className="store-checkout-radio store-checkout-choice store-checkout-delivery-choice store-checkout-delivery-choice--store"><input type="radio" checked={delivery === "store_delivery"} onChange={() => setDelivery("store_delivery")} /><span className="store-checkout-choice-copy"><strong>Transporte próprio da loja</strong><small>A loja confirma a disponibilidade e os custos.</small></span><span className="store-checkout-choice-mark" aria-hidden="true">✓</span></label>}
+        <label className="store-checkout-radio store-checkout-choice store-checkout-delivery-choice store-checkout-delivery-choice--external"><input type="radio" checked={delivery === "external_transport"} onChange={() => setDelivery("external_transport")} /><span className="store-checkout-choice-copy"><strong>Procurar transporte externo</strong><small>Veja transportadores anunciados na sua localidade.</small></span><span className="store-checkout-choice-mark" aria-hidden="true">✓</span></label>
+        <label className="store-checkout-radio store-checkout-choice store-checkout-delivery-choice store-checkout-delivery-choice--direct"><input type="radio" checked={delivery === "contact_store"} onChange={() => setDelivery("contact_store")} /><span className="store-checkout-choice-copy"><strong>Combinar diretamente com a loja</strong><small>Fale com o vendedor para acertar os detalhes.</small></span><span className="store-checkout-choice-mark" aria-hidden="true">✓</span></label>
+        <small className="store-checkout-disclaimer">A seleção não reserva um táxi nem confirma disponibilidade. A entrega será combinada diretamente com a loja ou com o transportador.</small>
       </fieldset>}
       {fulfillment === "delivery" && delivery === "external_transport" && <div className="store-checkout-transporters" aria-live="polite">
         <strong>Transportadores anunciados nesta localidade</strong>
@@ -148,8 +150,12 @@ export default function StoreCheckout({ store, products }: Props) {
           const phone = whatsappDigits(provider.phone || "");
           const message = "Olá! Encontrei o seu anúncio no CaboVerde Conecta e gostaria de combinar um transporte em " + customer.municipality + ", " + customer.island + ". Pode informar-me sobre disponibilidade e preço?";
           return <article className="store-checkout-transporter" key={provider.id}>
-            <div><strong>{provider.title}</strong><small>{provider.subcategory || "Táxi e transfer"} · {provider.municipality}, {provider.island}</small></div>
-            {whatsapp ? <a href={"https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(message)} target="_blank" rel="noopener noreferrer">Contactar por WhatsApp ↗</a> : phone ? <a href={"tel:+" + phone}>Ligar para o transportador ↗</a> : <span>Contacto não disponível</span>}
+            <div className="store-checkout-transporter-info">
+              <span className="store-checkout-transporter-kicker">TRANSPORTADOR LOCAL</span>
+              <strong>{provider.title}</strong>
+              <small><span>{provider.subcategory || "Táxi e transfer"}</span><span aria-hidden="true"> · </span><span>{provider.municipality}, {provider.island}</span></small>
+            </div>
+            {whatsapp ? <a href={"https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(message)} target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◉</span> Contactar por WhatsApp <span aria-hidden="true">↗</span></a> : phone ? <a href={"tel:+" + phone}>Ligar para o transportador ↗</a> : <span>Contacto não disponível</span>}
           </article>;
         }) : <p>Ainda não há anúncios de táxi ou transfer publicados em {customer.municipality}, {customer.island}. Pode combinar diretamente com a loja.</p>}
         <small>Os contactos são feitos diretamente. A plataforma não reserva transporte nem confirma disponibilidade ou preço.</small>
