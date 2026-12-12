@@ -147,3 +147,18 @@
  .store-checkout-customer-heading{align-items:flex-start;padding:.8rem}
  .store-checkout-customer-heading>small{font-size:.52rem}
 }
+
+
+/* Bank transfer instructions supplied by each merchant */
+.store-bank-details{display:grid;gap:.7rem;margin:.35rem 0;padding:1rem;border:1px solid #B7C9DC;border-left:4px solid #168B68;border-radius:12px;background:#F7FAFC;color:#0F172A}
+.store-bank-details>p{margin:0;color:#334155;font-size:.82rem;line-height:1.5}
+.store-bank-details label{display:grid;gap:.35rem;color:#1E293B;font-size:.8rem;font-weight:800}
+.store-bank-details .store-form-input{box-sizing:border-box;width:100%;min-height:44px;padding:.65rem .75rem;border:1px solid #94A3B8;border-radius:8px;background:#fff;color:#0F172A;font:inherit}
+.store-bank-details>small{color:#475569;font-size:.73rem;line-height:1.5}
+.store-payment-instructions{display:grid;gap:.55rem;margin:.5rem 0;padding:1rem;border:1px solid rgba(131,227,194,.38);border-radius:12px;background:#13283D}
+.store-payment-instructions h3{margin:0;color:#A9F1D7;font-size:1rem}
+.store-payment-instructions p{margin:0;color:#DCE7F3;font-size:.8rem;line-height:1.5}
+.store-payment-instructions dl{display:grid;grid-template-columns:minmax(110px,.35fr) minmax(0,1fr);gap:.4rem .8rem;margin:0}
+.store-payment-instructions dt{color:#AFC0D6;font-size:.75rem;font-weight:700}
+.store-payment-instructions dd{margin:0;color:#fff;font-size:.83rem;font-weight:850;overflow-wrap:anywhere}
+@media(max-width:600px){.store-payment-instructions dl{grid-template-columns:1fr;gap:.15rem}.store-payment-instructions dd{margin-bottom:.45rem}}
