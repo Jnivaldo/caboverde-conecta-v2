@@ -60,15 +60,14 @@ set search_path = ''
 as $$
 declare
   v_owner_id uuid;
-  v_store_status text;
   v_admin boolean := (select private.is_conecta_admin());
 begin
   if auth.uid() is null then
     raise exception 'Inicie sessão para gerir os dados bancários.';
   end if;
 
-  select s.owner_id, s.status
-    into v_owner_id, v_store_status
+  select s.owner_id
+    into v_owner_id
   from public.conecta_stores s
   where s.id = new.store_id;
 
@@ -87,18 +86,6 @@ begin
     end if;
   elsif new.owner_id is distinct from v_owner_id then
     raise exception 'O proprietário dos dados bancários não corresponde ao proprietário da loja.';
-  end if;
-
-  if not v_admin and v_store_status = 'active' and (
-       tg_op = 'INSERT'
-       or new.bank_name is distinct from old.bank_name
-       or new.account_holder is distinct from old.account_holder
-       or new.nib is distinct from old.nib
-       or new.iban is distinct from old.iban
-  ) then
-    update public.conecta_stores
-       set status = 'pending'
-     where id = new.store_id and status = 'active';
   end if;
 
   new.updated_at := now();
