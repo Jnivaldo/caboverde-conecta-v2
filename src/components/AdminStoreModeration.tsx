@@ -9,9 +9,9 @@ type StoreRow = {
 type ProductRow = {
   id: string; store_id: string; name: string; description: string;
   price_cve: number; image_path: string | null; status: string; created_at: string;
-  store: { store_name: string } | null;
+  store: { store_name: string }[];
 };
-type ModerationLogRow = { id: number; action: string; created_at: string; details: Record<string, unknown> | null; store: { store_name: string } | null; product: { name: string } | null };
+type ModerationLogRow = { id: number; action: string; created_at: string; details: Record<string, unknown> | null; store: { store_name: string } | null; product: { name: string }[] };
 type Props = { canAdmin: boolean; userId: string | null };
 
 const dateLabel = (value: string) => new Intl.DateTimeFormat("pt-CV", {
@@ -150,7 +150,7 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
           <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
             <div style={{ display: "grid", gap: 4 }}>
               <strong style={{ fontSize: 17 }}>{product.name}</strong>
-              <span style={{ color: "#475569" }}>Loja: {product.store?.store_name || "Loja não identificada"}</span>
+              <span style={{ color: "#475569" }}>Loja: {product.store?.[0]?.store_name || "Loja não identificada"}</span>
               <span style={{ color: "#475569" }}>{new Intl.NumberFormat("pt-CV").format(Number(product.price_cve))} CVE</span>
               <span style={{ color: "#64748B", fontSize: 12 }}>Submetido em {dateLabel(product.created_at)}</span>
             </div>
@@ -172,7 +172,7 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
           const approved = entry.action === "approved";
           const rejected = entry.action === "rejected";
           const label = approved ? "Aprovado" : rejected ? "Rejeitado" : entry.action === "suspended" ? "Suspenso" : "Reativado";
-          const subject = entry.product?.name ? `Produto: ${entry.product.name}` : entry.store?.store_name ? `Loja: ${entry.store.store_name}` : "Item da Loja Conecta";
+          const subject = entry.product?.[0]?.name ? `Produto: ${entry.product[0].name}` : entry.store?.[0]?.store_name ? `Loja: ${entry.store[0].store_name}` : "Item da Loja Conecta";
           return <article key={entry.id} style={{ ...card, gridTemplateColumns: "minmax(0,1fr) auto", alignItems: "center" }}>
             <div style={{ display: "grid", gap: 4 }}>
               <strong style={{ color: "#0F172A" }}>{subject}</strong>
