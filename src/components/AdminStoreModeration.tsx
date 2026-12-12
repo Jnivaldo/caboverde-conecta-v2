@@ -1,11 +1,13 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
+import "./AdminStoreModeration.css";
 
 type StoreRow = {
   id: string; store_name: string; slug: string; category: string;
   description: string; island: string; municipality: string; whatsapp: string;
   phone: string; logo_path: string | null; status: string; created_at: string;
 };
+type BankAccountRow = { store_id: string; bank_name: string; account_holder: string; nib: string | null; iban: string | null };
 type ProductRow = {
   id: string; store_id: string; name: string; description: string;
   price_cve: number; image_path: string | null; status: string; created_at: string;
@@ -23,6 +25,7 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
   const [activeStores, setActiveStores] = useState<StoreRow[]>([]);
   const [products, setProducts] = useState<ProductRow[]>([]);
   const [history, setHistory] = useState<ModerationLogRow[]>([]);
+  const [bankAccounts, setBankAccounts] = useState<Record<string, BankAccountRow>>({});
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
@@ -45,6 +48,13 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
       setActiveStores((activeStoreResult.data || []) as StoreRow[]);
       setProducts((productResult.data || []) as ProductRow[]);
       setHistory((historyResult.data || []) as ModerationLogRow[]);
+      const storeIds = [...(storeResult.data || []), ...(activeStoreResult.data || [])].map((store: any) => String(store.id));
+      if (storeIds.length) {
+        const bankResult = await supabase.from("conecta_store_bank_accounts")
+          .select("store_id,bank_name,account_holder,nib,iban").in("store_id", storeIds);
+        setBankAccounts(Object.fromEntries(((bankResult.data || []) as BankAccountRow[]).map(account => [account.store_id, account])));
+        if (bankResult.error) console.error("Não foi possível carregar os dados bancários das lojas:", bankResult.error);
+      } else setBankAccounts({});
       setNotice("");
     }
     setLoading(false);
@@ -87,7 +97,7 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
   const normalizedSearch = searchTerm.trim().toLocaleLowerCase("pt-CV");
   const matches = (...values: (string | null | undefined)[]) =>
     !normalizedSearch || values.some(value => (value || "").toLocaleLowerCase("pt-CV").includes(normalizedSearch));
-  const visibleStores = stores.filter(store => matches(store.store_name, store.category, store.municipality, store.island, store.whatsapp, store.phone, store.description));
+  const visibleStores = stores.filter(store => { const bank = bankAccounts[store.id]; return matches(store.store_name, store.category, store.municipality, store.island, store.whatsapp, store.phone, store.description, bank?.bank_name, bank?.account_holder, bank?.nib, bank?.iban); });
   const visibleActiveStores = activeStores.filter(store => matches(store.store_name, store.category, store.municipality, store.island, store.whatsapp, store.phone, store.description));
   const visibleProducts = products.filter(product => matches(product.name, product.description, product.store?.[0]?.store_name));
 
@@ -100,7 +110,7 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
     cursor: "pointer", minHeight: 40
   };
 
-  return <section aria-labelledby="admin-store-moderation-title" style={{ margin: "1.2rem 0", display: "grid", gap: 16 }}>
+  return <section className="admin-store-moderation" aria-labelledby="admin-store-moderation-title" style={{ margin: "1.2rem 0", display: "grid", gap: 16 }}>
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
       <div>
         <span style={{ color: "#2563EB", fontSize: 12, fontWeight: 800, letterSpacing: ".12em" }}>LOJA CONECTA · CONTROLO ADMINISTRATIVO</span>
@@ -136,6 +146,15 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
             <span style={{ alignSelf: "start", background: "#FEF3C7", color: "#92400E", borderRadius: 99, padding: "5px 10px", fontSize: 12, fontWeight: 800 }}>PENDENTE</span>
           </div>
           {store.description && <p style={{ color: "#334155", margin: 0, lineHeight: 1.5 }}>{store.description}</p>}
+          <div className="admin-store-bank-details">
+            <strong>Dados bancários para receber pagamentos</strong>
+            {bankAccounts[store.id] ? <>
+              <span>Banco: {bankAccounts[store.id].bank_name}</span>
+              <span>Titular: {bankAccounts[store.id].account_holder}</span>
+              {bankAccounts[store.id].nib && <span>NIB: {bankAccounts[store.id].nib}</span>}
+              {bankAccounts[store.id].iban && <span>IBAN: {bankAccounts[store.id].iban}</span>}
+            </> : <span className="is-missing">O proprietário ainda não indicou os dados bancários.</span>}
+          </div>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
             <button type="button" disabled={busy === "store:" + store.id} onClick={() => void moderate("store", store.id, "active")} style={{ ...action, background: "#166534", color: "#FFFFFF" }}>{busy === "store:" + store.id ? "A processar…" : "✓ Aprovar loja"}</button>
             <button type="button" disabled={busy === "store:" + store.id} onClick={() => void moderate("store", store.id, "rejected")} style={{ ...action, background: "#FEE2E2", color: "#991B1B" }}>Rejeitar</button>
@@ -158,6 +177,13 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
             <span style={{ alignSelf: "start", background: "#DCFCE7", color: "#166534", borderRadius: 99, padding: "5px 10px", fontSize: 12, fontWeight: 800 }}>ATIVA</span>
           </div>
           {store.description && <p style={{ color: "#334155", margin: 0, lineHeight: 1.5 }}>{store.description}</p>}
+          {bankAccounts[store.id] && <div className="admin-store-bank-details">
+            <strong>Dados bancários registados</strong>
+            <span>Banco: {bankAccounts[store.id].bank_name}</span>
+            <span>Titular: {bankAccounts[store.id].account_holder}</span>
+            {bankAccounts[store.id].nib && <span>NIB: {bankAccounts[store.id].nib}</span>}
+            {bankAccounts[store.id].iban && <span>IBAN: {bankAccounts[store.id].iban}</span>}
+          </div>}
         </article>)}
       </div>
       <div style={{ display: "grid", gap: 10 }}>
