@@ -9,7 +9,9 @@ type StoreRow = {
 type ProductRow = {
   id: string; store_id: string; name: string; description: string;
   price_cve: number; image_path: string | null; status: string; created_at: string;
+  store: { store_name: string } | null;
 };
+type ModerationLogRow = { id: number; action: string; created_at: string; details: Record<string, unknown> | null; store: { store_name: string } | null; product: { name: string } | null };
 type Props = { canAdmin: boolean; userId: string | null };
 
 const dateLabel = (value: string) => new Intl.DateTimeFormat("pt-CV", {
@@ -20,6 +22,7 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
   const [stores, setStores] = useState<StoreRow[]>([]);
   const [activeStores, setActiveStores] = useState<StoreRow[]>([]);
   const [products, setProducts] = useState<ProductRow[]>([]);
+  const [history, setHistory] = useState<ModerationLogRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
@@ -27,18 +30,20 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
   const load = useCallback(async () => {
     if (!canAdmin) { setLoading(false); return; }
     setLoading(true);
-    const [storeResult, activeStoreResult, productResult] = await Promise.all([
+    const [storeResult, activeStoreResult, productResult, historyResult] = await Promise.all([
       supabase.from("conecta_stores").select("id,store_name,slug,category,description,island,municipality,whatsapp,phone,logo_path,status,created_at").eq("status", "pending").order("created_at", { ascending: true }),
       supabase.from("conecta_stores").select("id,store_name,slug,category,description,island,municipality,whatsapp,phone,logo_path,status,created_at").eq("status", "active").order("created_at", { ascending: false }),
-      supabase.from("conecta_store_products").select("id,store_id,name,description,price_cve,image_path,status,created_at").eq("status", "pending").order("created_at", { ascending: true })
+      supabase.from("conecta_store_products").select("id,store_id,name,description,price_cve,image_path,status,created_at,store:conecta_stores(store_name)").eq("status", "pending").order("created_at", { ascending: true }),
+      supabase.from("conecta_store_moderation_log").select("id,action,created_at,details,store:conecta_stores(store_name),product:conecta_store_products(name)").order("created_at", { ascending: false }).limit(20)
     ]);
-    if (storeResult.error || activeStoreResult.error || productResult.error) {
-      console.error("Falha ao carregar a moderação da Loja Conecta:", storeResult.error || activeStoreResult.error || productResult.error);
+    if (storeResult.error || activeStoreResult.error || productResult.error || historyResult.error) {
+      console.error("Falha ao carregar a moderação da Loja Conecta:", storeResult.error || activeStoreResult.error || productResult.error || historyResult.error);
       setNotice("Não foi possível carregar a fila de moderação. Confirme a sessão da conta master e tente atualizar.");
     } else {
       setStores((storeResult.data || []) as StoreRow[]);
       setActiveStores((activeStoreResult.data || []) as StoreRow[]);
       setProducts((productResult.data || []) as ProductRow[]);
+      setHistory((historyResult.data || []) as ModerationLogRow[]);
       setNotice("");
     }
     setLoading(false);
@@ -145,6 +150,7 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
           <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
             <div style={{ display: "grid", gap: 4 }}>
               <strong style={{ fontSize: 17 }}>{product.name}</strong>
+              <span style={{ color: "#475569" }}>Loja: {product.store?.store_name || "Loja não identificada"}</span>
               <span style={{ color: "#475569" }}>{new Intl.NumberFormat("pt-CV").format(Number(product.price_cve))} CVE</span>
               <span style={{ color: "#64748B", fontSize: 12 }}>Submetido em {dateLabel(product.created_at)}</span>
             </div>
@@ -156,6 +162,25 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
             <button type="button" disabled={busy === "product:" + product.id} onClick={() => void moderate("product", product.id, "rejected")} style={{ ...action, background: "#FEE2E2", color: "#991B1B" }}>Rejeitar</button>
           </div>
         </article>)}
+      </div>
+      <div style={{ display: "grid", gap: 10 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+          <h3 style={{ color: "#0F172A", margin: "4px 0" }}>Histórico de moderação</h3>
+          <span style={{ color: "#475569", fontSize: 13 }}>Últimas {history.length} decisões</span>
+        </div>
+        {history.length === 0 ? <div style={card}><strong>Ainda não existem decisões registadas.</strong><span style={{ color: "#475569" }}>As aprovações e rejeições feitas pela administração aparecerão aqui.</span></div> : history.map(entry => {
+          const approved = entry.action === "approved";
+          const rejected = entry.action === "rejected";
+          const label = approved ? "Aprovado" : rejected ? "Rejeitado" : entry.action === "suspended" ? "Suspenso" : "Reativado";
+          const subject = entry.product?.name ? `Produto: ${entry.product.name}` : entry.store?.store_name ? `Loja: ${entry.store.store_name}` : "Item da Loja Conecta";
+          return <article key={entry.id} style={{ ...card, gridTemplateColumns: "minmax(0,1fr) auto", alignItems: "center" }}>
+            <div style={{ display: "grid", gap: 4 }}>
+              <strong style={{ color: "#0F172A" }}>{subject}</strong>
+              <span style={{ color: "#64748B", fontSize: 12 }}>{dateLabel(entry.created_at)}</span>
+            </div>
+            <span style={{ background: approved ? "#DCFCE7" : rejected ? "#FEE2E2" : "#FEF3C7", color: approved ? "#166534" : rejected ? "#991B1B" : "#92400E", borderRadius: 99, padding: "6px 10px", fontSize: 12, fontWeight: 800 }}>{label}</span>
+          </article>;
+        })}
       </div>
     </>}
   </section>;
