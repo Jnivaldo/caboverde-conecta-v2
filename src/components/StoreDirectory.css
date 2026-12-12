@@ -122,3 +122,21 @@
 .store-buyer-filters select:focus{outline:2px solid #36B98D;outline-offset:1px}
 .store-buyer-filters>button{min-height:42px;padding:.6rem .85rem;border:1px solid rgba(56,214,160,.38);border-radius:8px;background:#1B2B42;color:#A9F1D7;font-size:.75rem;font-weight:800;cursor:pointer}
 @media(max-width:620px){.store-buyer-filters{align-items:stretch;gap:.55rem;padding:.75rem}.store-buyer-filters label{min-width:100%;}.store-buyer-filters>button{width:100%}}
+
+
+/* Seller workspace refinement */
+.store-manager{padding:clamp(1rem,2.4vw,1.6rem);border:1px solid rgba(148,170,198,.28);border-radius:20px;background:linear-gradient(155deg,#111D31 0%,#0D1728 100%);box-shadow:0 18px 44px rgba(0,0,0,.18)}
+.store-manager-heading{padding-bottom:.9rem;border-bottom:1px solid rgba(181,195,216,.14)}
+.store-manager-heading h2{font-size:clamp(1.25rem,2.2vw,1.65rem);font-weight:900;letter-spacing:-.035em;color:#F8FAFC}
+.store-manager-form{width:100%;max-width:900px;box-sizing:border-box;margin:1.1rem 0;padding:clamp(1rem,2vw,1.35rem);border:1px solid rgba(148,170,198,.25);border-radius:16px;background:linear-gradient(160deg,#17263D,#111D30);box-shadow:0 12px 28px rgba(0,0,0,.13)}
+.store-manager-form label{gap:.45rem;color:#EAF1F8;font-size:.82rem;font-weight:800}
+.store-form-input{min-height:46px;border:1px solid #60758F;border-radius:9px;background:#0B1728;color:#F8FAFC}
+.store-manager-form small{color:#AFC0D6;font-size:.73rem;line-height:1.5}
+.store-own-products{gap:.75rem}
+.store-own-products article{padding:.85rem;border:1px solid rgba(148,170,198,.25);border-radius:13px;background:#15243A;box-shadow:0 5px 16px rgba(0,0,0,.1)}
+.store-own-products article>div:first-of-type strong{color:#F8FAFC;font-weight:850}
+.store-own-products small{color:#B9C9DA}
+.store-product-actions button{min-height:38px;padding:.55rem .8rem;border-radius:9px}
+.store-status{padding:1rem 1.1rem;border-radius:12px}
+.store-status strong{font-size:.95rem;font-weight:900}
+@media(max-width:620px){.store-manager{padding:.85rem;border-radius:15px}.store-manager-form{padding:.85rem}.store-manager-heading{gap:.7rem}}
