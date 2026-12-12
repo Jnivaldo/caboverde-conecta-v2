@@ -9,7 +9,9 @@ type StoreRow = {
 type ProductRow = {
   id: string; store_id: string; name: string; description: string;
   price_cve: number; image_path: string | null; status: string; created_at: string;
+  store: { store_name: string }[];
 };
+type ModerationLogRow = { id: number; action: string; created_at: string; details: Record<string, unknown> | null; store: { store_name: string }[]; product: { name: string }[] };
 type Props = { canAdmin: boolean; userId: string | null };
 
 const dateLabel = (value: string) => new Intl.DateTimeFormat("pt-CV", {
@@ -18,24 +20,31 @@ const dateLabel = (value: string) => new Intl.DateTimeFormat("pt-CV", {
 
 export default function AdminStoreModeration({ canAdmin, userId }: Props) {
   const [stores, setStores] = useState<StoreRow[]>([]);
+  const [activeStores, setActiveStores] = useState<StoreRow[]>([]);
   const [products, setProducts] = useState<ProductRow[]>([]);
+  const [history, setHistory] = useState<ModerationLogRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
 
   const load = useCallback(async () => {
     if (!canAdmin) { setLoading(false); return; }
     setLoading(true);
-    const [storeResult, productResult] = await Promise.all([
+    const [storeResult, activeStoreResult, productResult, historyResult] = await Promise.all([
       supabase.from("conecta_stores").select("id,store_name,slug,category,description,island,municipality,whatsapp,phone,logo_path,status,created_at").eq("status", "pending").order("created_at", { ascending: true }),
-      supabase.from("conecta_store_products").select("id,store_id,name,description,price_cve,image_path,status,created_at").eq("status", "pending").order("created_at", { ascending: true })
+      supabase.from("conecta_stores").select("id,store_name,slug,category,description,island,municipality,whatsapp,phone,logo_path,status,created_at").eq("status", "active").order("created_at", { ascending: false }),
+      supabase.from("conecta_store_products").select("id,store_id,name,description,price_cve,image_path,status,created_at,store:conecta_stores(store_name)").eq("status", "pending").order("created_at", { ascending: true }),
+      supabase.from("conecta_store_moderation_log").select("id,action,created_at,details,store:conecta_stores(store_name),product:conecta_store_products(name)").order("created_at", { ascending: false }).limit(20)
     ]);
-    if (storeResult.error || productResult.error) {
-      console.error("Falha ao carregar a moderação da Loja Conecta:", storeResult.error || productResult.error);
+    if (storeResult.error || activeStoreResult.error || productResult.error || historyResult.error) {
+      console.error("Falha ao carregar a moderação da Loja Conecta:", storeResult.error || activeStoreResult.error || productResult.error || historyResult.error);
       setNotice("Não foi possível carregar a fila de moderação. Confirme a sessão da conta master e tente atualizar.");
     } else {
       setStores((storeResult.data || []) as StoreRow[]);
+      setActiveStores((activeStoreResult.data || []) as StoreRow[]);
       setProducts((productResult.data || []) as ProductRow[]);
+      setHistory((historyResult.data || []) as ModerationLogRow[]);
       setNotice("");
     }
     setLoading(false);
@@ -70,7 +79,17 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
     setBusy(null);
   }
 
-  if (!canAdmin) return null;
+  if (!canAdmin) return <section aria-label="Loja Conecta — acesso administrativo" style={{ margin: "1.2rem 0", border: "1px solid #F59E0B", borderRadius: 14, padding: 16, background: "#FFFBEB", color: "#78350F" }}>
+    <strong style={{ display: "block", marginBottom: 5 }}>Loja Conecta — acesso administrativo</strong>
+    <span>O painel ainda não confirmou as permissões de administrador desta sessão. Confirme que entrou com a conta master e atualize esta área.</span>
+  </section>;
+
+  const normalizedSearch = searchTerm.trim().toLocaleLowerCase("pt-CV");
+  const matches = (...values: (string | null | undefined)[]) =>
+    !normalizedSearch || values.some(value => (value || "").toLocaleLowerCase("pt-CV").includes(normalizedSearch));
+  const visibleStores = stores.filter(store => matches(store.store_name, store.category, store.municipality, store.island, store.whatsapp, store.phone, store.description));
+  const visibleActiveStores = activeStores.filter(store => matches(store.store_name, store.category, store.municipality, store.island, store.whatsapp, store.phone, store.description));
+  const visibleProducts = products.filter(product => matches(product.name, product.description, product.store?.[0]?.store_name));
 
   const card: React.CSSProperties = {
     border: "1px solid #CBD5E1", borderRadius: 14, padding: 16,
@@ -91,14 +110,22 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
       <button type="button" onClick={() => void load()} disabled={loading} style={{ ...action, background: "#E2E8F0", color: "#0F172A" }}>↻ Atualizar fila</button>
     </div>
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))", gap: 10 }}>
-      <div style={{ ...card, background: "#EFF6FF", borderColor: "#93C5FD" }}><span style={{ color: "#1E40AF", fontWeight: 700 }}>Lojas pendentes</span><strong style={{ fontSize: 28, color: "#0F172A" }}>{stores.length}</strong></div>
-      <div style={{ ...card, background: "#F8FAFC" }}><span style={{ color: "#334155", fontWeight: 700 }}>Produtos pendentes</span><strong style={{ fontSize: 28, color: "#0F172A" }}>{products.length}</strong></div>
+      <div style={{ ...card, background: "#EFF6FF", borderColor: "#93C5FD" }}><span style={{ color: "#1E40AF", fontWeight: 700 }}>Lojas pendentes</span><strong style={{ fontSize: 28, color: "#0F172A" }}>{visibleStores.length}</strong></div>
+      <div style={{ ...card, background: "#F8FAFC" }}><span style={{ color: "#334155", fontWeight: 700 }}>Produtos pendentes</span><strong style={{ fontSize: 28, color: "#0F172A" }}>{visibleProducts.length}</strong></div>
     </div>
+    <input
+      type="search"
+      aria-label="Pesquisar lojas e produtos"
+      placeholder="Pesquisar por loja, produto, categoria, ilha, município ou contacto…"
+      value={searchTerm}
+      onChange={event => setSearchTerm(event.target.value)}
+      style={{ width: "100%", boxSizing: "border-box", minHeight: 46, border: "1px solid #94A3B8", borderRadius: 11, padding: "11px 14px", color: "#0F172A", background: "#FFFFFF", fontSize: 14, outlineColor: "#2563EB" }}
+    />
     {notice && <div role="status" style={{ border: "1px solid #93C5FD", background: "#EFF6FF", color: "#1E3A8A", borderRadius: 10, padding: 12 }}>{notice}</div>}
     {loading ? <p style={{ color: "#475569" }}>A carregar pedidos de aprovação…</p> : <>
       <div style={{ display: "grid", gap: 10 }}>
         <h3 style={{ color: "#0F172A", margin: "4px 0" }}>Lojas à espera de aprovação</h3>
-        {stores.length === 0 ? <div style={card}><strong>Não há lojas pendentes.</strong><span style={{ color: "#475569" }}>Quando uma empresa submeter o perfil, aparecerá aqui para análise.</span></div> : stores.map(store => <article key={store.id} style={card}>
+        {visibleStores.length === 0 ? <div style={card}><strong>Não há lojas pendentes.</strong><span style={{ color: "#475569" }}>Quando uma empresa submeter o perfil, aparecerá aqui para análise.</span></div> : visibleStores.map(store => <article key={store.id} style={card}>
           <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
             <div style={{ display: "grid", gap: 4 }}>
               <strong style={{ fontSize: 18 }}>{store.store_name}</strong>
@@ -116,11 +143,30 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
         </article>)}
       </div>
       <div style={{ display: "grid", gap: 10 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+          <h3 style={{ color: "#0F172A", margin: "4px 0" }}>Lojas publicadas e ativas</h3>
+          <span style={{ background: "#DCFCE7", color: "#166534", borderRadius: 99, padding: "5px 10px", fontSize: 12, fontWeight: 800 }}>{visibleActiveStores.length} ATIVAS</span>
+        </div>
+        {visibleActiveStores.length === 0 ? <div style={card}><strong>Ainda não há lojas publicadas.</strong><span style={{ color: "#475569" }}>As lojas aprovadas aparecerão aqui para consulta administrativa.</span></div> : visibleActiveStores.map(store => <article key={store.id} style={{ ...card, borderColor: "#86EFAC" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
+            <div style={{ display: "grid", gap: 4 }}>
+              <strong style={{ fontSize: 18 }}>{store.store_name}</strong>
+              <span style={{ color: "#475569" }}>{store.category} · {store.municipality}, {store.island}</span>
+              <span style={{ color: "#475569", fontSize: 13 }}>/{store.slug} · WhatsApp: {store.whatsapp || "Não indicado"}</span>
+              <span style={{ color: "#64748B", fontSize: 12 }}>Registada em {dateLabel(store.created_at)}</span>
+            </div>
+            <span style={{ alignSelf: "start", background: "#DCFCE7", color: "#166534", borderRadius: 99, padding: "5px 10px", fontSize: 12, fontWeight: 800 }}>ATIVA</span>
+          </div>
+          {store.description && <p style={{ color: "#334155", margin: 0, lineHeight: 1.5 }}>{store.description}</p>}
+        </article>)}
+      </div>
+      <div style={{ display: "grid", gap: 10 }}>
         <h3 style={{ color: "#0F172A", margin: "4px 0" }}>Produtos à espera de aprovação</h3>
-        {products.length === 0 ? <div style={card}><strong>Não há produtos pendentes.</strong></div> : products.map(product => <article key={product.id} style={card}>
+        {visibleProducts.length === 0 ? <div style={card}><strong>Não há produtos pendentes.</strong></div> : visibleProducts.map(product => <article key={product.id} style={card}>
           <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
             <div style={{ display: "grid", gap: 4 }}>
               <strong style={{ fontSize: 17 }}>{product.name}</strong>
+              <span style={{ color: "#475569" }}>Loja: {product.store?.[0]?.store_name || "Loja não identificada"}</span>
               <span style={{ color: "#475569" }}>{new Intl.NumberFormat("pt-CV").format(Number(product.price_cve))} CVE</span>
               <span style={{ color: "#64748B", fontSize: 12 }}>Submetido em {dateLabel(product.created_at)}</span>
             </div>
@@ -132,6 +178,25 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
             <button type="button" disabled={busy === "product:" + product.id} onClick={() => void moderate("product", product.id, "rejected")} style={{ ...action, background: "#FEE2E2", color: "#991B1B" }}>Rejeitar</button>
           </div>
         </article>)}
+      </div>
+      <div style={{ display: "grid", gap: 10 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+          <h3 style={{ color: "#0F172A", margin: "4px 0" }}>Histórico de moderação</h3>
+          <span style={{ color: "#475569", fontSize: 13 }}>Últimas {history.length} decisões</span>
+        </div>
+        {history.length === 0 ? <div style={card}><strong>Ainda não existem decisões registadas.</strong><span style={{ color: "#475569" }}>As aprovações e rejeições feitas pela administração aparecerão aqui.</span></div> : history.map(entry => {
+          const approved = entry.action === "approved";
+          const rejected = entry.action === "rejected";
+          const label = approved ? "Aprovado" : rejected ? "Rejeitado" : entry.action === "suspended" ? "Suspenso" : "Reativado";
+          const subject = entry.product?.[0]?.name ? `Produto: ${entry.product[0].name}` : entry.store?.[0]?.store_name ? `Loja: ${entry.store[0].store_name}` : "Item da Loja Conecta";
+          return <article key={entry.id} style={{ ...card, gridTemplateColumns: "minmax(0,1fr) auto", alignItems: "center" }}>
+            <div style={{ display: "grid", gap: 4 }}>
+              <strong style={{ color: "#0F172A" }}>{subject}</strong>
+              <span style={{ color: "#64748B", fontSize: 12 }}>{dateLabel(entry.created_at)}</span>
+            </div>
+            <span style={{ background: approved ? "#DCFCE7" : rejected ? "#FEE2E2" : "#FEF3C7", color: approved ? "#166534" : rejected ? "#991B1B" : "#92400E", borderRadius: 99, padding: "6px 10px", fontSize: 12, fontWeight: 800 }}>{label}</span>
+          </article>;
+        })}
       </div>
     </>}
   </section>;
