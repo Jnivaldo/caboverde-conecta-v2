@@ -71,7 +71,10 @@ export default function StoreCheckout({ store, products }: Props) {
     event.preventDefault();
     if (busy || !items.length || !CHECKOUT_ENABLED) return;
     const digits = customer.phone.replace(/\D/g, "");
-    if (!store.bank_name?.trim() || !store.bank_account_holder?.trim() || !(store.bank_nib?.trim() || store.bank_iban?.trim())) {\n      setError("Esta loja ainda não configurou os dados bancários. Contacte o vendedor antes de concluir a encomenda.");\n      return;\n    }\n    if (customer.name.trim().length < 2 || digits.length < 7 || digits.length > 15 || !customer.municipality) {
+    if (!store.bank_name?.trim() || !store.bank_account_holder?.trim() || !(store.bank_nib?.trim() || store.bank_iban?.trim())) {
+      setError("Esta loja ainda não configurou os dados bancários. Contacte o vendedor antes de concluir a encomenda.");
+      return;
+    }\n    if (customer.name.trim().length < 2 || digits.length < 7 || digits.length > 15 || !customer.municipality) {
       setError("Verifique o nome, telefone/WhatsApp e a localização.");
       return;
     }
