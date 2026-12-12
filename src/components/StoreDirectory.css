@@ -112,3 +112,13 @@
 .store-seller-invite .store-manager-heading p{margin:.25rem 0 0;color:#AFC0D6;font-size:.8rem}
 .store-seller-invite .store-directory-clear{background:#1B2B42;border-color:rgba(56,214,160,.38);color:#A9F1D7}
 @media(max-width:620px){.store-buyer-note{align-items:flex-start;padding:.8rem}.store-buyer-note>span{flex-basis:34px;width:34px;height:34px}.store-buyer-note p{font-size:.8rem}.store-recent-list{padding:.75rem}}
+
+
+/* Buyer discovery filters */
+.store-buyer-filters{display:flex;align-items:end;gap:.75rem;flex-wrap:wrap;margin:.2rem 0 1.15rem;padding:.9rem 1rem;border:1px solid rgba(181,195,216,.18);border-radius:13px;background:rgba(16,26,43,.72)}
+.store-buyer-filters label{display:grid;gap:.35rem;min-width:180px;flex:1;color:#DCE7F3;font-size:.74rem;font-weight:800}
+.store-buyer-filters label span{color:#AFC0D6}
+.store-buyer-filters select{width:100%;min-height:42px;padding:.55rem .7rem;border:1px solid #50627A;border-radius:8px;background:#0E192A;color:#F8FAFC;font:inherit;font-weight:650}
+.store-buyer-filters select:focus{outline:2px solid #36B98D;outline-offset:1px}
+.store-buyer-filters>button{min-height:42px;padding:.6rem .85rem;border:1px solid rgba(56,214,160,.38);border-radius:8px;background:#1B2B42;color:#A9F1D7;font-size:.75rem;font-weight:800;cursor:pointer}
+@media(max-width:620px){.store-buyer-filters{align-items:stretch;gap:.55rem;padding:.75rem}.store-buyer-filters label{min-width:100%;}.store-buyer-filters>button{width:100%}}
