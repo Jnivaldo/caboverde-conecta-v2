@@ -26,6 +26,7 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
 
   const load = useCallback(async () => {
     if (!canAdmin) { setLoading(false); return; }
@@ -83,6 +84,13 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
     <span>O painel ainda não confirmou as permissões de administrador desta sessão. Confirme que entrou com a conta master e atualize esta área.</span>
   </section>;
 
+  const normalizedSearch = searchTerm.trim().toLocaleLowerCase("pt-CV");
+  const matches = (...values: (string | null | undefined)[]) =>
+    !normalizedSearch || values.some(value => (value || "").toLocaleLowerCase("pt-CV").includes(normalizedSearch));
+  const visibleStores = stores.filter(store => matches(store.store_name, store.category, store.municipality, store.island, store.whatsapp, store.phone, store.description));
+  const visibleActiveStores = activeStores.filter(store => matches(store.store_name, store.category, store.municipality, store.island, store.whatsapp, store.phone, store.description));
+  const visibleProducts = products.filter(product => matches(product.name, product.description, product.store?.[0]?.store_name));
+
   const card: React.CSSProperties = {
     border: "1px solid #CBD5E1", borderRadius: 14, padding: 16,
     background: "#FFFFFF", color: "#0F172A", display: "grid", gap: 10
@@ -102,14 +110,22 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
       <button type="button" onClick={() => void load()} disabled={loading} style={{ ...action, background: "#E2E8F0", color: "#0F172A" }}>↻ Atualizar fila</button>
     </div>
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))", gap: 10 }}>
-      <div style={{ ...card, background: "#EFF6FF", borderColor: "#93C5FD" }}><span style={{ color: "#1E40AF", fontWeight: 700 }}>Lojas pendentes</span><strong style={{ fontSize: 28, color: "#0F172A" }}>{stores.length}</strong></div>
-      <div style={{ ...card, background: "#F8FAFC" }}><span style={{ color: "#334155", fontWeight: 700 }}>Produtos pendentes</span><strong style={{ fontSize: 28, color: "#0F172A" }}>{products.length}</strong></div>
+      <div style={{ ...card, background: "#EFF6FF", borderColor: "#93C5FD" }}><span style={{ color: "#1E40AF", fontWeight: 700 }}>Lojas pendentes</span><strong style={{ fontSize: 28, color: "#0F172A" }}>{visibleStores.length}</strong></div>
+      <div style={{ ...card, background: "#F8FAFC" }}><span style={{ color: "#334155", fontWeight: 700 }}>Produtos pendentes</span><strong style={{ fontSize: 28, color: "#0F172A" }}>{visibleProducts.length}</strong></div>
     </div>
+    <input
+      type="search"
+      aria-label="Pesquisar lojas e produtos"
+      placeholder="Pesquisar por loja, produto, categoria, ilha, município ou contacto…"
+      value={searchTerm}
+      onChange={event => setSearchTerm(event.target.value)}
+      style={{ width: "100%", boxSizing: "border-box", minHeight: 46, border: "1px solid #94A3B8", borderRadius: 11, padding: "11px 14px", color: "#0F172A", background: "#FFFFFF", fontSize: 14, outlineColor: "#2563EB" }}
+    />
     {notice && <div role="status" style={{ border: "1px solid #93C5FD", background: "#EFF6FF", color: "#1E3A8A", borderRadius: 10, padding: 12 }}>{notice}</div>}
     {loading ? <p style={{ color: "#475569" }}>A carregar pedidos de aprovação…</p> : <>
       <div style={{ display: "grid", gap: 10 }}>
         <h3 style={{ color: "#0F172A", margin: "4px 0" }}>Lojas à espera de aprovação</h3>
-        {stores.length === 0 ? <div style={card}><strong>Não há lojas pendentes.</strong><span style={{ color: "#475569" }}>Quando uma empresa submeter o perfil, aparecerá aqui para análise.</span></div> : stores.map(store => <article key={store.id} style={card}>
+        {visibleStores.length === 0 ? <div style={card}><strong>Não há lojas pendentes.</strong><span style={{ color: "#475569" }}>Quando uma empresa submeter o perfil, aparecerá aqui para análise.</span></div> : visibleStores.map(store => <article key={store.id} style={card}>
           <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
             <div style={{ display: "grid", gap: 4 }}>
               <strong style={{ fontSize: 18 }}>{store.store_name}</strong>
@@ -129,9 +145,9 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
       <div style={{ display: "grid", gap: 10 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
           <h3 style={{ color: "#0F172A", margin: "4px 0" }}>Lojas publicadas e ativas</h3>
-          <span style={{ background: "#DCFCE7", color: "#166534", borderRadius: 99, padding: "5px 10px", fontSize: 12, fontWeight: 800 }}>{activeStores.length} ATIVAS</span>
+          <span style={{ background: "#DCFCE7", color: "#166534", borderRadius: 99, padding: "5px 10px", fontSize: 12, fontWeight: 800 }}>{visibleActiveStores.length} ATIVAS</span>
         </div>
-        {activeStores.length === 0 ? <div style={card}><strong>Ainda não há lojas publicadas.</strong><span style={{ color: "#475569" }}>As lojas aprovadas aparecerão aqui para consulta administrativa.</span></div> : activeStores.map(store => <article key={store.id} style={{ ...card, borderColor: "#86EFAC" }}>
+        {visibleActiveStores.length === 0 ? <div style={card}><strong>Ainda não há lojas publicadas.</strong><span style={{ color: "#475569" }}>As lojas aprovadas aparecerão aqui para consulta administrativa.</span></div> : visibleActiveStores.map(store => <article key={store.id} style={{ ...card, borderColor: "#86EFAC" }}>
           <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
             <div style={{ display: "grid", gap: 4 }}>
               <strong style={{ fontSize: 18 }}>{store.store_name}</strong>
@@ -146,7 +162,7 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
       </div>
       <div style={{ display: "grid", gap: 10 }}>
         <h3 style={{ color: "#0F172A", margin: "4px 0" }}>Produtos à espera de aprovação</h3>
-        {products.length === 0 ? <div style={card}><strong>Não há produtos pendentes.</strong></div> : products.map(product => <article key={product.id} style={card}>
+        {visibleProducts.length === 0 ? <div style={card}><strong>Não há produtos pendentes.</strong></div> : visibleProducts.map(product => <article key={product.id} style={card}>
           <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
             <div style={{ display: "grid", gap: 4 }}>
               <strong style={{ fontSize: 17 }}>{product.name}</strong>
