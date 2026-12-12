@@ -112,6 +112,7 @@ export default function StoreDirectory({language="pt",user=null,canAdmin=false,o
  },[user?.id,canAdmin]);
  useEffect(()=>{void refresh();},[refresh]);
  useEffect(()=>{const pop=()=>setSelectedSlug(new URLSearchParams(window.location.search).get("loja")||"");window.addEventListener("popstate",pop);return()=>window.removeEventListener("popstate",pop);},[]);
+ useEffect(()=>{setPublicGroup("");},[selectedSlug]);
  useEffect(()=>{if(ownStore)setDraft({store_name:ownStore.store_name,slug:ownStore.slug,category:ownStore.category,description:ownStore.description||"",island:ownStore.island||"Santiago",municipality:ownStore.municipality||"",whatsapp:ownStore.whatsapp||"",phone:ownStore.phone||"",has_transport:!!ownStore.has_transport});},[ownStore?.id,ownStore?.updated_at]);
  useEffect(()=>{if(ownStore)setProductDraft(current=>({...current,catalog_group:catalogGroupsFor(ownStore.category).includes(current.catalog_group)?current.catalog_group:catalogGroupsFor(ownStore.category)[0]}));},[ownStore?.category]);
  useEffect(()=>{let live=true;async function load(){if(!selectedSlug){setPublicProducts([]);return;}const s=await supabase.from("conecta_stores").select("id").eq("slug",selectedSlug).eq("status","active").maybeSingle();if(!s.data||!live){setPublicProducts([]);return;}const p=await supabase.from("conecta_store_products").select("id,store_id,name,description,catalog_group,addons,price_cve,image_path,is_available,status,created_at").eq("store_id",s.data.id).eq("status","active").eq("is_available",true).order("created_at",{ascending:false});if(live)setPublicProducts((p.data||[]) as Product[]);}void load();return()=>{live=false;};},[selectedSlug]);
@@ -134,7 +135,7 @@ export default function StoreDirectory({language="pt",user=null,canAdmin=false,o
  }
  async function addProduct(e:React.FormEvent){
   e.preventDefault();if(!user||!ownStore)return;if(!editingProductId&&!productPhoto){setFeedback(t.photoRequired);return;}
-  const value=Number(productDraft.price_cve.replace(",","."));let addons:{name:string;price_cve:number}[]=[];try{addons=parseProductAddons(addonDraft);}catch(err){setFeedback(err instanceof Error?err.message:t.error);return;}if(productDraft.name.trim().length<2||!Number.isFinite(value)||value<0||productPhoto.size>5242880){setFeedback("Verifique nome, preço e fotografia (máximo 5 MB).");return;}
+  const value=Number(productDraft.price_cve.replace(",","."));let addons:{name:string;price_cve:number}[]=[];try{addons=parseProductAddons(addonDraft);}catch(err){setFeedback(err instanceof Error?err.message:t.error);return;}if(productDraft.name.trim().length<2||!Number.isFinite(value)||value<0||(productPhoto&&productPhoto.size>5242880)){setFeedback("Verifique nome, preço e fotografia (máximo 5 MB).");return;}
   setSaving(true);setFeedback("");
   const id=editingProductId||crypto.randomUUID(),ext=productPhoto?.name.split(".").pop()?.toLowerCase()||"jpg",path=user.id+"/"+ownStore.id+"/products/"+id+"."+ext;
   try{let imagePath=editingProductId?ownProducts.find(p=>p.id===editingProductId)?.image_path||null:null;if(productPhoto){const up=await supabase.storage.from("store-media").upload(path,productPhoto,{upsert:!!editingProductId,contentType:productPhoto.type});if(up.error)throw up.error;imagePath=path;}
