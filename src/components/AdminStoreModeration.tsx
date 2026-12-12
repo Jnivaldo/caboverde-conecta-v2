@@ -5,13 +5,14 @@ import "./AdminStoreModeration.css";
 type StoreRow = {
   id: string; store_name: string; slug: string; category: string;
   description: string; island: string; municipality: string; whatsapp: string;
-  phone: string; bank_name: string | null; bank_account_holder: string | null; bank_nib: string | null; bank_iban: string | null; logo_path: string | null; status: string; created_at: string;
+  phone: string; logo_path: string | null; status: string; created_at: string;
 };
 type ProductRow = {
   id: string; store_id: string; name: string; description: string;
   price_cve: number; image_path: string | null; status: string; created_at: string;
   store: { store_name: string }[];
 };
+type BankDetailsRow = { store_id: string; bank_name: string; account_holder: string; nib: string | null; iban: string | null };
 type ModerationLogRow = { id: number; action: string; created_at: string; details: Record<string, unknown> | null; store: { store_name: string }[]; product: { name: string }[] };
 type Props = { canAdmin: boolean; userId: string | null };
 
@@ -24,6 +25,7 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
   const [activeStores, setActiveStores] = useState<StoreRow[]>([]);
   const [products, setProducts] = useState<ProductRow[]>([]);
   const [history, setHistory] = useState<ModerationLogRow[]>([]);
+  const [bankDetails, setBankDetails] = useState<BankDetailsRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
@@ -32,20 +34,22 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
   const load = useCallback(async () => {
     if (!canAdmin) { setLoading(false); return; }
     setLoading(true);
-    const [storeResult, activeStoreResult, productResult, historyResult] = await Promise.all([
-      supabase.from("conecta_stores").select("id,store_name,slug,category,description,island,municipality,whatsapp,phone,bank_name,bank_account_holder,bank_nib,bank_iban,logo_path,status,created_at").eq("status", "pending").order("created_at", { ascending: true }),
-      supabase.from("conecta_stores").select("id,store_name,slug,category,description,island,municipality,whatsapp,phone,bank_name,bank_account_holder,bank_nib,bank_iban,logo_path,status,created_at").eq("status", "active").order("created_at", { ascending: false }),
+    const [storeResult, activeStoreResult, productResult, historyResult, bankResult] = await Promise.all([
+      supabase.from("conecta_stores").select("id,store_name,slug,category,description,island,municipality,whatsapp,phone,logo_path,status,created_at").eq("status", "pending").order("created_at", { ascending: true }),
+      supabase.from("conecta_stores").select("id,store_name,slug,category,description,island,municipality,whatsapp,phone,logo_path,status,created_at").eq("status", "active").order("created_at", { ascending: false }),
       supabase.from("conecta_store_products").select("id,store_id,name,description,price_cve,image_path,status,created_at,store:conecta_stores(store_name)").eq("status", "pending").order("created_at", { ascending: true }),
-      supabase.from("conecta_store_moderation_log").select("id,action,created_at,details,store:conecta_stores(store_name),product:conecta_store_products(name)").order("created_at", { ascending: false }).limit(20)
+      supabase.from("conecta_store_moderation_log").select("id,action,created_at,details,store:conecta_stores(store_name),product:conecta_store_products(name)").order("created_at", { ascending: false }).limit(20),
+      supabase.from("conecta_store_bank_details").select("store_id,bank_name,account_holder,nib,iban")
     ]);
-    if (storeResult.error || activeStoreResult.error || productResult.error || historyResult.error) {
-      console.error("Falha ao carregar a moderação da Loja Conecta:", storeResult.error || activeStoreResult.error || productResult.error || historyResult.error);
+    if (storeResult.error || activeStoreResult.error || productResult.error || historyResult.error || bankResult.error) {
+      console.error("Falha ao carregar a moderação da Loja Conecta:", storeResult.error || activeStoreResult.error || productResult.error || historyResult.error || bankResult.error);
       setNotice("Não foi possível carregar a fila de moderação. Confirme a sessão da conta master e tente atualizar.");
     } else {
       setStores((storeResult.data || []) as StoreRow[]);
       setActiveStores((activeStoreResult.data || []) as StoreRow[]);
       setProducts((productResult.data || []) as ProductRow[]);
       setHistory((historyResult.data || []) as ModerationLogRow[]);
+      setBankDetails((bankResult.data || []) as BankDetailsRow[]);
       setNotice("");
     }
     setLoading(false);
@@ -88,8 +92,9 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
   const normalizedSearch = searchTerm.trim().toLocaleLowerCase("pt-CV");
   const matches = (...values: (string | null | undefined)[]) =>
     !normalizedSearch || values.some(value => (value || "").toLocaleLowerCase("pt-CV").includes(normalizedSearch));
-  const visibleStores = stores.filter(store => matches(store.store_name, store.category, store.municipality, store.island, store.whatsapp, store.phone, store.description, store.bank_name, store.bank_account_holder, store.bank_nib, store.bank_iban));
-  const visibleActiveStores = activeStores.filter(store => matches(store.store_name, store.category, store.municipality, store.island, store.whatsapp, store.phone, store.description, store.bank_name, store.bank_account_holder, store.bank_nib, store.bank_iban));
+  const bankByStore = new Map(bankDetails.map(item => [item.store_id, item]));
+  const visibleStores = stores.filter(store => { const bank = bankByStore.get(store.id); return matches(store.store_name, store.category, store.municipality, store.island, store.whatsapp, store.phone, store.description, bank?.bank_name, bank?.account_holder, bank?.nib, bank?.iban); });
+  const visibleActiveStores = activeStores.filter(store => { const bank = bankByStore.get(store.id); return matches(store.store_name, store.category, store.municipality, store.island, store.whatsapp, store.phone, store.description, bank?.bank_name, bank?.account_holder, bank?.nib, bank?.iban); });
   const visibleProducts = products.filter(product => matches(product.name, product.description, product.store?.[0]?.store_name));
 
   const card: React.CSSProperties = {
@@ -139,11 +144,11 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
           {store.description && <p style={{ color: "#334155", margin: 0, lineHeight: 1.5 }}>{store.description}</p>}
           <div className="admin-store-bank-details">
             <strong>Dados bancários para receber pagamentos</strong>
-            {store.bank_name || store.bank_account_holder || store.bank_nib || store.bank_iban ? <>
-              {store.bank_name && <span>Banco: {store.bank_name}</span>}
-              {store.bank_account_holder && <span>Titular: {store.bank_account_holder}</span>}
-              {store.bank_nib && <span>NIB: {store.bank_nib}</span>}
-              {store.bank_iban && <span>IBAN: {store.bank_iban}</span>}
+            {bankByStore.get(store.id) ? <>
+              <span>Banco: {bankByStore.get(store.id)?.bank_name}</span>
+              <span>Titular: {bankByStore.get(store.id)?.account_holder}</span>
+              {bankByStore.get(store.id)?.nib && <span>NIB: {bankByStore.get(store.id)?.nib}</span>}
+              {bankByStore.get(store.id)?.iban && <span>IBAN: {bankByStore.get(store.id)?.iban}</span>}
             </> : <span className="is-missing">O proprietário ainda não indicou os dados bancários.</span>}
           </div>
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -168,12 +173,12 @@ export default function AdminStoreModeration({ canAdmin, userId }: Props) {
             <span style={{ alignSelf: "start", background: "#DCFCE7", color: "#166534", borderRadius: 99, padding: "5px 10px", fontSize: 12, fontWeight: 800 }}>ATIVA</span>
           </div>
           {store.description && <p style={{ color: "#334155", margin: 0, lineHeight: 1.5 }}>{store.description}</p>}
-          {(store.bank_name || store.bank_account_holder || store.bank_nib || store.bank_iban) && <div className="admin-store-bank-details">
+          {bankByStore.get(store.id) && <div className="admin-store-bank-details">
             <strong>Dados bancários registados</strong>
-            {store.bank_name && <span>Banco: {store.bank_name}</span>}
-            {store.bank_account_holder && <span>Titular: {store.bank_account_holder}</span>}
-            {store.bank_nib && <span>NIB: {store.bank_nib}</span>}
-            {store.bank_iban && <span>IBAN: {store.bank_iban}</span>}
+            <span>Banco: {bankByStore.get(store.id)?.bank_name}</span>
+            <span>Titular: {bankByStore.get(store.id)?.account_holder}</span>
+            {bankByStore.get(store.id)?.nib && <span>NIB: {bankByStore.get(store.id)?.nib}</span>}
+            {bankByStore.get(store.id)?.iban && <span>IBAN: {bankByStore.get(store.id)?.iban}</span>}
           </div>}
         </article>)}
       </div>
