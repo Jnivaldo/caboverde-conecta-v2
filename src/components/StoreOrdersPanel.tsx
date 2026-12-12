@@ -67,6 +67,7 @@ export default function StoreOrdersPanel({storeId,isAdmin=false,language="pt"}:P
   window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank","noopener,noreferrer");
  }
  const visibleEvents=(id:string)=>events.filter(e=>e.order_id===id);
+ const statusLabel=(type:Event["event_type"],value:string)=>type==="payment_status"?((t.payment as Record<string,string>)[value]||value):((t.order as Record<string,string>)[value]||value);
  return <section className="store-orders-panel" aria-labelledby="store-orders-title">
   <div className="store-orders-heading"><div><span className="store-directory-overline">GESTÃO COMERCIAL</span><h3 id="store-orders-title">{isAdmin?t.admin:t.merchant}</h3><p>{t.intro}</p></div><button type="button" className="store-orders-refresh" onClick={()=>void refresh()} disabled={loading}>{t.refresh}</button></div>
   {notice&&<p className="store-orders-notice" role="status">{notice}</p>}
@@ -76,7 +77,7 @@ export default function StoreOrdersPanel({storeId,isAdmin=false,language="pt"}:P
     <div className="store-order-top"><div><strong>{order.order_code}</strong><small>{date(order.created_at,language)}{isAdmin?" · Loja "+order.store_id.slice(0,8):""}</small></div><strong className="store-order-total">{money(Number(order.total_cve))}</strong></div>
     <div className="store-order-badges"><span className={"store-order-payment is-"+order.payment_status}>{t.payment[order.payment_status]}</span><span className={"store-order-state is-"+order.order_status}>{t.order[order.order_status]}</span></div>
     <div className="store-order-customer"><strong>{order.customer_name}</strong><span>{order.customer_phone}</span><span>{[order.municipality,order.island,order.locality].filter(Boolean).join(" · ")}</span><span>{order.fulfillment_method==="dine_in"?t.dine:order.fulfillment_method==="pickup"?t.pickup:t.delivery}{order.fulfillment_method==="delivery"?" · "+(order.delivery_method==="store_delivery"?t.storeDelivery:order.delivery_method==="external_transport"?t.external:t.arrange):""}</span></div>
-    <div className="store-order-items">{(order.items||[]).map(item=><div key={item.id}><span><b>{item.quantity}×</b> {item.product_name_snapshot}{item.addons_snapshot?.length? " · "+item.addons_snapshot.map(a=>a.name).join(", "):""}</span><strong>{money(Number(item.line_total))}</strong></div>)}</div>
+    <div className="store-order-items">{(order.items||[]).map(item=><div key={item.id}><span><b>{item.quantity}×</b> {item.product_name_snapshot}{item.addons_snapshot?.length? " · Extras: "+item.addons_snapshot.map(a=>a.name+" (+"+money(Number(a.price_cve))+")").join(", "):""}</span><strong>{money(Number(item.line_total))}</strong></div>)}</div>
     <div className="store-order-actions">
      {order.payment_status==="awaiting_payment"&&!["completed","cancelled"].includes(order.order_status)&&<><button type="button" className="store-order-confirm" disabled={busy===order.id} onClick={()=>void update(order,{payment_status:"confirmed"},t.payment.confirmed)}>{t.confirm}</button><button type="button" className="store-order-reject" disabled={busy===order.id} onClick={()=>void update(order,{payment_status:"rejected"},t.payment.rejected+" — "+t.order.cancelled)}>{t.reject}</button></>}
      {order.payment_status==="confirmed"&&order.order_status==="awaiting_store_review"&&<button type="button" className="store-order-confirm" disabled={busy===order.id} onClick={()=>void update(order,{order_status:"accepted"},t.order.accepted)}>{t.accept}</button>}
@@ -85,7 +86,7 @@ export default function StoreOrdersPanel({storeId,isAdmin=false,language="pt"}:P
      <button type="button" className="store-order-contact" onClick={()=>contact(order)}>{t.contact}</button>
      <button type="button" className="store-order-history-toggle" onClick={()=>setExpanded(v=>v===order.id?"":order.id)}>{expanded===order.id?t.hide:t.history}</button>
     </div>
-    {expanded===order.id&&<div className="store-order-history"><strong>{t.historyTitle}</strong>{visibleEvents(order.id).length?visibleEvents(order.id).map(event=><div key={event.id}><span>{event.event_type==="payment_status"?t.paymentEvent:t.orderEvent}: {event.from_status} → {event.to_status}</span><small>{date(event.created_at,language)}{event.note?" · "+event.note:""}</small></div>):<small>{t.noHistory}</small>}</div>}
+    {expanded===order.id&&<div className="store-order-history"><strong>{t.historyTitle}</strong>{visibleEvents(order.id).length?visibleEvents(order.id).map(event=><div key={event.id}><span>{event.event_type==="payment_status"?t.paymentEvent:t.orderEvent}: {statusLabel(event.event_type,event.from_status)} → {statusLabel(event.event_type,event.to_status)}</span><small>{date(event.created_at,language)}{event.note?" · "+event.note:""}</small></div>):<small>{t.noHistory}</small>}</div>}
    </article>)}
   </div>}
   <p className="store-orders-footnote">{t.footnote}</p>
