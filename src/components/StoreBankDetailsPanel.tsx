@@ -3,9 +3,9 @@ import { supabase } from "../lib/supabase";
 import "./StoreBankDetailsPanel.css";
 
 type Props = { storeId: string; ownerId: string; onSaved?: () => void };
-type BankDetails = { bank_name: string; account_holder: string; nib: string; iban: string };
+type BankDetails = { bank_name: string; account_holder: string; account_number: string; nib: string; iban: string };
 
-const empty: BankDetails = { bank_name: "", account_holder: "", nib: "", iban: "" };
+const empty: BankDetails = { bank_name: "", account_holder: "", account_number: "", nib: "", iban: "" };
 
 // Instituições bancárias em atividade em Cabo Verde, conforme a informação pública do BCV.
 const BANK_OPTIONS = [
@@ -33,7 +33,7 @@ export default function StoreBankDetailsPanel({ storeId, ownerId, onSaved }: Pro
       setLoading(true);
       const { data, error: loadError } = await supabase
         .from("conecta_store_bank_details")
-        .select("bank_name,account_holder,nib,iban")
+        .select("bank_name,account_holder,account_number,nib,iban")
         .eq("store_id", storeId)
         .maybeSingle();
       if (!live) return;
@@ -44,6 +44,7 @@ export default function StoreBankDetailsPanel({ storeId, ownerId, onSaved }: Pro
         setDraft({
         bank_name: bankName,
         account_holder: data.account_holder || "",
+        account_number: data.account_number || "",
         nib: data.nib || "",
         iban: data.iban || ""
       });
@@ -59,10 +60,11 @@ export default function StoreBankDetailsPanel({ storeId, ownerId, onSaved }: Pro
     if (saving) return;
     const bank_name = draft.bank_name.trim();
     const account_holder = draft.account_holder.trim();
+    const account_number = draft.account_number.trim();
     const nib = draft.nib.replace(/\s/g, "");
     const iban = draft.iban.replace(/\s/g, "").toUpperCase();
-    if (bank_name.length < 2 || account_holder.length < 2 || (!nib && !iban)) {
-      setError("Indique o banco, o titular e pelo menos um identificador: NIB ou IBAN.");
+    if (bank_name.length < 2 || account_holder.length < 2 || (!account_number && !nib && !iban)) {
+      setError("Indique o banco, o titular e pelo menos um identificador: número de conta, NIB ou IBAN.");
       return;
     }
     if (nib && !/^\d{10,40}$/.test(nib)) {
@@ -79,13 +81,14 @@ export default function StoreBankDetailsPanel({ storeId, ownerId, onSaved }: Pro
       owner_id: ownerId,
       bank_name,
       account_holder,
+      account_number: account_number || null,
       nib: nib || null,
       iban: iban || null,
       updated_at: new Date().toISOString()
     }, { onConflict: "store_id" });
     if (saveError) setError(saveError.message || "Não foi possível guardar os dados bancários.");
     else {
-      setDraft({ bank_name, account_holder, nib, iban });
+      setDraft({ bank_name, account_holder, account_number, nib, iban });
       onSaved?.();
       setNotice("Dados bancários guardados com segurança. Só o proprietário e a Administração autorizada podem consultá-los. Não aparecem na montra pública. A confirmação da transferência continuará a ser manual.");
     }
@@ -118,6 +121,9 @@ export default function StoreBankDetailsPanel({ storeId, ownerId, onSaved }: Pro
       <label>Titular da conta
         <input value={draft.account_holder} maxLength={120} autoComplete="name" onChange={e => setDraft(v => ({ ...v, account_holder: e.target.value }))} placeholder="Nome conforme consta no banco" required />
       </label>
+      <label>Número de conta
+        <input value={draft.account_number} maxLength={40} onChange={e => setDraft(v => ({ ...v, account_number: e.target.value }))} placeholder="Número da conta bancária" />
+      </label>
       <div className="store-bank-fields">
         <label>NIB
           <input value={draft.nib} inputMode="numeric" maxLength={40} onChange={e => setDraft(v => ({ ...v, nib: e.target.value.replace(/[^0-9 ]/g, "") }))} placeholder="Número de identificação bancária" />
@@ -126,7 +132,7 @@ export default function StoreBankDetailsPanel({ storeId, ownerId, onSaved }: Pro
           <input value={draft.iban} maxLength={42} autoCapitalize="characters" onChange={e => setDraft(v => ({ ...v, iban: e.target.value.toUpperCase() }))} placeholder="CV…" />
         </label>
       </div>
-      <small>Preencha pelo menos o NIB ou o IBAN. Estes dados não aparecem na montra pública. Serão apresentados ao comprador no fluxo de pagamento da encomenda, depois de o checkout ser ativado. Nunca introduza números de cartão, PIN ou palavras-passe.</small>
+      <small>Preencha pelo menos o número de conta, o NIB ou o IBAN. Estes dados não aparecem na montra pública. Serão apresentados ao comprador no fluxo de pagamento da encomenda, depois de o checkout ser ativado. Nunca introduza números de cartão, PIN ou palavras-passe.</small>
       {error && <p className="store-bank-error" role="alert">{error}</p>}
       {notice && <p className="store-bank-notice" role="status">{notice}</p>}
       <button type="submit" disabled={saving}>{saving ? "A guardar…" : "Guardar dados bancários"}</button>
