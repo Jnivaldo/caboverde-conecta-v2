@@ -52,6 +52,7 @@ export default function StoreOwnerPortal() {
 
   const uploadStoreImage = async (file: File, kind: "cover" | "product") => {
     if (!user || !store) throw new Error("Crie primeiro a sua loja para carregar fotografias.");
+    if (store.status === "suspended") throw new Error("A loja está suspensa. Não é possível carregar fotografias até à reativação.");
     if (!["image/jpeg","image/png","image/webp","image/avif"].includes(file.type) || file.size > 5 * 1024 * 1024) throw new Error("Use JPG, PNG, WEBP ou AVIF até 5 MB.");
     const path = `${user.id}/${store.id}/${kind}-${Date.now()}.${file.name.split(".").pop()?.toLowerCase() || "jpg"}`;
     const { error } = await supabase.storage.from("store-media").upload(path,file,{contentType:file.type,upsert:false});
@@ -102,6 +103,7 @@ export default function StoreOwnerPortal() {
 
   const submitProduct = async (event: React.FormEvent) => {
     event.preventDefault(); if (!user || !store) return;
+    if (store.status === "suspended") { setError("A loja está suspensa. Não é possível alterar o catálogo até à reativação."); return; }
     setSaving(true); setError(""); setNotice("");
     const price = Number(productForm.price_cve);
     if (productForm.name.trim().length < 2 || productForm.description.trim().length < 3) {
@@ -145,7 +147,7 @@ export default function StoreOwnerPortal() {
           <label>WhatsApp (obrigatório)<input required value={storeForm.whatsapp} onChange={e => setStoreForm({...storeForm, whatsapp:e.target.value})} placeholder="Ex.: 238 9XX XX XX" /></label>
           <label>Telefone (opcional)<input value={storeForm.phone} onChange={e => setStoreForm({...storeForm, phone:e.target.value})} placeholder="Contacto telefónico" /></label>
           <label className="store-owner-wide">Descrição da loja<textarea required rows={3} maxLength={1200} value={storeForm.description} onChange={e => setStoreForm({...storeForm, description:e.target.value})} placeholder="Descreva a empresa, os produtos e o que a distingue." /></label>
-          <label className="store-owner-wide">Fotografia de capa (máx. 5 MB)<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" disabled={!store || saving} onChange={e=>void handleImageUpload(e.target.files?.[0],"cover")} />{!store&&<small>Crie a loja primeiro para carregar a capa.</small>}</label>{storeForm.cover_path&&<div className="store-owner-wide"><img className="store-owner-upload-preview" src={storeForm.cover_path} alt="Pré-visualização da capa"/></div>}
+          <label className="store-owner-wide">Fotografia de capa (máx. 5 MB)<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" disabled={!store || saving || store.status === "suspended"} onChange={e=>void handleImageUpload(e.target.files?.[0],"cover")} />{!store&&<small>Crie a loja primeiro para carregar a capa.</small>}</label>{storeForm.cover_path&&<div className="store-owner-wide"><img className="store-owner-upload-preview" src={storeForm.cover_path} alt="Pré-visualização da capa"/></div>}
           <label className="store-owner-check"><input type="checkbox" checked={storeForm.has_transport} onChange={e => setStoreForm({...storeForm,has_transport:e.target.checked})} /> Disponibilizo entrega / transporte</label>
         </div>
         <button className="store-owner-primary" disabled={saving || store?.status === "suspended"} type="submit">{saving ? "A guardar…" : store ? "Guardar alterações" : "Enviar pedido de criação da loja"}</button>
@@ -156,7 +158,7 @@ export default function StoreOwnerPortal() {
           <label>Nome do produto<input required maxLength={120} value={productForm.name} onChange={e=>setProductForm({...productForm,name:e.target.value})} placeholder="Nome do produto" /></label>
           <label>Preço (CVE)<input required type="number" min="0" step="1" value={productForm.price_cve} onChange={e=>setProductForm({...productForm,price_cve:e.target.value})} placeholder="0" /></label>
           <label>Grupo / secção<input value={productForm.catalog_group} onChange={e=>setProductForm({...productForm,catalog_group:e.target.value})} placeholder="Geral" /></label>
-          <label>Fotografia do produto (máx. 5 MB)<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" disabled={saving} onChange={e=>void handleImageUpload(e.target.files?.[0],"product")} /></label>{productForm.image_path&&<div className="store-owner-wide"><img className="store-owner-upload-preview" src={productForm.image_path} alt="Pré-visualização do produto"/></div>}
+          <label>Fotografia do produto (máx. 5 MB)<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" disabled={saving || store.status === "suspended"} onChange={e=>void handleImageUpload(e.target.files?.[0],"product")} /></label>{productForm.image_path&&<div className="store-owner-wide"><img className="store-owner-upload-preview" src={productForm.image_path} alt="Pré-visualização do produto"/></div>}
           <label className="store-owner-wide">Descrição<textarea rows={2} value={productForm.description} onChange={e=>setProductForm({...productForm,description:e.target.value})} placeholder="Detalhes do produto" /></label>
           <div className="store-owner-wide store-owner-form-actions"><button className="store-owner-primary" disabled={saving || store.status === "suspended"} type="submit">{editingProduct?"Guardar edição e reenviar para aprovação":"Adicionar produto para aprovação"}</button>{editingProduct&&<button className="store-owner-secondary" type="button" onClick={()=>{setEditingProduct(null);setProductForm({name:"",description:"",price_cve:"",image_path:"",catalog_group:"Geral"});}}>Cancelar edição</button>}</div>
         </form>
