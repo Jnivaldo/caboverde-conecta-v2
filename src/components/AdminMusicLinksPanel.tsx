@@ -82,12 +82,10 @@ export default function AdminMusicLinksPanel({ canAdmin }: { canAdmin: boolean }
       setSavingId("");
       return;
     }
-    const previousIds = Object.values(links).filter((item) => item.listing_id === listing.id).map((item) => item.id);
-    if (previousIds.length) {
-      const { error: cleanupError } = await supabase.from("listing_media").delete().in("id", previousIds);
-      if (cleanupError) {
-        setNotice("O novo link foi guardado. Um link antigo não pôde ser removido; a equipa deverá rever esse registo.");
-      }
+    const { error: cleanupError } = await supabase.from("listing_media").delete()
+      .eq("listing_id", listing.id).eq("media_type", "video").neq("id", inserted.id);
+    if (cleanupError) {
+      setNotice("O novo link foi guardado. Um registo de vídeo antigo não pôde ser removido; a equipa deverá rever esse registo.");
     }
     setLinks((current) => ({ ...current, [listing.id]: inserted as MusicMedia }));
     setDrafts((current) => ({ ...current, [listing.id]: parsed.toString() }));
@@ -102,7 +100,7 @@ export default function AdminMusicLinksPanel({ canAdmin }: { canAdmin: boolean }
     setSavingId(listing.id);
     setError("");
     setNotice("");
-    const { error: deleteError } = await supabase.from("listing_media").delete().eq("id", current.id);
+    const { error: deleteError } = await supabase.from("listing_media").delete().eq("listing_id", listing.id).eq("media_type", "video");
     if (deleteError) setError("Não foi possível remover o link musical.");
     else {
       setLinks((previous) => { const next = { ...previous }; delete next[listing.id]; return next; });
