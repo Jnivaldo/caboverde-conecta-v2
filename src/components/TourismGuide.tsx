@@ -1011,6 +1011,9 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
           ["Cabo Verde Airports","Aeroportos, informação aos passageiros e companhias aéreas.","https://www.caboverde-airports.cv/","Infraestrutura aeroportuária","+238 241 92 20"],
           ["ENAPOR","Portos de Cabo Verde e informação portuária.","https://www.enapor.cv/","Autoridade portuária","+238 230 75 00 / 260 90 60"]
         ]},
+        {title:"Turismo e promoção do destino",items:[
+          ["Instituto do Turismo de Cabo Verde","Informação turística oficial, promoção do destino e apoio ao planeamento de viagens.","https://www.visit-caboverde.com/","Instituição pública","+238 351 04 10","itcv@mtt.gov.cv"]
+        ]},
         {title:"Estado, documentos e comunidade",items:[
           ["Portal Consular","Serviços consulares, passaportes, registos e agendamentos para a diáspora.","https://portalconsular.mnec.gov.cv/","Oficial","+351 213 041 440","portalconsular@mnec.gov.cv"],
           ["INPS","Segurança social, contribuições, prestações e informação aos beneficiários.","https://inps.cv/","Instituição pública","+238 260 91 57 / 800 20 08"],
