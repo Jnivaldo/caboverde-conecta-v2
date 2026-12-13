@@ -34,7 +34,7 @@ const categoryImages = [
 const copy = {
   pt: {
     eyebrow: "NOVA ÁREA COMERCIAL", titleA: "LOJA", titleB: "CONECTA",
-    intro: "Um centro comercial digital para descobrir empresas e produtos de Cabo Verde.",
+    intro: "Um centro comercial digital para descobrir empresas e produtos de Cabo Verde.", merchantTitle: "Tem uma empresa em Cabo Verde?", merchantBody: "Apresente os seus produtos a novos clientes com uma loja digital própria.", merchantButton: "Quero criar a minha loja",
     search: "Pesquisar categorias de lojas...", categories: "EXPLORAR POR CATEGORIA",
     heading: "Encontre o que procura", subheading: "Escolha uma categoria para descobrir as lojas disponíveis.",
     all: "Todas as categorias", businesses: "EMPRESAS PARTICIPANTES", allStores: "Lojas em Cabo Verde",
@@ -58,7 +58,7 @@ const copy = {
   },
   en: {
     eyebrow: "NEW SHOPPING AREA", titleA: "SHOP", titleB: "CONECTA",
-    intro: "A digital shopping centre to discover businesses and products across Cabo Verde.",
+    intro: "A digital shopping centre to discover businesses and products across Cabo Verde.", merchantTitle: "Do you run a business in Cabo Verde?", merchantBody: "Showcase your products to new customers with your own digital shop.", merchantButton: "Create my shop",
     search: "Search shop categories...", categories: "EXPLORE BY CATEGORY",
     heading: "Find what you need", subheading: "Choose a category to discover available shops.",
     all: "All categories", businesses: "PARTICIPATING BUSINESSES", allStores: "Shops in Cabo Verde",
@@ -82,7 +82,7 @@ const copy = {
   },
   fr: {
     eyebrow: "NOUVEL ESPACE COMMERCIAL", titleA: "BOUTIQUE", titleB: "CONECTA",
-    intro: "Un centre commercial numérique pour découvrir les entreprises et les produits du Cap-Vert.",
+    intro: "Un centre commercial numérique pour découvrir les entreprises et les produits du Cap-Vert.", merchantTitle: "Vous avez une entreprise au Cap-Vert ?", merchantBody: "Présentez vos produits à de nouveaux clients avec votre propre boutique numérique.", merchantButton: "Créer ma boutique",
     search: "Rechercher des catégories...", categories: "EXPLORER PAR CATÉGORIE",
     heading: "Trouvez ce que vous cherchez", subheading: "Choisissez une catégorie pour découvrir les boutiques disponibles.",
     all: "Toutes les catégories", businesses: "ENTREPRISES PARTICIPANTES", allStores: "Boutiques au Cap-Vert",
@@ -106,7 +106,7 @@ const copy = {
   },
   es: {
     eyebrow: "NUEVA ÁREA COMERCIAL", titleA: "TIENDA", titleB: "CONECTA",
-    intro: "Un centro comercial digital para descubrir empresas y productos de Cabo Verde.",
+    intro: "Un centro comercial digital para descubrir empresas y productos de Cabo Verde.", merchantTitle: "¿Tienes un negocio en Cabo Verde?", merchantBody: "Presenta tus productos a nuevos clientes con tu propia tienda digital.", merchantButton: "Crear mi tienda",
     search: "Buscar categorías de tiendas...", categories: "EXPLORAR POR CATEGORÍA",
     heading: "Encuentra lo que buscas", subheading: "Elige una categoría para descubrir las tiendas disponibles.",
     all: "Todas las categorías", businesses: "EMPRESAS PARTICIPANTES", allStores: "Tiendas en Cabo Verde",
@@ -318,6 +318,10 @@ export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps)
           {selectedCategory && <button type="button" className="store-directory-clear" onClick={() => setSelectedCategory("")}>{text.all}</button>}
         </div>
 
+        <aside className="store-directory-merchant-cta" aria-label={text.merchantTitle}>
+          <div><span className="store-directory-merchant-kicker">LOJA CONECTA</span><h3>{text.merchantTitle}</h3><p>{text.merchantBody}</p></div>
+          <button type="button" onClick={() => document.getElementById("store-owner-title")?.scrollIntoView({ behavior: "smooth", block: "start" })}>{text.merchantButton} <span aria-hidden="true">↗</span></button>
+        </aside>
         <div className="store-directory-grid">
           {categories.map(([name]) => {
             const imageIndex = text.categoriesList.findIndex(category => category[0] === name);
