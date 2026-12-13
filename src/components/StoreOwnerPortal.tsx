@@ -75,7 +75,7 @@ export default function StoreOwnerPortal() {
     };
     const result = store
       ? await supabase.from("conecta_stores").update(payload).eq("id", store.id).select("*").single()
-      : await supabase.from("conecta_stores").insert({ ...payload, status: "pending" }).select("*").single();
+      : await supabase.from("conecta_stores").insert({ ...payload, owner_id: user.id, status: "pending" }).select("*").single();
     if (result.error) setError(result.error.message.includes("duplicate") ? "Já existe uma loja com este endereço. Altere o nome e tente novamente." : "Não foi possível guardar a loja. Verifique os campos e tente novamente.");
     else {
       setStore(result.data as Store);
