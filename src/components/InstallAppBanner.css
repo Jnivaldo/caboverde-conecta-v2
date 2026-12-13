@@ -1,18 +1,15 @@
-.install-app-banner{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.8rem;max-width:1080px;margin:0 auto 1rem;padding:.75rem .95rem;border:1px solid rgba(56,214,160,.38);border-radius:14px;background:linear-gradient(118deg,#101f35 0%,#142b3b 58%,#10382f 100%);box-shadow:0 8px 22px rgba(0,0,0,.16);color:#f8fafc}
-.install-app-mark{position:relative;display:grid;place-items:center;width:46px;height:46px;flex:0 0 46px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:#fff}
-.install-app-mark img{width:38px;height:38px;object-fit:contain}
-.install-app-mark>span{position:absolute;right:-4px;bottom:-4px;display:grid;place-items:center;width:19px;height:19px;border:2px solid #142b3b;border-radius:50%;background:#38d6a0;color:#09251e;font-size:.78rem;font-weight:950}
+.install-app-banner{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.8rem;max-width:1080px;margin:0 auto 1rem;padding:.8rem 1rem;border:1px solid rgba(56,214,160,.42);border-radius:14px;background:linear-gradient(118deg,#101f35 0%,#142b3b 58%,#10382f 100%);box-shadow:0 8px 22px rgba(0,0,0,.16);color:#f8fafc}
+.install-app-mark{display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:#fff}
+.install-app-mark img{width:36px;height:36px;object-fit:contain}
 .install-app-copy{min-width:0}
-.install-app-kicker{display:block;margin-bottom:.12rem;color:#73e6bc;font-size:.61rem;font-weight:900;letter-spacing:.1em}
 .install-app-copy h2{margin:0;color:#fff;font-size:1rem;font-weight:900;line-height:1.22;letter-spacing:-.02em}
-.install-app-copy p{margin:.2rem 0 0;color:#d6e3ee;font-size:.77rem;line-height:1.4}
-.install-app-copy small{display:none}
-.install-app-actions button{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:40px;padding:.58rem .85rem;border:0;border-radius:9px;background:#38d6a0;color:#08251e;font-size:.76rem;font-weight:900;white-space:nowrap;cursor:pointer;box-shadow:0 4px 12px rgba(56,214,160,.15);transition:background .18s ease,transform .18s ease}
+.install-app-copy p{margin:.2rem 0 0;color:#d6e3ee;font-size:.78rem;line-height:1.4}
+.install-app-actions button{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:.65rem 1rem;border:0;border-radius:10px;background:#38d6a0;color:#08251e;font-size:.82rem;font-weight:950;letter-spacing:.015em;white-space:nowrap;cursor:pointer;box-shadow:0 4px 12px rgba(56,214,160,.2);transition:background .18s ease,transform .18s ease}
 .install-app-actions button:hover{transform:translateY(-1px);background:#63e7b7}
 .install-app-actions button:focus-visible,.install-app-instructions button:focus-visible{outline:3px solid #facc15;outline-offset:3px}
-.install-app-instructions{grid-column:1/-1;padding:.8rem .9rem;border:1px solid rgba(148,213,193,.28);border-radius:10px;background:rgba(4,15,27,.45)}
-.install-app-instructions-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;color:#fff;font-size:.86rem}
-.install-app-instructions-head button{width:30px;height:30px;border:1px solid rgba(255,255,255,.2);border-radius:7px;background:transparent;color:#fff;font-size:1.15rem;cursor:pointer}
-.install-app-instructions ol{display:grid;gap:.4rem;margin:.6rem 0 0;padding-left:1.25rem;color:#d6e3ee;font-size:.8rem;line-height:1.45}
-@media(max-width:560px){.install-app-banner{grid-template-columns:auto minmax(0,1fr);gap:.65rem;padding:.65rem .7rem;margin-bottom:.8rem}.install-app-mark{width:40px;height:40px;flex-basis:40px}.install-app-mark img{width:33px;height:33px}.install-app-kicker{font-size:.56rem}.install-app-copy h2{font-size:.88rem}.install-app-copy p{font-size:.7rem}.install-app-actions{grid-column:1/-1}.install-app-actions button{width:100%;min-height:40px;font-size:.75rem}}
+.install-app-instructions{grid-column:1/-1;position:relative;padding:.7rem 2.5rem .7rem .85rem;border:1px solid rgba(148,213,193,.3);border-radius:10px;background:rgba(4,15,27,.48);color:#f8fafc}
+.install-app-instructions strong{display:block;font-size:.86rem;font-weight:900}
+.install-app-instructions p{margin:.2rem 0 0;color:#d6e3ee;font-size:.8rem;line-height:1.45}
+.install-app-instructions button{position:absolute;top:.45rem;right:.5rem;width:30px;height:30px;border:1px solid rgba(255,255,255,.2);border-radius:7px;background:transparent;color:#fff;font-size:1.15rem;cursor:pointer}
+@media(max-width:560px){.install-app-banner{grid-template-columns:auto minmax(0,1fr);gap:.65rem;padding:.7rem .75rem;margin-bottom:.8rem}.install-app-mark{width:40px;height:40px}.install-app-mark img{width:33px;height:33px}.install-app-copy h2{font-size:.9rem}.install-app-copy p{font-size:.72rem}.install-app-actions{grid-column:1/-1}.install-app-actions button{width:100%;min-height:44px;font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){.install-app-actions button{transition:none}}
