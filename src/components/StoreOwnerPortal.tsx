@@ -176,7 +176,16 @@ export default function StoreOwnerPortal() {
 
   return <section className="store-owner" aria-labelledby="store-owner-title">
     <div className="store-owner-heading">
-      <div><span className="store-owner-kicker">ÁREA DO COMERCIANTE</span><h2 id="store-owner-title">Crie e gira a sua loja</h2><p>Apresente a sua empresa, publique o catálogo e receba encomendas diretamente pelo WhatsApp.</p></div>
+      <div className="store-owner-intro">
+        <span className="store-owner-kicker">ÁREA DO COMERCIANTE</span>
+        <h2 id="store-owner-title">Dê mais visibilidade à sua empresa em Cabo Verde</h2>
+        <p>Crie a sua loja digital na Loja Conecta e apresente os seus produtos a clientes de várias ilhas, num só lugar.</p>
+        <ul className="store-owner-benefits">
+          <li><span aria-hidden="true">✓</span><div><strong>A sua própria montra digital</strong><small>Apresente a empresa, a localização e os contactos.</small></div></li>
+          <li><span aria-hidden="true">✓</span><div><strong>Catálogo de produtos</strong><small>Publique fotografias, descrições e preços em CVE.</small></div></li>
+          <li><span aria-hidden="true">✓</span><div><strong>Contacto direto com clientes</strong><small>Receba pedidos e combine pagamento e entrega diretamente.</small></div></li>
+        </ul>
+      </div>
       {store && <span className={"store-owner-status " + store.status}>{statusLabel(store.status)}</span>}
     </div>
     {!authReady || loading ? <p className="store-owner-message">A verificar a sua conta e a carregar a loja…</p> : !user ? <div className="store-owner-message"><strong>Entre na sua conta para começar.</strong><p>A criação da loja fica associada ao seu utilizador e só pode ser gerida por si.</p></div> : <>
