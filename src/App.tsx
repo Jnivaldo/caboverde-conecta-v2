@@ -1316,6 +1316,7 @@ const HomeSearchSpotlight = React.lazy(() => import("./components/HomeSearchSpot
 const IslandShowcase = React.lazy(() => import("./components/IslandShowcase"));
 const OpportunityShowcase = React.lazy(() => import("./components/OpportunityShowcase"));
 const ProcuroAdminPanel = React.lazy(() => import("./components/ProcuroAdminPanel"));
+const StoreModerationPanel = React.lazy(() => import("./components/StoreModerationPanel"));
 const NotificationCenter = React.lazy(() => import("./components/NotificationCenter"));
 const MonetizationPanel = React.lazy(() => import("./components/MonetizationPanel"));
 const ListingPaymentsPanel = React.lazy(() => import("./components/ListingPaymentsPanel"));
@@ -3681,6 +3682,7 @@ export default function App() {
             }} /></React.Suspense>
             <React.Suspense fallback={<div style={{ minHeight: 40 }} />}><ListingReportsPanel canAdmin={canAdmin} /></React.Suspense>
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><ProcuroAdminPanel canAdmin={canAdmin} /></React.Suspense>
+            <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><StoreModerationPanel canAdmin={canAdmin} adminId={authUser?.id ?? null} /></React.Suspense>
             <span style={eyebrowStyle("#EC4899")}>GOVERNANÇA E MODERAÇÃO</span>
             <h1 style={{ margin: "0.25rem 0 0.4rem", fontSize: "1.65rem" }}>
               Painel Administrativo
