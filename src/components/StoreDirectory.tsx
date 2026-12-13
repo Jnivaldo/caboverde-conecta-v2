@@ -8,6 +8,12 @@ type PublicStore = { id: string; store_name: string; category: string; descripti
 type PublicProduct = { id: string; store_id: string; name: string; description: string; price_cve: number; image_path: string | null; catalog_group: string };
 
 const normalizeCapeVerdePhone = (value: string) => { const digits = value.replace(/\D/g, ""); return digits.length === 7 ? `238${digits}` : digits; };
+
+const resolveStoreImage = (value: string | null | undefined) => {
+  if (!value) return "";
+  if (/^https?:\/\//i.test(value)) return value;
+  return supabase.storage.from("store-media").getPublicUrl(value.replace(/^\/+/, "")).data.publicUrl;
+};
 const canonicalCategories = ["Eletrónica", "Alimentação", "Casa e mobiliário", "Moda", "Construção e ferragens", "Beleza e cuidados", "Automóveis e peças", "Desporto e lazer", "Agricultura", "Outras lojas"];
 
 // Temporary editorial imagery. These can later be replaced by approved store/product photos from the catalogue.
@@ -231,12 +237,12 @@ export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps)
               const items = publicProducts.filter(product => product.store_id === store.id);
               const phone = normalizeCapeVerdePhone(store.whatsapp);
               return <article className="store-directory-live-card" key={store.id}>
-                {store.cover_path && <img className="store-directory-live-cover" src={store.cover_path} alt={store.store_name} loading="lazy" onError={event => { event.currentTarget.style.display = "none"; }} />}
+                {store.cover_path && <img className="store-directory-live-cover" src={resolveStoreImage(store.cover_path)} alt={store.store_name} loading="lazy" onError={event => { event.currentTarget.style.display = "none"; }} />}
                 <div className="store-directory-live-body"><span className="store-directory-live-category">{store.category}</span>
                   <h3>{store.store_name}</h3><p>{store.description}</p>
                   <small>{store.municipality}{store.island ? " · "+store.island : ""}{store.has_transport ? " · Entrega disponível" : ""}</small>
                   <div className="store-directory-live-products">{items.map(item => <div className="store-directory-live-product" key={item.id}>
-                    {item.image_path && <img src={item.image_path} alt={item.name} loading="lazy" onError={event => { event.currentTarget.style.display = "none"; }} />}
+                    {item.image_path && <img src={resolveStoreImage(item.image_path)} alt={item.name} loading="lazy" onError={event => { event.currentTarget.style.display = "none"; }} />}
                     <div><strong>{item.name}</strong><span>{Number(item.price_cve).toLocaleString("pt-PT")} CVE</span></div>
                     <a href={`https://wa.me/${phone}?text=${encodeURIComponent("Olá! Tenho interesse no produto "+item.name+" da loja "+store.store_name+". Está disponível?")}`} target="_blank" rel="noreferrer">Encomendar</a>
                   </div>)}</div>
