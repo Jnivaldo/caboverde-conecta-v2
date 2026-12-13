@@ -6,6 +6,7 @@ import StoreOwnerPortal from "./StoreOwnerPortal";
 type StoreDirectoryProps = { language?: "pt" | "en" | "fr" | "es" };
 type PublicStore = { id: string; slug: string; store_name: string; category: string; description: string; island: string; municipality: string; whatsapp: string; phone: string; cover_path: string | null; logo_path: string | null; has_transport: boolean };
 type PublicProduct = { id: string; store_id: string; name: string; description: string; price_cve: number; image_path: string | null; catalog_group: string };
+type OrderConfirmation = { code: string; subtotal: number; whatsappUrl: string };
 
 const normalizeCapeVerdePhone = (value: string) => { const digits = value.replace(/\D/g, ""); return digits.length === 7 ? `238${digits}` : digits; };
 
@@ -138,6 +139,13 @@ export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps)
   const [publicLoading, setPublicLoading] = useState(true);
   const [publicError, setPublicError] = useState("");
   const [reloadKey, setReloadKey] = useState(0);
+  const [cart, setCart] = useState<Record<string, number>>({});
+  const [customerName, setCustomerName] = useState("");
+  const [customerPhone, setCustomerPhone] = useState("");
+  const [customerNote, setCustomerNote] = useState("");
+  const [orderBusy, setOrderBusy] = useState(false);
+  const [orderError, setOrderError] = useState("");
+  const [orderConfirmation, setOrderConfirmation] = useState<OrderConfirmation | null>(null);
   useEffect(() => {
     const syncStoreFromUrl = () => setSelectedSlug(new URLSearchParams(window.location.search).get("loja") ?? "");
     window.addEventListener("popstate", syncStoreFromUrl);
@@ -182,6 +190,7 @@ export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps)
     params.set("loja", slug);
     window.history.pushState({}, "", window.location.pathname + "?" + params.toString());
     setSelectedSlug(slug);
+    setCart({}); setOrderError(""); setOrderConfirmation(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
   const backToStores = () => {
@@ -190,9 +199,48 @@ export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps)
     const suffix = params.toString();
     window.history.pushState({}, "", window.location.pathname + (suffix ? "?" + suffix : ""));
     setSelectedSlug("");
+    setCart({}); setOrderError(""); setOrderConfirmation(null);
   };
   const backLabel = text.storeBack;
   const productContactLabel = text.productContact;
+  const cartLines = selectedProducts.filter(product => (cart[product.id] ?? 0) > 0);
+  const cartSubtotal = cartLines.reduce((sum, product) => sum + Number(product.price_cve) * cart[product.id], 0);
+  const changeCartQuantity = (productId: string, quantity: number) => {
+    setOrderConfirmation(null);
+    setCart(current => {
+      const next = { ...current };
+      if (quantity <= 0) delete next[productId];
+      else next[productId] = Math.min(99, quantity);
+      return next;
+    });
+  };
+  const submitStoreOrder = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!selectedStore || !cartLines.length) return;
+    setOrderBusy(true); setOrderError(""); setOrderConfirmation(null);
+    const items = cartLines.map(product => ({ product_id: product.id, quantity: cart[product.id] }));
+    const { data, error } = await supabase.rpc("create_conecta_store_order", {
+      p_store_id: selectedStore.id,
+      p_customer_name: customerName.trim(),
+      p_customer_phone: customerPhone.trim(),
+      p_customer_note: customerNote.trim(),
+      p_items: items
+    });
+    if (error) {
+      setOrderError(error.message.includes("não está disponível") ? error.message : "Não foi possível registar o pedido. Confirme os dados e tente novamente.");
+      setOrderBusy(false);
+      return;
+    }
+    const created = Array.isArray(data) ? data[0] : data;
+    const code = created?.order_code ?? "Pedido registado";
+    const subtotal = Number(created?.subtotal_cve ?? cartSubtotal);
+    const itemLines = cartLines.map(product => `• ${product.name} × ${cart[product.id]} — ${(Number(product.price_cve) * cart[product.id]).toLocaleString("pt-PT")} CVE`).join("\\n");
+    const message = `Olá! Acabei de enviar o pedido ${code} pela Loja Conecta.\\n\\n${itemLines}\\n\\nTotal estimado: ${subtotal.toLocaleString("pt-PT")} CVE\\nNome: ${customerName.trim()}\\nContacto: ${customerPhone.trim()}${customerNote.trim() ? `\\nObservações: ${customerNote.trim()}` : ""}\\n\\nAguardo confirmação da disponibilidade e dos detalhes de pagamento/entrega.`;
+    const whatsappUrl = `https://wa.me/${normalizeCapeVerdePhone(selectedStore.whatsapp)}?text=${encodeURIComponent(message)}`;
+    setOrderConfirmation({ code, subtotal, whatsappUrl });
+    setCart({});
+    setOrderBusy(false);
+  };
   const categories = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase(language);
     return text.categoriesList.filter(([name, description]) =>
@@ -237,9 +285,23 @@ export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps)
           {selectedProducts.length === 0 ? <div className="store-directory-empty"><h3>{text.emptyProductsTitle}</h3><p>{text.emptyProductsBody}</p></div> : <div className="storefront-products-grid">{selectedProducts.map(product => <article className="storefront-product-card" key={product.id}>
             {product.image_path && <img src={resolveStoreImage(product.image_path)} alt={product.name} loading="lazy" onError={event => { event.currentTarget.style.display = "none"; }} />}
             <div><span>{product.catalog_group || "Geral"}</span><h3>{product.name}</h3><p>{product.description}</p><strong>{Number(product.price_cve).toLocaleString("pt-PT")} CVE</strong>
-              <a href={`https://wa.me/${normalizeCapeVerdePhone(selectedStore.whatsapp)}?text=${encodeURIComponent("Olá! Tenho interesse no produto " + product.name + " da loja " + selectedStore.store_name + ". Pode confirmar a disponibilidade?")}`} target="_blank" rel="noreferrer">{productContactLabel}</a>
+              <button type="button" className="storefront-add-cart" onClick={() => changeCartQuantity(product.id, (cart[product.id] ?? 0) + 1)}>{(cart[product.id] ?? 0) > 0 ? `Adicionar mais · ${cart[product.id]} no pedido` : "Adicionar ao pedido"}</button>
             </div>
           </article>)}</div>}
+          {orderConfirmation && <div className="storefront-order-confirmation" role="status"><strong>Pedido registado com sucesso · {orderConfirmation.code}</strong><p>Subtotal: {orderConfirmation.subtotal.toLocaleString("pt-PT")} CVE. O pagamento e a entrega serão combinados diretamente com a loja.</p><a href={orderConfirmation.whatsappUrl} target="_blank" rel="noreferrer">Enviar detalhes à loja pelo WhatsApp ↗</a></div>}
+          {cartLines.length > 0 && <section className="storefront-cart" aria-label="Carrinho de pedido">
+            <div className="storefront-cart-heading"><div><span className="store-directory-overline">O SEU PEDIDO</span><h3>Resumo do carrinho</h3></div><strong>{cartLines.length} produto(s)</strong></div>
+            <div className="storefront-cart-lines">{cartLines.map(product => <div className="storefront-cart-line" key={product.id}><div><strong>{product.name}</strong><span>{Number(product.price_cve).toLocaleString("pt-PT")} CVE / unidade</span></div><div className="storefront-quantity"><button type="button" aria-label="Diminuir quantidade" onClick={() => changeCartQuantity(product.id, cart[product.id] - 1)}>−</button><strong>{cart[product.id]}</strong><button type="button" aria-label="Aumentar quantidade" onClick={() => changeCartQuantity(product.id, cart[product.id] + 1)}>+</button></div><b>{(Number(product.price_cve) * cart[product.id]).toLocaleString("pt-PT")} CVE</b></div>)}</div>
+            <div className="storefront-cart-total"><span>Subtotal estimado</span><strong>{cartSubtotal.toLocaleString("pt-PT")} CVE</strong></div>
+            <form className="storefront-order-form" onSubmit={submitStoreOrder}>
+              <label>O seu nome<input required minLength={2} maxLength={120} value={customerName} onChange={event => setCustomerName(event.target.value)} placeholder="Nome completo" /></label>
+              <label>Telefone / WhatsApp<input required minLength={7} maxLength={20} value={customerPhone} onChange={event => setCustomerPhone(event.target.value)} placeholder="Ex.: 238 9XX XX XX" /></label>
+              <label className="storefront-order-note">Observações (opcional)<textarea rows={2} maxLength={1000} value={customerNote} onChange={event => setCustomerNote(event.target.value)} placeholder="Tamanho, cor, entrega ou outras informações" /></label>
+              {orderError && <p className="storefront-order-error" role="alert">{orderError}</p>}
+              <button type="submit" disabled={orderBusy}>{orderBusy ? "A registar pedido…" : "Enviar pedido à loja"}</button>
+            </form>
+            <p className="storefront-cart-disclaimer">Este pedido não é um pagamento. A loja confirmará a disponibilidade, a entrega e as condições de pagamento diretamente consigo.</p>
+          </section>}
         </section> : <div className="store-directory-empty" role="alert"><h3>{text.storeUnavailable}</h3><button type="button" onClick={backToStores}>{backLabel}</button></div>) : (
         <>
         <div className="store-directory-heading">
