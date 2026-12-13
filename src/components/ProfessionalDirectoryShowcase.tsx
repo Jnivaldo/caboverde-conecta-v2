@@ -258,6 +258,7 @@ export default function ProfessionalDirectoryShowcase({ language = "pt" }: { lan
             <a href="/profissional" style={{ display: "inline-flex", padding: ".65rem .9rem", borderRadius: 9, background: "#2563EB", color: "white", fontWeight: 800, textDecoration: "none" }}>{tr("Criar a minha página")}</a>
           </div>
         ) : (
+          <>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,245px),1fr))", gap: 10, marginBottom: 14 }}>
             <input
               type="search"
@@ -298,6 +299,7 @@ export default function ProfessionalDirectoryShowcase({ language = "pt" }: { lan
             ))}
           </div>
           )}
+          </>
         )
       }
     </section>
