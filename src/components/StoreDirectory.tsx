@@ -220,18 +220,27 @@ export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps)
     setOrderBusy(true); setOrderError(""); setOrderConfirmation(null);
     const items = cartLines.map(product => ({ product_id: product.id, quantity: cart[product.id] }));
     try {
-      const { data, error } = await supabase.rpc("create_conecta_store_order", {
-        p_store_id: selectedStore.id,
-        p_customer_name: customerName.trim(),
-        p_customer_phone: customerPhone.trim(),
-        p_customer_note: customerNote.trim(),
-        p_items: items
+      const { data, error } = await supabase.functions.invoke("create-conecta-store-order", {
+        body: {
+          p_store_id: selectedStore.id,
+          p_customer_name: customerName.trim(),
+          p_customer_phone: customerPhone.trim(),
+          p_customer_note: customerNote.trim(),
+          p_items: items
+        }
       });
       if (error) {
-        setOrderError(error.message.includes("não está disponível") ? error.message : "Não foi possível registar o pedido. Confirme os dados e tente novamente.");
+        let friendlyMessage = "Não foi possível registar o pedido. Confirme os dados e tente novamente.";
+        try {
+          if (error.context instanceof Response) {
+            const details = await error.context.clone().json();
+            if (typeof details?.error === "string") friendlyMessage = details.error;
+          }
+        } catch { /* Keep the safe fallback message. */ }
+        setOrderError(friendlyMessage);
         return;
       }
-      const created = Array.isArray(data) ? data[0] : data;
+      const created = data?.order;
       const code = created?.order_code ?? "Pedido registado";
       const subtotal = Number(created?.subtotal_cve ?? cartSubtotal);
       const itemLines = cartLines.map(product => `• ${product.name} × ${cart[product.id]} — ${(Number(product.price_cve) * cart[product.id]).toLocaleString("pt-PT")} CVE`).join("\n");
