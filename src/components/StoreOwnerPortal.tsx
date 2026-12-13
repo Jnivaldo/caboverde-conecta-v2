@@ -13,6 +13,14 @@ type Product = {
   price_cve: number; image_path: string | null; status: string; is_available: boolean;
   catalog_group: string;
 };
+type StoreOrder = {
+  id: string; order_code: string; customer_name: string; customer_phone: string;
+  customer_note: string; status: string; subtotal_cve: number; created_at: string;
+};
+type StoreOrderItem = {
+  order_id: string; product_name: string; quantity: number;
+  unit_price_cve: number; line_total_cve: number;
+};
 
 const categories = ["Eletrónica", "Alimentação", "Casa e mobiliário", "Moda", "Construção e ferragens", "Beleza e cuidados", "Automóveis e peças", "Desporto e lazer", "Agricultura", "Outras lojas"];
 const islands = ["Santiago", "São Vicente", "Sal", "Boa Vista", "Santo Antão", "Fogo", "São Nicolau", "Maio", "Brava"];
@@ -30,6 +38,8 @@ export default function StoreOwnerPortal() {
   const [authReady, setAuthReady] = useState(false);
   const [store, setStore] = useState<Store | null>(null);
   const [products, setProducts] = useState<Product[]>([]);
+  const [orders, setOrders] = useState<StoreOrder[]>([]);
+  const [orderItems, setOrderItems] = useState<StoreOrderItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState("");
@@ -42,7 +52,7 @@ export default function StoreOwnerPortal() {
     setLoading(true); setError("");
     const { data: auth } = await supabase.auth.getUser();
     const currentUser = auth.user ?? null; setUser(currentUser); setAuthReady(true);
-    if (!currentUser) { setStore(null); setProducts([]); setLoading(false); return; }
+    if (!currentUser) { setStore(null); setProducts([]); setOrders([]); setOrderItems([]); setLoading(false); return; }
     const { data, error: storeError } = await supabase.from("conecta_stores").select("*").eq("owner_id", currentUser.id).order("created_at", { ascending: false }).limit(1).maybeSingle();
     if (storeError) { setError("Não foi possível carregar a sua loja. Tente novamente."); setLoading(false); return; }
     if (data) {
@@ -51,7 +61,18 @@ export default function StoreOwnerPortal() {
       const { data: items, error: productsError } = await supabase.from("conecta_store_products").select("*").eq("store_id", s.id).order("created_at", { ascending: false });
       if (productsError) setError("A loja foi carregada, mas não foi possível consultar os produtos.");
       else setProducts((items ?? []) as Product[]);
-    } else { setStore(null); setProducts([]); }
+      const { data: orderRows, error: ordersError } = await supabase.from("conecta_store_orders").select("id,order_code,customer_name,customer_phone,customer_note,status,subtotal_cve,created_at").eq("store_id", s.id).order("created_at", { ascending: false });
+      if (ordersError) setError("A loja foi carregada, mas não foi possível consultar as encomendas.");
+      else {
+        const loadedOrders = (orderRows ?? []) as StoreOrder[];
+        setOrders(loadedOrders);
+        if (loadedOrders.length) {
+          const { data: lines, error: linesError } = await supabase.from("conecta_store_order_items").select("order_id,product_name,quantity,unit_price_cve,line_total_cve").in("order_id", loadedOrders.map(order => order.id));
+          if (linesError) setError("As encomendas foram carregadas, mas não foi possível consultar os seus produtos.");
+          else setOrderItems((lines ?? []) as StoreOrderItem[]);
+        } else setOrderItems([]);
+      }
+    } else { setStore(null); setProducts([]); setOrders([]); setOrderItems([]); }
     setLoading(false);
   }, []);
 
@@ -134,6 +155,21 @@ export default function StoreOwnerPortal() {
     else { setProducts(current => current.filter(item => item.id !== id)); setNotice("Produto removido."); }
   };
 
+  const updateOrderStatus = async (orderId: string, nextStatus: string) => {
+    if (!store || store.status !== "active") return;
+    setSaving(true); setError(""); setNotice("");
+    const { error: updateError } = await supabase.rpc("update_conecta_store_order_status", { p_order_id: orderId, p_status: nextStatus });
+    if (updateError) {
+      setError("Não foi possível atualizar esta encomenda. Atualize a página e tente novamente.");
+      setSaving(false);
+      return;
+    }
+    setNotice("Estado da encomenda atualizado.");
+    await load();
+    setSaving(false);
+  };
+
+  const orderStatusLabel = (status: string) => status === "new" ? "Nova" : status === "confirmed" ? "Confirmada" : status === "preparing" ? "Em preparação" : status === "ready" ? "Pronta para entrega" : status === "delivered" ? "Entregue" : "Cancelada";
   const statusLabel = (status: string) => status === "active" ? "Aprovada e pública" : status === "rejected" ? "Requer alterações" : status === "suspended" ? "Suspensa" : "Pendente de aprovação";
 
   return <section className="store-owner" aria-labelledby="store-owner-title">
@@ -175,6 +211,24 @@ export default function StoreOwnerPortal() {
           <button type="button" disabled={saving || store.status === "suspended"} onClick={()=>startEditProduct(item)} aria-label={"Editar "+item.name}>Editar</button><button type="button" disabled={saving || store.status === "suspended"} onClick={()=>void removeProduct(item.id)} aria-label={"Remover "+item.name}>Remover</button>
         </article>)}</div>
       </div>}
+      {store && <section className="store-owner-card store-owner-orders">
+        <div className="store-owner-card-heading"><div><h3>3. Encomendas recebidas</h3><p>Consulte os pedidos dos clientes e atualize o respetivo estado. O pagamento é combinado diretamente com o cliente.</p></div><span>{orders.length} pedido(s)</span></div>
+        {orders.length === 0 ? <div className="store-owner-orders-empty"><strong>Ainda não recebeu encomendas.</strong><p>Quando um cliente enviar um pedido pelo catálogo, ele aparecerá aqui.</p></div> : <div className="store-owner-orders-list">{orders.map(order => {
+          const lines = orderItems.filter(item => item.order_id === order.id);
+          const next = order.status === "new" ? "confirmed" : order.status === "confirmed" ? "preparing" : order.status === "preparing" ? "ready" : order.status === "ready" ? "delivered" : "";
+          const nextLabel = order.status === "new" ? "Confirmar pedido" : order.status === "confirmed" ? "Iniciar preparação" : order.status === "preparing" ? "Marcar como pronto" : order.status === "ready" ? "Marcar como entregue" : "";
+          return <article className="store-owner-order" key={order.id}>
+            <div className="store-owner-order-head"><div><strong>{order.order_code}</strong><span>{new Date(order.created_at).toLocaleString("pt-PT")}</span></div><b className={"store-owner-order-status " + order.status}>{orderStatusLabel(order.status)}</b></div>
+            <div className="store-owner-order-customer"><strong>{order.customer_name}</strong><a href={`https://wa.me/${normalizeCapeVerdePhone(order.customer_phone)}?text=${encodeURIComponent("Olá " + order.customer_name + ", sobre o seu pedido " + order.order_code + " na nossa loja.")}`} target="_blank" rel="noreferrer">{order.customer_phone} · WhatsApp ↗</a>{order.customer_note && <p>Observações: {order.customer_note}</p>}</div>
+            <div className="store-owner-order-lines">{lines.map((line,index)=><div key={order.id + "-" + index}><span>{line.product_name} × {line.quantity}</span><strong>{Number(line.line_total_cve).toLocaleString("pt-PT")} CVE</strong></div>)}</div>
+            <div className="store-owner-order-total"><span>Total do pedido</span><strong>{Number(order.subtotal_cve).toLocaleString("pt-PT")} CVE</strong></div>
+            {(next || !["delivered","cancelled"].includes(order.status)) && <div className="store-owner-order-actions">
+              {next && <button type="button" disabled={saving || store.status !== "active"} onClick={() => void updateOrderStatus(order.id,next)}>{nextLabel}</button>}
+              {!["delivered","cancelled"].includes(order.status) && <button type="button" className="store-owner-order-cancel" disabled={saving || store.status !== "active"} onClick={() => void updateOrderStatus(order.id,"cancelled")}>Cancelar</button>}
+            </div>}
+          </article>;
+        })}</div>}
+      </section>}
     </>}
   </section>;
 }
