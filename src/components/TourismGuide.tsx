@@ -970,9 +970,9 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
           ["Intercontinental Investment Bank (IIB)","Serviços bancários e financeiros em Cabo Verde.","https://www.iibanks.com/westafrica/","Banco comercial","+238 260 26 26","geral@iibanks.com"]
         ]},
         {title:"Regulação, pagamentos e mercado financeiro",items:[
-          ["Banco de Cabo Verde (BCV)","Banco central, supervisão bancária, câmbios e proteção do consumidor financeiro.","https://www.bcv.cv/","Banco central e regulador"],
+          ["Banco de Cabo Verde (BCV)","Banco central, supervisão bancária, câmbios e proteção do consumidor financeiro.","https://www.bcv.cv/","Banco central e regulador","+238 260 70 00"],
           ["SISP / Vinti4","Sistemas interbancários e pagamentos eletrónicos em Cabo Verde.","https://www.sisp.cv/","Pagamentos","+238 262 63 10 / 800 24 24"],
-          ["Bolsa de Valores de Cabo Verde","Mercado de capitais, emitentes e informação sobre investimentos.","https://www.bvc.cv/","Mercado de capitais"],
+          ["Bolsa de Valores de Cabo Verde","Mercado de capitais, emitentes e informação sobre investimentos.","https://www.bvc.cv/","Mercado de capitais","+238 260 30 30 / 260 30 31 / 260 30 32"],
           ["Pró-Garante","Garantias para facilitar o acesso ao financiamento das empresas.","https://progarante.cv/","Apoio empresarial","+238 333 80 12 / 333 80 65"]
         ]},
         {title:"Empresas nacionais, energia e telecomunicações",items:[
@@ -985,14 +985,14 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
         ]},
         {title:"Transportes, viagens e mobilidade",items:[
           ["Portal Único GOV.CV","Serviços públicos digitais, documentos, transportes, vistos e serviços para empresas.","https://govt.cv/","Oficial",null,"servicosonline@gov.cv"],
-          ["Cabo Verde Airlines","Informações e reservas de voos internacionais.","https://www.caboverdeairlines.com/","Companhia aérea"],
+          ["Cabo Verde Airlines","Informações e reservas de voos internacionais.","https://www.caboverdeairlines.com/","Companhia aérea","+238 350 01 50"],
           ["CVsky","Informações e reservas de ligações aéreas domésticas.","https://www.cvsky.cv/","Companhia aérea","+238 808 20 26","customer@cvskyairways.cv"],
           ["CV Interilhas","Rotas, horários e bilhetes de barco entre ilhas.","https://www.cvinterilhas.cv/","Operador marítimo","+238 350 03 30","info@cvinterilhas.cv"],
-          ["Cabo Verde Airports","Aeroportos, informação aos passageiros e companhias aéreas.","https://www.caboverde-airports.cv/","Infraestrutura aeroportuária"],
+          ["Cabo Verde Airports","Aeroportos, informação aos passageiros e companhias aéreas.","https://www.caboverde-airports.cv/","Infraestrutura aeroportuária","+238 241 92 20"],
           ["ENAPOR","Portos de Cabo Verde e informação portuária.","https://www.enapor.cv/","Autoridade portuária","+238 230 75 00 / 260 90 60"]
         ]},
         {title:"Estado, documentos e comunidade",items:[
-          ["Portal Consular","Serviços consulares, passaportes, registos e agendamentos para a diáspora.","https://portalconsular.mnec.gov.cv/","Oficial"],
+          ["Portal Consular","Serviços consulares, passaportes, registos e agendamentos para a diáspora.","https://portalconsular.mnec.gov.cv/","Oficial","+351 213 041 440","portalconsular@mnec.gov.cv"],
           ["INPS","Segurança social, contribuições, prestações e informação aos beneficiários.","https://inps.cv/","Instituição pública","+238 260 91 57 / 800 20 08"],
           ["Direção Nacional de Receitas do Estado","Informações fiscais e serviços de receitas do Estado.","https://www.dnre.gov.cv/","Instituição pública","+238 800 66 66 / 261 77 58 / 261 77 59"],
           ["NOSI","Tecnologias e serviços digitais da administração pública.","https://www.nosi.cv/","Entidade pública","+238 333 62 66 / 333 62 73"]
@@ -1001,11 +1001,11 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
           ["Electra","Eletricidade e água: serviços e informações aos clientes.","https://www.electra.cv/","Empresa de serviços","+238 800 51 11"],
           ["Águas de Santiago","Serviços de abastecimento de água na região de Santiago.","https://www.ads.cv/","Empresa de serviços"],
           ["Correios de Cabo Verde","Serviços postais e informação sobre envios.","https://www.correios.cv/","Empresa pública","+238 800 10 09","contactcenter@correios.cv"],
-          ["CVTelecom","Telecomunicações e serviços de conectividade.","https://www.cvtelecom.cv/","Operador de telecomunicações"]
+          ["CVTelecom","Telecomunicações e serviços de conectividade.","https://www.cvtelecom.cv/","Operador de telecomunicações","+238 800 10 10"]
         ]},
         {title:"Saúde, segurança e informação",items:[
           ["ERIS","Regulação e informação sobre saúde, medicamentos e segurança sanitária.","https://eris.cv/","Regulador","+238 262 64 10 / 262 24 53 / 231 30 00"],
-          ["Proteção Civil e Bombeiros","Alertas, prevenção, informação de risco e emergência.","https://snpcb.cv/","Oficial"],
+          ["Proteção Civil e Bombeiros","Alertas, prevenção, informação de risco e emergência.","https://snpcb.cv/","Oficial","800 11 12"],
           ["INMG","Meteorologia, clima e informação meteorológica.","https://www.inmg.gov.cv/","Instituição pública","+238 241 16 58 / 241 12 76"],
           ["Instituto Nacional de Estatística","Estatísticas oficiais e indicadores de Cabo Verde.","https://ine.cv/","Instituição pública","+238 333 65 20"]
         ]},
@@ -1015,7 +1015,7 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
           ["Universidade de Cabo Verde","Informações académicas, cursos e candidaturas.","https://www.unicv.edu.cv/","Universidade pública","+238 334 02 00"],
           ["TechPark Cabo Verde","Ecossistema tecnológico, inovação e oportunidades.","https://techpark.cv/","Inovação e tecnologia"],
           ["RTC — Rádio e Televisão Cabo-verdiana","Notícias, rádio e televisão pública.","https://rtc.cv/","Comunicação social","+238 260 52 00 / 260 52 50 / 260 52 58","comercial@rtc.cv"],
-          ["Inforpress","Agência Cabo-verdiana de Notícias.","https://inforpress.cv/","Agência de notícias"]
+          ["Inforpress","Agência Cabo-verdiana de Notícias.","https://inforpress.cv/","Agência de notícias","+238 262 25 54 / 262 25 62","inforpress_agencia@yahoo.com.br"]
         ]}
       ].map(group=><div key={group.title} className="info-directory-group" style={{marginTop:"1.25rem"}}><h3 style={{color:"#6EE7B7",fontSize:"1.12rem",marginBottom:".7rem"}}>{tr(group.title)}</h3><div className="info-directory-grid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,245px),1fr))",gap:".7rem"}}>{group.items.map(([name,description,url,type,phone,email])=><article key={name} className="info-directory-card" style={{...card,background:"#101D30",display:"flex",flexDirection:"column",gap:".45rem"}}><div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:".5rem",flexWrap:"wrap"}}><strong style={{fontSize:"1rem"}}>{name}</strong><span style={{fontSize:".68rem",fontWeight:850,color:"#A7F3D0",background:"rgba(16,185,129,.12)",border:"1px solid rgba(52,211,153,.25)",padding:".2rem .45rem",borderRadius:999}}>{tr(type)}</span></div><p style={{color:"#CBD5E1",fontSize:".88rem",lineHeight:1.55,margin:"0 0 .2rem"}}>{tr(description)}</p>{phone&&<div className="info-directory-phone" style={{display:"flex",flexWrap:"wrap",alignItems:"center",gap:".35rem",paddingTop:".1rem"}}><span style={{fontSize:".72rem",fontWeight:800,color:"#A7F3D0"}}>{tr("Telefone:")}</span><PhoneActions numbers={phone} t={tr}/></div>}{email&&<div className="info-directory-email" style={{display:"flex",flexWrap:"wrap",alignItems:"center",gap:".4rem",fontSize:".8rem",color:"#D4DFEC"}}><strong style={{color:"#A7F3D0"}}>{tr("Email:")}</strong><a href={`mailto:${email}`} style={{color:"#E2E8F0",textDecoration:"underline",overflowWrap:"anywhere"}}>{email}</a></div>}<div className="info-directory-actions"><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name} Cabo Verde`)}`} target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",minHeight:36,padding:".45rem .7rem",borderRadius:10,background:"#1E293B",border:"1px solid rgba(148,163,184,.45)",color:"#F8FAFC",fontWeight:800,fontSize:".8rem",textDecoration:"none"}}>{tr("Ver no mapa ↗")}</a><a href={url} target="_blank" rel="noopener noreferrer" style={{marginTop:"auto",display:"inline-flex",alignItems:"center",justifyContent:"center",minHeight:40,padding:".55rem .75rem",borderRadius:10,background:"#0F766E",border:"1px solid #34D399",color:"#ECFDF5",fontWeight:850,fontSize:".84rem",textDecoration:"none"}}>{tr("Aceder ao site ↗")}</a></div></article>)}</div></div>)}
       <div className="tourism-info-card" style={{...card,marginTop:"1.2rem",background:"#102B2A",borderColor:"rgba(52,211,153,.35)"}}><strong style={{color:"#A7F3D0"}}>{tr("Informação sobre parcerias")}</strong><p style={{color:"#D4DFEC",lineHeight:1.65,marginBottom:0}}>{tr("Este diretório é independente e informativo. A presença de uma entidade não significa que exista parceria, patrocínio ou relação comercial com o CaboVerde Conecta. No futuro, poderemos convidar estas organizações para parcerias, campanhas e condições especiais para os utilizadores, sempre mediante acordo formal.")}</p></div>
