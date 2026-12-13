@@ -129,13 +129,39 @@ export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps)
   const [publicStores, setPublicStores] = useState<PublicStore[]>([]);
   const [publicProducts, setPublicProducts] = useState<PublicProduct[]>([]);
   const [publicLoading, setPublicLoading] = useState(true);
-  useEffect(() => { let mounted = true; (async () => {
-    const { data: stores } = await supabase.from("conecta_stores").select("id,store_name,category,description,island,municipality,whatsapp,phone,cover_path,has_transport").eq("status","active").order("created_at",{ascending:false});
-    if (!mounted) return;
-    const rows = (stores ?? []) as PublicStore[]; setPublicStores(rows);
-    if (rows.length) { const { data: products } = await supabase.from("conecta_store_products").select("id,store_id,name,description,price_cve,image_path,catalog_group").in("store_id",rows.map(s=>s.id)).eq("status","active").eq("is_available",true).order("created_at",{ascending:false}); if (mounted) setPublicProducts((products ?? []) as PublicProduct[]); }
-    setPublicLoading(false);
-  })(); return () => { mounted = false; }; }, []);
+  const [publicError, setPublicError] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
+  useEffect(() => {
+    let mounted = true;
+    setPublicLoading(true);
+    setPublicError("");
+    (async () => {
+      try {
+        const storesResult = await supabase.from("conecta_stores").select("id,store_name,category,description,island,municipality,whatsapp,phone,cover_path,has_transport").eq("status", "active").order("created_at", { ascending: false });
+        if (storesResult.error) throw storesResult.error;
+        if (!mounted) return;
+        const rows = (storesResult.data ?? []) as PublicStore[];
+        setPublicStores(rows);
+        if (rows.length) {
+          const productsResult = await supabase.from("conecta_store_products").select("id,store_id,name,description,price_cve,image_path,catalog_group").in("store_id", rows.map(store => store.id)).eq("status", "active").eq("is_available", true).order("created_at", { ascending: false });
+          if (productsResult.error) throw productsResult.error;
+          if (mounted) setPublicProducts((productsResult.data ?? []) as PublicProduct[]);
+        } else {
+          setPublicProducts([]);
+        }
+      } catch (error) {
+        console.error("Loja Conecta: failed to load public catalogue", error);
+        if (mounted) {
+          setPublicStores([]);
+          setPublicProducts([]);
+          setPublicError(language === "en" ? "We could not load the shops right now. Please try again." : language === "fr" ? "Impossible de charger les boutiques. Veuillez réessayer." : language === "es" ? "No pudimos cargar las tiendas. Inténtalo de nuevo." : "Não foi possível carregar as lojas neste momento. Tente novamente.");
+        }
+      } finally {
+        if (mounted) setPublicLoading(false);
+      }
+    })();
+    return () => { mounted = false; };
+  }, [reloadKey, language]);
   const text = copy[language];
   const categories = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase(language);
@@ -179,7 +205,7 @@ export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps)
             return (
             <button type="button" key={name} className={"store-directory-category" + (selectedCategory === canonicalCategories[imageIndex] ? " selected" : "")}
               onClick={() => setSelectedCategory(current => current === canonicalCategories[imageIndex] ? "" : canonicalCategories[imageIndex])} aria-pressed={selectedCategory === canonicalCategories[imageIndex]}>
-              <img className="store-directory-category-image" src={categoryImages[imageIndex].src} alt={categoryImages[imageIndex].alt} loading="lazy" decoding="async" />
+              <img className="store-directory-category-image" src={categoryImages[imageIndex].src} alt={categoryImages[imageIndex].alt} loading="lazy" decoding="async" onError={event => { event.currentTarget.style.display = "none"; }} />
               <span className="store-directory-category-caption">
                 <strong>{name}</strong>
                 <span className="store-directory-arrow" aria-hidden="true">↗</span>
@@ -197,7 +223,7 @@ export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps)
               <h2>{selectedCategory ? (text.categoriesList[canonicalCategories.indexOf(selectedCategory)]?.[0] ?? selectedCategory) : text.allStores}</h2>
             </div>
           </div>
-          {publicLoading ? <div className="store-directory-empty"><h3>A carregar lojas disponíveis…</h3></div> : publicStores.length === 0 ? <div className="store-directory-empty">
+          {publicLoading ? <div className="store-directory-empty" role="status"><h3>A carregar lojas disponíveis…</h3></div> : publicError ? <div className="store-directory-empty" role="alert"><h3>{publicError}</h3><button type="button" onClick={() => setReloadKey(value => value + 1)}>{language === "en" ? "Try again" : language === "fr" ? "Réessayer" : language === "es" ? "Intentar de nuevo" : "Tentar novamente"}</button></div> : publicStores.length === 0 ? <div className="store-directory-empty">
             <span aria-hidden="true">▤</span><h3>{text.waiting}</h3><p>{text.explanation}</p><small>{text.empty}</small>
             <button type="button" onClick={() => { setSelectedCategory(""); setQuery(""); }}>{text.back}</button>
           </div> : <div className="store-directory-live-grid">
@@ -205,12 +231,12 @@ export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps)
               const items = publicProducts.filter(product => product.store_id === store.id);
               const phone = normalizeCapeVerdePhone(store.whatsapp);
               return <article className="store-directory-live-card" key={store.id}>
-                {store.cover_path && <img className="store-directory-live-cover" src={store.cover_path} alt={store.store_name} loading="lazy" />}
+                {store.cover_path && <img className="store-directory-live-cover" src={store.cover_path} alt={store.store_name} loading="lazy" onError={event => { event.currentTarget.style.display = "none"; }} />}
                 <div className="store-directory-live-body"><span className="store-directory-live-category">{store.category}</span>
                   <h3>{store.store_name}</h3><p>{store.description}</p>
                   <small>{store.municipality}{store.island ? " · "+store.island : ""}{store.has_transport ? " · Entrega disponível" : ""}</small>
                   <div className="store-directory-live-products">{items.map(item => <div className="store-directory-live-product" key={item.id}>
-                    {item.image_path && <img src={item.image_path} alt={item.name} loading="lazy" />}
+                    {item.image_path && <img src={item.image_path} alt={item.name} loading="lazy" onError={event => { event.currentTarget.style.display = "none"; }} />}
                     <div><strong>{item.name}</strong><span>{Number(item.price_cve).toLocaleString("pt-PT")} CVE</span></div>
                     <a href={`https://wa.me/${phone}?text=${encodeURIComponent("Olá! Tenho interesse no produto "+item.name+" da loja "+store.store_name+". Está disponível?")}`} target="_blank" rel="noreferrer">Encomendar</a>
                   </div>)}</div>
