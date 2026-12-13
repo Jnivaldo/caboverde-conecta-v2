@@ -8,6 +8,7 @@ type PublicStore = { id: string; store_name: string; category: string; descripti
 type PublicProduct = { id: string; store_id: string; name: string; description: string; price_cve: number; image_path: string | null; catalog_group: string };
 
 const normalizeCapeVerdePhone = (value: string) => { const digits = value.replace(/\D/g, ""); return digits.length === 7 ? `238${digits}` : digits; };
+const canonicalCategories = ["Eletrónica", "Alimentação", "Casa e mobiliário", "Moda", "Construção e ferragens", "Beleza e cuidados", "Automóveis e peças", "Desporto e lazer", "Agricultura", "Outras lojas"];
 
 // Temporary editorial imagery. These can later be replaced by approved store/product photos from the catalogue.
 const categoryImages = [
@@ -139,7 +140,7 @@ export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps)
   const categories = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase(language);
     return text.categoriesList.filter(([name, description]) =>
-      (!selectedCategory || name === selectedCategory) &&
+      (!selectedCategory || canonicalCategories[text.categoriesList.findIndex(category => category[0] === name)] === selectedCategory) &&
       (!normalized || (name + " " + description).toLocaleLowerCase(language).includes(normalized))
     );
   }, [language, query, selectedCategory, text.categoriesList]);
@@ -176,8 +177,8 @@ export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps)
           {categories.map(([name]) => {
             const imageIndex = text.categoriesList.findIndex(category => category[0] === name);
             return (
-            <button type="button" key={name} className={"store-directory-category" + (selectedCategory === name ? " selected" : "")}
-              onClick={() => setSelectedCategory(current => current === name ? "" : name)} aria-pressed={selectedCategory === name}>
+            <button type="button" key={name} className={"store-directory-category" + (selectedCategory === canonicalCategories[imageIndex] ? " selected" : "")}
+              onClick={() => setSelectedCategory(current => current === canonicalCategories[imageIndex] ? "" : canonicalCategories[imageIndex])} aria-pressed={selectedCategory === canonicalCategories[imageIndex]}>
               <img className="store-directory-category-image" src={categoryImages[imageIndex].src} alt={categoryImages[imageIndex].alt} loading="lazy" decoding="async" />
               <span className="store-directory-category-caption">
                 <strong>{name}</strong>
@@ -193,7 +194,7 @@ export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps)
           <div className="store-directory-heading">
             <div>
               <span className="store-directory-overline">{text.businesses}</span>
-              <h2>{selectedCategory || text.allStores}</h2>
+              <h2>{selectedCategory ? (text.categoriesList[canonicalCategories.indexOf(selectedCategory)]?.[0] ?? selectedCategory) : text.allStores}</h2>
             </div>
           </div>
           {publicLoading ? <div className="store-directory-empty"><h3>A carregar lojas disponíveis…</h3></div> : publicStores.length === 0 ? <div className="store-directory-empty">
