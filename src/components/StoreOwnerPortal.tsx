@@ -19,6 +19,12 @@ const islands = ["Santiago", "São Vicente", "Sal", "Boa Vista", "Santo Antão",
 const slugify = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const normalizeCapeVerdePhone = (value: string) => { const digits = value.replace(/\D/g, ""); return digits.length === 7 ? `238${digits}` : digits; };
 
+const resolveStoreImage = (value: string | null | undefined) => {
+  if (!value) return "";
+  if (/^https?:\/\//i.test(value)) return value;
+  return supabase.storage.from("store-media").getPublicUrl(value.replace(/^\/+/, "")).data.publicUrl;
+};
+
 export default function StoreOwnerPortal() {
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
@@ -148,7 +154,7 @@ export default function StoreOwnerPortal() {
           <label>WhatsApp (obrigatório)<input required value={storeForm.whatsapp} onChange={e => setStoreForm({...storeForm, whatsapp:e.target.value})} placeholder="Ex.: 238 9XX XX XX" /></label>
           <label>Telefone (opcional)<input value={storeForm.phone} onChange={e => setStoreForm({...storeForm, phone:e.target.value})} placeholder="Contacto telefónico" /></label>
           <label className="store-owner-wide">Descrição da loja<textarea required rows={3} maxLength={1200} value={storeForm.description} onChange={e => setStoreForm({...storeForm, description:e.target.value})} placeholder="Descreva a empresa, os produtos e o que a distingue." /></label>
-          <label className="store-owner-wide">Fotografia de capa (máx. 5 MB)<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" disabled={!store || saving || store.status === "suspended"} onChange={e=>void handleImageUpload(e.target.files?.[0],"cover")} />{!store&&<small>Crie a loja primeiro para carregar a capa.</small>}</label>{storeForm.cover_path&&<div className="store-owner-wide"><img className="store-owner-upload-preview" src={storeForm.cover_path} alt="Pré-visualização da capa"/></div>}
+          <label className="store-owner-wide">Fotografia de capa (máx. 5 MB)<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" disabled={!store || saving || store.status === "suspended"} onChange={e=>void handleImageUpload(e.target.files?.[0],"cover")} />{!store&&<small>Crie a loja primeiro para carregar a capa.</small>}</label>{storeForm.cover_path&&<div className="store-owner-wide"><img className="store-owner-upload-preview" src={resolveStoreImage(storeForm.cover_path)} alt="Pré-visualização da capa"/></div>}
           <label className="store-owner-check"><input type="checkbox" checked={storeForm.has_transport} onChange={e => setStoreForm({...storeForm,has_transport:e.target.checked})} /> Disponibilizo entrega / transporte</label>
         </div>
         <button className="store-owner-primary" disabled={saving || store?.status === "suspended"} type="submit">{saving ? "A guardar…" : store ? "Guardar alterações" : "Enviar pedido de criação da loja"}</button>
@@ -159,12 +165,12 @@ export default function StoreOwnerPortal() {
           <label>Nome do produto<input required maxLength={120} value={productForm.name} onChange={e=>setProductForm({...productForm,name:e.target.value})} placeholder="Nome do produto" /></label>
           <label>Preço (CVE)<input required type="number" min="0" step="1" value={productForm.price_cve} onChange={e=>setProductForm({...productForm,price_cve:e.target.value})} placeholder="0" /></label>
           <label>Grupo / secção<input value={productForm.catalog_group} onChange={e=>setProductForm({...productForm,catalog_group:e.target.value})} placeholder="Geral" /></label>
-          <label>Fotografia do produto (máx. 5 MB)<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" disabled={saving || store.status === "suspended"} onChange={e=>void handleImageUpload(e.target.files?.[0],"product")} /></label>{productForm.image_path&&<div className="store-owner-wide"><img className="store-owner-upload-preview" src={productForm.image_path} alt="Pré-visualização do produto"/></div>}
+          <label>Fotografia do produto (máx. 5 MB)<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" disabled={saving || store.status === "suspended"} onChange={e=>void handleImageUpload(e.target.files?.[0],"product")} /></label>{productForm.image_path&&<div className="store-owner-wide"><img className="store-owner-upload-preview" src={resolveStoreImage(productForm.image_path)} alt="Pré-visualização do produto"/></div>}
           <label className="store-owner-wide">Descrição<textarea rows={2} value={productForm.description} onChange={e=>setProductForm({...productForm,description:e.target.value})} placeholder="Detalhes do produto" /></label>
           <div className="store-owner-wide store-owner-form-actions"><button className="store-owner-primary" disabled={saving || store.status === "suspended"} type="submit">{editingProduct?"Guardar edição e reenviar para aprovação":"Adicionar produto para aprovação"}</button>{editingProduct&&<button className="store-owner-secondary" type="button" onClick={()=>{setEditingProduct(null);setProductForm({name:"",description:"",price_cve:"",image_path:"",catalog_group:"Geral"});}}>Cancelar edição</button>}</div>
         </form>
         <div className="store-owner-products">{products.map(item=><article key={item.id} className="store-owner-product">
-          {item.image_path && <img src={item.image_path} alt="" loading="lazy" />}
+          {item.image_path && <img src={resolveStoreImage(item.image_path)} alt="" loading="lazy" />}
           <div><strong>{item.name}</strong><span>{Number(item.price_cve).toLocaleString("pt-PT")} CVE · {item.status === "active" ? "Publicado" : item.status === "rejected" ? "Requer alterações" : "Pendente"}</span><p>{item.description}</p></div>
           <button type="button" disabled={saving || store.status === "suspended"} onClick={()=>startEditProduct(item)} aria-label={"Editar "+item.name}>Editar</button><button type="button" disabled={saving || store.status === "suspended"} onClick={()=>void removeProduct(item.id)} aria-label={"Remover "+item.name}>Remover</button>
         </article>)}</div>
