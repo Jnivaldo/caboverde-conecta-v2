@@ -15,9 +15,9 @@ const COPY: Record<SiteLanguage, {
 }> = {
   pt: {
     kicker: "TENHA O CONECTA SEMPRE À MÃO",
-    title: "O CaboVerde Conecta no seu telemóvel",
-    body: "Adicione o nosso site ao ecrã inicial. Terá um ícone como uma aplicação e, ao tocar nele, abrirá diretamente o CaboVerde Conecta.",
-    button: "Adicionar ao telemóvel",
+    title: "Instale o Conecta",
+    body: "Acesso direto no ecrã inicial do telemóvel.",
+    button: "Instalar",
     installed: "O CaboVerde Conecta já está instalado neste dispositivo.",
     iosTitle: "Como adicionar no iPhone",
     iosSteps: ["Abra esta página no Safari.", "Toque no botão Partilhar.", "Escolha «Adicionar ao ecrã principal» e confirme em «Adicionar»."],
