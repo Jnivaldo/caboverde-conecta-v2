@@ -2,8 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./responsive.css";import type { User } from "@supabase/supabase-js";
 import { supabase } from "./lib/supabase";
 import TranslatedListingContent from "./components/TranslatedListingContent";
-import TourismGuide from "./components/TourismGuide";
-import StoreDirectory from "./components/StoreDirectory";
+const TourismGuide = React.lazy(() => import("./components/TourismGuide"));
+const StoreDirectory = React.lazy(() => import("./components/StoreDirectory"));
 type SiteLanguage = "pt" | "en" | "fr" | "es";
 const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   pt: {},
@@ -3205,7 +3205,7 @@ export default function App() {
           </>
         )}
 
-        {tab === "stores" && <StoreDirectory language={language} />}
+        {tab === "stores" && <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>A carregar Loja Conecta…</div>}><StoreDirectory language={language} /></React.Suspense>}
 
         {tab === "requests" && (
           <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>{t("A carregar Procuro & Ofereço…")}</div>}><ProcuroOfereco language={language} user={authUser} canAdmin={canAdmin} onAuthClick={() => setTab("account")} focusTarget={procurementFocus} /></React.Suspense>
@@ -3225,7 +3225,7 @@ export default function App() {
         )}
 
         {tab === "guide" && (
-          <TourismGuide
+          <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>A carregar guia…</div>}><TourismGuide
             listings={listings}
             onOpenListing={openListingDetails}
             language={language}
@@ -3243,7 +3243,7 @@ export default function App() {
               }, 180);
             }}
             onPublish={() => setTab("publish")}
-          />
+          /></React.Suspense>
         )}
 
         {tab === "publish" && (
