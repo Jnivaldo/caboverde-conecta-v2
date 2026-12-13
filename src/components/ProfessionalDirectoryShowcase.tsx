@@ -10,6 +10,7 @@ type ProfessionalPage = {
   municipality: string;
   services: string[] | null;
   gallery_urls: string[] | null;
+  whatsapp: string | null;
 };
 
 type SiteLanguage = "pt" | "en" | "fr" | "es";
@@ -220,7 +221,7 @@ export default function ProfessionalDirectoryShowcase({ language = "pt" }: { lan
     async function loadPages() {
       const { data, error } = await supabase
         .from("professional_pages")
-        .select("id,business_name,slug,description,island,municipality,services,gallery_urls")
+        .select("id,business_name,slug,description,island,municipality,services,gallery_urls,whatsapp")
         .eq("status", "active")
         .order("updated_at", { ascending: false })
         .limit(24);
@@ -301,16 +302,26 @@ export default function ProfessionalDirectoryShowcase({ language = "pt" }: { lan
           ) : (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,245px),1fr))", gap: 12 }}>
             {filteredPages.map(page => (
-              <a key={page.id} href={"/profissional/" + encodeURIComponent(page.slug)} style={{ display: "flex", flexDirection: "column", minWidth: 0, overflow: "hidden", border: "1px solid rgba(148,163,184,.22)", borderRadius: 13, background: "#0B1424", color: "inherit", textDecoration: "none" }}>
-                {page.gallery_urls?.[0] ? <img src={page.gallery_urls[0]} alt={tr("Fotografia de ") + page.business_name} loading="lazy" style={{ width: "100%", height: 145, objectFit: "cover" }} /> : <div style={{ height: 145, display: "grid", placeItems: "center", background: "linear-gradient(135deg,#172554,#0F766E)", color: "#D1FAE5", fontSize: "2.3rem" }}>✦</div>}
-                <div style={{ padding: 13, display: "grid", gap: 7 }}>
-                  <strong style={{ color: "#F8FAFC", fontSize: "1rem", overflowWrap: "anywhere" }}>{page.business_name}</strong>
-                  <span style={{ color: "#93C5FD", fontSize: ".78rem" }}>📍 {page.municipality}{page.island ? ", " + page.island : ""}</span>
-                  <p style={{ color: "#B5C3D8", fontSize: ".84rem", lineHeight: 1.5, margin: 0, display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" } as React.CSSProperties}>{page.description || tr("Conheça os serviços e a atividade deste profissional.")}</p>
-                  {(page.services || []).length > 0 && <span style={{ color: "#A7F3D0", fontSize: ".77rem", fontWeight: 700 }}>{(page.services || []).slice(0,3).join(" · ")}</span>}
-                  <span style={{ color: "#5EEAD4", fontSize: ".82rem", fontWeight: 850, marginTop: 2 }}>{tr("Ver página profissional →")}</span>
-                </div>
-              </a>
+              <article key={page.id} style={{ display: "flex", flexDirection: "column", minWidth: 0, overflow: "hidden", border: "1px solid rgba(148,163,184,.22)", borderRadius: 13, background: "#0B1424" }}>
+                <a href={"/profissional/" + encodeURIComponent(page.slug)} style={{ display: "flex", flex: 1, flexDirection: "column", minWidth: 0, color: "inherit", textDecoration: "none" }}>
+                  {page.gallery_urls?.[0] ? <img src={page.gallery_urls[0]} alt={tr("Fotografia de ") + page.business_name} loading="lazy" style={{ width: "100%", height: 145, objectFit: "cover" }} /> : <div style={{ height: 145, display: "grid", placeItems: "center", background: "linear-gradient(135deg,#172554,#0F766E)", color: "#D1FAE5", fontSize: "2.3rem" }}>✦</div>}
+                  <div style={{ padding: 13, display: "grid", gap: 7 }}>
+                    <strong style={{ color: "#F8FAFC", fontSize: "1rem", overflowWrap: "anywhere" }}>{page.business_name}</strong>
+                    <span style={{ color: "#93C5FD", fontSize: ".78rem" }}>📍 {page.municipality}{page.island ? ", " + page.island : ""}</span>
+                    <p style={{ color: "#B5C3D8", fontSize: ".84rem", lineHeight: 1.5, margin: 0, display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" } as React.CSSProperties}>{page.description || tr("Conheça os serviços e a atividade deste profissional.")}</p>
+                    {(page.services || []).length > 0 && <span style={{ color: "#A7F3D0", fontSize: ".77rem", fontWeight: 700 }}>{(page.services || []).slice(0,3).join(" · ")}</span>}
+                    <span style={{ color: "#5EEAD4", fontSize: ".82rem", fontWeight: 850, marginTop: 2 }}>{tr("Ver página profissional →")}</span>
+                  </div>
+                </a>
+                {page.whatsapp && page.whatsapp.replace(/\\D/g, "").length >= 7 && (
+                  <a href={"https://wa.me/" + page.whatsapp.replace(/\\D/g, "") + "?text=" + encodeURIComponent("Olá! Encontrei a sua página no CaboVerde Conecta e gostaria de saber mais sobre os seus serviços.")}
+                    target="_blank" rel="noreferrer"
+                    aria-label={tr("Contactar pelo WhatsApp ↗") + " — " + page.business_name}
+                    style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 7, margin: "0 12px 12px", padding: ".72rem .85rem", borderRadius: 9, background: "#15803D", color: "#FFFFFF", textDecoration: "none", fontSize: ".82rem", fontWeight: 850 }}>
+                    {tr("Contactar pelo WhatsApp ↗")}
+                  </a>
+                )}
+              </article>
             ))}
           </div>
           )}
