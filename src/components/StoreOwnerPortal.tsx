@@ -158,15 +158,17 @@ export default function StoreOwnerPortal() {
   const updateOrderStatus = async (orderId: string, nextStatus: string) => {
     if (!store || store.status !== "active") return;
     setSaving(true); setError(""); setNotice("");
-    const { error: updateError } = await supabase.rpc("update_conecta_store_order_status", { p_order_id: orderId, p_status: nextStatus });
-    if (updateError) {
-      setError("Não foi possível atualizar esta encomenda. Atualize a página e tente novamente.");
+    try {
+      const { error: updateError } = await supabase.rpc("update_conecta_store_order_status", { p_order_id: orderId, p_status: nextStatus });
+      if (updateError) throw updateError;
+      setNotice("Estado da encomenda atualizado.");
+      await load();
+    } catch (error) {
+      console.error("Loja Conecta: failed to update order status", error);
+      setError("Não foi possível atualizar esta encomenda. Verifique a ligação e tente novamente.");
+    } finally {
       setSaving(false);
-      return;
     }
-    setNotice("Estado da encomenda atualizado.");
-    await load();
-    setSaving(false);
   };
 
   const orderStatusLabel = (status: string) => status === "new" ? "Nova" : status === "confirmed" ? "Confirmada" : status === "preparing" ? "Em preparação" : status === "ready" ? "Pronta para entrega" : status === "delivered" ? "Entregue" : "Cancelada";
