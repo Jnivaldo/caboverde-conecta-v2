@@ -1322,6 +1322,7 @@ const ListingPaymentsPanel = React.lazy(() => import("./components/ListingPaymen
 const FinancePanel = React.lazy(() => import("./components/FinancePanel"));
 const ListingReportsPanel = React.lazy(() => import("./components/ListingReportsPanel"));
 const ConectaEncomendasRotas = React.lazy(() => import("./components/ConectaEncomendasRotas"));
+const StoreModerationPanel = React.lazy(() => import("./components/StoreModerationPanel"));
 
 
 import {
@@ -3681,6 +3682,7 @@ export default function App() {
             }} /></React.Suspense>
             <React.Suspense fallback={<div style={{ minHeight: 40 }} />}><ListingReportsPanel canAdmin={canAdmin} /></React.Suspense>
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><ProcuroAdminPanel canAdmin={canAdmin} /></React.Suspense>
+            <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><StoreModerationPanel canAdmin={canAdmin} adminId={authUser?.id ?? null} /></React.Suspense>
             <span style={eyebrowStyle("#EC4899")}>GOVERNANÇA E MODERAÇÃO</span>
             <h1 style={{ margin: "0.25rem 0 0.4rem", fontSize: "1.65rem" }}>
               Painel Administrativo
