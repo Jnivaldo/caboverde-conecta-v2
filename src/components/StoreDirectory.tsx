@@ -4,7 +4,7 @@ import "./StoreDirectory.css";
 import StoreOwnerPortal from "./StoreOwnerPortal";
 
 type StoreDirectoryProps = { language?: "pt" | "en" | "fr" | "es" };
-type PublicStore = { id: string; store_name: string; category: string; description: string; island: string; municipality: string; whatsapp: string; phone: string; cover_path: string | null; has_transport: boolean };
+type PublicStore = { id: string; slug: string; store_name: string; category: string; description: string; island: string; municipality: string; whatsapp: string; phone: string; cover_path: string | null; logo_path: string | null; has_transport: boolean };
 type PublicProduct = { id: string; store_id: string; name: string; description: string; price_cve: number; image_path: string | null; catalog_group: string };
 
 const normalizeCapeVerdePhone = (value: string) => { const digits = value.replace(/\D/g, ""); return digits.length === 7 ? `238${digits}` : digits; };
@@ -132,18 +132,24 @@ const copy = {
 export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps) {
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("");
+  const [selectedSlug, setSelectedSlug] = useState(() => new URLSearchParams(window.location.search).get("loja") ?? "");
   const [publicStores, setPublicStores] = useState<PublicStore[]>([]);
   const [publicProducts, setPublicProducts] = useState<PublicProduct[]>([]);
   const [publicLoading, setPublicLoading] = useState(true);
   const [publicError, setPublicError] = useState("");
   const [reloadKey, setReloadKey] = useState(0);
   useEffect(() => {
+    const syncStoreFromUrl = () => setSelectedSlug(new URLSearchParams(window.location.search).get("loja") ?? "");
+    window.addEventListener("popstate", syncStoreFromUrl);
+    return () => window.removeEventListener("popstate", syncStoreFromUrl);
+  }, []);
+  useEffect(() => {
     let mounted = true;
     setPublicLoading(true);
     setPublicError("");
     (async () => {
       try {
-        const storesResult = await supabase.from("conecta_stores").select("id,store_name,category,description,island,municipality,whatsapp,phone,cover_path,has_transport").eq("status", "active").order("created_at", { ascending: false });
+        const storesResult = await supabase.from("conecta_stores").select("id,slug,store_name,category,description,island,municipality,whatsapp,phone,cover_path,logo_path,has_transport").eq("status", "active").order("created_at", { ascending: false });
         if (storesResult.error) throw storesResult.error;
         if (!mounted) return;
         const rows = (storesResult.data ?? []) as PublicStore[];
@@ -169,6 +175,24 @@ export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps)
     return () => { mounted = false; };
   }, [reloadKey, language]);
   const text = copy[language];
+  const selectedStore = publicStores.find(store => store.slug === selectedSlug) ?? null;
+  const selectedProducts = selectedStore ? publicProducts.filter(product => product.store_id === selectedStore.id) : [];
+  const openStore = (slug: string) => {
+    const params = new URLSearchParams(window.location.search);
+    params.set("loja", slug);
+    window.history.pushState({}, "", window.location.pathname + "?" + params.toString());
+    setSelectedSlug(slug);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  const backToStores = () => {
+    const params = new URLSearchParams(window.location.search);
+    params.delete("loja");
+    const suffix = params.toString();
+    window.history.pushState({}, "", window.location.pathname + (suffix ? "?" + suffix : ""));
+    setSelectedSlug("");
+  };
+  const backLabel = language === "en" ? "Back to all shops" : language === "fr" ? "Retour aux boutiques" : language === "es" ? "Volver a todas las tiendas" : "Voltar a todas as lojas";
+  const productContactLabel = language === "en" ? "Ask on WhatsApp" : language === "fr" ? "Demander sur WhatsApp" : language === "es" ? "Consultar por WhatsApp" : "Consultar pelo WhatsApp";
   const categories = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase(language);
     return text.categoriesList.filter(([name, description]) =>
@@ -193,9 +217,31 @@ export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps)
         </div>
       </div>
 
-      <StoreOwnerPortal />
+      {!selectedSlug && <StoreOwnerPortal />}
 
       <div className="store-directory-content">
+        {selectedSlug ? (publicLoading ? <div className="store-directory-empty" role="status"><h3>A carregar a loja…</h3></div> : selectedStore ? <section className="storefront-detail">
+          <button type="button" className="storefront-back" onClick={backToStores}>← {backLabel}</button>
+          <div className="storefront-hero">
+            {selectedStore.cover_path ? <img className="storefront-cover" src={resolveStoreImage(selectedStore.cover_path)} alt={selectedStore.store_name} onError={event => { event.currentTarget.style.display = "none"; }} /> : <div className="storefront-cover-placeholder">{selectedStore.store_name.slice(0, 1).toUpperCase()}</div>}
+            <div className="storefront-summary">
+              {selectedStore.logo_path && <img className="storefront-logo" src={resolveStoreImage(selectedStore.logo_path)} alt={"Logótipo de " + selectedStore.store_name} onError={event => { event.currentTarget.style.display = "none"; }} />}
+              <span className="store-directory-live-category">{selectedStore.category}</span>
+              <h2>{selectedStore.store_name}</h2>
+              <p>{selectedStore.description}</p>
+              <small>{selectedStore.municipality}{selectedStore.island ? " · " + selectedStore.island : ""}{selectedStore.has_transport ? " · Entrega própria declarada" : ""}</small>
+              <a className="store-directory-live-contact" href={`https://wa.me/${normalizeCapeVerdePhone(selectedStore.whatsapp)}?text=${encodeURIComponent("Olá! Gostaria de obter informações sobre a loja " + selectedStore.store_name + ".")}`} target="_blank" rel="noreferrer">Contactar loja pelo WhatsApp ↗</a>
+            </div>
+          </div>
+          <div className="storefront-catalogue-heading"><span className="store-directory-overline">{text.businesses}</span><h2>Catálogo de produtos</h2><p>Consulte os produtos e fale diretamente com a loja para confirmar disponibilidade.</p></div>
+          {selectedProducts.length === 0 ? <div className="store-directory-empty"><h3>Esta loja ainda não tem produtos publicados.</h3><p>Entre em contacto com a loja para obter mais informações.</p></div> : <div className="storefront-products-grid">{selectedProducts.map(product => <article className="storefront-product-card" key={product.id}>
+            {product.image_path && <img src={resolveStoreImage(product.image_path)} alt={product.name} loading="lazy" onError={event => { event.currentTarget.style.display = "none"; }} />}
+            <div><span>{product.catalog_group || "Geral"}</span><h3>{product.name}</h3><p>{product.description}</p><strong>{Number(product.price_cve).toLocaleString("pt-PT")} CVE</strong>
+              <a href={`https://wa.me/${normalizeCapeVerdePhone(selectedStore.whatsapp)}?text=${encodeURIComponent("Olá! Tenho interesse no produto " + product.name + " da loja " + selectedStore.store_name + ". Pode confirmar a disponibilidade?")}`} target="_blank" rel="noreferrer">{productContactLabel}</a>
+            </div>
+          </article>)}</div>}
+        </section> : <div className="store-directory-empty" role="alert"><h3>Esta loja não está disponível ou já não está publicada.</h3><button type="button" onClick={backToStores}>{backLabel}</button></div>) : (
+        <>
         <div className="store-directory-heading">
           <div>
             <span className="store-directory-overline">{text.categories}</span>
@@ -240,6 +286,7 @@ export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps)
                 {store.cover_path && <img className="store-directory-live-cover" src={resolveStoreImage(store.cover_path)} alt={store.store_name} loading="lazy" onError={event => { event.currentTarget.style.display = "none"; }} />}
                 <div className="store-directory-live-body"><span className="store-directory-live-category">{store.category}</span>
                   <h3>{store.store_name}</h3><p>{store.description}</p>
+                  <button type="button" className="store-directory-live-open" onClick={() => openStore(store.slug)}>Ver loja e catálogo →</button>
                   <small>{store.municipality}{store.island ? " · "+store.island : ""}{store.has_transport ? " · Entrega disponível" : ""}</small>
                   <div className="store-directory-live-products">{items.map(item => <div className="store-directory-live-product" key={item.id}>
                     {item.image_path && <img src={resolveStoreImage(item.image_path)} alt={item.name} loading="lazy" onError={event => { event.currentTarget.style.display = "none"; }} />}
@@ -252,6 +299,8 @@ export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps)
             })}
           </div>}
         </section>
+        </>
+        )}
       </div>
     </section>
   );
