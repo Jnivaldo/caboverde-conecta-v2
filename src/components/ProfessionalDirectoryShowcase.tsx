@@ -25,6 +25,7 @@ const UI_TRANSLATIONS: Record<Exclude<SiteLanguage,"pt">, Record<string,string>>
     "Todas as ilhas": "All islands",
     "Nenhum profissional corresponde à pesquisa.": "No professional matches this search.",
     "Limpar pesquisa": "Clear search",
+    "A mostrar {shown} de {total} profissionais": "Showing {shown} of {total} professionals",
     "A montra está pronta para receber os primeiros profissionais.": "The directory is ready to welcome its first professionals.",
     "Crie uma página profissional para apresentar a sua atividade, fotografias, serviços e contacto.": "Create a professional page to showcase your activity, photos, services and contact details.",
     "Criar a minha página": "Create my page",
@@ -88,6 +89,7 @@ const UI_TRANSLATIONS: Record<Exclude<SiteLanguage,"pt">, Record<string,string>>
     "Todas as ilhas": "Toutes les îles",
     "Nenhum profissional corresponde à pesquisa.": "Aucun professionnel ne correspond à cette recherche.",
     "Limpar pesquisa": "Effacer la recherche",
+    "A mostrar {shown} de {total} profissionais": "{shown} professionnels sur {total} affichés",
     "A montra está pronta para receber os primeiros profissionais.": "L’annuaire est prêt à accueillir ses premiers professionnels.",
     "Crie uma página profissional para apresentar a sua atividade, fotografias, serviços e contacto.": "Créez une page professionnelle pour présenter votre activité, vos photos, vos services et vos coordonnées.",
     "Criar a minha página": "Créer ma page",
@@ -151,6 +153,7 @@ const UI_TRANSLATIONS: Record<Exclude<SiteLanguage,"pt">, Record<string,string>>
     "Todas as ilhas": "Todas las islas",
     "Nenhum profissional corresponde à pesquisa.": "Ningún profesional coincide con esta búsqueda.",
     "Limpar pesquisa": "Borrar búsqueda",
+    "A mostrar {shown} de {total} profissionais": "Mostrando {shown} de {total} profesionales",
     "A montra está pronta para receber os primeiros profissionais.": "El directorio está listo para recibir a sus primeros profesionales.",
     "Crie uma página profissional para apresentar a sua atividade, fotografias, serviços e contacto.": "Cree una página profesional para presentar su actividad, fotos, servicios y contacto.",
     "Criar a minha página": "Crear mi página",
@@ -232,11 +235,13 @@ export default function ProfessionalDirectoryShowcase({ language = "pt" }: { lan
 
   const availableIslands = useMemo(() => Array.from(new Set(pages.map(page => page.island).filter(Boolean))).sort((a, b) => a.localeCompare(b, "pt")), [pages]);
   const filteredPages = useMemo(() => {
-    const term = searchTerm.trim().toLocaleLowerCase("pt");
+    const normalize = (value: string) => value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLocaleLowerCase("pt");
+    const term = normalize(searchTerm.trim());
     return pages.filter(page => {
       const matchesIsland = !islandFilter || page.island === islandFilter;
-      const searchable = [page.business_name, page.description || "", page.island, page.municipality, ...(page.services || [])].join(" ").toLocaleLowerCase("pt");
-      return matchesIsland && (!term || searchable.includes(term));
+      const searchable = [page.business_name, page.description || "", page.island, page.municipality, ...(page.services || [])].join(" ");
+      const normalizedSearchable = normalize(searchable);
+      return matchesIsland && (!term || normalizedSearchable.includes(term));
     });
   }, [pages, searchTerm, islandFilter]);
 
@@ -277,6 +282,16 @@ export default function ProfessionalDirectoryShowcase({ language = "pt" }: { lan
               <option value="">{tr("Todas as ilhas")}</option>
               {availableIslands.map(island => <option key={island} value={island}>{island}</option>)}
             </select>
+          </div>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap", margin: "-2px 0 12px" }}>
+            <span aria-live="polite" style={{ color: "#CBD5E1", fontSize: ".8rem", fontWeight: 650 }}>
+              {tr("A mostrar {shown} de {total} profissionais").replace("{shown}", String(filteredPages.length)).replace("{total}", String(pages.length))}
+            </span>
+            {(searchTerm || islandFilter) && (
+              <button type="button" onClick={() => { setSearchTerm(""); setIslandFilter(""); }} style={{ border: "1px solid rgba(148,163,184,.35)", borderRadius: 8, padding: ".42rem .65rem", background: "rgba(37,99,235,.16)", color: "#BFDBFE", fontWeight: 750, cursor: "pointer", fontSize: ".78rem" }}>
+                {tr("Limpar pesquisa")}
+              </button>
+            )}
           </div>
           {filteredPages.length === 0 ? (
             <div role="status" style={{ padding: "1rem", border: "1px dashed rgba(148,163,184,.3)", borderRadius: 12, color: "#CBD5E1", background: "rgba(7,11,24,.2)" }}>
