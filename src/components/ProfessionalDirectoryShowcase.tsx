@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { supabase } from "../lib/supabase";
 
 type ProfessionalPage = {
@@ -21,6 +21,10 @@ const UI_TRANSLATIONS: Record<Exclude<SiteLanguage,"pt">, Record<string,string>>
     "Descubra empresas, especialistas e os serviços que oferecem.": "Discover businesses, specialists and the services they offer.",
     "Criar página profissional ↗": "Create professional page ↗",
     "A carregar empresas e profissionais…": "Loading businesses and professionals…",
+    "Pesquisar por nome, serviço ou localidade": "Search by name, service or location",
+    "Todas as ilhas": "All islands",
+    "Nenhum profissional corresponde à pesquisa.": "No professional matches this search.",
+    "Limpar pesquisa": "Clear search",
     "A montra está pronta para receber os primeiros profissionais.": "The directory is ready to welcome its first professionals.",
     "Crie uma página profissional para apresentar a sua atividade, fotografias, serviços e contacto.": "Create a professional page to showcase your activity, photos, services and contact details.",
     "Criar a minha página": "Create my page",
@@ -80,6 +84,10 @@ const UI_TRANSLATIONS: Record<Exclude<SiteLanguage,"pt">, Record<string,string>>
     "Descubra empresas, especialistas e os serviços que oferecem.": "Découvrez les entreprises, les spécialistes et les services qu’ils proposent.",
     "Criar página profissional ↗": "Créer une page professionnelle ↗",
     "A carregar empresas e profissionais…": "Chargement des entreprises et des professionnels…",
+    "Pesquisar por nome, serviço ou localidade": "Rechercher par nom, service ou localité",
+    "Todas as ilhas": "Toutes les îles",
+    "Nenhum profissional corresponde à pesquisa.": "Aucun professionnel ne correspond à cette recherche.",
+    "Limpar pesquisa": "Effacer la recherche",
     "A montra está pronta para receber os primeiros profissionais.": "L’annuaire est prêt à accueillir ses premiers professionnels.",
     "Crie uma página profissional para apresentar a sua atividade, fotografias, serviços e contacto.": "Créez une page professionnelle pour présenter votre activité, vos photos, vos services et vos coordonnées.",
     "Criar a minha página": "Créer ma page",
@@ -139,6 +147,10 @@ const UI_TRANSLATIONS: Record<Exclude<SiteLanguage,"pt">, Record<string,string>>
     "Descubra empresas, especialistas e os serviços que oferecem.": "Descubra empresas, especialistas y los servicios que ofrecen.",
     "Criar página profissional ↗": "Crear página profesional ↗",
     "A carregar empresas e profissionais…": "Cargando empresas y profesionales…",
+    "Pesquisar por nome, serviço ou localidade": "Buscar por nombre, servicio o localidad",
+    "Todas as ilhas": "Todas las islas",
+    "Nenhum profissional corresponde à pesquisa.": "Ningún profesional coincide con esta búsqueda.",
+    "Limpar pesquisa": "Borrar búsqueda",
     "A montra está pronta para receber os primeiros profissionais.": "El directorio está listo para recibir a sus primeros profesionales.",
     "Crie uma página profissional para apresentar a sua atividade, fotografias, serviços e contacto.": "Cree una página profesional para presentar su actividad, fotos, servicios y contacto.",
     "Criar a minha página": "Crear mi página",
@@ -197,6 +209,8 @@ export default function ProfessionalDirectoryShowcase({ language = "pt" }: { lan
   const tr = (value: string) => language === "pt" ? value : UI_TRANSLATIONS[language][value] || value;
   const [pages, setPages] = useState<ProfessionalPage[]>([]);
   const [loading, setLoading] = useState(true);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [islandFilter, setIslandFilter] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -206,7 +220,7 @@ export default function ProfessionalDirectoryShowcase({ language = "pt" }: { lan
         .select("id,business_name,slug,description,island,municipality,services,gallery_urls")
         .eq("status", "active")
         .order("updated_at", { ascending: false })
-        .limit(6);
+        .limit(24);
       if (!active) return;
       if (error) console.error("Não foi possível carregar a montra profissional:", error.message);
       setPages((data || []) as ProfessionalPage[]);
@@ -215,6 +229,16 @@ export default function ProfessionalDirectoryShowcase({ language = "pt" }: { lan
     void loadPages();
     return () => { active = false; };
   }, []);
+
+  const availableIslands = useMemo(() => Array.from(new Set(pages.map(page => page.island).filter(Boolean))).sort((a, b) => a.localeCompare(b, "pt")), [pages]);
+  const filteredPages = useMemo(() => {
+    const term = searchTerm.trim().toLocaleLowerCase("pt");
+    return pages.filter(page => {
+      const matchesIsland = !islandFilter || page.island === islandFilter;
+      const searchable = [page.business_name, page.description || "", page.island, page.municipality, ...(page.services || [])].join(" ").toLocaleLowerCase("pt");
+      return matchesIsland && (!term || searchable.includes(term));
+    });
+  }, [pages, searchTerm, islandFilter]);
 
   return (
     <section aria-label={tr("Empresas e profissionais em destaque")} style={{ margin: "0 auto 1.7rem", padding: "clamp(1rem,3vw,1.4rem)", border: "1px solid rgba(56,214,160,.28)", borderRadius: 18, background: "linear-gradient(125deg,#10182A 0%,#14233D 62%,#102A35 100%)", boxShadow: "0 14px 34px rgba(0,0,0,.18)" }}>
@@ -234,8 +258,33 @@ export default function ProfessionalDirectoryShowcase({ language = "pt" }: { lan
             <a href="/profissional" style={{ display: "inline-flex", padding: ".65rem .9rem", borderRadius: 9, background: "#2563EB", color: "white", fontWeight: 800, textDecoration: "none" }}>{tr("Criar a minha página")}</a>
           </div>
         ) : (
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,245px),1fr))", gap: 10, marginBottom: 14 }}>
+            <input
+              type="search"
+              value={searchTerm}
+              onChange={event => setSearchTerm(event.target.value)}
+              placeholder={tr("Pesquisar por nome, serviço ou localidade")}
+              aria-label={tr("Pesquisar por nome, serviço ou localidade")}
+              style={{ width: "100%", minWidth: 0, boxSizing: "border-box", padding: ".72rem .85rem", borderRadius: 10, border: "1px solid rgba(148,163,184,.3)", background: "#0B1424", color: "#F8FAFC", fontSize: ".9rem" }}
+            />
+            <select
+              value={islandFilter}
+              onChange={event => setIslandFilter(event.target.value)}
+              aria-label={tr("Todas as ilhas")}
+              style={{ width: "100%", minWidth: 0, boxSizing: "border-box", padding: ".72rem .85rem", borderRadius: 10, border: "1px solid rgba(148,163,184,.3)", background: "#0B1424", color: "#F8FAFC", fontSize: ".9rem" }}
+            >
+              <option value="">{tr("Todas as ilhas")}</option>
+              {availableIslands.map(island => <option key={island} value={island}>{island}</option>)}
+            </select>
+          </div>
+          {filteredPages.length === 0 ? (
+            <div role="status" style={{ padding: "1rem", border: "1px dashed rgba(148,163,184,.3)", borderRadius: 12, color: "#CBD5E1", background: "rgba(7,11,24,.2)" }}>
+              <p style={{ margin: "0 0 .7rem" }}>{tr("Nenhum profissional corresponde à pesquisa.")}</p>
+              <button type="button" onClick={() => { setSearchTerm(""); setIslandFilter(""); }} style={{ border: "1px solid rgba(148,163,184,.35)", borderRadius: 8, padding: ".5rem .7rem", background: "#172554", color: "#F8FAFC", fontWeight: 700, cursor: "pointer" }}>{tr("Limpar pesquisa")}</button>
+            </div>
+          ) : (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,245px),1fr))", gap: 12 }}>
-            {pages.map(page => (
+            {filteredPages.map(page => (
               <a key={page.id} href={"/profissional/" + encodeURIComponent(page.slug)} style={{ display: "flex", flexDirection: "column", minWidth: 0, overflow: "hidden", border: "1px solid rgba(148,163,184,.22)", borderRadius: 13, background: "#0B1424", color: "inherit", textDecoration: "none" }}>
                 {page.gallery_urls?.[0] ? <img src={page.gallery_urls[0]} alt={tr("Fotografia de ") + page.business_name} loading="lazy" style={{ width: "100%", height: 145, objectFit: "cover" }} /> : <div style={{ height: 145, display: "grid", placeItems: "center", background: "linear-gradient(135deg,#172554,#0F766E)", color: "#D1FAE5", fontSize: "2.3rem" }}>✦</div>}
                 <div style={{ padding: 13, display: "grid", gap: 7 }}>
@@ -248,6 +297,7 @@ export default function ProfessionalDirectoryShowcase({ language = "pt" }: { lan
               </a>
             ))}
           </div>
+          )}
         )
       }
     </section>
