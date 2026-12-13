@@ -68,8 +68,8 @@ export default function StoreOwnerPortal() {
     event.preventDefault(); setSaving(true); setError(""); setNotice("");
     if (!user) { setError("Entre na sua conta para criar uma loja."); setSaving(false); return; }
     if (store?.status === "suspended") { setError("Esta loja está suspensa. Contacte a equipa de apoio para pedir a reativação."); setSaving(false); return; }
-    const digits = storeForm.whatsapp.replace(/\\D/g, "");
-    const phoneDigits = storeForm.phone.replace(/\\D/g, "");
+    const digits = storeForm.whatsapp.replace(/\D/g, "");
+    const phoneDigits = storeForm.phone.replace(/\D/g, "");
     if (storeForm.store_name.trim().length < 2 || storeForm.description.trim().length < 10 || storeForm.municipality.trim().length < 2) {
       setError("Preencha o nome, a descrição (mínimo 10 caracteres) e a localidade.");
       setSaving(false); return;
