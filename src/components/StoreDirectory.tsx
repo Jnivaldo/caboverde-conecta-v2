@@ -7,6 +7,8 @@ type StoreDirectoryProps = { language?: "pt" | "en" | "fr" | "es" };
 type PublicStore = { id: string; store_name: string; category: string; description: string; island: string; municipality: string; whatsapp: string; phone: string; cover_path: string | null; has_transport: boolean };
 type PublicProduct = { id: string; store_id: string; name: string; description: string; price_cve: number; image_path: string | null; catalog_group: string };
 
+const normalizeCapeVerdePhone = (value: string) => { const digits = value.replace(/\D/g, ""); return digits.length === 7 ? `238${digits}` : digits; };
+
 // Temporary editorial imagery. These can later be replaced by approved store/product photos from the catalogue.
 const categoryImages = [
   { src: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=90", alt: "Modern technology and electronics workspace" },
@@ -200,7 +202,7 @@ export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps)
           </div> : <div className="store-directory-live-grid">
             {publicStores.filter(store => (!selectedCategory || store.category === selectedCategory) && (!query.trim() || (store.store_name+" "+store.category+" "+store.description+" "+store.municipality).toLocaleLowerCase(language).includes(query.trim().toLocaleLowerCase(language)))).map(store => {
               const items = publicProducts.filter(product => product.store_id === store.id);
-              const phone = store.whatsapp.replace(/[^0-9]/g,"");
+              const phone = normalizeCapeVerdePhone(store.whatsapp);
               return <article className="store-directory-live-card" key={store.id}>
                 {store.cover_path && <img className="store-directory-live-cover" src={store.cover_path} alt={store.store_name} loading="lazy" />}
                 <div className="store-directory-live-body"><span className="store-directory-live-category">{store.category}</span>
