@@ -2,8 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import "./responsive.css";import type { User } from "@supabase/supabase-js";
 import { supabase } from "./lib/supabase";
 import TranslatedListingContent from "./components/TranslatedListingContent";
-import TourismGuide from "./components/TourismGuide";
-import StoreDirectory from "./components/StoreDirectory";
+const TourismGuide = React.lazy(() => import("./components/TourismGuide"));
+const StoreDirectory = React.lazy(() => import("./components/StoreDirectory"));
 type SiteLanguage = "pt" | "en" | "fr" | "es";
 const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   pt: {},
@@ -1322,6 +1322,7 @@ const ListingPaymentsPanel = React.lazy(() => import("./components/ListingPaymen
 const FinancePanel = React.lazy(() => import("./components/FinancePanel"));
 const ListingReportsPanel = React.lazy(() => import("./components/ListingReportsPanel"));
 const ConectaEncomendasRotas = React.lazy(() => import("./components/ConectaEncomendasRotas"));
+const StoreModerationPanel = React.lazy(() => import("./components/StoreModerationPanel"));
 
 
 import {
@@ -3170,8 +3171,10 @@ export default function App() {
 
                     <button type="button" onClick={() => openListingDetails(ad)} style={{ ...secondaryBtnStyle, width: "100%", marginTop: "0.15rem", borderColor: "rgba(96,165,250,0.4)", color: "#BFDBFE" }}>{t("Ver detalhes do anúncio")} <span aria-hidden="true">→</span></button>
                     {(mediaByListing[ad.id] || []).some((media) => media.type === "video") && (
-                      <div style={{ display: "flex", gap: 6, overflowX: "auto" }}>
-                        {(mediaByListing[ad.id] || []).filter((media) => media.type === "video").map((media) => (
+                      <div style={{ display: "flex", gap: 6, overflowX: "auto", alignItems: "center" }}>
+                        {ad.category === "Desporto e Lazer" && ad.subcategory === "Música e entretenimento" ? (
+                          <button type="button" onClick={() => openListingDetails(ad)} style={{ display: "inline-flex", alignItems: "center", gap: 7, padding: ".55rem .75rem", border: "1px solid rgba(56,214,160,.4)", borderRadius: 9, background: "rgba(16,185,129,.12)", color: "#A7F3D0", fontSize: ".78rem", fontWeight: 850, cursor: "pointer" }}>▶ Ouvir música</button>
+                        ) : (mediaByListing[ad.id] || []).filter((media) => media.type === "video").map((media) => (
                           <video key={media.id} src={media.url} controls style={{ width: 110, height: 76, objectFit: "cover", borderRadius: 7 }} />
                         ))}
                       </div>
@@ -3204,7 +3207,7 @@ export default function App() {
           </>
         )}
 
-        {tab === "stores" && <StoreDirectory language={language} />}
+        {tab === "stores" && <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>A carregar Loja Conecta…</div>}><StoreDirectory language={language} /></React.Suspense>}
 
         {tab === "requests" && (
           <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>{t("A carregar Procuro & Ofereço…")}</div>}><ProcuroOfereco language={language} user={authUser} canAdmin={canAdmin} onAuthClick={() => setTab("account")} focusTarget={procurementFocus} /></React.Suspense>
@@ -3224,7 +3227,7 @@ export default function App() {
         )}
 
         {tab === "guide" && (
-          <TourismGuide
+          <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>A carregar guia…</div>}><TourismGuide
             listings={listings}
             onOpenListing={openListingDetails}
             language={language}
@@ -3242,7 +3245,7 @@ export default function App() {
               }, 180);
             }}
             onPublish={() => setTab("publish")}
-          />
+          /></React.Suspense>
         )}
 
         {tab === "publish" && (
@@ -3681,6 +3684,7 @@ export default function App() {
             }} /></React.Suspense>
             <React.Suspense fallback={<div style={{ minHeight: 40 }} />}><ListingReportsPanel canAdmin={canAdmin} /></React.Suspense>
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><ProcuroAdminPanel canAdmin={canAdmin} /></React.Suspense>
+            <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><StoreModerationPanel canAdmin={canAdmin} adminId={authUser?.id ?? null} /></React.Suspense>
             <span style={eyebrowStyle("#EC4899")}>GOVERNANÇA E MODERAÇÃO</span>
             <h1 style={{ margin: "0.25rem 0 0.4rem", fontSize: "1.65rem" }}>
               Painel Administrativo
@@ -3923,7 +3927,7 @@ export default function App() {
               <div style={{ padding: "1rem", borderRadius: 14, background: "linear-gradient(135deg,rgba(56,214,160,.13),rgba(96,165,250,.1))", border: "1px solid rgba(56,214,160,.25)" }}><strong style={{ color: "#5EEAD4", fontSize: "1.5rem" }}>{selectedListing.price || t("Preço sob consulta")}</strong></div>
               <ListingGallery title={selectedListing.title} images={(mediaByListing[selectedListing.id] || []).filter(m => m.type === "image").sort((a,b)=>a.sort-b.sort)} fallbackImage={selectedListing.image} language={language} onOpen={(src,images,index)=>setLightbox({src,title:selectedListing.title,images,index})}/>
               <TranslatedListingContent listingId={selectedListing.id} title={selectedListing.title} description={selectedListing.description} language={language} />
-              {(mediaByListing[selectedListing.id] || []).filter(m=>m.type==="video").map(m=><video key={m.id} src={m.url} controls style={{ width: "100%", maxHeight: 400, borderRadius: 12, background: "#070B18" }}/>)}
+              {(mediaByListing[selectedListing.id] || []).filter(m => m.type === "video").map(m => <video key={m.id} src={m.url} controls style={{ width: "100%", maxHeight: 400, borderRadius: 12, background: "#070B18" }} />)}
               <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", padding: ".55rem .7rem", border: "1px solid rgba(96,165,250,.28)", borderRadius: 10, background: "rgba(30,64,175,.12)" }}>
                 <span style={{ color: "#BFDBFE", fontSize: ".82rem", fontWeight: 650 }} >{t("Link direto deste anúncio:")}</span>
                 <a href={`https://www.caboverdeconecta.com/anuncio/${encodeURIComponent(selectedListing.id)}`} target="_blank" rel="noopener noreferrer" style={{ color: "#7DD3FC", fontSize: ".82rem", overflowWrap: "anywhere" }}>www.caboverdeconecta.com/anuncio/{selectedListing.id}</a>
