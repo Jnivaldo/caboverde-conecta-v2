@@ -219,27 +219,32 @@ export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps)
     if (!selectedStore || !cartLines.length) return;
     setOrderBusy(true); setOrderError(""); setOrderConfirmation(null);
     const items = cartLines.map(product => ({ product_id: product.id, quantity: cart[product.id] }));
-    const { data, error } = await supabase.rpc("create_conecta_store_order", {
-      p_store_id: selectedStore.id,
-      p_customer_name: customerName.trim(),
-      p_customer_phone: customerPhone.trim(),
-      p_customer_note: customerNote.trim(),
-      p_items: items
-    });
-    if (error) {
-      setOrderError(error.message.includes("não está disponível") ? error.message : "Não foi possível registar o pedido. Confirme os dados e tente novamente.");
+    try {
+      const { data, error } = await supabase.rpc("create_conecta_store_order", {
+        p_store_id: selectedStore.id,
+        p_customer_name: customerName.trim(),
+        p_customer_phone: customerPhone.trim(),
+        p_customer_note: customerNote.trim(),
+        p_items: items
+      });
+      if (error) {
+        setOrderError(error.message.includes("não está disponível") ? error.message : "Não foi possível registar o pedido. Confirme os dados e tente novamente.");
+        return;
+      }
+      const created = Array.isArray(data) ? data[0] : data;
+      const code = created?.order_code ?? "Pedido registado";
+      const subtotal = Number(created?.subtotal_cve ?? cartSubtotal);
+      const itemLines = cartLines.map(product => `• ${product.name} × ${cart[product.id]} — ${(Number(product.price_cve) * cart[product.id]).toLocaleString("pt-PT")} CVE`).join("\n");
+      const message = `Olá! Acabei de enviar o pedido ${code} pela Loja Conecta.\n\n${itemLines}\n\nTotal estimado: ${subtotal.toLocaleString("pt-PT")} CVE\nNome: ${customerName.trim()}\nContacto: ${customerPhone.trim()}${customerNote.trim() ? `\nObservações: ${customerNote.trim()}` : ""}\n\nAguardo confirmação da disponibilidade e dos detalhes de pagamento/entrega.`;
+      const whatsappUrl = `https://wa.me/${normalizeCapeVerdePhone(selectedStore.whatsapp)}?text=${encodeURIComponent(message)}`;
+      setOrderConfirmation({ code, subtotal, whatsappUrl });
+      setCart({});
+    } catch (error) {
+      console.error("Loja Conecta: failed to submit order", error);
+      setOrderError("Não foi possível contactar o serviço de encomendas. Verifique a ligação e tente novamente.");
+    } finally {
       setOrderBusy(false);
-      return;
     }
-    const created = Array.isArray(data) ? data[0] : data;
-    const code = created?.order_code ?? "Pedido registado";
-    const subtotal = Number(created?.subtotal_cve ?? cartSubtotal);
-    const itemLines = cartLines.map(product => `• ${product.name} × ${cart[product.id]} — ${(Number(product.price_cve) * cart[product.id]).toLocaleString("pt-PT")} CVE`).join("\n");
-    const message = `Olá! Acabei de enviar o pedido ${code} pela Loja Conecta.\n\n${itemLines}\n\nTotal estimado: ${subtotal.toLocaleString("pt-PT")} CVE\nNome: ${customerName.trim()}\nContacto: ${customerPhone.trim()}${customerNote.trim() ? `\nObservações: ${customerNote.trim()}` : ""}\n\nAguardo confirmação da disponibilidade e dos detalhes de pagamento/entrega.`;
-    const whatsappUrl = `https://wa.me/${normalizeCapeVerdePhone(selectedStore.whatsapp)}?text=${encodeURIComponent(message)}`;
-    setOrderConfirmation({ code, subtotal, whatsappUrl });
-    setCart({});
-    setOrderBusy(false);
   };
   const categories = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase(language);
