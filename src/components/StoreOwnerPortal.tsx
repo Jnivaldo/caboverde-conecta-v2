@@ -17,6 +17,7 @@ type Product = {
 const categories = ["Eletrónica", "Alimentação", "Casa e mobiliário", "Moda", "Construção e ferragens", "Beleza e cuidados", "Automóveis e peças", "Desporto e lazer", "Agricultura", "Outras lojas"];
 const islands = ["Santiago", "São Vicente", "Sal", "Boa Vista", "Santo Antão", "Fogo", "São Nicolau", "Maio", "Brava"];
 const slugify = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const normalizeCapeVerdePhone = (value: string) => { const digits = value.replace(/\D/g, ""); return digits.length === 7 ? `238${digits}` : digits; };
 
 export default function StoreOwnerPortal() {
   const [user, setUser] = useState<User | null>(null);
@@ -86,7 +87,7 @@ export default function StoreOwnerPortal() {
     const payload = {
       store_name: storeForm.store_name.trim(), slug: slugify(storeForm.store_name) + "-" + user.id.slice(0, 6),
       category: storeForm.category, description: storeForm.description.trim(), island: storeForm.island,
-      municipality: storeForm.municipality.trim(), whatsapp: storeForm.whatsapp.trim(), phone: storeForm.phone.trim(),
+      municipality: storeForm.municipality.trim(), whatsapp: normalizeCapeVerdePhone(storeForm.whatsapp), phone: storeForm.phone.trim() ? normalizeCapeVerdePhone(storeForm.phone) : "",
       cover_path: storeForm.cover_path.trim() || null, has_transport: storeForm.has_transport
     };
     const result = store
