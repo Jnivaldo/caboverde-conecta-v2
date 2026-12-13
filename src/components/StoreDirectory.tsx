@@ -234,8 +234,8 @@ export default function StoreDirectory({ language = "pt" }: StoreDirectoryProps)
     const created = Array.isArray(data) ? data[0] : data;
     const code = created?.order_code ?? "Pedido registado";
     const subtotal = Number(created?.subtotal_cve ?? cartSubtotal);
-    const itemLines = cartLines.map(product => `• ${product.name} × ${cart[product.id]} — ${(Number(product.price_cve) * cart[product.id]).toLocaleString("pt-PT")} CVE`).join("\\n");
-    const message = `Olá! Acabei de enviar o pedido ${code} pela Loja Conecta.\\n\\n${itemLines}\\n\\nTotal estimado: ${subtotal.toLocaleString("pt-PT")} CVE\\nNome: ${customerName.trim()}\\nContacto: ${customerPhone.trim()}${customerNote.trim() ? `\\nObservações: ${customerNote.trim()}` : ""}\\n\\nAguardo confirmação da disponibilidade e dos detalhes de pagamento/entrega.`;
+    const itemLines = cartLines.map(product => `• ${product.name} × ${cart[product.id]} — ${(Number(product.price_cve) * cart[product.id]).toLocaleString("pt-PT")} CVE`).join("\n");
+    const message = `Olá! Acabei de enviar o pedido ${code} pela Loja Conecta.\n\n${itemLines}\n\nTotal estimado: ${subtotal.toLocaleString("pt-PT")} CVE\nNome: ${customerName.trim()}\nContacto: ${customerPhone.trim()}${customerNote.trim() ? `\nObservações: ${customerNote.trim()}` : ""}\n\nAguardo confirmação da disponibilidade e dos detalhes de pagamento/entrega.`;
     const whatsappUrl = `https://wa.me/${normalizeCapeVerdePhone(selectedStore.whatsapp)}?text=${encodeURIComponent(message)}`;
     setOrderConfirmation({ code, subtotal, whatsappUrl });
     setCart({});
