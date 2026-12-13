@@ -235,7 +235,7 @@ export default function ProfessionalDirectoryShowcase({ language = "pt" }: { lan
 
   const availableIslands = useMemo(() => Array.from(new Set(pages.map(page => page.island).filter(Boolean))).sort((a, b) => a.localeCompare(b, "pt")), [pages]);
   const filteredPages = useMemo(() => {
-    const normalize = (value: string) => value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLocaleLowerCase("pt");
+    const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt");
     const term = normalize(searchTerm.trim());
     return pages.filter(page => {
       const matchesIsland = !islandFilter || page.island === islandFilter;
