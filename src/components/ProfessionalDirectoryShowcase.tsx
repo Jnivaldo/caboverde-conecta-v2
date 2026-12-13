@@ -313,8 +313,8 @@ export default function ProfessionalDirectoryShowcase({ language = "pt" }: { lan
                     <span style={{ color: "#5EEAD4", fontSize: ".82rem", fontWeight: 850, marginTop: 2 }}>{tr("Ver página profissional →")}</span>
                   </div>
                 </a>
-                {page.whatsapp && page.whatsapp.replace(/\\D/g, "").length >= 7 && (
-                  <a href={"https://wa.me/" + page.whatsapp.replace(/\\D/g, "") + "?text=" + encodeURIComponent("Olá! Encontrei a sua página no CaboVerde Conecta e gostaria de saber mais sobre os seus serviços.")}
+                {page.whatsapp && page.whatsapp.replace(/\D/g, "").length >= 7 && (
+                  <a href={"https://wa.me/" + page.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent("Olá! Encontrei a sua página no CaboVerde Conecta e gostaria de saber mais sobre os seus serviços.")}
                     target="_blank" rel="noreferrer"
                     aria-label={tr("Contactar pelo WhatsApp ↗") + " — " + page.business_name}
                     style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 7, margin: "0 12px 12px", padding: ".72rem .85rem", borderRadius: 9, background: "#15803D", color: "#FFFFFF", textDecoration: "none", fontSize: ".82rem", fontWeight: 850 }}>
