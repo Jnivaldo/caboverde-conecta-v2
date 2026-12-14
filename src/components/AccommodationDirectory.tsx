@@ -67,7 +67,7 @@ const whatsappUrl = (value: string) => {
 export default function AccommodationDirectory({ language = "pt" }: Props) {
   const t = labels[language];
   const rows = useMemo<Accommodation[]>(() => accommodationDirectory.map(item => {
-    const slug = `${item.island}-${item.municipality}-${item.name}`.toLowerCase().replaceAll(" ", "-").replaceAll("'", "");
+    const slug = `${item.island}-${item.municipality}-${item.name}`.toLowerCase().split(" ").join("-").split("'").join("");
     return { id: slug, slug, name: item.name, description: "", island: item.island,
       municipality: item.municipality, address: item.location, phone: item.phone ?? "",
       whatsapp: "", email: item.email ?? "", website: item.website ?? "", source: item.source,
