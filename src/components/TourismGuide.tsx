@@ -505,6 +505,10 @@ const accommodationDirectory: {name:string;type:"Hotel"|"Pensão"|"Residencial"|
   {name:"Zena Star",type:"Alojamento local",island:"São Nicolau",municipality:"Tarrafal de São Nicolau",location:"Ribeira do Pescador, perto do cais de pesca, Tarrafal, São Nicolau",phone:"+238 976 24 64",email:"info@zenastar.com",source:"https://www.booking.com/hotel/cv/zena-star.pt-br.html"},
   {name:"TARRAFAL SN TOUR",type:"Alojamento local",island:"São Nicolau",municipality:"Tarrafal de São Nicolau",location:"Tarrafal, São Nicolau",source:"https://www.booking.com/apartments/region/cv/sao-nicolau.pt-pt.html"},
   {name:"Pensão Benvendem",type:"Pensão",island:"São Nicolau",municipality:"Tarrafal de São Nicolau",location:"Tarrafal, São Nicolau",source:"https://www.booking.com/apartments/region/cv/sao-nicolau.html"},
+  {name:"Fajã Beach House II",type:"Alojamento local",island:"Brava",municipality:"Brava",location:"Fajã d’Água",source:"https://www.booking.com/region/cv/brava.html"},
+  {name:"Djabraba’s Triplex",type:"Alojamento local",island:"Brava",municipality:"Brava",location:"Vila Nova Sintra",source:"https://www.booking.com/region/cv/brava.html"},
+  {name:"Hotel POUSADA Brava",type:"Hotel",island:"Brava",municipality:"Brava",location:"Vila Nova Sintra",source:"https://www.booking.com/region/cv/brava.html"},
+  {name:"Residensia Ka Denxu",type:"Residencial",island:"Brava",municipality:"Brava",location:"Vila Nova Sintra",source:"https://www.booking.com/region/cv/brava.html"},
 ];
 
 const restaurantDirectory: {name:string;island:string;municipality:string;location:string;phone?:string;email?:string;website?:string;hours?:string;menuUrl?:string;source:string}[] = [
