@@ -1,0 +1,25 @@
+.accommodation-directory{width:100%;color:#F8FAFC;padding-bottom:2rem}
+.accommodation-hero{padding:2.6rem clamp(1rem,4vw,2.5rem);border:1px solid rgba(148,163,184,.22);border-radius:22px;background:linear-gradient(125deg,#10182a,#142b46 62%,#102d40);box-shadow:0 16px 38px rgba(0,0,0,.16)}
+.accommodation-eyebrow,.accommodation-heading>div>span{color:#66DDB5;font-size:.7rem;font-weight:900;letter-spacing:.15em}
+.accommodation-hero h1{max-width:780px;margin:.8rem 0;font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;letter-spacing:-.045em;font-weight:900;color:#fff}
+.accommodation-hero p{max-width:760px;color:#D2DCE9;font-size:.98rem;line-height:1.7}
+.accommodation-hero>input{display:block;width:min(680px,100%);min-height:50px;margin-top:1.35rem;padding:.8rem 1rem;border:1px solid #CBD5E1;border-radius:10px;background:#fff;color:#14243A;font-size:.95rem}
+.accommodation-filters{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.75rem}
+.accommodation-filters select{min-width:190px;min-height:42px;padding:.6rem .8rem;border:1px solid rgba(203,213,225,.45);border-radius:9px;background:#17263b;color:#F8FAFC}
+.accommodation-content{padding:.5rem .1rem 1rem}
+.accommodation-heading{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin:1.8rem 0 1rem}
+.accommodation-heading h2{margin:.35rem 0 0;color:#F8FAFC;font-size:1.35rem;font-weight:850}
+.accommodation-heading button{border:1px solid rgba(181,195,216,.3);border-radius:8px;background:#172338;color:#EAF1FA;padding:.6rem .85rem;font-weight:700}
+.accommodation-state{padding:1.4rem;border:1px dashed rgba(181,195,216,.3);border-radius:13px;color:#D8E2EF;background:rgba(16,24,42,.55);line-height:1.6}
+.accommodation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.accommodation-card{min-width:0;padding:1.1rem;border:1px solid rgba(148,163,184,.25);border-radius:14px;background:#121D30;box-shadow:0 8px 22px rgba(0,0,0,.12)}
+.accommodation-card-top{display:flex;justify-content:space-between;gap:.5rem;color:#8FE7C8;font-size:.72rem;font-weight:800}
+.accommodation-card h3{margin:.75rem 0 .45rem;color:#fff;font-size:1.1rem;font-weight:850}
+.accommodation-card p{color:#C5D1E0;font-size:.86rem;line-height:1.55}
+.accommodation-card .accommodation-address{font-size:.8rem;color:#DCE5F0}
+.accommodation-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0 .75rem}
+.accommodation-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:.45rem .7rem;border:1px solid rgba(148,163,184,.35);border-radius:8px;color:#EAF1FA;text-decoration:none;font-size:.76rem;font-weight:800}
+.accommodation-actions a.accommodation-whatsapp{border-color:#36C995;background:#0E624A;color:#fff}
+.accommodation-card small{color:#94A8C0;font-size:.68rem}
+@media(max-width:900px){.accommodation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.accommodation-hero{padding:1.7rem 1rem;border-radius:16px}.accommodation-grid{grid-template-columns:1fr}.accommodation-heading{align-items:start;flex-direction:column}.accommodation-filters{display:grid;grid-template-columns:1fr}.accommodation-filters select{width:100%}}
