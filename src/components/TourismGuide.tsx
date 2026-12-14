@@ -481,6 +481,23 @@ const accommodationDirectory: {name:string;type:"Hotel"|"Pensão"|"Residencial"|
   {name:"Chez Maria Julia Boutique Hotel",type:"Hotel",island:"Santiago",municipality:"Praia",location:"Avenida da Boavista, Palmarejo, Praia, Santiago",source:"https://www.booking.com/city/cv/praia.pt-pt.html"},
   {name:"Urban Aparthotel",type:"Alojamento local",island:"Santiago",municipality:"Praia",location:"Avenida de Santo Antão, Praia, Santiago",source:"https://www.booking.com/city/cv/praia.pt-pt.html"},
   {name:"Casa Branca Hostel",type:"Pousada",island:"Santiago",municipality:"Praia",location:"Praia, Santiago",source:"https://www.booking.com/city/cv/praia.pt-pt.html"},
+  {name:"Palmira House",type:"Alojamento local",island:"Santiago",municipality:"Ribeira Grande de Santiago",location:"Cidade Velha, Ribeira Grande de Santiago, Santiago",source:"https://www.booking.com/homestay/region/cv/santiago.pt-br.html"},
+  {name:"Pensão Restaurante Recanto",type:"Pensão",island:"Santiago",municipality:"Tarrafal",location:"Tarrafal, Santiago",source:"https://www.booking.com/homestay/region/cv/santiago.pt-br.html"},
+  {name:"A Casa da Mizi",type:"Alojamento local",island:"Santiago",municipality:"Praia",location:"Praia, Santiago",source:"https://www.booking.com/homestay/region/cv/santiago.pt-br.html"},
+  {name:"Spencer Residencial QUARTOS",type:"Residencial",island:"Santiago",municipality:"Praia",location:"Praia, Santiago",source:"https://www.booking.com/homestay/region/cv/santiago.html"},
+  {name:"Sol, Terra e Mar",type:"Alojamento local",island:"Santiago",municipality:"Praia",location:"Plateau, Praia, Santiago",source:"https://www.booking.com/homestay/region/cv/santiago.html"},
+  {name:"Cap Ouest Praia Guesthouse",type:"Pousada",island:"Santiago",municipality:"Praia",location:"Praia, Santiago",source:"https://www.booking.com/guest-house/region/cv/santiago.pt-pt.html"},
+  {name:"Charming House Tarrafal",type:"Alojamento local",island:"Santiago",municipality:"Tarrafal",location:"Tarrafal, Santiago",source:"https://www.booking.com/guest-house/region/cv/santiago.pt-pt.html"},
+  {name:"Tarrafal Ecodécor Rooms",type:"Alojamento local",island:"Santiago",municipality:"Tarrafal",location:"Tarrafal, Santiago",source:"https://www.booking.com/guest-house/region/cv/santiago.pt-pt.html"},
+  {name:"Casa Silvina Tarrafal",type:"Alojamento local",island:"Santiago",municipality:"Tarrafal",location:"Tarrafal, Santiago",source:"https://www.booking.com/guest-house/region/cv/santiago.pt-pt.html"},
+  {name:"T&S Guest House",type:"Pousada",island:"Santiago",municipality:"Praia",location:"Praia, Santiago",source:"https://www.booking.com/guest-house/region/cv/santiago.pt-pt.html"},
+  {name:"Hotel Limeira",type:"Hotel",island:"Santiago",municipality:"Ribeira Grande de Santiago",location:"Cidade Velha, Ribeira Grande de Santiago, Santiago",source:"https://www.booking.com/region/cv/santiago.pt-br.html"},
+  {name:"Pousada Quinta da Ribeirinha",type:"Pousada",island:"Santiago",municipality:"Ribeira Grande de Santiago",location:"Cidade Velha, Ribeira Grande de Santiago, Santiago",source:"https://www.booking.com/region/cv/santiago.pt-br.html"},
+  {name:"Nice Prestige Boutique Hotel",type:"Hotel",island:"Santiago",municipality:"Santa Catarina",location:"Assomada, Santa Catarina, Santiago",source:"https://www.booking.com/region/cv/santiago.pt-br.html"},
+  {name:"Simple Sunlight Apartment Assomada",type:"Alojamento local",island:"Santiago",municipality:"Santa Catarina",location:"Assomada, Santa Catarina, Santiago",source:"https://www.booking.com/region/cv/santiago.pt-br.html"},
+  {name:"Apartamentos DECOR Tarrafal",type:"Alojamento local",island:"Santiago",municipality:"Tarrafal",location:"Tarrafal, Santiago",source:"https://www.booking.com/accommodation/region/cv/santiago.pt-br.html"},
+  {name:"Maison Mima",type:"Alojamento local",island:"Santiago",municipality:"Tarrafal",location:"Tarrafal, Santiago",source:"https://www.booking.com/homestay/region/cv/santiago.pt-br.html"},
+  {name:"Casa Tota",type:"Alojamento local",island:"Santiago",municipality:"Tarrafal",location:"Tarrafal, Santiago",source:"https://www.booking.com/homestay/region/cv/santiago.pt-br.html"},
 ];
 
 const restaurantDirectory: {name:string;island:string;municipality:string;location:string;phone?:string;email?:string;website?:string;hours?:string;menuUrl?:string;source:string}[] = [
