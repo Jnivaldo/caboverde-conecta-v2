@@ -343,7 +343,7 @@ const restaurantDirectory: {name:string;island:string;municipality:string;locati
   {name:"Bar Restaurante Cachoeira",island:"Santo Antão",municipality:"Paul",location:"Paul, Santo Antão",phone:"+238 959 97 46",source:"https://www.google.com/maps/search/?api=1&query=Bar+Restaurante+Cachoeira+Paul+Santo+Antao"},
   {name:"Gaspard",island:"Santo Antão",municipality:"Paul",location:"Lombo Gaspard, Paul, Santo Antão",phone:"+238 992 09 11",source:"https://www.google.com/maps/search/?api=1&query=Gaspard+Restaurant+Paul+Santo+Antao"},
   {name:"Chacha Chicken",island:"Maio",municipality:"Maio",location:"Vila do Maio, Maio",phone:"+238 582 25 64",source:"https://www.google.com/maps/search/?api=1&query=Chacha+Chicken+Vila+do+Maio"},
-  {name:"CHAPA QUENTE",island:"Maio",municipality:"Maio",location:"Vila do Maio, Maio",phone:"+238 970 63 91",source:"https://www.google.com/maps/search/?api=1&query=Chapa+Quente+Vila+do+Maio"},
+  {name:"CHAPA QUENTE",island:"Maio",municipality:"Maio",location:"Vila do Maio, Maio",source:"https://www.google.com/maps/search/?api=1&query=Chapa+Quente+Vila+do+Maio"},
   {name:"Bar Tropikal",island:"Maio",municipality:"Maio",location:"Praia de Bitxe Rotxa, Vila do Maio",phone:"+238 959 41 51",source:"https://www.google.com/maps/search/?api=1&query=Bar+Tropikal+Bitxe+Rotxa+Maio"},
   {name:"Maio Delícia",island:"Maio",municipality:"Maio",location:"Vila do Maio, Maio",phone:"+238 598 36 85",source:"https://www.google.com/maps/search/?api=1&query=Maio+Delicia+Vila+do+Maio"},
   {name:"Espaço Joice",island:"Maio",municipality:"Maio",location:"Vila do Maio, perto da zona dos Correios",source:"https://www.google.com/maps/search/?api=1&query=Espaco+Joice+Vila+do+Maio"},
