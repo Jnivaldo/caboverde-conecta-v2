@@ -304,7 +304,17 @@ const restaurantDirectory: {name:string;island:string;municipality:string;locati
   {name:"Roma Ristopizza",island:"Santiago",municipality:"Praia",location:"Quebra Canela, Praia",phone:"+238 357 61 97 / +238 996 33 00",email:"terrazzaitaliacv@gmail.com",source:"https://roma.daidze.com/menu_roma.pdf"},
   {name:"Bela Sombra",island:"São Nicolau",municipality:"Ribeira Brava",location:"Rua Baltazar Lopes da Silva, Ribeira Brava",source:"https://visitcapverde.com/pt/ilha-de-sao-nicolau/"},
   {name:"Palice — Restaurante Familiar",island:"São Nicolau",municipality:"Ribeira Brava",location:"Queimadas, São Nicolau",phone:"+238 983 43 35",source:"https://www.google.com/maps/search/?api=1&query=Esplanada+Residencial+Palice+Sao+Nicolau"},
-  {name:"Dudo Restaurante",island:"São Nicolau",municipality:"Tarrafal de São Nicolau",location:"Ribeira da Prata, São Nicolau",source:"https://visitcapverde.com/pt/ilha-de-sao-nicolau/"}
+  {name:"Dudo Restaurante",island:"São Nicolau",municipality:"Tarrafal de São Nicolau",location:"Ribeira da Prata, São Nicolau",source:"https://visitcapverde.com/pt/ilha-de-sao-nicolau/"},
+  {name:"Eco Centro",island:"Santiago",municipality:"São Domingos",location:"2CGV+W46, São Domingos",phone:"+238 957 87 34",source:"https://www.google.com/maps/search/?api=1&query=Eco+Centro+Sao+Domingos+Cabo+Verde"},
+  {name:"Churrasqueira Chinda Veiga",island:"Santiago",municipality:"São Domingos",location:"São Domingos, Santiago",phone:"+238 914 28 91",source:"https://www.google.com/maps/search/?api=1&query=Churrasqueira+Chinda+Veiga+Sao+Domingos+Cabo+Verde"},
+  {name:"Pousada dos Leitões",island:"Santiago",municipality:"São Domingos",location:"Várzea da Igreja, São Domingos",phone:"+238 586 48 98",source:"https://www.google.com/maps/search/?api=1&query=Pousada+dos+Leitoes+Sao+Domingos+Cabo+Verde"},
+  {name:"Rubera — Refúgios & Sabores",island:"Santiago",municipality:"São Domingos",location:"Rua Ntoni Denti D'Oro, São Domingos",phone:"+238 977 12 22",source:"https://www.google.com/maps/search/?api=1&query=Rubera+Refugios+Sabores+Sao+Domingos+Cabo+Verde"},
+  {name:"Espaço São — Bar & Restaurante",island:"Maio",municipality:"Maio",location:"Ilha do Maio",source:"https://www.caboverde-airports.cv/food/espaco-sao-bar-e-restaurante-lda/"},
+  {name:"Pizzaria Espaço 7",island:"Brava",municipality:"Brava",location:"Espaço Sete Sóis Sete Luas, Nova Sintra",phone:"+238 994 50 50",email:"pizzariaespaco7@gmail.com",source:"https://visitbrava.net/portfolio-item/pizzaria-espaco-7/"},
+  {name:"Restaurante do Hotel 3M Tours",island:"Brava",municipality:"Brava",location:"Vila Nova Sintra, Brava",phone:"+238 595 65 07",email:"info@hotel3mtours.cv",hours:"Todos os dias: 18h00–00h00",website:"https://hotel3mtours.cv/contact/",source:"https://hotel3mtours.cv/contact/"},
+  {name:"Restaurante Bar Segredo",island:"Brava",municipality:"Brava",location:"Nova Sintra, Brava",phone:"+238 970 12 37",source:"https://mindtrip.ai/restaurant/nova-sintra-cape-verde/restaurante-bar-segredo/re-FpnUbD43"},
+  {name:"Visão Real",island:"Brava",municipality:"Brava",location:"Furna, Brava",phone:"+238 999 44 39",source:"https://mindtrip.ai/restaurant/nova-sintra-cape-verde/visao-real/re-5Ddo3L2Z"},
+  {name:"Pensão Paulo Sena — Restaurante Bar",island:"Brava",municipality:"Brava",location:"Vila Nova Sintra, Brava",phone:"+238 285 13 12",email:"pensaopaulo@hotmail.com",source:"https://www.caboverde-info.com/eng/Islands/Brava-Island/Nova-Sintra/Paulo-Sena"},
 ];
 
 const islands = [
