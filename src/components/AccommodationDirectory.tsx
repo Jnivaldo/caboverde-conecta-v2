@@ -65,7 +65,7 @@ const labels = {
   },
 } as const;
 
-const splitPhones = (value: string) => value.split(/[\\/;,]/).map(phone => phone.replace(/[^0-9+]/g, "")).filter(Boolean);
+const splitPhones = (value: string) => value.split(new RegExp("[/;,]")).map(phone => phone.replace(/[^0-9+]/g, "")).filter(Boolean);
 const whatsappUrl = (value: string) => {
   const digits = value.replace(/\D/g, "");
   return digits ? `https://wa.me/${digits}` : "";
