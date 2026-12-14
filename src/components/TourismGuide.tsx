@@ -202,7 +202,7 @@ const restaurantMunicipalities = [
   {island:"Brava",municipality:"Brava"}
 ] as const;
 
-const restaurantDirectory = [
+const restaurantDirectory: {name:string;island:string;municipality:string;location:string;phone?:string;email?:string;website?:string;source:string}[] = [
   {name:"Quintal da Música",island:"Santiago",municipality:"Praia",location:"Avenida Amílcar Cabral, Plateau, Praia",phone:"+238 992 99 41",source:"https://www.paginasamarelas.cv/business-category/restaurantes?id=452"},
   {name:"Bistro Noventa 90",island:"Santiago",municipality:"Praia",location:"Avenida 5 de Julho, Plateau, Praia",phone:"+238 938 70 13",source:"https://www.caboverde-info.com/Economia/Eixos-da-Economia/TURISMO/Produto-Turistico-ver-Inventarios/Inventa-rio-dos-Recursos-Turi-sticos-da-Praia-Santiago"},
   {name:"Restaurante Linha d'Água",island:"Santiago",municipality:"Praia",location:"Prainha, Praia",phone:"+238 938 70 09",source:"https://www.google.com/maps/search/?api=1&query=Restaurante+Linha+d%27Agua+Praia+Cabo+Verde"},
@@ -254,7 +254,7 @@ const restaurantDirectory = [
   {name:"Restaurante Tchon de Café",island:"Fogo",municipality:"Mosteiros",location:"Cidade de Igreja, Mosteiros",phone:"+238 283 16 10",email:"gennybarbosa@hotmail.com",source:"https://www.cmmost.cv/descobrir-mosteiros/comer-e-beber"},
   {name:"Gira Lua",island:"Fogo",municipality:"Mosteiros",location:"Pai António, Mosteiros",phone:"+238 953 41 45",email:"giraluacv@gmail.com",source:"https://www.cmmost.cv/descobrir-mosteiros/comer-e-beber"},
   {name:"Espaço 24",island:"Fogo",municipality:"São Filipe",location:"Alto São Pedro, São Filipe",phone:"+238 597 07 52",email:"espaco24cv@gmail.com",source:"https://www.tripadvisor.pt/Restaurant_Review-g1185367-d14084573-Reviews-Espaco_24-Sao_Filipe_Fogo.html"}
-] as const;
+];
 
 const islands = [
   ["Santo Antão","Barlavento","Montanhas, vales verdes, trilhos e paisagens agrícolas."],
@@ -1074,7 +1074,7 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
               {entries.map(item=><article key={item.name} className="info-directory-card" style={{...card,display:"flex",flexDirection:"column",gap:".45rem"}}>
                 <strong style={{fontSize:"1rem",color:"#F8FAFC"}}>{item.name}</strong>
                 <p style={{color:"#A7F3D0",fontSize:".78rem",lineHeight:1.45,margin:0}}>{item.location}</p>
-                {item.phone?<div style={{fontSize:".82rem",color:"#E2E8F0"}}><strong style={{color:"#A7F3D0"}}>{tr("Telefone")}: </strong><a href={`tel:${item.phone.replace(/[^+0-9]/g,"")}`} style={{color:"#F8FAFC",textDecoration:"underline"}}>{item.phone}</a></div>:<div style={{fontSize:".78rem",color:"#94A3B8"}}>{tr("Telefone não publicado")}</div>}
+                {item.phone?<div style={{fontSize:".82rem",color:"#E2E8F0"}}><strong style={{color:"#A7F3D0"}}>{tr("Telefone")}: </strong><a href={`tel:${item.phone.split("/")[0].trim().replace(/[^+0-9]/g,"")}`} style={{color:"#F8FAFC",textDecoration:"underline"}}>{item.phone}</a></div>:<div style={{fontSize:".78rem",color:"#94A3B8"}}>{tr("Telefone não publicado")}</div>}
                 {item.email?<div style={{fontSize:".82rem",overflowWrap:"anywhere"}}><strong style={{color:"#A7F3D0"}}>{tr("Email")}: </strong><a href={`mailto:${item.email}`} style={{color:"#F8FAFC",textDecoration:"underline"}}>{item.email}</a></div>:<div style={{fontSize:".78rem",color:"#94A3B8"}}>{tr("Email não publicado")}</div>}
                 <div style={{display:"flex",flexWrap:"wrap",gap:".45rem",marginTop:"auto"}}>
                   <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${item.name} ${item.location} Cabo Verde`)}`} target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",minHeight:38,padding:".45rem .6rem",borderRadius:10,background:"#1E293B",border:"1px solid rgba(148,163,184,.45)",color:"#F8FAFC",fontWeight:800,fontSize:".76rem",textDecoration:"none"}}>{tr("Google Maps")} ↗</a>
