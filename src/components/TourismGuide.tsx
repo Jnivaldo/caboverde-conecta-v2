@@ -372,7 +372,8 @@ const restaurantDirectory: {name:string;island:string;municipality:string;locati
   {name:"Restaurante Facefood 2",island:"Fogo",municipality:"Santa Catarina do Fogo",location:"VPJ3+XH9, Cova Figueira, Santa Catarina do Fogo",source:"https://www.google.com/maps/search/?api=1&query=Restaurante+Facefood+2+Cova+Figueira+Cabo+Verde"},
   {name:"Restaurante Sabor do Vulcão",island:"Fogo",municipality:"Santa Catarina do Fogo",location:"XJ8J+QXC, Campanas de Baixo, Chã das Caldeiras, Fogo",source:"https://www.google.com/maps/search/?api=1&query=Restaurante+Sabor+do+Vulcao+Ch%C3%A3+das+Caldeiras+Fogo"},
   {name:"Bar Restaurante Casa Zito",island:"Fogo",municipality:"Santa Catarina do Fogo",location:"Portela, Chã das Caldeiras, Fogo",phone:"+238 984 68 98",source:"https://www.google.com/maps/search/?api=1&query=Bar+Restaurante+Casa+Zito+Portela+Fogo"},
-  {name:"Casa Ramiro",island:"Fogo",municipality:"Santa Catarina do Fogo",location:"Atalaia, Chã das Caldeiras, Fogo",phone:"+238 991 42 62",source:"https://ilhadefogo.org/onde-ficar-comer-e-visitar/"},
+  {name:"Casa Ramiro",island:"Fogo",municipality:"Santa Catarina do Fogo",location:"Atalaia, Chã das Caldeiras, Fogo",phone:"+238 991 42 62",source:"https://ilhadefogo.org/onde-ficar-comer-e-visitar/"},,
+  {name:"Restaurante Daly",island:"Santiago",municipality:"São Lourenço dos Órgãos",location:"797R3C85+4F, João Teves, São Lourenço dos Órgãos",source:"https://mapcarta.com/N7933657029"},
 ];
 
 const islands = [
