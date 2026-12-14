@@ -1,21 +1,14 @@
-import React, { useEffect, useMemo, useState } from "react";
-import { supabase } from "../lib/supabase";
+import React, { useMemo, useState } from "react";
+import { accommodationDirectory } from "../data/accommodationDirectory";
 import "./AccommodationDirectory.css";
 
 type Props = { language?: "pt" | "en" | "fr" | "es" };
 type Accommodation = {
-  id: string;
-  slug: string;
-  name: string;
-  description: string;
-  island: string;
-  municipality: string;
-  address: string;
-  phone: string;
-  whatsapp: string;
-  email: string;
-  website: string;
-  verification_status: "source_published" | "confirmed_directly";
+  id: string; slug: string; name: string; description: string;
+  island: string; municipality: string; address: string;
+  phone: string; whatsapp: string; email: string; website: string;
+  source: string; type: string;
+  verification_status: "source_published";
 };
 
 const labels = {
@@ -73,37 +66,20 @@ const whatsappUrl = (value: string) => {
 
 export default function AccommodationDirectory({ language = "pt" }: Props) {
   const t = labels[language];
-  const [rows, setRows] = useState<Accommodation[]>([]);
+  const rows = useMemo<Accommodation[]>(() => accommodationDirectory.map(item => {
+    const slug = `${item.island}-${item.municipality}-${item.name}`.toLowerCase().replaceAll(" ", "-").replaceAll("'", "");
+    return { id: slug, slug, name: item.name, description: "", island: item.island,
+      municipality: item.municipality, address: item.location, phone: item.phone ?? "",
+      whatsapp: "", email: item.email ?? "", website: item.website ?? "", source: item.source,
+      type: item.type, verification_status: "source_published" };
+  }), []);
   const [query, setQuery] = useState("");
   const [island, setIsland] = useState("");
   const [municipality, setMunicipality] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const loading = false;
+  const error = "";
 
-  useEffect(() => {
-    let active = true;
-    (async () => {
-      setLoading(true);
-      setError("");
-      const { data, error: requestError } = await supabase
-        .from("accommodation_directory")
-        .select("id,slug,name,description,island,municipality,address,phone,whatsapp,email,website,verification_status")
-        .eq("status", "published")
-        .order("island", { ascending: true })
-        .order("municipality", { ascending: true })
-        .order("name", { ascending: true });
-      if (!active) return;
-      if (requestError) {
-        console.error("Accommodation directory load failed:", requestError.message);
-        setError(t.error);
-        setRows([]);
-      } else {
-        setRows((data ?? []) as Accommodation[]);
-      }
-      setLoading(false);
-    })();
-    return () => { active = false; };
-  }, [t.error]);
+
 
   const islands = useMemo(() => Array.from(new Set(rows.map(row => row.island))).sort(), [rows]);
   const municipalities = useMemo(() => Array.from(new Set(rows.filter(row => !island || row.island === island).map(row => row.municipality))).sort(), [rows, island]);
@@ -144,7 +120,7 @@ export default function AccommodationDirectory({ language = "pt" }: Props) {
             const wa = whatsappUrl(item.whatsapp);
             const phones = splitPhones(item.phone);
             return <article className="accommodation-card" key={item.id}>
-              <div className="accommodation-card-top"><span>{item.island}</span><span>{item.municipality}</span></div>
+              <div className="accommodation-card-top"><span>{item.island}</span><span>{item.municipality}</span><span>{item.type}</span></div>
               <h3>{item.name}</h3>
               {item.description && <p>{item.description}</p>}
               {item.address && <p className="accommodation-address"><strong>{t.address}:</strong> {item.address}</p>}
@@ -154,7 +130,8 @@ export default function AccommodationDirectory({ language = "pt" }: Props) {
                 {item.email && <a href={`mailto:${item.email}`}>{t.email}</a>}
                 {item.website && <a href={item.website} target="_blank" rel="noopener noreferrer">{t.website}</a>}
               </div>
-              <small>{item.verification_status === "confirmed_directly" ? t.confirmed : t.source}</small>
+              <small>{item.verification_status === "confirmed_directly" ? t.confirmed : t.source} · <a href={item.source} target="_blank" rel="noopener noreferrer">Ver fonte</a></small>
+              {!item.phone && !item.email && !item.website && <small>{t.noContact}</small>}
             </article>;
           })}
         </div>
