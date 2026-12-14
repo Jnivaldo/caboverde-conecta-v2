@@ -20,7 +20,7 @@ const labels = {
     empty: "Ainda estamos a preparar este diretório. Os estabelecimentos serão apresentados depois de verificarmos as suas informações.",
     error: "Não foi possível carregar o diretório. Tente novamente.",
     address: "Morada", call: "Ligar", whatsapp: "WhatsApp", email: "Email", website: "Website",
-    source: "Contacto publicado em fonte identificada", confirmed: "Contacto confirmado diretamente",
+    source: "Contacto publicado em fonte identificada", confirmed: "Contacto confirmado diretamente", sourceLink: "Ver fonte",
     noContact: "Contactos ainda não publicados", count: "estabelecimento(s)",
   },
   en: {
@@ -31,7 +31,7 @@ const labels = {
     empty: "We are preparing this directory. Properties will appear after their information has been checked.",
     error: "We could not load the directory. Please try again.",
     address: "Address", call: "Call", whatsapp: "WhatsApp", email: "Email", website: "Website",
-    source: "Contact published by an identified source", confirmed: "Contact directly confirmed",
+    source: "Contact published by an identified source", confirmed: "Contact directly confirmed", sourceLink: "View source",
     noContact: "Contacts not yet published", count: "property(ies)",
   },
   fr: {
@@ -42,7 +42,7 @@ const labels = {
     empty: "Nous préparons cet annuaire. Les établissements seront affichés après vérification de leurs informations.",
     error: "Impossible de charger l’annuaire. Veuillez réessayer.",
     address: "Adresse", call: "Appeler", whatsapp: "WhatsApp", email: "Email", website: "Site web",
-    source: "Contact publié par une source identifiée", confirmed: "Contact confirmé directement",
+    source: "Contact publié par une source identifiée", confirmed: "Contact confirmé directement", sourceLink: "Voir la source",
     noContact: "Contacts non publiés", count: "établissement(s)",
   },
   es: {
@@ -53,7 +53,7 @@ const labels = {
     empty: "Estamos preparando este directorio. Los establecimientos aparecerán después de verificar su información.",
     error: "No se pudo cargar el directorio. Inténtalo de nuevo.",
     address: "Dirección", call: "Llamar", whatsapp: "WhatsApp", email: "Email", website: "Sitio web",
-    source: "Contacto publicado por una fuente identificada", confirmed: "Contacto confirmado directamente",
+    source: "Contacto publicado por una fuente identificada", confirmed: "Contacto confirmado directamente", sourceLink: "Ver fuente",
     noContact: "Contactos aún no publicados", count: "establecimiento(s)",
   },
 } as const;
@@ -130,7 +130,7 @@ export default function AccommodationDirectory({ language = "pt" }: Props) {
                 {item.email && <a href={`mailto:${item.email}`}>{t.email}</a>}
                 {item.website && <a href={item.website} target="_blank" rel="noopener noreferrer">{t.website}</a>}
               </div>
-              <small>{item.verification_status === "confirmed_directly" ? t.confirmed : t.source} · <a href={item.source} target="_blank" rel="noopener noreferrer">Ver fonte</a></small>
+              <small>{item.verification_status === "confirmed_directly" ? t.confirmed : t.source} · <a href={item.source} target="_blank" rel="noopener noreferrer">{t.sourceLink}</a></small>
               {!item.phone && !item.email && !item.website && <small>{t.noContact}</small>}
             </article>;
           })}
