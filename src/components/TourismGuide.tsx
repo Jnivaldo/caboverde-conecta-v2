@@ -294,7 +294,17 @@ const accommodationDirectory: {name:string;type:"Hotel"|"Pensão"|"Residencial"|
   {name:"Papaya Apartments Boa Vista",type:"Alojamento local",island:"Boa Vista",municipality:"Boa Vista",location:"Zona Ribeirinha, Sal Rei, Boa Vista",phone:"+238 251 19 99",source:"https://vymaps.com/CV/boa-vista/lodging/"},
   {name:"Ca Elsa ApartHotel-Residence",type:"Alojamento local",island:"Boa Vista",municipality:"Boa Vista",location:"Rua João Cristóvão, Sal Rei, Boa Vista",phone:"+238 951 99 06",source:"https://vymaps.com/CV/boa-vista/lodging/"},
   {name:"Ka-Bela 2",type:"Alojamento local",island:"Boa Vista",municipality:"Boa Vista",location:"Sal Rei, Boa Vista",phone:"+238 995 42 76",source:"https://vymaps.com/CV/boa-vista/lodging/"},
-  {name:"Vilas Na Areia Aparthotel",type:"Alojamento local",island:"Boa Vista",municipality:"Boa Vista",location:"Rua João Cristóvão, 11, Sal Rei, Boa Vista",phone:"+238 996 55 52",source:"https://vymaps.com/CV/boa-vista/lodging/"}
+  {name:"Vilas Na Areia Aparthotel",type:"Alojamento local",island:"Boa Vista",municipality:"Boa Vista",location:"Rua João Cristóvão, 11, Sal Rei, Boa Vista",phone:"+238 996 55 52",source:"https://vymaps.com/CV/boa-vista/lodging/"},
+  {name:"Kaza Tropikal",type:"Pousada",island:"Maio",municipality:"Maio",location:"Rua Jaime Mota, 169, Vila do Maio, Maio",phone:"+238 597 72 68",website:"https://tropikalmaio.com/",source:"https://mapcarta.com/N5284499214"},
+  {name:"Wave Maze Hotel",type:"Hotel",island:"Maio",municipality:"Maio",location:"Rua Ponta Preta 310 RCA, Vila do Maio, Maio",phone:"+238 959 81 94",source:"https://www.booking.com/region/cv/maio.pt-br.html"},
+  {name:"Hotel Casa Évora",type:"Hotel",island:"Maio",municipality:"Maio",location:"Avenida Amílcar Cabral, Vila do Maio, Maio",phone:"+238 995 57 01",email:"contact@casa-evora.com",website:"https://casa-evora.com/",source:"https://casa-evora.com/contact/"},
+  {name:"Residencial Porto Inglês",type:"Residencial",island:"Maio",municipality:"Maio",location:"Rua do Povo, Vila do Maio, Maio",phone:"+238 981 50 30",source:"https://www.capo-verde.eu/maio/hotel.aspx"},
+  {name:"Casa Carlotta",type:"Alojamento local",island:"Maio",municipality:"Maio",location:"Fontona, Vila do Maio, Maio",phone:"+238 923 60 98",source:"https://www.booking.com/region/cv/maio.pt-br.html"},
+  {name:"Barracudamaio",type:"Alojamento local",island:"Maio",municipality:"Maio",location:"Rua Inglês, Morro, Maio",phone:"+238 972 52 13",source:"https://www.heyelsewhere.com/cape-verde/maio-island/"},
+  {name:"Atlantic Hauses",type:"Pousada",island:"Maio",municipality:"Maio",location:"Porto Inglês, Vila do Maio, Maio",phone:"+238 255 11 98",source:"https://www.imptcapeverde.com/maio/"},
+  {name:"Casa Djarmai Apartments",type:"Alojamento local",island:"Maio",municipality:"Maio",location:"Fontona, Bitxe Roxta, Vila do Maio, Maio",source:"https://www.booking.com/region/cv/maio.pt-br.html"},
+  {name:"A.M.A Appartament Maio",type:"Alojamento local",island:"Maio",municipality:"Maio",location:"Ponta Preta, Vila do Maio, Maio",phone:"+238 586 59 53",source:"https://www.booking.com/region/cv/maio.pt-br.html"},
+  {name:"Villa Maris Eco Village",type:"Hotel",island:"Maio",municipality:"Maio",location:"Zona de Morro, Maio",phone:"+238 595 79 68",source:"https://www.imptcapeverde.com/maio/"}
 ];
 
 const restaurantDirectory: {name:string;island:string;municipality:string;location:string;phone?:string;email?:string;website?:string;hours?:string;menuUrl?:string;source:string}[] = [
