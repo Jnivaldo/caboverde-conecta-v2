@@ -973,7 +973,7 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
             {name:"Delegação do Ministério da Educação — Mosteiros",description:"Delegação local indicada na lista pública; telefone e e-mail não publicados na fonte consultada.",location:"São Miguel, Mosteiros, Fogo",source:"https://ficase.cv/index.php?page=contato",note:"Sem contacto telefónico/e-mail publicado na fonte consultada."},
             {name:"Delegação do Ministério da Educação — Brava",description:"Delegação local para informações sobre escolas, matrículas e serviços educativos.",location:"Cutelo, Nova Sintra, Brava",phone:"+238 285 11 62 / 285 17 92",email:"delegeducacaobrava@gmail.com",source:"https://ficase.cv/index.php?page=contato"}
           ]}
-        ].map(group=><div key={group.title} className="info-directory-group" style={{marginTop:"1.25rem"}}>
+        ].map((group: {title:string;items:{name:string;description:string;location:string;phone?:string;email?:string;website?:string;source?:string;note?:string}[]})=><div key={group.title} className="info-directory-group" style={{marginTop:"1.25rem"}}>
           <h3 style={{color:"#6EE7B7",fontSize:"1.12rem",marginBottom:".7rem"}}>{tr(group.title)}</h3>
           <div className="info-directory-grid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,245px),1fr))",gap:".7rem"}}>
             {group.items.map(item=><article key={item.name} className="info-directory-card" style={{...card,display:"flex",flexDirection:"column",gap:".45rem"}}>
