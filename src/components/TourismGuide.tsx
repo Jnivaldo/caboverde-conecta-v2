@@ -186,7 +186,7 @@ es: {
 
 const tabs = [
   ["overview", "Visão geral", "✦"], ["history", "História", "◷"], ["islands", "As ilhas", "⌖"],
-  ["culture", "Cultura", "♫"], ["food", "Gastronomia", "♨"], ["restaurants", "Restaurantes", "♨"], ["music", "Música & desporto", "♪"],
+  ["culture", "Cultura", "♫"], ["food", "Gastronomia", "♨"], ["restaurants", "Restaurantes", "♨"], ["accommodation", "Alojamento", "⌂"], ["music", "Música & desporto", "♪"],
   ["places", "O que visitar", "⌖"], ["routes", "Roteiros", "⇢"], ["practical", "Informações úteis", "ⓘ"],
   ["emergency", "Emergências", "✚"], ["links", "Links úteis", "↗"], ["education", "Ensino", "▤"], ["identity", "Identidade e Democracia", "⚑"], ["faq", "Perguntas frequentes", "?"]
 ] as const;
@@ -201,6 +201,9 @@ const restaurantMunicipalities = [
   {island:"Fogo",municipality:"São Filipe"},{island:"Fogo",municipality:"Mosteiros"},{island:"Fogo",municipality:"Santa Catarina do Fogo"},
   {island:"Brava",municipality:"Brava"}
 ] as const;
+
+// Diretório autónomo de alojamento. Só inserir estabelecimentos com identidade/localização e contactos confirmados.
+const accommodationDirectory: {name:string;type:"Hotel"|"Pensão"|"Residencial"|"Pousada"|"Alojamento local";island:string;municipality:string;location:string;phone?:string;email?:string;website?:string;source:string}[] = [];
 
 const restaurantDirectory: {name:string;island:string;municipality:string;location:string;phone?:string;email?:string;website?:string;hours?:string;menuUrl?:string;source:string}[] = [
   {name:"Quintal da Música",island:"Santiago",municipality:"Praia",location:"Avenida Amílcar Cabral, Plateau, Praia",phone:"+238 992 99 41",source:"https://www.paginasamarelas.cv/business-category/restaurantes?id=452"},
@@ -834,10 +837,15 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
   const [openFaq,setOpenFaq] = useState<number>(0);
   const [restaurantIsland,setRestaurantIsland] = useState<string>("Todas");
   const [restaurantMunicipality,setRestaurantMunicipality] = useState<string>("Todos");
+  const [accommodationIsland,setAccommodationIsland] = useState<string>("Todas");
+  const [accommodationMunicipality,setAccommodationMunicipality] = useState<string>("Todos");
+  const [accommodationType,setAccommodationType] = useState<string>("Todos");
   const [municipalityByIsland,setMunicipalityByIsland] = useState<Record<string,string>>({});
   const tr = (value:string) => language === "pt" ? value : (extendedTranslations[language]?.[value] || translations[language]?.[value] || value);
   const filteredRestaurants = restaurantDirectory.filter(item => (restaurantIsland === "Todas" || item.island === restaurantIsland) && (restaurantMunicipality === "Todos" || item.municipality === restaurantMunicipality));
   const restaurantIslands = Array.from(new Set(restaurantMunicipalities.map(item => item.island)));
+  const filteredAccommodation = accommodationDirectory.filter(item => (accommodationIsland === "Todas" || item.island === accommodationIsland) && (accommodationMunicipality === "Todos" || item.municipality === accommodationMunicipality) && (accommodationType === "Todos" || item.type === accommodationType));
+  const accommodationIslands = Array.from(new Set(restaurantMunicipalities.map(item => item.island)));
   const publicTravelListings = listings.filter((listing) => {
     if (listing.listingStatus !== "published") return false;
     const category = listing.category.toLocaleLowerCase("pt");
@@ -1179,6 +1187,40 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
           </section>;
         })}
         <p style={{color:"#94A3B8",fontSize:".8rem",lineHeight:1.55,marginTop:"1rem"}}>{tr("Os contactos são transcritos de páginas oficiais, páginas dos próprios restaurantes ou diretórios públicos. Alguns diretórios podem estar desatualizados; confirme telefone, horário e atividade antes de se deslocar. Não publicamos e-mails, sites ou telefones que não conseguimos confirmar.")}</p>
+      </div>}
+      {active==="accommodation"&&<div className="info-directory">
+        <h2 style={{marginTop:0}}>{tr("Diretório de alojamento de Cabo Verde")}</h2>
+        <p style={{color:"#CBD5E1",lineHeight:1.7}}>{tr("Uma categoria independente dos restaurantes, dedicada a hotéis, pensões, residenciais, pousadas e alojamentos locais, organizada por ilha e concelho.")}</p>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,190px),1fr))",gap:".7rem",margin:"1rem 0"}}>
+          <label style={{display:"grid",gap:".35rem",color:"#A7F3D0",fontWeight:800,fontSize:".82rem"}}>{tr("Ilha")}<select value={accommodationIsland} onChange={event=>{setAccommodationIsland(event.target.value);setAccommodationMunicipality("Todos");}} style={{width:"100%",minHeight:44,padding:".55rem .7rem",borderRadius:10,border:"1px solid rgba(148,163,184,.5)",background:"#0F1D31",color:"#F8FAFC"}}><option value="Todas">{tr("Todas as ilhas")}</option>{accommodationIslands.map(island=><option key={island} value={island}>{island}</option>)}</select></label>
+          <label style={{display:"grid",gap:".35rem",color:"#A7F3D0",fontWeight:800,fontSize:".82rem"}}>{tr("Concelho")}<select value={accommodationMunicipality} onChange={event=>setAccommodationMunicipality(event.target.value)} style={{width:"100%",minHeight:44,padding:".55rem .7rem",borderRadius:10,border:"1px solid rgba(148,163,184,.5)",background:"#0F1D31",color:"#F8FAFC"}}><option value="Todos">{tr("Todos os concelhos")}</option>{restaurantMunicipalities.filter(item=>accommodationIsland==="Todas"||item.island===accommodationIsland).map(item=><option key={item.municipality} value={item.municipality}>{item.municipality} · {item.island}</option>)}</select></label>
+          <label style={{display:"grid",gap:".35rem",color:"#A7F3D0",fontWeight:800,fontSize:".82rem"}}>{tr("Tipo de alojamento")}<select value={accommodationType} onChange={event=>setAccommodationType(event.target.value)} style={{width:"100%",minHeight:44,padding:".55rem .7rem",borderRadius:10,border:"1px solid rgba(148,163,184,.5)",background:"#0F1D31",color:"#F8FAFC"}}><option value="Todos">{tr("Todos os tipos")}</option>{["Hotel","Pensão","Residencial","Pousada","Alojamento local"].map(type=><option key={type} value={type}>{tr(type)}</option>)}</select></label>
+        </div>
+        <div style={{display:"flex",flexWrap:"wrap",gap:".5rem",marginBottom:"1rem"}}>
+          <span style={{padding:".4rem .65rem",borderRadius:999,background:"rgba(16,185,129,.13)",border:"1px solid rgba(110,231,183,.35)",color:"#A7F3D0",fontSize:".78rem",fontWeight:850}}>{filteredAccommodation.length} {tr("alojamentos confirmados")}</span>
+          <span style={{padding:".4rem .65rem",borderRadius:999,background:"#17263C",border:"1px solid rgba(148,163,184,.3)",color:"#E2E8F0",fontSize:".78rem",fontWeight:800}}>{restaurantMunicipalities.length} {tr("concelhos a cobrir")}</span>
+        </div>
+        {restaurantMunicipalities.filter(item=>(accommodationIsland==="Todas"||item.island===accommodationIsland)&&(accommodationMunicipality==="Todos"||item.municipality===accommodationMunicipality)).map(area=>{
+          const entries=filteredAccommodation.filter(item=>item.municipality===area.municipality);
+          return <section key={area.municipality} className="info-directory-group" style={{marginTop:"1.1rem"}}>
+            <div style={{display:"flex",alignItems:"baseline",justifyContent:"space-between",gap:".7rem",flexWrap:"wrap",marginBottom:".65rem"}}><h3 style={{color:"#6EE7B7",fontSize:"1.08rem",margin:0}}>{area.municipality}</h3><span style={{color:"#94A3B8",fontSize:".78rem"}}>{area.island}</span></div>
+            {entries.length===0?<p style={{...card,background:"#13243A",color:"#CBD5E1",fontSize:".86rem",lineHeight:1.6}}>{tr("Estamos a identificar hotéis, pensões e outros alojamentos neste concelho. Só publicaremos fichas com informação pública verificável; a ausência de fichas não significa que não existam alojamentos.")}</p>:
+            <div className="info-directory-grid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,245px),1fr))",gap:".7rem"}}>
+              {entries.map(item=><article key={item.name} className="info-directory-card" style={{...card,display:"flex",flexDirection:"column",gap:".45rem"}}>
+                <span style={{color:"#6EE7B7",fontSize:".74rem",fontWeight:850}}>{tr(item.type)}</span><strong style={{fontSize:"1rem",color:"#F8FAFC"}}>{item.name}</strong>
+                <p style={{color:"#A7F3D0",fontSize:".78rem",lineHeight:1.45,margin:0}}>{item.location}</p>
+                {item.phone?<div style={{fontSize:".82rem",color:"#E2E8F0"}}><strong style={{color:"#A7F3D0"}}>{tr("Telefone")}: </strong><a href={`tel:${item.phone.split("/")[0].trim().replace(/[^+0-9]/g,"")}`} style={{color:"#F8FAFC",textDecoration:"underline"}}>{item.phone}</a></div>:<div style={{fontSize:".78rem",color:"#94A3B8"}}>{tr("Telefone não publicado")}</div>}
+                {item.email?<div style={{fontSize:".82rem",overflowWrap:"anywhere"}}><strong style={{color:"#A7F3D0"}}>{tr("Email")}: </strong><a href={`mailto:${item.email}`} style={{color:"#F8FAFC",textDecoration:"underline"}}>{item.email}</a></div>:<div style={{fontSize:".78rem",color:"#94A3B8"}}>{tr("Email não publicado")}</div>}
+                <div style={{display:"flex",flexWrap:"wrap",gap:".45rem",marginTop:"auto"}}>
+                  <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${item.name} ${item.location} Cabo Verde`)}`} target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",minHeight:38,padding:".45rem .6rem",borderRadius:10,background:"#1E293B",border:"1px solid rgba(148,163,184,.45)",color:"#F8FAFC",fontWeight:800,fontSize:".76rem",textDecoration:"none"}}>{tr("Google Maps")} ↗</a>
+                  {item.website&&<a href={item.website} target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",minHeight:38,padding:".45rem .6rem",borderRadius:10,background:"#0F766E",border:"1px solid #34D399",color:"#ECFDF5",fontWeight:850,fontSize:".76rem",textDecoration:"none"}}>{tr("Site oficial")} ↗</a>}
+                  {item.source&&<a href={item.source} target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",minHeight:38,padding:".45rem .6rem",borderRadius:10,background:"#334155",border:"1px solid rgba(148,163,184,.45)",color:"#F8FAFC",fontWeight:800,fontSize:".76rem",textDecoration:"none"}}>{tr("Fonte")} ↗</a>}
+                </div>
+              </article>)}
+            </div>}
+          </section>;
+        })}
+        <p style={{color:"#94A3B8",fontSize:".8rem",lineHeight:1.55,marginTop:"1rem"}}>{tr("O diretório será preenchido concelho a concelho. Não inventamos nomes, contactos, classificação ou disponibilidade; confirme sempre diretamente com o estabelecimento.")}</p>
       </div>}
       {active==="education"&&<div className="info-directory">
         <h2 style={{marginTop:0}}>{tr("Diretório de educação em Cabo Verde")}</h2>
