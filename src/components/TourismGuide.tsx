@@ -269,7 +269,8 @@ const restaurantDirectory: {name:string;island:string;municipality:string;locati
   {name:"Restaurante Li Ponta",island:"Santiago",municipality:"São Miguel",location:"Variante São Domingos–Pedra Badejo–Calheta de São Miguel",phone:"+238 916 87 17",source:"https://www.google.com/maps/search/?api=1&query=Restaurante+Li+Ponta+Sao+Miguel+Santiago"},
   {name:"Restaurante Visão",island:"Fogo",municipality:"Santa Catarina do Fogo",location:"Cova Figueira, Santa Catarina do Fogo",phone:"+238 282 19 19",source:"https://www.google.com/maps/search/?api=1&query=Restaurante+Visao+Cova+Figueira+Fogo"},
   {name:"Restaurante Riba Dhora",island:"Fogo",municipality:"Santa Catarina do Fogo",location:"Cova Figueira, Santa Catarina do Fogo",phone:"+238 590 83 09",source:"https://www.google.com/maps/search/?api=1&query=Restaurante+Riba+Dhora+Cova+Figueira"},
-  {name:"Bar Restaurante Isabel",island:"Fogo",municipality:"São Filipe",location:"Campanas de Baixo, São Filipe",phone:"+238 976 42 94",source:"https://www.google.com/maps/search/?api=1&query=Bar+Restaurante+Isabel+Campanas+Baixo+Fogo"}
+  {name:"Bar Restaurante Isabel",island:"Fogo",municipality:"São Filipe",location:"Campanas de Baixo, São Filipe",phone:"+238 976 42 94",source:"https://www.google.com/maps/search/?api=1&query=Bar+Restaurante+Isabel+Campanas+Baixo+Fogo"},
+  {name:"Mercearia Bar Nanda",island:"Santiago",municipality:"São Salvador do Mundo",location:"Picos, Achada Igreja, São Salvador do Mundo",source:"https://www.google.com/maps/search/?api=1&query=Mercearia+Bar+Nanda+Picos+Sao+Salvador+do+Mundo"}
 ];
 
 const islands = [
