@@ -204,6 +204,7 @@ const restaurantMunicipalities = [
 
 // Diretório autónomo de alojamento. Só inserir estabelecimentos com identidade/localização e contactos confirmados.
 const accommodationDirectory: {name:string;type:"Hotel"|"Pensão"|"Residencial"|"Pousada"|"Alojamento local";island:string;municipality:string;location:string;phone?:string;email?:string;website?:string;source:string}[] = [
+  {name:"Syd’s Guesthouse",type:"Pousada",island:"Santiago",municipality:"Praia",location:"Rua Dr. Manuel Duarte, Prainha, Praia, Santiago",website:"https://sydspraia.com/",source:"https://www.booking.com/hotel/cv/syds-guesthouse.html"},
   {name:"Salav Guesthouse",type:"Pousada",island:"Santiago",municipality:"Praia",location:"Residência Largo da Praça, Cruz do Papa, Achada Santo António, Praia",phone:"+238 262 76 77 / +238 932 43 19",email:"office@salavguesthouse.com",website:"https://www.salavguesthouse.com/",source:"https://www.salavguesthouse.com/pt"},
   {name:"Cantinho C — Alojamento Complementar",type:"Alojamento local",island:"Santiago",municipality:"Praia",location:"Rua Ildo Lobo, 1.º Edifício, Terra Branca, Praia",phone:"+238 958 88 35",email:"cardoso.sousa.cv@gmail.com",website:"https://cantinhoc.cv/",source:"https://cantinhoc.cv/"},
   {name:"Casa JC",type:"Pousada",island:"Santiago",municipality:"Praia",location:"Rua Flor di Brava, 37, Achada Santo António, Praia",phone:"+238 991 95 49",email:"jccaboverde@gmail.com",source:"https://www.maio-cap-vert.net/Contacts"},
