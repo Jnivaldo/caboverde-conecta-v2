@@ -185,7 +185,6 @@ es: {
 };
 
 const tabs = [
-  ["accommodation", "Alojamentos", "⌂"], ["restaurants", "Restaurantes", "♨"],
   ["overview", "Visão geral", "✦"], ["history", "História", "◷"], ["islands", "As ilhas", "⌖"],
   ["culture", "Cultura", "♫"], ["food", "Gastronomia", "♨"], ["music", "Música & desporto", "♪"],
   ["places", "O que visitar", "⌖"], ["routes", "Roteiros", "⇢"], ["practical", "Informações úteis", "ⓘ"],
@@ -1480,6 +1479,24 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
         <button style={btn} onClick={()=>action("Serviços")}>{tr("Transfers & passeios")}</button>
         <button style={btn} onClick={onPublish}>{tr("Divulgar um serviço turístico")}</button>
       </div>
+    </section>
+    <section aria-label="Diretórios em destaque" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,290px),1fr))",gap:".9rem",margin:"0 0 1.15rem"}}>
+      <button type="button" onClick={()=>{setActive("accommodation");document.getElementById("tourism-content")?.scrollIntoView({behavior:"smooth",block:"start"});}} style={{display:"flex",flexDirection:"column",alignItems:"flex-start",justifyContent:"space-between",gap:".75rem",minHeight:190,padding:"1.15rem",borderRadius:18,border:"2px solid rgba(110,231,183,.72)",background:"linear-gradient(135deg,#123C39 0%,#102B3A 58%,#142238 100%)",color:"#F8FAFC",textAlign:"left",cursor:"pointer",boxShadow:"0 10px 28px rgba(0,0,0,.22)"}}>
+        <span style={{fontSize:".7rem",fontWeight:950,letterSpacing:".1em",textTransform:"uppercase",color:"#A7F3D0"}}>DIRETÓRIO EM DESTAQUE</span>
+        <span style={{fontSize:"1.55rem",fontWeight:950,lineHeight:1.15}}>⌂ {tr("Alojamentos em Cabo Verde")}</span>
+        <span style={{fontSize:".88rem",lineHeight:1.5,color:"#D1FAE5"}}>{tr("Hotéis, pensões, residenciais e alojamentos locais, organizados por ilha e concelho.")}</span>
+        <span style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:".5rem",width:"100%",paddingTop:".65rem",borderTop:"1px solid rgba(167,243,208,.28)"}}>
+          <strong style={{fontSize:"1.12rem",color:"#A7F3D0"}}>{accommodationDirectory.length} {tr("alojamentos listados")}</strong><span style={{fontWeight:900,color:"#ECFDF5"}}>{tr("Explorar")} →</span>
+        </span>
+      </button>
+      <button type="button" onClick={()=>{setActive("restaurants");document.getElementById("tourism-content")?.scrollIntoView({behavior:"smooth",block:"start"});}} style={{display:"flex",flexDirection:"column",alignItems:"flex-start",justifyContent:"space-between",gap:".75rem",minHeight:190,padding:"1.15rem",borderRadius:18,border:"2px solid rgba(147,197,253,.72)",background:"linear-gradient(135deg,#183653 0%,#172B46 58%,#142238 100%)",color:"#F8FAFC",textAlign:"left",cursor:"pointer",boxShadow:"0 10px 28px rgba(0,0,0,.22)"}}>
+        <span style={{fontSize:".7rem",fontWeight:950,letterSpacing:".1em",textTransform:"uppercase",color:"#BFDBFE"}}>DIRETÓRIO EM DESTAQUE</span>
+        <span style={{fontSize:"1.55rem",fontWeight:950,lineHeight:1.15}}>♨ {tr("Restaurantes em Cabo Verde")}</span>
+        <span style={{fontSize:".88rem",lineHeight:1.5,color:"#DBEAFE"}}>{tr("Restaurantes, cafés, bares e sabores locais, organizados por ilha e concelho.")}</span>
+        <span style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:".5rem",width:"100%",paddingTop:".65rem",borderTop:"1px solid rgba(191,219,254,.28)"}}>
+          <strong style={{fontSize:"1.12rem",color:"#BFDBFE"}}>{restaurantDirectory.length} {tr("restaurantes listados")}</strong><span style={{fontWeight:900,color:"#EFF6FF"}}>{tr("Explorar")} →</span>
+        </span>
+      </button>
     </section>
     <nav aria-label="Secções do guia de turismo" style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:".7rem",padding:".25rem 0 1.15rem",alignItems:"stretch"}}>
       {tabs.map(([key,label,icon])=><button key={key} onClick={()=>{setActive(key);document.getElementById("tourism-content")?.scrollIntoView({behavior:"smooth",block:"start"});}} aria-current={active===key?"page":undefined} style={{display:"flex",flexDirection:"column",alignItems:"stretch",justifyContent:"flex-start",gap:0,minWidth:0,minHeight:(key==="accommodation"||key==="restaurants")?174:132,padding:(key==="accommodation"||key==="restaurants")?".5rem":".35rem",gridColumn:(key==="accommodation"||key==="restaurants")?"span 2":undefined,borderRadius:(key==="accommodation"||key==="restaurants")?18:14,border:(key==="accommodation"||key==="restaurants")?(active===key?"2px solid #6EE7B7":"1px solid rgba(110,231,183,.65)"):(active===key?"2px solid #A7F3D0":"1px solid rgba(148,163,184,.38)"),background:(key==="accommodation"||key==="restaurants")?(active===key?"linear-gradient(120deg,#145044,#102D31)":"linear-gradient(120deg,#173C3B,#142A3B)"):(active===key?"linear-gradient(135deg,#164E43,#102D31)":"linear-gradient(145deg,#1B2B43,#142238)"),color:"#F8FAFC",fontWeight:850,fontSize:".94rem",lineHeight:1.25,textAlign:"center",whiteSpace:"normal",overflow:"hidden",overflowWrap:"anywhere",cursor:"pointer",boxShadow:(key==="accommodation"||key==="restaurants")?"0 8px 22px rgba(16,185,129,.14)":(active===key?"0 7px 18px rgba(16,185,129,.2)":"0 2px 7px rgba(0,0,0,.12)"),transition:"background .18s ease,border-color .18s ease,box-shadow .18s ease"}}>
