@@ -415,6 +415,21 @@ const accommodationDirectory: {name:string;type:"Hotel"|"Pensão"|"Residencial"|
   {name:"Bollard",type:"Alojamento local",island:"São Vicente",municipality:"São Vicente",location:"Chã de Alecrim, Mindelo",source:"https://turismo.cv/pt_PT/tms/SV/RES"},
   {name:"Casa Azul",type:"Alojamento local",island:"São Vicente",municipality:"São Vicente",location:"Lameirão, São Vicente",source:"https://turismo.cv/pt_PT/tms/SV/RES"},
   {name:"Melody",type:"Pensão",island:"São Vicente",municipality:"São Vicente",location:"Centro de Mindelo",source:"https://www.turismo.cv/pt_PT/tms/SV/RES/page/2"},
+  {name:"Fogo Boutique Hotel",type:"Hotel",island:"Fogo",municipality:"São Filipe",location:"São Filipe, Fogo",source:"https://www.imptcapeverde.com/fogo/"},
+  {name:"Bamboo Xaguate Hotel",type:"Hotel",island:"Fogo",municipality:"São Filipe",location:"Xaguate, São Filipe, Fogo",source:"https://www.imptcapeverde.com/fogo/"},
+  {name:"Hotel Ocean View & Restaurante Seafood",type:"Hotel",island:"Fogo",municipality:"São Filipe",location:"São Filipe, Fogo",source:"https://www.imptcapeverde.com/fogo/"},
+  {name:"Pensão Motel Sodade",type:"Pensão",island:"Fogo",municipality:"São Filipe",location:"São Filipe, Fogo",source:"https://www.imptcapeverde.com/fogo/"},
+  {name:"Casa Helena",type:"Pensão",island:"Fogo",municipality:"Santa Catarina do Fogo",location:"Chã das Caldeiras, Fogo",source:"https://www.imptcapeverde.com/fogo/cha-das-caldeiras/"},
+  {name:"Tchan Love",type:"Pensão",island:"Fogo",municipality:"Santa Catarina do Fogo",location:"Chã das Caldeiras, Fogo",source:"https://www.imptcapeverde.com/fogo/cha-das-caldeiras/"},
+  {name:"Casa Colonial Koenig",type:"Pousada",island:"Fogo",municipality:"São Filipe",location:"São Filipe, Fogo",source:"https://www.imptcapeverde.com/fogo/"},
+  {name:"La Fora Ecolodge",type:"Pousada",island:"Fogo",municipality:"São Filipe",location:"Fogo, Cabo Verde",source:"https://www.imptcapeverde.com/fogo/"},
+  {name:"Kasa Mona",type:"Alojamento local",island:"Maio",municipality:"Maio",location:"Vila do Maio, Maio",source:"https://www.imptcapeverde.com/maio/"},
+  {name:"Serra's Village",type:"Alojamento local",island:"Maio",municipality:"Maio",location:"Vila do Maio, Maio",source:"https://www.imptcapeverde.com/maio/"},
+  {name:"Torre Sabina",type:"Pousada",island:"Maio",municipality:"Maio",location:"Calheta, Maio",source:"https://www.imptcapeverde.com/maio/"},
+  {name:"Maio Relax",type:"Alojamento local",island:"Maio",municipality:"Maio",location:"Vila do Maio, Maio",source:"https://www.imptcapeverde.com/maio/"},
+  {name:"Beach Rotxa",type:"Alojamento local",island:"Maio",municipality:"Maio",location:"Vila do Maio, Maio",source:"https://www.imptcapeverde.com/maio/"},
+  {name:"Flashback Hostel",type:"Pousada",island:"Maio",municipality:"Maio",location:"Vila do Maio, Maio",source:"https://www.imptcapeverde.com/maio/"},
+  {name:"Bungalows Bela Vista Maio Beach",type:"Pousada",island:"Maio",municipality:"Maio",location:"Maio, Cabo Verde",source:"https://www.imptcapeverde.com/maio/"},
 ];
 
 const restaurantDirectory: {name:string;island:string;municipality:string;location:string;phone?:string;email?:string;website?:string;hours?:string;menuUrl?:string;source:string}[] = [
