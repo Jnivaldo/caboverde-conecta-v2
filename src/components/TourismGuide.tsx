@@ -430,6 +430,9 @@ const accommodationDirectory: {name:string;type:"Hotel"|"Pensão"|"Residencial"|
   {name:"Beach Rotxa",type:"Alojamento local",island:"Maio",municipality:"Maio",location:"Vila do Maio, Maio",source:"https://www.imptcapeverde.com/maio/"},
   {name:"Flashback Hostel",type:"Pousada",island:"Maio",municipality:"Maio",location:"Vila do Maio, Maio",source:"https://www.imptcapeverde.com/maio/"},
   {name:"Bungalows Bela Vista Maio Beach",type:"Pousada",island:"Maio",municipality:"Maio",location:"Maio, Cabo Verde",source:"https://www.imptcapeverde.com/maio/"},
+  {name:"Casa Espongeiro",type:"Pousada",island:"Santo Antão",municipality:"Ribeira Grande",location:"Cova, Estrada da Corda, Santo Antão",source:"https://visitcapverde.com/pt/onde-ficar-em-cabo-verde/"},
+  {name:"Casa d’Mar",type:"Pousada",island:"Santo Antão",municipality:"Ribeira Grande",location:"Rua Maria Violante, Ponta do Sol, Santo Antão",source:"https://visitcapverde.com/pt/onde-ficar-em-cabo-verde/"},
+  {name:"Kasa d’Igreja",type:"Pousada",island:"Santo Antão",municipality:"Ribeira Grande",location:"Chã de Igreja, Santo Antão",source:"https://visitcapverde.com/pt/onde-ficar-em-cabo-verde/"},
 ];
 
 const restaurantDirectory: {name:string;island:string;municipality:string;location:string;phone?:string;email?:string;website?:string;hours?:string;menuUrl?:string;source:string}[] = [
