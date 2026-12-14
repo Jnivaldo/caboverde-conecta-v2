@@ -3,7 +3,7 @@ import type { Listing } from "../data/listingRepository";
 
 type Props = {
   onExplore: (category: string) => void;
-  onPublish: () => void;
+  onPublish: (category?: string) => void;
   language: "pt" | "en" | "fr" | "es";
   listings: Listing[];
   onOpenListing: (listing: Listing) => void;
@@ -1605,7 +1605,7 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
       <div style={{display:"flex",gap:".65rem",flexWrap:"wrap"}}>
         <button style={{...btn,background:"#10B981",borderColor:"#6EE7B7",color:"#052E27"}} onClick={()=>action("Hospedagem")}>{tr("Encontrar alojamento")}</button>
         <button style={btn} onClick={()=>action("Serviços")}>{tr("Transfers & passeios")}</button>
-        <button style={btn} onClick={onPublish}>{tr("Divulgar um serviço turístico")}</button>
+        <button style={btn} onClick={()=>onPublish("Turismo e Experiências")}>{tr("Divulgar um serviço turístico")}</button>
       </div>
     </section>
     <section aria-label="Diretórios em destaque" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,290px),1fr))",gap:".9rem",margin:"0 0 1.15rem"}}>
