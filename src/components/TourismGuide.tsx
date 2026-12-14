@@ -817,6 +817,10 @@ const restaurantDirectory: {name:string;island:string;municipality:string;locati
   {name:"Mariama in Morro - Loja Bert Restaurante",island:"Maio",municipality:"Maio",location:"Morro, Maio",source:"https://www.tripadvisor.com/Restaurants-g482846-Maio.html"},
   {name:"Enzo Caffe Pizza",island:"Maio",municipality:"Maio",location:"Vila do Maio, Maio",source:"https://www.tripadvisor.com/Restaurants-g482846-Maio.html"},
   {name:"Tortuga Beach Club",island:"Maio",municipality:"Maio",location:"Maio",source:"https://www.tripadvisor.com/Restaurants-g482846-Maio.html"},
+
+  {name:"Restaurante Raio d'Sol",island:"São Nicolau",municipality:"Tarrafal de São Nicolau",location:"HJ8R+9F5, Tarrafal de São Nicolau",source:"https://paginasamarelas.cybo.com/CV/tarrafal-%28santiago%29/restaurantes"},
+  {name:"Lanchonete Cantinho da Djalita",island:"Brava",municipality:"Brava",location:"Nova Sintra, Brava",phone:"+238 582 81 80",source:"https://www.deferias.pt/o-que-fazer-brava-cabo-verde-locais-visitar-restaurantes/"},
+  {name:"Bar e Restaurante João de Alicia",island:"Brava",municipality:"Brava",location:"V785+3GH, Fajã de Água, Brava",phone:"+238 580 53 97",source:"https://mindtrip.ai/restaurant/faja-de-agua-cape-verde/bar-e-restaurante-joao-de-alicia/re-7iUzOR7N"},
 ];
 
 const islands = [
