@@ -533,7 +533,11 @@ const accommodationDirectory: {name:string;type:"Hotel"|"Pensão"|"Residencial"|
   {name:"Sambala Village",type:"Hotel",island:"Santiago",municipality:"São Domingos",location:"São Francisco, São Domingos, Santiago",phone:"",website:"https://sambalavillage.com/",source:"https://sambalavillage.com/"},,
   {name:"Casa Bom Dia",type:"Pousada",island:"São Vicente",municipality:"São Vicente",location:"Rua Franz Fanon 14, Mindelo",phone:"+238 527 47 46",email:"casabomdiamindelo@gmail.com",website:"https://www.casabomdiamindelo.com/pt/",source:"https://www.casabomdiamindelo.com/pt/"},
   {name:"Kasa d’Vizin",type:"Pousada",island:"Santo Antão",municipality:"Paul",location:"Eito d’tsima, Vale do Paul, Santo Antão",phone:"+238 597 04 01",email:"info@kasadvizin.com",website:"https://kasadvizin.com/pt/",source:"https://kasadvizin.com/pt/contacto/"},
-  {name:"Miles Dreams Estrela",type:"Pousada",island:"São Vicente",municipality:"São Vicente",location:"Rua São João 12, R/C, Mindelo",source:"https://www.booking.com/hotel/cv/miles-dreams-estrela.en-gb.html"}
+  {name:"Miles Dreams Estrela",type:"Pousada",island:"São Vicente",municipality:"São Vicente",location:"Rua São João 12, R/C, Mindelo",source:"https://www.booking.com/hotel/cv/miles-dreams-estrela.en-gb.html"},
+  {name:"Casa Magui e Cláudio",type:"Alojamento local",island:"São Nicolau",municipality:"Tarrafal",location:"Amarelo Pintado, Tarrafal de São Nicolau",source:"https://www.imptcapeverde.com/hotels/sao-nicolau/tarrafal-de-sao-nicolau/casa-magui-e-claudio-21245274/"},
+  {name:"Casa Tchichi",type:"Pousada",island:"Fogo",municipality:"São Filipe",location:"Campanas de Cima, zona de São Jorge, Fogo",source:"https://www.imptcapeverde.com/fogo/casa-tchichi-11098484/"},
+  {name:"Quintal do Maio",type:"Pousada",island:"Maio",municipality:"Maio",location:"Vila do Maio, Ilha do Maio",source:"https://www.booking.com/hotel/cv/quintal-do-maio.html"},
+  {name:"Farfalla",type:"Alojamento local",island:"Maio",municipality:"Maio",location:"Ponta Preta 1, Vila do Maio, Ilha do Maio",source:"https://www.imptcapeverde.com/maio/vila-do-maio/farfalla-18935243/"}
 ];
 
 const restaurantDirectory: {name:string;island:string;municipality:string;location:string;phone?:string;email?:string;website?:string;hours?:string;menuUrl?:string;source:string}[] = [
