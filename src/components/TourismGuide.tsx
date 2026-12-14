@@ -383,6 +383,10 @@ const restaurantDirectory: {name:string;island:string;municipality:string;locati
   {name:"Poial Lounge",island:"Santiago",municipality:"Santa Catarina",location:"Avenida Amílcar Cabral, Assomada, Santa Catarina, Santiago",phone:"+238 919 39 11",source:"https://eatingmenu.com/place/CV/0/24"},
   {name:"Ponto de Encontro",island:"Santiago",municipality:"Santa Catarina",location:"Rua 5 de Julho, Assomada, Santa Catarina, Santiago",phone:"+238 520 27 29",email:"pontoencontro20@gmail.com",source:"https://eatingmenu.com/place/CV/0/25"},
   {name:"Quiosque Sofia",island:"Santiago",municipality:"Santa Catarina",location:"Assomada, Santa Catarina, Santiago",phone:"+238 933 55 34",source:"https://eatingmenu.com/place/CV/0/27"},
+  {name:"Bar Stop 20",island:"São Nicolau",municipality:"Ribeira Brava",location:"Morro Brás, Ribeira Brava, São Nicolau",phone:"+238 979 72 54",source:"https://eatingmenu.com/place/CV/0/383"},
+  {name:"Pensão, Bar/Restaurante D ANNA",island:"São Nicolau",municipality:"Ribeira Brava",location:"Estância de Brás, Ribeira Brava, São Nicolau",source:"https://eatingmenu.com/place/CV/0/385"},
+  {name:"Restaurante Rosy",island:"São Nicolau",municipality:"Ribeira Brava",location:"Ribeira Brava, São Nicolau",phone:"+238 954 54 94",email:"restauranterosy.sn@gmail.com",source:"https://eatingmenu.com/place/CV/0/386"},
+  {name:"SILA Bar Restaurante",island:"São Nicolau",municipality:"Ribeira Brava",location:"Centro de Ribeira Brava, CP 76, São Nicolau",phone:"+238 977 85 05",email:"silarestaurante@gmail.com",source:"https://eatingmenu.com/place/CV/0/387"},
 ];
 
 const islands = [
