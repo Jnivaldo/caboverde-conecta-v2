@@ -400,6 +400,21 @@ const accommodationDirectory: {name:string;type:"Hotel"|"Pensão"|"Residencial"|
   {name:"Residencial Solange",type:"Residencial",island:"São Vicente",municipality:"São Vicente",location:"Calvário, Mindelo",source:"https://www.turismo.cv/pt_PT/tms/SV/RES/page/3"},
   {name:"Solar Windelo",type:"Alojamento local",island:"São Vicente",municipality:"São Vicente",location:"Alto Miramar / Alto Santo António, Mindelo",source:"https://www.turismo.cv/pt_PT/tms/SV/RES/page/3"},
   {name:"Vannilla Residencial",type:"Residencial",island:"São Vicente",municipality:"São Vicente",location:"Centro, Mindelo",source:"https://www.turismo.cv/pt_PT/tms/SV/RES/page/4"},
+  {name:"Residencial Beleza",type:"Residencial",island:"São Vicente",municipality:"São Vicente",location:"Rua João Baptista, Mindelo; unidades Monte e Laginha",phone:"+238 232 40 94 / +238 232 40 96 / +238 995 14 14",email:"geral@rsbeleza.com",source:"https://turismo.cv/pt_PT/tms/SV/RES/residencial-beleza-294"},
+  {name:"Aparthotel Avenida",type:"Hotel",island:"São Vicente",municipality:"São Vicente",location:"Centro de Mindelo",source:"https://www.turismo.cv/pt_PT/tms/SV/APHT"},
+  {name:"Ocean Aparthotel",type:"Hotel",island:"São Vicente",municipality:"São Vicente",location:"Chã de Alecrim, Mindelo",source:"https://www.turismo.cv/pt_PT/tms/SV/APHT"},
+  {name:"Basic Hotel",type:"Hotel",island:"São Vicente",municipality:"São Vicente",location:"Centro de Mindelo",source:"https://www.turismo.cv/pt_PT/tms/SV/ALC"},
+  {name:"Carvalho B&B",type:"Pousada",island:"São Vicente",municipality:"São Vicente",location:"Chã de Alecrim, Mindelo",source:"https://www.turismo.cv/pt_PT/tms/SV/ALC"},
+  {name:"Simabo’s Backpackers’ Hostel",type:"Pousada",island:"São Vicente",municipality:"São Vicente",location:"Centro de Mindelo",source:"https://www.turismo.cv/pt_PT/tms/SV/ALC"},
+  {name:"Casa Colonial",type:"Pousada",island:"São Vicente",municipality:"São Vicente",location:"Centro de Mindelo",source:"https://turismo.cv/pt_PT/tms/SV/RES"},
+  {name:"Casa Solarino Guesthouse",type:"Pousada",island:"São Vicente",municipality:"São Vicente",location:"Fonte Filipe / Alto Solarine, Mindelo",source:"https://turismo.cv/pt_PT/tms/SV/RES"},
+  {name:"Casa Verde",type:"Pousada",island:"São Vicente",municipality:"São Vicente",location:"Centro de Mindelo",source:"https://turismo.cv/pt_PT/tms/SV/RES"},
+  {name:"Chave D’ouro",type:"Pensão",island:"São Vicente",municipality:"São Vicente",location:"Esquina da Rua 5 de Julho com Rua de Lisboa, Mindelo",source:"https://turismo.cv/pt_PT/tms/SV/RES"},
+  {name:"Casa Café Mindelo",type:"Pousada",island:"São Vicente",municipality:"São Vicente",location:"Centro de Mindelo",source:"https://turismo.cv/pt_PT/tms/SV/RES"},
+  {name:"Atlânta Residencial",type:"Residencial",island:"São Vicente",municipality:"São Vicente",location:"Baía das Gatas, São Vicente",source:"https://turismo.cv/pt_PT/tms/SV/RES"},
+  {name:"Bollard",type:"Alojamento local",island:"São Vicente",municipality:"São Vicente",location:"Chã de Alecrim, Mindelo",source:"https://turismo.cv/pt_PT/tms/SV/RES"},
+  {name:"Casa Azul",type:"Alojamento local",island:"São Vicente",municipality:"São Vicente",location:"Lameirão, São Vicente",source:"https://turismo.cv/pt_PT/tms/SV/RES"},
+  {name:"Melody",type:"Pensão",island:"São Vicente",municipality:"São Vicente",location:"Centro de Mindelo",source:"https://www.turismo.cv/pt_PT/tms/SV/RES/page/2"},
 ];
 
 const restaurantDirectory: {name:string;island:string;municipality:string;location:string;phone?:string;email?:string;website?:string;hours?:string;menuUrl?:string;source:string}[] = [
