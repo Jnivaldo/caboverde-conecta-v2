@@ -374,6 +374,15 @@ const restaurantDirectory: {name:string;island:string;municipality:string;locati
   {name:"Bar Restaurante Casa Zito",island:"Fogo",municipality:"Santa Catarina do Fogo",location:"Portela, Chã das Caldeiras, Fogo",phone:"+238 984 68 98",source:"https://www.google.com/maps/search/?api=1&query=Bar+Restaurante+Casa+Zito+Portela+Fogo"},
   {name:"Casa Ramiro",island:"Fogo",municipality:"Santa Catarina do Fogo",location:"Atalaia, Chã das Caldeiras, Fogo",phone:"+238 991 42 62",source:"https://ilhadefogo.org/onde-ficar-comer-e-visitar/"},,
   {name:"Restaurante Daly",island:"Santiago",municipality:"São Lourenço dos Órgãos",location:"797R3C85+4F, João Teves, São Lourenço dos Órgãos",source:"https://mapcarta.com/N7933657029"},
+  {name:"Bar Restaurante Ângela",island:"Santiago",municipality:"Santa Catarina",location:"Cutelo, Assomada, Santa Catarina, Santiago",phone:"+238 593 95 32",email:"litocaps@gmail.com",source:"https://eatingmenu.com/place/CV/0/16"},
+  {name:"Casa de Dote — Mantaba",island:"Santiago",municipality:"Santa Catarina",location:"Engenhos, Pinha, Santa Catarina, Santiago",phone:"+238 520 61 62",source:"https://eatingmenu.com/place/CV/0/17"},
+  {name:"ELDS Espaço Aberto",island:"Santiago",municipality:"Santa Catarina",location:"Avenida Amílcar Cabral, Assomada, Santa Catarina, Santiago",phone:"+238 912 06 27",email:"el.dsgeral@gmail.com",website:"https://go.vendus.pt/elds-espaco-aberto/",source:"https://eatingmenu.com/place/CV/0/18"},
+  {name:"Lanches da Cidade",island:"Santiago",municipality:"Santa Catarina",location:"Rua Pedonal, em frente à Verdefam, junto ao antigo RTC, Assomada, Santa Catarina, Santiago",phone:"+238 987 02 60",source:"https://eatingmenu.com/place/CV/0/20"},
+  {name:"Mini Mercado, Bar, Restaurante e Pensão Porton Dholanda",island:"Santiago",municipality:"Santa Catarina",location:"Ribeira da Barca, Santa Catarina, Santiago",phone:"+238 992 70 03",source:"https://eatingmenu.com/place/CV/0/22"},
+  {name:"Otu Level",island:"Santiago",municipality:"Santa Catarina",location:"Achada Riba, Edifício Casa para Todos, Assomada, Santa Catarina, Santiago",phone:"+238 597 98 44",email:"otulevel.assomada@gmail.com",source:"https://eatingmenu.com/place/CV/0/23"},
+  {name:"Poial Lounge",island:"Santiago",municipality:"Santa Catarina",location:"Avenida Amílcar Cabral, Assomada, Santa Catarina, Santiago",phone:"+238 919 39 11",source:"https://eatingmenu.com/place/CV/0/24"},
+  {name:"Ponto de Encontro",island:"Santiago",municipality:"Santa Catarina",location:"Rua 5 de Julho, Assomada, Santa Catarina, Santiago",phone:"+238 520 27 29",email:"pontoencontro20@gmail.com",source:"https://eatingmenu.com/place/CV/0/25"},
+  {name:"Quiosque Sofia",island:"Santiago",municipality:"Santa Catarina",location:"Assomada, Santa Catarina, Santiago",phone:"+238 933 55 34",source:"https://eatingmenu.com/place/CV/0/27"},
 ];
 
 const islands = [
