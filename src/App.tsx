@@ -3242,7 +3242,17 @@ export default function App() {
                 document.getElementById("public-listings-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
               }, 180);
             }}
-            onPublish={() => setTab("publish")}
+            onPublish={(selectedCategory) => {
+              if (selectedCategory) {
+                setPubCategory(selectedCategory);
+                setPubSubcategory(getCategorySubcategories(selectedCategory)[0] || "Geral");
+                setUseCustomCategory(false);
+                setUseCustomSubcategory(false);
+                setCustomCategory("");
+                setCustomSubcategory("");
+              }
+              setTab("publish");
+            }}
           />
         )}
 
