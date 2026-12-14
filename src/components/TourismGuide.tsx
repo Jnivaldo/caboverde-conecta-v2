@@ -942,7 +942,7 @@ const routes = [
   }
 ];
 
-const faqs = [
+const faqs: [string, string][] = [
 ["Preciso de visto para entrar em Cabo Verde?","Depende da nacionalidade, duração e finalidade da viagem. Algumas nacionalidades estão isentas por períodos definidos. Consulte a lista oficial de países isentos e confirme os requisitos antes de comprar a passagem. O pré-registo EASE é exigido aos viajantes estrangeiros; a TSA aplica-se conforme as regras em vigor."],
 ["Qual é a moeda oficial?","A moeda é o Escudo Cabo-verdiano (CVE). A paridade fixa oficial é 1 EUR = 110,265 CVE. A aceitação de euros e cartões varia por estabelecimento; leve algum dinheiro em escudos, sobretudo fora dos centros turísticos."],
 ["Qual é a melhor época para visitar?","Cabo Verde recebe visitantes durante todo o ano. Em termos gerais, novembro a junho é mais seco; agosto a outubro pode trazer mais chuva, sobretudo às ilhas montanhosas. Vento, ondulação e condições dos trilhos variam."],
@@ -1798,7 +1798,6 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
             <div className="info-directory-grid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,245px),1fr))",gap:".7rem"}}>
               {entries.map(item=><article key={item.name} className="info-directory-card" style={{...card,display:"flex",flexDirection:"column",gap:".45rem"}}>
                 <strong style={{fontSize:"1rem",color:"#F8FAFC"}}>{item.name}</strong>
-            {item.professionalType&&<span style={{alignSelf:"flex-start",padding:".28rem .5rem",borderRadius:999,background:"rgba(16,185,129,.12)",border:"1px solid rgba(110,231,183,.4)",color:"#A7F3D0",fontSize:".68rem",fontWeight:850}}>{tr(item.professionalType)}</span>}
                 <p style={{color:"#A7F3D0",fontSize:".78rem",lineHeight:1.45,margin:0}}>{item.location}</p>
                 {item.phone?<div style={{fontSize:".82rem",color:"#E2E8F0"}}><strong style={{color:"#A7F3D0"}}>{tr("Telefone")}: </strong><a href={`tel:${item.phone.split("/")[0].trim().replace(/[^+0-9]/g,"")}`} style={{color:"#F8FAFC",textDecoration:"underline"}}>{item.phone}</a></div>:<div style={{fontSize:".78rem",color:"#94A3B8"}}>{tr("Telefone não publicado")}</div>}
                 {item.hours&&<div style={{fontSize:".82rem",color:"#E2E8F0",lineHeight:1.45}}><strong style={{color:"#A7F3D0"}}>{tr("Horário")}: </strong>{item.hours}</div>}
