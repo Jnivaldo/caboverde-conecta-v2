@@ -448,7 +448,8 @@ const accommodationDirectory: {name:string;type:"Hotel"|"Pensão"|"Residencial"|
   {name:"Cactus Guest House",type:"Pousada",island:"Santiago",municipality:"Ribeira Grande de Santiago",location:"Cidade Velha, Ribeira Grande de Santiago",source:"https://www.booking.com/homestay/region/cv/santiago.pt-br.html"},
   {name:"Cidade Serena",type:"Alojamento local",island:"Santiago",municipality:"Ribeira Grande de Santiago",location:"Cidade Velha, Ribeira Grande de Santiago",source:"https://www.booking.com/homestay/region/cv/santiago.pt-br.html"},
   {name:"Hotel Pousada São Pedro",type:"Pousada",island:"Santiago",municipality:"Ribeira Grande de Santiago",location:"Vale da Ribeira Grande, Cidade Velha, Ribeira Grande de Santiago",source:"https://visitcapverde.com/pt/onde-ficar-em-cabo-verde/"},
-  {name:"Maison Residencial Casa de Férias",type:"Residencial",island:"Santiago",municipality:"São Lourenço dos Órgãos",location:"Pedra Badejo, Santiago",source:"https://www.booking.com/homestay/region/cv/santiago.pt-br.html"},
+  {name:"Maison Residencial Casa de Férias",type:"Residencial",island:"Santiago",municipality:"Santa Cruz",location:"Pedra Badejo, Santa Cruz, Santiago",source:"https://www.booking.com/homestay/region/cv/santiago.pt-br.html"},
+  {name:"Quinta da Montanha",type:"Hotel",island:"Santiago",municipality:"São Lourenço dos Órgãos",location:"Rui Vaz, São Lourenço dos Órgãos, Santiago",source:"https://visitcapverde.com/pt/onde-ficar-em-cabo-verde/"},
 ];
 
 const restaurantDirectory: {name:string;island:string;municipality:string;location:string;phone?:string;email?:string;website?:string;hours?:string;menuUrl?:string;source:string}[] = [
