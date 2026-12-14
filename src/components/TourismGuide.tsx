@@ -577,6 +577,23 @@ const accommodationDirectory: {name:string;type:"Hotel"|"Pensão"|"Residencial"|
   {name:"Casa di Júlia",type:"Alojamento local",island:"Brava",municipality:"Brava",location:"Fajã d’Água, Brava",source:"https://www.hotel.com.au/cape-verde/brava.htm"},
 ];
 
+// Diretório imobiliário inicial. Fotografias individuais só entram com autorização/licença de utilização confirmada.
+const realEstateDirectory: {name:string;island:string;municipality:string;location:string;phone?:string;email?:string;website?:string;source:string;licenseNote?:string;photo?:string}[] = [
+  {name:"M Imobiliária — Mediação Imobiliária e Representações",island:"Santiago",municipality:"Praia",location:"Cidadela, Estrada Principal, Praia, Santiago",phone:"+238 991 80 80",email:"mimobiliariacv@gmail.com",website:"https://mimobiliaria.cv/",source:"https://mimobiliaria.cv/contactos"},
+  {name:"IMOR — Mediação Imobiliária e Representações",island:"Santiago",municipality:"Praia",location:"Avenida do Palmarejo 16, Praia, Santiago",phone:"+238 261 71 14",source:"https://nhakaza.com/"},
+  {name:"SIGMA — Mediação Imobiliária",island:"Santiago",municipality:"Praia",location:"Avenida Santiago, n.º 61, 1.º andar esquerdo, Praia",phone:"+238 987 37 17",source:"https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",licenseNote:"Consta da relação IGOTCI publicada em fevereiro de 2026; reconfirmar validade atual."},
+  {name:"Imoflex — Mediação Imobiliária e Administração de Condomínios",island:"Santiago",municipality:"Praia",location:"Palmarejo, Avenida São Vicente, Praia, Santiago",phone:"+238 958 22 63 / +238 996 97 21",email:"imoflex.cv@gmail.com",website:"https://imoflexcv.com/sobre.html",source:"https://imoflexcv.com/sobre.html"},
+  {name:"Tecnicil Imobiliária",island:"Santiago",municipality:"Praia",location:"Rua Atrás da Assembleia, n.º 14, Achada Santo António, Praia",phone:"+238 262 36 00",source:"https://www.google.com/maps/search/?api=1&query=Tecnicil+Imobiliaria+Praia+Cabo+Verde"},
+  {name:"AMICV — Agência de Mediação Imobiliária de Cabo Verde",island:"São Vicente",municipality:"São Vicente",location:"Avenida 5 de Julho, Mindelo, São Vicente",phone:"+238 231 48 67",email:"info@amicv.cv",source:"https://www.paginasamarelas.cv/search-results/mediadores-imobilirios",licenseNote:"Consta da relação IGOTCI publicada em fevereiro de 2026; reconfirmar validade atual."},
+  {name:"CAPO VERDE CASE — Mediação Imobiliária",island:"São Vicente",municipality:"São Vicente",location:"São Vicente",source:"https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",licenseNote:"Consta da relação IGOTCI de fevereiro de 2026; contacto e validade atual por confirmar."},
+  {name:"IMO-MAIO — Mediação Imobiliária",island:"Maio",municipality:"Maio",location:"Ilha do Maio",source:"https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",licenseNote:"Consta da relação IGOTCI de fevereiro de 2026; contacto e validade atual por confirmar."},
+  {name:"MORADA E Morabeza — Mediação Imobiliária",island:"Sal",municipality:"Sal",location:"Ilha do Sal",source:"https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",licenseNote:"Consta da relação IGOTCI de fevereiro de 2026; contacto e validade atual por confirmar."},
+  {name:"CABO VERDE RENTALS — Mediação Imobiliária e Serviços",island:"Sal",municipality:"Sal",location:"Ilha do Sal",source:"https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",licenseNote:"Consta da relação IGOTCI de fevereiro de 2026; contacto e validade atual por confirmar."},
+  {name:"Terra Cabo Verde",island:"Boa Vista",municipality:"Boa Vista",location:"Palácio Entrada, Rua 4 de Julho, Sal Rei, Boa Vista",phone:"+238 998 78 53",email:"info@terracaboverde.com",website:"https://terracaboverde.com/",source:"https://terracaboverde.com/"},
+  {name:"NH21 Investment Real Estate Boavista",island:"Boa Vista",municipality:"Boa Vista",location:"Largo Santa Isabel, Sal Rei, Boa Vista",phone:"+238 971 70 77",source:"https://casacaboverde.com/pt/agents"},
+  {name:"Ocean Property",island:"Sal",municipality:"Sal",location:"Rua 1 de Junho, Santa Maria, Sal",phone:"+238 954 47 00",source:"https://casacaboverde.com/pt/agents"}
+];
+
 const restaurantDirectory: {name:string;island:string;municipality:string;location:string;phone?:string;email?:string;website?:string;hours?:string;menuUrl?:string;source:string}[] = [
   {name:"Quintal da Música",island:"Santiago",municipality:"Praia",location:"Avenida Amílcar Cabral, Plateau, Praia",phone:"+238 992 99 41",source:"https://www.paginasamarelas.cv/business-category/restaurantes?id=452"},
   {name:"Djeu Grill & Food Concept",island:"Sal",municipality:"Sal",location:"Rua Projectada à Enacol, Santa Maria, Sal",phone:"+238 527 00 00",email:"geral@djeu-sal.cv",website:"https://djeu-sal.cv/guesthouse",source:"https://djeu-sal.cv/guesthouse"},
@@ -1334,11 +1351,15 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
   const [accommodationIsland,setAccommodationIsland] = useState<string>("Todas");
   const [accommodationMunicipality,setAccommodationMunicipality] = useState<string>("Todos");
   const [accommodationType,setAccommodationType] = useState<string>("Todos");
+  const [realEstateIsland,setRealEstateIsland] = useState<string>("Todas");
+  const [realEstateMunicipality,setRealEstateMunicipality] = useState<string>("Todos");
   const [municipalityByIsland,setMunicipalityByIsland] = useState<Record<string,string>>({});
   const tr = (value:string) => language === "pt" ? value : (extendedTranslations[language]?.[value] || translations[language]?.[value] || value);
   const filteredRestaurants = restaurantDirectory.filter(item => (restaurantIsland === "Todas" || item.island === restaurantIsland) && (restaurantMunicipality === "Todos" || item.municipality === restaurantMunicipality));
   const restaurantIslands = Array.from(new Set(restaurantMunicipalities.map(item => item.island)));
   const filteredAccommodation = accommodationDirectory.filter(item => (accommodationIsland === "Todas" || item.island === accommodationIsland) && (accommodationMunicipality === "Todos" || item.municipality === accommodationMunicipality) && (accommodationType === "Todos" || item.type === accommodationType));
+  const filteredRealEstate = realEstateDirectory.filter(item => (realEstateIsland === "Todas" || item.island === realEstateIsland) && (realEstateMunicipality === "Todos" || item.municipality === realEstateMunicipality));
+  const realEstateIslands = Array.from(new Set(realEstateDirectory.map(item=>item.island)));
   const accommodationIslands = Array.from(new Set(restaurantMunicipalities.map(item => item.island)));
   const publicTravelListings = listings.filter((listing) => {
     if (listing.listingStatus !== "published") return false;
@@ -1489,6 +1510,14 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
         <span style={{fontSize:".88rem",lineHeight:1.5,color:"#D1FAE5"}}>{tr("Hotéis, pensões, residenciais e alojamentos locais, organizados por ilha e concelho.")}</span>
         <span style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:".5rem",width:"100%",paddingTop:".65rem",borderTop:"1px solid rgba(167,243,208,.28)"}}>
           <strong style={{fontSize:"1.12rem",color:"#A7F3D0"}}>{accommodationDirectory.length} {tr("alojamentos listados")}</strong><span style={{fontWeight:900,color:"#ECFDF5"}}>{tr("Explorar")} →</span>
+        </span>
+      </button>
+      <button type="button" onClick={()=>{setActive("realEstate");document.getElementById("tourism-content")?.scrollIntoView({behavior:"smooth",block:"start"});}} style={{display:"flex",flexDirection:"column",alignItems:"flex-start",justifyContent:"space-between",gap:".75rem",minHeight:190,padding:"1.15rem",borderRadius:18,border:"2px solid rgba(251,191,36,.72)",background:"linear-gradient(135deg,#49351B 0%,#302A25 58%,#142238 100%)",color:"#F8FAFC",textAlign:"left",cursor:"pointer",boxShadow:"0 10px 28px rgba(0,0,0,.22)"}}>
+        <span style={{fontSize:".7rem",fontWeight:950,letterSpacing:".1em",textTransform:"uppercase",color:"#FDE68A"}}>NOVO DIRETÓRIO</span>
+        <span style={{fontSize:"1.55rem",fontWeight:950,lineHeight:1.15}}>⌂ {tr("Imobiliárias em Cabo Verde")}</span>
+        <span style={{fontSize:".88rem",lineHeight:1.5,color:"#FEF3C7"}}>{tr("Agências e oportunidades de compra, venda e arrendamento, organizadas por ilha.")}</span>
+        <span style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:".5rem",width:"100%",paddingTop:".65rem",borderTop:"1px solid rgba(253,230,138,.28)"}}>
+          <strong style={{fontSize:"1.12rem",color:"#FDE68A"}}>{realEstateDirectory.length} {tr("imobiliárias identificadas")}</strong><span style={{fontWeight:900,color:"#FFFBEB"}}>{tr("Explorar")} →</span>
         </span>
       </button>
       <button type="button" onClick={()=>{setActive("restaurants");document.getElementById("tourism-content")?.scrollIntoView({behavior:"smooth",block:"start"});}} style={{display:"flex",flexDirection:"column",alignItems:"flex-start",justifyContent:"space-between",gap:".75rem",minHeight:190,padding:"1.15rem",borderRadius:18,border:"2px solid rgba(147,197,253,.72)",background:"linear-gradient(135deg,#183653 0%,#172B46 58%,#142238 100%)",color:"#F8FAFC",textAlign:"left",cursor:"pointer",boxShadow:"0 10px 28px rgba(0,0,0,.22)"}}>
@@ -1734,6 +1763,39 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
           </section>;
         })}
         <p style={{color:"#94A3B8",fontSize:".8rem",lineHeight:1.55,marginTop:"1rem"}}>{tr("O diretório será preenchido concelho a concelho. Não inventamos nomes, contactos, classificação ou disponibilidade; confirme sempre diretamente com o estabelecimento.")}</p>
+      </div>}
+      {active==="realEstate"&&<div className="info-directory">
+        <h2 style={{marginTop:0}}>{tr("Diretório imobiliário de Cabo Verde")}</h2>
+        <p style={{color:"#CBD5E1",lineHeight:1.7}}>{tr("Agências e empresas do setor imobiliário, organizadas por ilha e concelho. A informação é um ponto de partida e deve ser confirmada diretamente com cada empresa.")}</p>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,220px),1fr))",gap:".7rem",margin:"1rem 0"}}>
+          <label style={{display:"grid",gap:".35rem",color:"#FDE68A",fontWeight:800,fontSize:".82rem"}}>{tr("Ilha")}<select value={realEstateIsland} onChange={event=>{setRealEstateIsland(event.target.value);setRealEstateMunicipality("Todos");}} style={{width:"100%",minHeight:44,padding:".55rem .7rem",borderRadius:10,border:"1px solid rgba(148,163,184,.5)",background:"#0F1D31",color:"#F8FAFC"}}><option value="Todas">{tr("Todas as ilhas")}</option>{realEstateIslands.map(island=><option key={island} value={island}>{island}</option>)}</select></label>
+          <label style={{display:"grid",gap:".35rem",color:"#FDE68A",fontWeight:800,fontSize:".82rem"}}>{tr("Concelho")}<select value={realEstateMunicipality} onChange={event=>setRealEstateMunicipality(event.target.value)} style={{width:"100%",minHeight:44,padding:".55rem .7rem",borderRadius:10,border:"1px solid rgba(148,163,184,.5)",background:"#0F1D31",color:"#F8FAFC"}}><option value="Todos">{tr("Todos os concelhos")}</option>{Array.from(new Set(realEstateDirectory.filter(item=>realEstateIsland==="Todas"||item.island===realEstateIsland).map(item=>item.municipality))).sort((a,b)=>a.localeCompare(b,"pt")).map(municipality=><option key={municipality} value={municipality}>{municipality}</option>)}</select></label>
+        </div>
+        <div style={{display:"flex",flexWrap:"wrap",gap:".5rem",marginBottom:"1rem"}}>
+          <span style={{padding:".4rem .65rem",borderRadius:999,background:"rgba(251,191,36,.13)",border:"1px solid rgba(253,230,138,.35)",color:"#FDE68A",fontSize:".78rem",fontWeight:850}}>{filteredRealEstate.length} {tr("imobiliárias identificadas")}</span>
+          <span style={{padding:".4rem .65rem",borderRadius:999,background:"#17263C",border:"1px solid rgba(148,163,184,.3)",color:"#E2E8F0",fontSize:".78rem",fontWeight:800}}>{realEstateIslands.length} {tr("ilhas com registos iniciais")}</span>
+        </div>
+        <div className="info-directory-grid" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,245px),1fr))",gap:".8rem"}}>
+          {filteredRealEstate.map(item=><article key={item.name} className="info-directory-card" style={{...card,display:"flex",flexDirection:"column",gap:".5rem"}}>
+            {item.photo?<img src={item.photo} alt={tr("Fotografia de destaque")} loading="lazy" decoding="async" style={{width:"100%",height:156,objectFit:"cover",borderRadius:10}}/>:<div role="img" aria-label={tr("Fotografia de destaque a aguardar autorização")} style={{width:"100%",height:112,display:"grid",placeItems:"center",borderRadius:10,background:"linear-gradient(135deg,#273B52,#18283B)",border:"1px dashed rgba(253,230,138,.45)",color:"#FDE68A",fontSize:".78rem",fontWeight:800,textAlign:"center",padding:".7rem"}}>1 FOTO DE DESTAQUE<br/>A AGUARDAR AUTORIZAÇÃO</div>}
+            <strong style={{fontSize:"1rem",color:"#F8FAFC"}}>{item.name}</strong>
+            <p style={{color:"#FDE68A",fontSize:".78rem",lineHeight:1.45,margin:0}}>{item.location} · {item.island}</p>
+            {item.phone&&<div style={{fontSize:".82rem",color:"#E2E8F0"}}><strong style={{color:"#FDE68A"}}>{tr("Telefone")}: </strong><a href={`tel:${item.phone.split("/")[0].trim().replace(/[^+0-9]/g,"")}`} style={{color:"#F8FAFC",textDecoration:"underline"}}>{item.phone}</a></div>}
+            {item.email&&<div style={{fontSize:".82rem",overflowWrap:"anywhere"}}><strong style={{color:"#FDE68A"}}>{tr("Email")}: </strong><a href={`mailto:${item.email}`} style={{color:"#F8FAFC",textDecoration:"underline"}}>{item.email}</a></div>}
+            {item.licenseNote&&<p style={{margin:".2rem 0",padding:".6rem",borderRadius:9,background:"rgba(120,83,20,.15)",border:"1px solid rgba(253,230,138,.25)",color:"#FDE68A",fontSize:".73rem",lineHeight:1.45}}>{item.licenseNote}</p>}
+            <div style={{display:"flex",flexWrap:"wrap",gap:".45rem",marginTop:"auto"}}>
+              <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${item.name} ${item.location} Cabo Verde`)}`} target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",minHeight:38,padding:".45rem .6rem",borderRadius:10,background:"#1E293B",border:"1px solid rgba(148,163,184,.45)",color:"#F8FAFC",fontWeight:800,fontSize:".76rem",textDecoration:"none"}}>{tr("Google Maps")} ↗</a>
+              {item.website&&<a href={item.website} target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",minHeight:38,padding:".45rem .6rem",borderRadius:10,background:"#0F766E",border:"1px solid #34D399",color:"#ECFDF5",fontWeight:850,fontSize:".76rem",textDecoration:"none"}}>{tr("Site oficial")} ↗</a>}
+              {item.source&&<a href={item.source} target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",minHeight:38,padding:".45rem .6rem",borderRadius:10,background:"#334155",border:"1px solid rgba(148,163,184,.45)",color:"#F8FAFC",fontWeight:800,fontSize:".76rem",textDecoration:"none"}}>{tr("Fonte")} ↗</a>}
+            </div>
+          </article>)}
+        </div>
+        <aside style={{...card,marginTop:"1rem",background:"rgba(120,83,20,.13)",border:"1px solid rgba(253,230,138,.3)"}}>
+          <strong style={{color:"#FDE68A"}}>{tr("Destaque profissional — 2.000 CVE/mês")}</strong>
+          <p style={{color:"#E2E8F0",lineHeight:1.6,margin:".45rem 0"}}>{tr("Tem uma imobiliária ou imóvel para divulgar? Tenha uma página profissional no portal imobiliário especializado, com uma fotografia de destaque, descrição e contacto direto. Ativação após confirmação do pagamento.")}</p>
+          <span style={{fontSize:".78rem",color:"#CBD5E1"}}>{tr("Aviso informativo: a ativação comercial será disponibilizada após confirmação do pagamento; este diretório ainda não processa pagamentos.")}</span>
+        </aside>
+        <p style={{color:"#94A3B8",fontSize:".8rem",lineHeight:1.55,marginTop:"1rem"}}>{tr("As fontes incluem páginas oficiais, diretórios públicos e a relação de licenças da IGOTCI publicada em fevereiro de 2026. A presença no diretório não constitui certificação nem recomendação. A licença e os contactos devem ser reconfirmados antes de qualquer selo de verificação.")}</p>
       </div>}
       {active==="education"&&<div className="info-directory">
         <h2 style={{marginTop:0}}>{tr("Diretório de educação em Cabo Verde")}</h2>
