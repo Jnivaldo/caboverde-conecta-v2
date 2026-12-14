@@ -515,6 +515,10 @@ const accommodationDirectory: {name:string;type:"Hotel"|"Pensão"|"Residencial"|
   {name:"Djabraba’s Triplex",type:"Alojamento local",island:"Brava",municipality:"Brava",location:"Vila Nova Sintra",source:"https://www.booking.com/region/cv/brava.html"},
   {name:"Hotel POUSADA Brava",type:"Hotel",island:"Brava",municipality:"Brava",location:"Vila Nova Sintra",source:"https://www.booking.com/region/cv/brava.html"},
   {name:"Residensia Ka Denxu",type:"Residencial",island:"Brava",municipality:"Brava",location:"Vila Nova Sintra",source:"https://www.booking.com/region/cv/brava.html"},
+  {name:"Falucho Paradise Beach Hotel",type:"Hotel",island:"Santiago",municipality:"Santa Cruz",location:"Estrada da Praia, Pedra Badejo, Santa Cruz, Santiago",source:"https://www.booking.com/city/cv/pedra-badejo.pt-pt.html"},
+  {name:"De Pina Apartments",type:"Alojamento local",island:"Santiago",municipality:"Santa Cruz",location:"4FQ9+X52, 2.º andar, Pedra Badejo, Santa Cruz, Santiago",source:"https://www.booking.com/hotel/cv/de-pina-apartments.pt-pt.html"},
+  {name:"Vila de Santiago - Modern Apartment in Pedra Badejo",type:"Alojamento local",island:"Santiago",municipality:"Santa Cruz",location:"Estrada Principal, Pedra Badejo, Santa Cruz, Santiago",source:"https://www.booking.com/hotel/cv/vila-de-santiago-guest-house.html"},
+  {name:"Casa dos Amigos",type:"Alojamento local",island:"Santiago",municipality:"São Miguel",location:"Achada Batalha, Calheta de São Miguel, Santiago",source:"https://www.booking.com/hotel/cv/casa-dos-amigos.pt-pt.html"},
 ];
 
 const restaurantDirectory: {name:string;island:string;municipality:string;location:string;phone?:string;email?:string;website?:string;hours?:string;menuUrl?:string;source:string}[] = [
