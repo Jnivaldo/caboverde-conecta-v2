@@ -275,7 +275,7 @@ const restaurantDirectory: {name:string;island:string;municipality:string;locati
   {name:"Restaurante Casa Cavoquinho",island:"Santo Antão",municipality:"Ribeira Grande",location:"Corda, Ribeira Grande",phone:"+238 223 20 65 / +238 998 99 19",email:"cavoquinho@gmail.com",source:"https://br.rotasgastronomicas.com/restaurante/restaurante-casa-cavoquinho-ribeira-grande-2592"},
   {name:"Sabor",island:"Santo Antão",municipality:"Ribeira Grande",location:"Chão da Horta, Ribeira Principal, Ribeira Grande",phone:"+238 528 48 86",email:"saborldaprincipal@gmail.com",source:"https://www.tripadvisor.com/Restaurant_Review-g1185513-d33077907-Reviews-Sabor-Ribeira_Grande_Santo_Antao.html"},
   {name:"Restaurante Tropical Club",island:"Fogo",municipality:"São Filipe",location:"Ilha do Fogo, Cabo Verde",phone:"+238 281 21 61 / +238 281 33 11",email:"mirandaalfred@hotmail.com",source:"https://ilhadefogo.org/restaurante-tropical-club/"},
-  {name:"Bar/Restaurante Escoral – Casa Bebe",island:"Fogo",municipality:"Santa Catarina do Fogo",location:"Chã das Caldeiras, Santa Catarina do Fogo",,
+  {name:"Bar/Restaurante Escoral – Casa Bebe",island:"Fogo",municipality:"Santa Catarina do Fogo",location:"Chã das Caldeiras, Santa Catarina do Fogo",phone:"+238 977 12 33",source:"https://ilhadefogo.org/onde-ficar-comer-e-visitar/"},
   {name:"Ca' Dju",island:"Boa Vista",municipality:"Boa Vista",location:"Riba d'Olte, Sal Rei",phone:"+238 953 64 73 / +238 599 73 41",email:"info@ca-dju.com",website:"https://www.ca-dju.com/",source:"https://www.ca-dju.com/"},
   {name:"Origens Santa Monica",island:"Boa Vista",municipality:"Boa Vista",location:"Praia de Santa Mónica, Boa Vista",phone:"+238 956 79 04",email:"origens.santamonica@gmail.com",website:"https://origens-santamonica.com/pt/",source:"https://origens-santamonica.com/pt/contact/"},
   {name:"Té Manché",island:"Boa Vista",municipality:"Boa Vista",location:"Porto Velho, Sal Rei",phone:"+238 991 87 84",email:"info@temanche.com",website:"https://temanche.com/",source:"https://temanche.com/contact/"},
@@ -292,7 +292,7 @@ const restaurantDirectory: {name:string;island:string;municipality:string;locati
   {name:"Roma Ristopizza",island:"Santiago",municipality:"Praia",location:"Quebra Canela, Praia",phone:"+238 357 61 97 / +238 996 33 00",email:"terrazzaitaliacv@gmail.com",source:"https://roma.daidze.com/menu_roma.pdf"},
   {name:"Bela Sombra",island:"São Nicolau",municipality:"Ribeira Brava",location:"Rua Baltazar Lopes da Silva, Ribeira Brava",source:"https://visitcapverde.com/pt/ilha-de-sao-nicolau/"},
   {name:"Palice — Restaurante Familiar",island:"São Nicolau",municipality:"Ribeira Brava",location:"Queimadas, São Nicolau",phone:"+238 983 43 35",source:"https://www.google.com/maps/search/?api=1&query=Esplanada+Residencial+Palice+Sao+Nicolau"},
-  {name:"Dudo Restaurante",island:"São Nicolau",municipality:"Tarrafal de São Nicolau",location:"Ribeira da Prata, São Nicolau",source:"https://visitcapverde.com/pt/ilha-de-sao-nicolau/"}phone:"+238 977 12 33",source:"https://ilhadefogo.org/onde-ficar-comer-e-visitar/"}
+  {name:"Dudo Restaurante",island:"São Nicolau",municipality:"Tarrafal de São Nicolau",location:"Ribeira da Prata, São Nicolau",source:"https://visitcapverde.com/pt/ilha-de-sao-nicolau/"}
 ];
 
 const islands = [
