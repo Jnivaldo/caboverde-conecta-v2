@@ -1590,12 +1590,12 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
                   <strong style={{display:"block",fontSize:".94rem",color:"#F8FAFC",lineHeight:1.35}}>{tr("Tenha uma página exclusiva no nosso portal de alojamentos")}</strong>
                   <div style={{fontSize:"1.2rem",fontWeight:950,color:"#6EE7B7",margin:".35rem 0"}}>2.000 CVE <span style={{fontSize:".72rem",fontWeight:750,color:"#D1FAE5"}}>{tr("/ mês")}</span></div>
                   <p style={{fontSize:".78rem",lineHeight:1.5,color:"#D1FAE5",margin:0}}>{tr("Um único pagamento mensal, sem comissão adicional por reserva. Página própria, fotografias, informações e receção de pedidos de reserva.")}</p>
-                  <p style={{fontSize:".7rem",lineHeight:1.4,color:"#A7F3D0",margin:".45rem 0 0"}}>{tr("Adesão e ativação após abertura do portal e confirmação das condições.")}</p>
+                  <p style={{fontSize:".7rem",lineHeight:1.4,color:"#A7F3D0",margin:".45rem 0 0"}}>{tr("O link para consultar e reservar só será ativado depois de o proprietário aderir e o pagamento mensal ser confirmado.")}</p>
                 </div>
                 <div style={{marginTop:".45rem",padding:".75rem",borderRadius:12,background:"linear-gradient(120deg,rgba(16,185,129,.13),rgba(30,64,175,.2))",border:"1px solid rgba(110,231,183,.38)"}}>
                   <span style={{display:"inline-block",fontSize:".68rem",fontWeight:900,letterSpacing:".05em",color:"#A7F3D0",marginBottom:".25rem"}}>{tr("PARA RESTAURANTES · EM BREVE")}</span>
                   <strong style={{display:"block",fontSize:".9rem",color:"#F8FAFC"}}>{tr("Quer uma página própria para divulgar o seu restaurante?")}</strong>
-                  <p style={{fontSize:".76rem",lineHeight:1.45,color:"#D1FAE5",margin:".3rem 0 0"}}>{tr("Estamos a preparar uma solução premium de divulgação gastronómica. As condições serão anunciadas na abertura.")}</p>
+                  <p style={{fontSize:".76rem",lineHeight:1.45,color:"#D1FAE5",margin:".3rem 0 0"}}>{tr("Estamos a preparar uma solução premium para restaurantes. A página e os respetivos links só serão ativados após adesão e confirmação do pagamento.")}</p>
                 </div>
                 <div style={{display:"flex",flexWrap:"wrap",gap:".45rem",marginTop:"auto"}}>
                   <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${item.name} ${item.location} Cabo Verde`)}`} target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",justifyContent:"center",minHeight:38,padding:".45rem .6rem",borderRadius:10,background:"#1E293B",border:"1px solid rgba(148,163,184,.45)",color:"#F8FAFC",fontWeight:800,fontSize:".76rem",textDecoration:"none"}}>{tr("Google Maps")} ↗</a>
