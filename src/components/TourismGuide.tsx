@@ -363,7 +363,12 @@ const restaurantDirectory: {name:string;island:string;municipality:string;locati
   {name:"Espaço Joice",island:"Maio",municipality:"Maio",location:"Vila do Maio, perto da zona dos Correios",source:"https://www.google.com/maps/search/?api=1&query=Espaco+Joice+Vila+do+Maio"},
   {name:"Centrum Sete Sóis Sete Luas",island:"Maio",municipality:"Maio",location:"Avenida Amílcar Cabral, Vila do Maio",phone:"+238 932 83 42",source:"https://www.google.com/maps/search/?api=1&query=Centrum+Sete+Sois+Sete+Luas+Maio"},
   {name:"Meu Coracau do Maio",island:"Maio",municipality:"Maio",location:"Villa Porto Inglês, Vila do Maio",phone:"+238 958 14 42",source:"https://www.google.com/maps/search/?api=1&query=Meu+Coracau+do+Maio"},
-  {name:"Nha Terra",island:"Maio",municipality:"Maio",location:"Avenida Amílcar Cabral, Vila do Maio",phone:"+238 970 63 91",source:"https://visitcapverde.com/pt/ilha-do-maio/"}
+  {name:"Nha Terra",island:"Maio",municipality:"Maio",location:"Avenida Amílcar Cabral, Vila do Maio",phone:"+238 970 63 91",source:"https://visitcapverde.com/pt/ilha-do-maio/"},
+  {name:"Restaurante Bar Facefood",island:"Fogo",municipality:"Santa Catarina do Fogo",location:"VPJ4+M4W, Cova Figueira, Santa Catarina do Fogo",phone:"+238 995 49 67",source:"https://www.google.com/maps/search/?api=1&query=Restaurante+Bar+Facefood+Cova+Figueira+Cabo+Verde"},
+  {name:"Cantinho de Café",island:"Fogo",municipality:"Mosteiros",location:"2M8G+XVW, Mosteiros, ilha do Fogo",source:"https://www.google.com/maps/search/?api=1&query=Cantinho+de+Caf%C3%A9+Mosteiros+Fogo+Cabo+Verde"},
+  {name:"Espaço Beco",island:"Fogo",municipality:"Mosteiros",location:"2MMG+C7X, zona costeira de Mosteiros, ilha do Fogo",phone:"+238 975 59 28",source:"https://www.google.com/maps/search/?api=1&query=Espa%C3%A7o+Beco+Mosteiros+Fogo+Cabo+Verde"},
+  {name:"Restaurante e Lanchonete Monteiro",island:"Fogo",municipality:"Mosteiros",location:"Rua de acesso à Casa para Todos, Mosteiros Trás, junto à Proteção Civil",source:"https://www.google.com/maps/search/?api=1&query=Restaurante+e+Lanchonete+Monteiro+Mosteiros+Fogo+Cabo+Verde"},
+  {name:"Dybuit's Restaurant",island:"Santiago",municipality:"São Lourenço dos Órgãos",location:"393V+4XV, São Jorge dos Órgãos, São Lourenço dos Órgãos",phone:"+238 999 92 10",source:"https://www.google.com/maps/search/?api=1&query=Dybuit%27s+Restaurant+S%C3%A3o+Jorge+dos+%C3%93rg%C3%A3os+Cabo+Verde"},
 ];
 
 const islands = [
