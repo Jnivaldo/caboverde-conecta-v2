@@ -537,7 +537,13 @@ const accommodationDirectory: {name:string;type:"Hotel"|"Pensão"|"Residencial"|
   {name:"Casa Magui e Cláudio",type:"Alojamento local",island:"São Nicolau",municipality:"Tarrafal",location:"Amarelo Pintado, Tarrafal de São Nicolau",source:"https://www.imptcapeverde.com/hotels/sao-nicolau/tarrafal-de-sao-nicolau/casa-magui-e-claudio-21245274/"},
   {name:"Casa Tchichi",type:"Pousada",island:"Fogo",municipality:"São Filipe",location:"Campanas de Cima, zona de São Jorge, Fogo",source:"https://www.imptcapeverde.com/fogo/casa-tchichi-11098484/"},
   {name:"Quintal do Maio",type:"Pousada",island:"Maio",municipality:"Maio",location:"Vila do Maio, Ilha do Maio",source:"https://www.booking.com/hotel/cv/quintal-do-maio.html"},
-  {name:"Farfalla",type:"Alojamento local",island:"Maio",municipality:"Maio",location:"Ponta Preta 1, Vila do Maio, Ilha do Maio",source:"https://www.imptcapeverde.com/maio/vila-do-maio/farfalla-18935243/"}
+  {name:"Farfalla",type:"Alojamento local",island:"Maio",municipality:"Maio",location:"Ponta Preta 1, Vila do Maio, Ilha do Maio",source:"https://www.imptcapeverde.com/maio/vila-do-maio/farfalla-18935243/"},
+  {name:"Casa Patio",type:"Alojamento local",island:"São Nicolau",municipality:"Tarrafal",location:"Tarrafal de São Nicolau",source:"https://www.imptcapeverde.com/sao-nicolau/"},
+  {name:"Bed & Breakfast Regina",type:"Pousada",island:"São Nicolau",municipality:"Tarrafal",location:"Tarrafal de São Nicolau",source:"https://www.imptcapeverde.com/sao-nicolau/"},
+  {name:"Casa Magui de Reis",type:"Alojamento local",island:"São Nicolau",municipality:"Tarrafal",location:"Tarrafal de São Nicolau",source:"https://www.imptcapeverde.com/sao-nicolau/"},
+  {name:"Casa Adriano & Filomena",type:"Pensão",island:"Fogo",municipality:"Santa Catarina",location:"Chã das Caldeiras, Fogo",source:"https://visitcapverde.com/en/where-to-stay-in-cape-verde/"},
+  {name:"Casa Zé & Sonia",type:"Pensão",island:"Fogo",municipality:"Santa Catarina",location:"Portela, Chã das Caldeiras, Fogo",source:"https://visitcapverde.com/en/where-to-stay-in-cape-verde/"},
+  {name:"Pedra Negra Salina",type:"Alojamento local",island:"Fogo",municipality:"Mosteiros",location:"Salinas, São Jorge, Fogo",source:"https://visitcapverde.com/en/where-to-stay-in-cape-verde/"}
 ];
 
 const restaurantDirectory: {name:string;island:string;municipality:string;location:string;phone?:string;email?:string;website?:string;hours?:string;menuUrl?:string;source:string}[] = [
