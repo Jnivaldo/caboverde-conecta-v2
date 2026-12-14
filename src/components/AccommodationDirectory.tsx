@@ -65,7 +65,7 @@ const labels = {
   },
 } as const;
 
-const cleanPhone = (value: string) => value.replace(/[^0-9+]/g, "");
+const splitPhones = (value: string) => value.split(/[\\/;,]/).map(phone => phone.replace(/[^0-9+]/g, "")).filter(Boolean);
 const whatsappUrl = (value: string) => {
   const digits = value.replace(/\D/g, "");
   return digits ? `https://wa.me/${digits}` : "";
@@ -142,7 +142,7 @@ export default function AccommodationDirectory({ language = "pt" }: Props) {
         <div className="accommodation-grid">
           {filtered.map(item => {
             const wa = whatsappUrl(item.whatsapp);
-            const phone = cleanPhone(item.phone);
+            const phones = splitPhones(item.phone);
             return <article className="accommodation-card" key={item.id}>
               <div className="accommodation-card-top"><span>{item.island}</span><span>{item.municipality}</span></div>
               <h3>{item.name}</h3>
@@ -150,7 +150,7 @@ export default function AccommodationDirectory({ language = "pt" }: Props) {
               {item.address && <p className="accommodation-address"><strong>{t.address}:</strong> {item.address}</p>}
               <div className="accommodation-actions">
                 {wa && <a className="accommodation-whatsapp" href={wa} target="_blank" rel="noopener noreferrer">{t.whatsapp}</a>}
-                {phone && <a href={`tel:${phone}`}>{t.call}</a>}
+                {phones.map((phone, index) => <a key={`${item.id}-phone-${index}`} href={`tel:${phone}`}>{t.call}{phones.length > 1 ? ` ${index + 1}` : ""}</a>)}
                 {item.email && <a href={`mailto:${item.email}`}>{t.email}</a>}
                 {item.website && <a href={item.website} target="_blank" rel="noopener noreferrer">{t.website}</a>}
               </div>
