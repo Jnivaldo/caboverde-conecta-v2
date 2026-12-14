@@ -498,6 +498,13 @@ const accommodationDirectory: {name:string;type:"Hotel"|"Pensão"|"Residencial"|
   {name:"Apartamentos DECOR Tarrafal",type:"Alojamento local",island:"Santiago",municipality:"Tarrafal",location:"Tarrafal, Santiago",source:"https://www.booking.com/accommodation/region/cv/santiago.pt-br.html"},
   {name:"Maison Mima",type:"Alojamento local",island:"Santiago",municipality:"Tarrafal",location:"Tarrafal, Santiago",source:"https://www.booking.com/homestay/region/cv/santiago.pt-br.html"},
   {name:"Casa Tota",type:"Alojamento local",island:"Santiago",municipality:"Tarrafal",location:"Tarrafal, Santiago",source:"https://www.booking.com/homestay/region/cv/santiago.pt-br.html"},
+  {name:"CA AZUL Apartment & Room",type:"Alojamento local",island:"São Nicolau",municipality:"Tarrafal de São Nicolau",location:"Tarrafal, São Nicolau",source:"https://www.booking.com/apartments/region/cv/sao-nicolau.pt-pt.html"},
+  {name:"Cacimba Sunset Lodge",type:"Pousada",island:"São Nicolau",municipality:"Tarrafal de São Nicolau",location:"Cacimba, Tarrafal, São Nicolau",phone:"+238 975 46 56",email:"info@saonicolaudiving.com",website:"https://www.saonicolaudiving.com/about-3",source:"https://www.saonicolaudiving.com/about-3"},
+  {name:"B&B Casa Boho",type:"Alojamento local",island:"São Nicolau",municipality:"Tarrafal de São Nicolau",location:"João Baptista, Telha, Tarrafal, São Nicolau",source:"https://www.booking.com/hotel/cv/casa-boho.pt-pt.html"},
+  {name:"Mezzanino Ribeira Brava",type:"Alojamento local",island:"São Nicolau",municipality:"Ribeira Brava",location:"Vila da Ribeira Brava, São Nicolau",source:"https://www.booking.com/apartments/region/cv/sao-nicolau.pt-pt.html"},
+  {name:"Zena Star",type:"Alojamento local",island:"São Nicolau",municipality:"Tarrafal de São Nicolau",location:"Ribeira do Pescador, perto do cais de pesca, Tarrafal, São Nicolau",phone:"+238 976 24 64",email:"info@zenastar.com",source:"https://www.booking.com/hotel/cv/zena-star.pt-br.html"},
+  {name:"TARRAFAL SN TOUR",type:"Alojamento local",island:"São Nicolau",municipality:"Tarrafal de São Nicolau",location:"Tarrafal, São Nicolau",source:"https://www.booking.com/apartments/region/cv/sao-nicolau.pt-pt.html"},
+  {name:"Pensão Benvendem",type:"Pensão",island:"São Nicolau",municipality:"Tarrafal de São Nicolau",location:"Tarrafal, São Nicolau",source:"https://www.booking.com/apartments/region/cv/sao-nicolau.html"},
 ];
 
 const restaurantDirectory: {name:string;island:string;municipality:string;location:string;phone?:string;email?:string;website?:string;hours?:string;menuUrl?:string;source:string}[] = [
