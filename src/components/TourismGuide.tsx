@@ -523,6 +523,10 @@ const accommodationDirectory: {name:string;type:"Hotel"|"Pensão"|"Residencial"|
   {name:"CHEZ LU & LUCIO",type:"Alojamento local",island:"Santiago",municipality:"Santa Catarina",location:"Rua da Assomada, Assomada, Santa Catarina, Santiago",source:"https://www.booking.com/city/cv/assomada.pt-pt.html"},
   {name:"Casabeleza Cape Verde",type:"Alojamento local",island:"Santiago",municipality:"Santa Catarina",location:"Assomada, Santa Catarina, Santiago",source:"https://www.booking.com/city/cv/assomada.pt-pt.html"},
   {name:"Cote de France",type:"Pousada",island:"Santiago",municipality:"Santa Catarina",location:"Achada Lem, Fundura, Santa Catarina, Santiago",source:"https://www.booking.com/placestostay/city/cv/assomada.pt-pt.html"},
+  {name:"Tiny House Ribeira Principal",type:"Alojamento local",island:"Santiago",municipality:"São Miguel",location:"Chão da Horta, Mato Correia, São Miguel, Santiago",source:"https://www.booking.com/hotel/cv/nice-and-quiet-hiking-hut.html"},
+  {name:"Casa Oliveira",type:"Alojamento local",island:"Santiago",municipality:"Santa Catarina",location:"Avenida Liberdade, Assomada, Santa Catarina, Santiago",source:"https://www.booking.com/hotel/cv/casa-oliveira.html"},
+  {name:"Casa de Campo EcoMadri",type:"Alojamento local",island:"Santiago",municipality:"São Salvador do Mundo",location:"Babosa, Picos, São Salvador do Mundo, Santiago",source:"https://www.booking.com/accommodation/city/cv/assomada.pt-br.html"},
+  {name:"Studio lumineux à Assomada balcon et wifi",type:"Alojamento local",island:"Santiago",municipality:"Santa Catarina",location:"Liceu Amílcar Cabral, Assomada, Santa Catarina, Santiago",source:"https://www.booking.com/apartments/city/cv/assomada.pt-pt.html"},
 ];
 
 const restaurantDirectory: {name:string;island:string;municipality:string;location:string;phone?:string;email?:string;website?:string;hours?:string;menuUrl?:string;source:string}[] = [
