@@ -433,6 +433,22 @@ const accommodationDirectory: {name:string;type:"Hotel"|"Pensão"|"Residencial"|
   {name:"Casa Espongeiro",type:"Pousada",island:"Santo Antão",municipality:"Ribeira Grande",location:"Cova, Estrada da Corda, Santo Antão",source:"https://visitcapverde.com/pt/onde-ficar-em-cabo-verde/"},
   {name:"Casa d’Mar",type:"Pousada",island:"Santo Antão",municipality:"Ribeira Grande",location:"Rua Maria Violante, Ponta do Sol, Santo Antão",source:"https://visitcapverde.com/pt/onde-ficar-em-cabo-verde/"},
   {name:"Kasa d’Igreja",type:"Pousada",island:"Santo Antão",municipality:"Ribeira Grande",location:"Chã de Igreja, Santo Antão",source:"https://visitcapverde.com/pt/onde-ficar-em-cabo-verde/"},
+  {name:"Casa Jardim di Sol Hotel",type:"Hotel",island:"Santiago",municipality:"Praia",location:"Praia, Santiago",source:"https://www.booking.com/region/cv/santiago.pt-pt.html"},
+  {name:"Four Palms Guest House",type:"Pousada",island:"Santiago",municipality:"Praia",location:"Praia, Santiago",source:"https://www.booking.com/region/cv/santiago.pt-pt.html"},
+  {name:"KAZARÃO DI MAVETE — Guesthouse",type:"Pousada",island:"Santiago",municipality:"Praia",location:"Praia, Santiago",source:"https://www.booking.com/homestay/region/cv/santiago.pt-br.html"},
+  {name:"Hotel Avenida Assomada",type:"Hotel",island:"Santiago",municipality:"Santa Catarina",location:"Assomada, Santa Catarina, Santiago",source:"https://www.booking.com/city/cv/santiago.pt-br.html"},
+  {name:"Pensão Asa Branca",type:"Pensão",island:"Santiago",municipality:"Santa Catarina",location:"Assomada, Santa Catarina, Santiago",source:"https://www.booking.com/city/cv/santiago.pt-br.html"},
+  {name:"Residencial Cosmos",type:"Residencial",island:"Santiago",municipality:"Santa Catarina",location:"Assomada, Santa Catarina, Santiago",source:"https://www.booking.com/region/cv/santiago.pt-br.html"},
+  {name:"Residencial Assomada",type:"Residencial",island:"Santiago",municipality:"Santa Catarina",location:"Rua Pedonal António Mascarenhas, Assomada, Santa Catarina, Santiago",phone:"+238 522 35 54",source:"https://www.booking.com/region/cv/santiago.pt-pt.html"},
+  {name:"Pousada da Vassora",type:"Pousada",island:"Santiago",municipality:"Santa Catarina",location:"Cabeça Carreira Vassora, zona rural de Assomada, Santa Catarina, Santiago",phone:"+238 265 38 00",source:"https://visitcapverde.com/pt/onde-ficar-em-cabo-verde/"},
+  {name:"Hôtel Splanada Poilon",type:"Hotel",island:"Santiago",municipality:"Santa Catarina",location:"Boa Entrada, Assomada, Santa Catarina, Santiago",phone:"+238 951 27 57",source:"https://www.booking.com/city/cv/santiago.pt-br.html"},
+  {name:"Casa Strela Guesthouse",type:"Pousada",island:"Santiago",municipality:"Tarrafal",location:"Ponta de Atum, Tarrafal, Santiago",phone:"+238 917 85 29",source:"https://www.booking.com/homestay/region/cv/santiago.pt-br.html"},
+  {name:"Pensão Gonçalves",type:"Pensão",island:"Santiago",municipality:"Tarrafal",location:"Tarrafal, Santiago",source:"https://www.booking.com/region/cv/santiago.pt-br.html"},
+  {name:"Casa Graciosa",type:"Alojamento local",island:"Santiago",municipality:"Tarrafal",location:"Tarrafal, Santiago",source:"https://www.booking.com/homestay/region/cv/santiago.pt-br.html"},
+  {name:"Cactus Guest House",type:"Pousada",island:"Santiago",municipality:"Ribeira Grande de Santiago",location:"Cidade Velha, Ribeira Grande de Santiago",source:"https://www.booking.com/homestay/region/cv/santiago.pt-br.html"},
+  {name:"Cidade Serena",type:"Alojamento local",island:"Santiago",municipality:"Ribeira Grande de Santiago",location:"Cidade Velha, Ribeira Grande de Santiago",source:"https://www.booking.com/homestay/region/cv/santiago.pt-br.html"},
+  {name:"Hotel Pousada São Pedro",type:"Pousada",island:"Santiago",municipality:"Ribeira Grande de Santiago",location:"Vale da Ribeira Grande, Cidade Velha, Ribeira Grande de Santiago",source:"https://visitcapverde.com/pt/onde-ficar-em-cabo-verde/"},
+  {name:"Maison Residencial Casa de Férias",type:"Residencial",island:"Santiago",municipality:"São Lourenço dos Órgãos",location:"Pedra Badejo, Santiago",source:"https://www.booking.com/homestay/region/cv/santiago.pt-br.html"},
 ];
 
 const restaurantDirectory: {name:string;island:string;municipality:string;location:string;phone?:string;email?:string;website?:string;hours?:string;menuUrl?:string;source:string}[] = [
