@@ -546,6 +546,9 @@ const accommodationDirectory: {name:string;type:"Hotel"|"Pensão"|"Residencial"|
   {name:"Pedra Negra Salina",type:"Alojamento local",island:"Fogo",municipality:"Mosteiros",location:"Salinas, São Jorge, Fogo",source:"https://visitcapverde.com/en/where-to-stay-in-cape-verde/"},
   {name:"Pensão Casa Aquário",type:"Pensão",island:"São Nicolau",municipality:"Tarrafal",location:"Alto Calheta, Tarrafal de São Nicolau",source:"https://www.caboverde-info.com/Ilhas/Sao-Nicolau/Infra-estruturas/Alojamento/(filtro)/122"},
   {name:"Residencial Baltic",type:"Residencial",island:"São Nicolau",municipality:"Tarrafal",location:"Tarrafal de São Nicolau",source:"https://www.caboverde-info.com/Ilhas/Sao-Nicolau/Infra-estruturas/Alojamento/(filtro)/122"}
+  {name:"Royal Horizon Beijo Mansão Ponta Sino",type:"Hotel",island:"Sal",municipality:"Sal",location:"Avenida dos Hotéis, Ponta Sino, Santa Maria, Sal, 4138",phone:"+238 351 14 00",email:"contact.ps@royalhorizonhotel.com",website:"https://www.royalhorizonpontasino.com/pt-pt/",source:"https://www.royalhorizonpontasino.com/pt-pt/"},
+  {name:"Urban Hostel",type:"Pousada",island:"São Vicente",municipality:"São Vicente",location:"Rua Patrice Lumumba, em frente ao INPS / Câmara do Comércio, Mindelo, São Vicente",email:"reservas@urbanhostel.cv",website:"https://www.urbanhostel.cv/",source:"https://www.urbanhostel.cv/servicos/"}
+
 ];
 
 const restaurantDirectory: {name:string;island:string;municipality:string;location:string;phone?:string;email?:string;website?:string;hours?:string;menuUrl?:string;source:string}[] = [
@@ -743,6 +746,12 @@ const restaurantDirectory: {name:string;island:string;municipality:string;locati
   {name:"SILA Bar Restaurante",island:"São Nicolau",municipality:"Ribeira Brava",location:"Centro de Ribeira Brava, CP 76, São Nicolau",phone:"+238 977 85 05",email:"silarestaurante@gmail.com",source:"https://eatingmenu.com/place/CV/0/387"},
   {name:"Aquário Restaurante Bar",island:"Santiago",municipality:"Santa Cruz",location:"Achada Fátima, Pedra Badejo, Santa Cruz, Santiago",phone:"+238 957 87 63",source:"https://eatingmenu.com/place/CV/0/214"},
   {name:"Txintxim & Filhos",island:"Santiago",municipality:"Santa Cruz",location:"Achada Fátima, Pedra Badejo, Santa Cruz, Santiago",phone:"+238 911 94 82",website:"https://linktr.ee/Txintximifilhos",source:"https://www.courierslist.com/detail/cape-verde/pedra-badejo/delivery-services/1749911/txintximandfilhos"},
+  {name:"Pão Quente Cabo Verde Lda",island:"Sal",municipality:"Sal",location:"Rua 1 de Junho, Santa Maria, Sal 4111",phone:"+238 599 04 20",email:"santamaria@paoquente.cv",source:"https://www.tripadvisor.pt/Restaurant_Review-g482848-d26681282-Reviews-Pao_Quente_Cabo_Verde_Lda-Santa_Maria_Ilha_do_Sal.html"},
+  {name:"Bia Coffee & Pastry",island:"Sal",municipality:"Sal",location:"Rua Patrice Lumumba, Santa Maria, Sal",phone:"+238 952 66 00",email:"bia.coffeepastry@gmail.com",source:"https://www.tripadvisor.com/Restaurant_Review-g482848-d33023251-Reviews-Bia_Coffee_pastry-Santa_Maria_Ilha_do_Sal.html"},
+  {name:"Chez Pastis",island:"Sal",municipality:"Sal",location:"Rua Amílcar Cabral 5, Santa Maria, Sal 4111",phone:"+238 984 36 96",email:"booking@chezpastis.com",website:"https://www.chezpastis.com/",source:"https://www.chezpastis.com/"},
+  {name:"Seafood Corner",island:"Sal",municipality:"Sal",location:"Rua 1 de Junho, Santa Maria, Sal 4111",phone:"+238 959 96 11",email:"ristobarsoluction@gmail.com",source:"https://www.tripadvisor.pt/Restaurant_Review-g482848-d33246609-Reviews-Seafood_Corner-Santa_Maria_Ilha_do_Sal.html"},
+  {name:"Urban Café",island:"São Vicente",municipality:"São Vicente",location:"Rua Patrice Lumumba, rés-do-chão do Urban Hostel, em frente ao INPS / Câmara do Comércio, Mindelo",email:"reservas@urbanhostel.cv",website:"https://www.urbanhostel.cv/servicos/",source:"https://www.urbanhostel.cv/servicos/"}
+
 ];
 
 const islands = [
