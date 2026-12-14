@@ -466,6 +466,11 @@ const accommodationDirectory: {name:string;type:"Hotel"|"Pensão"|"Residencial"|
   {name:"Hotel Edu Horizonte",type:"Hotel",island:"Santiago",municipality:"São Miguel",location:"Ponta Verde, Calheta de São Miguel, Santiago",phone:"+238 917 07 47",source:"https://www.booking.com/region/cv/santiago.pt-br.html"},
   {name:"Quinta Refúgio",type:"Alojamento local",island:"Santiago",municipality:"São Domingos",location:"Ribeirão Chiqueiro, São Domingos, Santiago",phone:"+238 599 46 29",source:"https://www.booking.com/city/cv/santiago.html"},
   {name:"Hotel Villa Morgana",type:"Hotel",island:"Santiago",municipality:"São Miguel",location:"Achada Batalha, Calheta de São Miguel, Santiago",phone:"+238 996 93 56",source:"https://www.booking.com/region/cv/santiago.pt-br.html"},
+  {name:"Hotel Santa Maria",type:"Hotel",island:"Santiago",municipality:"Praia",location:"Rua 5 de Julho, Plateau, Praia, Santiago",source:"https://visitcapverde.com/pt/onde-ficar-em-cabo-verde/"},
+  {name:"O Jardim do Vinho",type:"Pousada",island:"Santiago",municipality:"Praia",location:"Rua Carlos Veiga, Praia, Santiago",source:"https://visitcapverde.com/pt/onde-ficar-em-cabo-verde/"},
+  {name:"Hotel Cesária",type:"Hotel",island:"Santiago",municipality:"Praia",location:"Rua Che-Guevara, Praia, Santiago",phone:"+238 261 65 56",email:"hotelcesaria@gmail.com",website:"https://hotelcesaria.com/",source:"https://hotelcesaria.com/contato/"},
+  {name:"Hotel Vulcão",type:"Hotel",island:"Santiago",municipality:"Ribeira Grande de Santiago",location:"Cidade Velha, Ribeira Grande de Santiago, Santiago",phone:"+238 267 31 98 / +238 958 13 03",email:"info@hotelvulcao.com",website:"https://hotelvulcao.com",source:"https://visitcidadevelha.cv/tms/REST/hotel-vulcao-9"},
+  {name:"Encosta Azul Guesthouse",type:"Pousada",island:"Santiago",municipality:"Ribeira Grande de Santiago",location:"Santa Marta, Cidade Velha, Ribeira Grande de Santiago, Santiago",phone:"+238 520 79 28 / WhatsApp +238 953 40 87",email:"encostazul@gmail.com",website:"https://encostazul.com/",source:"https://encostazul.com/pt/termos-uso"},
 ];
 
 const restaurantDirectory: {name:string;island:string;municipality:string;location:string;phone?:string;email?:string;website?:string;hours?:string;menuUrl?:string;source:string}[] = [
