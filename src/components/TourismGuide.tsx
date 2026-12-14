@@ -471,6 +471,16 @@ const accommodationDirectory: {name:string;type:"Hotel"|"Pensão"|"Residencial"|
   {name:"Hotel Cesária",type:"Hotel",island:"Santiago",municipality:"Praia",location:"Rua Che-Guevara, Praia, Santiago",phone:"+238 261 65 56",email:"hotelcesaria@gmail.com",website:"https://hotelcesaria.com/",source:"https://hotelcesaria.com/contato/"},
   {name:"Hotel Vulcão",type:"Hotel",island:"Santiago",municipality:"Ribeira Grande de Santiago",location:"Cidade Velha, Ribeira Grande de Santiago, Santiago",phone:"+238 267 31 98 / +238 958 13 03",email:"info@hotelvulcao.com",website:"https://hotelvulcao.com",source:"https://visitcidadevelha.cv/tms/REST/hotel-vulcao-9"},
   {name:"Encosta Azul Guesthouse",type:"Pousada",island:"Santiago",municipality:"Ribeira Grande de Santiago",location:"Santa Marta, Cidade Velha, Ribeira Grande de Santiago, Santiago",phone:"+238 520 79 28 / WhatsApp +238 953 40 87",email:"encostazul@gmail.com",website:"https://encostazul.com/",source:"https://encostazul.com/pt/termos-uso"},
+  {name:"Sol Hotel",type:"Hotel",island:"Santiago",municipality:"Praia",location:"Achada de Santo António, Praia, Santiago",source:"https://www.booking.com/city/cv/praia.pt-pt.html"},
+  {name:"Boutique Hotel Praia Maria",type:"Hotel",island:"Santiago",municipality:"Praia",location:"Rua Miguel Bombarda, Plateau, Praia, Santiago",source:"https://www.booking.com/city/cv/praia.pt-pt.html"},
+  {name:"Vivi Hotel",type:"Hotel",island:"Santiago",municipality:"Praia",location:"Palmarejo Baixo, Praia, Santiago",source:"https://www.booking.com/city/cv/praia.pt-pt.html"},
+  {name:"Aparthotel Palace",type:"Hotel",island:"Santiago",municipality:"Praia",location:"Palmarejo Grande, Praia, Santiago",source:"https://www.booking.com/city/cv/praia.pt-pt.html"},
+  {name:"Pensão Benfica",type:"Pensão",island:"Santiago",municipality:"Praia",location:"Palmarejo Baixo, Praia, Santiago",source:"https://www.booking.com/city/cv/praia.pt-pt.html"},
+  {name:"Hotel Praia Confort",type:"Hotel",island:"Santiago",municipality:"Praia",location:"Avenida Amílcar Cabral, Praia, Santiago",source:"https://www.booking.com/city/cv/praia.pt-pt.html"},
+  {name:"Beramar Hotel",type:"Hotel",island:"Santiago",municipality:"Praia",location:"Chã de Areia, Praia, Santiago",source:"https://www.booking.com/city/cv/praia.pt-pt.html"},
+  {name:"Chez Maria Julia Boutique Hotel",type:"Hotel",island:"Santiago",municipality:"Praia",location:"Avenida da Boavista, Palmarejo, Praia, Santiago",source:"https://www.booking.com/city/cv/praia.pt-pt.html"},
+  {name:"Urban Aparthotel",type:"Alojamento local",island:"Santiago",municipality:"Praia",location:"Avenida de Santo Antão, Praia, Santiago",source:"https://www.booking.com/city/cv/praia.pt-pt.html"},
+  {name:"Casa Branca Hostel",type:"Pousada",island:"Santiago",municipality:"Praia",location:"Praia, Santiago",source:"https://www.booking.com/city/cv/praia.pt-pt.html"},
 ];
 
 const restaurantDirectory: {name:string;island:string;municipality:string;location:string;phone?:string;email?:string;website?:string;hours?:string;menuUrl?:string;source:string}[] = [
