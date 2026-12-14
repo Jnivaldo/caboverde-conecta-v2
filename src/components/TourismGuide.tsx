@@ -387,6 +387,8 @@ const restaurantDirectory: {name:string;island:string;municipality:string;locati
   {name:"Pensão, Bar/Restaurante D ANNA",island:"São Nicolau",municipality:"Ribeira Brava",location:"Estância de Brás, Ribeira Brava, São Nicolau",source:"https://eatingmenu.com/place/CV/0/385"},
   {name:"Restaurante Rosy",island:"São Nicolau",municipality:"Ribeira Brava",location:"Ribeira Brava, São Nicolau",phone:"+238 954 54 94",email:"restauranterosy.sn@gmail.com",source:"https://eatingmenu.com/place/CV/0/386"},
   {name:"SILA Bar Restaurante",island:"São Nicolau",municipality:"Ribeira Brava",location:"Centro de Ribeira Brava, CP 76, São Nicolau",phone:"+238 977 85 05",email:"silarestaurante@gmail.com",source:"https://eatingmenu.com/place/CV/0/387"},
+  {name:"Aquário Restaurante Bar",island:"Santiago",municipality:"Santa Cruz",location:"Achada Fátima, Pedra Badejo, Santa Cruz, Santiago",phone:"+238 957 87 63",source:"https://eatingmenu.com/place/CV/0/214"},
+  {name:"Txintxim & Filhos",island:"Santiago",municipality:"Santa Cruz",location:"Achada Fátima, Pedra Badejo, Santa Cruz, Santiago",phone:"+238 911 94 82",website:"https://linktr.ee/Txintximifilhos",source:"https://www.courierslist.com/detail/cape-verde/pedra-badejo/delivery-services/1749911/txintximandfilhos"},
 ];
 
 const islands = [
