@@ -4,6 +4,7 @@ import { supabase } from "./lib/supabase";
 import TranslatedListingContent from "./components/TranslatedListingContent";
 import TourismGuide from "./components/TourismGuide";
 import StoreDirectory from "./components/StoreDirectory";
+import AccommodationDirectory from "./components/AccommodationDirectory";
 type SiteLanguage = "pt" | "en" | "fr" | "es";
 const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   pt: {},
@@ -1556,7 +1557,7 @@ function ListingDescription({ description, language = "pt" }: { description: str
 
 export default function App() {
   useEffect(() => { document.getElementById('homepage-seo-content')?.remove(); }, []);
-  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide" | "stores">(() => new URLSearchParams(window.location.search).has("cv") ? "careers" : "home");
+  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide" | "stores" | "accommodations">(() => new URLSearchParams(window.location.search).has("cv") ? "careers" : "home");
   const [language, setLanguage] = useState<SiteLanguage>(() => {
     try {
       const saved = window.localStorage.getItem("cv-conecta-language");
@@ -2573,6 +2574,7 @@ export default function App() {
                 ...(authUser ? [{ key: "myListings", label: t("Os Meus Anúncios") }] : []),
                 { key: "home", label: t("Início") },
                 { key: "stores", label: t("Loja Conecta") },
+                { key: "accommodations", label: t("Alojamentos") },
                 { key: "guide", label: t("INFO · Turismo & Guia") },
                 { key: "publish", label: t("Publicar Anúncio") },
                 { key: "requests", label: t("Procuro & Ofereço") },
@@ -3207,6 +3209,8 @@ export default function App() {
 
         {tab === "stores" && <StoreDirectory language={language} />}
 
+        {tab === "accommodations" && <AccommodationDirectory language={language} />}
+
         {tab === "requests" && (
           <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>{t("A carregar Procuro & Ofereço…")}</div>}><ProcuroOfereco language={language} user={authUser} canAdmin={canAdmin} onAuthClick={() => setTab("account")} focusTarget={procurementFocus} /></React.Suspense>
         )}
@@ -3242,7 +3246,17 @@ export default function App() {
                 document.getElementById("public-listings-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
               }, 180);
             }}
-            onPublish={() => setTab("publish")}
+            onPublish={(selectedCategory) => {
+              if (selectedCategory) {
+                setPubCategory(selectedCategory);
+                setPubSubcategory(getCategorySubcategories(selectedCategory)[0] || "Geral");
+                setUseCustomCategory(false);
+                setUseCustomSubcategory(false);
+                setCustomCategory("");
+                setCustomSubcategory("");
+              }
+              setTab("publish");
+            }}
           />
         )}
 
