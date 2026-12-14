@@ -519,6 +519,10 @@ const accommodationDirectory: {name:string;type:"Hotel"|"Pensão"|"Residencial"|
   {name:"De Pina Apartments",type:"Alojamento local",island:"Santiago",municipality:"Santa Cruz",location:"4FQ9+X52, 2.º andar, Pedra Badejo, Santa Cruz, Santiago",source:"https://www.booking.com/hotel/cv/de-pina-apartments.pt-pt.html"},
   {name:"Vila de Santiago - Modern Apartment in Pedra Badejo",type:"Alojamento local",island:"Santiago",municipality:"Santa Cruz",location:"Estrada Principal, Pedra Badejo, Santa Cruz, Santiago",source:"https://www.booking.com/hotel/cv/vila-de-santiago-guest-house.html"},
   {name:"Casa dos Amigos",type:"Alojamento local",island:"Santiago",municipality:"São Miguel",location:"Achada Batalha, Calheta de São Miguel, Santiago",source:"https://www.booking.com/hotel/cv/casa-dos-amigos.pt-pt.html"},
+  {name:"Pensão Pingo Pingo",type:"Pensão",island:"Santiago",municipality:"Santa Catarina",location:"Avenida da Liberdade, Assomada, Santa Catarina, Santiago",source:"https://www.letsbookhotel.com/pt/cape-verde/assomada/hotels-accommodation.aspx"},
+  {name:"CHEZ LU & LUCIO",type:"Alojamento local",island:"Santiago",municipality:"Santa Catarina",location:"Rua da Assomada, Assomada, Santa Catarina, Santiago",source:"https://www.booking.com/city/cv/assomada.pt-pt.html"},
+  {name:"Casabeleza Cape Verde",type:"Alojamento local",island:"Santiago",municipality:"Santa Catarina",location:"Assomada, Santa Catarina, Santiago",source:"https://www.booking.com/city/cv/assomada.pt-pt.html"},
+  {name:"Cote de France",type:"Pousada",island:"Santiago",municipality:"Santa Catarina",location:"Achada Lem, Fundura, Santa Catarina, Santiago",source:"https://www.booking.com/placestostay/city/cv/assomada.pt-pt.html"},
 ];
 
 const restaurantDirectory: {name:string;island:string;municipality:string;location:string;phone?:string;email?:string;website?:string;hours?:string;menuUrl?:string;source:string}[] = [
