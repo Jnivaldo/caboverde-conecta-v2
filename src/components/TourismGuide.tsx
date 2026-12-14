@@ -543,7 +543,9 @@ const accommodationDirectory: {name:string;type:"Hotel"|"Pensão"|"Residencial"|
   {name:"Casa Magui de Reis",type:"Alojamento local",island:"São Nicolau",municipality:"Tarrafal",location:"Tarrafal de São Nicolau",source:"https://www.imptcapeverde.com/sao-nicolau/"},
   {name:"Casa Adriano & Filomena",type:"Pensão",island:"Fogo",municipality:"Santa Catarina",location:"Chã das Caldeiras, Fogo",source:"https://visitcapverde.com/en/where-to-stay-in-cape-verde/"},
   {name:"Casa Zé & Sonia",type:"Pensão",island:"Fogo",municipality:"Santa Catarina",location:"Portela, Chã das Caldeiras, Fogo",source:"https://visitcapverde.com/en/where-to-stay-in-cape-verde/"},
-  {name:"Pedra Negra Salina",type:"Alojamento local",island:"Fogo",municipality:"Mosteiros",location:"Salinas, São Jorge, Fogo",source:"https://visitcapverde.com/en/where-to-stay-in-cape-verde/"}
+  {name:"Pedra Negra Salina",type:"Alojamento local",island:"Fogo",municipality:"Mosteiros",location:"Salinas, São Jorge, Fogo",source:"https://visitcapverde.com/en/where-to-stay-in-cape-verde/"},
+  {name:"Pensão Casa Aquário",type:"Pensão",island:"São Nicolau",municipality:"Tarrafal",location:"Alto Calheta, Tarrafal de São Nicolau",source:"https://www.caboverde-info.com/Ilhas/Sao-Nicolau/Infra-estruturas/Alojamento/(filtro)/122"},
+  {name:"Residencial Baltic",type:"Residencial",island:"São Nicolau",municipality:"Tarrafal",location:"Tarrafal de São Nicolau",source:"https://www.caboverde-info.com/Ilhas/Sao-Nicolau/Infra-estruturas/Alojamento/(filtro)/122"}
 ];
 
 const restaurantDirectory: {name:string;island:string;municipality:string;location:string;phone?:string;email?:string;website?:string;hours?:string;menuUrl?:string;source:string}[] = [
