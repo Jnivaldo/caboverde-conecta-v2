@@ -318,6 +318,48 @@ export const crossPhasePropertyReconciliation = {
       ],
       decision: "Manter a referência como ficha de oportunidade individual. Não multiplicar a lista inteira do empreendimento; só acrescentar outras referências após comparação com os candidatos existentes e com o histórico dos 299."
     }
+    ,
+    {
+      id: "SAL-05",
+      project: "Puro Sal, Santa Maria — MUDDA.0028.86",
+      source: "https://www.mudda.me/pt-PT/Empreendimento/PURO-SAL/2082",
+      classification: "16_new_ficha_opportunities_identified",
+      evidence: "A tabela oficial do empreendimento identifica 17 referências comerciais T1/T2 com tipologia, área e preço. A referência MUDDA.0028A137.86 já consta em SAL-04; as 16 referências abaixo não constam do ficheiro atual property-research-candidates.ts. A tabela associa as unidades ao Puro Sal, em construção, a cerca de 200 m da Praia de Santa Maria. A página do projeto não comprova disponibilidade atual nem identidade cadastral/fração.",
+      additionalIndividualReferences: [
+        { reference: "MUDDA.0028A002.86", type: "T1", area: "59 m²", floor: "Não indicado", price: "127.500 EUR" },
+        { reference: "MUDDA.0028A112.86", type: "T1", area: "61 m² na tabela; 60,95 m² na página individual", floor: "1.º", price: "132.500 EUR", detailSource: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1286033" },
+        { reference: "MUDDA.0028A217.86", type: "T1", area: "60 m² na tabela; 59,95 m² na página individual", floor: "2.º", price: "136.500 EUR", detailSource: "https://www.mudda.me/en-US/Imovel/For-sale/Apartment/-/-/-/1286069" },
+        { reference: "MUDDA.0028A228.86", type: "T1", area: "59 m² na tabela; 58,5 m² na página individual", floor: "2.º", price: "137.500 EUR", detailSource: "https://www.mudda.me/en-US/Imovel/For-sale/Apartment/-/-/-/1286070" },
+        { reference: "MUDDA.0028B125.86", type: "T1", area: "62 m² na tabela; 62,45 m² na página individual", floor: "1.º", price: "140.000 EUR", detailSource: "https://www.mudda.me/en-US/Imovel/For-sale/Apartment/-/-/-/1286034" },
+        { reference: "MUDDA.0028C010.86", type: "T1", area: "71 m² na tabela; 70,75 m² na página individual", floor: "Não indicado na tabela", price: "150.000 EUR", detailSource: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1286008" },
+        { reference: "MUDDA.0028A237.86", type: "T1", area: "61 m² na tabela; 60,95 m² na página individual", floor: "2.º na tabela; descrição individual refere 1.º", price: "150.000 EUR", detailSource: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1286067" },
+        { reference: "MUDDA.0028A243.86", type: "T1", area: "59 m² na tabela; 58,65 m² na página individual", floor: "2.º na tabela; descrição individual refere 1.º", price: "150.000 EUR", detailSource: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1286068" },
+        { reference: "MUDDA.0028C1135.86", type: "T1", area: "83 m² na tabela; 82,9 m² na página individual", floor: "1.º", price: "171.000 EUR", detailSource: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1286018" },
+        { reference: "MUDDA.0028A001.86", type: "T2", area: "88 m² na tabela; 87,95 m² na página individual", floor: "Não indicado na tabela", price: "190.000 EUR", detailSource: "https://www.mudda.me/en-US/Imovel/For-sale/Apartment/-/-/-/1286010" },
+        { reference: "MUDDA.0028A126.86", type: "T2", area: "87 m² na tabela; 86,8 m² na página individual", floor: "1.º na tabela; descrição individual refere rés-do-chão", price: "195.000 EUR", detailSource: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1286035" },
+        { reference: "MUDDA.0028A226.86", type: "T2", area: "87 m² na tabela; 86,8 m² na página individual", floor: "2.º na tabela; descrição individual refere rés-do-chão", price: "202.500 EUR", detailSource: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1286071" },
+        { reference: "MUDDA.0028B009.86", type: "T2", area: "97 m² na tabela; 96,7 m² na página individual", floor: "Não indicado na tabela", price: "215.000 EUR", detailSource: "https://www.mudda.me/en-US/Imovel/For-sale/Apartment/-/-/-/1286013" },
+        { reference: "MUDDA.0028B1148.86", type: "T2", area: "123 m² na tabela; 122,5 m² na página individual", floor: "1.º", price: "245.000 EUR", detailSource: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1286032" },
+        { reference: "MUDDA.0028B1209.86", type: "T2", area: "127 m² na tabela; 127,15 m² na página individual", floor: "2.º na tabela; descrição individual refere 1.º", price: "250.000 EUR", detailSource: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1286072" },
+        { reference: "MUDDA.0028C147.86", type: "T2", area: "129 m²", floor: "1.º", price: "270.000 EUR" }
+      ],
+      reconciliation: {
+        currentCandidateFileExactReferenceMatches: 0,
+        previouslyRecordedPuroSalReference: "MUDDA.0028A137.86 (SAL-04)",
+        newFichaOpportunitiesIdentified: 16,
+        confirmedNewUniquePhysicalProperties: 0,
+        historical299Comparison: "Pendente — a lista-mãe histórica dos 299 continua por recuperar.",
+        availability: "Por confirmar diretamente com a agência.",
+        unitIdentity: "Referências comerciais individualizadas; não constituem prova cadastral autónoma."
+      },
+      qualityNotes: [
+        "A tabela do empreendimento apresenta áreas arredondadas; várias páginas individuais apresentam áreas com casas decimais. Preservar ambos os valores.",
+        "Há divergências entre o piso na tabela do projeto e a descrição de algumas páginas individuais (A237, A243, A126, A226 e B1209). Não normalizar o piso sem confirmação da agência/planta.",
+        "As páginas individuais consultadas incluem descrições muito semelhantes e imagens assinaladas como geradas por IA; não usar imagens como prova de identidade física.",
+        "Não multiplicar as unidades totais do empreendimento nem assumir que todas permanecem disponíveis."
+      ],
+      decision: "Abrir 16 fichas de investigação/oportunidades individuais, cada uma ligada ao projeto Puro Sal e à sua referência MUDDA. Não somar 16 imóveis únicos aos 299, não confirmar disponibilidade e não fundir com fichas históricas sem confronto documental."
+    }
   ],
   aggregateControls: {
     phaseOneNewFichas: 5,
