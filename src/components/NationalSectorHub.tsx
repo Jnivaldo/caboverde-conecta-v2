@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { accommodationDirectory, restaurantDirectory, transportDirectory } from "../data/public-directory-data";
 import { propertyResearchCandidates } from "../data/property-research-candidates";
+import { constructionDirectory } from "../data/construction-directory";
 
 type CoreCategory = "Alojamentos" | "Restaurantes" | "Transportes" | "Construção" | "Imóveis";
 type DirectoryRecord = {
@@ -42,9 +43,15 @@ const directoryRecords: DirectoryRecord[] = [
     status: item.validation === "Identificado documentalmente" ? "Identificado em fonte documental · atividade a confirmar" : "Por confirmar",
     description: item.service,
   })),
+  ...constructionDirectory.map((item) => ({
+    id: item.id, name: item.name, category: item.category, island: item.island,
+    municipality: item.municipality, location: item.location, phone: item.phone,
+    email: item.email || "", website: item.website || "", source: item.source,
+    status: item.status, description: item.description,
+  })),
 ];
 
-const kindFor = (category: CoreCategory) => category === "Alojamentos" ? "stay" : category === "Restaurantes" ? "food" : category === "Transportes" ? "transport" : "other";
+const kindFor = (category: CoreCategory) => category === "Alojamentos" ? "stay" : category === "Restaurantes" ? "food" : category === "Transportes" ? "transport" : category === "Construção" ? "construction" : "other";
 
 export default function NationalSectorHub({ onExplore }: { onExplore: (category: string) => void }) {
   const [activeCategory, setActiveCategory] = useState<CoreCategory | "">("");
@@ -58,8 +65,11 @@ export default function NationalSectorHub({ onExplore }: { onExplore: (category:
     if (!activeCategory || selectedKind === "other") return [];
     const term = normalize(query);
     return directoryRecords.filter((item) => {
-      const prefix = selectedKind === "stay" ? "stay-" : selectedKind === "food" ? "food-" : "TR-";
-      const matchesKind = item.id.startsWith(prefix);
+      const matchesKind = selectedKind === "stay" ? item.id.startsWith("stay-")
+        : selectedKind === "food" ? item.id.startsWith("food-")
+        : selectedKind === "transport" ? item.id.startsWith("TR-")
+        : selectedKind === "construction" ? item.id.startsWith("CON-") || item.id.startsWith("SUP-")
+        : false;
       const matchesIsland = !island || item.island === island;
       const matchesMunicipality = !municipality || item.municipality === municipality;
       const haystack = normalize([item.name, item.category, item.island, item.municipality, item.location, item.description].join(" "));
@@ -73,7 +83,7 @@ export default function NationalSectorHub({ onExplore }: { onExplore: (category:
     Alojamentos: `${accommodationDirectory.length.toLocaleString("pt-PT")} referências`,
     Restaurantes: `${restaurantDirectory.length.toLocaleString("pt-PT")} referências`,
     Transportes: `${transportDirectory.filter((item) => item.publicVisible).length.toLocaleString("pt-PT")} referências públicas`,
-    Construção: "Estrutura setorial",
+    Construção: `${constructionDirectory.length.toLocaleString("pt-PT")} registos de empresas e fornecedores`,
     Imóveis: `${propertyResearchCandidates.length.toLocaleString("pt-PT")} em revisão`,
   };
 
@@ -106,7 +116,7 @@ export default function NationalSectorHub({ onExplore }: { onExplore: (category:
 
       {activeCategory && (
         <div className="national-sector-directory">
-          {(activeCategory === "Imóveis" || activeCategory === "Construção") ? (
+          {(activeCategory === "Imóveis") ? (
             <div className="national-sector-research-note">
               <div className="national-sector-directory-head">
                 <div><span className="national-sector-kicker">ESTRUTURA SETORIAL</span><h3>{activeCategory}</h3></div>
