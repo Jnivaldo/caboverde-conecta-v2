@@ -567,3 +567,109 @@ export const december2026BatchFiveSaoVicenteSal = {
     note: "O match ID_012 recupera uma referência histórica já conhecida, mas a quantidade de frações e a representação original do anúncio continuam por determinar. Os restantes anúncios permanecem candidatos ou grupos de unidades sem identidade individual completa."
   }
 } as const;
+
+
+/**
+ * Sexta passagem de reconciliação — seis fichas individuais/portfólio
+ * consultadas em São Vicente em 16/12/2026. Sem confirmação de novidade
+ * face ao inventário histórico de 299; manter pendente de cruzamento cadastral.
+ */
+export const december2026BatchSixSaoVicente = {
+  amicvMonteSossegoT2: {
+    sourceUrl: "https://amicv.cv/property/t2-monte-sossego-cha-de-cemiterio-liceu-lima/",
+    source: "AMICV",
+    locality: "Chã de Cemitério / Monte Sossego, Mindelo, São Vicente",
+    type: "Apartamento T2",
+    area: "82 m²",
+    price: "13.231.800 CVE / 120.000 EUR",
+    bedrooms: 2,
+    bathrooms: 2,
+    sourceEvidence: "A agência descreve-o como o último T2, junto ao Liceu Ludgero Lima; suíte, segundo quarto, duas varandas e lavandaria.",
+    status: "individual_source_checked_historical_identity_pending",
+    decision: "Referência individual bem descrita. Não fundir com o T3 Monte Sossego da CapoVerdeCase nem com outras referências da zona sem edifício, fração ou fotografias coincidentes."
+  },
+  capoverdeCaseMonteSossegoT3: {
+    sourceUrl: "https://www.capoverdecase.com/pt/property/apartamento-monte-sossego/",
+    source: "CapoVerdeCase",
+    agencyReference: "RH-9109-property",
+    locality: "Monte Sossego, Mindelo, São Vicente",
+    type: "Apartamento T3, primeiro andar",
+    area: "Não indicada",
+    price: "130.000 EUR",
+    bedrooms: 3,
+    bathrooms: 3,
+    sourceEvidence: "Duas suítes, uma casa de banho adicional, terraço privativo e garagem.",
+    status: "individual_source_checked_historical_identity_pending",
+    decision: "Manter separado do T2 AMICV: tipologia e descrição diferem. Falta área e identificação exata do edifício para cruzamento histórico."
+  },
+  capoverdeCaseCentroMindeloT2: {
+    sourceUrl: "https://www.capoverdecase.com/pt/property/appartamento-t2-centro-citta-2/",
+    source: "CapoVerdeCase",
+    agencyReference: "RH-9061-property",
+    locality: "Rua Eduardo Mondlane, Centro de Mindelo, São Vicente",
+    type: "Apartamento T2 com varanda e terraço de uso privado",
+    area: "Não indicada",
+    price: "85.000 EUR",
+    status: "individual_source_checked_historical_identity_pending",
+    decision: "Morada de rua e referência de agência recuperadas, mas a ficha não apresenta área nem descrição interior. Não associar a outro T2 de Mindelo apenas pela tipologia."
+  },
+  capoverdeCaseLasRochasT2: {
+    sourceUrl: "https://www.capoverdecase.com/pt/property/appartamento-t2-las-rochas-2/",
+    source: "CapoVerdeCase",
+    agencyReference: "RH-8958-property",
+    locality: "Las Rochas, Mindelo, São Vicente",
+    type: "Apartamento T2 mobilado",
+    area: "75 m²",
+    price: "129.000 EUR",
+    status: "project_unit_identity_pending",
+    decision: "A mesma agência mantém uma página de carteira RH-8971 para tipologias T1/T2 em Las Rochas desde 89.000 EUR. Tratar RH-8958 como ficha individual e RH-8971 como oferta genérica do empreendimento, não somar a carteira como outra unidade. Comparar ainda com referências históricas de Las Rochas."
+  },
+  capoverdeCasePedraRoladaT3: {
+    sourceUrl: "https://www.capoverdecase.com/pt/property/appartamento-pedra-rolada-2/",
+    source: "CapoVerdeCase",
+    agencyReference: "RH-8966-property",
+    locality: "Pedra Rolada, Mindelo, São Vicente",
+    type: "Apartamento T3 triplex com garagem",
+    area: "Não indicada",
+    price: "16.000.000 $ (símbolo monetário da página preservado; não normalizado)",
+    status: "individual_source_checked_historical_identity_pending",
+    decision: "A página também apresenta 145.500 EUR no preço principal, enquanto o detalhe informa 16.000.000 $. Preservar divergência sem converter nem escolher uma moeda; recuperar área e confirmação escrita da agência."
+  },
+  capoverdeCaseMedicentroT3: {
+    sourceUrl: "https://www.capoverdecase.com/pt/property/appartamento-predio-medicentro-dr-mario-2/",
+    source: "CapoVerdeCase",
+    agencyReference: "RH-8962-property",
+    locality: "Madeiralzinho, Mindelo, São Vicente",
+    type: "Apartamento T3 com suíte e varanda",
+    area: "Não indicada",
+    priceEvidence: [
+      "14.500.000 $ — detalhe da ficha individual",
+      "132 EUR — valor apresentado no cartão da página inicial"
+    ],
+    status: "source_price_conflict_historical_identity_pending",
+    decision: "A ficha individual identifica tipologia, zona e preço em moeda não normalizada; o cartão de catálogo mostra 132 EUR, valor incompatível. Não corrigir por inferência. Pedir confirmação à agência e não contar como novo."
+  },
+  lasRochasPortfolio: {
+    sourceUrl: "https://www.capoverdecase.com/pt/property/appartamenti-las-rochas-aparthotel-2/",
+    source: "CapoVerdeCase",
+    agencyReference: "RH-8971-property",
+    locality: "Las Rochas, Mindelo, São Vicente",
+    type: "Carteira de apartamentos T1 e T2 no empreendimento",
+    area: "Não indicada por fração",
+    price: "Desde 89.000 EUR",
+    status: "development_portfolio_not_additional_unit",
+    decision: "Referência de carteira/projeto; não somar ao T2 individual RH-8958 nem contar tipologias T1/T2 como unidades sem identificação de fração."
+  },
+  control: {
+    individualPropertyPagesReviewed: 5,
+    developmentPortfolioPagesReviewed: 1,
+    sourcePriceConflictsPreserved: 2,
+    possibleProjectGroupingCases: 1,
+    confirmedNewUniqueProperties: 0,
+    confirmedDuplicatesAgainstHistorical299: 0,
+    historical299Changed: false,
+    publicListingsCreated: 0,
+    supabaseMutations: 0,
+    note: "Seis páginas foram consultadas; cinco identificam anúncios individuais e uma descreve carteira de empreendimento. Nenhuma foi adicionada aos 299. A correspondência com o inventário histórico continua pendente de fração, morada, fotografias ou confirmação da agência."
+  }
+} as const;
