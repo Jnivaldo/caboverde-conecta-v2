@@ -497,6 +497,8 @@ export const crossPhasePropertyReconciliation = {
         "ID_138 é página de gama Sabura Residence e não prova que a unidade MUDDA.0033E seja exatamente a mesma fração.",
         "ID_162 identifica Raphis, Bloco H, Fração CD; não assumir comodidades ou condomínio Vila Verde além do que a ficha de unidade confirma.",
         "ID_161 discrimina área interior e varanda; preservar total de 68,19 m² sem confundir com área interior."
+        "ID_161: a página individual detalhada classifica o imóvel como T0, mas versões da listagem/índice apresentam T1; manter T0 provisoriamente e sinalizar a divergência de tipologia para confirmação documental."
+        , "ID_162: uma página chama o empreendimento Vila Verde/Raphis e outra ficha de certidão destaca apenas Raphis; preservar ambos os nomes e a identificação firme Bloco H, Fração CD, sem inferir outros dados do condomínio."
       ],
       decision: "Registar seis oportunidades individuais com as referências Overseas, manter três relações como possíveis sobreposições/projeto, e não criar fichas para todas as unidades do quadro Sal & Sol. Não alterar o total histórico 299 nem o número de propriedades físicas confirmadas."
     }
