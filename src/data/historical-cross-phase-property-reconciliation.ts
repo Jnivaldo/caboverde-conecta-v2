@@ -451,6 +451,54 @@ export const crossPhasePropertyReconciliation = {
         "Nenhuma das cinco referências prova, por si só, novidade cadastral face aos 299 históricos."
       ],
       decision: "Registar cinco novas oportunidades de ficha com as respetivas referências e URLs, mantendo projetos agrupados e divergências explícitas. Não alterar o total histórico 299 nem o contador de imóveis físicos confirmados."
+    },
+    {
+      id: "SAL-09",
+      project: "Ofertas Overseas Cape Verde — Santa Maria, Sal, Ponta Preta e Algodoeiro",
+      classification: "6_new_ficha_opportunities_identified_plus_3_possible_cross_listing_links",
+      evidence: "Seis referências individuais Overseas foram verificadas e não aparecem nos cinco ficheiros internos consultados. Também foram encontradas três ligações de projeto/possível duplicação que não devem gerar novas fichas líquidas automaticamente.",
+      additionalIndividualReferences: [
+        { reference: "ID_123", type: "T1", area: "73,61 m²", price: "135.200 EUR", project: "Sal & Sol Apartments, Bloco A, rés-do-chão, apartamento 01 — Law", state: "Disponível segundo tabela datada de agosto de 2026; reconfirmar", source: "https://www.overseascapeverde.com/en/property-detail/apartment-portim%C3%A3o-property-housing-residential-sale/890046" },
+        { reference: "ID_124", type: "T2", area: "110,75 m²", price: "187.200 EUR", project: "Sal & Sol Apartments, Bloco B, rés-do-chão, apartamento 02 — Left", state: "Disponível segundo tabela datada de agosto de 2026; reconfirmar", source: "https://www.overseascapeverde.com/en/property-detail/apartment-sal-nossa-senhora-das-dores-for-sale-2-bedrooms-110-meters/890392" },
+        { reference: "ID_031", type: "T2", area: "77,64 m² interior + 9,71 m² varanda; 87,56 m² indicados na página", price: "260.000 EUR", project: "Projeto residencial à entrada de Santa Maria, 2.º piso, frente, vista mar; nome do edifício não identificado", source: "https://www.overseascapeverde.com/en/detalhe-propriedade/novo-apartamento-t2-com-vista-mar-%C3%A0-venda-santa-maria-ilha-do-sal-apartamento-%C3%A0-venda-em-santa-maria-apartamento-com-dois-quartos-na-ilha-do-sal/802648" },
+        { reference: "ID_033", type: "T2", area: "92,31 m² interior + 5,60 m² varanda; 97,91 m² total indicado", price: "240.000 EUR", project: "Projeto residencial à entrada de Santa Maria, apartamento traseiro; nome do edifício não identificado", source: "https://www.overseascapeverde.com/en/detalle-propiedad/nuevo-apartamento-de-2-dormitorios-con-balcon-en-venta-en-santa-maria-isla-de-sal/803456" },
+        { reference: "ID_161", type: "T0 / Studio", area: "54,30 m² interior + 13,89 m² varanda = 68,19 m² total", price: "79.950 EUR", project: "SOL by Meliá Dunas Family Fun, Bloco 12, 2.º andar, Algodoeiro, Santa Maria", source: "https://www.overseascapeverde.com/detalhe-propriedade/ilha-do-sal-sal/919114", costs: "Condomínio 198 EUR/mês; IUP 325 EUR/ano" },
+        { reference: "ID_162", type: "T2", area: "121,92 m²", price: "135.000 EUR", project: "Raphis / Vila Verde, Bloco H, Fração CD, rés-do-chão, Ponta Preta, Santa Maria", source: "https://www.overseascapeverde.com/detalhe-propriedade/apartamento-t2-sem-mobilia-ponta-preta-santa-maria-ilha-do-sal/919154", identity: "A página identifica Bloco H, Fração CD; é a evidência de unidade mais forte neste grupo." }
+      ],
+      groupedProjectSchedule: {
+        project: "Sal & Sol Apartments",
+        sourceReference: "ID_123 / projeto com lista de preços",
+        totalUnitsInSchedule: 20,
+        statusDate: "Agosto de 2026",
+        statusSnapshot: "13 unidades assinaladas como disponíveis e 7 reservadas no quadro publicado nessa data; não representa disponibilidade atual.",
+        decision: "Manter o projeto agrupado. Apenas ID_123 e ID_124 entram como duas oportunidades individualizadas, pois têm referência de anúncio, bloco, piso e posição próprios. Não criar 20 fichas com base apenas na tabela."
+      },
+      possibleDuplicateAndProjectLinks: [
+        { externalReference: "ID_053", source: "https://www.overseascapeverde.com/pt/detalle-propiedad/apartamentos-de-1-dormitorio-en-salinas-residence-en-santa-maria-isla-de-sal/813085", description: "T1 no Salinas Residence, 49,28 m², 145.600 EUR; apresenta uma gama de T1 de 49,28 a 52,68 m².", internalCandidates: ["MUDDA.0026Z.86", "MUDDA.0026AC.86"], classification: "possible_duplicate", reason: "Mesmo empreendimento e área de 49,28 m², mas preço, gama de áreas e identificação de bloco/fração não coincidem. Não fundir." },
+        { externalReference: "ID_054", source: "https://www.overseascapeverde.com/en/list?page=8", description: "T2 no Salinas Residence, 101,91 m² interiores / 110,11 m² total, desde 268.000 EUR.", internalCandidates: ["MUDDA.0026AB.86"], classification: "possible_duplicate", reason: "Empreendimento e área total aproximam-se; o preço e a área interior diferem. Confirmar bloco/fração e planta." },
+        { externalReference: "ID_138", source: "https://www.overseascapeverde.com/pt/detalle-propriedad/ilha-do-sal-sal/898338", description: "Sabura Residence, portefólio de T0 com áreas indicadas entre 31,29 e 45,90 m², preços desde 99.000 EUR.", internalCandidates: ["MUDDA.0033E.86"], classification: "possible_project_overlap", reason: "Mesmo empreendimento, preço de entrada semelhante e área mínima próxima de 31 m²; ID_138 é página de projeto/gama, não identifica a fração específica de MUDDA.0033E.86." }
+      ],
+      reconciliation: {
+        currentCandidateFileExactReferenceMatches: 0,
+        crossPhaseAuditExactReferenceMatches: 0,
+        phaseTwoAuditExactReferenceMatches: 0,
+        islandsReconciliationExactReferenceMatches: 0,
+        historical41FichasCrosswalkExactReferenceMatches: 0,
+        newFichaOpportunitiesIdentified: 6,
+        possibleCrossListingLinks: 3,
+        confirmedNewUniquePhysicalProperties: 0,
+        historical299Comparison: "Pendente — a lista-mãe original dos 299 não foi recuperada."
+      },
+      qualityNotes: [
+        "ID_123 e ID_124 pertencem ao mesmo empreendimento Sal & Sol, mas são unidades comerciais individualizadas em blocos/posições diferentes.",
+        "O quadro de 20 unidades Sal & Sol informa estados em agosto de 2026; os 13 estados 'disponível' são históricos e exigem confirmação atual.",
+        "ID_031 e ID_033 parecem pertencer a um projeto à entrada de Santa Maria; mantê-los separados pelas áreas, posição frente/traseira e preços, mas sem afirmar frações confirmadas.",
+        "ID_053 e ID_054 são páginas de gama/projeto Salinas Residence; são possíveis sobreposições com referências MUDDA, não duplicados confirmados.",
+        "ID_138 é página de gama Sabura Residence e não prova que a unidade MUDDA.0033E seja exatamente a mesma fração.",
+        "ID_162 identifica Raphis, Bloco H, Fração CD; não assumir comodidades ou condomínio Vila Verde além do que a ficha de unidade confirma.",
+        "ID_161 discrimina área interior e varanda; preservar total de 68,19 m² sem confundir com área interior."
+      ],
+      decision: "Registar seis oportunidades individuais com as referências Overseas, manter três relações como possíveis sobreposições/projeto, e não criar fichas para todas as unidades do quadro Sal & Sol. Não alterar o total histórico 299 nem o número de propriedades físicas confirmadas."
     }
   ],
   aggregateControls: {
@@ -458,7 +506,7 @@ export const crossPhasePropertyReconciliation = {
     phaseTwoNewFichas: 35,
     crossPhaseReviewClusters: 22,
     crossPhaseConfirmedSyndicationGroups: 1,
-    sourceRecoveryNewFichaOpportunities: 34,
+    sourceRecoveryNewFichaOpportunities: 40,
     sourceRecoveryConfirmedNewUniquePhysicalProperties: 0,
     candidateReferenceLinksAdded: 6,
     newFichasAfterCrossPhaseDeduplication: null,
@@ -472,7 +520,7 @@ export const crossPhasePropertyReconciliation = {
   },
   nextActions: [
     "Rever os 22 grupos de cruzamento com fotografias, endereços completos, referências de fração e fontes primárias.",
-    "Confrontar as 34 oportunidades de ficha identificadas em SAL-05 a SAL-08 com a lista-mãe histórica quando for recuperada.",
+    "Confrontar as 40 oportunidades de ficha identificadas em SAL-05 a SAL-09 com a lista-mãe histórica quando for recuperada.",
     "Resolver os candidatos do Registo Mestre v2 e os 71 códigos internos sem confundir referências de agência com imóveis físicos.",
     "Recuperar a lista-mãe original dos 299 para fechar a reconciliação histórica.",
     "Só depois calcular o total líquido de novas fichas e, separadamente, o total de novos imóveis físicos confirmados."
