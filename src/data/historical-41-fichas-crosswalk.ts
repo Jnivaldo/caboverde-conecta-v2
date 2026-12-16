@@ -650,3 +650,214 @@ export const historicalFichas32To40RecoveryControl = {
   supabaseMutations: 0,
   note: "A recuperação disponível ainda não permite atribuir com segurança as oito referências AL46V–CLA052V às fichas 34–40. Não usar a ordem da lista como numeração. O preço de ID_073 requer validação prioritária no original."
 } as const;
+
+
+/**
+ * Reforço de fontes originais e recuperação completa disponível das fichas
+ * 38–40. Referências adicionais sem numeração segura ficam em fila separada.
+ * URLs são fontes de pesquisa; não representam confirmação de disponibilidade.
+ */
+export const historicalFichas38To40Details = [
+  {
+    historicalFicha: 38,
+    island: "Santo Antão",
+    locality: "Porto Novo",
+    type: "Apartamento T3",
+    area: "96 m²",
+    rooms: "3 quartos",
+    bathrooms: "2 casas de banho",
+    floor: "3.º andar",
+    features: "Vista para o mar.",
+    source: "AMICV",
+    sourceContact: "+238 952 27 47 (contacto AMICV recuperado no contexto)",
+    originalUrl: null,
+    status: "historical_detail_recovered_original_url_missing",
+    note: "Não confundir com o candidato de terreno em Porto Novo; tipologia e natureza do imóvel são diferentes."
+  },
+  {
+    historicalFicha: 39,
+    island: "Santo Antão",
+    locality: "Chã de Igreja, Ribeira Grande",
+    type: "Propriedade com casas de hóspedes",
+    area: "172 m²",
+    features: "Jardim, terraço e vista para o mar; número de unidades de alojamento por confirmar.",
+    source: null,
+    originalUrl: null,
+    status: "historical_detail_recovered_original_source_missing",
+    note: "O candidato T3 de 134 m² em Chã de Igreja não foi considerado o mesmo imóvel; área e descrição divergem."
+  },
+  {
+    historicalFicha: 40,
+    island: "Boa Vista",
+    locality: "Sal Rei",
+    development: "Azul Tower",
+    type: "Apartamento T2",
+    area: "87 m² úteis / 107 m² brutos",
+    rooms: "2 quartos",
+    bathrooms: "2 casas de banho",
+    features: "Varanda, dois elevadores e rooftop com piscina infinity; empreendimento indicado com cerca de 42 unidades; em construção.",
+    source: "Grupo Marranas",
+    price: "Sob consulta",
+    originalUrl: null,
+    status: "historical_detail_recovered_fraction_identity_pending",
+    note: "Não multiplicar as cerca de 42 unidades do empreendimento em anúncios. Não associar aos candidatos Blue Luxury Tower: o nome do empreendimento é diferente."
+  }
+] as const;
+
+export const boaVistaOriginalReferenceRecovery = [
+  {
+    sourceReference: "AL46V",
+    property: "Apartamento T3",
+    locality: "Sal Rei — Riba de Alto",
+    area: "125 m²",
+    price: "265.000 EUR",
+    source: "Boavista2000",
+    originalUrl: "https://boavista2000.com/pt/immobili/apartamento-espacoso-com-vista-mar-e-janelas-panoramicas-sal-rei/",
+    assessment: "reference_recovered_candidate_match_pending",
+    note: "Três quartos, duas casas de banho e vista panorâmica. A referência também aparece em páginas de catálogo; usar AL46V como chave para evitar duplicar cópias do mesmo anúncio."
+  },
+  {
+    sourceReference: "TRT001V",
+    property: "Moradia T3",
+    locality: "Sal Rei",
+    area: "177,25 m²",
+    price: "210.000 EUR",
+    source: "Boa Vista Cabo Verde / BoavistaOfficial",
+    originalUrl: "https://www.boavistaofficial.com/it/property_category/villa/",
+    assessment: "reference_recovered_candidate_match_pending",
+    note: "O catálogo confirma referência, preço, localização, área e tipologia. A página de categoria é fonte de catálogo, não URL individual."
+  },
+  {
+    sourceReference: "PDC005V",
+    property: "Apartamento T2 — Pérola da Cruz",
+    locality: "Praia da Cruz, Sal Rei",
+    area: "111,75 m² de venda; 94 m² úteis brutos; terraço 20 m²",
+    price: "230.000 EUR",
+    source: "Boa Vista Cabo Verde / BoavistaOfficial",
+    originalUrl: "https://www.boavistaofficial.com/it/property/pdc005v/",
+    assessment: "reference_recovered_candidate_match_pending",
+    note: "Dois quartos, duas casas de banho, mobilado, piscina comum e vista mar. Não confundir com outros T2 da Praia da Cruz de áreas/preços diferentes."
+  },
+  {
+    sourceReference: "SUE011V",
+    property: "Terreno para construção",
+    locality: "Entrada de Sal Rei, zona EN-BV-01",
+    area: "2.712,1 m²",
+    price: "283.500 EUR",
+    source: "Morabeza Real Estate",
+    originalUrl: "https://morabezarealestate.com/properties/land-for-sale-sal-rei-boa-vista/",
+    assessment: "reference_recovered_candidate_match_pending",
+    note: "Próximo da estrada principal e Praia de Estoril. Confirmar limites, registo e disponibilidade."
+  },
+  {
+    sourceReference: "CLA047V",
+    property: "Terreno urbano",
+    locality: "Rochinha, Sal Rei",
+    area: "250 m²",
+    price: "Não recuperado na página consultada",
+    source: "Morabeza Real Estate (anúncio distribuído no Rightmove)",
+    originalUrl: "https://www.rightmove.co.uk/properties/92608482",
+    assessment: "reference_recovered_candidate_match_pending",
+    note: "Lote com duas frentes, próximo de Praia da Cruz. Não associar ao lote de 261 m² em Calheta; localidade e área diferem."
+  },
+  {
+    sourceReference: "DEN001V",
+    property: "Terreno",
+    locality: "Entrada de Estância de Baixo, Boa Vista",
+    area: "Aproximadamente 200 m²",
+    price: "11.000 EUR",
+    source: "Morabeza Real Estate (anúncio distribuído no Rightmove)",
+    originalUrl: "https://www.rightmove.co.uk/properties/94562604",
+    assessment: "reference_recovered_candidate_match_pending",
+    note: "O anúncio identifica a referência DEN001V. Não confundir com CLA047V (Rochinha, 250 m²): são localidades e áreas diferentes."
+  },
+  {
+    sourceReference: "CLA061V",
+    property: "Mini box / espaço de arrumação",
+    locality: "Zona Industrial de Sal Rei, junto à Emicela",
+    area: "5,64 m²",
+    price: "11.000 EUR",
+    source: "Morabeza Real Estate",
+    originalUrl: "https://morabezarealestate.com/properties/mini-box-for-sale-sal-rei-industrial-zone/",
+    assessment: "reference_recovered_candidate_match_pending",
+    note: "Espaço de armazenamento/apoio comercial, não habitação. Classificar como imóvel comercial/arrumos, não como apartamento."
+  },
+  {
+    sourceReference: "CLA052V",
+    property: "Estúdio T0 — empreendimento CA TO",
+    locality: "João Questão / Praia do Estoril, Sal Rei",
+    area: "44 m² interiores + terraço 9,2 m²",
+    price: "55.000 EUR",
+    source: "Morabeza Real Estate",
+    originalUrl: "https://morabezarealestate.com/properties/new-development-ca-to-joao-questao-boa-vista/",
+    assessment: "reference_recovered_candidate_match_pending",
+    note: "Projeto em desenvolvimento; disponibilidade e fração concreta devem ser confirmadas. Não confundir com o candidato Ca' Jinny T2 de 99 m² em João Questão."
+  }
+] as const;
+
+export const boaVistaOriginalReferenceCrosscheck = [
+  {
+    sourceReference: "AL46V",
+    candidateIds: [],
+    assessment: "no_exact_match_found_in_current_candidate_file",
+    reason: "O ficheiro atual não contém candidato T3 em Riba de Alto/Sal Rei de 125 m² com a referência AL46V. Não prova novidade perante a base histórica 299."
+  },
+  {
+    sourceReference: "TRT001V",
+    candidateIds: [],
+    assessment: "no_exact_match_found_in_current_candidate_file",
+    reason: "Não foi localizado candidato com referência, moradia T3 e área 177,25 m² em Sal Rei."
+  },
+  {
+    sourceReference: "PDC005V",
+    candidateIds: [],
+    assessment: "no_exact_match_found_in_current_candidate_file",
+    reason: "O ficheiro atual não contém correspondência com Pérola da Cruz, T2, 111,75 m² e referência PDC005V. Manter separado de outros T2 de Praia da Cruz/Cabral."
+  },
+  {
+    sourceReference: "SUE011V",
+    candidateIds: [],
+    assessment: "no_exact_match_found_in_current_candidate_file",
+    reason: "Não foi localizado terreno em Sal Rei com 2.712,1 m². Os lotes L661/L663/L664 e o conjunto de quatro lotes são outros candidatos, com áreas e identidades diferentes."
+  },
+  {
+    sourceReference: "CLA047V",
+    candidateIds: ["CV-IMO-BOAVISTA-CALHETA-TERRENO-261"],
+    assessment: "not_same_on_current_evidence",
+    reason: "O candidato em Calheta tem 261 m² e localidade diferente; CLA047V é um lote de 250 m² em Rochinha, Sal Rei."
+  },
+  {
+    sourceReference: "DEN001V",
+    candidateIds: [],
+    assessment: "no_exact_match_found_in_current_candidate_file",
+    reason: "Não foi localizado candidato com referência DEN001V, entrada de Estância de Baixo e cerca de 200 m²."
+  },
+  {
+    sourceReference: "CLA061V",
+    candidateIds: [],
+    assessment: "no_exact_match_found_in_current_candidate_file",
+    reason: "Não foi localizado mini box de 5,64 m² na zona industrial/Emicela. A natureza comercial/arrumos também difere dos candidatos habitacionais."
+  },
+  {
+    sourceReference: "CLA052V",
+    candidateIds: ["CV-IMO-BOAVISTA-CA-JINNY-T2-99"],
+    assessment: "not_same_on_current_evidence",
+    reason: "CLA052V é estúdio T0 de 44 m² no empreendimento CA TO; o candidato Ca' Jinny é T2 de 99 m². João Questão é insuficiente para fundir."
+  }
+] as const;
+
+export const historicalFichas34To40RecoveryControl = {
+  ficha38To40DetailsRecovered: 3,
+  originalUrlsRecoveredForFichas38To40: 0,
+  additionalBoaVistaReferencesWithSourceEvidence: 8,
+  exactMatchesConfirmed: 0,
+  possibleMatchesConfirmed: 0,
+  sameLocalityOnlyOrDifferentCandidate: ["CLA047V", "CLA052V"],
+  noExactCandidateFound: ["AL46V", "TRT001V", "PDC005V", "SUE011V", "DEN001V", "CLA061V"],
+  confirmedNewUniqueProperties: 0,
+  confirmedDuplicates: 0,
+  historical299Changed: false,
+  publicListingsCreated: 0,
+  supabaseMutations: 0,
+  note: "As referências foram recuperadas em fontes públicas e comparadas com o ficheiro atual de candidatos. A ausência de correspondência neste ficheiro não demonstra novidade perante a lista histórica integral de 299. As referências adicionais não foram atribuídas a números de ficha sem prova."
+} as const;
