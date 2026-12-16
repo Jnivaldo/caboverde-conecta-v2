@@ -1,0 +1,220 @@
+/**
+ * Reconciliação transversal — auditorias retroativas fase 1 e fase 2.
+ *
+ * Este ficheiro compara as rondas 4–14 e as referências internas que estão
+ * efetivamente recuperadas no branch. "Sem correspondência encontrada" significa
+ * apenas que não foi localizado par nos registos de trabalho acessíveis; NÃO prova
+ * novidade face à lista histórica integral de 299, que continua por recuperar.
+ *
+ * Não altera o total histórico 299, não cria anúncios públicos e não altera Supabase.
+ */
+export const crossPhasePropertyReconciliation = {
+  scope: {
+    branch: "feat/national-core-five-categories",
+    phaseOneFile: "src/data/historical-retroactive-classification-audit.ts",
+    phaseTwoFile: "src/data/historical-retroactive-classification-audit-phase-two.ts",
+    comparedWorkingSources: [
+      "src/data/property-research-candidates.ts",
+      "src/data/historical-41-fichas-crosswalk.ts",
+      "src/data/historical-fichas-recovery.ts",
+      "src/data/boa-vista-second-pass-reconciliation.ts",
+      "src/data/historical-fichas-1-20-gap-audit.ts",
+      "src/data/historical-islands-reconciliation.ts",
+      "Registo Mestre Imobiliário v2 — 20 linhas, conforme inventário de trabalho"
+    ],
+    phaseOne: {
+      casesReviewed: 12,
+      newFichasIdentified: 5,
+      possibleDuplicates: 2,
+      confirmedDuplicateGroups: 3,
+      groupedDevelopments: 1,
+      insufficientData: 1
+    },
+    phaseTwo: {
+      newFichasIdentified: 35,
+      possibleDuplicates: 4,
+      confirmedDuplicateGroups: 1,
+      groupedDevelopments: 12,
+      insufficientData: 0
+    },
+    countingRule: "As contagens de cada fase não podem ser somadas para obter fichas transversais únicas antes de resolver os cruzamentos abaixo."
+  },
+  crossReferences: [
+    {
+      id: "X01",
+      records: ["fase 1: monteSossegoT3_103m2", "fase 2: capoverdeCaseMonteSossegoT3"],
+      decision: "possible_duplicate",
+      reason: "Ambos apontam para T3 em Monte Sossego. A fase 1 contém referência APT-0028-EX-06 e área 103 m²; a referência CapoVerdeCase RH-9109 tem descrição compatível, mas a área/endereço/fração não foram recuperados de forma suficiente para confirmar identidade.",
+      action: "Manter uma ligação de possível duplicado; não abrir segunda ficha autónoma nem fundir definitivamente até comparar fotografias, morada e fração.",
+      sources: [
+        "https://amicv.cv/property/t3-monte-sossego-4/",
+        "https://www.capoverdecase.com/pt/property/apartamento-monte-sossego/"
+      ]
+    },
+    {
+      id: "X02",
+      records: ["fase 1: altoFortimPenthouseCrossPortal", "fase 2: altoFortimT3Penthouse"],
+      decision: "same_offer_likely_single_research_ficha",
+      reason: "Tipologia T3, área 221 m², piscina e terraço coincidem. A fase 1 já ligava as referências AMICV e Casa Cabo Verde com preços divergentes de 350.000/380.000 EUR; a fase 2 recuperou a página individual AMICV. A página geral do edifício é um grupo, não uma segunda penthouse.",
+      action: "Tratar como um único núcleo de oferta/ficha de investigação, preservando os preços e fontes em conflito. Não somar como duas fichas novas.",
+      sources: [
+        "https://amicv.cv/property/t3-penthouse-alto-fortim/",
+        "https://casacaboverde.com/pt/listings/sao-vicente",
+        "https://amicv.cv/city/mindelo/",
+        "https://amicv.cv/property/predio-alto-fortim-t2-e-t3/"
+      ]
+    },
+    {
+      id: "X03",
+      records: ["fase 2: salOverseasT2ID012", "candidato interno: CV-IMO-SAL-SANTAMARIA-LEME-BEDJE-T2", "crosswalk: lote histórico não numerado — T2 77,64 m²"],
+      decision: "possible_duplicate",
+      reason: "As áreas 77,64 m² e 77,5 m² são muito próximas e ambas as referências apontam para T2 em Santa Maria/Leme Bedje. A ficha histórica não conserva fração/endereço que prove identidade.",
+      action: "Manter um grupo de possível correspondência com as três referências ligadas; não contar três imóveis nem fundir como confirmado.",
+      sources: [
+        "https://www.overseascapeverde.com/detalhe-propriedade/apartamento-t2-em-%C3%A0-venda-em-santa-maria-apartamento-%C3%A0-venda-na-ilha-do-sal/781062"
+      ]
+    },
+    {
+      id: "X04",
+      records: ["fase 2: salLemeBedjeT2_90", "candidato interno: CV-IMO-SAL-SANTAMARIA-LEME-BEDJE-T2"],
+      decision: "not_same_on_current_evidence",
+      reason: "O T2 de 90 m² tem área materialmente diferente do candidato de 77,5 m². O nome do empreendimento, por si só, não identifica a mesma fração.",
+      action: "Manter ficha de oportunidade separada; identidade física continua pendente face ao histórico dos 299.",
+      sources: ["https://www.imoveis.cv/property/dvn6upgq-apartamento-santa-maria-sal"]
+    },
+    {
+      id: "X05",
+      records: ["fase 2: ccoreChaAlecrimT2First", "fase 2: ccoreChaAlecrimT2Third", "candidatos internos: CV-IMO-SV-MINDELO-CHA-ALECRIM-T2-A e CV-IMO-SV-MINDELO-CHA-ALECRIM-T2-B", "referência agrupada: amicvChaAlecrimTwoT2"],
+      decision: "same_project_possible_unit_links",
+      reason: "Existem duas referências CCore de T2 com 92 m² e duas entradas internas de T2 com 92 m², além de uma página agrupada que descreve dois T2 em pisos diferentes. A informação aponta para o mesmo conjunto de oportunidades, mas não liga inequivocamente cada código a cada fração.",
+      action: "Agrupar as referências no mesmo conjunto de reconciliação; conservar duas oportunidades candidatas, sem contar unidades físicas adicionais até confirmar pisos/frações e fotografias.",
+      sources: [
+        "https://casacaboverde.com/listing/2-bedroom-apartment-mindelo-sao-vicente/ccore_913238",
+        "https://casacaboverde.com/listing/2-bedroom-apartment-mindelo-sao-vicente/ccore_916899",
+        "https://www.imoveis.cv/property/qdajswng-apartamento"
+      ]
+    },
+    {
+      id: "X06",
+      records: ["fase 2: chaAlecrimT2Garage91", "candidatos internos: T2 Chã de Alecrim 92 m²"],
+      decision: "not_same_on_current_evidence",
+      reason: "O anúncio APT-0058-EX-05 descreve T2 de 91 m² mais garagem de 19 m² e primeiro andar. Os candidatos CCore são 92 m² sem a mesma referência de garagem; não há fração coincidente.",
+      action: "Manter separado dos T2 de 92 m²; não fundir apenas pela proximidade da área.",
+      sources: ["https://amicv.cv/property/t2-cha-de-alecrim-com-garagem/"]
+    },
+    {
+      id: "X07",
+      records: ["referência adicional Imobisol 000367 — Palmarejo T3 120 m²", "Registo Mestre v2: CV-IMO-SANTIAGO-PRAIA-PALMAREJO-T3-120"],
+      decision: "strong_possible_duplicate",
+      reason: "Tipologia T3, área 120 m² e preço 13.750.000 CVE coincidem com o registo mestre. Falta comparação de fotografias, morada completa e identificador da fração.",
+      action: "Ligar como possível duplicado forte; manter uma única contagem provisória até validação visual/documental.",
+      sources: ["https://www.homescapeverde.com/pt/properties/apartamento-t3-418617"]
+    },
+    {
+      id: "X08",
+      records: ["fase 1: fonteInesRibeirinhaT2", "registos internos consultados: T2 de São Vicente/Fonte Inês"],
+      decision: "no_exact_match_in_accessible_working_records",
+      reason: "A oferta AMICV T2 de 168 m² não tem correspondência exata recuperada nos candidatos acessíveis. A proximidade geográfica a outros T2 não é suficiente para fundir.",
+      action: "Manter uma ficha interna identificada; marcar confronto com a lista histórica integral de 299 como pendente, não como imóvel novo confirmado.",
+      sources: [
+        "https://amicv.cv/property/t2-fonte-ines-ribeirinha/",
+        "https://amicv.cv/en/property/t2-fonte-ines-ribeirinha-2/"
+      ]
+    },
+    {
+      id: "X09",
+      records: ["fase 1: monteSossegoT2_116m2", "fase 2: amicvMonteSossegoT2 82 m²"],
+      decision: "not_same_on_current_evidence",
+      reason: "As áreas publicadas são 116 m² e 82 m², respetivamente. A localização alargada e a tipologia T2 coincidem, mas as áreas e descrições não demonstram identidade.",
+      action: "Manter fichas de oportunidade separadas, ligadas ao mesmo bairro para revisão; não fundir.",
+      sources: [
+        "https://amicv.cv/en/property/t2-monte-sossego-lima-high-school/",
+        "https://amicv.cv/property/t2-monte-sossego-cha-de-cemiterio-liceu-lima/"
+      ]
+    },
+    {
+      id: "X10",
+      records: ["fase 1: santaFilomenaT2DeluxeDuplicatePages", "fase 2: páginas/unidades de Santa Filomena"],
+      decision: "distinct_offer_groups_on_current_evidence",
+      reason: "O T2 Deluxe de 133,03 m² e 205.000 EUR é uma oferta repetida em três páginas AMICV e já consolidada numa só ficha. As ofertas T3 rés-do-chão, T2 com piscina privada, T4 de 309 m² e T3 de 329 m² têm configurações próprias; os projetos Nascer do Sol, Princesinha, Palau e Rosy's continuam agrupados.",
+      action: "Conservar uma ficha para o T2 Deluxe repetido; manter as outras ofertas individualizadas apenas quando a descrição identifica a unidade e manter os projetos como grupos.",
+      sources: [
+        "https://amicv.cv/property/t2-deluxe-santa-filomena/",
+        "https://amicv.cv/property/t2-santa-filomena-compiscina/",
+        "https://amicv.cv/en/property/t2-deluxe-santa-filomena-2/",
+        "https://amicv.cv/property/t2-com-piscina-t3-rdc-santa-filomena/"
+      ]
+    },
+    {
+      id: "X11",
+      records: ["fase 1: norteDeBaiaDuplexT3Syndication"],
+      decision: "confirmed_syndication_single_offer",
+      reason: "A referência São00290, tipologia T3, área 70 m² e descrição coincidem entre AMICV e Comprar em Cabo Verde.",
+      action: "Manter uma única ficha de oferta com duas fontes e preservar ambos os preços.",
+      sources: [
+        "https://amicv.cv/en/property/duplex-t3-norte-de-baia-2/",
+        "https://compraremcaboverde.com/propriedades/comprar-duplex-3-quartos-vista-mar-bairro-norte-de-baia"
+      ]
+    },
+    {
+      id: "X12",
+      records: ["Boa Vista: AL10V", "Boa Vista: AL11V", "Boa Vista: AL12V", "Boa Vista: AL05V"],
+      decision: "same_development_distinct_references_unit_identity_pending",
+      reason: "AL10V e AL11V têm a mesma área interior (69,28 m²), mas terraços e preços ligeiramente diferentes; AL12V e AL05V têm áreas interiores diferentes. Todas pertencem ao B1 Residences. Não há planta/número de fração que prove se AL10V e AL11V são duas unidades físicas.",
+      action: "Preservar quatro referências ligadas ao projeto; não fundir AL10V/AL11V nem contá-las como duas unidades confirmadas sem planta ou fração.",
+      sources: []
+    },
+    {
+      id: "X13",
+      records: ["Boa Vista: CDG036V", "Boa Vista: AL037V"],
+      decision: "same_development_different_floor_and_area_unit_identity_pending",
+      reason: "Ambas são T2 em Blue Luxury Tower, mas CDG036V é descrita no 5.º piso com 107,69 m² + terraço 23,1 m²; AL037V no 6.º piso com 90,04 m² + terraço 19,7 m². Manter referências distintas, sem prova cadastral de duas frações.",
+      action: "Não fundir; também não declarar duas propriedades físicas confirmadas até obter os números das frações.",
+      sources: []
+    },
+    {
+      id: "X14",
+      records: ["Boa Vista: AL066V", "Boa Vista: AL70V", "Boa Vista: AL042V"],
+      decision: "locality_only_no_merge",
+      reason: "As referências de Praia de Cabral têm tipologias/áreas distintas: AL066V T2 86 m², AL70V T2 66 m² e AL042V T3 140 m². A localidade comum não demonstra que sejam a mesma unidade.",
+      action: "Manter referências separadas e pendentes de endereço/fração/fotografias; não fundir por localidade.",
+      sources: []
+    },
+    {
+      id: "X15",
+      records: ["fase 1: ribeiraDeJuliaoLand200m2", "histórico recuperado: terreno Ribeira de Julião 225 m²"],
+      decision: "possible_duplicate",
+      reason: "A localidade coincide, mas a área publicada é 200 m² face a 225 m² no registo histórico. A diferença justifica ficha de oportunidade separada; não prova parcela distinta.",
+      action: "Manter possível relação; comparar limites, localização precisa e documento do terreno antes de confirmar ou fundir.",
+      sources: ["https://amicv.cv/property/terreno-ribeira-de-juliao-200m2/"]
+    },
+    {
+      id: "X16",
+      records: ["fase 2: salPortoAntigoStudio"],
+      decision: "individual_ficha_with_source_conflict",
+      reason: "O anúncio apresenta 41 m² e título de estúdio, mas o detalhe do portal menciona dois quartos. É uma oportunidade individual identificada, com conflito de tipologia que não deve ser resolvido por inferência.",
+      action: "Manter ficha com tipologia em validação; não contar como unidade nova confirmada face aos 299.",
+      sources: ["https://www.imoveis.cv/property/whnopdls-estudio-santa-maria-sal"]
+    }
+  ],
+  aggregateControls: {
+    phaseOneNewFichas: 5,
+    phaseTwoNewFichas: 35,
+    crossPhasePotentialDuplicateLinks: 7,
+    crossPhaseConfirmedSyndicationGroups: 1,
+    newFichasAfterCrossPhaseDeduplication: null,
+    confirmedNewUniquePhysicalProperties: 0,
+    historicalBaseline299: 299,
+    historical299ListRecovered: false,
+    publicListingsCreated: 0,
+    supabaseMutations: 0,
+    automaticMerges: 0,
+    note: "O valor null é intencional: ainda não é tecnicamente defensável publicar um total transversal líquido enquanto a lista-mãe dos 299 e as frações de vários empreendimentos não forem recuperadas."
+  },
+  nextActions: [
+    "Rever os 16 cruzamentos acima com fotografias, endereços completos, referências de fração e fontes primárias.",
+    "Resolver os candidatos do Registo Mestre v2 e os 71 códigos internos sem confundir referências de agência com imóveis físicos.",
+    "Recuperar a lista-mãe original dos 299 para fechar a reconciliação histórica.",
+    "Só depois calcular o total líquido de novas fichas e, separadamente, o total de novos imóveis físicos confirmados."
+  ]
+} as const;
