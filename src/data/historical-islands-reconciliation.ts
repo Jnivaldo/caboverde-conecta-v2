@@ -1007,10 +1007,10 @@ export const december2026BatchTenSaoVicente = {
   },
   control: {
     individualListingPagesReviewed: 5,
-    developmentPagesReviewed: 3,
+    developmentPagesReviewed: 4,
     sameUrlPriceRevisionCases: 1,
     sourcePriceConflictsPreserved: 2,
-    groupedDevelopmentsNotMultiplied: 3,
+    groupedDevelopmentsNotMultiplied: 4,
     confirmedNewUniqueProperties: 0,
     confirmedDuplicatesAgainstHistorical299: 0,
     historical299Changed: false,
