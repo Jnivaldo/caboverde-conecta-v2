@@ -798,3 +798,73 @@ export const december2026BatchSevenSal = {
     note: "Oito páginas individuais foram recuperadas. Duas fichas pertencem ao mesmo empreendimento de 40 unidades e permanecem associadas ao projeto, sem multiplicação. Nenhuma ficha foi confirmada como nova propriedade única face à lista-mãe histórica ainda não recuperada."
   }
 } as const;
+
+/**
+ * Nona passagem de reconciliação — páginas individuais AMICV em Mindelo.
+ * Consulta de 16/12/2026. Referências comerciais não provam novidade face
+ * ao inventário histórico de 299, cuja lista-mãe continua por recuperar.
+ */
+export const december2026BatchNineSaoVicente = {
+  avenida12SetembroT2Penthouse: {
+    sourceUrl: "https://amicv.cv/property/t2-penthouse-avenida-12-setembro/",
+    source: "AMICV",
+    agencyReference: "APT-0022-SX-06",
+    locality: "Avenida 12 de Setembro / Fonte Cónego, Mindelo, São Vicente",
+    type: "Apartamento T2 penthouse",
+    area: "111 m²",
+    price: "17.850.000 CVE / 161.883 EUR",
+    floorOrStatus: "Sexto andar; prédio em construção; último T2 disponível segundo a página",
+    sourceEvidence: "A página individual identifica a referência APT-0022-SX-06, dois quartos, duas casas de banho, varanda, elevador e terraço comum panorâmico. A página de categoria também descreve a mesma referência como T2 no sexto andar.",
+    status: "individual_source_checked_historical_identity_pending",
+    decision: "A ficha individual e a entrada na página de categoria são o mesmo anúncio, não duas propriedades. Não multiplicar os T2/T3 do edifício nem contar como novo face aos 299 sem cruzamento com a lista-mãe."
+  },
+  mindeloCentroT3Pedonal: {
+    sourceUrl: "https://amicv.cv/property/t3-mindelocentro/",
+    source: "AMICV",
+    locality: "Centro da cidade, rua pedonal, Mindelo, São Vicente",
+    type: "Apartamento T3",
+    area: "180 m²",
+    price: "29.771.550 CVE / 270.000 EUR",
+    floorOrStatus: "Segundo andar; vendido sem mobília",
+    sourceEvidence: "A ficha individual descreve uma suíte, dois quartos, três casas de banho e pequena varanda com vista mar. Não apresenta número de fração nem referência comercial visível.",
+    status: "individual_source_checked_historical_identity_pending",
+    decision: "Manter como referência individual, sem fundir com outros T3 do centro por tipologia. Confirmar rua/número, fração e fotografias para confronto com o inventário histórico."
+  },
+  madeiralzinhoDuplexLoft: {
+    sourceUrl: "https://amicv.cv/property/duplex-t3-madeiralzinho/",
+    source: "AMICV",
+    locality: "Madeiralzinho, Mindelo, São Vicente",
+    type: "Duplex loft, tipologia de anúncio T1",
+    area: "119 m²",
+    price: "18.150.000 CVE / 164.603 EUR",
+    floorOrStatus: "Dois níveis; duas varandas",
+    sourceEvidence: "A página descreve cozinha open space, duas salas (uma em cada piso), uma suíte e três casas de banho. O cartão da categoria apresenta um quarto, embora o título antigo/link contenha T3; preservar a divergência de tipologia sem a corrigir por inferência.",
+    status: "individual_source_checked_type_conflict_historical_identity_pending",
+    decision: "Manter a designação e o conflito de tipologia documentados; não o fundir com os T3 de Madeiralzinho de 140 m² ou 150 m² nem com outras unidades sem prova de identidade."
+  },
+  madeiralzinhoT3Terrace140: {
+    sourceUrl: "https://amicv.cv/property/t3-madeiralzinho-com-amplo-terraco/",
+    source: "AMICV",
+    locality: "Madeiralzinho, Mindelo, São Vicente",
+    type: "Apartamento T3",
+    area: "140 m²",
+    price: "20.399.025 CVE / 185.000 EUR",
+    floorOrStatus: "Último andar; amplo terraço; sem mobília",
+    sourceEvidence: "A página individual indica três quartos, duas casas de banho e varanda/terraço com vista para a cidade. É diferente, nos dados publicados, do T3 de 150 m², primeiro andar, 18.500.000 CVE e referência APT-0030-EX-05.",
+    status: "separate_commercial_reference_physical_identity_pending",
+    relatedResearch: "december2026BatchEightSaoVicente.madeiralzinhoT3Syndication",
+    decision: "Não fundir com o T3 de 150 m²: áreas, piso e preço diferem. Também não declarar duas frações físicas confirmadas sem morada/fração ou confirmação da agência."
+  },
+  control: {
+    individualAgencyPagesReviewed: 4,
+    duplicateCategoryPageEntriesExcluded: 1,
+    sourceTipologyConflictsPreserved: 1,
+    sameLocalityDifferentListingReferencesKeptSeparate: 2,
+    confirmedNewUniqueProperties: 0,
+    confirmedDuplicatesAgainstHistorical299: 0,
+    historical299Changed: false,
+    publicListingsCreated: 0,
+    supabaseMutations: 0,
+    note: "Quatro páginas individuais foram verificadas. A página de categoria do T2 penthouse é uma repetição da ficha individual APT-0022-SX-06 e foi excluída como segunda unidade. O loft mantém divergência entre o título T3 e o detalhe de um quarto. O T3 de 140 m² é mantido separado da oferta T3 de 150 m², mas a distinção física ainda carece de confirmação de fração."
+  }
+} as const;
