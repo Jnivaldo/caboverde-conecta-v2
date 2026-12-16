@@ -165,6 +165,54 @@ export const crossPhasePropertyReconciliation = {
       sources: []
     },
     {
+      id: "X17",
+      records: ["candidato interno: BV-BLUE-LUXURY-T1-70", "Boa Vista: CDG035V"],
+      decision: "strong_same_reference_candidate",
+      reason: "Tipologia T1, área 70 m² e preço 99.400 EUR coincidem exatamente no resumo recuperado. O candidato interno já assinala CDG035V como a referência correspondente. A página individual/fração deve ser confrontada antes de eliminar a referência duplicada.",
+      action: "Tratar como um único núcleo de investigação com duas referências ligadas; não criar uma segunda ficha nem contar duas unidades.",
+      sources: []
+    },
+    {
+      id: "X18",
+      records: ["candidato interno: BV-BLUE-LUXURY-T2-90", "Boa Vista: AL037V"],
+      decision: "strong_possible_duplicate",
+      reason: "Ambos são T2 no Blue Luxury Tower e a área coincide praticamente: candidato 90 m²; AL037V 90,04 m² interiores + terraço 19,7 m². Falta comparar fotografias e fração.",
+      action: "Manter uma correspondência provável e uma só ficha de investigação; não fundir definitivamente sem confirmação da unidade.",
+      sources: []
+    },
+    {
+      id: "X19",
+      records: ["candidato interno: BV-BLUE-LUXURY-T2-108", "Boa Vista: CDG036V"],
+      decision: "strong_possible_duplicate",
+      reason: "O candidato de 108 m² corresponde aproximadamente aos 107,69 m² interiores de CDG036V, T2 no 5.º piso do Blue Luxury Tower. A referência AL037V é outra oferta T2 de 90,04 m² no 6.º piso; não deve ser confundida com este par.",
+      action: "Ligar candidato e CDG036V como provável mesma oferta; manter AL037V separado. Confirmar fotografias/fração antes da fusão final.",
+      sources: []
+    },
+    {
+      id: "X20",
+      records: ["Boa Vista: AL034V", "candidato interno: BV-BLUE-LUXURY-T2-108"],
+      decision: "not_same_on_current_evidence",
+      reason: "AL034V é T2 de 96,12 m² e o candidato Blue Luxury T2 é de 108 m², que tem correspondência mais forte com CDG036V (107,69 m²). Não fundir AL034V com o candidato de 108 m² apenas pelo nome do edifício.",
+      action: "Manter AL034V como referência separada, pendente de comparação própria.",
+      sources: []
+    },
+    {
+      id: "X21",
+      records: ["candidato interno: BV-CA-JINNY-T2-99", "referência histórica: AL031V"],
+      decision: "possible_duplicate",
+      reason: "Ambas as referências descrevem T2 de 99 m² em João Questão. O nome do imóvel/candidato Ca' Jinny e a referência AL031V precisam de confirmação por endereço e fotografias.",
+      action: "Manter ligadas como possível correspondência; não contar duas fichas nem confirmar identidade física.",
+      sources: []
+    },
+    {
+      id: "X22",
+      records: ["candidato interno: BV-B1-PENTHOUSE-T2-183", "Boa Vista: AL15V"],
+      decision: "possible_duplicate",
+      reason: "Ambas são penthouses T2 no B1 Residences, mas as áreas recuperadas divergem: 183 m² no candidato interno e 204,32 m² em AL15V. A diferença pode refletir critérios de medição distintos, mas não há prova.",
+      action: "Manter uma ligação de possível correspondência; não fundir nem contar como duas unidades até obter planta, fração e discriminação entre área interior e terraços.",
+      sources: []
+    },
+    {
       id: "X13",
       records: ["Boa Vista: CDG036V", "Boa Vista: AL037V"],
       decision: "same_development_different_floor_and_area_unit_identity_pending",
