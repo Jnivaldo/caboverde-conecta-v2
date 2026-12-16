@@ -169,7 +169,7 @@ export const propertyResearchCandidates: PropertyResearchCandidate[] = [
     {id:"BV-BLUE-LUXURY-T2-90",name:"Blue Luxury Tower",locality:"Sal Rei",category:"Apartamento",type:"T2",area:"90 m²",notes:"Segunda unidade T2 identificada no empreendimento; manter distinta da unidade T2 de 108 m² enquanto as áreas indicarem frações diferentes."},
   ].map((item) => ({
     id:"CV-IMO-BOAVISTA-" + item.id,island:"Boa Vista",municipality:"Boa Vista",locality:item.locality,
-    category:item.category,type:item.type,price:item.price || "",alternatePrice:"",area:item.area,landArea:"",
+    category:item.category,type:item.type,price:item.price,alternatePrice:"",area:item.area,landArea:"",
     rooms:"",bathrooms:"",features:"",description:item.name + " — " + item.type + " identificado em pesquisa imobiliária na Boa Vista.",
     availability:"Por confirmar",verification:"Pesquisa recuperada — deduplicação com a base histórica de 299 pendente",
     source:"Boavista2000 — pesquisa de 15/12/2026",sourceUrl:"",
