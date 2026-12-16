@@ -11,12 +11,12 @@ type DirectoryRecord = {
   status: string; description: string;
 };
 
-const categories: { name: CoreCategory; icon: string; summary: string; detail: string }[] = [
-  { name: "Alojamentos", icon: "⌂", summary: "Hotéis, pensões e apartamentos", detail: "Descubra onde ficar nas ilhas de Cabo Verde." },
-  { name: "Restaurantes", icon: "✦", summary: "Restaurantes, cafés e gastronomia", detail: "Encontre espaços de restauração e contactos." },
-  { name: "Transportes", icon: "↗", summary: "Táxis, transfers e mobilidade", detail: "Consulte serviços e referências de transporte." },
-  { name: "Construção", icon: "▦", summary: "Obras, materiais e profissionais", detail: "Encontre empresas, empreiteiros e especialistas." },
-  { name: "Imóveis", icon: "⌂", summary: "Casas, apartamentos e terrenos", detail: "Explore oportunidades imobiliárias e contacte diretamente." },
+const categories: { name: CoreCategory; icon: string; summary: string; detail: string; imageAlt: string }[] = [
+  { name: "Alojamentos", icon: "⌂", summary: "Hotéis, pensões e apartamentos", detail: "Descubra onde ficar nas ilhas de Cabo Verde.", imageAlt: "Hotel e alojamento turístico" },
+  { name: "Restaurantes", icon: "✦", summary: "Restaurantes, cafés e gastronomia", detail: "Encontre espaços de restauração e contactos.", imageAlt: "Interior de restaurante" },
+  { name: "Transportes", icon: "↗", summary: "Táxis, transfers e mobilidade", detail: "Consulte serviços e referências de transporte.", imageAlt: "Viatura de transporte" },
+  { name: "Construção", icon: "▦", summary: "Obras, materiais e profissionais", detail: "Encontre empresas, empreiteiros e especialistas.", imageAlt: "Trabalhos de construção civil" },
+  { name: "Imóveis", icon: "⌂", summary: "Casas, apartamentos e terrenos", detail: "Explore oportunidades imobiliárias e contacte diretamente.", imageAlt: "Moradia residencial" },
 ];
 
 const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt").trim();
@@ -69,10 +69,12 @@ export default function NationalSectorHub({ onExplore }: { onExplore: (category:
 
   const islands = useMemo(() => Array.from(new Set(filtered.map((item) => item.island))).sort((a,b) => a.localeCompare(b,"pt")), [filtered]);
   const municipalities = useMemo(() => Array.from(new Set(filtered.filter((item) => !island || item.island === island).map((item) => item.municipality))).sort((a,b) => a.localeCompare(b,"pt")), [filtered, island]);
-  const counts = {
-    Alojamentos: accommodationDirectory.length,
-    Restaurantes: restaurantDirectory.length,
-    Transportes: transportDirectory.filter((item) => item.publicVisible).length,
+  const counts: Record<CoreCategory, string> = {
+    Alojamentos: `${accommodationDirectory.length.toLocaleString("pt-PT")} referências`,
+    Restaurantes: `${restaurantDirectory.length.toLocaleString("pt-PT")} referências`,
+    Transportes: `${transportDirectory.filter((item) => item.publicVisible).length.toLocaleString("pt-PT")} referências públicas`,
+    Construção: "Estrutura setorial",
+    Imóveis: `${propertyResearchCandidates.length.toLocaleString("pt-PT")} em revisão`,
   };
 
   const selectCategory = (name: CoreCategory) => {
@@ -93,9 +95,10 @@ export default function NationalSectorHub({ onExplore }: { onExplore: (category:
       <div className="national-sector-grid">
         {categories.map((item) => (
           <button key={item.name} type="button" onClick={() => selectCategory(item.name)} className={"national-sector-card" + (activeCategory === item.name ? " is-active" : "")}>
+            <span className="national-sector-image" role="img" aria-label={item.imageAlt} />
             <span className="national-sector-icon" aria-hidden="true">{item.icon}</span>
             <span className="national-sector-copy"><strong>{item.name}</strong><small>{item.summary}</small></span>
-            {counts[item.name as keyof typeof counts] !== undefined && <span className="national-sector-count">{counts[item.name as keyof typeof counts].toLocaleString("pt-PT")}</span>}
+            <span className="national-sector-count">{counts[item.name]}</span>
             <span className="national-sector-arrow" aria-hidden="true">↗</span>
           </button>
         ))}
