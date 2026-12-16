@@ -235,7 +235,7 @@ export const historicalReviewQueue = {
 
 export const firstPassReconciliationSummary = {
   masterRowsReviewed: 20,
-  highConfidenceMatches: 14,
+  highConfidenceMatches: 13,
   probableMatches: 6,
   unresolvedMasterRows: 0,
   confirmedNewUniqueProperties: 0,
