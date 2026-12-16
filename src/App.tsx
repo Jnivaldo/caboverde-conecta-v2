@@ -4,6 +4,7 @@ import { supabase } from "./lib/supabase";
 import TranslatedListingContent from "./components/TranslatedListingContent";
 import TourismGuide from "./components/TourismGuide";
 import StoreDirectory from "./components/StoreDirectory";
+import NationalDirectoryCore from "./components/NationalDirectoryCore";
 type SiteLanguage = "pt" | "en" | "fr" | "es";
 const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   pt: {},
@@ -12,6 +13,8 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Minha Conta":"My Account","Loja Conecta":"Connect Shop","Os Meus Anúncios":"My Listings","Página Profissional":"Professional Page","Início":"Home","Publicar Anúncio":"Post a Listing","Procuro & Ofereço":"Requests & Offers","Encomendas & Rotas":"Deliveries & Routes","Administração":"Administration",
     "A verificar sessão...":"Checking session...","Sessão iniciada":"Signed in","Não autenticado":"Not signed in","A carregar notificações…":"Loading notifications…",
     "O mercado digital de Cabo Verde":"Cabo Verde's digital marketplace","A plataforma de anúncios de Cabo Verde":"Cabo Verde's marketplace for listings",
+    "A maior plataforma digital de conexões, negócios e oportunidades de Cabo Verde.":"The largest digital platform for connections, business and opportunities in Cabo Verde.",
+    "Alojamentos, restaurantes, transportes, construção e imóveis — tudo num só lugar.":"Accommodation, restaurants, transport, construction and property — all in one place.",
     "Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.":"Properties, vehicles, products, services and opportunities — all in one place.",
     "BREVEMENTE":"COMING SOON",
     "Uma plataforma premium de alojamento está a chegar a Cabo Verde.":"A premium accommodation platform is coming to Cabo Verde.",
@@ -2733,45 +2736,14 @@ export default function App() {
               </h1>
               <div style={{ width: 76, height: 4, margin: "1.05rem auto 0.95rem", borderRadius: 99, background: "#38D6A0" }} />
               <h2 style={{ margin: "0 auto 0.65rem", maxWidth: 850, color: "#F8FAFC", fontSize: "clamp(1.05rem, 2.5vw, 1.65rem)", lineHeight: 1.25, letterSpacing: "0.035em", fontWeight: 800, textTransform: "uppercase" }}>
-                {t("A plataforma de anúncios de Cabo Verde")}
+                {t("A maior plataforma digital de conexões, negócios e oportunidades de Cabo Verde.")}
               </h2>
               <p style={{ margin: "0 auto", maxWidth: 760, color: "#B5C3D8", fontSize: "clamp(0.9rem, 1.6vw, 1.02rem)", lineHeight: 1.65 }}>
-                {t("Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.")}
+                {t("Alojamentos, restaurantes, transportes, construção e imóveis — tudo num só lugar.")}
               </p>
             </section>
 
-            <section
-              aria-label={t("BREVEMENTE")}
-              style={{
-                maxWidth: 1040,
-                margin: "0 auto 1.45rem",
-                padding: "clamp(1rem, 2.5vw, 1.35rem)",
-                borderRadius: 16,
-                border: "2px solid #FACC15",
-                background: "linear-gradient(115deg, #17243A 0%, #202B3D 58%, #263247 100%)",
-                boxShadow: "0 12px 30px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.06)",
-                display: "grid",
-                gridTemplateColumns: "auto minmax(0, 1fr)",
-                alignItems: "center",
-                gap: ".85rem 1rem",
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 48, height: 48, borderRadius: 13, background: "#FACC15", color: "#172033", fontSize: "1.55rem", fontWeight: 950, boxShadow: "0 4px 14px rgba(250,204,21,.22)" }} aria-hidden="true">!</div>
-              <div style={{ minWidth: 0 }}>
-                <div style={{ display: "inline-flex", alignItems: "center", gap: ".45rem", marginBottom: ".35rem", color: "#FDE047", fontSize: ".76rem", fontWeight: 950, letterSpacing: ".11em", textTransform: "uppercase" }}>
-                  {t("BREVEMENTE")}
-                </div>
-                <p style={{ margin: "0 0 .28rem", color: "#F8FAFC", fontSize: "clamp(.92rem, 1.8vw, 1.08rem)", lineHeight: 1.45, fontWeight: 650 }}>
-                  {t("Uma plataforma premium de alojamento está a chegar a Cabo Verde.")}
-                </p>
-                <p style={{ margin: "0 0 .3rem", color: "#FDE047", fontSize: "clamp(1.12rem, 2.5vw, 1.55rem)", lineHeight: 1.2, fontWeight: 950, letterSpacing: "-.025em" }}>
-                  {t("Apenas 7% de comissão sobre o faturamento mensal do seu alojamento.")}
-                </p>
-                <p style={{ margin: 0, color: "#CBD5E1", fontSize: ".86rem", lineHeight: 1.5 }}>
-                  {t("Proprietários de alojamento: preparem-se para conhecer uma nova oportunidade.")}
-                </p>
-              </div>
-            </section>
+            <NationalDirectoryCore language={language} canAdmin={canAdmin} />
 
             <React.Suspense fallback={<div style={{ minHeight: 260 }} />}>
               <HomeSearchSpotlight
