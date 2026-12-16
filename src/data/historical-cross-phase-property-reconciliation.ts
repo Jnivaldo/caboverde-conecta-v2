@@ -503,12 +503,59 @@ export const crossPhasePropertyReconciliation = {
       decision: "Registar seis oportunidades individuais com as referências Overseas, manter três relações como possíveis sobreposições/projeto, e não criar fichas para todas as unidades do quadro Sal & Sol. Não alterar o total histórico 299 nem o número de propriedades físicas confirmadas."
     }
   ],
+
+    {
+      id: "SAL-10",
+      project: "Ofertas Overseas Cape Verde — Santa Maria, Ponta Preta, Fragata e Viveiro Golf Resort, Sal",
+      classification: "10_individual_ficha_opportunities_identified",
+      evidence: "Dez referências individuais Overseas foram verificadas e não aparecem por referência nem por correspondência descritiva nos cinco ficheiros internos consultados. Quatro são lotes identificados por códigos próprios dentro do Viveiro Golf Resort; mantêm-se como quatro oportunidades de parcela, ligadas ao mesmo empreendimento. A ausência de correspondência nos ficheiros de trabalho não prova novidade face à lista-mãe histórica de 299.",
+      additionalIndividualReferences: [
+        { reference: "ID_163", type: "T3", area: "122 m² área coberta + jardim privativo de 69 m²", price: "235.000 EUR", project: "Dajsdal / Moradias Djad’Sal, ala norte, primeira unidade de oeste para este; Ponta Preta, Santa Maria", source: "https://www.overseascapeverde.com/detalhe-propriedade/ilha-do-sal-sal/922220", secondarySource: "https://www.properstar.pt/anuncio/122670561", note: "Página de detalhe descreve 122 m² cobertos e jardim de 69 m²; a listagem resumida mostra 69 m², provável área de jardim/terreno. Não substituir a área coberta por 69 m². MUDDA.0046.86 é T2 de 101,98 m² no mesmo conjunto/nome de desenvolvimento; manter ligação de projeto, não fundir." },
+        { reference: "ID_158", type: "T2 mobilado", area: "109,43 m²", price: "149.000 EUR", alternatePrice: "152.000 EUR em versões de listagem", project: "Altriplex, Vila Verde / Ponta Preta, Santa Maria, 1.º andar", source: "https://www.overseascapeverde.com/property-detail/ilha-do-sal-sal/918421", note: "A página individual indica 149.000 EUR; listagens/carteiras mais antigas mostram 152.000 EUR. Não fundir com ID_162: este identifica Raphis, Bloco H, Fração CD, e Altriplex é a designação específica desta oferta." },
+        { reference: "ID_157", type: "T2", area: "84,74 m² interior + 18,51 m² varandas = 103,25 m² total", price: "147.000 EUR", alternatePrice: "156.000 EUR em versão portuguesa/listagem", project: "Meliá Dunas Beach Resort & Spa, apartamento 613, fração AJ, Bloco 7, 2.º andar, Santa Maria", source: "https://www.overseascapeverde.com/en/property-detail/two-bedroom-apartment-for-sale-melia-tortuga-beach-resort-spa/918353", secondarySource: "https://www.overseascapeverde.com/detalle-propiedad/ilha-do-sal-sal/918353", note: "As páginas inglesa e portuguesa apresentam preços diferentes para a mesma referência, apartamento, fração, bloco e área. Tratar como uma só oferta com preço por confirmar; não confundir com SOL by Meliá Dunas Family Fun / ID_161." },
+        { reference: "ID_160", type: "Terreno urbano", area: "150 m²", price: "70.000 EUR", alternatePrice: "90.000 EUR em resultado/listagem recente", project: "Fragata, Santa Maria; certidão indica habitação, comércio e/ou serviços", source: "https://www.overseascapeverde.com/detalhe-propriedade/terreno-para-venda-150-m-fragata-santa-maria/918830", note: "Página de detalhe indica 70.000 EUR e potencial até 600 m² de construção, sujeito a confirmação urbanística; uma listagem indexada apresenta 90.000 EUR. Não escolher um valor sem confirmação da agência." },
+        { reference: "ID_159", type: "Moradia T3", area: "Estimativa das plantas: 140–155 m² interiores; 238–276 m² incluindo terraços/varandas", price: "235.000 EUR", project: "Vila Verde, Santa Maria; moradia de dois pisos e terraço de cobertura", source: "https://www.overseascapeverde.com/detalhe-propriedade/ilha-do-sal-sal/918461", note: "A área é estimada a partir de plantas, não uma área oficial única. As plantas mostram até quatro divisões potencialmente utilizáveis como quartos, embora o anúncio seja T3. Venda no estado atual, sem mobiliário, com obras a cargo do comprador. Localidade ampla Vila Verde não prova identidade com apartamentos ID_158/ID_162." },
+        { reference: "ID_154", type: "Terreno urbano", area: "225,15 m²", price: "295.000 EUR", project: "Praia António Sousa, Lote n.º 19-G, Santa Maria", source: "https://www.overseascapeverde.com/pt/detalhe-propriedade/lote-de-terreno-para-venda-em-praia-antonio-sousa-santa-maria-ilha-do-sal/910322", note: "Valor patrimonial indicado de 6.000.000 CVE; parâmetros publicados: 75% de ocupação, índice 2,25 e rés-do-chão + 2 pisos, sujeitos a confirmação municipal. Não confundir com o candidato Marco Polo T0 na mesma zona: natureza e área são diferentes." },
+        { reference: "ID_164", type: "Terreno / lote R7", area: "1.000 m²", price: "300.000 EUR", project: "Viveiro Golf Resort, Santa Maria, lote R7", source: "https://www.overseascapeverde.com/property-detail/terreno-localizacao-privilegiada-sal-santa-maria-golfe/923729", note: "Lote individual identificado como R7. Manter ligado ao conjunto de lotes Viveiro, sem contar o empreendimento como outra propriedade." },
+        { reference: "ID_165", type: "Terreno / lote R16", area: "1.186 m²", price: "355.800 EUR", project: "Viveiro Golf Resort, Santa Maria, lote R16", source: "https://www.overseascapeverde.com/detalhe-propriedade/ilha-do-sal-sal/923788", note: "Lote individual identificado como R16; manter separado de R7, R17 e R23." },
+        { reference: "ID_166", type: "Terreno / lote R17", area: "3.458 m²", price: "1.037.400 EUR", project: "Viveiro Golf Resort, Santa Maria, lote R17", source: "https://www.overseascapeverde.com/detalhe-propriedade/terreno-localizacao-privilegiada-sal-santa-maria-golfe/923792", note: "Lote individual identificado como R17; manter separado dos restantes lotes com referências e áreas próprias." },
+        { reference: "ID_167", type: "Terreno / lote R23", area: "1.012 m²", price: "303.600 EUR", project: "Viveiro Golf Resort, Santa Maria, lote R23", source: "https://www.overseascapeverde.com/property-detail/land-prime-location-sal-santa-maria-golf/923794", note: "Lote individual identificado como R23; manter separado de R7, R16 e R17." }
+      ],
+      projectAndLocalityLinks: [
+        { references: ["ID_163", "MUDDA.0046.86"], classification: "same_development_distinct_offer_types", reason: "Dajsdal/Moradias Djad’Sal; ID_163 é T3 com 122 m² cobertos e jardim de 69 m², enquanto MUDDA.0046.86 é T2 de 101,98 m². Ligar ao projeto, não fundir." },
+        { references: ["ID_158", "ID_162"], classification: "same_broad_locality_distinct_specific_identifiers", reason: "Ambos são anunciados em Vila Verde/Ponta Preta, mas ID_158 identifica Altriplex, 1.º andar, 109,43 m²; ID_162 identifica Raphis, Bloco H, Fração CD, rés-do-chão, 121,92 m². Manter separados." },
+        { references: ["ID_159", "ID_158", "ID_162"], classification: "locality_overlap_only", reason: "ID_159 é uma moradia T3 em Vila Verde sem morada/fração recuperada; os outros são apartamentos. A localidade ampla não prova identidade ou mesmo empreendimento." },
+        { references: ["ID_164", "ID_165", "ID_166", "ID_167"], classification: "distinct_parcels_same_development", reason: "Quatro códigos de lote distintos (R7, R16, R17, R23), cada um com área e preço próprios. Manter quatro oportunidades de parcela ligadas ao Viveiro Golf Resort; não as fundir nem inferir o número total de lotes do projeto." }
+      ],
+      reconciliation: {
+        currentCandidateFileExactReferenceMatches: 0,
+        crossPhaseAuditExactReferenceMatches: 0,
+        phaseTwoAuditExactReferenceMatches: 0,
+        islandsReconciliationExactReferenceMatches: 0,
+        historical41FichasCrosswalkExactReferenceMatches: 0,
+        descriptiveCandidateMatches: 0,
+        newFichaOpportunitiesIdentified: 10,
+        confirmedNewUniquePhysicalProperties: 0,
+        historical299Comparison: "Pendente — a lista-mãe original dos 299 não foi recuperada.",
+        availability: "Não confirmada; todos os preços e estados devem ser reconfirmados com a agência."
+      },
+      qualityNotes: [
+        "ID_163: usar 122 m² de área coberta e 69 m² de jardim; a página de listagem resume 69 m², enquanto a descrição detalhada discrimina as duas áreas.",
+        "ID_157: 147.000 EUR e 156.000 EUR aparecem em versões diferentes da página; é uma única oferta, apartamento 613 / fração AJ.",
+        "ID_158: 149.000 EUR na página individual e 152.000 EUR em listagens de carteira; preservar a divergência.",
+        "ID_160: 70.000 EUR no detalhe e 90.000 EUR numa listagem indexada; confirmar antes de usar preço.",
+        "ID_159: área derivada de plantas é estimativa; tipologia T3 do anúncio e possível quarta divisão não devem ser harmonizadas por inferência.",
+        "ID_164–ID_167: os lotes R7, R16, R17 e R23 são parcelas individualizadas no mesmo empreendimento, não quatro duplicados nem um lote agregado.",
+        "Nenhuma das dez referências prova, por si só, novidade cadastral face à lista histórica dos 299."
+      ],
+      decision: "Adicionar dez oportunidades à fila interna de investigação e quatro ligações de projeto/localidade, mantendo as referências individualizadas e as divergências explícitas. Não alterar o total histórico 299 nem o número de propriedades físicas confirmadas."
+    },
   aggregateControls: {
     phaseOneNewFichas: 5,
     phaseTwoNewFichas: 35,
     crossPhaseReviewClusters: 22,
     crossPhaseConfirmedSyndicationGroups: 1,
-    sourceRecoveryNewFichaOpportunities: 40,
+    sourceRecoveryNewFichaOpportunities: 50,
     sourceRecoveryConfirmedNewUniquePhysicalProperties: 0,
     candidateReferenceLinksAdded: 6,
     newFichasAfterCrossPhaseDeduplication: null,
@@ -522,7 +569,7 @@ export const crossPhasePropertyReconciliation = {
   },
   nextActions: [
     "Rever os 22 grupos de cruzamento com fotografias, endereços completos, referências de fração e fontes primárias.",
-    "Confrontar as 40 oportunidades de ficha identificadas em SAL-05 a SAL-09 com a lista-mãe histórica quando for recuperada.",
+    "Confrontar as 50 oportunidades de ficha identificadas em SAL-05 a SAL-10 com a lista-mãe histórica quando for recuperada.",
     "Resolver os candidatos do Registo Mestre v2 e os 71 códigos internos sem confundir referências de agência com imóveis físicos.",
     "Recuperar a lista-mãe original dos 299 para fechar a reconciliação histórica.",
     "Só depois calcular o total líquido de novas fichas e, separadamente, o total de novos imóveis físicos confirmados."
