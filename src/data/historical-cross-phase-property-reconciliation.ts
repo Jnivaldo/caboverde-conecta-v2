@@ -391,6 +391,34 @@ export const crossPhasePropertyReconciliation = {
         "Não inferir a quantidade total de apartamentos do bloco nem disponibilidade atual a partir desta tabela."
       ],
       decision: "Abrir oito fichas de investigação/oportunidades comerciais ligadas especificamente ao Bloco Residencial. Não somar oito imóveis físicos confirmados aos 299 e não confundir com as referências do Bloco Turístico."
+    },
+    {
+      id: "SAL-07",
+      project: "Outras ofertas MUDDA em Santa Maria, Ilha do Sal",
+      classification: "5_new_ficha_opportunities_identified",
+      evidence: "Pesquisa de páginas individuais MUDDA encontrou cinco referências que não constam do ficheiro atual property-research-candidates.ts e não aparecem nos registos SAL-01 a SAL-06: MUDDA.0042.86, MUDDA.0043B.86, MUDDA.0043U.86, MUDDA.0031A.86 e MUDDA.0032S.86. A última pertence ao empreendimento de 40 apartamentos já identificado na pesquisa anterior; é uma referência individual adicional, não motivo para multiplicar as 40 unidades.",
+      additionalIndividualReferences: [
+        { reference: "MUDDA.0042.86", type: "T1 usado", area: "63,72 m²", locality: "Entrada de Santa Maria", distance: "400 m da praia", price: "120.000 EUR", source: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1296140" },
+        { reference: "MUDDA.0043B.86", type: "T1", area: "52,94 m²", floor: "1.º", locality: "Santa Maria; empreendimento não nomeado na página", distance: "400 m da praia", price: "143.000 EUR", source: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1296435" },
+        { reference: "MUDDA.0043U.86", type: "T1", area: "55,69 m²", floor: "5.º", locality: "Santa Maria; empreendimento não nomeado na página", distance: "400 m da praia", price: "162.000 EUR", source: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1296743" },
+        { reference: "MUDDA.0031A.86", type: "T0", area: "30,98 m²", locality: "Atrás do Mercado Municipal, Santa Maria", distance: "700 m da praia", price: "89.000 EUR", source: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1286914", note: "Página usa título plural e descreve o empreendimento; manter apenas uma oportunidade associada à referência 0031A, sem inferir o total de unidades do projeto." },
+        { reference: "MUDDA.0032S.86", type: "T1", area: "65,69 m²", floor: "1.º", locality: "Duas ruas atrás do Centro de Saúde, Santa Maria", price: "99.000 EUR (preço atual apresentado; 119.000 EUR riscado)", source: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1289358", project: "Empreendimento em construção com 40 apartamentos T1/T2", note: "Oferta individual adicional às referências 0032T e 0032J já registadas; não multiplicar as 40 unidades." }
+      ],
+      reconciliation: {
+        currentCandidateFileExactReferenceMatches: 0,
+        newFichaOpportunitiesIdentified: 5,
+        confirmedNewUniquePhysicalProperties: 0,
+        projectUnitLinks: "0032S ligado ao projeto de 40 apartamentos; 0043B e 0043U podem pertencer ao mesmo edifício, mas a página não fornece nome/fração.",
+        historical299Comparison: "Pendente — a lista-mãe histórica dos 299 continua por recuperar.",
+        availability: "Por confirmar diretamente com a agência."
+      },
+      qualityNotes: [
+        "0043B e 0043U têm tipologia T1 e comodidades/descrição muito semelhantes, mas referências, áreas, pisos e preços diferentes; manter como oportunidades separadas, sem afirmar identidade cadastral.",
+        "0032S apresenta preço atual de 99.000 EUR e preço anterior riscado de 119.000 EUR; é uma revisão comercial da mesma referência, não duas ofertas.",
+        "0031A deve ser confirmada com a agência para esclarecer se a referência corresponde a uma fração individual ou a um anúncio genérico do empreendimento.",
+        "Não usar a proximidade de 400 m ou 700 m à praia como prova de que os imóveis pertencem ao mesmo projeto."
+      ],
+      decision: "Abrir cinco fichas de investigação associadas às referências comerciais. Manter separadas as referências 0043B e 0043U até obter planta/fração; ligar 0032S ao projeto já conhecido; não alterar o total histórico 299 nem declarar novas propriedades físicas confirmadas."
     }
   ],
   aggregateControls: {
