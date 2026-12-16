@@ -200,7 +200,7 @@ export const crossPhasePropertyReconciliation = {
   aggregateControls: {
     phaseOneNewFichas: 5,
     phaseTwoNewFichas: 35,
-    crossPhaseReviewClusters: 13,
+    crossPhaseReviewClusters: 14,
     crossPhaseConfirmedSyndicationGroups: 1,\n    candidateReferenceLinksAdded: 6,
     newFichasAfterCrossPhaseDeduplication: null,
     confirmedNewUniquePhysicalProperties: 0,
