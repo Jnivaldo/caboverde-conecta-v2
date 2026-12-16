@@ -1190,3 +1190,121 @@ export const december2026BatchTwelveSaoVicente = {
     note: "A décima segunda passagem identificou páginas repetidas da mesma oferta T2 e duas possíveis correspondências entre agências/portais. As diferenças de preço e a falta de fração/morada impedem confirmação cadastral. Nenhum registo foi somado ao total histórico provisório."
   }
 } as const;
+
+
+/**
+ * Décima terceira passagem — Baía das Gatas, Norte de Baía e Centro do Mindelo.
+ * Consulta de 16/12/2026. Páginas repetidas e empreendimentos são mantidos
+ * separados de unidades individuais; nenhuma fração é presumida.
+ */
+export const december2026BatchThirteenSaoVicente = {
+  altoSantoAntonioT3: {
+    sourceUrl: "https://amicv.cv/property/t3-alto-santo-antonio/",
+    source: "AMICV",
+    locality: "Alto Santo António / Alto Miramar, Mindelo, São Vicente",
+    type: "Apartamento T3",
+    area: "127 m²",
+    floor: "2.º andar",
+    price: "110.000 EUR / 12.129.150 CVE",
+    sourceEvidence: "Uma suíte, dois quartos, duas casas de banho e vista sobre a cidade do Mindelo.",
+    status: "individual_listing_source_checked_identity_pending",
+    decision: "Registar como uma ficha individual de referência. A lista agregada de imoveis.CV também mostra um T3 no Alto Santo António por 127.000 EUR, mas indica 103 m²; a divergência de área e preço impede confirmar se é a mesma propriedade ou outra unidade. Não fundir."
+  },
+  edificioLisboaRuaVeraCruz: {
+    sourceUrl: "https://amicv.cv/property/t2-edificio-lisboa-centro-cidade-do-mindelo/",
+    source: "AMICV",
+    locality: "Rua Vera-Cruz, Centro da Cidade, Mindelo, São Vicente",
+    type: "Empreendimento em construção com apartamentos T2 e uma loja",
+    residentialSchedule: [
+      "2.º andar: T2 de 107 m² por 145.100 EUR; T2 de 102 m² por 143.000 EUR",
+      "3.º andar: T2 de 107 m² por 148.000 EUR; T2 de 102 m² por 146.000 EUR",
+      "4.º andar: T2 de 107 m² por 151.000 EUR; T2 de 102 m² por 149.000 EUR",
+      "5.º andar: T2 de 107 m² por 154.000 EUR; T2 de 102 m² por 152.500 EUR",
+      "6.º andar: T2 de 107 m² por 162.000 EUR; T2 de 102 m² por 160.000 EUR",
+      "7.º andar: indicado como vendido"
+    ],
+    commercialSchedule: "Loja de 102,40 m² por 150.000 EUR",
+    status: "development_with_floor_and_price_schedule_no_fraction_ids",
+    decision: "A página discrimina dez apartamentos T2 anunciados entre o 2.º e o 6.º andar e uma loja, mas não fornece números de fração nem prova cadastral. Registar como um empreendimento com tabela de oferta; não acrescentar onze imóveis únicos ao total histórico. A página do catálogo que repete o T2 de 102 m² por 143.000 EUR é a mesma ficha do edifício, não outra unidade."
+  },
+  norteDeBaiaDuplexT3Syndication: {
+    sourceUrls: [
+      "https://amicv.cv/en/property/duplex-t3-norte-de-baia-2/",
+      "https://compraremcaboverde.com/propriedades/comprar-duplex-3-quartos-vista-mar-bairro-norte-de-baia"
+    ],
+    source: "AMICV / Comprar em Cabo Verde",
+    locality: "Norte de Baía, Baía das Gatas, São Vicente",
+    type: "Duplex T3",
+    area: "70 m²",
+    characteristics: [
+      "Dois pisos, sala e cozinha em open space",
+      "Uma suíte e dois quartos",
+      "Duas casas de banho",
+      "Varanda ampla com vista mar"
+    ],
+    priceEvidence: [
+      "AMICV: 99.800 EUR / 11.000.000 CVE",
+      "Comprar em Cabo Verde, referência São00290: 99.760 EUR"
+    ],
+    status: "probable_syndicated_same_physical_property_price_variation",
+    decision: "A referência São00290 e a coincidência de área, tipologia, localização e descrição indicam provável republicação do mesmo duplex. Preservar os dois preços como divergência de anúncio e contar uma única oferta provisória, sem confirmar a identidade cadastral."
+  },
+  baiaDasGatasDuplexT3SecondOffer: {
+    sourceUrl: "https://amicv.cv/property/duplex-t3-baia-das-gatas/",
+    source: "AMICV",
+    locality: "Baía das Gatas, São Vicente",
+    type: "Duplex T3 novo",
+    price: "108.828 EUR / 12.000.000 CVE",
+    configuration: "Rés-do-chão com open space, despensa, WC, hall e pátio; primeiro andar com suíte e dois quartos; possibilidade de estacionamento interno.",
+    area: "Não indicada",
+    status: "individual_listing_source_checked_identity_pending",
+    decision: "Manter separado do duplex T3 Norte de Baía: localização descrita de forma diferente, preço e descrição diferentes, sem área ou referência de fração para cruzamento."
+  },
+  baiaDasGatasT3UnderConstruction: {
+    sourceUrl: "https://amicv.cv/city/baia-das-gatas/",
+    source: "AMICV — página de zona",
+    locality: "Baía das Gatas, São Vicente",
+    type: "Vivenda T3 em construção",
+    area: "320 m²",
+    price: "127.000 EUR / 14.003.655 CVE",
+    detailsAvailable: "A página de zona apresenta três quartos e três casas de banho, mas não foi recuperada uma ficha individual com morada ou referência.",
+    status: "category_page_reference_details_incomplete",
+    decision: "Manter como pista de pesquisa, não como imóvel único confirmado. Não inferir que é uma das outras moradias T3/T4 da Baía das Gatas."
+  },
+  baiaDasGatasT4PossibleCrossPortal: {
+    sourceUrls: [
+      "https://amicv.cv/property/vivenda-t4-baia-das-gatas/",
+      "https://casacaboverde.com/pt/listings/sao-vicente"
+    ],
+    source: "AMICV / CCore Investments",
+    locality: "Baía das Gatas, São Vicente",
+    amicvEvidence: "Vivenda T3+1, 326 m², dois pisos, garagem, escritório, 3 casas de banho; referência VIV-0048-EX-05; 280.000 EUR.",
+    otherPortalEvidence: "A listagem CCore apresenta uma vivenda T4 com piscina em Baía das Gatas por 800.000 EUR, sem área recuperada.",
+    status: "possible_locality_type_overlap_not_confirmed",
+    decision: "A coincidência de localidade e tipologia não basta para unir as fichas. A diferença de preço é elevada e faltam área, morada e características da piscina na ficha AMICV. Manter como possível correspondência a investigar, não como duplicado."
+  },
+  repeatedListingsExcluded: [
+    {
+      sourceUrl: "https://amicv.cv/property/t3-madeiralzinho-com-amplo-terraco/",
+      reason: "T3 de 140 m² por 185.000 EUR já documentado na passagem anterior; repetição da mesma ficha."
+    },
+    {
+      sourceUrl: "https://amicv.cv/property/t2-monte-sossego-cha-de-cemiterio-liceu-lima/",
+      reason: "T2 de 82 m² por 120.000 EUR já documentado numa ronda anterior; não criar novo registo."
+    }
+  ],
+  control: {
+    sourcePagesReviewed: 7,
+    individuallyDescribedListings: 4,
+    groupedDevelopmentSchedules: 1,
+    probableCrossPortalSyndicationGroups: 1,
+    possibleCrossPortalMatchesHeld: 2,
+    repeatedEarlierListingsExcluded: 2,
+    confirmedNewUniqueProperties: 0,
+    confirmedDuplicatesAgainstHistorical299: 0,
+    historical299Changed: false,
+    publicListingsCreated: 0,
+    supabaseMutations: 0,
+    note: "A passagem recuperou uma ficha T3 individual no Alto Santo António, um duplex T3 provávelmente republicado em dois portais, outro duplex T3 em Baía das Gatas e uma tabela de frações do Edifício Lisboa. A página de zona acrescenta uma vivenda T3 com detalhes incompletos. Duas fichas já existentes foram excluídas como repetições. Nenhuma nova propriedade única foi confirmada."
+  }
+} as const;
