@@ -550,14 +550,70 @@ export const crossPhasePropertyReconciliation = {
       ],
       decision: "Adicionar dez oportunidades à fila interna de investigação e quatro ligações de projeto/localidade, mantendo as referências individualizadas e as divergências explícitas. Não alterar o total histórico 299 nem o número de propriedades físicas confirmadas."
     },
+
+    {
+      id: "SAL-11",
+      project: "Overseas Cape Verde — Vila Verde Resort, Meliá Dunas, centro de Santa Maria e Palmarejo Grande",
+      classification: "12_new_ficha_opportunities_plus_3_possible_duplicate_reviews",
+      evidence: "Foram identificadas doze oportunidades individualizadas a partir de dez referências de anúncio: cinco apartamentos T3 com códigos próprios dentro do anúncio agrupado ID_145, quatro ofertas individuais adicionais em Vila Verde/Meliá Dunas, dois penthouses no centro de Santa Maria e um hotel em funcionamento. Três outras referências (ID_146, ID_153 e ID_110) ficam em revisão como possíveis duplicados de registos já existentes. A lista-mãe dos 299 continua indisponível.",
+      additionalIndividualReferences: [
+        { reference: "ID_149", type: "Penthouse T2", area: "125 m²", price: "140.000 EUR", project: "Vila Verde Resort, Ponta Preta, Santa Maria; distribuição por três pisos", source: "https://www.overseascapeverde.com/property-detail/ilha-do-sal-sal/907632", note: "Dois quartos, três casas de banho, terraços e cobertura. Oferta individual, sem bloco/fração recuperado. Manter separada de ID_158 (Altriplex, 1.º andar, 109,43 m²) e das restantes penthouses do resort." },
+        { reference: "ID_148", type: "Penthouse T3", area: "162 m²", price: "170.000 EUR", project: "Vila Verde Resort, Ponta Preta, Santa Maria; vários pisos e terraços privativos", source: "https://www.overseascapeverde.com/property-detail/ilha-do-sal-sal/907631", note: "Anúncio indica três quartos e três casas de banho. O texto refere uma série limitada de três unidades e, noutro ponto, sete unidades; preservar a contradição e não multiplicar por nenhuma das quantidades." },
+        { reference: "ID_147", type: "Apartamento T1", area: "52,39 m² interior + 4,32 m² terraço = 56,71 m² total", price: "98.000 EUR", project: "Meliá Dunas Beach Resort & Spa, Ponta Preta, Santa Maria", source: "https://www.overseascapeverde.com/pt/detalhe-propriedade/apartamento-t1-com-terraco-privativo-no-melia-dunas-beach-resort-spa-ilha-do-sal-cabo-verde/907630", note: "T1 individual; não fundir com ID_110/ID_161, que têm 13,89 m² de terraço e área total próxima de 68 m², nem com ID_157 (T2, fração AJ, Bloco 7)." },
+        { reference: "ID_145:C04B", type: "Apartamento T3", area: "129 m²", price: "150.000 EUR", project: "Vila Verde Resort, rés-do-chão, unidade C04B", source: "https://www.overseascapeverde.com/property-detail/ilha-do-sal-sal/907581", note: "Uma das cinco unidades discriminadas no anúncio-mãe ID_145; manter código próprio e não adicionar o anúncio-mãe como sexto imóvel." },
+        { reference: "ID_145:C04J", type: "Apartamento T3", area: "129 m²", price: "150.000 EUR", project: "Vila Verde Resort, rés-do-chão, unidade C04J", source: "https://www.overseascapeverde.com/property-detail/ilha-do-sal-sal/907581", note: "Uma das cinco unidades discriminadas no anúncio-mãe ID_145; código diferente de C04B, mas confirmar fração/planta individual antes de publicação." },
+        { reference: "ID_145:C04-J1", type: "Apartamento T3", area: "134 m²", price: "150.000 EUR", project: "Vila Verde Resort, 1.º andar, unidade C04-J1", source: "https://www.overseascapeverde.com/property-detail/ilha-do-sal-sal/907581", note: "Unidade identificada por código e piso no anúncio-mãe ID_145." },
+        { reference: "ID_145:C04-J2", type: "Apartamento T3", area: "134 m²", price: "150.000 EUR", project: "Vila Verde Resort, 2.º andar, unidade C04-J2", source: "https://www.overseascapeverde.com/property-detail/ilha-do-sal-sal/907581", note: "Unidade identificada por código e piso no anúncio-mãe ID_145." },
+        { reference: "ID_145:C04-F3", type: "Apartamento T3", area: "134 m²", price: "150.000 EUR", project: "Vila Verde Resort, 3.º andar, unidade C04-F3", source: "https://www.overseascapeverde.com/property-detail/ilha-do-sal-sal/907581", note: "Unidade identificada por código e piso no anúncio-mãe ID_145." },
+        { reference: "ID_144", type: "Terreno urbano", area: "3.000,13 m²", price: "2.500.000 EUR", project: "Entrada de Santa Maria, nas imediações do projeto Oasis, Ilha do Sal", source: "https://www.overseascapeverde.com/detalle-propiedad/ilha-do-sal-sal/906039", note: "Uso indicado residencial, comercial e/ou serviços; configuração publicada rés-do-chão + 2 pisos e altura de beiral 10,5 m. Confirmar limites, plano urbanístico e se o terreno coincide com qualquer parcela do desenvolvimento Oasis; não presumir." },
+        { reference: "ID_143", type: "Hotel em funcionamento / imóvel comercial", area: "920 m² (área indicada no anúncio; natureza exata não discriminada)", price: "1.300.000 EUR", project: "Hotel Porta do Vento, Rua/Avenida João de Deus Maximiano, Santa Maria, Sal", source: "https://www.overseascapeverde.com/pt/property-detail/ilha-do-sal-sal/902049", note: "15 quartos com casa de banho privativa e 37 camas; inclui restaurante e bar. Oferta combina imóvel e negócio operacional. O anúncio refere licenças em vigor e ausência de hipotecas/dívidas; confirmar documentação, licenças, equipa, reservas e estado atual antes de qualquer conclusão." },
+        { reference: "ID_152", type: "Penthouse T2", area: "248,61 m² total indicado; 72,98 m² interiores descritos; 7,91 m² varandas; 86,83 m² cobertura com terraço/piscina", price: "625.000 EUR", project: "Rua Amílcar Cabral, centro de Santa Maria, Sal", source: "https://www.overseascapeverde.com/pt/property-detail/luxury-t2-penthouse-with-private-rooftop-terrace-and-swimming-pool-%E2%80%93-in-the-heart-of-santa-maria-sal-island/909944", note: "O cabeçalho da página apresenta 80,89 m² para uma área intermédia, enquanto o detalhe soma 72,98 m² de espaços interiores; preservar ambas as indicações. Não confundir com ID_151: tipologia, áreas e terraço são diferentes, embora ambos estejam na Rua Amílcar Cabral." },
+        { reference: "ID_151", type: "Penthouse T4", area: "228,86 m² total indicado; 163,35 m² interiores; 121,51 m² de espaços exteriores na cobertura", price: "775.000 EUR", project: "Rua Amílcar Cabral, centro de Santa Maria, Sal; edifício indicado com cinco pisos", source: "https://www.overseascapeverde.com/detalhe-propriedade/ilha-do-sal-sal/909933", note: "Quatro quartos e escritório independente. O total do cabeçalho (228,86 m²) não corresponde à soma dos interiores e exteriores descritos; preservar as áreas por categoria. Sem número de fração/bloco." }
+      ],
+      possibleDuplicateReferences: [
+        { reference: "ID_146", possibleMatch: "ID_159", classification: "possible_duplicate", reason: "Ambas as páginas anunciam moradia T3 no Vila Verde Resort por 235.000 EUR, em dois pisos. ID_146 informa 169 m²; ID_159 tem área estimada a partir de plantas e descrição de dois pisos. Sem fração, planta comparável ou fotos verificadas, não criar uma segunda oportunidade nem fundir." },
+        { reference: "ID_153", possibleMatch: "CV-IMO-SANTIAGO-PRAIA-PALMAREJO-GRANDE-T3-128", classification: "possible_duplicate", reason: "Ambos são T3 em Palmarejo Grande; ID_153 indica 142 m² e 157.348 EUR num empreendimento de quatro blocos, enquanto o candidato existente indica 128 m² e 13.000.000 CVE. Diferença de área/preço impede confirmação, mas localização e tipologia justificam comparação de fotos, bloco e fração." },
+        { reference: "ID_110", possibleMatch: "ID_161", classification: "possible_duplicate", reason: "ID_110 T1 indica 54,87 m² interiores + 13,89 m² terraço = 68,76 m², €89.000; ID_161 indica 54,30 m² interiores + 13,89 m² varanda = 68,19 m², €79.950, e identifica Bloco 12, 2.º andar. O ID_110 lista ID_161 entre propriedades semelhantes. Forte proximidade de áreas e terraço, mas tipologia/nome do resort e falta de fração em ID_110 impedem confirmação." }
+      ],
+      projectAndUnitRelationships: [
+        { references: ["ID_145:C04B", "ID_145:C04J", "ID_145:C04-J1", "ID_145:C04-J2", "ID_145:C04-F3"], classification: "five_individually_coded_units_one_parent_listing", reason: "O anúncio-mãe ID_145 oferece cinco T3 com códigos, pisos e áreas: dois no rés-do-chão com 129 m² e três em pisos superiores com 134 m². Registar cinco unidades; não contar ID_145 como uma sexta propriedade nem inferir disponibilidade atual." },
+        { references: ["ID_151", "ID_152"], classification: "same_street_possible_same_building_distinct_penthouse_offers", reason: "Ambos se situam na Rua Amílcar Cabral e são penthouses, mas T4/228,86 m²/€775k e T2/248,61 m²/€625k, com terraços diferentes. Manter como ofertas distintas sem afirmar número de fração ou edifício comum." },
+        { references: ["ID_148", "ID_149", "ID_158", "ID_162"], classification: "same_resort_or_broad_vila_verde_area_distinct_unit_offers", reason: "Penthouse T3, penthouse T2, apartamento Altriplex e unidade Raphis Bloco H são ofertas distintas por tipologia/área/identificação. Não inferir número de unidades do resort." },
+        { references: ["ID_147", "ID_157", "ID_110", "ID_161"], classification: "melia_dunas_related_listings_reviewed", reason: "Referências Meliá Dunas no mesmo resort/complexo; ID_110 pode ser ID_161, mas ID_147 (T1 56,71 m²) e ID_157 (T2 103,25 m²) têm tipologias e áreas diferentes. Não fundir por nome do resort." }
+      ],
+      reconciliation: {
+        currentCandidateFileExactReferenceMatches: 0,
+        crossPhaseAuditExactReferenceMatches: 0,
+        phaseTwoAuditExactReferenceMatches: 0,
+        islandsReconciliationExactReferenceMatches: 0,
+        historical41FichasCrosswalkExactReferenceMatches: 0,
+        descriptiveCandidateMatches: 0,
+        newFichaOpportunitiesIdentified: 12,
+        possibleDuplicateReviews: 3,
+        confirmedNewUniquePhysicalProperties: 0,
+        historical299Comparison: "Pendente — a lista-mãe original dos 299 não foi recuperada.",
+        availability: "Não confirmada; confirmar preços, disponibilidade, frações e licenças diretamente com a agência."
+      },
+      qualityNotes: [
+        "ID_145 é uma página agrupadora de cinco unidades com códigos próprios; contar as cinco unidades, não a página como sexta unidade.",
+        "ID_148 apresenta divergência interna sobre a série limitada: três unidades num trecho e sete noutro; não multiplicar.",
+        "ID_151 e ID_152 partilham a Rua Amílcar Cabral, mas não têm fração identificada; manter ofertas separadas.",
+        "ID_152 tem divergência entre 80,89 m² no cabeçalho e 72,98 m² de interiores no detalhe; preservar ambos.",
+        "ID_153 permanece possível sobreposição com T3 de 128 m² já registado em Palmarejo Grande.",
+        "ID_146 pode ser a mesma moradia T3 de 235.000 EUR que ID_159; aguardar comparação de plantas, fotografias e fração.",
+        "ID_110 pode corresponder a ID_161; a área e terraço são quase iguais, mas tipologia e designação do resort divergem.",
+        "ID_143 é uma operação comercial hoteleira juntamente com o imóvel; não separar hotel, restaurante e bar como propriedades distintas."
+      ],
+      decision: "Adicionar doze unidades/oportunidades individualizadas à fila interna, preservar três possíveis duplicados em revisão e manter todas as referências do empreendimento ligadas sem multiplicação indevida. Não alterar o total histórico 299 nem o número de propriedades físicas confirmadas."
+    },
   aggregateControls: {
     phaseOneNewFichas: 5,
     phaseTwoNewFichas: 35,
     crossPhaseReviewClusters: 22,
     crossPhaseConfirmedSyndicationGroups: 1,
-    sourceRecoveryNewFichaOpportunities: 50,
+    sourceRecoveryNewFichaOpportunities: 62,
     sourceRecoveryConfirmedNewUniquePhysicalProperties: 0,
-    candidateReferenceLinksAdded: 6,
+    candidateReferenceLinksAdded: 9,
     newFichasAfterCrossPhaseDeduplication: null,
     confirmedNewUniquePhysicalProperties: 0,
     historicalBaseline299: 299,
@@ -569,7 +625,7 @@ export const crossPhasePropertyReconciliation = {
   },
   nextActions: [
     "Rever os 22 grupos de cruzamento com fotografias, endereços completos, referências de fração e fontes primárias.",
-    "Confrontar as 50 oportunidades de ficha identificadas em SAL-05 a SAL-10 com a lista-mãe histórica quando for recuperada.",
+    "Confrontar as 62 oportunidades de ficha identificadas em SAL-05 a SAL-11 com a lista-mãe histórica quando for recuperada.",
     "Resolver os candidatos do Registo Mestre v2 e os 71 códigos internos sem confundir referências de agência com imóveis físicos.",
     "Recuperar a lista-mãe original dos 299 para fechar a reconciliação histórica.",
     "Só depois calcular o total líquido de novas fichas e, separadamente, o total de novos imóveis físicos confirmados."
