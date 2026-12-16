@@ -125,7 +125,7 @@ export default function NationalSectorHub({ onExplore }: { onExplore: (category:
               {activeCategory === "Imóveis" ? (
                 <>
                   <strong>{propertyResearchCandidates.length} fichas de pesquisa preservadas para revisão interna.</strong>
-                  <p>As fichas incluem apartamentos, moradias, terrenos e espaços comerciais em Santiago, com fontes originais, preços e divergências registadas. Não são anúncios públicos: disponibilidade, deduplicação e autorização de republicação ainda precisam de confirmação.</p>
+                  <p>As fichas incluem candidatos em Santiago e na Boa Vista. Foram recuperadas 14 unidades da pesquisa de 15/12/2026; sete já tinham sido incluídas provisoriamente numa base anterior de 180. A referência global de 299 continua provisória: não somar estes candidatos sem cruzamento por referência, empreendimento, localização, tipologia e área. Não são anúncios públicos; disponibilidade e autorização de republicação carecem de confirmação.</p>
                   <button type="button" className="national-sector-more" onClick={() => { setActiveCategory(""); onExplore("Imóveis"); }}>Explorar imóveis já publicados no marketplace</button>
                 </>
               ) : (
