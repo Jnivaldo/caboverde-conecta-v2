@@ -30,7 +30,7 @@ export const historical41Crosswalk = [
   },
   {
     candidateId:"CV-IMO-SAL-SANTAMARIA-LEME-BEDJE-T2",
-    historicalFicha:"Ficha 37 (referência histórica recuperada como T2 Santa Maria, 77,64 m²)",
+    historicalFicha:"Ficha não atribuída (lote histórico sem numeração individual)",
     historicalDescription:"Apartamento T2 em Santa Maria, Sal, 77,64 m², cerca de 155.000 EUR",
     matchAssessment:"possible_match",
     reason:"Área muito próxima (77,5 vs 77,64 m²), mas o projeto indicado é Leme Bedje e a ficha histórica não preserva com segurança o empreendimento."
@@ -68,7 +68,7 @@ export const historical41Crosswalk = [
 export const historical41RecoveryStatus = {
   historicalWorkingFichasClaimed:41,
   individuallyRecoveredInCurrentContext:"partial",
-  recoveredRangesOrDetails:["21–25 (resumo parcial)","26–31 (resumo parcial)","32–40 (resumo parcial)","41 (descrição mais completa)"],
+  recoveredRangesOrDetails:["21–25 (resumo parcial)","26–31 (resumo parcial)","32–37 (seis anúncios recuperados em lote, sem numeração individual comprovada)","38–40 (detalhes parciais)","41 (descrição mais completa)"],
   missingOrNotIndividuallyRecovered:"1–20 e vários campos das fichas 21–40",
   candidateCrosswalkPairs:8,
   possibleSamePropertyPairs:4,
@@ -114,3 +114,96 @@ export const historicalFicha40And41Details = [
     note: "A área de 139 m² é autorização de construção, não deve ser confundida com área total construída. Confirmar limites e situação documental."
   }
 ] as const;
+
+
+/**
+ * Lote de seis anúncios recuperados em 15/12/2026 às 21:58:52Z.
+ * O histórico preserva a ordem da extração, mas não associa os anúncios
+ * individualmente às fichas 32–37. A ordem NÃO deve ser usada como numeração.
+ * Campos ausentes permanecem ausentes; preços/moedas são preservados.
+ */
+export const historicalBatchSixUnnumbered = [
+  {
+    batchOrder: 1,
+    historicalFicha: null,
+    island: "Santiago",
+    locality: "Terra Branca, Praia",
+    type: "Moradia T4",
+    area: "129 m²",
+    price: "36.850.000 CVE",
+    source: "VM Consultoria",
+    status: "historical_candidate_number_unassigned",
+    note: "Não atribuir automaticamente à ficha 32."
+  },
+  {
+    batchOrder: 2,
+    historicalFicha: null,
+    island: "Santiago",
+    locality: "Cidadela, Praia",
+    type: "Penthouse T3",
+    area: "240 m²",
+    price: "45.000.000 CVE",
+    source: null,
+    status: "historical_candidate_number_unassigned",
+    note: "Confirmar fonte original e identidade da fração."
+  },
+  {
+    batchOrder: 3,
+    historicalFicha: null,
+    island: "Santiago",
+    locality: "Cidadela, Praia",
+    type: "Apartamento T2",
+    area: null,
+    price: "9.800.000 CVE",
+    source: "Porta Aberta",
+    status: "historical_candidate_number_unassigned",
+    note: "Área não recuperada; não preencher por inferência."
+  },
+  {
+    batchOrder: 4,
+    historicalFicha: null,
+    island: "Santiago",
+    locality: "Praia",
+    type: "Apartamento T3",
+    area: null,
+    price: "14.500.000 CVE",
+    source: "Porta Aberta",
+    status: "historical_candidate_number_unassigned",
+    note: "Localidade mais específica, área e referência individual não recuperadas."
+  },
+  {
+    batchOrder: 5,
+    historicalFicha: null,
+    island: "Sal",
+    locality: "Soleado, Santa Maria",
+    type: "Penthouse",
+    area: "67,65 m²",
+    price: "aproximadamente 91.000 EUR",
+    source: "Cabo House / agência mencionada no histórico, associação por confirmar",
+    status: "historical_candidate_number_unassigned",
+    note: "Preço aproximado preservado; tipologia não recuperada."
+  },
+  {
+    batchOrder: 6,
+    historicalFicha: null,
+    island: "Sal",
+    locality: "Santa Maria",
+    type: "Apartamento T2",
+    area: "77,64 m²",
+    price: "aproximadamente 155.000 EUR",
+    source: "Cabo House / agência mencionada no histórico, associação por confirmar",
+    status: "historical_candidate_number_unassigned",
+    note: "Não atribuir à ficha 37; projeto e fração não confirmados."
+  }
+] as const;
+
+export const historicalBatchSixControl = {
+  batchTimestamp: "2026-12-15T21:58:52Z",
+  recordsRecovered: 6,
+  individuallyAssignedFicheNumbers: 0,
+  newUniquePropertiesConfirmed: 0,
+  historical299Changed: false,
+  publicListingsCreated: 0,
+  supabaseMutations: 0,
+  note: "Seis registos recuperados como lote de extração. A ordem do lote não prova correspondência às fichas 32–37. Exigir fonte/URL, identidade da fração e comparação com a base histórica antes de deduplicar ou contar."
+} as const;
