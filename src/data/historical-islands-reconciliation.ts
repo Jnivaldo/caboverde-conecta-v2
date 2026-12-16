@@ -1118,3 +1118,75 @@ export const december2026BatchElevenSaoVicente = {
     note: "Cinco páginas foram examinadas. Duas descrevem projetos com tabelas de frações; uma página individual reúne duas ofertas no mesmo edifício. Unidades vendidas/reservadas foram assinaladas e não tratadas como disponíveis. Nenhuma unidade foi adicionada ao total histórico provisório."
   }
 } as const;
+
+
+/**
+ * Décima segunda passagem — reconciliação cruzada de anúncios de São Vicente.
+ * Consulta de 16/12/2026. Objetivo: distinguir páginas repetidas e possíveis
+ * anúncios sindicados de propriedades novas.
+ */
+export const december2026BatchTwelveSaoVicente = {
+  santaFilomenaT2DeluxeDuplicatePages: {
+    sourceUrls: [
+      "https://amicv.cv/property/t2-deluxe-santa-filomena/",
+      "https://amicv.cv/property/t2-santa-filomena-compiscina/",
+      "https://amicv.cv/en/property/t2-deluxe-santa-filomena-2/"
+    ],
+    source: "AMICV",
+    locality: "Santa Filomena, Mindelo, São Vicente",
+    type: "Apartamento T2 no primeiro andar",
+    area: "133,03 m²",
+    price: "22.604.325 CVE / 205.000 EUR",
+    matchingCharacteristics: [
+      "Mesmo piso, tipologia, área e preço",
+      "Estacionamento e arrumo",
+      "Dois pátios, um adaptado a biblioteca e outro a lazer/jardim",
+      "Pequena piscina privada, ar condicionado e duas casas de banho",
+      "Descrição e contacto do anunciante coincidentes"
+    ],
+    status: "probable_duplicate_agency_pages_same_physical_unit",
+    decision: "Tratar as três páginas como representações linguísticas/comerciais da mesma oferta, não como três imóveis. O anúncio já foi descrito na passagem anterior; não criar novo registo nem somar ao total histórico."
+  },
+  altoFortimPenthouseCrossPortal: {
+    sourceUrls: [
+      "https://casacaboverde.com/pt/listings/sao-vicente",
+      "https://amicv.cv/city/mindelo/"
+    ],
+    source: "Casa Cabo Verde / CCore Investments e AMICV",
+    locality: "Alto Fortim, Mindelo, São Vicente",
+    type: "Penthouse T3 com piscina privada",
+    matchingCharacteristics: [
+      "221 m² em ambos os portais",
+      "Tipologia T3 e piscina privada",
+      "Localização em Mindelo/Alto Fortim",
+      "AMICV anuncia 380.000 EUR; Casa Cabo Verde/CCore apresenta 350.000 EUR"
+    ],
+    priceConflict: "Diferença de 30.000 EUR entre os preços pedidos publicados; não converter nem escolher um como preço confirmado.",
+    status: "possible_cross_agency_match_not_confirmed",
+    decision: "Possível anúncio da mesma penthouse já registada na décima passagem. A área, tipologia e piscina coincidem, mas falta morada completa, fração ou referência comum. Não criar uma nova propriedade nem declarar duplicado confirmado."
+  },
+  santaFilomenaT3CcoreCrossCheck: {
+    sourceUrl: "https://casacaboverde.com/pt/listings/sao-vicente",
+    source: "Casa Cabo Verde / CCore Investments",
+    locality: "Santa Filomena, Mindelo, São Vicente",
+    type: "Apartamento T3 com vista mar",
+    area: "131 m²",
+    price: "180.000 EUR",
+    sourceEvidence: "A listagem agregada apresenta T3, 131 m², vista mar e preço de 180.000 EUR, indexada em 13 de outubro.",
+    comparison: "A AMICV tem uma página agrupada T2/T3 em Santa Filomena, cujo T3 rés-do-chão tem preço de 176.000 EUR, mas a página AMICV não indica área nem uma fração que permita ligar os dois anúncios.",
+    status: "possible_project_or_unit_overlap_unresolved",
+    decision: "Não fundir com o T3 da AMICV nem criar uma unidade nova confirmada. Solicitar número de fração, piso, área oficial e morada completa para resolver a correspondência."
+  },
+  control: {
+    sourcePagesReviewed: 6,
+    likelyRepeatedPagesForSameAgencyOffer: 3,
+    possibleCrossAgencyMatches: 2,
+    confirmedNewUniqueProperties: 0,
+    confirmedDuplicatesAgainstHistorical299: 0,
+    possibleDuplicatesHeldForVerification: 2,
+    historical299Changed: false,
+    publicListingsCreated: 0,
+    supabaseMutations: 0,
+    note: "A décima segunda passagem identificou páginas repetidas da mesma oferta T2 e duas possíveis correspondências entre agências/portais. As diferenças de preço e a falta de fração/morada impedem confirmação cadastral. Nenhum registo foi somado ao total histórico provisório."
+  }
+} as const;
