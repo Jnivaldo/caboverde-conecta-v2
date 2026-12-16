@@ -68,8 +68,8 @@ export const crossPhasePropertyReconciliation = {
       id: "X03",
       records: ["fase 2: salOverseasT2ID012", "candidato interno: CV-IMO-SAL-SANTAMARIA-LEME-BEDJE-T2", "crosswalk: lote histórico não numerado — T2 77,64 m²"],
       decision: "possible_duplicate",
-      reason: "As áreas 77,64 m² e 77,5 m² são muito próximas e ambas as referências apontam para T2 em Santa Maria/Leme Bedje. A ficha histórica não conserva fração/endereço que prove identidade.",
-      action: "Manter um grupo de possível correspondência com as três referências ligadas; não contar três imóveis nem fundir como confirmado.",
+      reason: "A página primária Overseas ID_012 indica apenas Santa Maria, 77,64 m², €155.000 e descreve três apartamentos no mesmo edifício (rés-do-chão, 1.º e 2.º pisos). Não identifica Leme Bedje. O candidato interno de 77,5 m² menciona Leme Bedje, mas a fonte original desse candidato não foi recuperada. A proximidade de área e município permite investigação, não prova que pertençam ao mesmo empreendimento.",
+      action: "Reclassificar como possível sobreposição geográfica, não como correspondência de projeto. Manter ID_012 e o candidato Leme Bedje separados até obter endereço, fotos ou planta. A página ID_012 representa um conjunto de três apartamentos descritos por piso; não multiplicar automaticamente em três imóveis novos face ao histórico dos 299.",
       sources: [
         "https://www.overseascapeverde.com/detalhe-propriedade/apartamento-t2-em-%C3%A0-venda-em-santa-maria-apartamento-%C3%A0-venda-na-ilha-do-sal/781062"
       ]
@@ -86,8 +86,8 @@ export const crossPhasePropertyReconciliation = {
       id: "X05",
       records: ["fase 2: ccoreChaAlecrimT2First", "fase 2: ccoreChaAlecrimT2Third", "candidatos internos: CV-IMO-SV-MINDELO-CHA-ALECRIM-T2-A e CV-IMO-SV-MINDELO-CHA-ALECRIM-T2-B", "referência agrupada: amicvChaAlecrimTwoT2"],
       decision: "same_project_possible_unit_links",
-      reason: "Existem duas referências CCore de T2 com 92 m² e duas entradas internas de T2 com 92 m², além de uma página agrupada que descreve dois T2 em pisos diferentes. A informação aponta para o mesmo conjunto de oportunidades, mas não liga inequivocamente cada código a cada fração.",
-      action: "Agrupar as referências no mesmo conjunto de reconciliação; conservar duas oportunidades candidatas, sem contar unidades físicas adicionais até confirmar pisos/frações e fotografias.",
+      reason: "As páginas CCore 913238 (€113.364; 92 m²) e 916899/ref. SINCHALCRM_02P3TR (€122.433; 91,68 m²; 3.º andar traseiro) são duas ofertas individualizadas no mesmo empreendimento de Chã de Alecrim. A página de cada anúncio descreve uma unidade T2; a carteira CCore indica duas ofertas no empreendimento e o texto do projeto descreve oito T2 no edifício de quatro pisos, áreas de 88–98 m² e conclusão prevista para maio de 2028. As duas referências são, portanto, oportunidades comerciais distintas no mesmo projeto, mas a identidade das frações e a correspondência exata com os dois candidatos internos A/B ainda exigem planta/fração.",
+      action: "Manter duas fichas de oportunidade distintas, ligadas ao mesmo empreendimento; não as fundir como variação de preço de uma única oferta. Não contar as oito unidades do projeto como novas propriedades nem afirmar que as duas frações estão confirmadas cadastralmente.",
       sources: [
         "https://casacaboverde.com/listing/2-bedroom-apartment-mindelo-sao-vicente/ccore_913238",
         "https://casacaboverde.com/listing/2-bedroom-apartment-mindelo-sao-vicente/ccore_916899",
@@ -161,7 +161,7 @@ export const crossPhasePropertyReconciliation = {
       records: ["Boa Vista: AL10V", "Boa Vista: AL11V", "Boa Vista: AL12V", "Boa Vista: AL05V", "Boa Vista: AL15V"],
       decision: "same_development_distinct_references_unit_identity_pending",
       reason: "AL10V e AL11V têm a mesma área interior (69,28 m²), mas terraços e preços ligeiramente diferentes; AL12V e AL05V têm áreas interiores diferentes. AL15V é uma penthouse T2 de 204,32 m²; o candidato interno BV-B1-PENTHOUSE-T2-183 descreve 183 m², pelo que a correspondência também não está provada. Todas pertencem ao B1 Residences. Não há planta/número de fração que prove a identidade física das referências.",
-      action: "Preservar quatro referências ligadas ao projeto; não fundir AL10V/AL11V nem contá-las como duas unidades confirmadas sem planta ou fração.",
+      action: "Preservar as cinco referências ligadas ao projeto; não fundir AL10V/AL11V nem contá-las como unidades físicas confirmadas sem planta ou fração.",
       sources: []
     },
     {
@@ -245,10 +245,41 @@ export const crossPhasePropertyReconciliation = {
       sources: ["https://www.imoveis.cv/property/whnopdls-estudio-santa-maria-sal"]
     }
   ],
+
+  sourceVerificationUpdates: [
+    {
+      id: "SV-01",
+      crossReference: "X05",
+      status: "two_individual_offers_same_development",
+      verifiedSources: [
+        "https://casacaboverde.com/listing/2-bedroom-apartment-mindelo-sao-vicente/ccore_913238",
+        "https://www.ccoreinvestments.com/detalhe-propriedade/apartamentos-para-venda-novos-t1-em-mindelo-ilha-de-sao-vicente-cabo-verde-apartamento-t1-t2-t3-para-venda-nova-constru%C3%A7%C3%A3o-em-mindelo-vista-mar-ilha-de-sao-vice/916899",
+        "https://casacaboverde.com/pt/listings/sao-vicente"
+      ],
+      evidence: [
+        "CCore 913238: T2, 92 m², €113.364, edifício de oito apartamentos em quatro pisos, Chã de Alecrim.",
+        "CCore ref. SINCHALCRM_02P3TR: T2, 91,68 m², €122.433, 3.º andar traseiro, mesmo projeto, previsão de conclusão maio de 2028.",
+        "A listagem de carteira mostra duas ofertas no mesmo empreendimento, com intervalo de preço €113.364–€122.433."
+      ],
+      decision: "Manter duas oportunidades comerciais separadas no mesmo projeto. A identificação das frações e a correspondência com os candidatos internos A/B continuam pendentes; não multiplicar as oito unidades do empreendimento."
+    },
+    {
+      id: "SV-02",
+      crossReference: "X03",
+      status: "location_overlap_only_project_not_verified",
+      verifiedSource: "https://www.overseascapeverde.com/en/property-detail/2-bedroom-apartments-for-sale-in-santa-maria-ilha-do-sal/781062",
+      evidence: [
+        "Overseas ID_012: T2, 77,64 m², €155.000; três apartamentos descritos por piso no mesmo edifício.",
+        "A página não identifica o empreendimento como Leme Bedje.",
+        "O candidato interno Leme Bedje 77,5 m² não conserva URL de origem."
+      ],
+      decision: "Não afirmar que ID_012 pertence a Leme Bedje. Manter a relação como possível sobreposição geográfica em Santa Maria, com projeto e identidade física por confirmar."
+    }
+  ],
   aggregateControls: {
     phaseOneNewFichas: 5,
     phaseTwoNewFichas: 35,
-    crossPhaseReviewClusters: 14,
+    crossPhaseReviewClusters: 22,
     crossPhaseConfirmedSyndicationGroups: 1,\n    candidateReferenceLinksAdded: 6,
     newFichasAfterCrossPhaseDeduplication: null,
     confirmedNewUniquePhysicalProperties: 0,
