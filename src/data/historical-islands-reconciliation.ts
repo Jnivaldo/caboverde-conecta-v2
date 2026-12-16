@@ -481,7 +481,7 @@ export const december2026BatchFourSaoVicenteSal = {
     ]
   },
   control: {
-    saoVicenteIndividualPagesReviewed: 5,
+    saoVicenteSourcePagesReviewed: 9,
     saoVicenteSyndicatedGroupsIdentified: 1,
     saoVicenteBuildingProjectsKeptGrouped: 1,
     salIndividualPagesReviewed: 4,
