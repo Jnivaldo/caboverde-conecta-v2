@@ -185,7 +185,30 @@ export const propertyResearchCandidates: PropertyResearchCandidate[] = [
  * São pistas de comparação, não contagens de imóveis adicionais por si só.
  */
 export const boaVistaAuditReferences = [
-  "AL12V","AL15V","AL003V","AL09V","AL034V","CDG035V","CDG036V","AL037V","AL031V",
-  "AL066V","AL70V","AL05V","AL022V","AL35V","AL073V","AL016PV","AL042V","AL04V","AL041V",
-  "AL06V","AL08V","AL10V","AL11V","AL13V","AL14V","AL16V"
+  {code:"AL034V",project:"Blue Luxury Tower",locality:"Sal Rei",type:"T2",area:"96,12 m²",price:"134.600 EUR"},
+  {code:"CDG035V",project:"Blue Luxury Tower",locality:"Sal Rei",type:"T1",area:"70 m²",price:"99.400 EUR"},
+  {code:"AL031V",project:"",locality:"João Questão",type:"T2",area:"99 m² + terraço 24 m²",price:""},
+  {code:"AL04V",project:"",locality:"Sal Rei",type:"T2",area:"85 m²",price:""},
+  {code:"AL041V",project:"",locality:"Estoril",type:"T2",area:"85 m² + terraço 18 m²",price:""},
+  {code:"AL066V",project:"Praia de Cabral",locality:"Boa Vista",type:"T2",area:"86 m²",price:"165.000 EUR"},
+  {code:"AL042V",project:"Praia de Cabral",locality:"Boa Vista",type:"T3",area:"140 m²",price:"265.000 EUR"},
+  {code:"AL06V",project:"B1 Residences",locality:"João Questão",type:"T1",area:"72,35 m²",price:""},
+  {code:"AL08V",project:"B1 Residences",locality:"João Questão",type:"T1",area:"76,70 m²",price:""},
+  {code:"AL10V",project:"B1 Residences",locality:"João Questão",type:"T1",area:"69,28 m²",price:""},
+  {code:"AL11V",project:"B1 Residences",locality:"João Questão",type:"T1",area:"69,28 m²",price:""},
+  {code:"AL12V",project:"B1 Residences",locality:"João Questão",type:"T1",area:"61,40 m²",price:""},
+  {code:"AL13V",project:"B1 Residences",locality:"João Questão",type:"Penthouse T2",area:"174 m²",price:""},
+  {code:"AL15V",project:"B1 Residences",locality:"João Questão",type:"Penthouse T2",area:"204,32 m²",price:""},
+  {code:"AL14V",project:"B1 Residences",locality:"João Questão",type:"T2",area:"166,58 m² + terraço 69,6 m²",price:""},
+  {code:"AL16V",project:"B1 Residences",locality:"João Questão",type:"T2",area:"166,62 m² + terraço 68,11 m²",price:""},
+  {code:"AL003V",project:"",locality:"Boa Vista",type:"",area:"",price:""},
+  {code:"AL09V",project:"",locality:"Boa Vista",type:"",area:"",price:""},
+  {code:"CDG036V",project:"",locality:"Boa Vista",type:"",area:"",price:""},
+  {code:"AL037V",project:"",locality:"Boa Vista",type:"",area:"",price:""},
+  {code:"AL70V",project:"",locality:"Boa Vista",type:"",area:"",price:""},
+  {code:"AL05V",project:"",locality:"Boa Vista",type:"",area:"",price:""},
+  {code:"AL022V",project:"",locality:"Boa Vista",type:"",area:"",price:""},
+  {code:"AL35V",project:"",locality:"Boa Vista",type:"",area:"",price:""},
+  {code:"AL073V",project:"",locality:"Boa Vista",type:"",area:"",price:""},
+  {code:"AL016PV",project:"",locality:"Boa Vista",type:"",area:"",price:""}
 ] as const;
