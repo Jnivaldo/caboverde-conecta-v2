@@ -157,7 +157,7 @@ export const december2026RetroactiveClassificationAuditPhaseTwo = {
     additionalAgencyReferencesReviewed: 4,
     confirmedNewUniquePhysicalProperties: 0,
     historical299Changed: false,
-    note: "Contagem desta fase apenas. As 35 fichas são oportunidades de registo interno identificadas nas rondas 4–11, antes de uma reconciliação completa com a lista histórica 299. Não devem ser somadas ao total 299 nem tratadas como 28 imóveis físicos únicos."
+    note: "Contagem desta fase apenas. As 35 fichas são oportunidades de registo interno identificadas nas rondas 4–11, antes de uma reconciliação completa com a lista histórica 299. Não devem ser somadas ao total 299 nem tratadas como imóveis físicos únicos."
   },
   controls: {
     publicListingsCreated: 0,
