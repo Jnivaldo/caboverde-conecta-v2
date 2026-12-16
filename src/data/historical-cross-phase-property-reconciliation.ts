@@ -276,6 +276,49 @@ export const crossPhasePropertyReconciliation = {
       decision: "Não afirmar que ID_012 pertence a Leme Bedje. Manter a relação como possível sobreposição geográfica em Santa Maria, com projeto e identidade física por confirmar."
     }
   ],
+
+  salSourceRecoveryUpdates: [
+    {
+      id: "SAL-01",
+      agencyReferences: ["MUDDA.0034C.86"],
+      project: "Edifício Art II, Santa Maria",
+      evidence: "A página do empreendimento lista nove apartamentos: três T1 e seis T2. MUDDA.0034C.86 é um T2 de 76 m² no 1.º piso, individualizado na tabela de unidades.",
+      source: "https://www.mudda.me/pt-PT/Empreendimento/EDIFICIO-ART-II/2129",
+      decision: "Manter a oportunidade individual ligada ao Edifício Art II. Não a associar ao projeto de 40 apartamentos nem multiplicar as nove unidades."
+    },
+    {
+      id: "SAL-02",
+      agencyReferences: ["MUDDA.0026F.86", "MUDDA.0026BT.86", "MUDDA.0026BO.86"],
+      project: "Salinas Residence — Bloco Turístico",
+      evidence: "A página individual de 0026F indica T2 com 80,6 m²; a tabela do bloco turístico apresenta 0026F com 81 m², 0026BT com 81 m² no 2.º piso e 0026BO com 81 m² no 1.º piso. Os códigos e pisos distinguem ofertas comerciais, embora a área seja arredondada na tabela.",
+      sources: [
+        "https://www.mudda.me/pt-PT/Empreendimento/Salinas-Residence--Bloco-Turistico/2081",
+        "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1286166",
+        "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1286181",
+        "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1286173"
+      ],
+      decision: "Preservar as três referências como oportunidades comerciais individualizadas no mesmo bloco; não tratar a diferença 80,6/81 m² como conflito material e não inferir o total de unidades físicas sem correspondência de fração."
+    },
+    {
+      id: "SAL-03",
+      agencyReferences: ["MUDDA.0035D.86"],
+      project: "Empreendimento residencial em Santa Maria, Bloco A",
+      evidence: "A página identifica T2D, 68,05 m², 2.º piso do Bloco A, a sete minutos a pé da praia. A fonte não fornece nome comercial inequívoco do empreendimento.",
+      source: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1292131",
+      decision: "Manter como oferta individual e não a ligar ao projeto de 40 apartamentos nem ao Edifício Art II sem prova adicional."
+    },
+    {
+      id: "SAL-04",
+      agencyReferences: ["MUDDA.0028A137.86"],
+      project: "Puro Sal",
+      evidence: "A página individual confirma T1 de 60,95 m², 1.º piso, preço 141.500 €. A página do empreendimento lista várias unidades T1 e T2 com referências distintas.",
+      sources: [
+        "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1286019",
+        "https://www.mudda.me/pt-PT/Empreendimento/PURO-SAL/2082"
+      ],
+      decision: "Manter a referência como ficha de oportunidade individual. Não multiplicar a lista inteira do empreendimento; só acrescentar outras referências após comparação com os candidatos existentes e com o histórico dos 299."
+    }
+  ],
   aggregateControls: {
     phaseOneNewFichas: 5,
     phaseTwoNewFichas: 35,
