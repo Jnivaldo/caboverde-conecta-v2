@@ -868,3 +868,154 @@ export const december2026BatchNineSaoVicente = {
     note: "Quatro páginas individuais foram verificadas. A página de categoria do T2 penthouse é uma repetição da ficha individual APT-0022-SX-06 e foi excluída como segunda unidade. O loft mantém divergência entre o título T3 e o detalhe de um quarto. O T3 de 140 m² é mantido separado da oferta T3 de 150 m², mas a distinção física ainda carece de confirmação de fração."
   }
 } as const;
+
+/**
+ * Décima passagem — imóveis e empreendimentos AMICV em Chã de Alecrim,
+ * Alto Fortim e Santa Filomena, Mindelo. Consulta de 16/12/2026.
+ * As referências comerciais não provam novidade face ao histórico 299.
+ */
+export const december2026BatchTenSaoVicente = {
+  chaAlecrimT2Garage91: {
+    sourceUrl: "https://amicv.cv/property/t2-cha-de-alecrim-com-garagem/",
+    source: "AMICV",
+    agencyReference: "APT-0058-EX-05",
+    locality: "Chã de Alecrim, Mindelo, São Vicente",
+    type: "Apartamento T2 com garagem privativa",
+    area: "91 m² + garagem de 19 m²",
+    price: "14.885.775 CVE / 135.000 EUR",
+    floorOrStatus: "Primeiro andar",
+    sourceEvidence: "A ficha identifica duas varandas, suíte, segundo quarto e garagem privativa; endereço atrás da Padaria Alecrim.",
+    status: "individual_source_checked_historical_identity_pending",
+    decision: "Manter como ficha individual. Não fundir com os T2 de 92 m² anteriormente registados em Chã de Alecrim: área, preço e falta de fração não permitem confirmar identidade."
+  },
+  chaAlecrimT2ThirdFloorPriceRevision: {
+    sourceUrl: "https://amicv.cv/property/t2-cha-de-alecrim-3andar/",
+    source: "AMICV",
+    locality: "Chã de Alecrim, Mindelo, São Vicente",
+    type: "Apartamento T2",
+    area: "101,5 m²",
+    priceEvidence: [
+      "Página individual consultada em 16/12/2026: 12.680.475 CVE / 115.000 EUR",
+      "Resultado de pesquisa anterior para o mesmo URL: 13.231.800 CVE / 120.000 EUR"
+    ],
+    floorOrStatus: "Terceiro andar",
+    sourceEvidence: "A descrição mantém suíte, segundo quarto, duas casas de banho e varanda. A página consultada apresenta agora 101,5 m² e preço 115.000 EUR.",
+    status: "same_url_price_and_area_revision_history_pending",
+    decision: "Tratar como uma única ficha comercial com alteração/divergência histórica de preço. Não criar uma segunda propriedade pela diferença entre resultados de pesquisa e página individual."
+  },
+  chaAlecrimLaginhaT2: {
+    sourceUrl: "https://amicv.cv/property/t2-laginha-cha-de-alecrim/",
+    source: "AMICV",
+    locality: "Laginha / Chã de Alecrim, Mindelo, São Vicente",
+    type: "Apartamento T2",
+    area: "95,9 m² (detalhes apresentam 95 m²)",
+    priceEvidence: [
+      "Página antiga: 17.311.605 CVE / 157.000 EUR",
+      "Preço atualizado antes de reserva: 15.437.100 CVE / 140.000 EUR",
+      "Estado atual da página: RESERVADO / VENDIDO"
+    ],
+    floorOrStatus: "Primeiro andar; reservado/vendido",
+    sourceEvidence: "Dois quartos, um closet, uma casa de banho e terraço comum.",
+    status: "sold_historical_reference_identity_pending",
+    decision: "Manter como referência histórica de oferta, não como anúncio atualmente disponível. Não confundir com o T2 do terceiro andar nem com o T2 de garagem."
+  },
+  chaAlecrimPlatoT2Garage: {
+    sourceUrl: "https://amicv.cv/property/t2-cha-de-alecrim-plato-com-garagem/",
+    source: "AMICV",
+    locality: "Platô de Chã de Alecrim, Mindelo, São Vicente",
+    type: "Apartamento T2 rés-do-chão com garagem e quintal",
+    area: "143 m²",
+    price: "7.000.000 CVE / 63.483 EUR",
+    floorOrStatus: "Rés-do-chão",
+    sourceEvidence: "A ficha descreve suíte, segundo quarto, duas casas de banho, arrecadação, quintal e garagem; endereço indica Platô.",
+    status: "individual_source_checked_historical_identity_pending",
+    decision: "Manter separado dos outros T2 de Chã de Alecrim: localização Platô, rés-do-chão, 143 m² e garagem tornam a descrição distinta. Ainda falta cruzamento cadastral com o histórico 299."
+  },
+  altoFortimT3Penthouse: {
+    sourceUrl: "https://amicv.cv/property/t3-penthouse-alto-fortim/",
+    source: "AMICV",
+    locality: "Alto Fortim, Mindelo, São Vicente",
+    type: "Apartamento T3 penthouse",
+    area: "221 m²",
+    price: "41.900.700 CVE / 380.000 EUR",
+    floorOrStatus: "Topo de edifício em construção; disponibilidade anunciada para venda",
+    sourceEvidence: "Três suítes, quatro casas de banho, piscina e área gourmet privadas no terraço, estacionamento fechado e possibilidade de arrecadação.",
+    status: "individual_unit_in_multiunit_project_identity_pending",
+    decision: "É uma unidade penthouse descrita individualmente dentro do empreendimento Alto Fortim. Não contar novamente como unidade separada da listagem genérica do prédio sem cruzar a fração e não multiplicar as restantes tipologias."
+  },
+  altoFortimBuildingInventory: {
+    sourceUrl: "https://amicv.cv/property/predio-alto-fortim-t2-e-t3/",
+    source: "AMICV",
+    locality: "Alto Fortim, Mindelo, São Vicente",
+    type: "Empreendimento residencial T2/T3 em construção",
+    area: "Frações anunciadas entre 93 m² e 221 m²",
+    priceEvidence: [
+      "A página geral exibe preço de chamada 14.885.775 CVE / 135.000 EUR",
+      "A tabela por piso discrimina frações T2/T3 com preços entre 135.000 EUR e 174.000 EUR; penthouse de 221 m² aparece como reservada"
+    ],
+    unitSchedule: [
+      "2.º andar: T2 95,15 m²; T3 116,05 m²",
+      "1.º andar: T2 95,15 m² reservado; T3 116,05 m²",
+      "Rés-do-chão: T2 93 m² reservado; T2 101,20 m²",
+      "-1: T2 101,05 m²; T2 110,35 m²",
+      "-2: T2 117,40 m² vendido; T3 130,40 m² reservado",
+      "Penthouse T3 221 m² reservada na tabela do edifício"
+    ],
+    status: "multiunit_development_not_additional_property_count",
+    decision: "A página descreve um único empreendimento e várias frações, com estados e preços por piso. O penthouse tem também página própria. Não somar a página do projeto, o penthouse e cada linha da tabela como imóveis novos sem identificadores de fração e reconciliação individual."
+  },
+  santaFilomenaRosysApartments: {
+    sourceUrl: "https://amicv.cv/property/t1-t2-t3-rosys-apartments-deluxe-santa-filomena/",
+    source: "AMICV",
+    locality: "Santa Filomena, Mindelo, São Vicente",
+    type: "Empreendimento de apartamentos T1, T2 e T3",
+    area: "T1 88 m²; T2 152 m²; T3 170 m²",
+    priceEvidence: [
+      "T1 desde 15.540.749 CVE / 140.940 EUR",
+      "T2 desde 25.140.420 CVE / 228.000 EUR",
+      "T3 desde 28.613.767 CVE / 259.500 EUR"
+    ],
+    status: "development_portfolio_not_individual_units",
+    sourceEvidence: "Edifício em construção com elevador, estacionamento privado, segurança 24h, piscina e gestão de condomínio.",
+    decision: "Tratar como carteira de um empreendimento, não como três imóveis confirmados nem como quantidade total de frações. A página não fornece números de unidade."
+  },
+  santaFilomenaPalau: {
+    sourceUrl: "https://amicv.cv/property/t2-santa-filomena-edificio-palau/",
+    source: "AMICV",
+    locality: "Santa Filomena, Mindelo, São Vicente",
+    type: "Apartamentos T2 no Edifício Palau",
+    area: "73,50 m² a 93,30 m²",
+    priceEvidence: [
+      "Página individual consultada em pesquisa: rés-do-chão 11.026.500 CVE / 100.000 EUR",
+      "Página individual: primeiro andar com vista mar 12.129.150 CVE / 110.000 EUR",
+      "Resultados de categoria AMICV mostram 11.577.825 CVE / 105.000 EUR"
+    ],
+    status: "multiunit_development_price_conflict",
+    sourceEvidence: "A página descreve várias unidades T2 ainda em construção, com última oferta de rés-do-chão e primeiro andar; inclui painéis solares e ar condicionado.",
+    decision: "Não escolher um único preço nem somar os cartões de categoria como unidades. Preservar os preços por piso e o conflito do cartão de categoria; recuperar número de fração e confirmação da agência."
+  },
+  santaFilomenaLuxury19UnitProject: {
+    sourceUrl: "https://amicv.cv/property/t2-t3-santa-filomena-luxury-apartment/",
+    source: "AMICV",
+    locality: "Santa Filomena, Mindelo, São Vicente",
+    type: "Empreendimento de 19 apartamentos T2/T3",
+    area: "Não discriminada por fração",
+    price: "Sob consulta",
+    status: "development_portfolio_not_individual_units",
+    sourceEvidence: "Projeto com 19 apartamentos, garagens tipo box incluídas, dois elevadores, piscina partilhada e segurança 24h.",
+    decision: "Registar como empreendimento separado de Rosy's Apartments e do Edifício Palau, pois o nome e a descrição do projeto diferem. Não contar 19 frações como imóveis individualmente identificados."
+  },
+  control: {
+    individualListingPagesReviewed: 5,
+    developmentPagesReviewed: 3,
+    sameUrlPriceRevisionCases: 1,
+    sourcePriceConflictsPreserved: 2,
+    groupedDevelopmentsNotMultiplied: 3,
+    confirmedNewUniqueProperties: 0,
+    confirmedDuplicatesAgainstHistorical299: 0,
+    historical299Changed: false,
+    publicListingsCreated: 0,
+    supabaseMutations: 0,
+    note: "A décima passagem recuperou anúncios individuais e três páginas de empreendimentos. As frações do Alto Fortim, Rosy's Apartments, Palau e Luxury Apartment continuam sem identificação cadastral suficiente; nenhum registo foi adicionado ao total histórico provisório."
+  }
+} as const;
