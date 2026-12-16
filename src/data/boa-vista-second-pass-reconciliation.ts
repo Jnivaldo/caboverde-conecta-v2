@@ -20,10 +20,10 @@ export const boaVistaAdditionalReferenceReconciliation = [
   {code:"AL037V",type:"T2",area:"90,04 m² + terraço 19,7 m²",locality:"Blue Luxury Tower — Sal Rei (zona EN-BV-01)",relatedCandidateIds:[],historicalComparison:"Terra Cabo Verde: €170.000; 6.º piso, 2 quartos e 2 casas de banho. CDG036V refere o mesmo edifício, no 5.º piso, com 107,69 m² + terraço 23,1 m².",status:"same_development_unit_identity_pending",decision:"Manter separado de CDG036V devido a piso e áreas diferentes; confirmar fração e cruzar com inventário histórico do empreendimento antes de contar."}
   {code:"AL70V",type:"T2",area:"66 m²",locality:"Complexo Chério do Mar — Sal Rei, Praia de Cabral",relatedCandidateIds:[],historicalComparison:"Terra Cabo Verde: €150.000; apartamento mobilado no 1.º andar, 2 quartos, 1 casa de banho, junto à Praia de Cabral. Há outras referências históricas de Praia de Cabral, mas sem identidade de fração confirmada.",status:"source_details_recovered_historical_match_pending",decision:"Não fundir com os T2 históricos de 86 m² ou 111,75 m²; confirmar bloco/fração e fotografias."}
   {code:"AL05V",type:"T1",area:"64,61 m² + terraço 10,25 m²",locality:"B1 Residences — Sal Rei",relatedCandidateIds:[],historicalComparison:"Terra Cabo Verde: €97.205; 1 quarto e 1 casa de banho. Mesmo empreendimento das referências AL10V, AL11V e AL12V, com áreas distintas.",status:"same_development_unit_identity_pending",decision:"Não inferir fração nem contar como novo imóvel até confirmar a unidade e comparar com o conjunto B1."}
-  {code:"AL022V",type:"",area:"",locality:"Boa Vista",relatedCandidateIds:[],historicalComparison:"Detalhes do imóvel não foram recuperados.",status:"reference_only",decision:"Aguardar ficha original."},
-  {code:"AL35V",type:"",area:"",locality:"Boa Vista",relatedCandidateIds:[],historicalComparison:"Detalhes do imóvel não foram recuperados.",status:"reference_only",decision:"Aguardar ficha original."},
-  {code:"AL073V",type:"",area:"",locality:"Boa Vista",relatedCandidateIds:[],historicalComparison:"Detalhes do imóvel não foram recuperados.",status:"reference_only",decision:"Aguardar ficha original."},
-  {code:"AL016PV",type:"",area:"",locality:"Boa Vista",relatedCandidateIds:[],historicalComparison:"Detalhes do imóvel não foram recuperados.",status:"reference_only",decision:"Aguardar ficha original."},
+  {code:"AL022V",type:"T1",area:"56 m² + terraço 10 m²",locality:"Vista do Mar — Sal Rei",relatedCandidateIds:[],historicalComparison:"Boa Vista Official/Boavista2000: €85.000; apartamento no rés-do-chão, renovado, 1 quarto e 1 casa de banho, terraço com vista mar. Fonte individual: https://www.boavistaofficial.com/property/al022v/",status:"source_details_recovered_historical_match_pending",decision:"Não fundir com outros T1 de Sal Rei apenas por tipologia; confirmar fração Vista do Mar e comparar fotografias/endereço com a lista histórica."}
+  {code:"AL35V",type:"T1",area:"65 m²",locality:"Sal Rei",relatedCandidateIds:[],historicalComparison:"Boavista2000/Terra Cabo Verde: €72.500; 1.º andar, 1 quarto e 1 casa de banho, mobilado, terraço, cerca de 100 m da praia. Fonte individual: https://boavista2000.com/immobili/luminoso-e-spazioso-bilocale-a-pochi-passi-dal-mare/",status:"source_details_recovered_identity_pending",decision:"Manter pendente de comparação por endereço, condomínio e fotografias; não presumir que é diferente de outros T1 de Sal Rei."}
+  {code:"AL073V",type:"T1",area:"65,23 m²",locality:"Estrela do Mar — Praia do Estoril, Sal Rei",relatedCandidateIds:[],historicalComparison:"Terra Cabo Verde/Boavista2000: €75.000; 1 quarto, 1 casa de banho, mobilado, varanda/terraço coberto e vista parcial para o mar. Fonte individual: https://www.terracaboverde.com/pt/imoveis/apartamento-t1-mobilado-com-varanda-coberta-e-vista-parcial-para-o-mar-estrela-do-mar-sal-rei/",status:"source_details_recovered_development_unit_pending",decision:"Não contar separadamente de outras referências do complexo Estrela do Mar sem identificação de fração; não confundir apenas pela área com AL35V."}
+  {code:"AL016PV",type:"T2",area:"163 m²",locality:"Povoação Velha — Boa Vista",relatedCandidateIds:[],historicalComparison:"Terra Cabo Verde/Boavista2000: €245.000; casa de dois quartos e duas casas de banho, vendida mobilada. Fonte individual: https://www.terracaboverde.com/es/inmuebles/una-casa-con-alma-caboverdiana-en-povoacao-velha/",status:"source_details_recovered_identity_pending",decision:"Manter como referência individual; confirmar endereço/documentação e comparar com a lista histórica antes de considerar novo imóvel único."}
 ] as const;
 
 export const userLeadHistoricalCrosscheck = [
@@ -35,8 +35,8 @@ export const userLeadHistoricalCrosscheck = [
 
 export const secondPassReconciliationSummary = {
   boaVistaAdditionalReferencesReviewed:17,
-  withRecoveredPropertyDetails:13,
-  referenceOnlyWithoutDetails:4,
+  withRecoveredPropertyDetails:17,
+  referenceOnlyWithoutDetails:0,
   possibleDistinctUnitsWithinSameDevelopment:2,
   possibleDuplicateReferencePairs:1,
   confirmedDuplicatePairs:0,
@@ -47,9 +47,28 @@ export const secondPassReconciliationSummary = {
   historical299Changed:false,
   publicListingsCreated:0,
   supabaseMutations:0,
-  researchMethod:"repository history plus individual public source pages for six Boa Vista references; no live inventory or property ownership verification",
+  researchMethod:"repository history plus individual public source pages for ten Boa Vista references; no live inventory or property ownership verification",
 } as const;
 
+
+/** Fontes individuais recuperadas no lote seguinte de Boa Vista. */
+export const boaVistaFourReferenceSourceRecovery = [
+  { reference:"AL022V", sourceUrl:"https://www.boavistaofficial.com/property/al022v/", area:"56 m² + terraço 10 m²", price:"€85.000", status:"fraction_identity_pending" },
+  { reference:"AL35V", sourceUrl:"https://boavista2000.com/immobili/luminoso-e-spazioso-bilocale-a-pochi-passi-dal-mare/", area:"65 m²", price:"€72.500", status:"address_and_photo_match_pending" },
+  { reference:"AL073V", sourceUrl:"https://www.terracaboverde.com/pt/imoveis/apartamento-t1-mobilado-com-varanda-coberta-e-vista-parcial-para-o-mar-estrela-do-mar-sal-rei/", area:"65,23 m²", price:"€75.000", status:"development_fraction_identity_pending" },
+  { reference:"AL016PV", sourceUrl:"https://www.terracaboverde.com/es/inmuebles/una-casa-con-alma-caboverdiana-en-povoacao-velha/", area:"163 m²", price:"€245.000", status:"historical_identity_pending" }
+] as const;
+
+export const boaVistaFourReferenceRecoveryControl = {
+  individualReferencesWithSource:4,
+  referencesStillWithoutDetails:0,
+  confirmedDistinctPhysicalUnits:0,
+  confirmedDuplicates:0,
+  confirmedNewUniqueProperties:0,
+  historical299Changed:false,
+  publicListingsCreated:0,
+  supabaseMutations:0
+} as const;
 
 /** Fontes individuais recuperadas para as referências B1 Residences. */
 export const b1ResidencesIndividualSourceRecovery = [
