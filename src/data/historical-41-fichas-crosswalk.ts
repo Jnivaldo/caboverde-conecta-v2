@@ -371,3 +371,133 @@ export const historicalFichas26To31Control = {
   supabaseMutations: 0,
   note: "A sequência 26–31 foi recuperada explicitamente, mas esta recuperação ainda é um resumo documental, não substitui os anúncios originais nem confirma disponibilidade ou unicidade."
 } as const;
+
+
+/**
+ * Recuperação detalhada das fichas 21–25 a partir do resumo histórico
+ * datado de 15/12/2026 às 20:39:43Z. Preços e referências ausentes
+ * permanecem null; não são inferidos a partir de anúncios semelhantes.
+ */
+export const historicalFichas21To25Details = [
+  {
+    historicalFicha: 21,
+    island: "Maio",
+    locality: "Morro",
+    type: "Terreno com construção parcialmente destruída",
+    area: "150 m²",
+    distanceToSea: "Cerca de 50 m",
+    details: "Construção parcialmente destruída por incêndio; escritura pública mencionada.",
+    source: "Mariano Capoverde",
+    price: null,
+    sourceReference: null,
+    status: "historical_detail_recovered_candidate_match_pending",
+    note: "Coincide em localidade e área com CV-IMO-MAIO-MORRO-TERRENO-150. Confirmar limites, documentação e identidade da parcela."
+  },
+  {
+    historicalFicha: 22,
+    island: "Sal",
+    locality: "Santa Maria",
+    development: "Branco Bay",
+    type: "Apartamento T0",
+    area: "35 m²",
+    details: "Unidade nova; conclusão indicada para novembro de 2027; mobilado, com piscina e ginásio.",
+    source: "Alona via Agentiz",
+    price: null,
+    sourceReference: null,
+    status: "historical_detail_recovered_candidate_match_pending",
+    note: "Coincide em empreendimento, tipologia e área com CV-IMO-SAL-SANTAMARIA-BRANCOBAY-T0. Falta identificar a fração e recuperar o anúncio original."
+  },
+  {
+    historicalFicha: 23,
+    island: "Maio",
+    locality: "Morro",
+    type: "Vivenda T3",
+    area: "149 m²",
+    yearBuilt: "2014",
+    distanceToSea: "Cerca de 50 m",
+    details: "Sistema fotovoltaico, garagem e água privada; foram referidas reparações necessárias.",
+    source: "Mariano Schicchi",
+    price: null,
+    sourceReference: null,
+    status: "historical_detail_recovered_candidate_match_pending",
+    note: "Coincide em localidade, tipologia e área com CV-IMO-MAIO-MORRO-VIVENDA-T3. Confirmar identidade da moradia e estado atual."
+  },
+  {
+    historicalFicha: 24,
+    island: "Boa Vista",
+    locality: "Sal Rei",
+    address: "Avenida 4 de Julho",
+    type: "Apartamento T2 com vista mar",
+    area: "93 m²",
+    floor: "3.º andar",
+    details: "Varanda, elevador e ar condicionado; edifício indicado como construído em 2023.",
+    source: null,
+    price: null,
+    sourceReference: null,
+    status: "historical_detail_recovered_no_exact_candidate_match",
+    note: "Não foi encontrado candidato com correspondência exata de T2, 93 m² e Avenida 4 de Julho no ficheiro atual. Não associar aos T2 de Sal Rei com áreas/projetos diferentes."
+  },
+  {
+    historicalFicha: 25,
+    island: "Santiago",
+    locality: "Achada São Filipe, Praia",
+    development: "IFH Vila Norte",
+    type: "Apartamento T3",
+    area: "148 m²",
+    rooms: "3 quartos",
+    bathrooms: "2",
+    details: "Condomínio fechado; estado de conservação indicado como bom.",
+    source: "Contacto via anunciante; identidade da agência não recuperada",
+    price: null,
+    sourceReference: null,
+    status: "historical_detail_recovered_no_exact_candidate_match",
+    note: "Não foi encontrado candidato com correspondência exata de IFH Vila Norte, T3 e 148 m² no ficheiro atual. Recuperar anúncio original e identidade da fração."
+  }
+] as const;
+
+export const historicalFichas21To25CandidateCrosscheck = [
+  {
+    historicalFicha: 21,
+    candidateIds: ["CV-IMO-MAIO-MORRO-TERRENO-150"],
+    assessment: "strong_possible_match_not_confirmed",
+    reason: "Morro, Maio e 150 m² coincidem; a descrição da construção danificada/incêndio não está preservada no candidato. Confirmar limites e escritura."
+  },
+  {
+    historicalFicha: 22,
+    candidateIds: ["CV-IMO-SAL-SANTAMARIA-BRANCOBAY-T0"],
+    assessment: "strong_possible_match_not_confirmed",
+    reason: "Branco Bay, Santa Maria, T0 e 35 m² coincidem. Falta identificar a fração e confirmar que se trata da mesma unidade."
+  },
+  {
+    historicalFicha: 23,
+    candidateIds: ["CV-IMO-MAIO-MORRO-VIVENDA-T3"],
+    assessment: "strong_possible_match_not_confirmed",
+    reason: "Morro, Maio, T3 e 149 m² coincidem. Confirmar ano, características e identidade física da moradia."
+  },
+  {
+    historicalFicha: 24,
+    candidateIds: [],
+    assessment: "no_exact_match_found_in_current_candidate_file",
+    reason: "Não foi encontrado candidato que reúna Sal Rei, Avenida 4 de Julho, T2 e 93 m². Os candidatos de Sal Rei consultados têm outras áreas, tipologias ou projetos."
+  },
+  {
+    historicalFicha: 25,
+    candidateIds: [],
+    assessment: "no_exact_match_found_in_current_candidate_file",
+    reason: "Não foi encontrado candidato identificado como IFH Vila Norte, Achada São Filipe, T3 e 148 m² no ficheiro atual."
+  }
+] as const;
+
+export const historicalFichas21To25Control = {
+  fichasWithRecoveredNumberAndDescription: 5,
+  strongPossibleMatchesNotConfirmed: [21, 22, 23],
+  noExactCandidateMatchFound: [24, 25],
+  originalPricesRecovered: 0,
+  originalSourceUrlsOrReferenceIdsRecovered: 0,
+  confirmedDuplicatePairs: 0,
+  confirmedNewUniqueProperties: 0,
+  historical299Changed: false,
+  publicListingsCreated: 0,
+  supabaseMutations: 0,
+  note: "Recuperação baseada em resumo histórico; preços, URLs e IDs originais não estavam disponíveis. Correspondências 21–23 são pistas fortes, não deduplicações confirmadas. Ausência de match no ficheiro atual não prova novidade face à base histórica completa de 299."
+} as const;
