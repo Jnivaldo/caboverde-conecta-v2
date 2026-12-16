@@ -358,6 +358,39 @@ export const crossPhasePropertyReconciliation = {
         "Não multiplicar as unidades totais do empreendimento nem assumir que todas permanecem disponíveis."
       ],
       decision: "Abrir 16 fichas de investigação/oportunidades individuais, cada uma ligada ao projeto Puro Sal e à sua referência MUDDA. Não somar 16 imóveis únicos aos 299, não confirmar disponibilidade e não fundir com fichas históricas sem confronto documental."
+    },
+    {
+      id: "SAL-06",
+      project: "Salinas Residence — Bloco Residencial, Santa Maria",
+      source: "https://www.mudda.me/pt-PT/Empreendimento/Salinas-Residence--Bloco-Residencial/2078",
+      classification: "8_new_ficha_opportunities_identified",
+      evidence: "A tabela oficial do Bloco Residencial identifica oito referências comerciais individualizadas: sete T1 e um T2. Não foram encontrados códigos MUDDA correspondentes no ficheiro atual property-research-candidates.ts. Este bloco é distinto do Bloco Turístico registado em SAL-02; não fundir referências entre blocos apenas por pertencerem ao mesmo Salinas Residence.",
+      additionalIndividualReferences: [
+        { reference: "MUDDA.0026Z.86", type: "T1", area: "49 m² na tabela; 49,28 m² na página individual", price: "156.600 EUR", detailSource: "https://www.mudda.me/en-US/Imovel/For-sale/Apartment/-/-/-/1285240", state: "Em planeamento" },
+        { reference: "MUDDA.0026AC.86", type: "T1", area: "49 m² na tabela; 49,28 m² na página individual", price: "156.600 EUR", detailSource: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1285243" },
+        { reference: "MUDDA.0026Y.86", type: "T1", area: "57 m² na tabela; 56,55 m² na página individual", price: "180.100 EUR", detailSource: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1285208", state: "Em planeamento" },
+        { reference: "MUDDA.0026AD.86", type: "T1", area: "57 m²", price: "180.100 EUR" },
+        { reference: "MUDDA.0026AL.86", type: "T1", area: "57 m² na tabela; 56,55 m² na página individual", price: "183.900 EUR", detailSource: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1285245" },
+        { reference: "MUDDA.0026AO.86", type: "T1", area: "57 m² na tabela; 56,55 m² na página individual", price: "187.600 EUR", detailSource: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1285256" },
+        { reference: "MUDDA.0026AT.86", type: "T1", area: "57 m² na tabela; 56,55 m² na página individual", price: "187.600 EUR", detailSource: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1285258" },
+        { reference: "MUDDA.0026AB.86", type: "T2", area: "110 m² na tabela; 110,11 m² na página individual", price: "288.100 EUR", detailSource: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1285241" }
+      ],
+      reconciliation: {
+        currentCandidateFileExactReferenceMatches: 0,
+        newFichaOpportunitiesIdentified: 8,
+        confirmedNewUniquePhysicalProperties: 0,
+        relationToTouristBlock: "Bloco residencial distinto do Bloco Turístico SAL-02; não fundir as referências.",
+        historical299Comparison: "Pendente — a lista-mãe histórica dos 299 continua por recuperar.",
+        availability: "Por confirmar diretamente com a agência; algumas páginas indicam estado em planeamento.",
+        unitIdentity: "Referências comerciais individualizadas; sem prova cadastral autónoma."
+      },
+      qualityNotes: [
+        "As áreas de projeto são arredondadas; páginas individuais indicam 49,28 m² e 56,55 m², e 110,11 m² no T2.",
+        "As referências 0026Z e 0026AC têm a mesma tipologia, área e preço; 0026Y e 0026AD também. Não as fundir sem confirmação de fração, pois os códigos comerciais são distintos.",
+        "As referências 0026AO e 0026AT partilham tipologia, área, preço e texto semelhante, mas continuam separadas até confirmação documental.",
+        "Não inferir a quantidade total de apartamentos do bloco nem disponibilidade atual a partir desta tabela."
+      ],
+      decision: "Abrir oito fichas de investigação/oportunidades comerciais ligadas especificamente ao Bloco Residencial. Não somar oito imóveis físicos confirmados aos 299 e não confundir com as referências do Bloco Turístico."
     }
   ],
   aggregateControls: {
