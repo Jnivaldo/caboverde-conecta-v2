@@ -317,8 +317,7 @@ export const crossPhasePropertyReconciliation = {
         "https://www.mudda.me/pt-PT/Empreendimento/PURO-SAL/2082"
       ],
       decision: "Manter a referência como ficha de oportunidade individual. Não multiplicar a lista inteira do empreendimento; só acrescentar outras referências após comparação com os candidatos existentes e com o histórico dos 299."
-    }
-    ,
+    },
     {
       id: "SAL-05",
       project: "Puro Sal, Santa Maria — MUDDA.0028.86",
@@ -365,7 +364,8 @@ export const crossPhasePropertyReconciliation = {
     phaseOneNewFichas: 5,
     phaseTwoNewFichas: 35,
     crossPhaseReviewClusters: 22,
-    crossPhaseConfirmedSyndicationGroups: 1,\n    candidateReferenceLinksAdded: 6,
+    crossPhaseConfirmedSyndicationGroups: 1,
+    candidateReferenceLinksAdded: 6,
     newFichasAfterCrossPhaseDeduplication: null,
     confirmedNewUniquePhysicalProperties: 0,
     historicalBaseline299: 299,
