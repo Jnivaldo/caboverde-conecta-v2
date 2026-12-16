@@ -673,3 +673,128 @@ export const december2026BatchSixSaoVicente = {
     note: "Seis páginas foram consultadas; cinco identificam anúncios individuais e uma descreve carteira de empreendimento. Nenhuma foi adicionada aos 299. A correspondência com o inventário histórico continua pendente de fração, morada, fotografias ou confirmação da agência."
   }
 } as const;
+
+
+/**
+ * Sétima passagem de reconciliação — referências adicionais da ilha do Sal.
+ * Pesquisa de páginas individuais em 16/12/2026. O número 299 permanece
+ * provisório; páginas comerciais não comprovam novidade física no histórico.
+ */
+export const december2026BatchSevenSal = {
+  muddaAtlanticoT1: {
+    sourceUrl: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1283208",
+    source: "MUDDA Sodade",
+    agencyReference: "MUDDA.0024T1A.86",
+    locality: "Edifício Atlântico, rua pedonal, Santa Maria, Sal",
+    type: "Apartamento T1",
+    area: "52 m²",
+    price: "180.000 EUR",
+    floorOrStatus: "Em planta",
+    sourceEvidence: "A página identifica o Edifício Atlântico, no centro pedonal de Santa Maria, perto da praia, restaurantes e comércio.",
+    status: "individual_source_checked_historical_identity_pending",
+    decision: "Manter como referência individual; falta fração, piso e planta para cruzamento com o inventário histórico. Não associar a outros T1 do centro apenas pela tipologia."
+  },
+  muddaPuroSalT1: {
+    sourceUrl: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1286019",
+    source: "MUDDA Sodade",
+    agencyReference: "MUDDA.0028A137.86",
+    locality: "Puro Sal, Santa Maria, Sal",
+    type: "Apartamento T1",
+    area: "60,95 m²",
+    price: "141.500 EUR",
+    floorOrStatus: "Primeiro piso; em construção",
+    sourceEvidence: "Mobilado e equipado, terraço com vista para piscina, varanda no quarto com vista mar, empreendimento com gestão hoteleira profissional a cerca de 200 m da Praia de Santa Maria.",
+    status: "development_unit_identity_pending",
+    decision: "Manter como referência individual do Puro Sal; não fundir com outros T1 do empreendimento sem número de fração. Não multiplicar por quartos/unidades do projeto."
+  },
+  muddaDjadSalT2: {
+    sourceUrl: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1297022",
+    source: "MUDDA Sodade",
+    agencyReference: "MUDDA.0046.86",
+    locality: "Moradias Djad’Sal, Santa Maria, Sal",
+    type: "Apartamento T2",
+    area: "101,98 m²",
+    price: "160.000 EUR",
+    floorOrStatus: "Rés do chão",
+    sourceEvidence: "Condomínio fechado, piscina e vigilância 24 horas; mobilado; cerca de dois minutos da praia.",
+    status: "individual_source_checked_historical_identity_pending",
+    decision: "Não associar a outros T2 de Santa Maria por tipologia ou proximidade. Confirmar bloco e fração antes de considerar identidade física."
+  },
+  muddaFortyUnitProjectT2FirstFloor: {
+    sourceUrl: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1289389",
+    source: "MUDDA Sodade",
+    agencyReference: "MUDDA.0032T.86",
+    locality: "Santa Maria, Sal — duas ruas atrás do Centro de Saúde",
+    type: "Apartamento T2",
+    area: "85,72 m²",
+    price: "129.000 EUR",
+    floorOrStatus: "Primeiro andar; em construção",
+    projectEvidence: "Empreendimento com 40 apartamentos T1 e T2, distribuídos por rés do chão e três andares.",
+    status: "individual_unit_in_multiunit_project_identity_pending",
+    decision: "A ficha representa uma oferta individual num projeto de 40 unidades. Não contar as 40 como imóveis identificados nem somar esta ficha à unidade T2 de rés do chão do mesmo projeto sem confirmar frações."
+  },
+  muddaFortyUnitProjectT2GroundFloor: {
+    sourceUrl: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1289335",
+    source: "MUDDA Sodade",
+    agencyReference: "MUDDA.0032J.86",
+    locality: "Santa Maria, Sal — duas ruas atrás do Centro de Saúde",
+    type: "Apartamento T2",
+    area: "56,85 m²",
+    price: "129.000 EUR",
+    floorOrStatus: "Rés do chão; em construção",
+    projectEvidence: "A página declara o mesmo empreendimento de 40 apartamentos T1/T2, distribuídos por rés do chão e três andares.",
+    status: "individual_unit_in_multiunit_project_identity_pending",
+    decision: "Manter como referência diferente da MUDDA.0032T.86 devido à referência comercial, piso e área; a identidade de fração não está documentada. Ambas pertencem ao mesmo projeto e não justificam multiplicar o total de imóveis."
+  },
+  muddaSalinasResidenceT2: {
+    sourceUrl: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1286166",
+    source: "MUDDA Sodade",
+    agencyReference: "MUDDA.0026F.86",
+    locality: "Salinas Residence, entrada de Santa Maria, Sal",
+    type: "Apartamento T2",
+    area: "80,6 m²",
+    price: "219.300 EUR",
+    floorOrStatus: "Em planta; mobilado e equipado",
+    sourceEvidence: "Empreendimento de conceito resort com receção, piscinas, spa e campos de padel; a página refere gestão hoteleira e localização a cerca de cinco minutos da praia.",
+    status: "development_unit_identity_pending",
+    decision: "Manter como ficha individual do Salinas Residence. A promessa de rendimento indicada pelo anunciante não foi validada e não é usada na reconciliação. Confirmar fração antes de cruzar com outros imóveis do empreendimento."
+  },
+  muddaT2CConstruction: {
+    sourceUrl: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1289624",
+    source: "MUDDA Sodade",
+    agencyReference: "MUDDA.0034C.86",
+    locality: "Santa Maria, Sal — proximidade do Centro de Saúde e da praia",
+    type: "Apartamento T2C",
+    area: "76,2 m²",
+    price: "155.000 EUR",
+    floorOrStatus: "Em planta; construção indicada para 2027",
+    sourceEvidence: "Prédio em construção, rooftop com piscina; a página refere dois minutos a pé da Praia de Santa Maria e do Centro de Saúde.",
+    status: "individual_source_checked_historical_identity_pending",
+    decision: "Manter separado das unidades do projeto de 40 apartamentos: a página não identifica o mesmo empreendimento. Não associar ao T2 histórico de 77,64 m² sem prova de edifício/fração."
+  },
+  muddaT2DBlockA: {
+    sourceUrl: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1292131",
+    source: "MUDDA Sodade",
+    agencyReference: "MUDDA.0035D.86",
+    locality: "Santa Maria, Sal — Bloco A",
+    type: "Apartamento T2D",
+    area: "68,05 m²",
+    price: "168.360 EUR",
+    floorOrStatus: "Segundo piso; em planta; conclusão indicada para 2028",
+    sourceEvidence: "Dois quartos, sendo uma suíte, duas varandas, elevador e piscina no rooftop; sete minutos a pé da praia.",
+    status: "individual_source_checked_historical_identity_pending",
+    decision: "A referência identifica o Bloco A e o piso, mas não o nome/endereço do empreendimento nem o número da fração. Manter independente do T2C e de outros T2 de Santa Maria até confirmação documental."
+  },
+  control: {
+    individualSourcePagesReviewed: 8,
+    sameFortyUnitProjectReferences: 2,
+    otherNamedDevelopments: 3,
+    sourcePriceConflictsPreserved: 0,
+    confirmedNewUniqueProperties: 0,
+    confirmedDuplicatesAgainstHistorical299: 0,
+    historical299Changed: false,
+    publicListingsCreated: 0,
+    supabaseMutations: 0,
+    note: "Oito páginas individuais foram recuperadas. Duas fichas pertencem ao mesmo empreendimento de 40 unidades e permanecem associadas ao projeto, sem multiplicação. Nenhuma ficha foi confirmada como nova propriedade única face à lista-mãe histórica ainda não recuperada."
+  }
+} as const;
