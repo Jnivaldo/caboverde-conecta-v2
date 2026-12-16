@@ -80,3 +80,37 @@ export const historical41RecoveryStatus = {
   publicListingsCreated:0,
   note:"Os 41 números são referências de trabalho, não 41 imóveis a adicionar aos 299. Os pares assinalados são pistas de auditoria, não deduplicações confirmadas."
 } as const;
+
+
+/**
+ * Detalhes recuperados das fichas 40–41 que ainda não tinham correspondência
+ * individual segura no crosswalk. São registos históricos, não novos anúncios.
+ */
+export const historicalFicha40And41Details = [
+  {
+    historicalFicha: "Ficha 40",
+    island: "Boa Vista",
+    locality: "Sal Rei",
+    development: "Azul Tower",
+    type: "Apartamento T2",
+    area: "87 m² úteis / 107 m² brutos",
+    features: "Dois quartos; rooftop com piscina infinity; empreendimento indicado com cerca de 42 unidades.",
+    source: "Grupo Marranas",
+    price: "Sob consulta no registo recuperado",
+    status: "historical_detail_recovered_candidate_match_pending",
+    note: "Não decompor o empreendimento em 42 anúncios. Confirmar fração e se a referência corresponde a algum candidato já registado."
+  },
+  {
+    historicalFicha: "Ficha 41",
+    island: "São Nicolau",
+    locality: "Fajã de Cima",
+    type: "Propriedade rural com casa tradicional T2",
+    area: "Quase 4 km² de propriedade; 139 m² de construção autorizada",
+    features: "Árvores de fruto, reservatório de água e eletricidade; casa tradicional de dois quartos.",
+    source: "Homes Casa Verde",
+    reference: "HCV_5963",
+    price: "Não recuperado",
+    status: "historical_detail_recovered_candidate_match_pending",
+    note: "A área de 139 m² é autorização de construção, não deve ser confundida com área total construída. Confirmar limites e situação documental."
+  }
+] as const;
