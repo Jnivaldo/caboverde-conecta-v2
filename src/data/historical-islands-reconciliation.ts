@@ -340,3 +340,158 @@ export const december2026BatchThreeSourceCrosscheck = {
     note: "Pesquisa documental e reconciliação interna apenas. Correspondências possíveis não foram convertidas em duplicados confirmados."
   }
 } as const;
+
+
+/**
+ * Quarta passagem de reconciliação — São Vicente e Sal.
+ * Fontes públicas consultadas em 16/12/2026. Evidência de anúncios e sindicância;
+ * não comprova titularidade, disponibilidade atual ou identidade cadastral.
+ */
+export const december2026BatchFourSaoVicenteSal = {
+  saoVicente: {
+    chaAlecrimTwoUnits: [
+      {
+        source: "Casa Cabo Verde / CCore Investments",
+        sourceUrl: "https://casacaboverde.com/listing/2-bedroom-apartment-mindelo-sao-vicente/ccore_913238",
+        development: "Edifício residencial de quatro pisos, oito apartamentos",
+        locality: "Chã de Alecrim, Mindelo",
+        type: "Apartamento T2",
+        area: "92 m² interiores",
+        price: "113.364 EUR",
+        floor: "Não indicado na ficha consultada",
+        bedrooms: 2,
+        bathrooms: 2,
+        completion: "Prevista para maio de 2028",
+        status: "individual_unit_source_checked_identity_pending",
+        note: "A ficha descreve uma unidade em edifício com oito apartamentos; comparar fotografias, planta e fração com a referência histórica Chã de Alecrim Unidade A."
+      },
+      {
+        source: "Casa Cabo Verde / CCore Investments",
+        sourceUrl: "https://casacaboverde.com/listing/2-bedroom-apartment-mindelo-sao-vicente/ccore_916899",
+        development: "Mesmo edifício residencial de quatro pisos, oito apartamentos",
+        locality: "Chã de Alecrim, Mindelo",
+        type: "Apartamento T2",
+        area: "92 m² interiores",
+        price: "122.433 EUR",
+        floor: "Terceiro andar",
+        bedrooms: 2,
+        bathrooms: 2,
+        completion: "Prevista para maio de 2028",
+        status: "individual_unit_source_checked_identity_pending",
+        note: "A ficha indica terceiro andar. A diferença de preço e piso face à outra unidade sugere frações distintas no mesmo empreendimento, mas falta planta/fração para confirmar a relação com as antigas Unidades A/B."
+      }
+    ],
+    chaAlecrimAmicv: {
+      sourceUrl: "https://www.imoveis.cv/property/qdajswng-apartamento",
+      source: "AMICV, via imoveis.CV",
+      locality: "Chã de Alecrim, Mindelo",
+      type: "Dois apartamentos T2 no mesmo prédio",
+      area: "Não indicada",
+      price: "8.200.000 CVE / 74.366 EUR por referência publicada",
+      floors: "Primeiro e segundo andar",
+      bedrooms: 2,
+      bathrooms: 1,
+      status: "separate_development_or_listing_identity_pending",
+      note: "Não confundir automaticamente com as duas unidades de 92 m² da CCore: preço, área não indicada e descrição não permitem provar que seja o mesmo edifício."
+    },
+    lazaretoTG01Syndication: {
+      sourceUrls: [
+        "https://www.terracaboverde.com/pt/imoveis/apartamento-novo-com-vista-para-o-mar-e-para-as-montanhas-no-lazareto-sao-vicente-2/",
+        "https://www.terracaboverde.com/properties/brand-new-apartment-with-ocean-and-mountain-views-in-lazareto-sao-vicente-4/",
+        "https://casacaboverde.com/listing/1-bedroom-apartment-mindelo-sao-vicente/tcv_539241997c9e",
+        "https://casacaboverde.com/listing/1-bedroom-apartment-mindelo-sao-vicente/tcv_a2cc280c624a",
+        "https://casacaboverde.com/listing/1-bedroom-apartment-mindelo-sao-vicente/tcv_afa68a1550f9"
+      ],
+      agencyReference: "TG01SV",
+      locality: "Lazareto, Mindelo",
+      type: "Estúdio T0 / 1 quarto conforme o campo de quartos da página",
+      area: "35 m²",
+      priceEvidence: [
+        "66.000 EUR — página Terra Cabo Verde em português",
+        "65.000 EUR — página Terra Cabo Verde em inglês",
+        "66.000 EUR — agregador Casa Cabo Verde, ficha tcv_539241997c9e",
+        "65.000 EUR — agregador Casa Cabo Verde, fichas tcv_a2cc280c624a e tcv_afa68a1550f9"
+      ],
+      developmentEvidence: "Edifício novo concluído em 2026; descrição, área, localização e características coincidem.",
+      status: "same_source_listing_syndicated_price_conflict",
+      decision: "Tratar as cinco páginas como sindicância da mesma referência TG01SV, não como cinco apartamentos. Preservar a divergência 65.000–66.000 EUR e confirmar preço atual com a agência. Não fundir TG01SV com TG02SV/TG04SV sem fração e fotografias."
+    },
+    lazaretoNineApartmentBuilding: {
+      sourceUrl: "https://www.imoveis.cv/property/c402qsj8-moradia-mindelo-sao-vicente",
+      source: "AMICV, via imoveis.CV",
+      locality: "Lazareto, Mindelo",
+      type: "Edifício em tosco para construir nove apartamentos",
+      area: "442,50 m²",
+      price: "200.000 EUR / 22.053.000 CVE",
+      configuration: "6 T2 no primeiro piso; 2 T2 e 1 T1 no segundo; cave com estacionamento para 10 carros",
+      status: "same_historical_project_reference_reconfirmed",
+      decision: "Confirma a estrutura do edifício já registada nesta reconciliação. O anúncio vende o edifício/projeto como um conjunto; não o multiplicar por nove nem criar nove imóveis sem prova de venda individual das frações."
+    }
+  },
+  sal: {
+    lemeBedjeCurrentListing: {
+      sourceUrl: "https://www.imoveis.cv/property/dvn6upgq-apartamento-santa-maria-sal",
+      source: "imoveis.CV — anúncio indexado",
+      locality: "Leme Bedje, Santa Maria",
+      type: "Apartamento T2 com vista mar",
+      area: "90 m²",
+      price: "169.000 EUR",
+      status: "not_same_as_77_5m2_candidate_on_current_evidence",
+      decision: "O empreendimento coincide com o nome do candidato histórico de 77,5 m², mas a área atual de 90 m² e a ausência de fração/fotografias comparáveis impedem a fusão. Manter como referência distinta pendente."
+    },
+    lemeBedjeAgencyPortfolio: {
+      sourceUrl: "https://www.ccoreinvestments.com/detalhe-propriedade/cabo-verde-ponta-preta-ilha-do-sal-apartamentos-para-venda-em-cabo-verde-santa-maria-comprar-casa-em-cabo-verde-ilha-do-sal/903180",
+      source: "CCore Investments",
+      reference: "LEMBJE_APPVENDA",
+      locality: "Leme Bedje, Santa Maria",
+      type: "Oferta genérica de apartamentos no empreendimento",
+      price: "Desde 150.000 EUR",
+      area: "Não especificada para uma fração individual",
+      status: "development_portfolio_not_individual_unit",
+      decision: "Não associar diretamente ao candidato T2 de 77,5 m² nem ao anúncio de 90 m². A página anuncia várias unidades disponíveis sem identificar fração, área ou tipologia única."
+    },
+    salOtherExamples: [
+      {
+        sourceUrl: "https://www.imoveis.cv/property/8z9sjo3b-apartamento-santa-maria-sal",
+        locality: "Prestige, Santa Maria",
+        type: "Apartamento T2 com terraço e vista mar",
+        area: "Não indicada na ficha",
+        price: "75.000 EUR",
+        status: "new_reference_not_linked_to_historical_299",
+        note: "A tipologia e a zona são insuficientes para ligar este anúncio a IM-SAL-001 ou às fichas T2 de 77,5–80 m²."
+      },
+      {
+        sourceUrl: "https://www.imoveis.cv/property/whnopdls-estudio-santa-maria-sal",
+        locality: "Porto Antigo 3, Santa Maria",
+        type: "Estúdio (descrição do portal refere 2 quartos, inconsistência)",
+        area: "41 m²",
+        price: "104.000 EUR",
+        status: "source_data_conflict",
+        note: "O portal classifica como estúdio, mas a descrição indica dois quartos. Não associar ao candidato Marco Polo T0 de 30,85 m² + varanda 7,86 m²; projeto e áreas não coincidem de forma suficiente."
+      },
+      {
+        sourceUrl: "https://www.imoveis.cv/property/7e3p1zjy-apartamento-santa-maria-sal",
+        locality: "Vila de Santa Maria, Sal",
+        type: "Apartamento T1",
+        area: "64 m²",
+        price: "80.000 EUR",
+        status: "new_reference_not_linked_to_historical_299",
+        note: "Referência útil para cruzamento futuro, mas não corresponde por tipologia/área aos candidatos T2 ou T0 atualmente em análise."
+      }
+    ]
+  },
+  control: {
+    saoVicenteIndividualPagesReviewed: 5,
+    saoVicenteSyndicatedGroupsIdentified: 1,
+    saoVicenteBuildingProjectsKeptGrouped: 1,
+    salIndividualPagesReviewed: 4,
+    salDevelopmentPortfolioPagesReviewed: 1,
+    possibleDuplicateGroupsConfirmed: 0,
+    confirmedNewUniqueProperties: 0,
+    confirmedDuplicatesAgainstHistorical299: 0,
+    historical299Changed: false,
+    publicListingsCreated: 0,
+    supabaseMutations: 0,
+    note: "Esta passagem acrescenta evidência e conflitos de fonte ao dossiê interno. Não confirma novas propriedades únicas nem altera o total provisório de 299."
+  }
+} as const;
