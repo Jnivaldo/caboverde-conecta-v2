@@ -1105,7 +1105,7 @@ export const december2026BatchElevenSaoVicente = {
   },
   control: {
     sourcePagesReviewed: 5,
-    individuallyDescribedResidentialUnits: 3,
+    individuallyDescribedResidentialUnits: 4,
     groupedDevelopmentPages: 2,
     projectUnitSchedulesRecovered: 2,
     historicalPriceRevisionCases: 1,
