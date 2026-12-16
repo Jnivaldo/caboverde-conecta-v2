@@ -501,3 +501,61 @@ export const historicalFichas21To25Control = {
   supabaseMutations: 0,
   note: "Recuperação baseada em resumo histórico; preços, URLs e IDs originais não estavam disponíveis. Correspondências 21–23 são pistas fortes, não deduplicações confirmadas. Ausência de match no ficheiro atual não prova novidade face à base histórica completa de 299."
 } as const;
+
+
+/**
+ * Segunda passagem de reconciliação das fichas 26–31 com o ficheiro atual
+ * de candidatos. A comparação usa apenas campos recuperados; proximidade
+ * geográfica isolada não confirma identidade.
+ */
+export const historicalFichas26To31CandidateCrosscheck = [
+  {
+    historicalFicha: 26,
+    candidateIds: [],
+    assessment: "no_exact_match_found_in_current_candidate_file",
+    reason: "Cabeça de Vaca / Chã Norte, São Nicolau, terreno urbano de 10.000 m². O candidato de Ribeira Brava, 815 m², tem localidade e área diferentes; não associar."
+  },
+  {
+    historicalFicha: 27,
+    candidateIds: ["CV-IMO-FGO-SFILIPE-MORADIA-F001-2026"],
+    assessment: "same_municipality_but_not_enough_to_match",
+    reason: "Ambos referem São Filipe, Fogo, mas o candidato Island Homes tem área indicada de 9.292 m² (natureza da área por confirmar), enquanto a ficha descreve terreno de 3.041 m² com moradia de 192 m². Sem endereço, fotos ou referência comum, não fundir."
+  },
+  {
+    historicalFicha: 28,
+    candidateIds: [],
+    assessment: "no_exact_match_found_in_current_candidate_file",
+    reason: "Edifício Del Vale, Ribeira Grande, uso misto, seis pisos e frações T2/T3. Não foi localizado candidato com o mesmo empreendimento ou características no ficheiro atual."
+  },
+  {
+    historicalFicha: 29,
+    candidateIds: [],
+    assessment: "no_exact_match_found_in_current_candidate_file",
+    reason: "Terreno de 3.000 m² em Lombo Branco, Ribeira Grande, com projeto para oito villas. O candidato de Chã de Igreja é uma moradia T3 de 134 m²; localidade, natureza e dimensão não coincidem."
+  },
+  {
+    historicalFicha: 30,
+    candidateIds: [],
+    assessment: "no_exact_match_found_in_current_candidate_file",
+    reason: "Dois lotes de 196 m² em Ponta do Sol. O candidato de Porto Novo é um lote de 228 m² noutra localidade; não associar."
+  },
+  {
+    historicalFicha: 31,
+    candidateIds: ["CV-IMO-FGO-SFILIPE-MORADIA-F001-2026"],
+    assessment: "same_municipality_but_not_enough_to_match",
+    reason: "O sobrado de 982 m² no centro de São Filipe e a moradia candidata F001/2026 em São Filipe (área indicada de 9.292 m², ainda ambígua) não têm identidade física demonstrada. A coincidência municipal é insuficiente; manter separados até obter endereço/fotos/referência."
+  }
+] as const;
+
+export const historicalFichas26To31CandidateCrosscheckControl = {
+  fichasCompared: 6,
+  exactMatchesConfirmed: 0,
+  sameMunicipalityOnlyRequiringEvidence: [27, 31],
+  noExactCandidateMatchFound: [26, 28, 29, 30],
+  confirmedDuplicatePairs: 0,
+  confirmedNewUniqueProperties: 0,
+  historical299Changed: false,
+  publicListingsCreated: 0,
+  supabaseMutations: 0,
+  note: "A ausência de correspondência no ficheiro atual de candidatos não prova novidade perante a base histórica completa de 299. Nenhuma ficha foi fundida ou contada como nova."
+} as const;
