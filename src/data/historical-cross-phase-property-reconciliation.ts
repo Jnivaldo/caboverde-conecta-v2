@@ -426,6 +426,8 @@ export const crossPhasePropertyReconciliation = {
     phaseTwoNewFichas: 35,
     crossPhaseReviewClusters: 22,
     crossPhaseConfirmedSyndicationGroups: 1,
+    sourceRecoveryNewFichaOpportunities: 29,
+    sourceRecoveryConfirmedNewUniquePhysicalProperties: 0,
     candidateReferenceLinksAdded: 6,
     newFichasAfterCrossPhaseDeduplication: null,
     confirmedNewUniquePhysicalProperties: 0,
@@ -437,7 +439,8 @@ export const crossPhasePropertyReconciliation = {
     note: "O valor null é intencional: ainda não é tecnicamente defensável publicar um total transversal líquido enquanto a lista-mãe dos 299 e as frações de vários empreendimentos não forem recuperadas."
   },
   nextActions: [
-    "Rever os 16 cruzamentos acima com fotografias, endereços completos, referências de fração e fontes primárias.",
+    "Rever os 22 grupos de cruzamento com fotografias, endereços completos, referências de fração e fontes primárias.",
+    "Confrontar as 29 oportunidades de ficha identificadas em SAL-05, SAL-06 e SAL-07 com a lista-mãe histórica quando for recuperada.",
     "Resolver os candidatos do Registo Mestre v2 e os 71 códigos internos sem confundir referências de agência com imóveis físicos.",
     "Recuperar a lista-mãe original dos 299 para fechar a reconciliação histórica.",
     "Só depois calcular o total líquido de novas fichas e, separadamente, o total de novos imóveis físicos confirmados."
