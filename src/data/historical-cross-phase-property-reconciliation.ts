@@ -419,6 +419,38 @@ export const crossPhasePropertyReconciliation = {
         "Não usar a proximidade de 400 m ou 700 m à praia como prova de que os imóveis pertencem ao mesmo projeto."
       ],
       decision: "Abrir cinco fichas de investigação associadas às referências comerciais. Manter separadas as referências 0043B e 0043U até obter planta/fração; ligar 0032S ao projeto já conhecido; não alterar o total histórico 299 nem declarar novas propriedades físicas confirmadas."
+    },
+    {
+      id: "SAL-08",
+      project: "Ofertas individuais adicionais — Santa Maria, Ilha do Sal",
+      classification: "5_new_ficha_opportunities_identified",
+      evidence: "Cinco referências comerciais MUDDA foram localizadas em páginas individuais e não aparecem nos ficheiros atuais de candidatos, reconciliação cruzada, auditoria fase dois, reconciliação de ilhas ou cruzamento das 41 fichas. São oportunidades de ficha de investigação, não cinco imóveis físicos novos confirmados face ao histórico 299.",
+      additionalIndividualReferences: [
+        { reference: "MUDDA.0034G.86", type: "T1", area: "49 m²", price: "Não indicado", state: "Em planta", location: "Santa Maria; 2 minutos a pé da Praia de Santa Maria, Centro de Saúde e Polícia", source: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1289636", note: "Página individual não revela preço nem nome inequívoco do edifício; não associar automaticamente a Edifício Art II apenas pelo prefixo 0034." },
+        { reference: "MUDDA.0035E.86", type: "T2", area: "68,05 m²", floor: "3.º piso, Bloco A", price: "168.360 EUR", state: "Em construção", location: "Santa Maria, 7 minutos a pé da praia", source: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1292132", note: "Manter separado de MUDDA.0035D.86: a referência, piso e preço são diferentes, embora partilhem área e tipologia e estejam no Bloco A; confirmar frações/planta." },
+        { reference: "MUDDA.0007M2DP.86", type: "T2", area: "93,52 m²", price: "260.000 EUR", state: "Em construção (estado a reconfirmar)", completionClaim: "Julho de 2026 — prazo já decorrido na data desta auditoria", location: "Santa Maria, cerca de 2 minutos a pé da praia e do Pontão", source: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1268999", note: "A página ainda descreve obra em construção e prazo de conclusão passado; não assumir que a obra está concluída nem que a oferta permanece disponível." },
+        { reference: "MUDDA.0033E.86", type: "T0 / Studio", area: "31 m²", price: "99.000 EUR", state: "Em construção", project: "Sabura Residence", location: "Avenida dos Hotéis, Santa Maria; cerca de 8 minutos a pé da praia", source: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1291420", note: "Referência individual do anúncio; não inferir a quantidade de studios ou unidades do empreendimento." },
+        { reference: "MUDDA.0032AH.86", type: "T1", area: "63,92 m²", price: "99.000 EUR (119.000 EUR anterior riscado)", state: "Em construção", floor: "3.º andar", project: "Empreendimento de 40 apartamentos T1/T2, duas ruas atrás do Centro de Saúde", source: "https://www.mudda.me/pt-PT/Imovel/Compra/Apartamento/-/-/-/1289640", note: "Oferta adicional com referência e área próprias face a MUDDA.0032S.86, já registada; preço anterior riscado é revisão da mesma oferta, não uma segunda ficha." }
+      ],
+      reconciliation: {
+        currentCandidateFileExactReferenceMatches: 0,
+        crossPhaseAuditExactReferenceMatches: 0,
+        phaseTwoAuditExactReferenceMatches: 0,
+        islandsReconciliationExactReferenceMatches: 0,
+        historical41FichasCrosswalkExactReferenceMatches: 0,
+        newFichaOpportunitiesIdentified: 5,
+        confirmedNewUniquePhysicalProperties: 0,
+        historical299Comparison: "Pendente — a lista-mãe original dos 299 não foi recuperada.",
+        availability: "Não confirmada; reconfirmar com a agência antes de apresentar como disponível."
+      },
+      qualityNotes: [
+        "0035E e 0035D partilham área e tipologia, mas referências e pisos diferem; não fundir sem plantas ou frações.",
+        "0032AH integra o projeto de 40 apartamentos já conhecido; registar a referência individual sem multiplicar o total do projeto.",
+        "0007M2DP tem um prazo de conclusão anunciado que já passou; estado da obra e preço carecem de confirmação atual.",
+        "0034G não tem preço indicado e não deve ser ligada ao Edifício Art II por semelhança do código.",
+        "Nenhuma das cinco referências prova, por si só, novidade cadastral face aos 299 históricos."
+      ],
+      decision: "Registar cinco novas oportunidades de ficha com as respetivas referências e URLs, mantendo projetos agrupados e divergências explícitas. Não alterar o total histórico 299 nem o contador de imóveis físicos confirmados."
     }
   ],
   aggregateControls: {
@@ -426,7 +458,7 @@ export const crossPhasePropertyReconciliation = {
     phaseTwoNewFichas: 35,
     crossPhaseReviewClusters: 22,
     crossPhaseConfirmedSyndicationGroups: 1,
-    sourceRecoveryNewFichaOpportunities: 29,
+    sourceRecoveryNewFichaOpportunities: 34,
     sourceRecoveryConfirmedNewUniquePhysicalProperties: 0,
     candidateReferenceLinksAdded: 6,
     newFichasAfterCrossPhaseDeduplication: null,
@@ -440,7 +472,7 @@ export const crossPhasePropertyReconciliation = {
   },
   nextActions: [
     "Rever os 22 grupos de cruzamento com fotografias, endereços completos, referências de fração e fontes primárias.",
-    "Confrontar as 29 oportunidades de ficha identificadas em SAL-05, SAL-06 e SAL-07 com a lista-mãe histórica quando for recuperada.",
+    "Confrontar as 34 oportunidades de ficha identificadas em SAL-05 a SAL-08 com a lista-mãe histórica quando for recuperada.",
     "Resolver os candidatos do Registo Mestre v2 e os 71 códigos internos sem confundir referências de agência com imóveis físicos.",
     "Recuperar a lista-mãe original dos 299 para fechar a reconciliação histórica.",
     "Só depois calcular o total líquido de novas fichas e, separadamente, o total de novos imóveis físicos confirmados."
