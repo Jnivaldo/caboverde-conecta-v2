@@ -146,10 +146,10 @@ export const december2026RetroactiveClassificationAuditPhaseTwo = {
   },
   summary: {
     batchesReviewed: [4,5,6,7,9,10,11],
-    newFichasIdentified: 28,
-    possibleDuplicates: 2,
-    confirmedDuplicateGroups: 2,
-    groupedDevelopmentRecords: 9,
+    newFichasIdentified: 35,
+    possibleDuplicates: 4,
+    confirmedDuplicateGroups: 1,
+    groupedDevelopmentRecords: 12,
     insufficientDataCases: 0,
     sourceOrPriceConflictsPreserved: true,
     historicalFicheNumbering34to37Resolved: false,
@@ -157,7 +157,7 @@ export const december2026RetroactiveClassificationAuditPhaseTwo = {
     additionalAgencyReferencesReviewed: 4,
     confirmedNewUniquePhysicalProperties: 0,
     historical299Changed: false,
-    note: "Contagem desta fase apenas. As 28 fichas são oportunidades de registo interno identificadas nas rondas 4–11, antes de uma reconciliação completa com a lista histórica 299. Não devem ser somadas ao total 299 nem tratadas como 28 imóveis físicos únicos."
+    note: "Contagem desta fase apenas. As 35 fichas são oportunidades de registo interno identificadas nas rondas 4–11, antes de uma reconciliação completa com a lista histórica 299. Não devem ser somadas ao total 299 nem tratadas como 28 imóveis físicos únicos."
   },
   controls: {
     publicListingsCreated: 0,
