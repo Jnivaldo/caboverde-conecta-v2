@@ -559,3 +559,94 @@ export const historicalFichas26To31CandidateCrosscheckControl = {
   supabaseMutations: 0,
   note: "A ausência de correspondência no ficheiro atual de candidatos não prova novidade perante a base histórica completa de 299. Nenhuma ficha foi fundida ou contada como nova."
 } as const;
+
+
+/**
+ * Recuperação complementar de fichas históricas 32–33 e de oito referências
+ * adicionais encontradas no histórico. A associação numérica das oito
+ * referências adicionais não foi recuperada com segurança.
+ *
+ * Os preços são transcritos como encontrados nos resumos históricos e
+ * exigem validação no anúncio original. Não alteram a contagem 299.
+ */
+export const historicalFichas32To33Details = [
+  {
+    historicalFicha: 32,
+    sourceReference: "ID_073",
+    island: "Boa Vista",
+    locality: "Ponta de Banco / Povoação Velha",
+    type: "Terreno rústico junto à praia",
+    area: "292,194 m² (também apresentado como 292,19 m²)",
+    details: "Possibilidade de divisão em três parcelas, conforme resumo recuperado.",
+    price: "32.141.340 EUR (valor transcrito; validação obrigatória no anúncio original)",
+    source: "Overseas Cape Verde",
+    originalUrl: null,
+    status: "historical_detail_recovered_original_source_pending",
+    note: "A diferença entre 292,194 e 292,19 m² parece arredondamento. O preço é invulgarmente elevado para a área descrita e deve ser conferido no original; não corrigir nem converter por inferência."
+  },
+  {
+    historicalFicha: 33,
+    sourceReference: "ID_048",
+    island: "Boa Vista",
+    locality: "João Questão / Sal Rei",
+    type: "Prédio urbano habitacional",
+    area: "299,51 m²",
+    price: "Aproximadamente 89.000 EUR",
+    source: "Overseas Cape Verde",
+    originalUrl: null,
+    status: "historical_detail_recovered_original_source_pending",
+    note: "Preço aproximado conforme resumo recuperado. Endereço exato, descrição interna e URL original ainda não recuperados."
+  }
+] as const;
+
+export const historicalFichas32To33CandidateCrosscheck = [
+  {
+    historicalFicha: 32,
+    sourceReference: "ID_073",
+    candidateIds: ["BV-NOS-KASA-BB-190"],
+    assessment: "not_same_on_current_evidence",
+    reason: "O candidato Nos Kasa B&B em Povoação Velha é uma unidade de alojamento com 190 m²; a ficha 32 é um terreno rústico junto à praia com 292,194 m². A localidade próxima não prova identidade física."
+  },
+  {
+    historicalFicha: 33,
+    sourceReference: "ID_048",
+    candidateIds: ["BV-CA-JINNY-T2-99"],
+    assessment: "not_same_on_current_evidence",
+    reason: "O candidato Ca' Jinny em João Questão é um apartamento T2 de 99 m²; a ficha 33 descreve um prédio urbano habitacional de 299,51 m². A coincidência de localidade não basta para fundir."
+  }
+] as const;
+
+export const historicalFichas34To40ReferenceQueue = [
+  { sourceReference: "AL46V", recoveredFields: "Referência apenas; descrição, área, preço e URL não recuperados com segurança." },
+  { sourceReference: "TRT001V", recoveredFields: "Referência apenas; descrição, área, preço e URL não recuperados com segurança." },
+  { sourceReference: "PDC005V", recoveredFields: "Referência apenas; descrição, área, preço e URL não recuperados com segurança." },
+  { sourceReference: "SUE011V", recoveredFields: "Referência apenas; descrição, área, preço e URL não recuperados com segurança." },
+  { sourceReference: "CLA047V", recoveredFields: "Referência apenas; descrição, área, preço e URL não recuperados com segurança." },
+  { sourceReference: "DEN001V", recoveredFields: "Referência apenas; descrição, área, preço e URL não recuperados com segurança." },
+  {
+    sourceReference: "CLA061V",
+    recoveredFields: "Área publicada de 5,64 m²; preço publicado de 11.000 EUR.",
+    source: "Morabeza / Boavista2000 (associação de agência ainda por confirmar)",
+    originalUrl: null
+  },
+  {
+    sourceReference: "CLA052V",
+    recoveredFields: "Área interior publicada de 44 m², terraço de 9,2 m²; preço publicado de 55.000 EUR.",
+    source: "Morabeza / Boavista2000 (associação de agência ainda por confirmar)",
+    originalUrl: null
+  }
+] as const;
+
+export const historicalFichas32To40RecoveryControl = {
+  fichas32To33RecoveredWithNumber: 2,
+  additionalReferencesRecoveredWithoutSecureNumbering: 8,
+  originalSourceUrlsRecovered: 0,
+  candidatePairsReviewed: 2,
+  confirmedMatches: 0,
+  confirmedDuplicates: 0,
+  confirmedNewUniqueProperties: 0,
+  historical299Changed: false,
+  publicListingsCreated: 0,
+  supabaseMutations: 0,
+  note: "A recuperação disponível ainda não permite atribuir com segurança as oito referências AL46V–CLA052V às fichas 34–40. Não usar a ordem da lista como numeração. O preço de ID_073 requer validação prioritária no original."
+} as const;
