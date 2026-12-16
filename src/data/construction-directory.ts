@@ -80,8 +80,14 @@ const officialRecords: ConstructionDirectoryRecord[] = licensedCompanies.map(([i
   description: "N.º de registo " + registerNumber + " · " + licenseClass + " · validade indicada até 31/01/2027.",
 }));
 
+const officialRecordsWithContacts = officialRecords.map((item) => {
+  if (item.id === "CON-016") return { ...item, email: "orcamentos@cmcvlda.cv", website: "https://www.cmcvlda.cv/", source: "https://www.cmcvlda.cv/" };
+  if (item.id === "CON-019") return { ...item, email: "orcamentos@svidal.cv", website: "https://www.svidal.cv/", source: "https://www.svidal.cv/" };
+  return item;
+});
+
 export const constructionDirectory: ConstructionDirectoryRecord[] = [
-  ...officialRecords,
+  ...officialRecordsWithContacts,
   {
     id: "SUP-MJ-PRAIA", name: "MJ - Materiais de Construção (Loja Praia)", category: "Fornecedor de materiais de construção",
     island: "Santiago", municipality: "Praia", location: "Tira Chapéu, CP 415",
