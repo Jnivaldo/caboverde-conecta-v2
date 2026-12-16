@@ -148,4 +148,44 @@ export const propertyResearchCandidates: PropertyResearchCandidate[] = [
     secondarySource:"",secondaryUrl:"",contact:"Contacto não visível sem conta Ditudu",photos:"",
     notes:"Ficha antiga já mencionava T3 Vila Acácia II, Palha C, 7.700.000 CVE; área original aparece como 0. Não contar como novo."
   }
+
+  // Boa Vista — 14 unidades/candidatos recuperados da pesquisa de 15/12/2026.
+  // Registos de investigação, não anúncios públicos. Sete já tinham sido incluídos
+  // provisoriamente numa base anterior de 180; não somar aos 299 até reconciliação.
+  ...[
+    {id:"BV-BLUE-LUXURY-T2-108",name:"Blue Luxury Tower",locality:"Sal Rei",category:"Apartamento",type:"T2",area:"108 m²",notes:"Unidade T2 identificada na pesquisa de 15/12/2026. Comparar com as referências AL034V (T2, 96,12 m²) e outras unidades Blue Luxury; não presumir que são a mesma fração."},
+    {id:"BV-NOS-KASA-BB-190",name:"Nos Kasa B&B",locality:"Povoação Velha",category:"Imóvel / unidade de alojamento",type:"Unidade — tipologia por confirmar",area:"190 m²",notes:"Registo recuperado da pesquisa; confirmar se a oferta corresponde a imóvel para venda/arrendamento de longo prazo ou apenas alojamento turístico. Manter fora da categoria Alojamentos até clarificar a finalidade."},
+    {id:"BV-CA-JINNY-T2-99",name:"Ca' Jinny",locality:"João Questão",category:"Apartamento",type:"T2",area:"99 m²",notes:"Candidato identificado na pesquisa de 15/12/2026. Comparar com AL031V (T2, 99 m², João Questão) antes de contar: possível correspondência, não fundir sem confirmação."},
+    {id:"BV-BLUE-LUXURY-T1-70",name:"Blue Luxury Tower",locality:"Sal Rei",category:"Apartamento",type:"T1",area:"70 m²",price:"99.400 EUR",notes:"Referência CDG035V recuperada posteriormente: T1, 70 m², €99.400. Candidato correspondente à mesma tipologia/área; manter uma única ficha após confronto."},
+    {id:"BV-TAMBRA-T3-195",name:"Tambra",locality:"Sal Rei",category:"Apartamento",type:"T3",area:"195 m²",notes:"Unidade identificada na pesquisa de 15/12/2026; preço, referência individual e URL não recuperados no histórico disponível."},
+    {id:"BV-B1-PENTHOUSE-T2-183",name:"B1 Residences",locality:"João Questão",category:"Apartamento",type:"Penthouse T2",area:"183 m²",notes:"Unidade penthouse individual. Comparar com referências B1 AL13V/AL15V e restantes unidades, sem assumir equivalência: as áreas recuperadas para essas referências são diferentes."},
+    {id:"BV-ROSA-DEI-VENTI-T2-71",name:"Rosa Dei Venti",locality:"Sal Rei",category:"Apartamento",type:"T2",area:"71 m²",notes:"Candidato identificado na pesquisa de 15/12/2026; preço, referência individual e URL não recuperados."},
+    {id:"BV-ROTXINHA-T1-77",name:"Rotxinha",locality:"Sal Rei",category:"Apartamento",type:"T1",area:"77 m²",notes:"Candidato identificado na pesquisa de 15/12/2026; preço, referência individual e URL não recuperados."},
+    {id:"BV-B1-T1-73",name:"B1 Residences",locality:"João Questão",category:"Apartamento",type:"T1",area:"73 m²",notes:"Unidade B1 individual. Distinguir da unidade T1 de 77 m²; confirmar áreas exatas com as referências AL06V (72,35 m²) e AL08V (76,70 m²)."},
+    {id:"BV-B1-T1-77",name:"B1 Residences",locality:"João Questão",category:"Apartamento",type:"T1",area:"77 m²",notes:"Unidade B1 individual, distinta da T1 de 73 m² segundo a pesquisa. Comparar com AL08V (76,70 m²), sem fusão automática."},
+    {id:"BV-WHITE-HOTEL-T1-40",name:"White Hotel",locality:"Sal Rei",category:"Apartamento / unidade",type:"T1",area:"40 m²",notes:"Candidato identificado na pesquisa de 15/12/2026; confirmar natureza do imóvel e se é uma unidade individual para venda."},
+    {id:"BV-SUMA-SPORT-T1-90",name:"Suma Sport",locality:"Sal Rei",category:"Apartamento",type:"T1",area:"90 m²",notes:"Candidato identificado na pesquisa de 15/12/2026; preço, referência individual e URL não recuperados."},
+    {id:"BV-B1-T2-104",name:"B1 Residences",locality:"João Questão",category:"Apartamento",type:"T2",area:"104 m²",notes:"Unidade B1 individual. Comparar com as referências B1 AL12V/AL14V/AL16V; áreas e características não coincidem claramente no resumo recuperado."},
+    {id:"BV-BLUE-LUXURY-T2-90",name:"Blue Luxury Tower",locality:"Sal Rei",category:"Apartamento",type:"T2",area:"90 m²",notes:"Segunda unidade T2 identificada no empreendimento; manter distinta da unidade T2 de 108 m² enquanto as áreas indicarem frações diferentes."},
+  ].map((item) => ({
+    id:"CV-IMO-BOAVISTA-" + item.id,island:"Boa Vista",municipality:"Boa Vista",locality:item.locality,
+    category:item.category,type:item.type,price:item.price || "",alternatePrice:"",area:item.area,landArea:"",
+    rooms:"",bathrooms:"",features:"",description:item.name + " — " + item.type + " identificado em pesquisa imobiliária na Boa Vista.",
+    availability:"Por confirmar",verification:"Pesquisa recuperada — deduplicação com a base histórica de 299 pendente",
+    source:"Boavista2000 — pesquisa de 15/12/2026",sourceUrl:"",
+    secondarySource:"imoveis.CV (agregador; usar apenas como referência cruzada)",secondaryUrl:"",
+    contact:"",photos:"",
+    notes:item.notes + " URL individual, contacto e preço não recuperados no resumo histórico; confirmar na fonte original antes de qualquer publicação."
+  })),
 ];
+
+
+/**
+ * Referências adicionais recuperadas na segunda passagem da pesquisa da Boa Vista.
+ * São pistas de comparação, não contagens de imóveis adicionais por si só.
+ */
+export const boaVistaAuditReferences = [
+  "AL12V","AL15V","AL003V","AL09V","AL034V","CDG035V","CDG036V","AL037V","AL031V",
+  "AL066V","AL70V","AL05V","AL022V","AL35V","AL073V","AL016PV","AL042V","AL04V","AL041V",
+  "AL06V","AL08V","AL10V","AL11V","AL13V","AL14V","AL16V"
+] as const;
