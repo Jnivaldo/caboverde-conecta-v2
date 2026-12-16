@@ -125,7 +125,7 @@ export default function NationalSectorHub({ onExplore }: { onExplore: (category:
               {activeCategory === "Imóveis" ? (
                 <>
                   <strong>{propertyResearchCandidates.length} fichas de pesquisa preservadas para revisão interna.</strong>
-                  <p>As fichas incluem candidatos em Santiago e na Boa Vista. Foram recuperadas 14 unidades da pesquisa de 15/12/2026; sete já tinham sido incluídas provisoriamente numa base anterior de 180. A referência global de 299 continua provisória: não somar estes candidatos sem cruzamento por referência, empreendimento, localização, tipologia e área. Não são anúncios públicos; disponibilidade e autorização de republicação carecem de confirmação.</p>
+                  <p>O registo preserva 71 fichas/candidatos de investigação distribuídos por Santiago, Boa Vista, Fogo, Sal, São Vicente, Santo Antão, Maio e São Nicolau. Inclui as 20 fichas do registo mestre, 14 unidades recuperadas da ronda de Boa Vista e 37 candidatos históricos de outras pesquisas. Existem possíveis duplicados, anúncios agregados e referências sem URL original; a base global de 299 continua provisória e a lista-mãe que a originou ainda não foi localizada. Não somar estes candidatos aos 299 nem publicar como anúncios até cruzar referências, empreendimento, localização, tipologia e área e confirmar disponibilidade.</p>
                   <button type="button" className="national-sector-more" onClick={() => { setActiveCategory(""); onExplore("Imóveis"); }}>Explorar imóveis já publicados no marketplace</button>
                 </>
               ) : (
