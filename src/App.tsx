@@ -2006,9 +2006,18 @@ export default function App() {
       const normalized = normalizeListingText(value);
       return normalized.includes("oportun") || normalized === "emprego";
     };
+    const matchesPrimaryCategory = (ad: Listing, selected: string) => {
+      const main = normalizeListingText(ad.category);
+      const sub = normalizeListingText(ad.subcategory);
+      if (selected === "Alojamentos") return ["alojamentos", "hospedagem"].includes(main) || (main === "empresas" && (sub.includes("hotel") || sub.includes("alojamento")));
+      if (selected === "Restaurantes") return main === "restaurantes" || (main === "empresas" && (sub.includes("restaurante") || sub.includes("cafe") || sub.includes("bar"))) || (main === "servicos" && sub.includes("catering"));
+      if (selected === "Transportes") return main === "transportes" || (main === "empresas" && sub.includes("transporte")) || (main === "servicos" && (sub.includes("transporte") || sub.includes("taxi") || sub.includes("entrega") || sub.includes("mudanca"))) || (main === "viaturas" && (sub.includes("taxi") || sub.includes("aluguer")));
+      if (selected === "Construção") return main === "construcao" || (main === "empresas" && sub.includes("construcao")) || (main === "servicos" && (sub.includes("construcao") || sub.includes("canalizacao") || sub.includes("pintura"))) || (main === "profissionais" && (sub.includes("pedreiro") || sub.includes("eletricista") || sub.includes("canalizador") || sub.includes("carpinteiro") || sub.includes("serralheiro") || sub.includes("arquiteto") || sub.includes("engenheiro"))) || (main === "produtos" && sub.includes("material de construcao")) || (main.includes("maquinas") && sub.includes("construcao"));
+      return main === normalizeListingText(selected);
+    };
     const filtered = listings.filter((ad) => {
       if (normalizeListingText(ad.listingStatus) !== "published") return false;
-      if (category === "Oportunidades" ? !isOpportunityCategory(ad.category) : category && ad.category !== category) return false;
+      if (category === "Oportunidades" ? !isOpportunityCategory(ad.category) : category && !matchesPrimaryCategory(ad, category)) return false;
       if (subcategory && normalizeListingText(ad.subcategory) !== normalizeListingText(subcategory)) return false;
       if (island && ad.island !== island) return false;
       if (municipality && ad.municipality !== municipality) return false;
