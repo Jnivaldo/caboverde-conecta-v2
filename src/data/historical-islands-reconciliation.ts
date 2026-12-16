@@ -201,3 +201,45 @@ export const batchAgencyCrosscheckDecember2026 = {
     note: "Pesquisa em lote recuperou cinco referências de agência e um grupo de anúncios sindicados. Os casos sem identidade física confirmada permanecem pendentes; nenhum registo foi acrescentado ao total provisório de 299."
   }
 } as const;
+
+
+/**
+ * Segunda recuperação em lote — referências Imobisol 000374 e 000381.
+ */
+export const imobisolBatchCrosscheckDecember2026 = [
+  {
+    reference: "000374",
+    property: "Moradia duplex",
+    locality: "Ponta d'Atum, Tarrafal, Santiago",
+    area: "200 m² (área bruta indicada)",
+    price: "7.900.000 CVE",
+    sources: [
+      "https://imobisol.cv/pt/properties/vende-se-duplex-ponta-d-atum-tarrafal-vsocv",
+      "https://www.homescapeverde.com/pt/properties/vende-se-moradia-em-ponta-d-atum-tarrafal-q69rt",
+      "https://www.imobisolproperties.com/fr/properties/vende-se-duplex-ponta-d-atum-tarrafal-vsocv"
+    ],
+    status: "same_listing_syndicated_across_agency_sites",
+    decision: "As páginas apresentam o mesmo texto, localização, área e preço. Tratar como uma única moradia anunciada em sites relacionados; não criar múltiplas fichas nem somar ao total 299 sem ligação individual à lista-mãe."
+  },
+  {
+    reference: "000381",
+    property: "Dois lotes de terreno",
+    locality: "Achada Grande Trás, Praia, Santiago — em frente à Toyota/Caetano",
+    area: "1.800 m² no total; duas parcelas indicadas de 900 m² cada",
+    price: "37.000.000 CVE",
+    sourceUrl: "https://imobisol.cv/fr/properties/vende-se-2-lotes-de-900m-achada-grande-traz-e067b",
+    status: "grouped_two_parcels_identity_pending",
+    decision: "A página descreve dois lotes num único anúncio. Não assumir automaticamente um único imóvel físico nem criar duas fichas sem identificação individual, limites e documentação de cada parcela. A correspondência com o histórico 299 continua por ligar a uma linha concreta."
+  }
+] as const;
+
+export const imobisolBatchControl = {
+  referencesRecovered: 2,
+  syndicatedListingGroups: ["Imobisol 000374 ↔ Homescape Verde — mesma moradia duplex"],
+  groupedMultiParcelListings: ["Imobisol 000381 — duas parcelas de 900 m² no mesmo anúncio"],
+  confirmedNewUniqueProperties: 0,
+  confirmedDuplicatesAgainstHistorical299: 0,
+  historical299Changed: false,
+  publicListingsCreated: 0,
+  supabaseMutations: 0
+} as const;
