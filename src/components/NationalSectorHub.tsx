@@ -94,7 +94,7 @@ export default function NationalSectorHub({ onExplore }: { onExplore: (category:
 
       <div className="national-sector-grid">
         {categories.map((item) => (
-          <button key={item.name} type="button" onClick={() => selectCategory(item.name)} className={"national-sector-card" + (activeCategory === item.name ? " is-active" : "")}>
+          <button key={item.name} type="button" data-sector={item.name} onClick={() => selectCategory(item.name)} className={"national-sector-card" + (activeCategory === item.name ? " is-active" : "")}>
             <span className="national-sector-image" role="img" aria-label={item.imageAlt} />
             <span className="national-sector-icon" aria-hidden="true">{item.icon}</span>
             <span className="national-sector-copy"><strong>{item.name}</strong><small>{item.summary}</small></span>
