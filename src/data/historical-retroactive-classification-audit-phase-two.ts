@@ -130,7 +130,7 @@ export const december2026RetroactiveClassificationAuditPhaseTwo = {
     additionalAgencyReferences: [
       {source:"IMOR",reference:"0124",locality:"Praia Baixo, São Domingos",type:"Terreno",area:"180 m²",classification:"new_ficha_identified",reason:"Referência individual recuperada; confronto com os 299 ainda impossível."},
       {source:"IMOR",reference:"1.1.024",locality:"Cidadela, Praia",type:"T3",area:"120 m²",classification:"possible_duplicate",reason:"Existe candidato histórico/agregado T3 Cidadela de 180 m²; diferença de área impede fusão."},
-      {source:"Imobisol",reference:"000367",locality:"Palmarejo, Praia",type:"T3",area:"120 m²",classification:"confirmed_duplicate",reason:"Coincide com linha do Registo Mestre v2 em localização, tipologia, área e preço de 13.750.000 CVE; consolidar como uma ficha com referência de agência, sujeito a validação final de fotos/endereço."},
+      {source:"Imobisol",reference:"000367",locality:"Palmarejo, Praia",type:"T3",area:"120 m²",classification:"possible_duplicate",reason:"Coincide com linha do Registo Mestre v2 em localização, tipologia, área e preço de 13.750.000 CVE. É uma correspondência forte, mas falta confirmar fotografias/endereço antes de declarar duplicado."},
       {source:"Imobisol",reference:"000384",locality:"Palmarejo, Praia",type:"Espaço comercial",area:"102 m²",classification:"new_ficha_identified",reason:"Referência individual e descrição recuperadas; não há candidato idêntico no inventário interno consultável."}
     ],
     sixUnnumberedHistoricalAds: {
