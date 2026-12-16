@@ -15,6 +15,12 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "O mercado digital de Cabo Verde":"Cabo Verde's digital marketplace","A plataforma de anúncios de Cabo Verde":"Cabo Verde's marketplace for listings",
     "A maior plataforma digital de conexões, negócios e oportunidades de Cabo Verde.":"The largest digital platform for connections, business and opportunities in Cabo Verde.",
     "Alojamentos, restaurantes, transportes, construção e imóveis — tudo num só lugar.":"Accommodation, restaurants, transport, construction and property — all in one place.",
+    "Página Profissional Premium":"Premium Business Page",
+    "Dê presença própria à sua empresa no diretório nacional.":"Give your business its own presence in the national directory.",
+    "2.000 CVE / mês":"CVE 2,000 / month",
+    "Perfil próprio, contactos diretos, serviços, fotografias e localização.":"Dedicated profile, direct contacts, services, photos and location.",
+    "Ativação após confirmação manual da transferência. Renovação mensal com 7 dias de tolerância.":"Activation after manual transfer confirmation. Monthly renewal with a 7-day grace period.",
+    "Conhecer a Página Profissional":"Explore the Professional Page",
     "Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.":"Properties, vehicles, products, services and opportunities — all in one place.",
     "BREVEMENTE":"COMING SOON",
     "Uma plataforma premium de alojamento está a chegar a Cabo Verde.":"A premium accommodation platform is coming to Cabo Verde.",
@@ -2798,69 +2804,16 @@ export default function App() {
               />
             </React.Suspense>
 
-            <section
-              aria-label={t("Progresso da campanha de lançamento")}
-              style={{
-                margin: "0 auto 1.5rem",
-                padding: "clamp(1.05rem, 3vw, 1.55rem)",
-                borderRadius: 18,
-                border: "1px solid rgba(96,165,250,0.28)",
-                background: "linear-gradient(125deg, #10182A 0%, #14233D 58%, #102A35 100%)",
-                boxShadow: "0 18px 42px rgba(0,0,0,0.22)",
-                overflow: "hidden",
-              }}
-            >
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.7rem", flexWrap: "wrap", marginBottom: "1.15rem" }}>
-                <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", color: "#38D6A0", fontSize: "0.75rem", fontWeight: 850, letterSpacing: "0.13em", textTransform: "uppercase" }}>
-                  <span style={{ width: 8, height: 8, borderRadius: 99, background: "#38D6A0", boxShadow: "0 0 12px rgba(56,214,160,.65)" }} />
-                  {t("Campanha de lançamento")}
-                </div>
-                <span style={{ padding: "0.38rem 0.72rem", borderRadius: 999, border: "1px solid rgba(56,214,160,.3)", background: "rgba(56,214,160,.09)", color: "#8EF0C8", fontSize: "0.76rem", fontWeight: 750 }}>
-                  {t("50 anúncios gratuitos · 3 meses")}
-                </span>
+            <section aria-label={t("Página Profissional Premium")} style={{ margin: "0 auto 1.5rem", padding: "clamp(1.05rem, 3vw, 1.5rem)", borderRadius: 18, border: "1px solid rgba(56,214,160,.28)", background: "linear-gradient(125deg,#10182A 0%,#14233D 62%,#102A35 100%)", boxShadow: "0 16px 36px rgba(0,0,0,.2)", display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", alignItems: "center", gap: "1rem" }}>
+              <div>
+                <div style={{ color: "#6EE7B7", fontSize: ".73rem", fontWeight: 850, letterSpacing: ".13em", textTransform: "uppercase", marginBottom: ".4rem" }}>{t("Página Profissional Premium")}</div>
+                <h2 style={{ color: "#F8FAFC", fontSize: "clamp(1.2rem,2.8vw,1.65rem)", lineHeight: 1.2, margin: "0 0 .4rem", fontWeight: 850 }}>{t("Dê presença própria à sua empresa no diretório nacional.")}</h2>
+                <p style={{ color: "#CBD5E1", fontSize: ".85rem", lineHeight: 1.55, margin: 0 }}>{t("Perfil próprio, contactos diretos, serviços, fotografias e localização.")}</p>
+                <p style={{ color: "#94A3B8", fontSize: ".76rem", lineHeight: 1.5, margin: ".35rem 0 0" }}>{t("Ativação após confirmação manual da transferência. Renovação mensal com 7 dias de tolerância.")}</p>
               </div>
-
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "1.25rem", flexWrap: "wrap" }}>
-                <div style={{ flex: "1 1 220px", minWidth: 0 }}>
-                  <div style={{ display: "flex", alignItems: "baseline", gap: "0.65rem", flexWrap: "wrap" }}>
-                    <strong style={{ color: "#F8FAFC", fontSize: "clamp(3rem, 8vw, 4.5rem)", lineHeight: 0.95, letterSpacing: "-0.07em", fontWeight: 900, fontVariantNumeric: "tabular-nums" }}>
-                      {campaignStatusLoaded ? freeSlotsRemaining : "…"}
-                    </strong>
-                    <span style={{ color: "#8EF0C8", fontSize: "clamp(1rem, 2.4vw, 1.25rem)", fontWeight: 800 }}>{t("vagas gratuitas restantes")}</span>
-                  </div>
-                  <p style={{ margin: "0.55rem 0 0", color: "#B5C3D8", fontSize: "0.86rem", lineHeight: 1.55 }}>
-                    {t("Garanta uma das 50 vagas de lançamento e publique o seu anúncio gratuitamente durante 3 meses.")}
-                  </p>
-                </div>
-
-                <div style={{ flex: "1 1 270px", minWidth: 0, maxWidth: 440, width: "100%", padding: "1rem", borderRadius: 14, border: "1px solid rgba(181,195,216,0.14)", background: "rgba(7,11,24,.34)" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.7rem" }}>
-                    <span style={{ color: "#DCE7F5", fontSize: "0.84rem", fontWeight: 700 }}>{t("Vagas já utilizadas")}</span>
-                    <strong style={{ color: "#F8FAFC", fontSize: "1.05rem", fontWeight: 850, fontVariantNumeric: "tabular-nums" }}>{campaignStatusLoaded ? usedFreeSlots : "…"} <span style={{ color: "#8FA2BD", fontSize: "0.82rem", fontWeight: 600 }}>/ {totalFreeSlots}</span></strong>
-                  </div>
-                  <div
-                    role="progressbar"
-                    aria-label={t("Progresso das vagas gratuitas utilizadas")}
-                    aria-valuemin={0}
-                    aria-valuemax={totalFreeSlots}
-                    aria-valuenow={Math.min(totalFreeSlots, usedFreeSlots)}
-                    style={{ height: 11, borderRadius: 99, overflow: "hidden", background: "rgba(181,195,216,.15)", boxShadow: "inset 0 1px 3px rgba(0,0,0,.25)" }}
-                  >
-                    <div style={{ width: Math.min(100, (campaignStatusLoaded ? usedFreeSlots : 0) / totalFreeSlots * 100) + "%", height: "100%", borderRadius: 99, background: "linear-gradient(90deg, #38D6A0 0%, #60A5FA 100%)", transition: "width .55s ease" }} />
-                  </div>
-                  <div style={{ display: "flex", justifyContent: "space-between", gap: "0.5rem", marginTop: "0.55rem", color: "#8FA2BD", fontSize: "0.72rem" }}>
-                    <span>{t("0 vagas")}</span>
-                    <span>{campaignStatusLoaded ? Math.round(Math.min(100, (usedFreeSlots / totalFreeSlots) * 100)) + t("% preenchido") : "A verificar…"}</span>
-                    <span>{t("50 vagas")}</span>
-                  </div>
-                </div>
-              </div>
-
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.65rem", flexWrap: "wrap", borderTop: "1px solid rgba(181,195,216,0.13)", marginTop: "1.05rem", paddingTop: "0.85rem" }}>
-                <span style={{ color: "#B5C3D8", fontSize: "0.78rem" }}>
-                  <strong style={{ color: "#F8FAFC" }}>{listings.filter((item) => item.listingStatus === "published").length}</strong> {t("anúncio(s) publicado(s) neste momento")}
-                </span>
-                <span style={{ color: "#9FB0C8", fontSize: "0.78rem" }}>{t("Após os 3 meses gratuitos:")} <strong style={{ color: "#F8FAFC" }}>1.500 CVE</strong> por anúncio</span>
+              <div style={{ display: "grid", justifyItems: "end", gap: ".55rem" }}>
+                <strong style={{ color: "#6EE7B7", fontSize: "clamp(1.35rem,3vw,1.9rem)", whiteSpace: "nowrap", letterSpacing: "-.04em" }}>{t("2.000 CVE / mês")}</strong>
+                <button type="button" onClick={() => setTab("account")} style={{ border: "1px solid #38D6A0", borderRadius: 10, background: "#38D6A0", color: "#08251D", padding: ".7rem .9rem", fontWeight: 850, cursor: "pointer" }}>{t("Conhecer a Página Profissional")}</button>
               </div>
             </section>
 
