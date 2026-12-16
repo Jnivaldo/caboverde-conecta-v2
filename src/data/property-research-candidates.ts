@@ -147,7 +147,7 @@ export const propertyResearchCandidates: PropertyResearchCandidate[] = [
     availability:"Por confirmar",verification:"Possível duplicado de registo anterior — associar fonte e confirmar",source:"Ditudu",sourceUrl:"https://ditudu.cv/anuncios/apartamento-t3-vila-acacia-ii-palha-c",
     secondarySource:"",secondaryUrl:"",contact:"Contacto não visível sem conta Ditudu",photos:"",
     notes:"Ficha antiga já mencionava T3 Vila Acácia II, Palha C, 7.700.000 CVE; área original aparece como 0. Não contar como novo."
-  }
+  },
 
   // Boa Vista — 14 unidades/candidatos recuperados da pesquisa de 15/12/2026.
   // Registos de investigação, não anúncios públicos. Sete já tinham sido incluídos
