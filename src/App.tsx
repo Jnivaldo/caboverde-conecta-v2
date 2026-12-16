@@ -4,6 +4,7 @@ import { supabase } from "./lib/supabase";
 import TranslatedListingContent from "./components/TranslatedListingContent";
 import TourismGuide from "./components/TourismGuide";
 import StoreDirectory from "./components/StoreDirectory";
+import NationalSectorHub from "./components/NationalSectorHub";
 type SiteLanguage = "pt" | "en" | "fr" | "es";
 const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   pt: {},
@@ -1344,6 +1345,25 @@ interface ChatMessage {
 }
 
 const CATEGORIES: Record<string, string[]> = {
+  Alojamentos: [
+    "Hotéis", "Apart-hotéis", "Pensões e residenciais", "Hostels", "Quartos para hóspedes",
+    "Casas de férias", "Moradias turísticas", "Apartamentos turísticos", "Alojamento rural",
+    "Alojamento de longa duração", "Espaços de campismo", "Outras hospedagens"
+  ],
+  Restaurantes: [
+    "Restaurantes", "Cafés", "Snack-bars", "Pastelarias", "Pizzarias", "Churrasqueiras",
+    "Catering", "Comida tradicional", "Take-away", "Bares e esplanadas", "Outros espaços de restauração"
+  ],
+  Transportes: [
+    "Táxis", "Transfers", "Rent-a-car", "Aluguer de viaturas", "Transporte coletivo",
+    "Transporte marítimo", "Transporte de mercadorias", "Logística e entregas", "Transporte turístico",
+    "Outros serviços de transporte"
+  ],
+  Construção: [
+    "Construção civil", "Empreiteiros", "Obras e remodelações", "Materiais de construção",
+    "Arquitetura", "Engenharia", "Pedreiros", "Eletricistas", "Canalizadores", "Carpintaria",
+    "Serralharia", "Pintura", "Aluguer de equipamentos", "Outros serviços de construção"
+  ],
   Imóveis: [
     "Casas", "Moradias", "Prédios", "Edifícios completos", "Apartamentos", "Estúdios e Kitnets",
     "Quartos", "Terrenos para construção", "Terrenos agrícolas", "Quintas e propriedades rurais",
@@ -2740,38 +2760,12 @@ export default function App() {
               </p>
             </section>
 
-            <section
-              aria-label={t("BREVEMENTE")}
-              style={{
-                maxWidth: 1040,
-                margin: "0 auto 1.45rem",
-                padding: "clamp(1rem, 2.5vw, 1.35rem)",
-                borderRadius: 16,
-                border: "2px solid #FACC15",
-                background: "linear-gradient(115deg, #17243A 0%, #202B3D 58%, #263247 100%)",
-                boxShadow: "0 12px 30px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.06)",
-                display: "grid",
-                gridTemplateColumns: "auto minmax(0, 1fr)",
-                alignItems: "center",
-                gap: ".85rem 1rem",
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 48, height: 48, borderRadius: 13, background: "#FACC15", color: "#172033", fontSize: "1.55rem", fontWeight: 950, boxShadow: "0 4px 14px rgba(250,204,21,.22)" }} aria-hidden="true">!</div>
-              <div style={{ minWidth: 0 }}>
-                <div style={{ display: "inline-flex", alignItems: "center", gap: ".45rem", marginBottom: ".35rem", color: "#FDE047", fontSize: ".76rem", fontWeight: 950, letterSpacing: ".11em", textTransform: "uppercase" }}>
-                  {t("BREVEMENTE")}
-                </div>
-                <p style={{ margin: "0 0 .28rem", color: "#F8FAFC", fontSize: "clamp(.92rem, 1.8vw, 1.08rem)", lineHeight: 1.45, fontWeight: 650 }}>
-                  {t("Uma plataforma premium de alojamento está a chegar a Cabo Verde.")}
-                </p>
-                <p style={{ margin: "0 0 .3rem", color: "#FDE047", fontSize: "clamp(1.12rem, 2.5vw, 1.55rem)", lineHeight: 1.2, fontWeight: 950, letterSpacing: "-.025em" }}>
-                  {t("Apenas 7% de comissão sobre o faturamento mensal do seu alojamento.")}
-                </p>
-                <p style={{ margin: 0, color: "#CBD5E1", fontSize: ".86rem", lineHeight: 1.5 }}>
-                  {t("Proprietários de alojamento: preparem-se para conhecer uma nova oportunidade.")}
-                </p>
-              </div>
-            </section>
+            <NationalSectorHub onExplore={(selectedCategory) => {
+              setCategory(selectedCategory);
+              setSubcategory("");
+              setQuery("");
+              document.getElementById("public-listings-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }} />
 
             <React.Suspense fallback={<div style={{ minHeight: 260 }} />}>
               <HomeSearchSpotlight
