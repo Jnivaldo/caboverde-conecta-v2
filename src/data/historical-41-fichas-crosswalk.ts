@@ -58,10 +58,10 @@ export const historical41Crosswalk = [
   },
   {
     candidateId:"CV-IMO-SV-LAZARETO-EDIFICIO-9-APTS",
-    historicalFicha:"Ficha 27 (referência geral a edifícios Lazareto/Espia no resumo)",
-    historicalDescription:"Edifícios em Lazareto/Espia, sem área ou tipologia preservada no resumo",
-    matchAssessment:"unresolved",
-    reason:"A localidade Lazareto aparece, mas não há prova de identidade com o edifício de 442,50 m² e nove apartamentos."
+    historicalFicha:"Não corresponde à ficha 27 recuperada",
+    historicalDescription:"A ficha 27 recuperada é uma propriedade em São Filipe, Fogo: terreno de 3.041 m² com moradia de 192 m² (IMOR ref. 1.3.030).",
+    matchAssessment:"not_same_on_recovered_location",
+    reason:"O candidato de Lazareto/Espia não corresponde à localização e descrição da ficha 27. A referência geral a edifícios Lazareto/Espia pertence a outro resumo e não deve ser associada à ficha 27."
   }
 ] as const;
 
@@ -270,4 +270,104 @@ export const historicalBatchSixCandidateCrosscheckControl = {
   historical299Changed: false,
   publicListingsCreated: 0,
   note: "Resultados limitados à comparação com o ficheiro atual de candidatos; não substituem a reconciliação completa da base histórica 299."
+} as const;
+
+
+/**
+ * Recuperação documental das fichas 26–31.
+ * A numeração 26–31 aparece explicitamente na recuperação do registo de
+ * 15/12/2026 às 20:40:08Z. Campos não recuperados mantêm null.
+ */
+export const historicalFichas26To31Details = [
+  {
+    historicalFicha: 26,
+    island: "São Nicolau",
+    locality: "Cabeça de Vaca / Chã Norte",
+    type: "Terreno urbano para construção",
+    area: "10.000 m²",
+    price: null,
+    source: "BCA Imobiliário",
+    sourceContact: "+238 436 30 54 / +238 436 32 25",
+    sourceEmail: "bcaimobiliario@bca.cv",
+    details: "Área parcialmente construída; infraestruturas de água, eletricidade e comunicações mencionadas.",
+    status: "historical_detail_recovered_price_missing",
+    note: "Confirmar área efetivamente edificada, limites, licença e preço. Não inferir preço."
+  },
+  {
+    historicalFicha: 27,
+    island: "Fogo",
+    locality: "São Filipe",
+    type: "Terreno com moradia",
+    landArea: "3.041 m²",
+    builtArea: "192 m²",
+    rooms: "3 quartos",
+    price: "30.000.000 CVE (referência recuperada em resumo posterior; confirmar anúncio original)",
+    source: "IMOR",
+    sourceReference: "1.3.030",
+    details: "Moradia com piscina, churrasqueira e estacionamento; água, eletricidade e licença mencionadas.",
+    status: "historical_detail_recovered_price_requires_source_confirmation",
+    note: "Uma propriedade com terreno e casa, não dois imóveis. Confirmar se o preço de 30.000.000 CVE corresponde à ficha original."
+  },
+  {
+    historicalFicha: 28,
+    island: "Santo Antão",
+    locality: "Ribeira Grande",
+    development: "Edifício Del Vale",
+    type: "Edifício de uso misto",
+    details: "Edifício de seis pisos com elevador, apartamentos T2/T3 entre 95,95 e 129,29 m², quatro lojas e cave/estacionamento.",
+    price: "T2 cerca de 7.725.000 CVE; T3 cerca de 9.012.500 CVE",
+    source: "AMICV",
+    sourceContact: "+238 952 27 47",
+    status: "project_with_individual_units_not_fully_identified",
+    note: "Não contar o edifício como uma única unidade residencial nem criar anúncios separados sem identificar frações e disponibilidade. Preços indicativos recuperados."
+  },
+  {
+    historicalFicha: 29,
+    island: "Santo Antão",
+    locality: "Lombo Branco, Ribeira Grande",
+    type: "Terreno com projeto aprovado",
+    area: "3.000 m²",
+    price: "90.000 EUR (referência posterior; confirmar moeda/preço original)",
+    source: "AMICV",
+    details: "Projeto aprovado para construção de oito villas com estacionamento.",
+    status: "historical_detail_recovered_project_not_eight_existing_homes",
+    note: "É um terreno/projeto, não oito moradias existentes. Não multiplicar em oito imóveis."
+  },
+  {
+    historicalFicha: 30,
+    island: "Santo Antão",
+    locality: "Ponta do Sol",
+    type: "Dois lotes de terreno",
+    area: "196 m² cada",
+    price: "35.000 EUR por lote (referência posterior; confirmar anúncio original)",
+    source: "AMICV",
+    status: "two_individual_lots_identity_pending",
+    note: "A ficha descreve dois lotes; só manter duas propriedades se cada lote tiver identificação individual e limites confirmados."
+  },
+  {
+    historicalFicha: 31,
+    island: "Fogo",
+    locality: "Centro de São Filipe",
+    type: "Sobrado",
+    area: "982 m²",
+    price: "aproximadamente 38.000.000 CVE (resumo posterior; confirmação pendente)",
+    source: "SIGMA",
+    details: "Três quartos e duas casas de banho; em frente à Garantia.",
+    status: "historical_detail_recovered_possible_duplicate_review",
+    note: "Foi anteriormente deixado pendente para verificar possível duplicação. Confirmar área, localização exata e fonte SIGMA antes de contar."
+  }
+] as const;
+
+export const historicalFichas26To31Control = {
+  fichasWithRecoveredNumberAndDescription: 6,
+  exactOriginalSourcePagesRecovered: 0,
+  pricesRequiringOriginalSourceConfirmation: [27, 29, 30, 31],
+  priceNotRecovered: [26],
+  projectOrUnitIdentityPending: [28, 29, 30],
+  possibleDuplicateReview: [31],
+  confirmedNewUniqueProperties: 0,
+  historical299Changed: false,
+  publicListingsCreated: 0,
+  supabaseMutations: 0,
+  note: "A sequência 26–31 foi recuperada explicitamente, mas esta recuperação ainda é um resumo documental, não substitui os anúncios originais nem confirma disponibilidade ou unicidade."
 } as const;
