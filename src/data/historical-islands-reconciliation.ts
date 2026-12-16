@@ -495,3 +495,75 @@ export const december2026BatchFourSaoVicenteSal = {
     note: "Esta passagem acrescenta evidência e conflitos de fonte ao dossiê interno. Não confirma novas propriedades únicas nem altera o total provisório de 299."
   }
 } as const;
+
+
+/**
+ * Quinta passagem de reconciliação — referências individuais adicionais
+ * em São Vicente e Sal, com comparação explícita ao histórico disponível.
+ */
+export const december2026BatchFiveSaoVicenteSal = {
+  sal: {
+    overseasId012: {
+      sourceUrl: "https://www.overseascapeverde.com/detalhe-propriedade/apartamento-t2-em-%C3%A0-venda-em-santa-maria-apartamento-%C3%A0-venda-na-ilha-do-sal/781062",
+      agencyReference: "ID_012",
+      locality: "Santa Maria, Sal",
+      type: "Apartamento T2",
+      area: "77,64 m²",
+      price: "155.000 EUR",
+      bedrooms: 2,
+      bathrooms: 1,
+      sourceEvidence: "A ficha descreve três apartamentos T2 de cerca de 77 m²: rés-do-chão, primeiro e segundo andar.",
+      status: "strong_match_to_historical_unnumbered_santa_maria_t2_reference",
+      decision: "Correspondência forte com a referência histórica não numerada Santa Maria, Sal — T2, 77,64 m², aproximadamente 155.000 EUR. A página atual confirma a referência e a existência de três unidades, mas não permite concluir se o registo histórico representava uma unidade ou o conjunto. Manter um grupo de anúncio e identificar cada fração antes de qualquer contagem individual.",
+      countEffect: "no_increase"
+    }
+  },
+  saoVicente: {
+    islandHomesB02d: {
+      sourceUrl: "https://www.islandhomes.cv/pt/imoveis/apartamento-t2-ilha-de-sao-vicente-mindelo-venda-89",
+      agencyReference: "B02/d",
+      locality: "Ribeirinha, Mindelo",
+      type: "Conjunto de apartamentos T2 no mesmo prédio",
+      area: "75 m² por apartamento; ficha também mostra 100 m² num campo de área sem explicação",
+      price: "68.182 EUR para o apartamento anunciado; terceiro andar em acabamento por 54.545 EUR",
+      buildingComposition: "Dois apartamentos T2 de 75 m² no primeiro e segundo andares; um T2 de 75 m² no terceiro andar em acabamento; garagem de 35 m²; espaço comercial de 49 m².",
+      status: "multi_unit_building_group_fraction_identity_pending",
+      decision: "A ficha B02/d descreve três apartamentos no mesmo prédio e outros espaços autónomos. Não multiplicar nem fundir com outras referências de Mindelo sem morada/fotografias e identificação de fração. A discrepância entre 75 m² e o campo adicional de 100 m² fica preservada."
+    },
+    ayodeleSulCemiterio0014: {
+      sourceUrl: "https://ayodele.cv/imobiliaria/property/apartamentos-t2-no-sul-do-cemiterio-sao-vicente/",
+      agencyReference: "0014",
+      locality: "Sul do Cemitério, São Vicente",
+      type: "Vários apartamentos T2 e um estúdio",
+      area: "Não indicada",
+      price: "A partir de 6.000 contos ECV / 55.000 EUR (preço inicial publicado)",
+      sourceEvidence: "A agência indica obra em fase final, três meses até conclusão à data da página e garagem para três viaturas.",
+      status: "grouped_development_units_not_individually_identified",
+      decision: "Tratar como oferta de várias unidades num empreendimento, não como um único apartamento nem como várias propriedades confirmadas. Faltam frações, áreas e fotografias individualizadas para comparação com o histórico."
+    },
+    ccoreAltFurt002P2VR: {
+      sourceUrl: "https://www.ccoreinvestments.com/detail-de-la-propriete/appartements-%C3%A0-vendre-t2-sur-l%C3%AEle-de-mindelo-cap-vert-appartements-deux-chambres-%C3%A0-vendre-t2-mindelo-%C3%AEle-de-s%C3%A3o-vicente-cap-vert-achat-dune-maison/845315",
+      agencyReference: "ALTFURT_002P2VR",
+      locality: "Mindelo, São Vicente — zona a norte do centro",
+      type: "Apartamento T2 novo",
+      area: "95,15 m²",
+      price: "150.000 EUR",
+      floor: "Segundo piso",
+      completion: "Prevista para o primeiro trimestre de 2028",
+      status: "individual_source_checked_historical_identity_pending",
+      decision: "A ficha individual identifica tipologia, área, piso, preço e previsão de conclusão. Não foi encontrada prova suficiente para o ligar a uma fração do inventário histórico; manter como candidato de investigação, sem somar ao total 299."
+    }
+  },
+  control: {
+    individualSourcePagesReviewed: 3,
+    strongHistoricalReferenceMatches: 1,
+    groupedMultiUnitDevelopments: 2,
+    sourceDataConflictsPreserved: 1,
+    confirmedNewUniqueProperties: 0,
+    confirmedDuplicatesAgainstHistorical299: 0,
+    historical299Changed: false,
+    publicListingsCreated: 0,
+    supabaseMutations: 0,
+    note: "O match ID_012 recupera uma referência histórica já conhecida, mas a quantidade de frações e a representação original do anúncio continuam por determinar. Os restantes anúncios permanecem candidatos ou grupos de unidades sem identidade individual completa."
+  }
+} as const;
