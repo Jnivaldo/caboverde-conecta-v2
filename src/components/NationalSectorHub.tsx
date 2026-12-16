@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { accommodationDirectory, restaurantDirectory, transportDirectory } from "../data/public-directory-data";
+import { propertyResearchCandidates } from "../data/property-research-candidates";
 
 type CoreCategory = "Alojamentos" | "Restaurantes" | "Transportes" | "Construção" | "Imóveis";
 type DirectoryRecord = {
@@ -76,11 +77,6 @@ export default function NationalSectorHub({ onExplore }: { onExplore: (category:
 
   const selectCategory = (name: CoreCategory) => {
     setQuery(""); setIsland(""); setMunicipality(""); setShowAll(false);
-    if (name === "Construção" || name === "Imóveis") {
-      setActiveCategory("");
-      onExplore(name);
-      return;
-    }
     setActiveCategory(name);
   };
 
@@ -107,6 +103,28 @@ export default function NationalSectorHub({ onExplore }: { onExplore: (category:
 
       {activeCategory && (
         <div className="national-sector-directory">
+          {(activeCategory === "Imóveis" || activeCategory === "Construção") ? (
+            <div className="national-sector-research-note">
+              <div className="national-sector-directory-head">
+                <div><span className="national-sector-kicker">ESTRUTURA SETORIAL</span><h3>{activeCategory}</h3></div>
+                <button type="button" onClick={() => setActiveCategory("")}>Fechar</button>
+              </div>
+              {activeCategory === "Imóveis" ? (
+                <>
+                  <strong>{propertyResearchCandidates.length} fichas de pesquisa preservadas para revisão interna.</strong>
+                  <p>As fichas incluem apartamentos, moradias, terrenos e espaços comerciais em Santiago, com fontes originais, preços e divergências registadas. Não são anúncios públicos: disponibilidade, deduplicação e autorização de republicação ainda precisam de confirmação.</p>
+                  <button type="button" className="national-sector-more" onClick={() => { setActiveCategory(""); onExplore("Imóveis"); }}>Explorar imóveis já publicados no marketplace</button>
+                </>
+              ) : (
+                <>
+                  <strong>Estrutura de Construção preparada; diretório de empresas ainda por validar.</strong>
+                  <p>As subcategorias incluem construção civil, empreiteiros, obras e remodelações, materiais, arquitetura, engenharia, pedreiros, eletricistas, canalizadores, carpintaria, serralharia e aluguer de equipamentos. Não apresentamos empresas nem fornecedores sem uma pesquisa específica e fontes confirmadas.</p>
+                  <button type="button" className="national-sector-more" onClick={() => { setActiveCategory(""); onExplore("Construção"); }}>Explorar anúncios de construção já publicados</button>
+                </>
+              )}
+            </div>
+          ) : (
+          <>
           <div className="national-sector-directory-head">
             <div><span className="national-sector-kicker">DIRETÓRIO PESQUISADO</span><h3>{activeCategory}</h3><p>{categories.find((item) => item.name === activeCategory)?.detail}</p></div>
             <button type="button" onClick={() => { setActiveCategory(""); setQuery(""); setIsland(""); setMunicipality(""); }}>Fechar</button>
@@ -138,6 +156,8 @@ export default function NationalSectorHub({ onExplore }: { onExplore: (category:
           </div>
           {filtered.length > 9 && <button type="button" className="national-sector-more" onClick={() => setShowAll((value) => !value)}>{showAll ? "Mostrar menos" : "Ver todas as " + filtered.length + " referências"}</button>}
           <p className="national-sector-note">Os registos refletem fontes públicas consultadas. A presença no diretório não representa verificação comercial nem garantia de disponibilidade; confirme os dados diretamente com cada entidade.</p>
+          </>
+          )}
         </div>
       )}
     </section>
