@@ -50,7 +50,7 @@ export const historicalIslandsReconciliation = [
   { id:"CV-IMO-SV-LAZARETO-IMOFLEX-IM-SV-002", island:"São Vicente", locality:"Lazareto", type:"Apartamento T2 mobilado com garagem", area:"70 m²", price:"aprox. 11.577.825 CVE", source:"Imoflex", reference:"IM-SV-002", status:"possible_duplicate", issue:"Mesma tipologia e área de TG03SV. Pode ser a mesma unidade anunciada por outra agência; não contar duas vezes." },
   { id:"CV-IMO-SV-LAZARETO-EDIFICIO-9-APTS", island:"São Vicente", locality:"Lazareto", type:"Edifício com nove apartamentos", area:"442,50 m²", price:"200.000 EUR", source:"Terra Cabo Verde — histórico", reference:"Edifício 9 apartamentos", status:"possible_duplicate", issue:"Descrição: seis T2 no primeiro piso, dois T2 e um T1 no segundo, estacionamento para 10 carros. Comparar com a referência antiga de edifício/casa de nove quartos; não decompor em nove anúncios." },
   { id:"CV-IMO-SV-MINDELO-CENTRO-HISTORICO-T2", island:"São Vicente", locality:"Centro Histórico / Mindelo", type:"Apartamento T2", area:"89,65 m²", price:"aprox. 130.000 EUR", source:"Fonte original por recuperar", reference:"", status:"pending_source", issue:"Recuperar URL, confirmar disponibilidade e confrontar com a base de 299." },
-  { id:"CV-IMO-SV-LAZARETO-IMOFLEX-IM-SV-001", island:"São Vicente", locality:"Lazareto", type:"Apartamento — tipologia por confirmar", area:"Não recuperada", price:"Não recuperado", source:"Imoflex", reference:"IM-SV-001", status:"lead_only", issue:"Manter apenas como pista até recuperar tipologia, área, preço e identidade. Não integrar em contagem de imóveis." },
+  { id:"CV-IMO-SV-MINDELO-IMOFLEX-IM-SV-001", island:"São Vicente", locality:"Mindelo (localização detalhada por confirmar)", type:"Apartamento T2", area:"113 m²", price:"11.798.355 CVE (aprox. 107.000 EUR, conforme página)", source:"Imoflex", reference:"IM-SV-001", status:"pending_history_match", issue:"Ficha pública recuperada: T2, 2 quartos, 1 casa de banho, 113 m². Confrontar com os T2 de Mindelo já existentes no histórico por endereço e fotografias; não contar como novo apenas por ter código de agência." },
 
   // SANTO ANTÃO — 2
   { id:"CV-IMO-SANTOANTAO-CHAIGREJA-T3", island:"Santo Antão", locality:"Chã de Igreja / Ribeira Grande", type:"Moradia T3", area:"134 m²", price:"150.000 EUR", source:"Fonte original por recuperar", reference:"", status:"pending_source", issue:"Confirmar freguesia, fonte, disponibilidade e se corresponde à ficha histórica de casa/guesthouse de Chã de Igreja." },
@@ -90,4 +90,114 @@ export const historicalIslandsReconciliationSummary = {
   publicListingsCreated: 0,
   supabaseMutations: 0,
   note: "37 candidatos de investigação não equivalem a 37 propriedades únicas. Nenhum foi acrescentado ao total provisório de 299 nesta reconciliação."
+} as const;
+
+
+/**
+ * Reconciliação em lote de referências externas recuperadas em 16/12/2026.
+ * Dados de páginas públicas; referências não equivalem a imóveis novos.
+ */
+export const batchAgencyCrosscheckDecember2026 = {
+  imoflex: [
+    {
+      reference: "IM-SV-001",
+      island: "São Vicente",
+      locality: "Mindelo — localização detalhada por confirmar",
+      type: "Apartamento T2",
+      area: "113 m²",
+      price: "11.798.355 CVE (aprox. 107.000 EUR, conforme página)",
+      sourceUrl: "https://imoflexcv.com/imoveis.html",
+      status: "historical_match_pending",
+      note: "Ficha pública recuperada; confrontar com T2 de Mindelo já existentes, endereço e fotografias antes de decidir identidade."
+    },
+    {
+      reference: "IM-SV-002",
+      island: "São Vicente",
+      locality: "Lazareto, Mindelo",
+      type: "Apartamento T2 mobilado com garagem",
+      area: "70 m²",
+      price: "11.577.825 CVE (aprox. 105.000 EUR, conforme página)",
+      sourceUrl: "https://imoflexcv.com/imoveis.html",
+      status: "possible_duplicate_of_TG03SV",
+      note: "Tipologia e área coincidem com TG03SV da Terra Cabo Verde. Manter um grupo de possível duplicado; confirmar bloco, fração e fotos."
+    },
+    {
+      reference: "IM-SAL-001",
+      island: "Sal",
+      locality: "Santa Maria",
+      type: "Apartamento T2 com vista mar",
+      area: "80 m²",
+      price: "20.619.555 CVE (aprox. 187.000 EUR, conforme página)",
+      sourceUrl: "https://imoflexcv.com/imoveis.html",
+      status: "possible_overlap_not_confirmed",
+      note: "Comparação pendente com T2 de 77,5–77,64 m² em Santa Maria. Diferença de área e falta de identificação do projeto impedem fusão."
+    },
+    {
+      reference: "IM-SAL-002",
+      island: "Sal",
+      locality: "Murdeira",
+      type: "Moradia T3",
+      area: "170 m²",
+      price: "34.733.475 CVE (aprox. 315.000 EUR, conforme página)",
+      sourceUrl: "https://imoflexcv.com/imoveis.html",
+      status: "historical_match_pending",
+      note: "Ficha pública recuperada; comparar com as moradias T3 de Murdeira no histórico por endereço, lote e fotografias."
+    }
+  ],
+  fogo: [
+    {
+      reference: "S116.2.374",
+      source: "SIGMA",
+      locality: "São Filipe, Fogo",
+      type: "Sobrado / moradia",
+      area: "982 m²",
+      price: "38.000.000 (símbolo monetário apresentado na página não normalizado)",
+      sourceUrl: "https://www.sigma.cv/imovel/sobrado-em-sao-filipe-fogo/",
+      status: "same_municipality_area_conflict",
+      note: "Não fundir com F001/2026: esse candidato indica 9.292 m² e a natureza da área está por confirmar. A coincidência de município não prova identidade."
+    }
+  ],
+  ribeiraDeJuliaoCrossListing: {
+    locality: "Ribeira de Julião, São Vicente",
+    type: "Terreno",
+    area: "225 m²",
+    sharedDescription: "Terreno com potencial para edifício de três pisos e até seis frações habitacionais; proximidades e texto descritivo coincidem.",
+    references: [
+      {
+        source: "CVX Cabo Verde",
+        url: "https://cvx.cv/ad/terreno-sao-vicente-225-m%C2%B2-6-fracoes/"
+      },
+      {
+        source: "IMOAUTO",
+        url: "https://www.imoauto.cv/listings/12840e4e-0d12-4967-bed3-af8b56d1cbbe"
+      },
+      {
+        source: "Kasa Nobu",
+        url: "https://kasanobu.com/imovel/terreno-sao-vicente-225-m-6-fracoes-um-grande-investimento-rtapgd"
+      },
+      {
+        source: "Anúncios Cabo Verde",
+        url: "https://www.anuncioscaboverde.com/real-estate-pt/land-pt/terreno-sao-vicente-225-m-6-fracoes-um-grande-investimento-i19"
+      }
+    ],
+    priceEvidence: [
+      "3.200.000 CVE — IMOAUTO e Kasa Nobu",
+      "30.000 EUR — Anúncios Cabo Verde"
+    ],
+    status: "same_property_cross_listed_price_conflict",
+    decision: "Tratar como um único terreno anunciado em várias plataformas; não somar as plataformas como imóveis separados. Preservar a divergência de preço e validar preço atual diretamente com o anunciante.",
+    countEffect: "no_increase"
+  },
+  batchControl: {
+    agencyReferencesReviewed: 5,
+    crossListingGroupsIdentified: 1,
+    possibleDuplicateGroups: 2,
+    historicalIdentityChecksPending: 3,
+    confirmedNewUniqueProperties: 0,
+    confirmedDuplicatePairs: 0,
+    historical299Changed: false,
+    publicListingsCreated: 0,
+    supabaseMutations: 0,
+    note: "Pesquisa em lote recuperou cinco referências de agência e um grupo de anúncios sindicados. Os casos sem identidade física confirmada permanecem pendentes; nenhum registo foi acrescentado ao total provisório de 299."
+  }
 } as const;
