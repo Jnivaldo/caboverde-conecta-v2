@@ -1308,3 +1308,115 @@ export const december2026BatchThirteenSaoVicente = {
     note: "A passagem recuperou uma ficha T3 individual no Alto Santo António, um duplex T3 provávelmente republicado em dois portais, outro duplex T3 em Baía das Gatas e uma tabela de frações do Edifício Lisboa. A página de zona acrescenta uma vivenda T3 com detalhes incompletos. Duas fichas já existentes foram excluídas como repetições. Nenhuma nova propriedade única foi confirmada."
   }
 } as const;
+
+
+/**
+ * Décima quarta passagem — Ribeira de Julião, Fonte Inês, Lazareto e Monte Sossego.
+ * Consulta de 16/12/2026. Distingue empreendimentos, frações e republicações;
+ * não presume identidade cadastral nem multiplica unidades de projetos.
+ */
+export const december2026BatchFourteenSaoVicente = {
+  quintaSantAnnaRibeiraDeJuliao: {
+    sourceUrl: "https://amicv.cv/property/edificio-quinta-santanna-de-ribeira-de-juliao/",
+    source: "AMICV",
+    locality: "Ribeira de Julião, Mindelo, São Vicente",
+    type: "Edifício residencial em construção com apartamentos T2",
+    developmentSchedule: [
+      "Piso 0: T2 de 109,27 m²",
+      "Piso 1: T2 de 104,04 m²",
+      "Piso 2: T2 de 104,04 m²"
+    ],
+    price: "99.900 EUR / 11.015.474 CVE por apartamento, conforme página",
+    characteristics: "Prédio de três pisos; possibilidade de varanda ou espaço exterior privado.",
+    status: "grouped_development_schedule_no_fraction_ids",
+    decision: "Registar como um empreendimento com tipologias/áreas por piso. A página não identifica números de fração nem quantidades exatas em cada piso; não multiplicar os T2 descritos como novas propriedades. O terreno AMICV de 200 m² na mesma localidade é uma ficha separada e não há prova de que seja o lote deste edifício."
+  },
+  ribeiraDeJuliaoLand200m2: {
+    sourceUrl: "https://amicv.cv/property/terreno-ribeira-de-juliao-200m2/",
+    source: "AMICV",
+    locality: "Ribeira de Julião, Mindelo, São Vicente",
+    type: "Terreno",
+    area: "200 m²",
+    price: "27.207 EUR / 3.000.000 CVE",
+    status: "individual_land_listing_identity_pending",
+    comparison: "Há um terreno histórico de Ribeira de Julião com 225 m², republicado em vários portais, com preço de 3.200.000 CVE em alguns e 30.000 EUR noutro. A área de 200 m² não coincide com 225 m².",
+    decision: "Manter separado do terreno histórico de 225 m². A proximidade geográfica e semelhança de preço não superam a divergência de área e a ausência de morada, artigo matricial ou coordenadas."
+  },
+  fonteInesRibeirinhaT2: {
+    sourceUrls: [
+      "https://amicv.cv/property/t2-fonte-ines-ribeirinha/",
+      "https://amicv.cv/en/property/t2-fonte-ines-ribeirinha-2/"
+    ],
+    source: "AMICV — páginas portuguesa e inglesa",
+    locality: "Fonte Inês/Espia, Ribeirinha, Mindelo, São Vicente",
+    type: "Apartamento T2, 1.º andar",
+    area: "168 m²",
+    price: "95.225 EUR / 10.500.000 CVE",
+    characteristics: "Cozinha equipada em open space, sala de jantar e estar, dois quartos e uma casa de banho.",
+    status: "same_agency_bilingual_duplicate_pages_one_offer",
+    decision: "As duas páginas apresentam a mesma área, piso, tipologia, preço, descrição e contacto, sendo versões linguísticas da mesma oferta AMICV. Tratar como uma única referência, não duas propriedades. Não foi encontrada confirmação independente de outro portal nem identificação de fração."
+  },
+  lazaretoNineApartmentDevelopment: {
+    sourceUrls: [
+      "https://amicv.cv/property/moradia-9-apartamentos-lazareto/",
+      "https://amicv.cv/en/property/housing-9-apartments-lazareto/",
+      "https://amicv.cv/en/property/44350-2/",
+      "https://www.imoveis.cv/property/c402qsj8-moradia-mindelo-sao-vicente"
+    ],
+    source: "AMICV / imoveis.CV",
+    locality: "Lazareto, Mindelo, São Vicente",
+    type: "Projeto/tosco de edifício com nove apartamentos",
+    area: "442,50 m² (imoveis.CV arredonda para 443 m²)",
+    price: "200.000 EUR / 22.053.000 CVE",
+    developmentSchedule: [
+      "1.º piso: seis T2, entre 55,2 m² e 65,8 m², cada um com espaço exterior privado",
+      "2.º piso: dois T2, entre 59,9 m² e 74,9 m², e um T1 de 38,3 m²",
+      "Cave: estacionamento fechado para dez carros"
+    ],
+    status: "same_project_cross_portal_and_bilingual_republication",
+    decision: "As quatro páginas repetem a mesma área global, preço, composição de nove apartamentos, localização e descrição. Tratar como um único empreendimento/oferta, não quatro anúncios nem nove propriedades únicas confirmadas. A página descreve um projeto/tosco para construir; não converter as unidades previstas em imóveis existentes ou disponíveis individualmente."
+  },
+  monteSossegoT3_103m2: {
+    sourceUrl: "https://amicv.cv/property/t3-monte-sossego-4/",
+    source: "AMICV",
+    locality: "Monte Sossego, atrás do correio, Mindelo, São Vicente",
+    type: "Apartamento T3, 2.º andar",
+    area: "103 m²",
+    price: "81.621 EUR / 9.000.000 CVE",
+    agencyReference: "APT-0028-EX-06",
+    characteristics: "Sem mobília, três quartos, uma casa de banho, varanda frontal, terraço amplo e arrecadação.",
+    status: "individual_listing_reference_price_crosscheck_pending",
+    decision: "A ficha individual confirma a oferta AMICV de 103 m² por 9.000.000 CVE. Há referências anteriores a um T3 de 103 m² na zona com preço divergente de 9.500.000 CVE e a uma listagem agregada de 9.000.000 CVE; sem referência comum na fonte anterior, manter a variação como conflito a reconciliar, sem declarar duplicado confirmado ou novo imóvel."
+  },
+  monteSossegoT2_116m2: {
+    sourceUrls: [
+      "https://amicv.cv/en/property/t2-monte-sossego-lima-high-school/",
+      "https://amicv.cv/property/t2-t3-monte-sossego-liceu-lima/"
+    ],
+    source: "AMICV",
+    locality: "Chã de Cemitério/Monte Sossego, junto ao Liceu Ludgero Lima, Mindelo",
+    type: "Apartamento T2 em edifício em fase final de construção",
+    area: "116 m²",
+    priceEvidence: [
+      "Página individual inglesa: 120.000 EUR / 13.231.800 CVE",
+      "Página de carteira T2-T3: apresenta unidades T2 de 116 m² com preços publicados de 110.000 EUR e 140.000 EUR"
+    ],
+    characteristics: "Uma suíte, um quarto, duas casas de banho, lavandaria, duas varandas e elevador no edifício.",
+    status: "same_development_price_schedule_conflict_fraction_identity_missing",
+    decision: "Não escolher um preço único nem presumir que as páginas representam frações distintas. Preservar a divergência de preços e exigir número de fração/piso para resolver. É diferente do T2 Monte Sossego de 82 m² por 120.000 EUR documentado anteriormente; a área e o edifício descrito não coincidem."
+  },
+  control: {
+    sourcePagesReviewed: 12,
+    groupedDevelopmentProjects: 2,
+    bilingualOrCrossPortalDuplicateGroups: 2,
+    individuallyDescribedListings: 3,
+    priceOrFractionConflictsHeld: 2,
+    historicalLandAreaMismatchCases: 1,
+    confirmedNewUniqueProperties: 0,
+    confirmedDuplicatesAgainstHistorical299: 0,
+    historical299Changed: false,
+    publicListingsCreated: 0,
+    supabaseMutations: 0,
+    note: "Foram examinadas páginas de quatro zonas. O Edifício Quinta Sant’Anna e o projeto de nove apartamentos de Lazareto permanecem como empreendimentos agrupados. As páginas multilingues e cross-portal de Lazareto/Fonte Inês foram consolidadas por oferta. O terreno de 200 m² não foi fundido com o terreno histórico de 225 m². Preços e frações ambíguos foram preservados. Nenhuma nova propriedade única foi confirmada."
+  }
+} as const;
