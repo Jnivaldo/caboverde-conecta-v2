@@ -542,7 +542,7 @@ export const december2026BatchFiveSaoVicenteSal = {
       decision: "Tratar como oferta de várias unidades num empreendimento, não como um único apartamento nem como várias propriedades confirmadas. Faltam frações, áreas e fotografias individualizadas para comparação com o histórico."
     },
     ccoreAltFurt002P2VR: {
-      sourceUrl: "https://www.ccoreinvestments.com/detail-de-la-propriete/appartements-%C3%A0-vendre-t2-sur-l%C3%AEle-de-mindelo-cap-vert-appartements-deux-chambres-%C3%A0-vendre-t2-mindelo-%C3%AEle-de-s%C3%A3o-vicente-cap-vert-achat-dune-maison/845315",
+      sourceUrl: "https://www.ccoreinvestments.com/detail-de-la-propriete/appartements-%C3%A0-vendre-t2-sur-l%C3%AEle-de-mindelo-%C3%A0-s%C3%A3o-vicente-cap-vert-appartements-deux-chambres-%C3%A0-vendre-t2-mindelo-%C3%AEle-de-s%C3%A3o-vicente-cap-vert-achat-dune-maison/845315",
       agencyReference: "ALTFURT_002P2VR",
       locality: "Mindelo, São Vicente — zona a norte do centro",
       type: "Apartamento T2 novo",
