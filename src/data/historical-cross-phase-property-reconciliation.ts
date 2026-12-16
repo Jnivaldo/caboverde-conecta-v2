@@ -86,7 +86,7 @@ export const crossPhasePropertyReconciliation = {
       id: "X05",
       records: ["fase 2: ccoreChaAlecrimT2First", "fase 2: ccoreChaAlecrimT2Third", "candidatos internos: CV-IMO-SV-MINDELO-CHA-ALECRIM-T2-A e CV-IMO-SV-MINDELO-CHA-ALECRIM-T2-B", "referência agrupada: amicvChaAlecrimTwoT2"],
       decision: "same_project_possible_unit_links",
-      reason: "As páginas CCore 913238 (€113.364; 92 m²) e 916899/ref. SINCHALCRM_02P3TR (€122.433; 91,68 m²; 3.º andar traseiro) são duas ofertas individualizadas no mesmo empreendimento de Chã de Alecrim. A página de cada anúncio descreve uma unidade T2; a carteira CCore indica duas ofertas no empreendimento e o texto do projeto descreve oito T2 no edifício de quatro pisos, áreas de 88–98 m² e conclusão prevista para maio de 2028. As duas referências são, portanto, oportunidades comerciais distintas no mesmo projeto, mas a identidade das frações e a correspondência exata com os dois candidatos internos A/B ainda exigem planta/fração.",
+      reason: "As páginas CCore 913238 (€113.364; 92 m²) e 916899/ref. SINCHALCRM_02P3TR (€122.433; 91,68 m²; 3.º andar traseiro) são duas ofertas individualizadas no mesmo empreendimento de Chã de Alecrim. A página primária de 913238 identifica a referência SINCHALCRM_02P2TR (2.º piso traseiro) e liga expressamente a referência SINCHALCRM_02P3TR no 3.º piso traseiro, com a mesma área interior de 91,68 m²; ambas são ofertas individuais, não mera revisão de preço. O texto do projeto descreve oito T2 no edifício de quatro pisos, áreas de 88–98 m² e conclusão prevista para maio de 2028. As duas referências são, portanto, oportunidades comerciais distintas no mesmo projeto, mas a identidade das frações e a correspondência exata com os dois candidatos internos A/B ainda exigem planta/fração.",
       action: "Manter duas fichas de oportunidade distintas, ligadas ao mesmo empreendimento; não as fundir como variação de preço de uma única oferta. Não contar as oito unidades do projeto como novas propriedades nem afirmar que as duas frações estão confirmadas cadastralmente.",
       sources: [
         "https://casacaboverde.com/listing/2-bedroom-apartment-mindelo-sao-vicente/ccore_913238",
@@ -257,8 +257,8 @@ export const crossPhasePropertyReconciliation = {
         "https://casacaboverde.com/pt/listings/sao-vicente"
       ],
       evidence: [
-        "CCore 913238: T2, 92 m², €113.364, edifício de oito apartamentos em quatro pisos, Chã de Alecrim.",
-        "CCore ref. SINCHALCRM_02P3TR: T2, 91,68 m², €122.433, 3.º andar traseiro, mesmo projeto, previsão de conclusão maio de 2028.",
+        "CCore 913238/ref. SINCHALCRM_02P2TR: T2, 91,68 m², €113.364, 2.º piso traseiro, edifício de oito apartamentos em quatro pisos, Chã de Alecrim.",
+        "CCore ref. SINCHALCRM_02P3TR: T2, 91,68 m², €122.433, 3.º piso traseiro, mesma planta e projeto, previsão de conclusão maio de 2028.",
         "A listagem de carteira mostra duas ofertas no mesmo empreendimento, com intervalo de preço €113.364–€122.433."
       ],
       decision: "Manter duas oportunidades comerciais separadas no mesmo projeto. A identificação das frações e a correspondência com os candidatos internos A/B continuam pendentes; não multiplicar as oito unidades do empreendimento."
