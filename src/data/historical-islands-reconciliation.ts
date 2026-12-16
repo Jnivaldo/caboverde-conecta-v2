@@ -1019,3 +1019,102 @@ export const december2026BatchTenSaoVicente = {
     note: "A décima passagem recuperou anúncios individuais e quatro páginas de empreendimentos. As frações do Alto Fortim, Rosy's Apartments, Palau e Luxury Apartment continuam sem identificação cadastral suficiente; nenhum registo foi adicionado ao total histórico provisório."
   }
 } as const;
+
+/**
+ * Décima primeira passagem — mais anúncios e projetos em Santa Filomena
+ * e Chã de Alecrim, Mindelo. Consulta de 16/12/2026.
+ * Páginas agrupadas e frações vendidas/reservadas não são novas unidades
+ * disponíveis nem devem ser multiplicadas no inventário histórico.
+ */
+export const december2026BatchElevenSaoVicente = {
+  santaFilomenaT2PoolAndT3GroundFloor: {
+    sourceUrl: "https://amicv.cv/property/t2-com-piscina-t3-rdc-santa-filomena/",
+    source: "AMICV",
+    locality: "Santa Filomena, Mindelo, São Vicente",
+    type: "Página conjunta: apartamento T3 rés-do-chão e apartamento T2 com piscina privada",
+    unitsDescribed: [
+      "T3 rés-do-chão: 3 quartos, 2 casas de banho, 3 varandas; preço publicado 19.406.640 CVE / 176.000 EUR",
+      "T2 primeiro andar: piscina privada de 36 m², pátio, 1 suíte e 1 quarto; preço publicado 27.566.250 CVE / 250.000 EUR"
+    ],
+    area: "Não indicada",
+    status: "two_unit_grouped_listing_identity_pending",
+    sourceEvidence: "A descrição afirma explicitamente que o prédio em construção tem um T3 no rés-do-chão e um T2 com piscina no primeiro andar, com vista para a Laginha, o ilhéu Djeu e o Monte Cara.",
+    decision: "A página descreve duas ofertas distintas no mesmo prédio, mas não apresenta referências de fração, áreas nem identificação cadastral. Guardar como duas unidades descritas dentro de um único anúncio agrupado; não contar a página como terceira unidade nem confirmar identidade face ao histórico 299."
+  },
+  santaFilomenaT4ThirdFloor: {
+    sourceUrl: "https://amicv.cv/property/t4-santa-filomena/",
+    source: "AMICV",
+    locality: "Santa Filomena, Mindelo, São Vicente",
+    type: "Apartamento T4 mobilado",
+    area: "309 m²",
+    priceEvidence: [
+      "Preço atual anunciado com mobília: 27.566.250 CVE / 250.000 EUR",
+      "Preço anterior riscado na página: 33.079.500 CVE / 300.000 EUR"
+    ],
+    floorOrStatus: "Terceiro andar",
+    sourceEvidence: "Quatro quartos, três casas de banho, duas suítes, garagem, escritório, varanda e terraço com vista mar. A página permite compra com ou sem mobília, com preço diferenciado.",
+    status: "individual_source_checked_price_revision_historical_identity_pending",
+    decision: "Manter como uma ficha individual e preservar o preço anterior como histórico, não como outra oferta. Sem número de fração/morada completa, não declarar nova propriedade única face ao histórico."
+  },
+  santaFilomenaT3Luxury329: {
+    sourceUrl: "https://amicv.cv/property/t3-santa-filomena-3-2/",
+    source: "AMICV",
+    locality: "Santa Filomena, Mindelo, São Vicente",
+    type: "Apartamento T3 de luxo",
+    area: "329 m²",
+    price: "Sob consulta",
+    floorOrStatus: "Primeiro andar",
+    sourceEvidence: "Três suítes, cozinha americana de 90 m², terraço de 91 m² e vista panorâmica para o Monte Cara; acabamentos de gama alta.",
+    status: "individual_source_checked_historical_identity_pending",
+    decision: "Manter como ficha individual distinta do T4 de 309 m²: tipologia, área, piso e configuração diferem. Falta fração e confirmação de disponibilidade/preço."
+  },
+  santaFilomenaNascerDoSolProject: {
+    sourceUrl: "https://amicv.cv/property/t2-t3-nascer-do-sol-santa-filomena/",
+    source: "AMICV",
+    agencyReference: "APT-005-NX-07",
+    locality: "Santa Filomena, Mindelo, São Vicente",
+    type: "Empreendimento residencial T2/T3",
+    projectSchedule: [
+      "4 apartamentos T2 e 4 apartamentos T3, mais uma penthouse T3",
+      "Penthouse T3 de 204 m²: vendido",
+      "3.º andar: T3 135,50 m² vendido; T2 108,8 m² vendido",
+      "2.º andar: T3 135,50 m² por 195.000 EUR; T2 108,8 m² por 160.000 EUR",
+      "1.º andar: T3 135,50 m² por 195.000 EUR; T2 108,8 m² por 160.000 EUR",
+      "Rés-do-chão: T3 198 m² por 220.000 EUR; T2 163 m² por 180.000 EUR"
+    ],
+    parking: "Estacionamento na cave; garagem box com entrada independente",
+    status: "multiunit_development_with_unit_schedule",
+    sourceEvidence: "A página discrimina oito apartamentos regulares e uma penthouse, com pisos, tipologias, áreas, preços e estados vendido/disponível.",
+    decision: "O projeto apresenta nove unidades planeadas, mas a página de carteira não substitui identificadores de fração. Registar a tabela como evidência de projeto e não acrescentar nove propriedades ao total 299. Unidades já vendidas não devem ser apresentadas como disponíveis."
+  },
+  chaAlecrimEdificioPrincesinha: {
+    sourceUrl: "https://amicv.cv/property/t2-cha-de-alecrim-edificio-princesinha/",
+    source: "AMICV",
+    locality: "Chã de Alecrim, Mindelo, São Vicente",
+    type: "Edifício em construção com apartamentos T2 e cave de garagens",
+    unitSchedule: [
+      "1.º piso: T2 de 77 m², reservado",
+      "2.º piso: T2 de 131,79 m², vendido",
+      "3.º piso: T2 de 131,79 m², vendido",
+      "4.º piso: T2 de 131,79 m², reservado",
+      "Cave: garagem 1 de 76,98 m² reservada; garagem 2 de 24,87 m² vendida"
+    ],
+    status: "development_with_sold_reserved_units_not_current_inventory",
+    sourceEvidence: "A ficha descreve um apartamento T2 por piso, quatro pisos residenciais e duas garagens independentes, com possibilidade de venda conjunta.",
+    decision: "A página é uma carteira de edifício, não uma única unidade T2. Preservar estados vendido/reservado e não multiplicar as quatro frações como novas propriedades sem cruzamento cadastral. As garagens não são apartamentos adicionais."
+  },
+  control: {
+    sourcePagesReviewed: 5,
+    individuallyDescribedResidentialUnits: 3,
+    groupedDevelopmentPages: 2,
+    projectUnitSchedulesRecovered: 2,
+    historicalPriceRevisionCases: 1,
+    soldOrReservedFractionsMarked: true,
+    confirmedNewUniqueProperties: 0,
+    confirmedDuplicatesAgainstHistorical299: 0,
+    historical299Changed: false,
+    publicListingsCreated: 0,
+    supabaseMutations: 0,
+    note: "Cinco páginas foram examinadas. Duas descrevem projetos com tabelas de frações; uma página individual reúne duas ofertas no mesmo edifício. Unidades vendidas/reservadas foram assinaladas e não tratadas como disponíveis. Nenhuma unidade foi adicionada ao total histórico provisório."
+  }
+} as const;
