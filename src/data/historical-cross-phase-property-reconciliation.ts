@@ -158,9 +158,9 @@ export const crossPhasePropertyReconciliation = {
     },
     {
       id: "X12",
-      records: ["Boa Vista: AL10V", "Boa Vista: AL11V", "Boa Vista: AL12V", "Boa Vista: AL05V"],
+      records: ["Boa Vista: AL10V", "Boa Vista: AL11V", "Boa Vista: AL12V", "Boa Vista: AL05V", "Boa Vista: AL15V"],
       decision: "same_development_distinct_references_unit_identity_pending",
-      reason: "AL10V e AL11V têm a mesma área interior (69,28 m²), mas terraços e preços ligeiramente diferentes; AL12V e AL05V têm áreas interiores diferentes. Todas pertencem ao B1 Residences. Não há planta/número de fração que prove se AL10V e AL11V são duas unidades físicas.",
+      reason: "AL10V e AL11V têm a mesma área interior (69,28 m²), mas terraços e preços ligeiramente diferentes; AL12V e AL05V têm áreas interiores diferentes. AL15V é uma penthouse T2 de 204,32 m²; o candidato interno BV-B1-PENTHOUSE-T2-183 descreve 183 m², pelo que a correspondência também não está provada. Todas pertencem ao B1 Residences. Não há planta/número de fração que prove a identidade física das referências.",
       action: "Preservar quatro referências ligadas ao projeto; não fundir AL10V/AL11V nem contá-las como duas unidades confirmadas sem planta ou fração.",
       sources: []
     },
@@ -200,8 +200,8 @@ export const crossPhasePropertyReconciliation = {
   aggregateControls: {
     phaseOneNewFichas: 5,
     phaseTwoNewFichas: 35,
-    crossPhaseReviewClusters: 8,
-    crossPhaseConfirmedSyndicationGroups: 1,
+    crossPhaseReviewClusters: 13,
+    crossPhaseConfirmedSyndicationGroups: 1,\n    candidateReferenceLinksAdded: 6,
     newFichasAfterCrossPhaseDeduplication: null,
     confirmedNewUniquePhysicalProperties: 0,
     historicalBaseline299: 299,
