@@ -81,8 +81,8 @@ const officialRecords: ConstructionDirectoryRecord[] = licensedCompanies.map(([i
 }));
 
 const officialRecordsWithContacts = officialRecords.map((item) => {
-  if (item.id === "CON-016") return { ...item, email: "orcamentos@cmcvlda.cv", website: "https://www.cmcvlda.cv/", source: "https://www.cmcvlda.cv/" };
-  if (item.id === "CON-019") return { ...item, email: "orcamentos@svidal.cv", website: "https://www.svidal.cv/", source: "https://www.svidal.cv/" };
+  if (item.id === "CON-016") return { ...item, email: "orcamentos@cmcvlda.cv", website: "https://www.cmcvlda.cv/" };
+  if (item.id === "CON-019") return { ...item, email: "orcamentos@svidal.cv", website: "https://www.svidal.cv/" };
   return item;
 });
 
