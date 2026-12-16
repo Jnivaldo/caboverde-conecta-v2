@@ -811,8 +811,8 @@ export const boaVistaOriginalReferenceCrosscheck = [
   {
     sourceReference: "PDC005V",
     candidateIds: [],
-    assessment: "no_exact_match_found_in_current_candidate_file",
-    reason: "O ficheiro atual não contém correspondência com Pérola da Cruz, T2, 111,75 m² e referência PDC005V. Manter separado de outros T2 de Praia da Cruz/Cabral."
+    assessment: "reference_already_present_in_historical_comparison_not_new",
+    reason: "A reconciliação histórica de Boa Vista já menciona PDC005V como T2 de 111,75 m² na Praia de Cabral, embora sem um candidateId associado. A página original recuperada confirma a referência e os detalhes do anúncio; tratar como recuperação/complemento de um registo histórico existente, não como imóvel novo. Confirmar a identidade da fração antes de qualquer fusão de fichas."
   },
   {
     sourceReference: "SUE011V",
@@ -860,4 +860,26 @@ export const historicalFichas34To40RecoveryControl = {
   publicListingsCreated: 0,
   supabaseMutations: 0,
   note: "As referências foram recuperadas em fontes públicas e comparadas com o ficheiro atual de candidatos. A ausência de correspondência neste ficheiro não demonstra novidade perante a lista histórica integral de 299. As referências adicionais não foram atribuídas a números de ficha sem prova."
+} as const;
+
+
+/**
+ * Auditoria específica da atribuição numérica das fichas 34–37.
+ * O histórico recuperado não contém uma ligação explícita entre estes números
+ * e as referências de agência; não usar ordem de extração como numeração.
+ */
+export const historicalFichas34To37NumberingAudit = {
+  individuallyAssignedFichas34To37: 0,
+  confirmedNumberToReferenceLinks: [],
+  unnumberedBoaVistaReferences: ["AL46V", "TRT001V", "PDC005V", "SUE011V", "CLA047V", "DEN001V", "CLA061V", "CLA052V"],
+  otherRecoveredBoaVistaCodesWithoutFicheNumber: ["P1231", "P1230", "P1219", "AL033P", "AL33V"],
+  historicalAuditAlsoMentions: ["AL46V", "AL33V"],
+  PDC005VHistoricalStatus: "reference_already_present_in_prior_historical_comparison; do_not_count_as_new",
+  recoveredBatchSixStillUnnumbered: true,
+  confirmedNewUniqueProperties: 0,
+  confirmedDuplicates: 0,
+  historical299Changed: false,
+  publicListingsCreated: 0,
+  supabaseMutations: 0,
+  note: "As fontes recuperadas não provam que qualquer destas referências corresponda especificamente às fichas 34, 35, 36 ou 37. PDC005V já aparece numa comparação histórica anterior como T2 de 111,75 m²; AL46V e AL33V também constam de um controlo de referências. A presença de um código não prova por si só a identidade da fração nem a duplicação física."
 } as const;
