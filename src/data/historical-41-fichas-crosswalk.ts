@@ -883,3 +883,71 @@ export const historicalFichas34To37NumberingAudit = {
   supabaseMutations: 0,
   note: "As fontes recuperadas não provam que qualquer destas referências corresponda especificamente às fichas 34, 35, 36 ou 37. PDC005V já aparece numa comparação histórica anterior como T2 de 111,75 m²; AL46V e AL33V também constam de um controlo de referências. A presença de um código não prova por si só a identidade da fração nem a duplicação física."
 } as const;
+
+
+/**
+ * Recuperação adicional de quatro referências de agências, 16/12/2026.
+ * Não são atribuídas às fichas 34–37: a numeração original continua sem prova.
+ * As referências 000367/000384 são de Santiago e entram apenas na reconciliação
+ * do inventário de pesquisa; não alteram o conjunto de fichas Boa Vista.
+ */
+export const additionalAgencyReferenceRecovery = [
+  {
+    source: "IMOR",
+    sourceReference: "0124",
+    property: "Lote de terreno",
+    locality: "Praia Baixo, São Domingos, Santiago",
+    area: "180 m²",
+    price: "Sob consulta",
+    originalUrl: "https://www.imor.cv/imovel/terreno-moradia/venda/sao-domingos-santiago/?id=4420072",
+    assessment: "reference_recovered_historical_candidate_match_pending",
+    note: "Três vistas e proximidade da praia. Recuperação confirma a referência e a área; ainda não há prova de correspondência com uma ficha específica da base 299."
+  },
+  {
+    source: "IMOR",
+    sourceReference: "1.1.024",
+    property: "Apartamento T3",
+    locality: "Cidadela, Praia, Santiago",
+    area: "120 m² brutos",
+    price: "14.000.000 CVE",
+    originalUrl: "https://www.imor.cv/imovel/apartamento/t3-3-quartos/venda/usado/nossa-senhora-da-graca-praia-santiago/?id=3803944",
+    assessment: "possible_historical_overlap_area_conflict",
+    note: "Três quartos, duas casas de banho, varanda e estacionamento. Há uma referência histórica/agregada a T3 Cidadela com 180 m²; a diferença de área impede fusão. Preservar 120 m² da IMOR separadamente até confirmar endereço, fotografias e identidade."
+  },
+  {
+    source: "Imobisol",
+    sourceReference: "000367",
+    property: "Apartamento T3",
+    locality: "Palmarejo, Praia, Santiago — perto da Praça Center",
+    area: "120 m²",
+    price: "13.750.000 CVE",
+    originalUrl: "https://imobisol.cv/pt/properties/apartamento-t3-418617",
+    assessment: "strong_possible_match_to_master_workbook_row_5",
+    note: "Quarto andar, três quartos, duas casas de banho. O Registo Mestre v2 já contém T3 Palmarejo de 120 m² por 13.750.000 CVE; provável correspondência de fonte/referência para a mesma propriedade, mas confirmar endereço e fotos antes de deduplicar."
+  },
+  {
+    source: "Imobisol",
+    sourceReference: "000384",
+    property: "Espaço comercial",
+    locality: "Palmarejo, Praia, Santiago — perto da Avenida Santiago e atrás do Meu Super",
+    area: "102 m²",
+    price: "11.900.000 CVE",
+    originalUrl: "https://imobisol.cv/fr/properties/espaco-comercial-com-102m2-no-centro-de-palmarejo-a-venda-8pbxv",
+    assessment: "reference_recovered_candidate_match_pending",
+    note: "Espaço open-space com uma casa de banho e duas fachadas. Não foi identificado candidato idêntico nos registos pesquisados; a ausência de correspondência não prova ser novo face à lista histórica integral de 299."
+  }
+] as const;
+
+export const additionalAgencyReferenceControl = {
+  referencesRecovered: 4,
+  exactHistoricalFichaNumbersAssigned: 0,
+  strongPossibleMatches: ["Imobisol 000367 ↔ Registo Mestre v2 T3 Palmarejo 120 m² / 13.750.000 CVE"],
+  possibleOverlapsWithConflictingArea: ["IMOR 1.1.024 ↔ referência agregada T3 Cidadela 180 m²; não fundir"],
+  referenceOnlyPendingHistorical299Comparison: ["IMOR 0124", "Imobisol 000384"],
+  confirmedNewUniqueProperties: 0,
+  confirmedDuplicates: 0,
+  historical299Changed: false,
+  publicListingsCreated: 0,
+  supabaseMutations: 0,
+  note: "As páginas públicas confirmam as referências e os dados acima, mas não identificam as fichas 34–37. Não somar estas referências ao total 299 nem as numerar por ordem de pesquisa."
+} as const;
