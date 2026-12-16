@@ -243,3 +243,100 @@ export const imobisolBatchControl = {
   publicListingsCreated: 0,
   supabaseMutations: 0
 } as const;
+
+
+/**
+ * Terceira passagem em lote — fontes públicas Imoflex e comparação parcelar
+ * Imobisol 000381 / SIGMA S116.2.203.
+ * Evidência de catálogo e comparação; não altera a contagem histórica.
+ */
+export const december2026BatchThreeSourceCrosscheck = {
+  imoflexPortfolio: {
+    sourceUrl: "https://imoflexcv.com/imoveis.html",
+    sourceType: "portfolio_page",
+    references: [
+      {
+        reference: "IM-SV-001",
+        locality: "Mindelo, São Vicente",
+        type: "Apartamento T2",
+        area: "113 m²",
+        price: "11.798.355 CVE (aprox. 107.000 EUR conforme a página)",
+        sourceEvidence: "2 quartos; 1 casa de banho; anúncio com fotografias a pedido.",
+        candidateId: "CV-IMO-SV-MINDELO-IMOFLEX-IM-SV-001",
+        status: "source_confirmed_identity_vs_historical_299_pending"
+      },
+      {
+        reference: "IM-SV-002",
+        locality: "Lazareto, Mindelo, São Vicente",
+        type: "Apartamento T2 mobilado com garagem",
+        area: "70 m²",
+        price: "11.577.825 CVE (aprox. 105.000 EUR conforme a página)",
+        sourceEvidence: "2 quartos; 1 casa de banho; comparar com TG03SV de 70 m².",
+        candidateId: "CV-IMO-SV-LAZARETO-IMOFLEX-IM-SV-002",
+        status: "possible_same_unit_as_TG03SV_not_confirmed"
+      },
+      {
+        reference: "IM-SAL-001",
+        locality: "Santa Maria, Sal",
+        type: "Apartamento T2 com vista mar",
+        area: "80 m²",
+        price: "20.619.555 CVE (aprox. 187.000 EUR conforme a página)",
+        sourceEvidence: "2 quartos; 1 casa de banho.",
+        candidateId: "CV-IMO-SAL-SANTAMARIA-IMOFLEX-IM-SAL-001",
+        status: "possible_overlap_with_historical_T2_77_64m2_not_confirmed"
+      },
+      {
+        reference: "IM-SAL-002",
+        locality: "Murdeira, Sal",
+        type: "Moradia T3",
+        area: "170 m²",
+        price: "34.733.475 CVE (aprox. 315.000 EUR conforme a página)",
+        sourceEvidence: "3 quartos; 2 casas de banho.",
+        candidateId: "CV-IMO-SAL-MURDEIRA-IMOFLEX-IM-SAL-002",
+        status: "source_confirmed_identity_vs_historical_299_pending"
+      }
+    ],
+    note: "A página de carteira confirma os dados publicados, mas não substitui uma ficha individual com endereço, fração e fotografias. Não inferir identidade física nem disponibilidade atual além do que a página apresenta."
+  },
+  achadaGrandeParcelComparison: [
+    {
+      reference: "Imobisol 000381",
+      sourceUrl: "https://imobisol.cv/fr/properties/vende-se-2-lotes-de-900m-achada-grande-traz-e067b",
+      crossListedSourceUrl: "https://www.homescapeverde.com/pt/properties/vende-se-2-lotes-de-900m-achada-grande-traz-e7f35",
+      locality: "Achada Grande Trás, Praia, Santiago — em frente à Toyota/Caetano",
+      area: "2 parcelas de 900 m²; total 1.800 m²",
+      price: "37.000.000 CVE",
+      status: "same_two_parcel_listing_syndicated"
+    },
+    {
+      reference: "SIGMA S116.2.203",
+      sourceUrl: "https://www.sigma.cv/imovel/terreno-em-achada-grande-tras/",
+      locality: "Achada Grande Trás, Praia, Santiago",
+      area: "900 m²",
+      price: "9.000.000 (símbolo monetário apresentado na página; não normalizado)",
+      status: "possible_parcel_overlap_not_confirmed",
+      reason: "A área individual coincide com uma das duas parcelas do anúncio 000381 e a zona é a mesma. A página SIGMA descreve terreno industrial, mas não foi recuperado número cadastral, limites, confrontações ou fotografia que demonstre ser a mesma parcela. Manter como referência separada e não fundir."
+    },
+    {
+      reference: "Porta Aberta PA 2026 007",
+      sourceUrl: "https://imobiliariaportaaberta.cv/imovel-venda-terreno-6207062",
+      locality: "Zona industrial de Achada Grande Trás, arredores do Armazém dos EUA",
+      area: "2 terrenos de 2.250 m² cada; total indicado 2.250 m² (a descrição e a área total da ficha são inconsistentes)",
+      price: "Sob consulta",
+      status: "not_same_on_current_evidence",
+      reason: "A dimensão de cada terreno indicada no texto (2.250 m²) e a área bruta da ficha (2.250 m²) entram em conflito quanto ao total; localização de referência também difere. Não associar ao anúncio 000381 sem planta ou identificação cadastral."
+    }
+  ],
+  control: {
+    imoflexReferencesSourceChecked: 4,
+    agencyCrossListingGroups: 1,
+    possibleParcelOverlapsRequiringProof: 1,
+    conflictingAreaListingsKeptSeparate: 1,
+    confirmedNewUniqueProperties: 0,
+    confirmedDuplicatesAgainstHistorical299: 0,
+    historical299Changed: false,
+    publicListingsCreated: 0,
+    supabaseMutations: 0,
+    note: "Pesquisa documental e reconciliação interna apenas. Correspondências possíveis não foram convertidas em duplicados confirmados."
+  }
+} as const;
