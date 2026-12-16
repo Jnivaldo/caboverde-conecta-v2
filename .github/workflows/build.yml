@@ -3,11 +3,12 @@ name: Build and typecheck
 on:
   pull_request:
     branches:
-      - feat/conecta-assistant-llama-migration
+      - main
   push:
     branches:
       - feat/procuro-ofereco-persistence-foundation
       - feat/unified-search-procuro-ofereco
+      - feat/v2-national-core-categories
 
 permissions:
   contents: read
