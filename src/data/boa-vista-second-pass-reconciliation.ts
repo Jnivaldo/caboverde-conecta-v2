@@ -11,9 +11,9 @@ export const boaVistaAdditionalReferenceReconciliation = [
   {code:"AL041V",type:"T2",area:"85 m² + terraço 18 m²",locality:"Estoril",relatedCandidateIds:[],historicalComparison:"Nenhuma correspondência individual segura recuperada.",status:"unresolved_historical_299",decision:"Manter pendente; não confundir com AL04V, pois a localidade e o terraço diferem."},
   {code:"AL066V",type:"T2",area:"86 m²",locality:"Praia de Cabral",relatedCandidateIds:[],historicalComparison:"Histórico contém outros candidatos de Praia de Cabral (IMOR 0047, 199,55 m²; PDC005V T2, 111,75 m²), com áreas diferentes.",status:"unresolved_historical_299",decision:"Não fundir com os imóveis de 199,55 m² ou 111,75 m². Confirmar fração e fonte."},
   {code:"AL042V",type:"T3",area:"140 m²",locality:"Praia de Cabral",relatedCandidateIds:[],historicalComparison:"Nenhuma correspondência T3 de 140 m² com identidade comprovada foi recuperada.",status:"unresolved_historical_299",decision:"Manter como referência pendente, não contar como novo."},
-  {code:"AL10V",type:"T1",area:"69,28 m²",locality:"B1 Residences — João Questão",relatedCandidateIds:[],historicalComparison:"Primeira passagem já contém T1 B1 de 73 m²/AL06V e 77 m²/AL08V; esta referência tem área diferente.",status:"possible_distinct_unit_same_project",decision:"Não fundir por pertencer ao mesmo empreendimento. Confirmar fração; unidade pode ser distinta."},
-  {code:"AL11V",type:"T1",area:"69,28 m²",locality:"B1 Residences — João Questão",relatedCandidateIds:[],historicalComparison:"Mesma área que AL10V; sem número de fração ou fotos não se sabe se são duas unidades ou repetição da referência.",status:"possible_duplicate_of_AL10V",decision:"Não contar separadamente até confirmar frações distintas."},
-  {code:"AL12V",type:"T1",area:"61,40 m²",locality:"B1 Residences — João Questão",relatedCandidateIds:[],historicalComparison:"Mesmo empreendimento, mas área diferente das referências AL06V, AL08V, AL10V e AL11V.",status:"possible_distinct_unit_same_project",decision:"Manter como possível unidade distinta; não fundir apenas pelo empreendimento."},
+  {code:"AL10V",type:"T1",area:"69,28 m²",locality:"B1 Residences — Sal Rei, Boa Vista",relatedCandidateIds:[],historicalComparison:"Página individual Terra Cabo Verde/Boavista2000 recuperada: €94.865, terraço 6,64 m², 1 quarto e 1 casa de banho. A referência AL11V tem a mesma área interior mas preço e terraço diferentes (€96.455; 6,69 m²).",status:"distinct_agency_reference_identity_unresolved",decision:"Não fundir AL10V com AL11V: as páginas identificam referências diferentes e pequenas diferenças de preço/terraço, mas não fornecem fração/planta que confirme duas unidades físicas. Não contar separadamente até confirmar unidade."},
+  {code:"AL11V",type:"T1",area:"69,28 m²",locality:"B1 Residences — Sal Rei, Boa Vista",relatedCandidateIds:[],historicalComparison:"Página individual Terra Cabo Verde/Boavista2000 recuperada: €96.455, terraço 6,69 m², 1 quarto e 1 casa de banho. AL10V tem preço €94.865 e terraço 6,64 m².",status:"distinct_agency_reference_identity_unresolved",decision:"Não fundir AL11V com AL10V: referências e características comerciais diferem, mas falta identificação de fração/planta para provar duas unidades físicas. Não contar separadamente até confirmar."},
+  {code:"AL12V",type:"T1",area:"61,40 m²",locality:"B1 Residences — Sal Rei, Boa Vista",relatedCandidateIds:[],historicalComparison:"Página individual Terra Cabo Verde/Boavista2000 recuperada: €93.880, terraço 6,63 m², 1 quarto e 1 casa de banho. Área interior distinta de AL10V/AL11V (69,28 m²).",status:"separate_reference_same_project_unit_identity_pending",decision:"Manter AL12V separado das referências AL10V/AL11V devido à área interior distinta; confirmar fração e comparar com as restantes unidades do B1 antes de contar como novo."},
   {code:"AL003V",type:"",area:"",locality:"Boa Vista",relatedCandidateIds:[],historicalComparison:"Detalhes do imóvel não foram recuperados.",status:"reference_only",decision:"Não inferir tipologia, área ou identidade. Aguardar recuperação do registo original."},
   {code:"AL09V",type:"",area:"",locality:"Boa Vista",relatedCandidateIds:[],historicalComparison:"Detalhes do imóvel não foram recuperados.",status:"reference_only",decision:"Não confundir com o T1 Rotxinha ou outros códigos sem a ficha de origem."},
   {code:"CDG036V",type:"",area:"",locality:"Boa Vista",relatedCandidateIds:[],historicalComparison:"Detalhes do imóvel não foram recuperados. CDG035V já corresponde fortemente ao Blue Luxury T1 70 m², mas código próximo não prova mesma unidade.",status:"reference_only",decision:"Não inferir que é outra unidade Blue Luxury nem que é duplicado de CDG035V."},
@@ -48,4 +48,48 @@ export const secondPassReconciliationSummary = {
   publicListingsCreated:0,
   supabaseMutations:0,
   researchMethod:"recovered repository and conversation history only; no new property web search",
+} as const;
+
+
+/** Fontes individuais recuperadas para as referências B1 Residences. */
+export const b1ResidencesIndividualSourceRecovery = [
+  {
+    reference: "AL10V",
+    sourceUrl: "https://boavista2000.com/immobili/esclusivo-bilocale-di-design-immerso-nel-verde-di-b1-residences-4/",
+    alternateSourceUrl: "https://www.terracaboverde.com/properties/exclusive-designer-one-bedroom-apartment-surrounded-by-greenery-at-b1-residences-6/",
+    area: "69,28 m²",
+    terrace: "6,64 m²",
+    price: "€94.865",
+    status: "unit_identity_pending"
+  },
+  {
+    reference: "AL11V",
+    sourceUrl: "https://boavista2000.com/immobili/esclusivo-bilocale-di-design-immerso-nel-verde-di-b1-residences-3/",
+    alternateSourceUrl: "https://www.terracaboverde.com/properties/exclusive-designer-one-bedroom-apartment-surrounded-by-greenery-at-b1-residences-5/",
+    area: "69,28 m²",
+    terrace: "6,69 m²",
+    price: "€96.455",
+    status: "unit_identity_pending"
+  },
+  {
+    reference: "AL12V",
+    sourceUrl: "https://boavista2000.com/immobili/esclusivo-bilocale-di-design-immerso-nel-verde-di-b1-residences-2/",
+    alternateSourceUrl: "https://www.terracaboverde.com/pt/imoveis/exclusivo-apartamento-t1-de-design-contemporaneo-rodeado-de-areas-verdes-no-b1-residences-6/",
+    area: "61,40 m²",
+    terrace: "6,63 m²",
+    price: "€93.880",
+    status: "different_area_same_project_unit_identity_pending"
+  }
+] as const;
+
+export const b1ResidencesSourceRecoveryControl = {
+  individualReferencesWithSource: 3,
+  sameAreaReferencesRequiringUnitProof: ["AL10V", "AL11V"],
+  differentAreaReference: ["AL12V"],
+  confirmedDistinctPhysicalUnits: 0,
+  confirmedDuplicates: 0,
+  confirmedNewUniqueProperties: 0,
+  historical299Changed: false,
+  publicListingsCreated: 0,
+  supabaseMutations: 0
 } as const;
