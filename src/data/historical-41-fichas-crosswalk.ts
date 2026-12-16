@@ -207,3 +207,67 @@ export const historicalBatchSixControl = {
   supabaseMutations: 0,
   note: "Seis registos recuperados como lote de extração. A ordem do lote não prova correspondência às fichas 32–37. Exigir fonte/URL, identidade da fração e comparação com a base histórica antes de deduplicar ou contar."
 } as const;
+
+
+/**
+ * Cruzamento inicial do lote de seis registos com os candidatos atualmente
+ * preservados em property-research-candidates.ts. A ausência de match exato
+ * nesta lista não prova que o imóvel nunca esteve na base histórica 299.
+ */
+export const historicalBatchSixCandidateCrosscheck = [
+  {
+    batchOrder: 1,
+    property: "Terra Branca, Praia — T4, 129 m²",
+    candidateIds: [],
+    assessment: "no_exact_match_found_in_current_candidate_file",
+    reason: "Não foi identificado candidato com a mesma localização, tipologia e área nos 71 registos internos consultados."
+  },
+  {
+    batchOrder: 2,
+    property: "Cidadela, Praia — penthouse T3, 240 m²",
+    candidateIds: ["CV-IMO-SANTIAGO-PRAIA-HOD-BETA24", "CV-IMO-SANTIAGO-PRAIA-HOD-GAMMA14"],
+    assessment: "not_same_on_current_evidence",
+    reason: "Os dois candidatos Cidadela existentes são moradias/vilas T3 House of Diaspora, com áreas oficiais de 278,04 m² e 289,40 m². Tipologia de edifício e áreas não coincidem com penthouse T3 de 240 m²."
+  },
+  {
+    batchOrder: 3,
+    property: "Cidadela, Praia — apartamento T2, 9.800.000 CVE",
+    candidateIds: [],
+    assessment: "no_exact_match_found_in_current_candidate_file",
+    reason: "Não foi identificado candidato T2 na Cidadela com correspondência de área, fonte ou referência. Área não recuperada no lote."
+  },
+  {
+    batchOrder: 4,
+    property: "Praia — apartamento T3, 14.500.000 CVE",
+    candidateIds: [],
+    assessment: "unresolved_location_too_broad",
+    reason: "Praia e tipologia T3 são insuficientes para identificar unidade; falta bairro, área e referência do anúncio."
+  },
+  {
+    batchOrder: 5,
+    property: "Soleado, Santa Maria, Sal — penthouse, 67,65 m²",
+    candidateIds: [],
+    assessment: "no_exact_match_found_in_current_candidate_file",
+    reason: "Não foi identificado candidato com o mesmo empreendimento, tipologia e área; a fonte original e a tipologia exata devem ser recuperadas."
+  },
+  {
+    batchOrder: 6,
+    property: "Santa Maria, Sal — T2, 77,64 m², cerca de 155.000 EUR",
+    candidateIds: ["CV-IMO-SAL-SANTAMARIA-LEME-BEDJE-T2", "CV-IMO-SAL-SANTAMARIA-IMOFLEX-IM-SAL-001"],
+    assessment: "possible_overlap_not_confirmed",
+    reason: "Há candidatos T2 em Santa Maria de 77,5 m² (Leme Bedje, 317.250 EUR) e 80 m² (Imoflex IM-SAL-001, aprox. 20.619.555 CVE). A proximidade de área sugere investigação, mas a diferença de preço, localização/projeto e fonte impede fundir. Exigir URL original, fração e fotos."
+  }
+] as const;
+
+export const historicalBatchSixCandidateCrosscheckControl = {
+  batchRecords: 6,
+  exactMatchesConfirmed: 0,
+  possibleOverlapsRequiringEvidence: 1,
+  clearlyDifferentFromNamedCandidates: 1,
+  noExactCandidateFound: 3,
+  insufficientLocationForDecision: 1,
+  confirmedNewUniqueProperties: 0,
+  historical299Changed: false,
+  publicListingsCreated: 0,
+  note: "Resultados limitados à comparação com o ficheiro atual de candidatos; não substituem a reconciliação completa da base histórica 299."
+} as const;
