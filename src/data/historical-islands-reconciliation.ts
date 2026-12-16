@@ -1016,6 +1016,6 @@ export const december2026BatchTenSaoVicente = {
     historical299Changed: false,
     publicListingsCreated: 0,
     supabaseMutations: 0,
-    note: "A décima passagem recuperou anúncios individuais e três páginas de empreendimentos. As frações do Alto Fortim, Rosy's Apartments, Palau e Luxury Apartment continuam sem identificação cadastral suficiente; nenhum registo foi adicionado ao total histórico provisório."
+    note: "A décima passagem recuperou anúncios individuais e quatro páginas de empreendimentos. As frações do Alto Fortim, Rosy's Apartments, Palau e Luxury Apartment continuam sem identificação cadastral suficiente; nenhum registo foi adicionado ao total histórico provisório."
   }
 } as const;
