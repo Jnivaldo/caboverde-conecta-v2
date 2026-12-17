@@ -567,7 +567,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 985 47 03",
     source: "https://www.paginasamarelas.cv/business-category/null/business-details/516765-carpintaria-paulo",
     sourceLabel: "Páginas Amarelas de Cabo Verde · " + researchDate,
-    description: "Ficha comercial identifica carpintaria em Achada Santo António e publica o telefone. O negócio está assinalado como não verificado pelo diretório.",
+    description: "Páginas Amarelas lista Carpintaria Paulo ao lado da Artica, Achada Santo António, Praia, telefone +238 985 47 03, mas assinala o negócio como não verificado. Não foi localizada confirmação independente recente; validar identidade, atividade e número antes de prospeção.",
   },
   {
     id: "FUR-067", name: "Carpintaria Mercenaria Ilton Lima",
@@ -576,7 +576,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 978 33 54",
     source: "https://www.paginasamarelas.cv/business-category/null/business-details/516320-carpintaria-mercenaria-ilton-lima",
     sourceLabel: "Páginas Amarelas de Cabo Verde · " + researchDate,
-    description: "Ficha comercial identifica a oficina na categoria de carpintarias e marcenarias, com localização em Santa Maria e telefone publicado. Negócio não verificado pelo diretório.",
+    description: "Páginas Amarelas lista Carpintaria Mercenaria Ilton Lima em Santa Maria, Sal, telefone +238 978 33 54, mas marca o negócio como não verificado. Sem confirmação independente recente; validar contacto e atividade antes de prospeção.",
   },
   {
     id: "FUR-068", name: "Carpintaria e Mercenaria Rildo Lima",
@@ -585,7 +585,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 973 46 65",
     source: "https://www.paginasamarelas.cv/business-category/null/business-details/518291-carpintaria-e-mercenaria-rildo-lima",
     sourceLabel: "Páginas Amarelas de Cabo Verde · " + researchDate,
-    description: "Ficha comercial identifica a oficina em Achada São Filipe e publica o telefone. Negócio não verificado pelo diretório.",
+    description: "Páginas Amarelas lista Carpintaria e Mercenaria Rildo Lima em Achada São Filipe, Praia, telefone +238 973 46 65, mas marca o negócio como não verificado. Sem confirmação independente recente; validar contacto e atividade.",
   },
   {
     id: "FUR-069", name: "Técno Arte Carpintaria Mercenária",
@@ -593,7 +593,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Santiago", municipality: "Santa Catarina", location: "Assomada, ilha de Santiago",
     source: "https://www.paginasamarelas.cv/search-results/carpintaria%20mercenaria%20ilton%20lima",
     sourceLabel: "Páginas Amarelas de Cabo Verde · " + researchDate,
-    description: "Candidata identificada pelo nome na lista pública de carpintarias e marcenarias, com localização em Assomada. Contacto direto não apresentado na pesquisa consultada.",
+    description: "Páginas Amarelas apresenta Técno Arte Carpintaria Mercenária na lista de carpintarias em Assomada, Santa Catarina. Não foi localizado telefone, website ou confirmação independente; identidade e atividade atual por validar.",
   },
   {
     id: "FUR-070", name: "Oficina Carpintaria Alumínio Vavá",
@@ -602,7 +602,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 992 34 81",
     source: "https://www.paginasamarelas.cv/business-category/null/business-details/485869-oficina-carpintaria-aluminio-vava",
     sourceLabel: "Páginas Amarelas de Cabo Verde · " + researchDate,
-    description: "Ficha comercial identifica oficina de carpintaria e alumínio em Ribeira Brava e publica telefone. Negócio não verificado pelo diretório.",
+    description: "Páginas Amarelas lista Oficina Carpintaria Alumínio Vavá em Ribeira Brava, São Nicolau, telefone +238 992 34 81, mas assinala o negócio como não verificado. Não foi localizada confirmação independente recente; validar atividade e número.",
   },
   {
     id: "FUR-071", name: "Carpintaria Jorge Barbosa",
@@ -610,7 +610,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Santiago", municipality: "Praia", location: "Tira-Chapéu, Praia",
     source: "https://cabo-verde.cv/listing/carpintaria-jorge-barbosa/",
     sourceLabel: "Diretório Cabo Verde · " + researchDate,
-    description: "Ficha pública identifica a oficina como carpintaria e marcenaria, com localização em Tira-Chapéu, Praia.",
+    description: "Diretório Cabo-Verde.CV lista Carpintaria Jorge Barbosa em Tira-Chapéu, Praia, na categoria de carpintaria e marcenaria. Não apresenta contacto direto na ficha e não foi encontrada confirmação independente recente; validar identidade e atividade.",
   },
   {
     id: "FUR-072", name: "Viva Indústria, Lda.",
@@ -618,7 +618,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Santiago", municipality: "Praia", location: "Achada São Filipe, Praia",
     source: "https://cabo-verde.cv/listing-category/carpentry-and-woodworking-shops/",
     sourceLabel: "Diretório Cabo Verde · " + researchDate,
-    description: "Empresa listada na categoria pública de carpintaria e marcenaria, com localização em Achada São Filipe. Contacto direto não apresentado na ficha consultada.",
+    description: "Diretório Cabo-Verde.CV lista Viva Indústria, Lda. em Achada São Filipe, Praia, na categoria de carpintaria e marcenaria; ficha comercial em mapas também apresenta entidade fabricante na zona XF3M+8JC. Não foi encontrado telefone ou website próprio, e a ligação entre a entidade fabricante e a atividade de carpintaria carece de confirmação.",
   },
   {
     id: "FUR-073", name: "JO Carpintaria",
@@ -626,7 +626,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "São Vicente", municipality: "Mindelo", location: "Mindelo, ilha de São Vicente",
     source: "https://www.paginasamarelas.cv/search-results/jo%20carpintaria",
     sourceLabel: "Páginas Amarelas de Cabo Verde · " + researchDate,
-    description: "Candidata identificada na categoria de carpintarias e marcenarias, com localização em Mindelo. Contacto direto não apresentado na ficha consultada.",
+    description: "Páginas Amarelas lista JO Carpintaria na categoria de carpintarias e marcenarias em Mindelo, mas não apresenta telefone ou morada detalhada na ficha consultada. Não foi encontrada confirmação independente recente; validar identidade e atividade.",
   },
   {
     id: "FUR-074", name: "Palete Tavares — Indústria e Serviços, Lda.",
@@ -635,7 +635,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 911 17 83",
     source: "https://cabo-verde.cv/listing/palete-tavares-industria-e-servicos-lda/",
     sourceLabel: "Diretório Cabo Verde · reportagem A Nação · " + researchDate,
-    description: "Empresa de fabrico de mobiliário a partir de paletes, incluindo móveis para quarto, cozinha e sala. Reportagem publicada em 2023 descreve o trabalho de Carlos Manuel Tavares e a parceria que deu origem à empresa. Contacto telefónico encontrado em perfil comercial; confirmar atividade e contacto antes de divulgação.",
+    description: "Ficha comercial atual em mapas confirma Palete Tavares Indústria e Serviços, Lda., em Praia, categoria carpinteiro e telefone +238 911 17 83; diretório Cabo-Verde.CV situa-a em Achada Grande Frente. Reportagem de A Nação de 2023 documenta o fabrico de mobiliário a partir de paletes por Carlos Manuel Tavares. Contacto e atividade corroborados por fontes comerciais/editoriais, mas reconfirmar disponibilidade atual.",
   },
   {
     id: "FUR-075", name: "Carpintaria Soares & Delgado",
@@ -644,7 +644,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 973 81 86",
     source: "https://www.google.com/maps/search/?api=1&query=Carpintaria+Soares+%26+Delgado+Tarrafal+Cabo+Verde",
     sourceLabel: "Perfil comercial em mapas · " + researchDate,
-    description: "Oficina de carpintaria identificada em Tarrafal, com morada na Rua Nhô Djilipse e telefone publicado. Serviços específicos e atividade atual carecem de confirmação direta.",
+    description: "Perfil comercial em mapas lista Carpintaria Soares & Delgado na Rua Nhô Djilipse, Tarrafal, telefone +238 973 81 86. Não foi localizada fonte institucional ou website próprio; serviços específicos e atividade atual carecem de confirmação direta.",
   },
   {
     id: "FUR-076", name: "JC-Marcenaria, Lda. & Oficina Zezi",
@@ -653,7 +653,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 984 42 55",
     source: "https://www.google.com/maps/search/?api=1&query=JC-Marcenaria+Lda+Oficina+Zezi+Praia+Cabo+Verde",
     sourceLabel: "Perfil comercial em mapas · " + researchDate,
-    description: "Negócio de marcenaria identificado na Praia, com telefone público. Morada detalhada, portefólio e atividade atual ainda por confirmar.",
+    description: "Ficha comercial em mapas identifica JC-Marcenaria, Lda. & Oficina Zezi como marcenaria na Praia, telefone +238 984 42 55 e horário publicado de segunda a sábado. A ficha tem duas avaliações; não foi localizado website próprio. Morada detalhada, portefólio e atividade atual por confirmar diretamente.",
   },
   {
     id: "FUR-077", name: "Assis Carpintaria",
@@ -662,7 +662,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 954 75 78",
     source: "https://www.google.com/maps/search/?api=1&query=Assis+Carpintaria+Praia+Cabo+Verde",
     sourceLabel: "Perfil comercial em mapas · " + researchDate,
-    description: "Serviço de carpintaria identificado na Praia, com telefone público. Morada exata, especialidades e atividade atual carecem de confirmação.",
+    description: "Ficha comercial em mapas identifica Assis Carpintaria na Praia, telefone +238 954 75 78 e localização aproximada pelo Plus Code WFMP+7P7. Não há avaliações nem website próprio na ficha; confirmar morada, especialidades e atividade.",
   },
   {
     id: "FUR-078", name: "Carpintaria com Amor",
@@ -671,7 +671,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 516 48 15",
     source: "https://www.google.com/maps/search/?api=1&query=Carpintaria+com+Amor+Praia+Cabo+Verde",
     sourceLabel: "Perfil comercial em mapas · " + researchDate,
-    description: "Negócio de carpintaria identificado na Praia, com telefone público. Morada exata, serviços e atividade atual ainda por confirmar.",
+    description: "Ficha comercial em mapas identifica Carpintaria com Amor na Praia, telefone +238 516 48 15. Não apresenta morada detalhada, avaliações ou website próprio; confirmar localização e atividade atual.",
   },
   {
     id: "FUR-079", name: "Oficina de Carpintaria — Paúl",
@@ -679,7 +679,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Santo Antão", municipality: "Paúl", location: "Paúl, Santo Antão (código de localização 4XXM+PQP)",
     source: "https://www.google.com/maps/search/?api=1&query=4XXM%2BPQP+Paul+Santo+Antao+Cabo+Verde",
     sourceLabel: "Perfil de local em mapas · " + researchDate,
-    description: "Oficina de carpintaria identificada no município do Paúl. O perfil público não apresenta telefone, website ou horário; nome comercial específico e serviços devem ser confirmados presencialmente.",
+    description: "Perfil de local em mapas identifica uma oficina de carpintaria no município do Paúl, Santo Antão, código 4XXM+PQP, mas não apresenta nome comercial, telefone ou horário. Não é ainda um contacto de prospeção utilizável; identificar presencialmente o estabelecimento e confirmar os serviços.",
   },
 
   {
@@ -689,7 +689,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 582 06 75",
     source: "https://www.google.com/maps/search/?api=1&query=Oficina+Abailardo+Quimada+Baixo+Cova+Figueira+Cabo+Verde",
     sourceLabel: "Perfil comercial em mapas · " + researchDate,
-    description: "Oficina de carpintaria identificada em Quimada Baixo, Cova Figueira, na ilha do Fogo, com telefone público. Confirmar a localidade administrativa, serviços e atividade atual diretamente com o contacto.",
+    description: "Perfil comercial em mapas lista Oficina Abailardo em Quimada Baixo, Cova Figueira, ilha do Fogo, telefone +238 582 06 75. Não foi localizada confirmação institucional independente; validar a localidade exata, serviços e atividade atual diretamente.",
   },
   {
     id: "FUR-081", name: "Oficina Carpintaria Miranda",
