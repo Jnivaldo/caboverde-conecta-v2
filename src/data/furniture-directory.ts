@@ -230,8 +230,8 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     category: "Carpintaria e marcenaria",
     island: "São Vicente", municipality: "São Vicente", location: "Zona Industrial, Mindelo",
     phone: "+238 232 61 44", source: "https://www.paginasamarelas.cv/search-results/carpintarias%20e%20marcenarias",
-    sourceLabel: "Páginas Amarelas · referência de diretório sem confirmação recente · consultada em 17-12-2026" + researchDate,
-    description: "Oficina identificada no diretório público de carpintarias e marcenarias em Mindelo. A listagem fornece nome, categoria, localização e telefone, mas não foi encontrada confirmação recente em fonte oficial ou página própria. Contacto e atividade atual por confirmar diretamente antes de prospeção.,
+    sourceLabel: "Páginas Amarelas e ficha comercial em mapas · contacto e localização coincidentes; sem confirmação oficial recente · " + researchDate,
+    description: "Oficina identificada em diretório público de carpintarias e marcenarias em Mindelo. A ficha comercial em mapas também apresenta o telefone +238 232 61 44 e a localização na Zona Industrial do Mindelo. As fontes consultadas não são confirmação institucional nem prova de atividade atual; reconfirmar o contacto e a disponibilidade da oficina diretamente antes da prospeção.",
   },
   {
     id: "FUR-027", name: "Soares & Soares — Carpintaria e Marcenaria, Lda",
