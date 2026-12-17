@@ -221,17 +221,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     onboardingPriority: "Alta",
     verification: "Confirmar se a marca AMICV corresponde exatamente à entidade licenciada e validar representante e autorização dos anúncios."
   },
-  {
-    id: "CV-AGENCY-AMICV",
-    name: "AMICV – Agência de Mediação Imobiliária de Cabo Verde, Lda",
-    role: "Imobiliária",
-    knownIslands: ["São Vicente"],
-    website: "https://www.amicv.cv/",
-    sourceUrl: "https://www.camara.cv/associados/vitrina-de-associados/amicv-agencia-de-mediacao-imobiliaria-de-cabo-verdelda/",
-    publicFootprint: "Perfil da Câmara de Comércio indica membro ativo e atividade de compra e venda de apartamentos, terrenos, vivendas e hotéis.",
-    onboardingPriority: "Alta",
-    verification: "Confirmar a correspondência entre a denominação social, licença IGOTCI e marca usada publicamente."
-  },
+
   {
     id: "CV-AGENCY-AYODELE",
     name: "Ayodele Imobiliária",
