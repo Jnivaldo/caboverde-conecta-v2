@@ -277,9 +277,10 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     id: "FUR-032", name: "City Home — Grupo Khym Negoce",
     category: "Loja de móveis, eletrodomésticos e artigos para casa",
     island: "Santiago", municipality: "Praia", location: "Avenida Cidade de Lisboa, Praia",
-    phone: "+238 261 48 00", source: "https://www.google.com/maps/search/?api=1&query=City+Home+Grupo+Khym+Negoce+Praia+Cabo+Verde",
-    sourceLabel: "Ficha comercial pública em mapas · " + researchDate,
-    description: "Ficha comercial em mapas identifica loja de mobiliário e eletrodomésticos na Avenida Cidade de Lisboa, Praia, telefone +238 261 48 00. Sem fonte própria recente localizada; confirmar atividade, morada e contacto.",
+    phone: "+238 261 48 00", email: "cityhome087@gmail.com",
+    source: "https://www.africabizinfo.com/pt-CV/city-home-grupo-khym-negoce-261-48-00",
+    sourceLabel: "Diretório comercial com telefone, email, morada e horário · consultado em 17-12-2026; contacto por reconfirmar diretamente",
+    description: "Diretório comercial identifica loja de mobiliário e eletrodomésticos na Avenida Cidade de Lisboa, Praia, telefone +238 261 48 00 e email cityhome087@gmail.com. Outra ficha comercial independente confirma telefone e morada. Não foi localizada página oficial própria; confirmar se o email continua ativo e se a empresa aceita anúncios.",
   },
   {
     id: "FUR-033", name: "Sesis, Lda",
