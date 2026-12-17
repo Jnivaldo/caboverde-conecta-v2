@@ -2810,6 +2810,32 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados · consultada em 17-12-2026",
     notes: "Ficha comercial pública identifica o Coral Bar & Restaurante na zona de Bila Baixo, em São Filipe, e publica o telefone +238 955 54 10. A descrição pública apresenta-o como pequeno estabelecimento local de restauração. Não foi encontrada página própria ou confirmação institucional independente; confirmar contacto e atividade atual antes de abordagem."
   },
+
+  {
+    id: "CV-NAT-0238",
+    name: "D’Rome — Produtos Naturais e Gastronomia",
+    category: "Produtos naturais, transformação agroalimentar e gastronomia",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Ribeira da Torre, Ribeira Grande, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 981 58 28",
+    email: "chichinadrome@gmail.com",
+    sourceUrl: "https://www.futuroscriativos.org/iniciativas/d-rome/",
+    sourceLabel: "Futuros Criativos · perfil de iniciativa e empreendedorismo local · consultado em 17-12-2026",
+    notes: "Perfil público identifica D’Rome como negócio de produtos naturais e gastronomia em Ribeira da Torre, Santo Antão, com produção de aguardente de cana, mel de cana, ponche de mel e licores de frutas; publica telefone/WhatsApp +238 981 58 28 e email. A página foi localizada por pesquisa, mas o acesso direto apresentou proteção automática; confirmar contacto e atividade atual antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0239",
+    name: "Ecofarm Cabo Verde",
+    category: "Agricultura, produção biológica e comércio de produtos agrícolas",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Chã d’Igreja – Garça, Ribeira Grande, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 531 06 31 / +238 918 73 89 / +238 992 11 84 / +238 953 73 76",
+    sourceUrl: "https://www.paginasamarelas.cv/business-category/agricultura-e-pecuaria-materiais-e-equipamentos/business-details/516737-ecofarm-cabo-verde",
+    sourceLabel: "Páginas Amarelas de Cabo Verde · ficha comercial pública; Google Maps/Business · localização e contacto adicional · consultados em 17-12-2026",
+    notes: "Ficha das Páginas Amarelas identifica Ecofarm Cabo Verde na zona de Chã Igreja, Santo Antão, e publica três contactos: +238 531 06 31, +238 918 73 89 e +238 992 11 84. Uma ficha empresarial em mapas associa a operação de produção em Chã d’Igreja–Garça ao telefone adicional +238 953 73 76. Como as fontes apresentam números diferentes, todos foram preservados para reconfirmação; o diretório amarelo assinala o negócio como não verificado. Confirmar contacto, morada operacional e atividade atual antes de abordagem."
+  },
 ]; 
 
 export const nationalProspectingResearchMeta = {
