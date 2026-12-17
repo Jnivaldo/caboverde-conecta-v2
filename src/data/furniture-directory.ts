@@ -440,6 +440,15 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     sourceLabel: "Website oficial da Oficina Gabriel · " + researchDate,
     description: "Marcenaria artesanal especializada em móveis por medida em madeira maciça para sala, cozinha, quarto e casa de banho. A empresa descreve acompanhamento desde o desenho até à montagem e entregas em toda a ilha de Santiago.",
   },
+  {
+    id: "FUR-050", name: "Kahim — Oficina Carpintaria Mercenária",
+    category: "Carpintaria e marcenaria",
+    island: "São Nicolau", municipality: "Ribeira Brava", location: "Ribeira Brava, ilha de São Nicolau",
+    phone: "+238 993 35 03",
+    source: "https://www.paginasamarelas.cv/business-category/null/business-details/493991-kahim-oficina-carpintaria-mercenaria",
+    sourceLabel: "Ficha individual nas Páginas Amarelas · " + researchDate,
+    description: "Oficina de carpintaria e marcenaria listada individualmente em Ribeira Brava, São Nicolau. O diretório publica contacto telefónico; confirmar diretamente os serviços, a atividade atual e a disponibilidade.",
+  },
 ];
 
 export const furnitureDirectoryResearchNotes = {
