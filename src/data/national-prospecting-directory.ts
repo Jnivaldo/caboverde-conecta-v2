@@ -1866,6 +1866,91 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Diretório comercial público · apresentação, endereço e telefone",
     notes: "Ficha comercial descreve prestação de serviços de construção civil, empreitadas de obras públicas e privadas e comercialização de materiais e equipamentos urbanos. A fonte apresenta categoria de agência imobiliária, pelo que a classificação exata deve ser confirmada diretamente."
   },
+
+  {
+    id: "CV-NAT-0158",
+    name: "Open Sky",
+    category: "Hospedagem, alojamento local, bar e restauração",
+    island: "Fogo",
+    municipality: "São Filipe",
+    location: "Rua Cruz da Paz, São Filipe, ilha do Fogo",
+    phone: "+238 930 47 77",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Open+Sky+Rua+Cruz+da+Paz+Sao+Filipe+Fogo+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · contacto e localização",
+    notes: "Ficha comercial identifica alojamento em São Filipe, com bar/restaurante e telefone publicado. Confirmar diretamente disponibilidade, serviços atuais e se o contacto corresponde à gestão do alojamento. No CaboVerde Conecta, a ficha será apenas de apresentação e contacto, sem intermediação de reservas ou pagamentos."
+  },
+  {
+    id: "CV-NAT-0159",
+    name: "Casa Beiramar",
+    category: "Hospedagem e alojamento local",
+    island: "Fogo",
+    municipality: "São Filipe",
+    location: "Bila Beixa, C.P. 59, São Filipe, ilha do Fogo",
+    phone: "+238 281 34 85",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Casa+Beiramar+Sao+Filipe+Fogo+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · contacto e localização",
+    notes: "Ficha comercial identifica uma pensão/alojamento em Bila Beixa, São Filipe, e publica telefone. Confirmar diretamente a atividade, contacto e características do alojamento. O portal apenas apresentará a propriedade e os contactos do responsável, sem reservas ou pagamentos intermediados."
+  },
+  {
+    id: "CV-NAT-0160",
+    name: "Pensão Bela Vista",
+    category: "Hospedagem e alojamento local",
+    island: "Fogo",
+    municipality: "São Filipe",
+    location: "Achada Pato, São Filipe, ilha do Fogo",
+    phone: "+238 997 71 87",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Pensao+Bela+Vista+Achada+Pato+Sao+Filipe+Fogo",
+    sourceLabel: "Ficha comercial pública em mapas · contacto e localização",
+    notes: "Ficha comercial identifica uma pensão em Achada Pato, São Filipe, e publica telefone. Confirmar nome comercial, contacto e atividade atual. A presença no portal será informativa, com contacto direto do proprietário/gestor e sem serviço de reservas ou pagamentos."
+  },
+  {
+    id: "CV-NAT-0161",
+    name: "Hotel Miramar Fogo Brava",
+    category: "Hotelaria e hospedagem",
+    island: "Fogo",
+    municipality: "São Filipe",
+    location: "Zona de Xaguate, São Filipe, ilha do Fogo",
+    phone: "+238 599 42 88",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Hotel+Miramar+Fogo+Brava+Sao+Filipe+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · contacto e localização",
+    notes: "Ficha comercial identifica unidade hoteleira na zona de Xaguate, São Filipe, com telefone publicado. Confirmar diretamente a gestão, contacto e serviços atuais. CaboVerde Conecta apenas divulgará a ficha e o contacto direto, sem intermediar reservas ou pagamentos."
+  },
+  {
+    id: "CV-NAT-0162",
+    name: "Hotel Txon D'Fogo",
+    category: "Hotelaria, hospedagem e restauração",
+    island: "Fogo",
+    municipality: "São Filipe",
+    location: "Achada, São Filipe, ilha do Fogo",
+    phone: "+238 281 40 90",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Hotel+Txon+DFogo+Sao+Filipe+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · contacto e localização",
+    notes: "Ficha comercial identifica hotel/pensão com restaurante em Achada, São Filipe, e publica telefone. Confirmar atividade, nome comercial e contacto atual. A plataforma apenas apresenta alojamento e dados de contacto, sem intermediação de reservas ou pagamentos."
+  },
+  {
+    id: "CV-NAT-0163",
+    name: "Casa Alegre",
+    category: "Hospedagem e alojamento local",
+    island: "Fogo",
+    municipality: "São Filipe",
+    location: "Santa Filomena, São Filipe, ilha do Fogo",
+    phone: "+238 954 55 61",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Casa+Alegre+Santa+Filomena+Sao+Filipe+Fogo+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · contacto e localização",
+    notes: "Ficha comercial identifica alojamento local em Santa Filomena, São Filipe, e publica telefone. Confirmar diretamente a identidade do responsável, serviços e atividade atual. A ficha no portal será de apresentação e contacto direto, sem reservas ou pagamentos intermediados."
+  },
+  {
+    id: "CV-NAT-0164",
+    name: "PiPi's Snack Bar & Guest House",
+    category: "Hospedagem, snack-bar e restauração",
+    island: "Fogo",
+    municipality: "São Filipe",
+    location: "São Filipe, ilha do Fogo",
+    phone: "+238 953 11 42",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=PiPis+Snack+Bar+Guest+House+Sao+Filipe+Fogo+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · contacto e localização",
+    notes: "Ficha comercial identifica alojamento local com snack-bar em São Filipe e publica telefone. Confirmar endereço detalhado, contacto e atividade atual. A plataforma apenas apresenta a unidade e os contactos do responsável, sem intermediação de reservas ou pagamentos."
+  },
 ];
 
 export const nationalProspectingResearchMeta = {
