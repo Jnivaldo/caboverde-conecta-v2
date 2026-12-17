@@ -501,9 +501,7 @@ export const crossPhasePropertyReconciliation = {
         "ID_162: uma página chama o empreendimento Vila Verde/Raphis e outra ficha de certidão destaca apenas Raphis; preservar ambos os nomes e a identificação firme Bloco H, Fração CD, sem inferir outros dados do condomínio."
       ],
       decision: "Registar seis oportunidades individuais com as referências Overseas, manter três relações como possíveis sobreposições/projeto, e não criar fichas para todas as unidades do quadro Sal & Sol. Não alterar o total histórico 299 nem o número de propriedades físicas confirmadas."
-    }
-  ],
-
+    },
     {
       id: "SAL-10",
       project: "Ofertas Overseas Cape Verde — Santa Maria, Ponta Preta, Fragata e Viveiro Golf Resort, Sal",
@@ -606,6 +604,7 @@ export const crossPhasePropertyReconciliation = {
       ],
       decision: "Adicionar doze unidades/oportunidades individualizadas à fila interna, preservar três possíveis duplicados em revisão e manter todas as referências do empreendimento ligadas sem multiplicação indevida. Não alterar o total histórico 299 nem o número de propriedades físicas confirmadas."
     },
+  ],
   aggregateControls: {
     phaseOneNewFichas: 5,
     phaseTwoNewFichas: 35,
