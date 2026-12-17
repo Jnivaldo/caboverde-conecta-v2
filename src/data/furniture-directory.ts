@@ -1925,10 +1925,10 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     id: "FUR-217", name: "Serralharia Veríssimo — Sociedade Unipessoal, Lda",
     category: "Serralharia e trabalhos metalúrgicos",
     island: "São Vicente", municipality: "Mindelo", location: "Lombo Tanque, Mindelo, São Vicente",
-    phone: "+238 231 88 23",
+    phone: "+238 231 88 23 / +238 992 46 40",
     source: "https://cabo-verde.cv/listing/serralharia-verissimo-sociedade-unipessoal-lda/",
     sourceLabel: "Diretório comercial Cabo-Verde.CV · consultado em 17-12-2026",
-    description: "Serralharia listada em Lombo Tanque, Mindelo, com telefone fixo publicado. A ficha não detalha portefólio nem tipos de trabalho; confirmar atividade atual, serviços de soldadura, grades, portões, estruturas e reparações."
+    description: "Serralharia Veríssimo, Lda, identificada em Lombo Tanque/Vila Nova, Mindelo. Um documento público de 2025 relativo a uma obra municipal apresenta orçamento emitido pela empresa e confirma os contactos fixo +238 231 88 23 e móvel +238 992 46 40. A fonte comprova atividade documental recente, mas o portefólio e a disponibilidade comercial devem ser confirmados diretamente."
   },
   {
     id: "FUR-218", name: "SADEP — Serralharia Artística, Sociedade Unipessoal",
@@ -1955,7 +1955,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 919 09 63",
     source: "https://www.paginasamarelas.cv/business-category/null/business-details/515254-serralharia-arte-cv",
     sourceLabel: "Páginas Amarelas · ficha comercial pública consultada em 17-12-2026",
-    description: "Pequena serralharia listada na Praia, com número móvel publicado no diretório. A ficha não disponibiliza morada detalhada, portefólio ou confirmação da atividade; manter como pista de prospeção e validar presencialmente ou por telefone."
+    description: "Serralharia listada na Praia pelo diretório Páginas Amarelas, que publica o contacto móvel +238 919 09 63. A ficha está assinalada como negócio não verificado e não apresenta morada detalhada nem portefólio; tratar como pista de prospeção e confirmar identidade, atividade e contacto antes de divulgação."
   },
 
   {
@@ -1974,7 +1974,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     email: "apoutadacv@gmail.com",
     source: "https://fic.cv/wp-content/uploads/2024/11/EXPOMAR-2024-Catalogo-OFICIAL.pdf#page=22",
     sourceLabel: "Catálogo oficial EXPOMAR 2024 · ficha de expositor",
-    description: "Empresa identificada no catálogo oficial da EXPOMAR como indústria de fabricação de cordoarias e redes, incluindo palangres, anzóis e redes de pesca. O catálogo publica morada, telefone móvel, telefone fixo e email, com responsável identificado como Heidlenir Gomes. Contactos e atividade devem ser reconfirmados, pois a fonte é o catálogo de 2024."
+    description: "A Poutada CV, Lda consta do catálogo oficial da EXPOMAR 2024 como expositora (stand 46) e empresa de cordoarias e redes de pesca, incluindo palangres e redes. O catálogo publica os contactos +238 582 80 26 / +238 353 05 33 e apoutadacv@gmail.com, além de morada em Chã de Cemitério, Mindelo. Fonte oficial do evento, mas os contactos e a atividade atual precisam de reconfirmação."
   },
   {
     id: "FUR-223", name: "Terracota — Atelier de Cerâmica",
@@ -2019,7 +2019,8 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 589 79 58",
     source: "https://www.google.com/maps/search/?api=1&query=Vanessa+Monteiro+Design+Rua+da+Moeda+Mindelo",
     sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
-    description: "Atelier de design independente em Mindelo, com serviços referenciados de design de interiores, decoração e design de moda. Potencial anunciante na área de profissionais criativos e serviços para casa e empresas. Confirmar portefólio, âmbito atual dos serviços e contacto."
+    email: "vanessamonteirodesign@gmail.com",
+    description: "Marca e atelier/loja de design fundada em 2019 e dirigida pela designer Vanessa Monteiro, com espaço na Rua da Moeda, 22A, Mindelo. O website oficial descreve criação autoral em vestuário, cerâmica e outros suportes, com ligação ao artesanato local; publica o email vanessamonteirodesign@gmail.com. O telefone móvel da ficha de diretório não foi confirmado no website oficial."
   },
   {
     id: "FUR-228", name: "Art D’Cretcheu",
@@ -2029,7 +2030,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     email: "artdcretcheu@gmail.com",
     source: "https://www.futuroscriativos.org/iniciativas/art-dcretcheu/",
     sourceLabel: "Futuros Criativos · perfil da iniciativa; cruzado com publicações e diretórios locais consultados em 17-12-2026",
-    description: "Loja de comércio justo fundada por Dilma Gomes, dedicada à divulgação e venda de artesanato produzido no arquipélago e de peças de artistas locais das várias ilhas. É um potencial anunciante e ponto de contacto para produtores artesanais. Atenção: existem referências públicas a uma mudança de espaço após danos no edifício do Centro Cultural do Mindelo; confirmar morada e funcionamento atuais antes de qualquer contacto ou divulgação."
+    description: "Loja de comércio justo fundada por Dilma Gomes em 2003, dedicada à venda de artesanato produzido no arquipélago e à valorização de artistas locais. O perfil Futuros Criativos identifica-a no edifício do Centro Cultural do Mindelo; o website histórico publica telefone +238 959 85 76 e email artdcretcheu@gmail.com. Como as referências públicas de localização podem estar desatualizadas, confirmar morada e funcionamento atuais antes de qualquer divulgação."
   },
 
   {
