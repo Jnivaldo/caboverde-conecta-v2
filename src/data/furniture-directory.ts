@@ -461,7 +461,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     email: "calulima68@gmail.com",
     source: "https://www.camara.cv/associados/vitrina-de-associados/18-pilar-carpint-comercio-de-derivados-lda/",
     sourceLabel: "Vitrina de Associados da Câmara de Comércio de Barlavento · " + researchDate,
-    description: "A ficha empresarial identifica fabrico de mobiliário, obras de carpintaria para construção e comércio de madeira. A Câmara de Comércio apresenta a situação como ativa e publica o email empresarial.",
+    description: "A ficha institucional atual da Câmara de Comércio de Barlavento indica situação ATIVA, fabrico de mobiliário, carpintaria para construção e comércio de madeira, com sede na Zona Industrial da Boa Vista e email calulima68@gmail.com. Não publica telefone; email e atividade têm suporte institucional.",
   },
   {
     id: "FUR-052", name: "EDDU LOPEZ ART — Sociedade Unipessoal, Lda",
@@ -469,7 +469,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Boa Vista", municipality: "Boa Vista", location: "Santa Isabel, Boa Vista",
     source: "https://www.camara.cv/associados/vitrina-de-associados/eddu-lopez-art-soc-unip-lda/",
     sourceLabel: "Vitrina de Associados da Câmara de Comércio de Barlavento · " + researchDate,
-    description: "A ficha da Câmara de Comércio indica fabricação de outras obras de madeira e artigos de cortiça, espartaria e cestaria, com situação ativa. Não foi encontrado contacto direto na ficha consultada.",
+    description: "A ficha institucional da Câmara de Comércio de Barlavento indica situação ativa e fabricação de outras obras de madeira, cortiça, espartaria e cestaria, em Santa Isabel, Boa Vista. Não foi encontrado telefone ou email público na ficha; atividade registada, mas contacto comercial por localizar.",
   },
   {
     id: "FUR-053", name: "IMMOBILIER CAP VERT",
@@ -478,7 +478,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 255 16 97",
     source: "https://www.goafricaonline.com/cv/directory/furniture-stores",
     sourceLabel: "Diretório comercial Go Africa Online · " + researchDate,
-    description: "Empresa listada individualmente na categoria de mobiliário, com morada postal CP 62 na Vila do Maio e telefone publicado. A ficha consultada não detalha o sortido nem confirma atividade atual; recomenda-se validação direta.",
+    description: "Diretório Go Africa Online lista a empresa na categoria de lojas de mobiliário, CP 62, Vila do Maio, telefone +238 255 16 97. Não foi encontrada confirmação independente recente nem catálogo; tratar como potencial contacto de baixa confiança e confirmar identidade, atividade e telefone.",
   },
 
   {
@@ -487,8 +487,8 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "São Vicente", municipality: "Mindelo", location: "Fonte Meio, Largo atrás da Enacol, Mindelo",
     phone: "+238 232 69 22", email: "hello@aoc.cv",
     source: "https://www.camara.cv/associados/vitrina-de-associados/art-afficial-concept-soc-unip-lda/",
-    sourceLabel: "Câmara de Comércio de Barlavento · " + researchDate,
-    description: "A ficha empresarial inclui importação e comércio de mobiliário, sofás, cadeiras e iluminação decorativa; situação indicada como ativa.",
+    sourceLabel: "Câmara de Comércio de Barlavento · ficha institucional consultada em 17-12-2026",
+    description: "A ficha institucional da Câmara de Comércio de Barlavento indica situação ativa, importação e comércio de mobiliário, sofás, cadeiras e iluminação decorativa, em Fonte Meio, Mindelo. Publica telefone +238 232 69 22 e email hello@aoc.cv. Dados empresariais e atividade corroborados pela fonte institucional.",
   },
   {
     id: "FUR-057", name: "Oficina de Carpintaria e Marcenaria Chico Pinto",
@@ -497,7 +497,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 241 25 15",
     source: "https://cabo-verde.cv/listing/oficina-de-carpintaria-e-marcenaria-chico-pinto/",
     sourceLabel: "Diretório Cabo-Verde.CV e Páginas Amarelas · " + researchDate,
-    description: "Oficina de carpintaria e marcenaria localizada em Palmeira, Sal. O diretório Cabo-Verde.CV publica o telefone +238 241 25 15; confirmar atividade e contacto antes de encaminhar pedidos.",
+    description: "Diretório Cabo-Verde.CV lista oficina de carpintaria e marcenaria em Palmeira, Sal, telefone +238 241 25 15. Não foi localizada confirmação oficial recente ou ficha independente; atividade e contacto atual por confirmar diretamente.",
   },
   {
     id: "FUR-058", name: "Oficina Carpintaria e Marcenaria C.S.M.",
@@ -505,7 +505,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Sal", municipality: "Sal", location: "Preguiça, ilha do Sal",
     source: "https://www.paginasamarelas.cv/search-results/oficina-carpintaria-e-marcenaria-csm",
     sourceLabel: "Páginas Amarelas de Cabo Verde · " + researchDate,
-    description: "Candidata identificada no diretório público de carpintarias e marcenarias, com localização em Preguiça. Contacto direto ainda não apresentado na página consultada.",
+    description: "Páginas Amarelas lista uma oficina de carpintaria e marcenaria C.S.M. na zona de Preguiça, ilha do Sal. Não foi encontrado telefone, email, website ou confirmação independente; nome e atividade permanecem por validar antes de prospeção.",
   },
 
   {
@@ -514,7 +514,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Santiago", municipality: "Praia", location: "Palmarejo, Praia",
     source: "https://cabo-verde.cv/listing/lc-producao-carpintaria/",
     sourceLabel: "Diretório Cabo Verde · " + researchDate,
-    description: "Candidata identificada como carpintaria no diretório público, com localização em Palmarejo, Praia. Não foi encontrado contacto direto na ficha consultada.",
+    description: "Diretório Cabo-Verde.CV lista LC Produção Carpintaria em Palmarejo, Praia, mas não apresenta contacto direto. Não foi encontrada confirmação independente recente; atividade, identidade e contacto permanecem por validar.",
   },
   {
     id: "FUR-061", name: "Carpintaria Art & Santos",
@@ -523,7 +523,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 951 90 82",
     source: "https://www.paginasamarelas.cv/business-category/carpintarias-e-marcenarias/business-details/534907-carpintaria-art-santos",
     sourceLabel: "Páginas Amarelas de Cabo Verde · " + researchDate,
-    description: "Ficha comercial identifica a empresa na categoria de carpintarias e marcenarias e publica telefone e localização em Praia.",
+    description: "Páginas Amarelas identifica Carpintaria Art & Santos na categoria de carpintarias e marcenarias, Praia, telefone +238 951 90 82. Não foi encontrada fonte institucional ou website próprio; confirmar atividade e morada detalhada diretamente.",
   },
   {
     id: "FUR-062", name: "Oficina Marcenaria e Estofos Rui Antunes",
@@ -532,7 +532,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 232 77 80",
     source: "https://cabo-verde.cv/listing/oficina-marcenaria-e-estofos-rui-antunes/",
     sourceLabel: "Diretório Cabo Verde · " + researchDate,
-    description: "Ficha pública identifica serviços de marcenaria e estofos, com morada de referência na Rua de São João e telefone.",
+    description: "Diretório Cabo-Verde.CV lista oficina de marcenaria e estofos na Rua de São João, Mindelo, telefone +238 232 77 80. Não foi localizada confirmação institucional recente; confirmar atividade e contacto antes de encaminhar pedidos.",
   },
   {
     id: "FUR-063", name: "Oficina Leite — Carpintaria, Marcenaria e Alumínios, Lda.",
@@ -541,7 +541,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 232 52 49", email: "oleite@cvtelecom.cv",
     source: "https://www.aneme.pt/site/wp-content/uploads/2018/09/ESTUDO_CABO-VERDE_2016.pdf",
     sourceLabel: "Estudo de caracterização empresarial de Cabo Verde · 2016",
-    description: "O estudo empresarial publicado em 2016 identifica a empresa, endereço, telefone e email, e descreve atividade de carpintaria e marcenaria em madeira. Dados são históricos e carecem de confirmação atual.",
+    description: "Estudo empresarial de 2016 identifica a Oficina Leite na Zona Industrial da Ribeira das Vinhas, Mindelo, telefone +238 232 52 49 e email oleite@cvtelecom.cv, com atividade de carpintaria, marcenaria e alumínios. Informação histórica com dez anos; não usar como contacto confirmado sem reconfirmação. Uma pesquisa recente não encontrou prova independente de atividade atual.",
   },
   {
     id: "FUR-064", name: "Carpintaria Careca",
@@ -549,7 +549,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Santiago", municipality: "Praia", location: "Quelém, Praia",
     source: "https://cabo-verde.cv/listing-category/carpentry-and-woodworking-shops/",
     sourceLabel: "Diretório Cabo Verde · " + researchDate,
-    description: "Candidata listada na categoria de carpintaria e marcenaria, com localização em Quelém, Praia. Contacto direto não identificado na página consultada.",
+    description: "Diretório Cabo-Verde.CV lista Carpintaria Careca em Quelém, Praia, na categoria de carpintaria e marcenaria. Não apresenta contacto direto e não foi encontrada confirmação independente recente; validar identidade, atividade e telefone.",
   },
   {
     id: "FUR-065", name: "Carpintaria & Construções Mendonça",
@@ -557,7 +557,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Sal", municipality: "Sal", location: "Rua Tanquinho, Santa Maria, ilha do Sal",
     source: "https://www.paginasamarelas.cv/search-results/carpintaria-arcangelo",
     sourceLabel: "Páginas Amarelas de Cabo Verde · " + researchDate,
-    description: "Candidata identificada no diretório público na categoria de carpintarias e marcenarias, com localização em Santa Maria. A designação inclui trabalhos de construção; contacto direto ainda não confirmado.",
+    description: "Páginas Amarelas apresenta uma referência a Carpintaria & Construções Mendonça em Santa Maria, Sal, mas a página consultada não fornece contacto direto nem prova recente de atividade. Nome, serviços e morada na Rua Tanquinho precisam de confirmação antes de prospeção.",
   },
 
   {
