@@ -1647,10 +1647,10 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     id: "FUR-186", name: "Steel, SARL",
     category: "Alumínio, bate-chapa e importação de materiais",
     island: "Santiago", islands: ["Santiago", "São Vicente"], municipality: "Praia e Mindelo", location: "Praia (referência WG93+4Q3); presença empresarial também referenciada em Mindelo",
-    phone: "+238 263 13 97 / +238 232 14 66",
+    phone: "+238 232 14 66", email: "steel_sv@cvtelecom.cv",
     source: "https://www.camara.cv/associados/vitrina-de-associados/steel-sarl/",
-    sourceLabel: "Câmara de Comércio de Barlavento e fichas comerciais públicas · consultadas em 17-12-2026",
-    description: "Empresa referenciada pela Câmara de Comércio como ativa, associada a alumínio, bate-chapa e importação. Existem referências comerciais na Praia e em São Vicente; confirmar qual contacto atende cada unidade e a oferta atual de perfis, chapas e serviços.",
+    sourceLabel: "Câmara de Comércio de Barlavento · situação Ativo, sede em Mindelo e contacto institucional · consultada em 17-12-2026",
+    description: "A Vitrina de Associados da Câmara de Comércio identifica a STEEL, SARL como ativa, sediada na Av. 5 de Julho, Mindelo, com telefone +238 232 14 66 e email steel_sv@cvtelecom.cv. A empresa trabalha alumínio, bate-chapa e importação; estudo empresarial de 2016 também a descreve como distribuidora de perfis metálicos. A antiga referência a uma sucursal na Praia carece de confirmação atual.",
   },
   {
     id: "FUR-187", name: "HEXALMAR — Perfis de Alumínio e Acessórios, Lda",
@@ -1685,7 +1685,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "São Vicente", municipality: "Mindelo", location: "Vila Nova, Mindelo, São Vicente",
     phone: "+238 231 61 72", email: "neveslda@hotmail.com",
     source: "https://www.aneme.pt/site/wp-content/uploads/2018/09/ESTUDO_CABO-VERDE_2016.pdf#page=182",
-    sourceLabel: "Estudo empresarial Cabo Verde 2016 · referência histórica; confirmar atividade e contactos",
+    sourceLabel: "Estudo empresarial Cabo Verde 2016 e Câmara de Comércio · situação atual indicada como INATIVO",
     description: "Empresa identificada num estudo empresarial de 2016 como prestadora de serralharia de alumínio, constituída em 2009 e sediada em Vila Nova, Mindelo. O estudo publica telefone e email, mas por ser uma fonte antiga é indispensável confirmar se continua ativa e se os contactos permanecem válidos.",
   },
   {
@@ -1695,7 +1695,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 232 20 89", email: "aluinox@sapo.cv",
     source: "https://www.aneme.pt/site/wp-content/uploads/2018/09/ESTUDO_CABO-VERDE_2016.pdf#page=98",
     sourceLabel: "Estudo empresarial Cabo Verde 2016 · referência histórica; confirmar atividade e contactos",
-    description: "Empresa identificada num estudo empresarial de 2016 como sociedade de serralharia de alumínio constituída em 2009, com sede em Chã de Alecrim, Mindelo. Telefone e email são referências históricas e precisam de confirmação antes de qualquer contacto comercial.",
+    description: "O estudo empresarial de 2016 identifica a atividade de serralharia de alumínio, telefone +238 232 20 89 e email aluinox@sapo.cv. Contudo, a Vitrina de Associados da Câmara de Comércio consultada em dezembro de 2026 assinala a empresa como INATIVA. Não abordar como potencial anunciante ativo sem confirmação direta de reativação.",
   },
   {
     id: "FUR-192", name: "Moreira Indústria & Filhos, Lda",
@@ -1719,7 +1719,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     id: "FUR-194", name: "Gesso & Perfil — Construções e Comércio, Lda",
     category: "Acabamentos interiores, drywall e tetos",
     island: "Santiago", islands: ["Santiago","Fogo"], municipality: "Praia e São Filipe", location: "Zona Industrial de Tira Chapéu, Praia; Achada Pato, Rua Farmácia, São Filipe, Fogo",
-    phone: "+238 263 10 75 / +238 938 79 37 (Praia); +238 281 46 09 / +238 938 23 91 (Fogo)", email: "comercial@gessoperfil.com / lojafogo@gessoperfil.com", website: "https://www.gessoeperfil.cv/contactos", source: "https://www.gessoeperfil.cv/contactos",
+    phone: "+238 263 10 75 / +238 938 79 47 / +238 938 79 37 (Praia); +238 281 46 09 / +238 938 23 91 (Fogo)", email: "comercial@gessoperfil.com / lojafogo@gessoperfil.com", website: "https://www.gessoeperfil.cv/contactos", source: "https://www.gessoeperfil.cv/contactos",
     sourceLabel: "Website oficial · contactos e delegação no Fogo consultados em 17-12-2026",
     description: "Empresa de construção a seco e acabamentos interiores, com contactos publicados para Praia e uma loja/delegação em São Filipe, ilha do Fogo. Trabalha soluções de drywall e acabamentos associados. É um potencial anunciante de serviços técnicos e fornecedor para obras e interiores; confirmar gama, disponibilidade e moradas."
   },
@@ -1773,7 +1773,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Boa Vista", municipality: "Boa Vista", location: "Cabeçada, Rabil, Boa Vista",
     phone: "+238 988 74 16",
     source: "https://inforpress.cv/en/ameartesoalcidesmoraisexibeprodutosartesanaisdaboavistanumaricaculturaetalentolocal",
-    sourceLabel: "Inforpress e ficha comercial pública em mapas · consultadas em 17-12-2026",
+    sourceLabel: "Inforpress 2025, imprensa de 2025 e ficha comercial pública em mapas · consultadas em 17-12-2026",
     description: "Atelier e loja de cerâmica tradicional em Rabil, associado ao oleiro Alcides Morais (Txita), com produção de peças em barro e atividades de transmissão de técnicas artesanais. A Inforpress identificou o artesão e a origem em Rabil; a ficha comercial publica telefone. Confirmar horários e condições de encomenda."
   },
   {
