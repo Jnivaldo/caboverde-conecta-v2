@@ -2576,6 +2576,42 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Website oficial do empreendimento para identificação e localização; telefone publicado em ficha comercial de mapas · consultado em 17-12-2026",
     notes: "A página oficial confirma o empreendimento Stella Maris Village na ilha do Maio e descreve villas e apartamentos em Calhetinha, entre as praias de Biches Rocha e Ponta Preta. O telefone +238 953 73 93 consta numa ficha comercial pública de mapas associada a Stella Maris Exclusive; confirmar se é o contacto comercial atual e se abrange todo o empreendimento. Divulgação apenas com contacto direto, sem intermediação de reservas ou pagamentos."
   },
+  {
+    id: "CV-NAT-0218",
+    name: "Auto Reparações Lopes, Lda.",
+    category: "Oficina automóvel, reparação e manutenção de motociclos e venda de peças",
+    island: "São Nicolau",
+    municipality: "Ribeira Brava",
+    location: "Ribeira Brava, ilha de São Nicolau, Cabo Verde",
+    phone: "+238 235 17 81",
+    sourceUrl: "https://www.camara.cv/associados/vitrina-de-associados/auto-reparacoes-lopes-lda/",
+    sourceLabel: "Câmara de Comércio de Barlavento · vitrina oficial de associados, situação Ativo · consultada em 17-12-2026",
+    notes: "A ficha institucional identifica a empresa como ativa e indica manutenção e reparação de veículos automóveis, motociclos, peças e acessórios. Publica o telefone como 2351781; normalizado para +238 235 17 81. A localização municipal é Ribeira Brava; morada de oficina mais específica a confirmar antes de contacto comercial."
+  },
+  {
+    id: "CV-NAT-0219",
+    name: "Restaurante Mar & Sol",
+    category: "Restauração e serviços de refeições",
+    island: "Maio",
+    municipality: "Vila do Maio",
+    location: "Em frente à Bomba Enacol, Avenida Amílcar Cabral, Vila do Maio",
+    phone: "+238 957 23 37",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Restaurante+Mar+e+Sol+Vila+do+Maio+Cabo+Verde",
+    sourceLabel: "Diretório comercial Cybo · listagem de restaurantes de Vila do Maio · consultado em 17-12-2026",
+    notes: "Listagem comercial publica o nome Restaurante Mar & Sol, localização em frente à Bomba Enacol na Avenida Amílcar Cabral e telefone 957 23 37. Confirmar grafia comercial, contacto e atividade atual diretamente com o estabelecimento."
+  },
+  {
+    id: "CV-NAT-0220",
+    name: "Restaurante Neptuno",
+    category: "Restauração",
+    island: "Maio",
+    municipality: "Vila do Maio",
+    location: "Avenida Amílcar Cabral, n.º 238, Vila do Maio",
+    phone: "+238 951 96 88",
+    sourceUrl: "https://www.tripadvisor.pt/Restaurant_Review-g2422862-d12282529-Reviews-Restaurante_Neptuno-Vila_do_Maio_Maio.html",
+    sourceLabel: "Tripadvisor · ficha pública de restaurante com telefone e morada · consultada em 17-12-2026",
+    notes: "Ficha pública de restaurante apresenta o telefone +238 951 96 88 e a morada Avenida Amílcar Cabral 238, Vila do Maio. Confirmar contacto e atividade atual antes de abordagem comercial."
+  },
 ]; 
 
 export const nationalProspectingResearchMeta = {
