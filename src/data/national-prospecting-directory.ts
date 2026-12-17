@@ -1587,6 +1587,54 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Tripadvisor · ficha pública do restaurante",
     notes: "Ficha identifica o estabelecimento como restaurante/bar em Morro e publica telefone e email. Confirmar diretamente atividade e serviços atuais."
   },
+  {
+    id: "CV-NAT-0135",
+    name: "Ady & Juju",
+    category: "Restaurante e gastronomia cabo-verdiana",
+    island: "Santo Antão",
+    municipality: "Paul",
+    location: "Fajã de Cima, Vale do Paul, ilha de Santo Antão",
+    phone: "+238 594 15 28",
+    sourceUrl: "",
+    sourceLabel: "Google Maps · ficha comercial local",
+    notes: "Ficha comercial local identifica restaurante de cozinha cabo-verdiana em Fajã de Cima e publica contacto telefónico. Confirmar diretamente horário, serviços e disponibilidade."
+  },
+  {
+    id: "CV-NAT-0136",
+    name: "Morabeza Gaius Tourism — Morabeza Beachclub",
+    category: "Restaurante, bar e turismo",
+    island: "Santo Antão",
+    municipality: "Porto Novo",
+    location: "Praia de Topo, Porto Novo, ilha de Santo Antão",
+    phone: "+238 593 25 24",
+    sourceUrl: "",
+    sourceLabel: "Google Maps · ficha comercial local",
+    notes: "Ficha comercial local identifica restaurante junto à Praia de Topo e publica telefone e localização. Confirmar diretamente a designação comercial, serviços turísticos e disponibilidade."
+  },
+  {
+    id: "CV-NAT-0137",
+    name: "Pé d'Dragoeiro",
+    category: "Restaurante e comida tradicional",
+    island: "Santo Antão",
+    municipality: "Paul",
+    location: "Lombo Gaspar, Cidade das Pombas, Paul, ilha de Santo Antão",
+    phone: "+238 992 72 67",
+    sourceUrl: "",
+    sourceLabel: "Google Maps · ficha comercial local",
+    notes: "Ficha comercial local identifica restaurante familiar em Lombo Gaspar, Cidade das Pombas, e publica contacto telefónico. Confirmar diretamente horários e serviços."
+  },
+  {
+    id: "CV-NAT-0138",
+    name: "Aldeia Ti Gust",
+    category: "Produtos locais, doces, licores e restauração",
+    island: "Santo Antão",
+    municipality: "Porto Novo",
+    location: "Covão, Tarrafal de Monte Trigo, ilha de Santo Antão",
+    phone: "+238 986 00 07",
+    sourceUrl: "https://visitsantoantao.net/portfolio-item/aldeia-ti-gust/",
+    sourceLabel: "Visit Santo Antão · ficha de produtos locais",
+    notes: "Ficha turística identifica a empresa, localização, contacto, produção de doces e licores com ingredientes de Santo Antão, e serviços de restauração e animação turística."
+  },
 ];
 
 export const nationalProspectingResearchMeta = {
