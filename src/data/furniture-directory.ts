@@ -792,6 +792,42 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     description: "Empresa identificada publicamente como marcenaria na cidade da Praia. Não foi encontrado contacto direto nem morada detalhada; confirmar serviços, endereço e atividade atual.",
   },
 
+  {
+    id: "FUR-093", name: "Carpintaria Domingos Vitória",
+    category: "Carpintaria e marcenaria",
+    island: "Santiago", municipality: "Praia", location: "Safende, Praia",
+    phone: "+238 911 67 62",
+    source: "https://www.paginasamarelas.cv/business-category/carpintarias-e-marcenarias/business-details/516773-carpintaria-domingos-vitoria",
+    sourceLabel: "Páginas Amarelas de Cabo Verde · " + researchDate,
+    description: "Ficha comercial identifica uma carpintaria em Safende, Praia, e publica telefone móvel. Diretório assinala o negócio como não verificado; confirmar atividade e contacto.",
+  },
+  {
+    id: "FUR-094", name: "Oficina de Carpintaria Eduardo Alves",
+    category: "Carpintaria e trabalhos em madeira",
+    island: "Santiago", municipality: "Praia", location: "Praia, ilha de Santiago",
+    phone: "+238 981 67 14",
+    source: "https://www.paginasamarelas.cv/business-category/null/business-details/516674-oficina-de-carpintaria-eduardo-alves",
+    sourceLabel: "Páginas Amarelas de Cabo Verde · " + researchDate,
+    description: "Ficha comercial identifica uma oficina de carpintaria na Praia e publica telefone móvel. O diretório classifica o negócio como não verificado; confirmar morada e atividade atual.",
+  },
+  {
+    id: "FUR-095", name: "Carpintaria Faria",
+    category: "Carpintaria e marcenaria",
+    island: "Santiago", municipality: "Praia", location: "Calabaceira, Praia",
+    phone: "+238 919 70 23",
+    source: "https://www.paginasamarelas.cv/business-category/null/business-details/516725-carpintaria-faria",
+    sourceLabel: "Páginas Amarelas de Cabo Verde · " + researchDate,
+    description: "Ficha comercial identifica carpintaria em Calabaceira, Praia, com telefone móvel. Negócio não verificado pelo diretório; confirmar atividade e serviços.",
+  },
+  {
+    id: "FUR-096", name: "Oficina de Idith Borges",
+    category: "Fabrico artesanal de mobiliário e carpintaria",
+    island: "Santiago", municipality: "Interior de Santiago", location: "Interior da ilha de Santiago, Cabo Verde",
+    source: "https://www.youtube.com/watch?v=5op68O88HwE",
+    sourceLabel: "DW Português para África · reportagem de 8 de setembro de 2022",
+    description: "Reportagem da DW documenta Idith Borges, carpinteira que criou uma oficina no interior de Santiago e fabrica mobiliário. Não foi encontrado telefone nem localidade específica; registo de pesquisa para posterior identificação e validação.",
+  },
+
 ];
 
 export const furnitureDirectoryResearchNotes = {
