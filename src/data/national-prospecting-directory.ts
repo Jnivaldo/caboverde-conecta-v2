@@ -1515,6 +1515,78 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Google Maps · ficha comercial local",
     notes: "Ficha comercial local identifica prestador de serviços eletrotécnicos e de climatização, com contacto e referência de localização. Confirmar diretamente os serviços e a disponibilidade."
   },
+  {
+    id: "CV-NAT-0129",
+    name: "Pousada Oásis",
+    category: "Alojamento rural e restauração",
+    island: "Santo Antão",
+    municipality: "Paul",
+    location: "Pico da Cruz, Paul, ilha de Santo Antão",
+    phone: "+238 959 06 91",
+    sourceUrl: "https://visitsantoantao.net/portfolio-item/pousada-oasis/",
+    sourceLabel: "Visit Santo Antão · ficha de alojamento e restauração",
+    notes: "Ficha turística identifica a pousada, localização, contacto, capacidade de alojamento e serviço de refeições. Gerida pela Organização Social para o Desenvolvimento de Pico da Cruz."
+  },
+  {
+    id: "CV-NAT-0130",
+    name: "Chez Sandro & Aracy",
+    category: "Alojamento, restaurante e bar",
+    island: "Santo Antão",
+    municipality: "Paul",
+    location: "Cabo de Ribeira, Paul, ilha de Santo Antão",
+    phone: "+238 223 19 41 / +238 981 24 78",
+    sourceUrl: "https://visitsantoantao.net/portfolio-item/chez-sandro/",
+    sourceLabel: "Visit Santo Antão · ficha de alojamento e restauração",
+    notes: "Ficha turística apresenta contactos, localização, alojamento com 18 camas, restaurante, bar, jardim e terraço."
+  },
+  {
+    id: "CV-NAT-0131",
+    name: "Residencial Bar Restaurante Antilhas",
+    category: "Alojamento, restaurante e bar",
+    island: "Santo Antão",
+    municipality: "Porto Novo",
+    location: "Alto Peixinho, Porto Novo, ilha de Santo Antão",
+    phone: "+238 222 11 93 / +238 996 49 65",
+    sourceUrl: "https://visitsantoantao.net/portfolio-item/residencial-bar-restaurante-antilhas/",
+    sourceLabel: "Visit Santo Antão · ficha de alojamento e restauração",
+    notes: "Ficha turística identifica a residencial, contactos, localização, 22 camas e serviços de restaurante e bar."
+  },
+  {
+    id: "CV-NAT-0132",
+    name: "Amélia Ramos — Renda Brava",
+    category: "Artesanato, rendas e bordados",
+    island: "Brava",
+    municipality: "Nova Sintra",
+    location: "Largo da Praça, Nova Sintra, ilha Brava",
+    phone: "+238 583 10 19",
+    sourceUrl: "https://visitbrava.net/portfolio-item/produtos-locais/",
+    sourceLabel: "Visit Brava · ficha de produtos locais e artesanato",
+    notes: "Ficha turística identifica Amélia Ramos como artesã de rendas e bordados, com localização e contacto público. Confirmar diretamente catálogo e disponibilidade."
+  },
+  {
+    id: "CV-NAT-0133",
+    name: "Pousada Lugar Vivis",
+    category: "Alojamento, restauração e serviços turísticos",
+    island: "Brava",
+    municipality: "Nova Sintra",
+    location: "Vila Nova Sintra, ilha Brava",
+    phone: "+238 285 25 62 / +238 994 40 33",
+    sourceUrl: "https://bravanuticiafresco.webnode.pt/publicidade/",
+    sourceLabel: "Brava Notícia Fresco · diretório comercial local",
+    notes: "Publicação comercial local identifica a pousada, responsável, localização, telefones e serviços de alojamento, bar/restaurante e cyber café. Fonte antiga; confirmar se mantém atividade e contactos."
+  },
+  {
+    id: "CV-NAT-0134",
+    name: "Casa Blanca — Morro",
+    category: "Restaurante, bar e café",
+    island: "Maio",
+    municipality: "Morro",
+    location: "Morro 001, Morro, ilha do Maio",
+    phone: "+238 972 25 37",
+    sourceUrl: "https://www.tripadvisor.com.br/Restaurant_Review-g12875614-d26799763-Reviews-Casa_Blanca-Morro_Maio.html",
+    sourceLabel: "Tripadvisor · ficha pública do restaurante",
+    notes: "Ficha identifica o estabelecimento como restaurante/bar em Morro e publica telefone e email. Confirmar diretamente atividade e serviços atuais."
+  },
 ];
 
 export const nationalProspectingResearchMeta = {
