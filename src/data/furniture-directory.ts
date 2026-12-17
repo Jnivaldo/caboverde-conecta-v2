@@ -2216,7 +2216,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
 
 
   {
-    id: "FUR-243", name: "Casa Alves – José Joaquim Alves Jº HRS, Lda.",
+    id: "FUR-255", name: "Casa Alves – José Joaquim Alves Jº HRS, Lda.",
     category: "Comércio de materiais de construção, ferragens, vidros e equipamento sanitário",
     island: "São Nicolau", municipality: "Ribeira Brava", location: "Ribeira Brava, São Nicolau; morada de correspondência indicada em Mindelo",
     phone: "+238 235 11 64",
@@ -2226,7 +2226,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     description: "Associado ativo da Câmara de Comércio, com sede indicada na ilha de São Nicolau. Atividade principal: importação e comercialização de materiais de construção, ferragens, vidros e equipamento sanitário. A ficha institucional publica telefone e email; confirmar a morada de atendimento em Ribeira Brava antes de contacto presencial."
   },
   {
-    id: "FUR-244", name: "Drogaria Nacional",
+    id: "FUR-256", name: "Drogaria Nacional",
     category: "Ferragens, ferramentas, equipamentos de proteção e materiais para construção e manutenção",
     island: "Santiago", municipality: "Praia", location: "Achada Grande Trás, nº 4091, Pavilhão 006, Praia",
     phone: "+238 346 38 50 / +238 991 35 08",
