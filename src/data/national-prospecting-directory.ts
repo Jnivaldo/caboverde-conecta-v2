@@ -1035,7 +1035,7 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Visit São Nicolau · diretório de guias turísticos",
     notes: "Listado pelo diretório turístico de São Nicolau como guia, com telefone publicado. A fonte não especifica a localidade-base; confirmar nome completo, área de atuação, serviços e disponibilidade."
   },
- ];
+];
 
 export const nationalProspectingResearchMeta = {
   consultedAt: "2026-12-17",
