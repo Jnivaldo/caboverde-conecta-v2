@@ -290,10 +290,10 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     category: "Loja de móveis e mobiliário para casa e escritório",
     island: "Santiago", municipality: "Praia", location: "Fazenda, perto da Câmara Municipal, Praia",
     phone: "+238 580 69 00", email: "casademoveis6000@gmail.com",
-    website: "https://www.facebook.com/casademoveis238",
-    source: "https://www.google.com/maps/search/?api=1&query=Made+In+Cabo+Verde+Casa+de+Moveis+Praia",
-    sourceLabel: "Ficha comercial pública e página social · " + researchDate,
-    description: "Loja de mobiliário para casa, com presença pública na Fazenda, Praia. A página social é indicada como canal público da empresa.",
+    website: "https://www.casademoveis.cv/",
+    source: "https://www.casademoveis.cv/",
+    sourceLabel: "Website oficial da empresa e ficha comercial pública · consultados em 2026-12-17",
+    description: "Fabricante e loja de mobiliário com produção em Cabo Verde, incluindo sofás, quartos e decoração para casa e escritório. O website oficial apresenta a marca como fabricante local; a ficha comercial identifica o showroom na Fazenda, perto da Câmara Municipal da Praia, e o telefone +238 580 69 00. Confirmar morada da fábrica, horários e condições de garantia diretamente com a empresa.",
   },
   {
     id: "FUR-035", name: "Casa Confort",
@@ -1479,6 +1479,15 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     source: "https://novitacaboverde.com/pt",
     sourceLabel: "Website oficial Novita Cabo Verde · consultado em 2026-12-17",
     description: "Filial da marca Novita na ilha do Sal, presente em Cabo Verde desde 2018. O website oficial apresenta mobiliário, tapetes, iluminação, acessórios, camas box spring, eletrónica e cozinhas feitas à medida. Confirmar morada exata, horário e disponibilidade atual de cada linha de produtos.",
+  },
+
+  {
+    id: "FUR-169", name: "Casa das Marias — Jany Carla Ramos Brito",
+    category: "Carpintaria artesanal e mobiliário feito à mão",
+    island: "Sal", municipality: "Palmeira", location: "Vila da Palmeira, ilha do Sal",
+    source: "https://www.anacao.cv/noticia/2026/04/03/mae-mulher-e-carpinteira-jany-e-as-suas-transformacoes-com-madeiras0001/",
+    sourceLabel: "A Nação · reportagem de 03-04-2026 sobre a carpinteira e o projeto Casa das Marias",
+    description: "Projeto de carpintaria artesanal desenvolvido por Jany Carla Ramos Brito na vila da Palmeira. A reportagem de abril de 2026 refere produção de camas, cadeiras, mesas, sofás, estantes, guarda-fatos e peças decorativas para eventos, utilizando paletes, madeira e MDF. A atividade é conciliada com outro emprego e ainda não foi confirmada uma oficina/loja aberta ao público; não foi encontrado telefone comercial direto. Contacto e disponibilidade de encomendas por confirmar.",
   },
 
 ]; 
