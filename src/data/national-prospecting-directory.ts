@@ -672,8 +672,7 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://www.garantia.cv/pt/empresas/saude/rede_prestadores_em_cabo_verde/Paginas/Rede-Medica-Cabo-Verde.aspx",
     sourceLabel: "Rede médica publicada pela Garantia Seguros",
     notes: "Prestador listado na rede médica com dois contactos; confirmar morada detalhada e atividade atual."
-  }
-
+  },
   {
     id: "CV-NAT-0058",
     name: "Kulor Café, Sociedade Unipessoal, Lda.",
@@ -685,18 +684,6 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://kulor-cafe.com/",
     sourceLabel: "Website oficial da empresa e OpenStreetMap",
     notes: "Estabelecimento com café/bar, mercearia e apartamentos para alojamento. O website publica 981 13 03; diretório externo apresenta também 255 21 16, a confirmar diretamente."
-  },
-  {
-    id: "CV-NAT-0059",
-    name: "São Nicolau Diving",
-    category: "Mergulho, formação e experiências marítimas",
-    island: "São Nicolau",
-    municipality: "Tarrafal de São Nicolau",
-    location: "Casa do Pescador, Avenida Assis Cadório, Tarrafal de São Nicolau, Cabo Verde",
-    phone: "+238 975 46 56",
-    sourceUrl: "https://www.saonicolaudiving.com/visit-us",
-    sourceLabel: "Website oficial da empresa",
-    notes: "Centro de mergulho que anuncia atividades, cursos e eventos privados; website informa funcionamento durante todo o ano."
   },
   {
     id: "CV-NAT-0060",
