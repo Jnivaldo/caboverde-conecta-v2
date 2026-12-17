@@ -10,7 +10,7 @@
 export type AgencyProspect = {
   id: string;
   name: string;
-  role: "Imobiliária" | "Promotor imobiliário" | "Portal/agregador";
+  role: "Imobiliária" | "Promotor imobiliário" | "Construtora" | "Portal/agregador";
   knownIslands: string[];
   website: string;
   sourceUrl: string;
@@ -387,4 +387,193 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     onboardingPriority: "Alta",
     verification: "Confirmar se a atividade atual inclui mediação imobiliária licenciada, além de construção, antes do onboarding."
   }
+  ,
+  {
+    id: "CV-DEV-TECNICIL",
+    name: "Tecnicil Imobiliária",
+    role: "Promotor imobiliário",
+    knownIslands: ["Santiago", "Sal", "Boa Vista"],
+    website: "",
+    sourceUrl: "https://www.tecnicil.cv/",
+    publicFootprint: "Empresa de promoção imobiliária residencial e turística, com projetos de urbanização, apartamentos e espaços comerciais; presença empresarial na Praia.",
+    onboardingPriority: "Alta",
+    verification: "Confirmar site e contactos oficiais, empreendimentos ativos, unidades disponíveis e autorização para cada anúncio."
+  },
+  {
+    id: "CV-DEV-OCEANICA",
+    name: "Oceânica Imobiliária",
+    role: "Promotor imobiliário",
+    knownIslands: ["Santiago"],
+    website: "https://oceanica.cv/",
+    sourceUrl: "https://oceanica.cv/pt/about",
+    publicFootprint: "Apresenta atividade integrada de arquitetura, construção e promoção imobiliária, com projetos residenciais na Praia.",
+    onboardingPriority: "Alta",
+    verification: "Confirmar licença aplicável, entidade, unidades disponíveis e condições de comercialização de cada projeto."
+  },
+  {
+    id: "CV-DEV-GARCA-REAL",
+    name: "Garça Real - Gestão e Mediação Imobiliária, SA",
+    role: "Promotor imobiliário",
+    knownIslands: ["Santiago", "Sal", "Boa Vista"],
+    website: "https://garcareal.cv/",
+    sourceUrl: "https://garcareal.cv/quem-somos/",
+    publicFootprint: "Declara desenvolver e gerir empreendimentos residenciais, turísticos, industriais e comerciais, além de serviços de mediação.",
+    onboardingPriority: "Alta",
+    verification: "Confirmar projetos com unidades comercializáveis, licença de mediação quando aplicável e autorização de publicação."
+  },
+  {
+    id: "CV-DEV-VITORIA",
+    name: "Vitória Construção & Mediação Imobiliária, SA",
+    role: "Promotor imobiliário",
+    knownIslands: ["Santiago"],
+    website: "https://www.vitoriacaboverde.com/",
+    sourceUrl: "https://www.vitoriacaboverde.com/quem-somos",
+    publicFootprint: "Empresa constituída na Praia; apresenta construção de edifícios, loteamentos, mediação e promoção de empreendimentos.",
+    onboardingPriority: "Alta",
+    verification: "Confirmar alvará de construção, licença de mediação aplicável e portefólio atualmente disponível."
+  },
+  {
+    id: "CV-DEV-SINA",
+    name: "Sina Imobiliária, Lda",
+    role: "Promotor imobiliário",
+    knownIslands: ["São Vicente"],
+    website: "https://sinaimobiliaria.cv/",
+    sourceUrl: "https://sinaimobiliaria.cv/quem-somos/",
+    publicFootprint: "Apresenta projetos próprios para venda e arrendamento e serviços de intermediação imobiliária em São Vicente.",
+    onboardingPriority: "Alta",
+    verification: "Confirmar licença atual, empreendimentos e unidades disponíveis, e autorização comercial para os anúncios."
+  },
+  {
+    id: "CV-DEV-DEVOTAL",
+    name: "Devotal Imobiliária, Lda",
+    role: "Promotor imobiliário",
+    knownIslands: ["São Vicente"],
+    website: "",
+    sourceUrl: "https://boe.incv.cv/Bulletins/View?id=89948",
+    publicFootprint: "Resolução oficial de fevereiro de 2026 aprova minuta de convenção para o projeto Baía de João d'Évora, em São Vicente.",
+    onboardingPriority: "Alta",
+    verification: "Contactar a empresa e Cabo Verde TradeInvest; confirmar assinatura da convenção, fase do projeto, unidades e calendário comercial."
+  },
+  {
+    id: "CV-DEV-SIMOVEL",
+    name: "SIMÓVEL - Sociedade Imobiliária, S.A.",
+    role: "Promotor imobiliário",
+    knownIslands: ["Santiago"],
+    website: "",
+    sourceUrl: "https://www.caboverde-info.com/eng/Modern-Economy/Companies/classificacao-das-actividades-economicas-cae/6810-actividades-imobiliarias-por-conta-propria",
+    publicFootprint: "Identificada em diretório empresarial e em referências públicas como braço imobiliário com atividade de desenvolvimento e comercialização.",
+    onboardingPriority: "Alta",
+    verification: "Confirmar presença institucional atual, projetos e unidades disponíveis, entidade legal e autorização de publicação."
+  },
+  {
+    id: "CV-DEV-VALUE-HOMES",
+    name: "Value Homes",
+    role: "Promotor imobiliário",
+    knownIslands: ["Santiago"],
+    website: "",
+    sourceUrl: "https://valuehomes.cv/",
+    publicFootprint: "Presença empresarial na Praia associada ao projeto Ponte Praia, em Palha Sé.",
+    onboardingPriority: "Alta",
+    verification: "Confirmar site oficial, entidade responsável, fase do projeto e disponibilidade real das unidades."
+  },
+  {
+    id: "CV-CONSTR-SGL",
+    name: "SGL",
+    role: "Construtora",
+    knownIslands: ["Santo Antão", "São Vicente", "Sal", "Boa Vista", "Santiago", "Fogo"],
+    website: "",
+    sourceUrl: "https://igotci-backend.gov.cv/uploads/1_Rel_Empres_Alvara_Valido_Fev2026_5bc4d0b927.pdf#page=1",
+    publicFootprint: "Empresa de construção com presença multi-ilha referida em fontes empresariais; validar o alvará na lista oficial da IGOTCI.",
+    onboardingPriority: "Média",
+    verification: "Confirmar alvará e classe/subcategorias atuais, carteira de obras e se possui imóveis próprios para comercialização."
+  },
+  {
+    id: "CV-CONSTR-MCV",
+    name: "MCV - Marpe Cabo Verde Construções, S.A.",
+    role: "Construtora",
+    knownIslands: ["Santiago"],
+    website: "",
+    sourceUrl: "https://igotci-backend.gov.cv/uploads/1_Rel_Empres_Alvara_Valido_Fev2026_5bc4d0b927.pdf#page=1",
+    publicFootprint: "Consta da relação de empresas detentoras de alvará consultada em fevereiro de 2026, com sede indicada na Praia.",
+    onboardingPriority: "Média",
+    verification: "Reconfirmar alvará, classe e atividade atual; abordar apenas para imóveis próprios ou projetos autorizados para venda."
+  },
+  {
+    id: "CV-CONSTR-CONSFER",
+    name: "CONSFER, Lda",
+    role: "Construtora",
+    knownIslands: ["Santiago"],
+    website: "",
+    sourceUrl: "https://igotci-backend.gov.cv/uploads/1_Rel_Empres_Alvara_Valido_Fev2026_5bc4d0b927.pdf#page=2",
+    publicFootprint: "Consta da relação de empresas detentoras de alvará consultada em fevereiro de 2026, município da Praia.",
+    onboardingPriority: "Média",
+    verification: "Reconfirmar alvará e atividade atual; distinguir empreiteiro de promotor ou vendedor de imóveis."
+  },
+  {
+    id: "CV-CONSTR-SCI-SPENCER",
+    name: "SCI - Spencer Construções e Imobiliária, Lda",
+    role: "Construtora",
+    knownIslands: ["Santo Antão"],
+    website: "",
+    sourceUrl: "https://igotci-backend.gov.cv/uploads/1_Rel_Empres_Alvara_Valido_Fev2026_5bc4d0b927.pdf#page=1",
+    publicFootprint: "Consta da relação de empresas detentoras de alvará consultada em fevereiro de 2026, com município indicado em Ribeira Grande.",
+    onboardingPriority: "Alta",
+    verification: "Confirmar alvará de construção e licença de mediação, se aplicável; identificar projetos e imóveis próprios comercializáveis."
+  },
+  {
+    id: "CV-CONSTR-PD-ENG",
+    name: "PD Engenharia e Construção, Lda",
+    role: "Construtora",
+    knownIslands: ["Santiago"],
+    website: "",
+    sourceUrl: "https://igotci-backend.gov.cv/uploads/1_Rel_Empres_Alvara_Valido_Fev2026_5bc4d0b927.pdf#page=2",
+    publicFootprint: "Consta da relação de alvarás consultada em fevereiro de 2026, município da Praia.",
+    onboardingPriority: "Média",
+    verification: "Confirmar alvará, classe e subcategorias atuais; perguntar se tem projetos próprios ou clientes promotores."
+  },
+  {
+    id: "CV-CONSTR-C-TE",
+    name: "C-TE - Engenharia e Construção, Lda",
+    role: "Construtora",
+    knownIslands: ["Santiago"],
+    website: "",
+    sourceUrl: "https://igotci-backend.gov.cv/uploads/1_Rel_Empres_Alvara_Valido_Fev2026_5bc4d0b927.pdf#page=2",
+    publicFootprint: "Consta da relação de alvarás consultada em fevereiro de 2026, município da Praia.",
+    onboardingPriority: "Média",
+    verification: "Confirmar alvará e capacidade atual; qualificar como parceiro comercial apenas se representar imóveis ou empreendimentos."
+  },
+  {
+    id: "CV-CONSTR-SBM",
+    name: "SBM Construções, Lda",
+    role: "Construtora",
+    knownIslands: ["Santiago"],
+    website: "",
+    sourceUrl: "https://igotci-backend.gov.cv/uploads/1_Rel_Empres_Alvara_Valido_Fev2026_5bc4d0b927.pdf#page=2",
+    publicFootprint: "Consta da relação de alvarás consultada em fevereiro de 2026, município da Praia.",
+    onboardingPriority: "Média",
+    verification: "Confirmar alvará e atividade atual; só integrar anúncios de imóveis com autorização do titular."
+  },
+  {
+    id: "CV-CONSTR-IDEIA-PROJECTOS",
+    name: "Ideia Projectos, Lda",
+    role: "Construtora",
+    knownIslands: ["Boa Vista"],
+    website: "",
+    sourceUrl: "https://igotci-backend.gov.cv/uploads/1_Rel_Empres_Alvara_Valido_Fev2026_5bc4d0b927.pdf#page=2",
+    publicFootprint: "Consta da relação de alvarás consultada em fevereiro de 2026, município da Boa Vista.",
+    onboardingPriority: "Média",
+    verification: "Confirmar se exerce construção, projeto ou promoção imobiliária e validar o alvará atual."
+  },
+  {
+    id: "CV-CONSTR-ARMANDO-CUNHA",
+    name: "Armando Cunha, S.A.",
+    role: "Construtora",
+    knownIslands: ["Santiago"],
+    website: "",
+    sourceUrl: "https://igotci-backend.gov.cv/uploads/1_Rel_Empres_Alvara_Valido_Fev2026_5bc4d0b927.pdf#page=1",
+    publicFootprint: "Nome incluído na relação oficial de empresas detentoras de alvará consultada em fevereiro de 2026.",
+    onboardingPriority: "Média",
+    verification: "Confirmar presença e atividade em Cabo Verde, alvará atual e eventual carteira de imóveis próprios."
+  }
+
 ];
