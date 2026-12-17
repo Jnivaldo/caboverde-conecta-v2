@@ -2214,6 +2214,82 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     description: "Empresa identificada no registo oficial de operadores de construção com localização na ilha Brava e título indicado como válido até 21-08-2027. O documento consultado não disponibiliza telefone ou morada detalhada; confirmar os dados junto da empresa antes de qualquer contacto comercial."
   },
 
+
+  {
+    id: "FUR-243", name: "Casa Alves – José Joaquim Alves Jº HRS, Lda.",
+    category: "Comércio de materiais de construção, ferragens, vidros e equipamento sanitário",
+    island: "São Nicolau", municipality: "Ribeira Brava", location: "Ribeira Brava, São Nicolau; morada de correspondência indicada em Mindelo",
+    phone: "+238 235 11 64",
+    email: "arealves@cvtelecom.cv",
+    source: "https://www.camara.cv/associados/vitrina-de-associados/jose-joaquim-alves-jo-hrs-lda-casa-alves/",
+    sourceLabel: "Câmara de Comércio de Barlavento · vitrina oficial de associados · consultada em 17-12-2026",
+    description: "Associado ativo da Câmara de Comércio, com sede indicada na ilha de São Nicolau. Atividade principal: importação e comercialização de materiais de construção, ferragens, vidros e equipamento sanitário. A ficha institucional publica telefone e email; confirmar a morada de atendimento em Ribeira Brava antes de contacto presencial."
+  },
+  {
+    id: "FUR-244", name: "Drogaria Nacional",
+    category: "Ferragens, ferramentas, equipamentos de proteção e materiais para construção e manutenção",
+    island: "Santiago", municipality: "Praia", location: "Achada Grande Trás, nº 4091, Pavilhão 006, Praia",
+    phone: "+238 346 38 50 / +238 991 35 08",
+    email: "comercial01@drogarianacional.cv",
+    source: "https://www.drogarianacional.cv/",
+    sourceLabel: "Website oficial · consultado em 17-12-2026",
+    description: "Fornecedor orientado a profissionais da construção, serralharia, carpintaria, indústria e manutenção. O website oficial apresenta catálogo de ferramentas, EPI, automatismos e consumíveis, endereço, contactos e catálogo 2026. Potencial anunciante de materiais e serviços técnicos."
+  },
+  {
+    id: "FUR-245", name: "VIAC – Comércio, Importação e Exportação, Lda.",
+    category: "Comércio por grosso de materiais de construção, ferragens, vidros e equipamento sanitário",
+    island: "São Vicente", municipality: "Mindelo", location: "Avenida do Poder Local, Ribeira da Craquinha, Mindelo",
+    email: "viacimpexp@gmail.com",
+    source: "https://www.camara.cv/associados/vitrina-de-associados/viac-comercio-importacao-e-exportacao-lda/",
+    sourceLabel: "Câmara de Comércio de Barlavento · vitrina oficial de associados · consultada em 17-12-2026",
+    description: "Empresa identificada como associada ativa da Câmara de Comércio, com atividade de importação e comercialização de materiais de construção, ferragens, vidros e equipamento sanitário. A ficha institucional publica email e localização; telefone direto não indicado na página consultada."
+  },
+  {
+    id: "FUR-246", name: "PROLAR – Materiais, Soluções e Serviços",
+    category: "Materiais de construção, ferragens, vidros e equipamento sanitário",
+    island: "São Vicente", municipality: "Mindelo", location: "Ribeirinha, Mindelo",
+    phone: "+238 232 35 50",
+    email: "prolarcv@gmail.com",
+    source: "https://www.camara.cv/associados/vitrina-de-associados/prolar-materiais-solucoes-e-servicos/",
+    sourceLabel: "Câmara de Comércio de Barlavento · vitrina oficial de associados · consultada em 17-12-2026",
+    description: "Empresa identificada como associada da Câmara de Comércio, com atividade de importação e comercialização de materiais de construção, ferragens, vidros e equipamento sanitário. A ficha institucional publica telefone, email e localização em Ribeirinha, Mindelo."
+  },
+  {
+    id: "FUR-247", name: "Garas & Obras, Construção e Transporte, Lda.",
+    category: "Construção civil, transporte e fornecimento de materiais e equipamentos",
+    island: "Maio", municipality: "Calheta", location: "Calheta, ilha do Maio",
+    phone: "+238 911 42 74 / +238 935 02 42",
+    source: "https://www.paginasamarelas.cv/business-category/construo-e-obras-publicas-materiais-e-equipamentos/business-details/516645-garas-obras-construcao-e-transporte-lda",
+    sourceLabel: "Páginas Amarelas de Cabo Verde · ficha comercial pública consultada em 17-12-2026",
+    description: "Empresa listada em Calheta do Maio na categoria de construção e obras públicas — materiais e equipamentos. A ficha pública apresenta dois contactos móveis, mas não tem morada detalhada nem confirmação de atividade; validar serviços e localização antes da abordagem."
+  },
+  {
+    id: "FUR-248", name: "Oficina de Torno Ail",
+    category: "Serviços de torno, usinagem e apoio à reparação mecânica",
+    island: "Santiago", municipality: "Praia", location: "Em frente à Gráfica da Praia, zona de Tira Chapéu",
+    phone: "+238 593 68 79",
+    source: "https://www.google.com/maps/search/?api=1&query=Oficina+de+Torno+Ail+Praia+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Pequena oficina identificada na Praia, em frente à Gráfica da Praia. A ficha pública classifica o negócio como reparação e manutenção automóvel; o nome sugere trabalhos de torno, mas essa especialidade deve ser confirmada diretamente. Contacto telefónico publicado."
+  },
+  {
+    id: "FUR-249", name: "JBC, Lda.",
+    category: "Materiais de construção, ferramentas e artigos para coberturas",
+    island: "Santiago", municipality: "Praia", location: "Rua 5 de Julho, Plateau, Praia",
+    phone: "+238 261 13 69",
+    source: "https://www.google.com/maps/search/?api=1&query=JBC+Lda+Rua+5+de+Julho+Praia+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Estabelecimento comercial no Plateau, listado como fornecedor de materiais de construção e artigos para coberturas/telhados. A presença comercial comunica uma oferta de ferramentas e artigos para casa e construção; confirmar catálogo e contacto comercial."
+  },
+  {
+    id: "FUR-250", name: "Tecla Projetos e Obras",
+    category: "Arquitetura, projetos e acompanhamento de obras",
+    island: "Boa Vista", municipality: "Sal Rei", location: "Sal Rei, ilha da Boa Vista",
+    source: "https://www.paginasamarelas.cv/search-results/tecla-projetos-e-obras-",
+    sourceLabel: "Páginas Amarelas de Cabo Verde · resultado de pesquisa comercial consultado em 17-12-2026",
+    description: "Atividade listada na categoria de arquitetura e estudos de projetos, com localização em Sal Rei, Boa Vista. A ficha de pesquisa não disponibiliza contacto direto nem detalhe de serviços; confirmar nome legal, portefólio, contacto e atividade atual antes da prospeção."
+  },
+
 ];
 
 export const furnitureDirectoryResearchNotes = {
