@@ -341,6 +341,115 @@ export const propertyResearchCandidates: PropertyResearchCandidate[] = [
     source:"AMICV",sourceUrl:"https://amicv.cv/property/predio-alto-fortim-t2-e-t3/",secondarySource:"",secondaryUrl:"",
     contact:"AMICV — +238 231 4867 / +238 997 1504",photos:"",notes:"A penthouse T3 e algumas unidades T2/T3 surgem como reservadas. Manter os preços e áreas por piso separados em eventual fase de fichas individuais."
   },
+
+  {
+    id:"CV-IMO-SV-MINDELO-CHAALECRIM-APT0058",island:"São Vicente",municipality:"São Vicente",locality:"Chã de Alecrim, Mindelo",category:"Apartamento",type:"T2",
+    price:"135.000 EUR / 14.885.775 CVE",alternatePrice:"",area:"91 m²",landArea:"",rooms:"2",bathrooms:"2",
+    features:"1.º andar; garagem privativa de 19 m²; duas pequenas varandas; suíte; perto da Praia da Laginha.",
+    description:"Apartamento T2 com garagem privativa em Chã de Alecrim, Mindelo, com 91 m². Confirmar disponibilidade e documentação diretamente com a agência.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova oportunidade de ficha; comparação histórica integral pendente",
+    source:"AMICV — referência APT-0058-EX-05",sourceUrl:"https://amicv.cv/property/t2-cha-de-alecrim-com-garagem/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 986 4620",photos:"",notes:"Não confundir com outros apartamentos T2 de Chã de Alecrim sem garagem ou com áreas diferentes."
+  },
+  {
+    id:"CV-IMO-SV-MINDELO-FONTEFRANCES-TRR137",island:"São Vicente",municipality:"São Vicente",locality:"Fonte Francês / Monte Sossego, Mindelo",category:"Terreno",type:"Lote para projeto habitacional e comercial",
+    price:"40.810 EUR / 4.500.000 CVE",alternatePrice:"",area:"137 m²",landArea:"137 m²",rooms:"",bathrooms:"",
+    features:"Projeto de arquitetura e estabilidade anunciado para edifício de cinco pisos, sete apartamentos T1/T2/T3 e dois espaços comerciais; possibilidade de mais um piso a confirmar.",
+    description:"Terreno de 137 m² em Fonte Francês/Monte Sossego, Mindelo, com projeto para edifício misto segundo a AMICV. A aprovação, validade e viabilidade devem ser verificadas junto das autoridades municipais.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova oportunidade de ficha; projeto e licenciamento pendentes de validação",
+    source:"AMICV",sourceUrl:"https://amicv.cv/property/terreno-fonte-frances-com-projeto-aprovado/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 584 3226",photos:"",notes:"Registar como terreno/projeto, não como oito imóveis já construídos ou disponíveis."
+  },
+  {
+    id:"CV-IMO-SV-CALHAU-VILAMISERIA-CASAVELHA",island:"São Vicente",municipality:"São Vicente",locality:"Vila Miséria, Calhau",category:"Moradia",type:"Casa tradicional para remodelação",
+    price:"54.414 EUR / 6.000.000 CVE",alternatePrice:"",area:"442 m² (área indicada pela agência; confirmar se é área construída ou do terreno)",landArea:"",rooms:"2",bathrooms:"1",
+    features:"Terraço e jardim; localizada a poucos metros do mar, segundo o anúncio; necessita de remodelação.",
+    description:"Casa tradicional na Vila Miséria, Calhau, com dois quartos e um WC. A página indica 442 m², mas não discrimina área construída e terreno; confirmar antes de publicar.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova oportunidade de ficha; área e estado físico carecem de confirmação",
+    source:"AMICV",sourceUrl:"https://amicv.cv/property/casa-velha-vila-miseria-calhau/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 584 3241",photos:"",notes:"Não inferir que os 442 m² correspondem integralmente à área construída."
+  },
+  {
+    id:"CV-IMO-SV-MINDELO-CHA-ALECRIM-PLATO-APT",island:"São Vicente",municipality:"São Vicente",locality:"Platô de Chã de Alecrim, Mindelo",category:"Apartamento",type:"T2 rés-do-chão",
+    price:"63.483 EUR / 7.000.000 CVE",alternatePrice:"",area:"143 m²",landArea:"",rooms:"2",bathrooms:"2",
+    features:"Garagem, quintal, arrecadação, suíte e varanda; vendido sem mobília, segundo a página.",
+    description:"Apartamento T2 no rés-do-chão do Platô de Chã de Alecrim, Mindelo, com 143 m², garagem e quintal. Confirmar disponibilidade e composição da área.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova oportunidade de ficha; confirmar área e documentação",
+    source:"AMICV",sourceUrl:"https://amicv.cv/property/t2-cha-de-alecrim-plato-com-garagem/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 584 3241",photos:"",notes:"Manter separado do T2 de 91 m² com garagem em Chã de Alecrim; as áreas e descrições são diferentes."
+  },
+  {
+    id:"CV-IMO-SV-MINDELO-LASROCHAS-APT0062",island:"São Vicente",municipality:"São Vicente",locality:"Aparthotel Las Rochas, Lazareto, Mindelo",category:"Apartamento",type:"T2 mobilado",
+    price:"162.750 EUR / 17.945.628 CVE",alternatePrice:"",area:"81 m²",landArea:"",rooms:"2",bathrooms:"2",
+    features:"4.º andar; vista para oceano e cidade; varanda; piscina comum, elevador, estacionamento, videovigilância e segurança no condomínio.",
+    description:"Apartamento T2 mobilado no Aparthotel Las Rochas, Lazareto, Mindelo, com 81 m² e vista mar. Confirmar custos de condomínio, regras de utilização e disponibilidade.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova oportunidade de ficha; condições do aparthotel e custos recorrentes por confirmar",
+    source:"AMICV — referência APT-0062-NX-06",sourceUrl:"https://amicv.cv/property/t2-las-rochas-vista-oceano/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 986 4619",photos:"",notes:"Não confundir com outros apartamentos ou unidades no complexo Las Rochas; a referência APT-0062-NX-06 identifica esta oferta."
+  },
+  {
+    id:"CV-IMO-SV-MINDELO-MADEIRALZINHO-LOFT-DULCE",island:"São Vicente",municipality:"São Vicente",locality:"Madeiralzinho, Mindelo",category:"Apartamento",type:"Loft duplex",
+    price:"164.603 EUR / 18.150.000 CVE",alternatePrice:"",area:"119 m²",landArea:"",rooms:"1",bathrooms:"3",
+    features:"Dois níveis; duas salas de estar; suíte; duas varandas; vendido sem mobília segundo o anúncio.",
+    description:"Loft duplex no Madeiralzinho, Mindelo, com 119 m², uma suíte e três casas de banho. Confirmar a tipologia comercial e disponibilidade com a agência.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova oportunidade de ficha; tipologia e disponibilidade a reconfirmar",
+    source:"AMICV",sourceUrl:"https://amicv.cv/property/duplex-t3-madeiralzinho/",secondarySource:"",secondaryUrl:"",
+    contact:"AMICV — +238 231 4867 / info@amicv.cv",photos:"",notes:"Apesar de o slug do URL conter 'duplex-t3', a ficha individual descreve loft com um quarto e três casas de banho; preservar a divergência sem reclassificar como T3."
+  },
+  {
+    id:"CV-IMO-SV-MINDELO-MONTESOSSEGO-APT-T2T3",island:"São Vicente",municipality:"São Vicente",locality:"Chã de Cemitério / Monte Sossego, junto ao Liceu Ludgero Lima",category:"Projeto imobiliário / Apartamentos",type:"Apartamentos T2 e T3 em construção",
+    price:"T2 110.000 EUR / 12.129.150 CVE; T3 140.000 EUR / 15.437.100 CVE",alternatePrice:"",area:"T2 116 m²; T3 133 m²",landArea:"",rooms:"2–3",bathrooms:"2",
+    features:"Acabamento final segundo a agência; elevador, varandas, lavandaria, cozinhas equipadas, vidro duplo e pré-instalação de ar condicionado.",
+    description:"Projeto de apartamentos T2/T3 em Chã de Cemitério/Monte Sossego, Mindelo. Registar como oferta de projeto até obter números de fração e mapa atualizado de unidades.",
+    availability:"Anunciado para compra; fase de obra e disponibilidade atual por confirmar",verification:"Nova oportunidade de projeto; não multiplicar frações sem identificação individual",
+    source:"AMICV",sourceUrl:"https://amicv.cv/property/t2-t3-cha-de-cemiterio/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 986 4619",photos:"",notes:"O anúncio descreve unidades T2 e T3 distintas dentro do mesmo edifício; não tratar a faixa de tipologias como uma única fração."
+  },
+  {
+    id:"CV-IMO-SV-MINDELO-ALTOSANTOANTONIO-APT",island:"São Vicente",municipality:"São Vicente",locality:"Alto Santo António / Alto Miramar, Mindelo",category:"Apartamento",type:"T3",
+    price:"110.000 EUR / 12.129.150 CVE",alternatePrice:"",area:"127 m²",landArea:"",rooms:"3",bathrooms:"2",
+    features:"2.º andar; vista para a cidade; uma suíte e dois quartos.",
+    description:"Apartamento T3 de 127 m² no Alto Santo António/Alto Miramar, Mindelo. Confirmar disponibilidade, fração e estado atual.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova oportunidade de ficha; comparação com histórico 299 pendente",
+    source:"AMICV",sourceUrl:"https://amicv.cv/property/t3-alto-santo-antonio/",secondarySource:"",secondaryUrl:"",
+    contact:"AMICV — contacto através da página do anúncio",photos:"",notes:"O preço e a tipologia apresentados no detalhe são 110.000 EUR e T3; uma listagem de categoria mais antiga mostra 127.000 EUR. Confirmar divergência de preço."
+  },
+  {
+    id:"CV-IMO-SV-BAIADASGATAS-DUPLEX-NORTE-BAIA",island:"São Vicente",municipality:"São Vicente",locality:"Norte de Baía, Baía das Gatas",category:"Moradia / Apartamento",type:"Duplex T3",
+    price:"99.800 EUR / 11.000.000 CVE",alternatePrice:"",area:"70 m²",landArea:"",rooms:"3",bathrooms:"2",
+    features:"Vista mar; varanda; garagem indicada na ficha; sala/cozinha em open space e suíte.",
+    description:"Duplex T3 em Norte de Baía, Baía das Gatas, com 70 m². Confirmar disponibilidade, identificação da unidade e se a garagem está incluída no preço.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova oportunidade de ficha; confirmar garagem e condições da venda",
+    source:"AMICV",sourceUrl:"https://amicv.cv/en/property/duplex-t3-norte-de-baia-2/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 952 2747",photos:"",notes:"A página portuguesa/categoria pode usar a designação Duplex T3 Baía das Gatas; confirmar se é a mesma unidade antes de cruzar com outros anúncios de Baía."
+  },
+  {
+    id:"CV-IMO-SV-MINDELO-SANTAFILOMENA-PALAU-T2",island:"São Vicente",municipality:"São Vicente",locality:"Santa Filomena, Mindelo — Edifício Palau",category:"Projeto imobiliário / Apartamentos",type:"Apartamentos T2 em construção",
+    price:"100.000 EUR / 11.026.500 CVE (rés-do-chão); 110.000 EUR / 12.129.150 CVE (1.º andar, vista mar)",alternatePrice:"",area:"73,50–93,30 m²",landArea:"",rooms:"2",bathrooms:"2",
+    features:"Últimas unidades segundo o anúncio; painéis solares, ar condicionado e cozinha equipada.",
+    description:"Apartamentos T2 no Edifício Palau, Santa Filomena, Mindelo. A página apresenta preços por piso e áreas variáveis; confirmar o mapa atualizado de frações.",
+    availability:"Anúncio indica últimas unidades; disponibilidade atual por confirmar",verification:"Nova oportunidade de projeto; não contar várias unidades sem números de fração",
+    source:"AMICV",sourceUrl:"https://amicv.cv/property/t2-santa-filomena-edificio-palau/",secondarySource:"",secondaryUrl:"",
+    contact:"AMICV — +238 231 4867 / info@amicv.cv",photos:"",notes:"Página rastreada há cerca de três meses; preços e disponibilidade podem ter mudado. Não confundir com outros projetos em Santa Filomena."
+  },
+  {
+    id:"CV-IMO-SV-MINDELO-SAOPEDRO-TRR3300",island:"São Vicente",municipality:"São Vicente",locality:"São Pedro",category:"Terreno",type:"Terreno para projeto turístico/residencial",
+    price:"Sob consulta",alternatePrice:"",area:"3.300 m²",landArea:"3.300 m²",rooms:"",bathrooms:"",
+    features:"A agência sugere potencial para eco-resort, alojamento turístico ou condomínio residencial; sem preço público.",
+    description:"Terreno de 3.300 m² na aldeia de São Pedro, São Vicente, próximo do aeroporto e Mindelo segundo a descrição comercial. Confirmar uso permitido, acessos, titularidade e preço.",
+    availability:"Anunciado para compra; preço e disponibilidade por confirmar",verification:"Nova oportunidade de ficha; sem preço público e sem parâmetros urbanísticos publicados",
+    source:"AMICV",sourceUrl:"https://amicv.cv/property/terreno-sao-pedro-3-300m2/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 231 4867 / +238 997 1504",photos:"",notes:"Não inferir autorização para empreendimento turístico apenas pela sugestão comercial da agência."
+  },
+  {
+    id:"CV-IMO-SV-MINDELO-RIBEIRAJULIAO-TRR200",island:"São Vicente",municipality:"São Vicente",locality:"Ribeira de Julião, Mindelo",category:"Terreno",type:"Lote",
+    price:"27.207 EUR / 3.000.000 CVE",alternatePrice:"",area:"200 m²",landArea:"200 m²",rooms:"",bathrooms:"",
+    features:"A página apresenta terreno para investimento em construção, sem parâmetros urbanísticos detalhados.",
+    description:"Terreno de 200 m² em Ribeira de Julião, Mindelo. Confirmar número de lote, limites, titularidade e viabilidade construtiva.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova oportunidade de ficha; documentação e parâmetros urbanísticos pendentes",
+    source:"AMICV",sourceUrl:"https://amicv.cv/property/terreno-ribeira-de-juliao-200m2/",secondarySource:"",secondaryUrl:"",
+    contact:"AMICV — contacto através da página do anúncio",photos:"",notes:"Manter separado do terreno de 200 m² na Ribeirinha; são localidades diferentes. Confirmar se coincide com alguma referência antiga de Ribeira de Julião."
+  },
   ];
 
 
