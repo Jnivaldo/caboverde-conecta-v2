@@ -841,6 +841,43 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Website oficial Baobab Tour · identificação legal e contactos",
     notes: "Website oficial identifica Baobab Tour Lda., publica a morada em Sal Rei e o telefone +238 952 30 07. A empresa apresenta serviços de excursões, caminhadas e trekking."
   }
+
+  {
+    id: "CV-NAT-0073",
+    name: "Silmac — Sociedade de Segurança Industrial, Marítima e Comercial",
+    category: "Segurança privada, segurança eletrónica, segurança marítima e prevenção de incêndios",
+    island: "São Nicolau, Fogo e Brava",
+    municipality: "Ribeira Brava e São Filipe",
+    location: "Delegação de São Nicolau: Vila da Ribeira Brava; delegação Fogo/Brava: São Filipe, ilha do Fogo",
+    phone: "+238 978 97 96 / +238 281 44 46",
+    sourceUrl: "https://www.silmac.cv/sobnos/",
+    sourceLabel: "Website oficial Silmac · página institucional e delegações",
+    notes: "A página oficial identifica a empresa e publica contactos específicos para São Nicolau e para a delegação conjunta Fogo/Brava. Atua em segurança humana, eletrónica, marítima e prevenção de incêndios. Registada uma única vez para representar as delegações, sem duplicação por ilha."
+  },
+  {
+    id: "CV-NAT-0074",
+    name: "EcoFunco",
+    category: "Alojamento ecológico, guias e transferes",
+    island: "Fogo",
+    municipality: "Santa Catarina do Fogo",
+    location: "Chã das Caldeiras, ilha do Fogo, Cabo Verde",
+    phone: "+238 997 99 35",
+    sourceUrl: "https://www.ecofunco.com/page/sobre-n%C3%B3s",
+    sourceLabel: "Website oficial EcoFunco · apresentação, serviços e contactos",
+    notes: "Website oficial publica telefone, localização em Chã das Caldeiras e serviços de alojamento, guia e transfer. Incluído como potencial anunciante de hospedagem e serviços turísticos; o diretório não oferece reservas em nome do estabelecimento."
+  },
+  {
+    id: "CV-NAT-0075",
+    name: "A.G.C. Alves Gesso Constroi",
+    category: "Construção civil e construção de habitações",
+    island: "Fogo",
+    municipality: "São Filipe",
+    location: "EN3-FG 01, área de São Filipe, ilha do Fogo, Cabo Verde",
+    phone: "+238 978 13 56",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=A.G.C.+Alves+Gesso+Constroi+Fogo+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · nome, contacto e localização",
+    notes: "Ficha comercial local identifica o prestador como empresa de construção/habitações e publica telefone e localização na EN3-FG 01, área de São Filipe. Não foi encontrada página institucional independente; confirmar diretamente atividade, especialidades e contacto antes de abordagem."
+  },
 ];
 
 export const nationalProspectingResearchMeta = {
