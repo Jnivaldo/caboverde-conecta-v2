@@ -10,7 +10,7 @@ O diretório contém 85 registos de prospeção com identificadores internos ún
 - 8 promotores imobiliários;
 - 9 construtoras.
 
-Foram acrescentadas 35 entidades com base na relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026. Os registos acrescentados guardam a data de referência do documento e a validade que nele estava indicada.
+Foram acrescentadas 35 entidades com base na relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026. Outras 11 entradas já existentes foram reconciliadas com essa mesma lista. Assim, 46 das 85 entradas guardam a data de referência do documento e a validade nele indicada.
 
 ## Cobertura geográfica observada
 
