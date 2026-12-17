@@ -1577,7 +1577,7 @@ function ListingDescription({ description, language = "pt" }: { description: str
 
 export default function App() {
   useEffect(() => { document.getElementById('homepage-seo-content')?.remove(); }, []);
-  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide" | "stores" | "companies">(() => new URLSearchParams(window.location.search).has("cv") ? "careers" : "home");
+  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide" | "stores" | "companies" | "presence">(() => new URLSearchParams(window.location.search).has("cv") ? "careers" : "home");
   const [language, setLanguage] = useState<SiteLanguage>(() => {
     try {
       const saved = window.localStorage.getItem("cv-conecta-language");
@@ -1645,6 +1645,12 @@ export default function App() {
   const [mediaFiles, setMediaFiles] = useState<File[]>([]);
   const [mediaByListing, setMediaByListing] = useState<Record<string, { id: string; url: string; type: "image" | "video"; sort: number }[]>>({});
   const [professionalPageSlugs, setProfessionalPageSlugs] = useState<Record<string, string>>({});
+  const [presenceCompany, setPresenceCompany] = useState("");
+  const [presenceContact, setPresenceContact] = useState("");
+  const [presencePhone, setPresencePhone] = useState("");
+  const [presenceIsland, setPresenceIsland] = useState("");
+  const [presenceType, setPresenceType] = useState<"Página Premium" | "Site próprio" | "Página Premium + Site próprio">("Página Premium");
+  const [presenceNeeds, setPresenceNeeds] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -2604,6 +2610,7 @@ export default function App() {
                 { key: "home", label: t("Início") },
                 { key: "stores", label: t("Loja Conecta") },
                 { key: "companies", label: t("Empresas") },
+                { key: "presence", label: t("Página Premium / Site") },
                 { key: "guide", label: t("INFO · Turismo & Guia") },
                 { key: "publish", label: t("Publicar Anúncio") },
                 { key: "requests", label: t("Procuro & Ofereço") },
@@ -2894,6 +2901,18 @@ export default function App() {
                   <strong style={{ color: "#F8FAFC" }}>{listings.filter((item) => item.listingStatus === "published").length}</strong> {t("anúncio(s) publicado(s) neste momento")}
                 </span>
                 <span style={{ color: "#9FB0C8", fontSize: "0.78rem" }}>{t("Após os 3 meses gratuitos:")} <strong style={{ color: "#F8FAFC" }}>1.500 CVE</strong> por anúncio</span>
+              </div>
+            </section>
+
+            <section aria-label="Presença digital para empresas" style={{ margin: "0 auto 1.5rem", padding: "clamp(1.15rem, 3vw, 1.8rem)", borderRadius: 18, border: "1px solid rgba(56,214,160,.32)", background: "linear-gradient(120deg,#10182A 0%,#14233D 60%,#102A35 100%)", boxShadow: "0 16px 38px rgba(0,0,0,.2)", display: "grid", gridTemplateColumns: "minmax(0,1.4fr) minmax(220px,.8fr)", gap: "1.2rem", alignItems: "center" }}>
+              <div>
+                <span style={{ color: "#8EF0C8", fontSize: ".74rem", fontWeight: 850, letterSpacing: ".13em", textTransform: "uppercase" }}>PARA EMPRESAS E PROFISSIONAIS</span>
+                <h2 style={{ margin: ".45rem 0", color: "#F8FAFC", fontSize: "clamp(1.35rem,3vw,2rem)", lineHeight: 1.15, letterSpacing: "-.035em" }}>O seu negócio merece uma presença profissional na internet.</h2>
+                <p style={{ margin: 0, maxWidth: 720, color: "#D1DDEC", fontSize: ".92rem", lineHeight: 1.6 }}>Tenha uma Página Premium no CaboVerde Conecta por 2.000 CVE/mês ou peça um orçamento para criar um site próprio à medida da sua empresa.</p>
+              </div>
+              <div style={{ display: "grid", gap: ".6rem" }}>
+                <button type="button" onClick={() => setTab("presence")} style={{ ...primaryBtnStyle, minHeight: 48, background: "#38D6A0", color: "#071525" }}>Conhecer as opções →</button>
+                <span style={{ color: "#AFC0D6", fontSize: ".75rem", textAlign: "center" }}>Página profissional ou site personalizado</span>
               </div>
             </section>
 
@@ -3250,6 +3269,64 @@ export default function App() {
             }}
             onPublish={() => setTab("publish")}
           />
+        )}
+
+        {tab === "presence" && (
+          <section style={{ ...panelStyle, display: "grid", gap: "1.15rem" }}>
+            <div style={{ maxWidth: 820 }}>
+              <span style={eyebrowStyle("#38D6A0")}>PRESENÇA DIGITAL PARA NEGÓCIOS</span>
+              <h1 style={{ margin: ".35rem 0 .55rem", color: "#F8FAFC", fontSize: "clamp(1.8rem,4vw,2.55rem)", lineHeight: 1.1, letterSpacing: "-.045em" }}>O seu negócio merece ser encontrado.</h1>
+              <p style={{ margin: 0, color: "#C6D4E5", lineHeight: 1.65 }}>Apresente a sua empresa, os seus produtos e serviços com uma presença digital profissional. Escolha uma página integrada no CaboVerde Conecta ou solicite um site independente, desenvolvido de acordo com as suas necessidades.</p>
+            </div>
+
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: ".85rem" }}>
+              <article style={{ border: "1px solid rgba(56,214,160,.45)", borderRadius: 15, padding: "1.1rem", background: "linear-gradient(145deg,#12283A,#10182A)", display: "grid", alignContent: "start", gap: ".7rem" }}>
+                <span style={{ color: "#8EF0C8", fontSize: ".73rem", fontWeight: 850, letterSpacing: ".1em" }}>PLANO MENSAL</span>
+                <h2 style={{ margin: 0, color: "#F8FAFC", fontSize: "1.3rem" }}>Página Premium</h2>
+                <div style={{ color: "#F8FAFC", fontSize: "2rem", fontWeight: 900, letterSpacing: "-.05em" }}>2.000 CVE <span style={{ color: "#AFC0D6", fontSize: ".83rem", fontWeight: 650, letterSpacing: 0 }}>/ mês</span></div>
+                <p style={{ margin: 0, color: "#C6D4E5", fontSize: ".86rem", lineHeight: 1.55 }}>Uma página profissional dentro do CaboVerde Conecta, com estrutura comum para todas as empresas.</p>
+                <ul style={{ margin: 0, paddingLeft: "1.15rem", color: "#DCE7F5", fontSize: ".86rem", lineHeight: 1.85 }}>
+                  <li>Nome, logótipo e apresentação</li><li>Categoria e produtos ou serviços</li><li>Galeria de fotografias</li><li>Telefone, WhatsApp e localização</li><li>Horário e redes sociais</li><li>Botão direto para contacto</li><li>Design adaptado a telemóveis</li>
+                </ul>
+                <button type="button" onClick={() => { setPresenceType("Página Premium"); document.getElementById("presence-request")?.scrollIntoView({behavior:"smooth",block:"start"}); }} style={{ ...primaryBtnStyle, background: "#38D6A0", color: "#071525", marginTop: ".25rem" }}>Quero uma Página Premium</button>
+              </article>
+
+              <article style={{ border: "1px solid rgba(96,165,250,.4)", borderRadius: 15, padding: "1.1rem", background: "linear-gradient(145deg,#17243B,#10182A)", display: "grid", alignContent: "start", gap: ".7rem" }}>
+                <span style={{ color: "#93C5FD", fontSize: ".73rem", fontWeight: 850, letterSpacing: ".1em" }}>PROJETO PERSONALIZADO</span>
+                <h2 style={{ margin: 0, color: "#F8FAFC", fontSize: "1.3rem" }}>Site próprio</h2>
+                <div style={{ color: "#F8FAFC", fontSize: "1.65rem", fontWeight: 900, letterSpacing: "-.04em" }}>Orçamento personalizado</div>
+                <p style={{ margin: 0, color: "#C6D4E5", fontSize: ".86rem", lineHeight: 1.55 }}>Cada empresa tem necessidades diferentes. Analisamos o projeto e apresentamos uma proposta antes de qualquer contratação.</p>
+                <ul style={{ margin: 0, paddingLeft: "1.15rem", color: "#DCE7F5", fontSize: ".86rem", lineHeight: 1.85 }}>
+                  <li>Design com identidade da empresa</li><li>Páginas e conteúdos à medida</li><li>Catálogo, portefólio ou serviços</li><li>Formulários e integrações necessárias</li><li>Domínio próprio, conforme proposta</li><li>Experiência adaptada a telemóveis</li>
+                </ul>
+                <button type="button" onClick={() => { setPresenceType("Site próprio"); document.getElementById("presence-request")?.scrollIntoView({behavior:"smooth",block:"start"}); }} style={{ ...primaryBtnStyle, background: "#2563EB", marginTop: ".25rem" }}>Solicitar orçamento</button>
+              </article>
+            </div>
+
+            <div id="presence-request" style={{ border: "1px solid rgba(181,195,216,.2)", borderRadius: 15, padding: "clamp(1rem,3vw,1.4rem)", background: "#0B1425", display: "grid", gap: ".8rem", scrollMarginTop: "1rem" }}>
+              <div>
+                <h2 style={{ margin: 0, color: "#F8FAFC", fontSize: "1.2rem" }}>Fale-nos do seu negócio</h2>
+                <p style={{ margin: ".3rem 0 0", color: "#AFC0D6", fontSize: ".84rem", lineHeight: 1.5 }}>Preencha os dados essenciais. O pedido será preparado para enviar à nossa equipa pelo WhatsApp. Não assume qualquer compromisso.</p>
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(210px,1fr))", gap: ".65rem" }}>
+                <input value={presenceCompany} onChange={(e) => setPresenceCompany(e.target.value)} placeholder="Nome da empresa / negócio" aria-label="Nome da empresa ou negócio" style={inputStyle} />
+                <input value={presenceContact} onChange={(e) => setPresenceContact(e.target.value)} placeholder="Nome da pessoa de contacto" aria-label="Nome da pessoa de contacto" style={inputStyle} />
+                <input value={presencePhone} onChange={(e) => setPresencePhone(e.target.value)} placeholder="Telefone / WhatsApp" aria-label="Telefone ou WhatsApp" style={inputStyle} />
+                <input value={presenceIsland} onChange={(e) => setPresenceIsland(e.target.value)} placeholder="Ilha / concelho" aria-label="Ilha ou concelho" style={inputStyle} />
+              </div>
+              <label style={{ display: "grid", gap: ".35rem", color: "#DCE7F5", fontSize: ".83rem", fontWeight: 700 }}>
+                Serviço pretendido
+                <select value={presenceType} onChange={(e) => setPresenceType(e.target.value as typeof presenceType)} style={inputStyle}>
+                  <option value="Página Premium">Página Premium — 2.000 CVE/mês</option>
+                  <option value="Site próprio">Site próprio — solicitar orçamento</option>
+                  <option value="Página Premium + Site próprio">Página Premium + Site próprio</option>
+                </select>
+              </label>
+              <textarea value={presenceNeeds} onChange={(e) => setPresenceNeeds(e.target.value)} rows={3} placeholder="Conte-nos brevemente o que pretende (opcional)." aria-label="Detalhes do pedido" style={{ ...inputStyle, resize: "vertical" }} />
+              <a href={`https://wa.me/2389823835?text=${encodeURIComponent(["Olá! Gostaria de saber mais sobre a presença digital no CaboVerde Conecta.","Empresa/negócio: "+presenceCompany,"Pessoa de contacto: "+presenceContact,"Telefone/WhatsApp: "+presencePhone,"Ilha/concelho: "+presenceIsland,"Serviço pretendido: "+presenceType,"Necessidades: "+presenceNeeds].join("\\n"))}`} target="_blank" rel="noopener noreferrer" aria-disabled={!presenceCompany.trim() || !presenceContact.trim() || !presencePhone.trim()} onClick={(event) => { if (!presenceCompany.trim() || !presenceContact.trim() || !presencePhone.trim()) event.preventDefault(); }} style={{ ...primaryBtnStyle, display: "inline-flex", alignItems: "center", justifyContent: "center", textDecoration: "none", minHeight: 48, background: "#16A34A", opacity: !presenceCompany.trim() || !presenceContact.trim() || !presencePhone.trim() ? .55 : 1, pointerEvents: !presenceCompany.trim() || !presenceContact.trim() || !presencePhone.trim() ? "none" : "auto" }}>Enviar pedido pelo WhatsApp ↗</a>
+              <span style={{ color: "#8FA2BD", fontSize: ".74rem" }}>Os campos empresa, pessoa de contacto e telefone são necessários para preparar o pedido.</span>
+            </div>
+          </section>
         )}
 
         {tab === "publish" && (
