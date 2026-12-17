@@ -71,28 +71,32 @@ Evitar listas de categorias independentes em cada componente. As categorias vis�
 
 ### Media e direitos
 - media_assets: ficheiro, proprietário, entidade associada, tipo, legenda, ordem e estado.
-- Registar autorização de utilização e origem da imagem.
+- Registar origem e contexto de cada imagem. Usar imagens fornecidas pela própria empresa, licenciadas ou cuja reutilização/publicação esteja autorizada; não copiar fotografias protegidas de terceiros apenas por estarem acessíveis na internet.
 - Validar tipo, tamanho e acesso aos ficheiros.
-- Não usar fotografias de diretórios de prospeção como imagens de páginas oficiais sem consentimento.
+- Uma ficha informativa de diretório pode existir sem galeria de fotografias: usar logótipo/imagem fornecida pela empresa, imagem genérica da categoria ou ausência de imagem.
 - As melhores fotografias reais podem ser propostas para destaques de categoria apenas após aprovação e direitos confirmados.
 
-## 5. Confiança, verificação e publicação
-Separar sempre:
-1. Identificação — referência pública encontrada.
-2. Contacto — tentativa de contacto.
-3. Documentação pendente — aguarda prova.
-4. Verificação — identidade, representação e licença aplicável confirmadas.
-5. Consentimento — autorização explícita para publicar o perfil e os contactos.
-6. Publicação — página aprovada e visível.
-7. Suspensão/expiração — conteúdo oculto ou limitado, com motivo e histórico.
+## 5. Diretório público, confiança e transparência
+A plataforma terá dois fluxos distintos, sem os confundir:
 
-O estado jurídico/editorial não pode ser confundido com o estado comercial. Pagar Premium nunca substitui licença, prova de representação ou consentimento. Uma empresa verificada pode continuar gratuita.
+**A. Ficha pública de diretório (prospeção editorial)**
+- Pode ser criada pela equipa a partir de informação empresarial pública e fontes abertas, sem exigir conta, adesão comercial, pagamento, envio de documentos ou reivindicação prévia.
+- Campos-base: nome comercial, atividade/categoria, ilha, concelho/localidade, descrição factual curta, fonte e data da consulta. Contactos, site e redes sociais só são apresentados quando publicados como contactos empresariais pela própria entidade ou por fonte pública fiável.
+- Identificar a ficha como "Informação recolhida em fontes públicas — perfil ainda não gerido pela empresa". Não usar linguagem que sugira parceria, recomendação, patrocínio, disponibilidade atual ou verificação.
+- Incluir mecanismo simples e visível para a empresa pedir correção, atualização, gestão da página ou remoção. Registar e tratar pedidos com rapidez.
+- Não publicar dados pessoais privados, contactos pessoais sem contexto empresarial, documentos, dados sensíveis ou alegações não sustentadas. Não inventar informação em falta.
+- Respeitar direitos de autor: não copiar fotografias, textos extensos, logótipos ou materiais protegidos de terceiros sem base legítima/autorização. Uma ficha pode ser publicada sem fotografia, usando imagem genérica da categoria.
 
-Para mediação imobiliária, guardar fonte oficial, número/licença quando aplicável, data da consulta, validade indicada e data da próxima revisão. A página IGOTCI informa que a atividade de mediação imobiliária depende de licença e que a licença tem validade de cinco anos, sem prejuízo de suspensão ou cancelamento. A validade indicada num ficheiro histórico não comprova o estado atual.
+**B. Página reivindicada/gerida pela empresa**
+- A empresa pode assumir a gestão da página, corrigir dados, adicionar descrição, contactos, imagens e ofertas, e escolher um plano gratuito ou pago.
+- A reivindicação apenas concede gestão da página; não representa transferência de propriedade de anúncios, imóveis, marcas ou conteúdos de terceiros.
+- Verificação documental ou de licença é um selo/atributo separado, aplicável quando necessário e confirmado. Não é requisito geral para a ficha básica de diretório.
+- O estado comercial (gratuito, Premium, patrocinado) é independente do estado de verificação.
 
-Para construção, registar o tipo de título habilitante, classe/subcategorias quando aplicável, fonte oficial e data da consulta. O regime e as listas oficiais devem ser revistos à luz do Decreto-Lei n.º 30/2026 e das atualizações publicadas pela IGOTCI/IGCI.
+**Verificação setorial**
+Quando a plataforma publica ou promove ofertas reguladas (por exemplo, mediação imobiliária), distinguir a ficha de diretório da prestação efetiva do serviço regulado. Não atribuir selo de licença nem afirmar conformidade sem consulta atual à fonte competente. Para construção, guardar o tipo de título habilitante, classe/subcategorias quando aplicável, fonte oficial e data da consulta. Estas verificações não bloqueiam uma ficha empresarial meramente informativa.
 
-Os diretórios de prospeção são ferramentas internas de pesquisa. A inclusão pública não deve sugerir parceria, recomendação, disponibilidade atual ou validação que não tenha ocorrido.
+Os diretórios de prospeção deixam de ser apenas ferramentas internas: os registos com informação pública suficiente podem alimentar o diretório público, com fonte, data e estado transparente. Registos incompletos permanecem em enriquecimento até haver informação mínima para uma ficha correta.
 
 ## 6. Papéis e permissões
 - Visitante: pesquisa e consulta conteúdo público.
@@ -111,8 +115,10 @@ Aplicar privilégio mínimo. Operações sensíveis devem ter registo de auditor
 ### Anúncios
 Rascunho → submetido → em análise (quando aplicável) → publicado → expirado/arquivado/suspenso. Edições relevantes podem voltar a análise. O estado de pagamento deve ser separado do estado editorial.
 
-### Empresas
-Identificada → contactada → documentação pendente → verificada → consentimento confirmado → publicada. Suspensão e rejeição exigem motivo e histórico.
+### Empresas e diretório
+Ficha editorial: recolha de fonte pública → revisão de informação mínima e direitos → publicada como "não reivindicada / informação de fontes públicas" → reivindicada/atualizada ou corrigida/retirada a pedido.
+Página gerida: reivindicação da página → controlo de acesso → edição pela empresa → verificação setorial opcional quando aplicável.
+A publicação de uma ficha editorial não depende de contacto prévio, documentos, pagamento ou reivindicação. Suspensão/remoção exige motivo e histórico.
 
 ### Loja e encomendas
 Loja: rascunho → revisão → publicada → suspensa.
@@ -139,10 +145,12 @@ Manter dimensões separadas: elegibilidade/publicação, estado de moderação, 
 As regras atuais de campanha e preços de anúncios devem ser centralizadas em configuração, não espalhadas por textos e componentes. Não alterar preços, duração, comissões ou regras de cobrança sem aprovação expressa.
 
 Modelo de páginas empresariais:
-- Básica gratuita após reivindicação, verificação e consentimento.
-- Premium opcional com galeria, portefólio, conteúdo ampliado e destaque identificado.
-- Cancelar Premium não apaga a empresa nem os anúncios elegíveis.
+- Ficha editorial básica gratuita, criada pela plataforma a partir de informação pública suficiente, com fonte/data e indicação de que ainda não é gerida pela empresa.
+- Página reivindicada gratuita: a empresa pode assumir a gestão e atualizar os seus dados, sem obrigação de comprar Premium.
+- Premium opcional com galeria autorizada, portefólio, conteúdo ampliado, estatísticas e ferramentas de contacto.
 - Destaques pagos devem estar identificados e não mascarar a ordenação orgânica.
+- Receitas possíveis: subscrição Premium, destaque patrocinado, posição promocional, campanhas por categoria/ilha e ferramentas comerciais. A cobrança não pode comprar selo de verificação nem alterar factos editoriais.
+- Cancelar Premium não apaga a ficha básica nem anúncios elegíveis.
 
 ## 10. Arquitetura técnica e organização do código
 O projeto atual usa React, TypeScript, Vite e Supabase. A evolução deve reduzir a concentração de lógica em App.tsx e separar:
@@ -182,11 +190,13 @@ Nunca criar utilizadores, anúncios, encomendas ou pagamentos fictícios em dado
 3. Normalizar navegação e páginas de detalhe.
 4. Garantir URLs partilháveis e experiência móvel.
 
-### Fase C — Organizações e profissionais
-1. Reivindicação de página.
-2. Associação segura de membros.
-3. Verificação, consentimento e auditoria.
-4. Páginas gratuitas e anúncios associados.
+### Fase C — Diretório empresarial nacional
+1. Criar/confirmar modelo de ficha pública editorial separado das páginas geridas por empresas.
+2. Importar para revisão os registos de pesquisa já existentes, preservando fonte, data e qualidade dos dados.
+3. Publicar em lotes as fichas com informação mínima suficiente, com estado "não reivindicada / fonte pública".
+4. Criar pesquisa e filtros por empresa, atividade, ilha e concelho; permitir concorrência e múltiplas empresas por categoria/localidade.
+5. Implementar pedido de correção, reivindicação e remoção.
+6. Depois, ligar páginas reivindicadas, membros e planos Premium.
 
 ### Fase D — Loja e operações
 1. Consolidar lojas e produtos.
