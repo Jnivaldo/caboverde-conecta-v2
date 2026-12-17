@@ -552,7 +552,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     source: "https://www.paginasamarelas.cv/search-results/carpintaria-arcangelo",
     sourceLabel: "Páginas Amarelas de Cabo Verde · " + researchDate,
     description: "Candidata identificada no diretório público na categoria de carpintarias e marcenarias, com localização em Santa Maria. A designação inclui trabalhos de construção; contacto direto ainda não confirmado.",
-  },,
+  },
 
   {
     id: "FUR-066", name: "Carpintaria Paulo",
