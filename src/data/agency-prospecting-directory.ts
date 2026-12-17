@@ -1,6 +1,6 @@
 /**
  * Prospecting directory of real-estate agencies and property developers
- * with a public digital presence in Cabo Verde.
+ * with a public source reference or official registry entry in Cabo Verde.
  *
  * These are B2B onboarding leads, not endorsements or verified licence records.
  * Before account activation, verify legal identity, current licence where
