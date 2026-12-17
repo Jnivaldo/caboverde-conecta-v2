@@ -2,6 +2,7 @@ import React, { useMemo, useState } from "react";
 import { agencyProspectingDirectory } from "../data/agency-prospecting-directory";
 import { accommodationDirectory, restaurantDirectory, transportDirectory } from "../data/public-directory-data";
 import { constructionDirectory } from "../data/construction-directory";
+import { furnitureDirectory } from "../data/furniture-directory";
 import "./CompanyDirectory.css";
 
 const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt").trim();
@@ -54,6 +55,12 @@ const directoryEntries: DirectoryEntry[] = [
     phone: item.phone || undefined, source: item.source,
     sourceLabel: item.sourceType + " · data de consulta não registada", description: [item.service, item.note].filter(Boolean).join(" · "),
     status: item.validation,
+  })),
+  ...furnitureDirectory.map((item): DirectoryEntry => ({
+    id: item.id, name: item.name, category: "Mobiliário · " + item.category,
+    islands: [item.island], municipality: item.municipality, location: item.location,
+    phone: item.phone, email: item.email, website: item.website, source: item.source,
+    sourceLabel: item.sourceLabel, description: item.description,
   })),
   ...constructionDirectory.map((item): DirectoryEntry => ({
     id: item.id, name: item.name, category: item.category, islands: [item.island],
@@ -118,7 +125,7 @@ export default function CompanyDirectory({ onPublish }: CompanyDirectoryProps) {
       <section className="company-directory-hero">
         <span className="company-directory-eyebrow">DIRETÓRIO NACIONAL · CABO VERDE</span>
         <h1>Empresas &amp; Serviços</h1>
-        <p>Descubra empresas, imobiliárias, alojamentos, restaurantes, transportes e construção através de referências disponíveis publicamente. Compare opções por atividade e localização.</p>
+        <p>Descubra empresas, imobiliárias, alojamentos, restaurantes, transportes, construção, mobiliário e decoração através de referências disponíveis publicamente. Compare opções por atividade e localização.</p>
         <div className="company-directory-stats">
           <div><strong>{uniqueDirectoryEntries.length.toLocaleString("pt-PT")}</strong><span>referências públicas reunidas</span></div>
           <div><strong>{islands.length}</strong><span>ilhas com referências</span></div>
