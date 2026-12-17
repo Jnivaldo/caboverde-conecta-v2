@@ -828,6 +828,25 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     description: "Reportagem da DW documenta Idith Borges, carpinteira que criou uma oficina no interior de Santiago e fabrica mobiliário. Não foi encontrado telefone nem localidade específica; registo de pesquisa para posterior identificação e validação.",
   },
 
+  {
+    id: "FUR-097", name: "Carpintaria Moderna, Inovações",
+    category: "Carpintaria e marcenaria",
+    island: "Santiago", municipality: "Santa Catarina", location: "Assomada, ilha de Santiago",
+    phone: "+238 922 97 02",
+    source: "https://www.paginasamarelas.cv/business-category/null/business-details/516314-carpintaria-moderna-inovacoes",
+    sourceLabel: "Páginas Amarelas de Cabo Verde · " + researchDate,
+    description: "Ficha comercial identifica uma carpintaria em Assomada e publica três números móveis: +238 922 97 02, +238 939 10 06 e +238 980 12 43. Diretório assinala o negócio como não verificado; confirmar contactos e atividade.",
+  },
+  {
+    id: "FUR-098", name: "Carpintaria, Marcenaria, Serralharia e Alumínio",
+    category: "Carpintaria, marcenaria, serralharia e alumínios",
+    island: "Santiago", municipality: "Santa Catarina", location: "Assomada, ilha de Santiago",
+    phone: "+238 937 41 83",
+    source: "https://www.paginasamarelas.cv/business-category/null/business-details/516832-carpintaria-marcenaria-serralharia-e-aluminio",
+    sourceLabel: "Páginas Amarelas de Cabo Verde · " + researchDate,
+    description: "Ficha comercial identifica um estabelecimento em Assomada e publica telefone móvel. O nome indica serviços combinados de carpintaria, marcenaria, serralharia e alumínio; confirmar atividade e âmbito dos serviços.",
+  },
+
 ];
 
 export const furnitureDirectoryResearchNotes = {
