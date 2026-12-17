@@ -1705,6 +1705,39 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     description: "Empresa referenciada na Praia para importação, fabrico e instalação por medida de decoração e ornamentação interior e exterior para residências, instituições e espaços públicos. A ficha pública apresenta telefone, localização em Achada São Filipe e website; confirmar catálogo e contactos atuais.",
   },
 
+  {
+    id: "FUR-193", name: "BM Casa Branca, Lda",
+    category: "Equipamentos e artigos para hotelaria",
+    island: "São Vicente", municipality: "Mindelo", location: "Alto São Nicolau, Mindelo, São Vicente",
+    phone: "+238 231 11 32 / +238 231 11 90 / +238 231 62 62 / +238 591 29 24", source: "https://www.paginasamarelas.cv/business-category/hotelaria-artigos-e-equipamentos/business-details/451406-bm-casa-branca-lda",
+    sourceLabel: "Páginas Amarelas · ficha comercial pública consultada em 17-12-2026",
+    description: "Fornecedor listado na categoria de artigos e equipamentos para hotelaria, com localização em Alto São Nicolau, Mindelo, e quatro contactos telefónicos publicados. Potencial fornecedor/cliente para soluções de mobiliário, decoração e equipamento de alojamentos; confirmar catálogo, atividade e contactos atuais."
+  },
+  {
+    id: "FUR-194", name: "Gesso & Perfil — Construções e Comércio, Lda",
+    category: "Acabamentos interiores, drywall e tetos",
+    island: "Santiago", islands: ["Santiago","Fogo"], municipality: "Praia e São Filipe", location: "Zona Industrial de Tira Chapéu, Praia; Achada Pato, Rua Farmácia, São Filipe, Fogo",
+    phone: "+238 263 10 75 / +238 938 79 37 (Praia); +238 281 46 09 / +238 938 23 91 (Fogo)", email: "comercial@gessoperfil.com / lojafogo@gessoperfil.com", website: "https://www.gessoeperfil.cv/contactos", source: "https://www.gessoeperfil.cv/contactos",
+    sourceLabel: "Website oficial · contactos e delegação no Fogo consultados em 17-12-2026",
+    description: "Empresa de construção a seco e acabamentos interiores, com contactos publicados para Praia e uma loja/delegação em São Filipe, ilha do Fogo. Trabalha soluções de drywall e acabamentos associados. É um potencial anunciante de serviços técnicos e fornecedor para obras e interiores; confirmar gama, disponibilidade e moradas."
+  },
+  {
+    id: "FUR-195", name: "Cabnave — Estaleiros Navais de Cabo Verde, S.A.",
+    category: "Metalomecânica, estruturas e serviços industriais",
+    island: "São Vicente", municipality: "Mindelo", location: "Matiota, Mindelo, São Vicente",
+    phone: "+238 232 19 30", email: "geral@cabnave.cv / comercial@cabnave.cv", website: "https://cabnave.cv/contactos-cabnave/", source: "https://cabnave.cv/contactos-cabnave/",
+    sourceLabel: "Website oficial Cabnave · contactos e serviço de metalomecânica consultados em 17-12-2026",
+    description: "Estaleiro naval em Mindelo que publica serviço de orçamento em metalomecânica, além de reparação naval e serviços industriais. Incluído como potencial fornecedor/cliente empresarial para serviços metalúrgicos e industriais; confirmar se pretende divulgar serviços ao público geral."
+  },
+  {
+    id: "FUR-196", name: "Santos Auto (Cláudio) — Estofos Automóveis",
+    category: "Estofos e revestimentos interiores automóveis",
+    island: "Santiago", municipality: "Praia", location: "Praia, Santiago (referência pública WFCQ+6CM)",
+    source: "https://www.google.com/maps/search/?api=1&query=Santos+Auto+Claudio+Praia+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Pequeno prestador local identificado na categoria de estofador automóvel, com referência de localização em mapas na Praia. Não foi encontrado telefone ou email público nesta consulta; incluir apenas como pista de prospeção e confirmar contacto e atividade presencialmente."
+  },
+
 ];
 
 export const furnitureDirectoryResearchNotes = {
