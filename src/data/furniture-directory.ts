@@ -2048,6 +2048,62 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     description: "Empresa cabo-verdiana de design e fabrico de brindes, peças decorativas e sinalética com recurso a corte e gravação a laser. Publicações comerciais recentes em 2025 e 2026 indicam continuidade de comunicação e encomendas. A ficha consultada não apresenta telefone direto; contacto através dos canais sociais da empresa e confirmação de morada antes de abordagem."
   },
 
+
+  {
+    id: "FUR-231", name: "Blue Shop",
+    category: "Mobiliário e artigos para casa",
+    island: "Fogo", municipality: "São Filipe", location: "Zona da Bera, nas imediações da esquadra da polícia, São Filipe",
+    phone: "+238 983 24 11",
+    source: "https://www.google.com/maps/search/?api=1&query=Blue+Shop+Sao+Filipe+Fogo+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Pequeno estabelecimento local de mobiliário e artigos para o lar, identificado em São Filipe. A ficha pública apresenta telefone e avaliações, mas não detalha catálogo, entregas ou fabrico próprio; confirmar esses pontos antes da abordagem comercial."
+  },
+  {
+    id: "FUR-232", name: "Reinovação",
+    category: "Construção civil, arquitetura, design e remodelações",
+    island: "Fogo", municipality: "São Filipe", location: "São Filipe, Ilha do Fogo",
+    phone: "+238 987 28 47",
+    source: "https://www.google.com/maps/search/?api=1&query=Reinovacao+Sao+Filipe+Fogo+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Empresa local de construção e remodelação, com serviços referenciados de arquitetura, conceção e execução de obras. Potencial anunciante na categoria de empresas e profissionais da construção. Confirmar portefólio, morada operacional e disponibilidade atual."
+  },
+  {
+    id: "FUR-233", name: "Ferreiro Ferro Fase",
+    category: "Construção e trabalhos de ferro",
+    island: "Fogo", municipality: "São Filipe", location: "São Filipe, Ilha do Fogo",
+    phone: "+238 959 18 13",
+    source: "https://www.google.com/maps/search/?api=1&query=Ferreiro+Ferro+Fase+Sao+Filipe+Fogo",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Profissional/pequeno operador listado em São Filipe na área de construção, com referência pública a trabalhos de ferro. A presença digital é limitada; validar especialidades, exemplos de trabalhos e contacto antes de recomendar aos clientes."
+  },
+  {
+    id: "FUR-234", name: "Electrikappa, Lda",
+    category: "Instalações e serviços de eletricidade",
+    island: "Fogo", municipality: "São Filipe", location: "Lém de Baixo, perto da Central Velha, São Filipe",
+    phone: "+238 954 22 32",
+    source: "https://www.google.com/maps/search/?api=1&query=Electrikappa+Lda+Sao+Filipe+Fogo",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Empresa local listada como prestadora de serviços de eletricidade em Lém de Baixo, São Filipe. A ficha identifica telefone e zona de localização, mas não apresenta portefólio nem descrição técnica detalhada; confirmar serviços, qualificações e atividade atual."
+  },
+  {
+    id: "FUR-235", name: "Teixeira Engenharia & Construção, Lda",
+    category: "Engenharia civil e construção",
+    island: "Fogo", municipality: "São Filipe", location: "Bila Baixo, São Filipe",
+    phone: "+238 976 88 57",
+    source: "https://www.google.com/maps/search/?api=1&query=Teixeira+Engenharia+Construcao+Lda+Sao+Filipe",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Empresa listada na área de engenharia civil e construção, com localização indicada em Bila Baixo, São Filipe. A informação pública disponível é limitada e não inclui portefólio ou website; confirmar serviços prestados, morada e referências de obras."
+  },
+  {
+    id: "FUR-236", name: "Cabo Verde Gift's",
+    category: "Artesanato e artigos regionais",
+    island: "Boa Vista", municipality: "Sal Rei", location: "Largo de Santa Isabel, Sal Rei",
+    phone: "+238 994 04 74",
+    source: "https://www.paginasamarelas.cv/business-category/artesanato-e-artigos-regionais/business-details/502480-cabo-verde-gift-s",
+    sourceLabel: "Páginas Amarelas · ficha comercial pública consultada em 17-12-2026",
+    description: "Estabelecimento listado na categoria de artesanato e artigos regionais, em Sal Rei, Boa Vista. O diretório publica telefone e localização no Largo de Santa Isabel, mas assinala a ficha como negócio não verificado; confirmar atividade, produtos e contacto antes da prospeção."
+  },
+
 ];
 
 export const furnitureDirectoryResearchNotes = {
