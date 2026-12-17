@@ -2836,6 +2836,18 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Páginas Amarelas de Cabo Verde · ficha comercial pública; Google Maps/Business · localização e contacto adicional · consultados em 17-12-2026",
     notes: "Ficha das Páginas Amarelas identifica Ecofarm Cabo Verde na zona de Chã Igreja, Santo Antão, e publica três contactos: +238 531 06 31, +238 918 73 89 e +238 992 11 84. Uma ficha empresarial em mapas associa a operação de produção em Chã d’Igreja–Garça ao telefone adicional +238 953 73 76. Como as fontes apresentam números diferentes, todos foram preservados para reconfirmação; o diretório amarelo assinala o negócio como não verificado. Confirmar contacto, morada operacional e atividade atual antes de abordagem."
   },
+  {
+    id: "CV-NAT-0240",
+    name: "O Curral",
+    category: "Restauração, gastronomia tradicional e produção local",
+    island: "Santo Antão",
+    municipality: "Paul",
+    location: "Chã de João Vaz, Vale do Paul, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 223 12 13",
+    sourceUrl: "https://www.petitfute.com/v52022-concelho-do-paul/c1165-restaurants/c1031-cuisines-du-monde/259108-o-curral.html",
+    sourceLabel: "Petit Futé 2026; Cabo Verde Info; Hopsa · fichas públicas de localização e contacto consultadas em 17-12-2026",
+    notes: "Fichas públicas identificam O Curral como restaurante em Chã de João Vaz, no Vale do Paul, e publicam o telefone +238 223 12 13. As fontes descrevem cozinha cabo-verdiana tradicional e produtos locais; uma ficha também o associa à produção de grogue. Contacto e localização corroborados por mais de uma listagem pública; confirmar diretamente a atividade atual e os serviços antes de abordagem."
+  },
 ]; 
 
 export const nationalProspectingResearchMeta = {
