@@ -867,7 +867,17 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     sourceLabel: "Website oficial Casanova-Interiores · " + researchDate,
     description: "Empresa de soluções de interiores, decoração e revestimentos, incluindo revestimentos para mobiliário. Website oficial publica telefone, email e sede na Zona Industrial de Tira Chapéu; também indica presença comercial em Santa Maria, Sal.",
   },
+,
 
+  {
+    id: "FUR-101", name: "ORCA Cabo Verde",
+    category: "Artigos para o lar, decoração e mobiliário",
+    island: "Santiago", municipality: "Praia", location: "Palmarejo / Bela Vista, Praia",
+    phone: "+238 262 17 18",
+    source: "https://www.google.com/maps/search/?api=1&query=ORCA+Cabo+Verde+Praia",
+    sourceLabel: "Ficha comercial pública em mapas · " + researchDate,
+    description: "Loja de artigos para o lar e decoração em Praia. A ficha comercial pública indica também oferta relacionada com mobiliário e espaços de escritório. Confirmar morada exata e gama atual diretamente com a loja.",
+  },
 ];
 
 export const furnitureDirectoryResearchNotes = {
