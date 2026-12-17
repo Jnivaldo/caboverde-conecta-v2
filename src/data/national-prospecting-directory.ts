@@ -2774,18 +2774,6 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     notes: "Ficha comercial em mapas identifica uma padaria/pastelaria em São Filipe, no ponto de localização VGX3+CF6, e publica o telefone +238 281 15 01. Não foi encontrada página própria ou confirmação institucional independente; reconfirmar contacto, morada e atividade atual antes de abordagem."
   },
   {
-    id: "CV-NAT-0234",
-    name: "Divin’Art — Saberes & Sabores",
-    category: "Restauração e alojamento local",
-    island: "Santo Antão",
-    municipality: "Ribeira Grande",
-    location: "João Dias, Ribeira Grande, ilha de Santo Antão, Cabo Verde",
-    phone: "+238 221 18 32",
-    sourceUrl: "https://www.google.com/travel/hotels/entity/ChkIoOGWu7_JpegzGg0vZy8xMWM0OHBoYnJiEAE",
-    sourceLabel: "Ficha pública Google Hotels/Maps · nome, telefone e localização · consultada em 17-12-2026",
-    notes: "Ficha pública identifica Divin’Art em Ribeira Grande, com telefone +238 221 18 32; a presença turística também descreve o espaço como restaurante e alojamento. O nome e o número não aparecem nos restantes ficheiros de prospeção consultados. Confirmar diretamente a morada exata, serviços atuais e contacto antes de abordagem."
-  },
-  {
     id: "CV-NAT-0235",
     name: "Hotel Rocha",
     category: "Alojamento, restauração e lazer",
