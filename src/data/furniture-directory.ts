@@ -1783,7 +1783,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 581 47 25",
     source: "https://www.google.com/maps/search/?api=1&query=Boutique+Dos+Ilhas+Estoril+Sal+Rei",
     sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
-    description: "Pequena boutique na zona do Estoril, associada à venda de peças artesanais, malas, acessórios e artigos decorativos de produção local. A ficha comercial publica telefone e localização geral. Confirmar se mantém produção própria ou apenas revenda."
+    description: "Boutique de Sal Rei, na zona do Estoril, associada a artigos artesanais, malas, acessórios e decoração. O guia Nomad Guide descreve a oferta como peças feitas à mão por criadores locais; ficha comercial em mapas confirma morada e telefone +238 581 47 25. Confirmar diretamente se a loja mantém produção própria ou também revende artigos."
   },
   {
     id: "FUR-202", name: "Puru Spiritu Kabuverdianu",
@@ -1792,7 +1792,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 599 69 50",
     source: "https://www.google.com/maps/search/?api=1&query=Puru+Spiritu+Kabuverdianu+Sal+Rei",
     sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
-    description: "Loja de produtos locais e artigos de inspiração cabo-verdiana em Sal Rei, com potencial para divulgação de produtos artesanais e presentes. A ficha comercial publica telefone e referência de localização. Confirmar gama de produtos e existência de artigos de fabrico próprio."
+    description: "Loja de produtos locais e lembranças cabo-verdianas em Sal Rei. Ficha comercial em mapas confirma a localização 53GJ+CMC, telefone +238 599 69 50 e avaliações públicas; visitantes referem café, licores e outros produtos locais. Confirmar gama atual e quais artigos são de fabrico próprio."
   },
   {
     id: "FUR-203", name: "FODICO COMERCIO SA",
@@ -1810,17 +1810,17 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     email: "jacimardelgado@gmail.com",
     source: "https://www.camara.cv/associados/vitrina-de-associados/oficina-de-carpintaria-e-mercenaria-sociedade-unipessoal-lda/",
     sourceLabel: "Vitrina oficial de associados da Câmara de Comércio · situação ativa consultada em 17-12-2026",
-    description: "Sociedade unipessoal registada como ativa na vitrina de associados da Câmara de Comércio. A atividade principal indicada é fabrico de mobiliário de madeira e obras para construção. O registo publica email e representante Davitson Rildo Jesus Lima; não foi identificado telefone nem morada mais precisa. Potencial anunciante de carpintaria e mobiliário por medida."
+    description: "A Vitrina oficial da Câmara de Comércio apresenta a sociedade como Ativa, sediada em Porto Novo, Santo Antão, com atividade principal de fabricação de mobiliário de madeira e obras de carpintaria para construção. Publica o email jacimardelgado@gmail.com e identifica Davitson Rildo Jesus Lima como representante. Não foi publicado telefone nem morada mais precisa; confirmar encomendas e contacto antes da abordagem."
   },
   {
     id: "FUR-205", name: "Atelier Mar — Artes e Ofícios (delegações de Santo Antão)",
     category: "Artes e ofícios, formação e produção artesanal",
     island: "Santo Antão", islands: ["Santo Antão", "São Vicente"], municipality: "Porto Novo, Ribeira das Patas e Lagedo", location: "Bairro Posolana, Porto Novo; Ribeira Patas; Lagedo, Santo Antão",
-    phone: "+238 222 26 65 (Porto Novo) / +238 227 10 44 (Lagedo)",
-    email: "sitio.museu@cvtelecom.cv",
+    phone: "+238 232 82 71 (Mindelo) / +238 222 26 65 (Porto Novo) / +238 227 10 44 (Lagedo)",
+    email: "ateliermar@cvtelecom.cv; sitio.museu@cvtelecom.cv (Ribeira das Patas)",
     source: "https://www.paginasamarelas.cv/business-category/organizacoes-nao-governamentais-ong-s/business-details/28012-atelier-mar-artes-e-oficios",
     sourceLabel: "Páginas Amarelas · ficha com várias localizações e contactos consultada em 17-12-2026",
-    description: "Organização de artes e ofícios com pontos de atividade em Santo Antão e São Vicente. A ficha pública identifica delegações em Porto Novo, Ribeira das Patas e Lagedo, com telefones para Porto Novo e Lagedo e email associado ao núcleo de Ribeira das Patas. Confirmar serviços atuais, natureza das atividades e contactos antes de abordagem comercial."
+    description: "O Atelier Mar é uma cooperativa/centro de artes e ofícios fundado em São Vicente, com trabalho em cerâmica, madeira, pedra, serigrafia, pequena carpintaria, design e formação. A ficha comercial lista a sede/oficina de Matiota, Mindelo (+238 232 82 71; ateliermar@cvtelecom.cv), núcleos em Porto Novo/Bairro Posolana (+238 222 26 65), Lagedo (+238 227 10 44), Centro Histórico/Mindelo (+238 231 25 84) e Ribeira das Patas (email sitio.museu@cvtelecom.cv). A ficha está marcada como negócio não verificado; confirmar quais núcleos e atividades continuam operacionais."
   },
   {
     id: "FUR-206", name: "Noé Cruz — Atelier de Tambores e Navios de São João",
@@ -1828,7 +1828,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Santo Antão", municipality: "Porto Novo", location: "Porto Novo, ilha de Santo Antão (atelier; morada exata não publicada)",
     source: "https://inforpress.cv/pt/porto-novo-sao-joao-artesao-noe-cruz-satisfeito-com-procura-dos-seus-tambores-no-mercado",
     sourceLabel: "Inforpress · reportagem de 02-06-2026",
-    description: "Artesão de Porto Novo que fabrica tambores tradicionais de São João e miniaturas de navios tradicionais em madeira. A reportagem da Inforpress de junho de 2026 descreve procura pelos seus produtos em Cabo Verde e no estrangeiro e confirma a existência de atelier. Não foi publicado telefone ou email direto; contactar através de referências locais ou associações de artesãos."
+    description: "Reportagem da Inforpress de 2 de junho de 2026 confirma Noé Cruz como artesão residente em Porto Novo, com atelier de construção de tambores de São João e navios tradicionais em madeira. A peça refere procura em Cabo Verde e no estrangeiro e selo de origem de produtos genuínos de Santo Antão. Não foi publicado telefone ou email direto; prospeção deve ser feita por referências locais ou organizações de artesãos."
   },
   {
     id: "FUR-207", name: "Adelina Lopes — Rendas, Bordados e Costura Artesanal",
@@ -1836,7 +1836,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Brava", municipality: "Nova Sintra", location: "Ilha Brava; localidade/morada exata não publicada",
     source: "https://www.brava.news/brava-mulher-e-capaz-de-fazer-tudo-desde-que-o-faca-com-amor-e-dedicacao-adelina-lopes",
     sourceLabel: "Brava News / entrevista da Inforpress · 29-03-2023",
-    description: "Artesã da Brava identificada publicamente pelo trabalho em rendas, bordados, costura e outras peças artesanais, com distribuição das criações na ilha e fora dela. A notícia é de 2023 e não publica contacto direto nem morada precisa; registo de prospeção de baixa confiança, sujeito a confirmação local da atividade atual."
+    description: "Entrevista publicada em março de 2023 identifica Adelina Lopes como artesã da Brava, com trabalho em rendas, bordados, costura e peças artesanais. A fonte não publica telefone nem morada detalhada e já tem alguns anos; manter como pista de prospeção de baixa confiança e confirmar atividade e contacto através de entidades locais antes de divulgar."
   },
 
   {
@@ -1846,7 +1846,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 237 14 84",
     source: "https://www.google.com/maps/search/?api=1&query=Oficina+Raiz+de+Terra+Faja+de+Baixo+Sao+Nicolau",
     sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
-    description: "Pequena oficina identificada como serviço de reparação e restauro de mobiliário em Fajã de Baixo, ilha de São Nicolau. A ficha comercial publica telefone e referência de localização. A presença digital é limitada; confirmar diretamente os serviços, horário e atividade atual."
+    description: "Ficha comercial em mapas confirma a Oficina Raiz de Terra como oficina de reparação de mobiliário em Fajã de Baixo, São Nicolau, referência JMXG+CG6, com telefone +238 237 14 84 e avaliações públicas. A informação disponível é de diretório, não de fonte oficial; confirmar diretamente tipos de restauro, horário e atividade atual."
   },
   {
     id: "FUR-209", name: "Artesanato con amor",
@@ -1855,7 +1855,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 592 33 74",
     source: "https://www.google.com/maps/search/?api=1&query=Artesanato+con+amor+Vila+do+Maio",
     sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
-    description: "Pequeno negócio de artesanato em Vila do Maio, com telefone publicado e horário semanal indicado na ficha comercial. Não foi encontrado catálogo ou informação suficiente sobre as peças produzidas; confirmar se fabrica artigos próprios ou comercializa trabalhos de outros artesãos."
+    description: "Ficha comercial em mapas identifica Artesanato con amor como negócio de artesanato em Vila do Maio/Porto Inglês, com telefone +238 592 33 74 e horário publicado. Não foi encontrado catálogo oficial ou prova independente de produção própria; confirmar se fabrica peças ou comercializa trabalhos de outros artesãos."
   },
   {
     id: "FUR-210", name: "Maria de Lourdes Delgado — Rendas, Bordados e Acessórios",
@@ -1863,7 +1863,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "São Nicolau", municipality: "Ribeira Brava", location: "São Nicolau (morada exata não publicada); participa na feira URDI, em Mindelo",
     source: "https://mindelinsite.com/cultura/artesas-destacam-dificuldades-na-aquisicao-de-materiais-e-importancia-da-urdi-para-divulgar-os-seus-trabalhos/",
     sourceLabel: "Mindel Insite · reportagem publicada em dezembro de 2026",
-    description: "Artesã de São Nicolau que confeciona roupas de renda para crianças, mulheres e homens, acessórios e bordados, combinando rendas com diferentes tecidos. A reportagem recente identifica a artesã e descreve participação recorrente na feira URDI e desfiles das suas criações. Não foi localizado contacto direto; registo para prospeção através de organização de artesãos/URDI, com atividade a reconfirmar."
+    description: "Reportagem recente do Mindel Insite, sobre a edição de 2026 da URDI, identifica Maria de Lourdes Delgado como artesã participante em várias edições da feira, dedicada a roupas de renda para crianças, mulheres e homens, acessórios e bordados, incluindo combinações de renda e tecidos e apresentação das criações em desfiles. A fonte não publica contacto direto; abordar através do CNAD/organização da URDI e confirmar a localidade de residência e disponibilidade."
   },
 
 
@@ -1873,7 +1873,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Brava", municipality: "Nova Sintra", location: "Travessa da Shell, Nova Sintra, ilha Brava",
     source: "https://www.google.com/maps/search/?api=1&query=Brava+TUR+Ltd+Nova+Sintra+Brava",
     sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
-    description: "Pequeno ponto comercial associado à operação Brava TUR, com referências públicas a souvenirs, camisolas, cerâmica e artigos ligados à cultura local. A ficha não apresentou contacto telefónico direto. Confirmar se comercializa peças de artesãos locais e se aceita divulgação de produtos próprios; não presumir que todos os artigos sejam de fabrico local."
+    description: "Ficha comercial em mapas identifica Brava TUR Ltd como loja de souvenirs em Travessa da Shell, Nova Sintra, com avaliações públicas. A descrição pública associa o espaço à operação turística Brava TUR e a artigos como camisolas, cerâmica e lembranças; não há telefone direto publicado. Confirmar se vende artesanato local, a origem dos produtos e se aceita divulgação de artigos de terceiros."
   },
   {
     id: "FUR-212", name: "CreaJade — Atelier de Artesanato",
@@ -1881,7 +1881,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Santo Antão", municipality: "Ribeira Grande", location: "Rua Central, Ponta do Sol, Santo Antão",
     source: "https://www.google.com/maps/search/?api=1&query=CreaJade+Ponta+do+Sol+Santo+Antao",
     sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
-    description: "Pequeno atelier/loja de artesanato em Ponta do Sol, identificado em mapas nas categorias de artesanato, estúdio de arte, bijuteria e cerâmica. A ficha apresenta avaliações e horário, mas não foi localizado telefone direto. Confirmar catálogo, produção própria e contacto presencialmente."
+    description: "Ficha comercial em mapas identifica CreaJade como atelier/loja de artesanato na Rua Central, Ponta do Sol, com categorias de artesanato, bijuteria, estúdio de arte e cerâmica e avaliações públicas. Não foi localizado telefone direto nem website oficial nesta consulta; confirmar catálogo, produção própria e contacto presencialmente."
   },
   {
     id: "FUR-213", name: "Carpintaria João Rocha",
@@ -1889,7 +1889,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Santo Antão", municipality: "Ribeira Grande", location: "Zona de Cruzinha–Manta Velha, Santo Antão",
     source: "https://www.google.com/maps/search/?api=1&query=Carpintaria+Joao+Rocha+Cruzinha+Santo+Antao",
     sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
-    description: "Oficina/serviço de carpinteiro identificado na zona de Cruzinha–Manta Velha, concelho de Ribeira Grande. Não foi encontrado telefone, email ou portefólio público. Manter como pista de prospeção local e confirmar presencialmente os trabalhos realizados, disponibilidade e contacto."
+    description: "Ficha comercial em mapas confirma a Carpintaria João Rocha como serviço de carpinteiro na Estrada Manta Velha–Cruzinha, Santo Antão, referência 4RFR+GQ8. Não apresenta telefone, email, website ou portefólio; confirmar presencialmente os trabalhos realizados, disponibilidade e contacto."
   },
   {
     id: "FUR-214", name: "TINTAS BARBOT — Loja do Maio",
@@ -1898,7 +1898,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 584 43 97",
     source: "https://www.google.com/maps/search/?api=1&query=TINTAS+BARBOT+Loja+do+Maio",
     sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
-    description: "Loja de tintas e revestimentos identificada em Vila do Maio, com telefone e horário comercial publicados. Potencial anunciante para materiais de pintura, acabamentos e manutenção de imóveis; confirmar gama de produtos, ligação comercial à marca e contacto atual."
+    description: "Ficha comercial em mapas lista uma loja identificada como TINTAS BARBOT em Vila do Maio e publica o telefone +238 584 43 97. Não foi encontrada confirmação no website oficial da marca nem prova de que se trate de uma loja própria/autorizada; manter a designação e o contacto como informação de diretório por validar, confirmando a relação comercial com a marca e a atividade atual."
   },
   {
     id: "FUR-215", name: "MJ — Materiais de Construção (Loja Nova Aliança)",
@@ -1908,7 +1908,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     website: "https://mj.cv/contactos/",
     source: "https://mj.cv/contactos/",
     sourceLabel: "Website oficial · contactos e lojas consultados em 17-12-2026",
-    description: "Empresa de comercialização e distribuição de materiais de construção com loja identificada em Serrado, Ribeira Grande, Santo Antão, além de pontos em Mindelo e Praia. A oferta divulgada inclui acessórios de banho, torneiras, cerâmica, pavimentos, sanitários, móveis de banho, ferragens para carpintaria, cozinhas e gesso cartonado. Potencial anunciante e fornecedor para obras, remodelações e interiores; confirmar disponibilidade local e contactos."
+    description: "Website oficial da MJ confirma a rede de lojas e a atividade de importação e comercialização de materiais de construção e equipamentos sanitários, incluindo pavimentos, revestimentos, portas, construção a seco, cozinhas e artigos de banho. A página de contactos confirma Loja Nova Aliança em Serrado, Ribeira Grande (+238 352 52 84 / +238 938 03 29), sede/loja em Mindelo (+238 231 90 21 / +238 938 03 28), outra Loja Nova Aliança em Mindelo (+238 352 26 29 / +238 938 27 56) e Loja MJ em Tira Chapéu, Praia (+238 356 19 89). A listagem anterior não incluía todos os pontos e tinha números da Praia repetidos; usar os contactos por loja conforme a página oficial."
   },
 
 
