@@ -163,11 +163,12 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
   },
   {
     id: "FUR-019", name: "Oficina Éva, Lda",
-    category: "Carpintaria e marcenaria",
-    island: "São Vicente", municipality: "São Vicente", location: "Avenida Manuel Matos, Zona Industrial, Mindelo",
-    phone: "+238 232 13 53", source: "https://www.paginasamarelas.cv/search-results/carpintarias%20e%20marcenarias",
-    sourceLabel: "Páginas Amarelas · " + researchDate,
-    description: "Oficina referenciada no diretório público de carpintarias e marcenarias do Mindelo.",
+    category: "Fabricação de mobiliário, carpintaria e estofos",
+    island: "São Vicente", municipality: "São Vicente", location: "Avenida Manuel Matos, Zona Industrial / Chã do Cemitério, Mindelo",
+    phone: "+238 232 13 53", email: "evamoveis@hotmail.com",
+    source: "https://www.paginasamarelas.cv/search-results/carpintarias%20e%20marcenarias",
+    sourceLabel: "Páginas Amarelas · " + researchDate + "; estudo empresarial de 2016 para detalhe de atividade/email",
+    description: "Oficina referenciada no diretório público do Mindelo. Um estudo empresarial de 2016 documenta fabricação de mobiliário de madeira, carpintaria e estofos, além do email evamoveis@hotmail.com; confirmar se o email e a atividade se mantêm atuais.",
   },
   {
     id: "FUR-020", name: "Oficina Bom Sucesso — Carpintaria e Marcenaria",
@@ -985,24 +986,8 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     sourceLabel: "Website oficial · área de mobiliário de escritório · 2026-12-17",
     description: "Fornecedor de cadeiras, secretárias, estantes, armários e outros artigos de escritório. O site declara distribuição para todas as ilhas de Cabo Verde; oportunidade relevante para empresas, escolas, hotéis e instituições.",
   },
-  {
-    id: "FUR-114", name: "Oficina Cláudio Freitas — Móveis Cláudio",
-    category: "Fabricação de mobiliário de madeira e metálico",
-    island: "São Vicente", municipality: "São Vicente", location: "Rua do Matadouro Velho, Mindelo",
-    phone: "+238 232 38 67", email: "oficinaclaudiofreitas@gmail.com",
-    source: "https://www.camara.cv/associados/vitrina-de-associados/moveis-claudio/",
-    sourceLabel: "Câmara de Comércio de Barlavento · associado ativo · 2026-12-17",
-    description: "Fabricante de mobiliário de madeira, com referência a produção de mobiliário metálico, escolar, doméstico e de escritório. A Câmara de Comércio apresenta a empresa como associada ativa.",
-  },
-  {
-    id: "FUR-115", name: "Oficina Éva, Lda",
-    category: "Fabricação de mobiliário, carpintaria e estofos",
-    island: "São Vicente", municipality: "São Vicente", location: "Zona Industrial, Chã do Cemitério, Mindelo",
-    phone: "+238 232 13 53", email: "evamoveis@hotmail.com",
-    source: "https://cabo-verde.cv/listing/oficina-eva-lda/",
-    sourceLabel: "Diretório comercial público; dados históricos complementares de 2016 · validar atividade atual",
-    description: "Registo de fabricante de mobiliário de madeira, carpintaria e estofos. Contacto e morada constam de diretórios e estudo empresarial histórico; atividade atual e contactos devem ser confirmados antes de divulgação como negócio ativo.",
-  },
+
+
   {
     id: "FUR-116", name: "Amonest Comercial, Lda",
     category: "Carpintaria, marcenaria e mobiliário por medida",
