@@ -236,7 +236,7 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://vanytaxidrivers.wixsite.com/centraltaxicv/maintenance",
     sourceLabel: "Website público da oficina",
     notes: "Serviços publicados incluem diagnóstico, mecânica, bate-chapa, pintura, lavagem, pneus e venda de peças."
-  },,
+  },
 
   {
     id: "CV-NAT-0019",
