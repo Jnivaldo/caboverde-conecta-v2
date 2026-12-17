@@ -30,7 +30,7 @@ const directoryEntries: DirectoryEntry[] = [
   ...agencyProspectingDirectory.map((item): DirectoryEntry => ({
     id: item.id, name: item.name, category: item.role, islands: item.knownIslands,
     municipality: "", location: "", website: item.website || undefined,
-    source: item.sourceUrl, sourceLabel: item.licenceRegistrySnapshot ? "IGOTCI · consulta fev. 2026" : "Referência pública",
+    source: item.sourceUrl, sourceLabel: item.licenceRegistrySnapshot ? "Registo IGOTCI consultado em fevereiro de 2026" : "Fonte pública · data de consulta não registada",
     description: item.publicFootprint, licenceValidUntil: item.licenceValidUntil,
     licenceRegistrySnapshot: item.licenceRegistrySnapshot,
   })),
@@ -38,28 +38,28 @@ const directoryEntries: DirectoryEntry[] = [
     id: "stay-" + index, name: item.name, category: "Alojamento · " + item.type,
     islands: [item.island], municipality: item.municipality, location: item.location,
     phone: item.phone, email: item.email, website: item.website, source: item.source,
-    sourceLabel: "Diretório público de alojamento",
+    sourceLabel: "Fonte pública de alojamento · data de consulta não registada",
     description: "Referência pública de alojamento em " + item.municipality + ", " + item.island + ".",
   })),
   ...restaurantDirectory.map((item, index): DirectoryEntry => ({
     id: "food-" + index, name: item.name, category: "Restauração",
     islands: [item.island], municipality: item.municipality, location: item.location,
     phone: item.phone, email: item.email, website: item.website, source: item.source,
-    sourceLabel: "Referência pública de restauração",
+    sourceLabel: "Fonte pública de restauração · data de consulta não registada",
     description: "Referência pública de restauração em " + item.municipality + ", " + item.island + ".",
   })),
   ...transportDirectory.filter((item) => item.publicVisible).map((item): DirectoryEntry => ({
     id: item.id, name: item.name, category: "Transportes · " + item.category,
     islands: [item.island], municipality: item.municipality, location: item.municipality,
     phone: item.phone || undefined, source: item.source,
-    sourceLabel: item.sourceType, description: [item.service, item.note].filter(Boolean).join(" · "),
+    sourceLabel: item.sourceType + " · data de consulta não registada", description: [item.service, item.note].filter(Boolean).join(" · "),
     status: item.validation,
   })),
   ...constructionDirectory.map((item): DirectoryEntry => ({
     id: item.id, name: item.name, category: item.category, islands: [item.island],
     municipality: item.municipality, location: item.location, phone: item.phone,
     email: item.email, website: item.website, source: item.source,
-    sourceLabel: "Construção · fonte pública / IGOTCI",
+    sourceLabel: item.source.toLowerCase().includes("igotci") ? "Registo IGOTCI consultado em fevereiro de 2026" : "Fonte pública · data de consulta não registada",
     description: item.description, status: item.status,
   })),
 ];
@@ -178,6 +178,7 @@ export default function CompanyDirectory({ onPublish }: CompanyDirectoryProps) {
                 Esta referência histórica não confirma o estado atual da licença.
               </p>
             )}
+            <small className="company-directory-source-note">Origem: {item.sourceLabel}</small>
             <div className="company-directory-card-footer">
               {item.phone && <a href={"tel:" + item.phone.replace(/[^+\d]/g, "")}>Telefone ↗</a>}
               {item.email && <a href={"mailto:" + item.email}>Email ↗</a>}
