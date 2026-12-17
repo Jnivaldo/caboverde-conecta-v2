@@ -1713,7 +1713,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "São Vicente", municipality: "Mindelo", location: "Alto São Nicolau, Mindelo, São Vicente",
     phone: "+238 231 11 32 / +238 231 11 90 / +238 231 62 62 / +238 591 29 24", source: "https://www.paginasamarelas.cv/business-category/hotelaria-artigos-e-equipamentos/business-details/451406-bm-casa-branca-lda",
     sourceLabel: "Páginas Amarelas · ficha comercial pública consultada em 17-12-2026",
-    description: "Fornecedor listado na categoria de artigos e equipamentos para hotelaria, com localização em Alto São Nicolau, Mindelo, e quatro contactos telefónicos publicados. Potencial fornecedor/cliente para soluções de mobiliário, decoração e equipamento de alojamentos; confirmar catálogo, atividade e contactos atuais."
+    description: "A ficha das Páginas Amarelas lista BM Casa Branca, Lda. em Alto São Nicolau, Mindelo, com números +238 231 11 32, +238 231 19 01, +238 231 62 62 e +238 591 29 24, mas classifica a ficha como negócio não verificado. Outras fontes atuais identificam BM Casa Branca como unidade hoteleira, não como fornecedor de equipamentos para hotelaria. Confirmar identidade jurídica e atividade antes de prospeção; não tratar como fornecedor validado."
   },
   {
     id: "FUR-194", name: "Gesso & Perfil — Construções e Comércio, Lda",
@@ -1721,7 +1721,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Santiago", islands: ["Santiago","Fogo"], municipality: "Praia e São Filipe", location: "Zona Industrial de Tira Chapéu, Praia; Achada Pato, Rua Farmácia, São Filipe, Fogo",
     phone: "+238 263 10 75 / +238 938 79 47 / +238 938 79 37 (Praia); +238 281 46 09 / +238 938 23 91 (Fogo)", email: "comercial@gessoperfil.com / lojafogo@gessoperfil.com", website: "https://www.gessoeperfil.cv/contactos", source: "https://www.gessoeperfil.cv/contactos",
     sourceLabel: "Website oficial · contactos e delegação no Fogo consultados em 17-12-2026",
-    description: "Empresa de construção a seco e acabamentos interiores, com contactos publicados para Praia e uma loja/delegação em São Filipe, ilha do Fogo. Trabalha soluções de drywall e acabamentos associados. É um potencial anunciante de serviços técnicos e fornecedor para obras e interiores; confirmar gama, disponibilidade e moradas."
+    description: "Website oficial confirma empresa fundada em 2008, especializada em drywall/construção a seco, venda e montagem de placas de gesso, estuque, reboco projetado, microcimento e acabamentos interiores. Publica contactos para Tira Chapéu, Praia, e Loja Fogo em Achada Pato, São Filipe. O website apresenta +238 938 79 47 e +238 938 79 37 como contactos móveis da Praia; confirmar qual recebe pedidos comerciais."
   },
   {
     id: "FUR-195", name: "Cabnave — Estaleiros Navais de Cabo Verde, S.A.",
@@ -1729,7 +1729,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "São Vicente", municipality: "Mindelo", location: "Matiota, Mindelo, São Vicente",
     phone: "+238 232 19 30", email: "geral@cabnave.cv / comercial@cabnave.cv", website: "https://cabnave.cv/contactos-cabnave/", source: "https://cabnave.cv/contactos-cabnave/",
     sourceLabel: "Website oficial Cabnave · contactos e serviço de metalomecânica consultados em 17-12-2026",
-    description: "Estaleiro naval em Mindelo que publica serviço de orçamento em metalomecânica, além de reparação naval e serviços industriais. Incluído como potencial fornecedor/cliente empresarial para serviços metalúrgicos e industriais; confirmar se pretende divulgar serviços ao público geral."
+    description: "Website oficial confirma estaleiro naval em Matiota, Mindelo, com reparação e manutenção naval e uma área de metalomecânica para obras terrestres, incluindo estruturas metálicas, soldadura, mecânica, tubagens e eletricidade. Contacto oficial: +238 232 19 30, geral@cabnave.cv e comercial@cabnave.cv. A Câmara de Comércio confirma situação Ativo. Potencial anunciante B2B; confirmar interesse em captar clientes através do diretório."
   },
   {
     id: "FUR-196", name: "Santos Auto (Cláudio) — Estofos Automóveis",
@@ -1737,7 +1737,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Santiago", municipality: "Praia", location: "Praia, Santiago (referência pública WFCQ+6CM)",
     source: "https://www.google.com/maps/search/?api=1&query=Santos+Auto+Claudio+Praia+Cabo+Verde",
     sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
-    description: "Pequeno prestador local identificado na categoria de estofador automóvel, com referência de localização em mapas na Praia. Não foi encontrado telefone ou email público nesta consulta; incluir apenas como pista de prospeção e confirmar contacto e atividade presencialmente."
+    description: "Ficha comercial em mapas identifica Santos Auto (Cláudio) como estofador automóvel na referência WFCQ+6CM, Praia, com duas avaliações públicas. Não foi encontrado telefone, email ou website oficial; serviços específicos e atividade atual carecem de confirmação presencial. Manter como pista de prospeção, não como contacto validado."
   },
 
   {
@@ -1747,7 +1747,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 978 01 83", email: "tesourodomar2018@gmail.com",
     source: "https://www.cybo.com/CV-biz/tesouro-do-mar-artesanato-souvenir",
     sourceLabel: "Ficha comercial pública e artigo local sobre o atelier · contacto consultado em 17-12-2026",
-    description: "Pequena loja/atelier de artesanato em Sal Rei, associada a peças decorativas e joalharia criadas com materiais recolhidos na costa, madeira, vidro e conchas. O artigo local sobre o projeto é de 2019; o telefone consta de uma ficha comercial mais recente. Confirmar atividade, email e catálogo diretamente."
+    description: "Loja/atelier de artesanato em Sal Rei, associada a joalharia e peças decorativas feitas localmente com materiais naturais e reciclados. A imprensa local publicou reportagem sobre o projeto e o Tripadvisor mantém a loja entre os estabelecimentos de artesanato de Sal Rei, com avaliações recentes. Telefone e email continuam a provir de ficha comercial; confirmar diretamente antes de divulgar."
   },
   {
     id: "FUR-198", name: "ART DE MAR — Atelier de Artesanato",
@@ -1756,7 +1756,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 973 18 43",
     source: "https://www.google.com/maps/search/?api=1&query=ART+DE+MAR+Rua+da+Cruz+Sal+Rei+Boa+Vista",
     sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
-    description: "Pequeno atelier/boutique de artesanato em Sal Rei, com peças feitas à mão, joalharia e objetos decorativos associados a materiais recolhidos no litoral. A ficha comercial publica telefone e localização. Confirmar atividade e portefólio atual."
+    description: "Atelier/boutique de artesanato em Sal Rei, associado a peças feitas à mão, joalharia e objetos decorativos com materiais naturais. O Tripadvisor mantém ART DE MAR entre as lojas especializadas de Sal Rei e apresenta avaliações de visitantes; a ficha de mapas fornece o telefone +238 973 18 43. Confirmar diretamente atividade, morada e contacto antes da publicação."
   },
   {
     id: "FUR-199", name: "CRIOL ART",
@@ -1765,7 +1765,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 596 38 69",
     source: "https://www.petitfute.es/v51984-sal-rei/c1168-shopping-mode-cadeaux/c408-galerie-d-art/1551647-criol-art.html",
     sourceLabel: "Guia local de artes e ficha comercial em mapas · consultados em 17-12-2026",
-    description: "Pequena loja/atelier junto ao mercado de peixe, com criações artesanais feitas a partir de materiais encontrados nas praias, incluindo joalharia e peças decorativas; também comercializa cerâmica de Rabil. O telefone foi identificado em ficha comercial de mapas. Confirmar atividade e contacto."
+    description: "Loja/atelier de artesanato em Sal Rei, junto ao Mercado de Peixe, associada a joalharia e objetos decorativos feitos localmente. O Tripadvisor mantém CRIOL ART entre as lojas especializadas de Sal Rei, embora parte das avaliações publicadas seja antiga. Telefone +238 596 38 69 consta de ficha comercial; confirmar atividade e contacto diretamente."
   },
   {
     id: "FUR-200", name: "Laboratório de Cerâmica Alcides Morais — Txita do Rabil",
@@ -1774,7 +1774,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 988 74 16",
     source: "https://inforpress.cv/en/ameartesoalcidesmoraisexibeprodutosartesanaisdaboavistanumaricaculturaetalentolocal",
     sourceLabel: "Inforpress 2025, imprensa de 2025 e ficha comercial pública em mapas · consultadas em 17-12-2026",
-    description: "Atelier e loja de cerâmica tradicional em Rabil, associado ao oleiro Alcides Morais (Txita), com produção de peças em barro e atividades de transmissão de técnicas artesanais. A Inforpress identificou o artesão e a origem em Rabil; a ficha comercial publica telefone. Confirmar horários e condições de encomenda."
+    description: "O Laboratório de Cerâmica de Alcides Morais, conhecido como Txita do Rabil, está documentado em atividade cultural no Rabil em junho de 2025, numa oficina promovida pela Câmara Municipal, e o oleiro participou no projeto internacional À Volta do Barro em outubro de 2025. Estas fontes recentes confirmam a atividade artesanal e a ligação ao Rabil; o telefone +238 988 74 16 provém apenas de ficha comercial e deve ser reconfirmado. Confirmar horário e encomendas."
   },
   {
     id: "FUR-201", name: "Boutique Dos Ilhas",
