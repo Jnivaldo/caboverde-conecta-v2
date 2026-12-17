@@ -1757,11 +1757,120 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Jornal A Nação · anúncio institucional de serviços e contactos",
     notes: "Anúncio institucional publicado em março de 2026 identifica serviços de limpeza e higiene, conservação e segurança privada, endereço na Praia e cobertura divulgada em Santiago, São Vicente, Sal, Santo Antão, Brava, Fogo e Boa Vista. Confirmar diretamente disponibilidade e cobertura atual."
   },
+
+  {
+    id: "CV-NAT-0149",
+    name: "Elseg — Electricidade e Segurança, Lda.",
+    category: "Instalações elétricas, energia e segurança",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Rua 5 de Julho, Plateau, Praia; sucursais indicadas em Rua Serpa Pinto e Achada Grande Frente",
+    phone: "+238 261 44 01 / +238 263 35 63 / +238 263 20 10",
+    sourceUrl: "https://www.paginasamarelas.cv/business-category/instalacoes-electricas/business-details/343531-elseg-electricidade-e-seguranca-lda",
+    sourceLabel: "Páginas Amarelas de Cabo Verde · ficha comercial e sucursais",
+    notes: "Diretório comercial identifica a empresa na área de instalações elétricas e publica telefone principal e contactos de sucursais. A ficha está assinalada como negócio não verificado; confirmar atividade, contactos e serviços atuais."
+  },
+  {
+    id: "CV-NAT-0150",
+    name: "Cá Constroi, Lda.",
+    category: "Construção civil e construção de edifícios",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Pensamento, via principal, perto da Veiga Automóveis, Praia",
+    phone: "+238 932 50 78",
+    sourceUrl: "https://paginasamarelas.cybo.com/CV-biz/c%C3%A1-constroi-lda",
+    sourceLabel: "Cybo · ficha comercial pública",
+    notes: "Ficha comercial identifica empresa de construção de edifícios em Pensamento e publica telefone. Confirmar designação legal, especialidades e atividade atual antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0151",
+    name: "Na Bu Mo Construções e Serviços",
+    category: "Construção civil, remodelações e serviços de obra",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Cidadela, Praia",
+    phone: "+238 593 09 79",
+    sourceUrl: "https://paginasamarelas.cybo.com/CV-biz/na-bu-mo-contru%C3%A7%C3%B5es-e-servi%C3%A7os",
+    sourceLabel: "Cybo · ficha comercial pública e descrição de serviços",
+    notes: "Ficha pública apresenta telefone, localização na Cidadela e descrição de construção de casas e edifícios de pequeno e médio porte, incluindo trabalhos com alvenaria, madeira, cerâmica, pladur e acabamentos. Confirmar diretamente atividade e portefólio."
+  },
+  {
+    id: "CV-NAT-0152",
+    name: "Sonerf",
+    category: "Construção civil e construção de edifícios",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "XF8C+FPF, Praia",
+    phone: "+238 221 17 64",
+    sourceUrl: "https://paginasamarelas.cybo.com/CV-biz/sonerf",
+    sourceLabel: "Cybo · ficha comercial pública",
+    notes: "Ficha comercial classifica a empresa na construção de edifícios, publica telefone e localização na Praia, e indica sonerf.com como website. Confirmar endereço detalhado, especialidades e atividade atual."
+  },
+  {
+    id: "CV-NAT-0153",
+    name: "ACV Soluções",
+    category: "Construção civil e restauração de pavimentos",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Várzea de Campainha, Praia",
+    phone: "+238 921 01 10",
+    sourceUrl: "https://paginasamarelas.cybo.com/CV-biz/acv-solu%C3%A7%C3%B5es",
+    sourceLabel: "Cybo · ficha comercial pública",
+    notes: "Ficha pública identifica serviços de restauração de pisos e construção de edifícios, com telefone, localização e website solucoes.cv. Confirmar gama de serviços e atividade atual."
+  },
+  {
+    id: "CV-NAT-0154",
+    name: "ADIMAR — Construção e Engenharia",
+    category: "Construção civil, engenharia, projetos e obras públicas",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Palmarejo, 1.º andar esquerdo, Prédio Adimar, Rua Ilha do Maio, Praia",
+    phone: "+238 994 98 65",
+    sourceUrl: "https://www.adimar.cv/pt",
+    sourceLabel: "Website oficial ADIMAR · contactos e serviços",
+    notes: "Website próprio publica telefone e morada na Praia e apresenta serviços de construção, infraestruturas, renovação, restauro, consultoria e projeto. Confirmar disponibilidade comercial antes de convidar para anunciar."
+  },
+  {
+    id: "CV-NAT-0155",
+    name: "São Francisco Imobiliária e Construções",
+    category: "Mediação imobiliária, promoção e construção",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "São Francisco, Praia",
+    phone: "+238 932 38 85",
+    sourceUrl: "https://www.saofrancisco.cv/contactos",
+    sourceLabel: "Website oficial · página de contactos",
+    notes: "Website próprio publica telefone/WhatsApp e localização em São Francisco, Praia, e apresenta projetos imobiliários e serviços de acompanhamento de visitas. Confirmar âmbito da atividade de construção e disponibilidade atual."
+  },
+  {
+    id: "CV-NAT-0156",
+    name: "iDE!A, Lda.",
+    category: "Tecnologia, soluções digitais e serviços informáticos",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Avenida São Vicente, Palmarejo, 2.º piso esquerdo, Praia",
+    phone: "+238 356 14 53 / +238 988 18 98",
+    sourceUrl: "https://www.site.ideia.cv/index.php/contact.html",
+    sourceLabel: "Website oficial iDE!A · página de contactos",
+    notes: "Website próprio publica telefone fixo, WhatsApp e endereço em Palmarejo. A empresa apresenta serviços e soluções digitais; confirmar catálogo comercial atual."
+  },
+  {
+    id: "CV-NAT-0157",
+    name: "Building Solution CV",
+    category: "Construção civil, obras públicas e fornecimento de materiais",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Achada Santo António, Cidade da Praia",
+    phone: "+238 930 27 22",
+    sourceUrl: "https://www.estateagents1.com/CV/Praia/102966245535228/Building-Solution-CV",
+    sourceLabel: "Diretório comercial público · apresentação, endereço e telefone",
+    notes: "Ficha comercial descreve prestação de serviços de construção civil, empreitadas de obras públicas e privadas e comercialização de materiais e equipamentos urbanos. A fonte apresenta categoria de agência imobiliária, pelo que a classificação exata deve ser confirmada diretamente."
+  },
 ];
 
 export const nationalProspectingResearchMeta = {
   consultedAt: "2026-12-17",
-  scope: "Pesquisa nacional acumulativa: ronda inicial e expansões por turismo, comércio, engenharia, microfinanças, produtos locais, alojamento, restauração e serviços, com prioridade a ilhas menos representadas.",
+  scope: "Pesquisa nacional acumulativa: turismo, comércio, engenharia, construção, imobiliária, tecnologia, microfinanças, produtos locais, alojamento, restauração e serviços, com cobertura progressiva de todas as ilhas.",
   inclusionRule: "Nome + telefone + localização. Email, website e fonte institucional não são requisitos.",
   limitation: "A inclusão regista informação comercial publicamente divulgada; não confirma contacto funcional, atividade atual, licença, parceria ou intenção de anunciar.",
 };
