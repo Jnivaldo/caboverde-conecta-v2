@@ -18,3 +18,6 @@
 .company-directory-source-note{display:block;color:#8fa1b8;font-size:.68rem;line-height:1.45}
 
 .company-directory-sector-filter{grid-column:1/-1;justify-self:start;padding:.72rem 1rem;border:1px solid #45617c;border-radius:999px;background:#17283e;color:#e4edf8;font:inherit;font-size:.82rem;font-weight:800;cursor:pointer}.company-directory-sector-filter.is-active{border-color:#48c7a0;background:#123a35;color:#c9ffeb;box-shadow:0 0 0 2px rgba(72,199,160,.12)}.company-directory-sector-filter:focus-visible{outline:3px solid #7dbbff;outline-offset:2px}
+
+.company-directory-sector-filters{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}.company-directory-sector-filters .company-directory-sector-filter{grid-column:auto;justify-self:auto;max-width:100%;white-space:normal;text-align:left}.company-directory-sector-filter{transition:background .18s ease,border-color .18s ease,transform .18s ease}.company-directory-sector-filter:hover{border-color:#7dbbff;transform:translateY(-1px)}
+@media(max-width:700px){.company-directory-sector-filters{display:grid;grid-template-columns:1fr 1fr}.company-directory-sector-filters .company-directory-sector-filter{width:100%;font-size:.76rem;padding:.68rem .72rem}.company-directory-sector-filters .company-directory-sector-filter:first-child{grid-column:1/-1}}
