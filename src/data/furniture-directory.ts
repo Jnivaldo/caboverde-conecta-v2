@@ -147,10 +147,11 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
   {
     id: "FUR-016", name: "Costa & Goudiaby — Móveis e Decoração",
     category: "Móveis de cozinha e decoração",
-    island: "Sal", municipality: "Sal", location: "Espargos, Sal",
-    source: yellowPagesDecor,
-    sourceLabel: "Páginas Amarelas · " + researchDate,
-    description: "Referência pública associada a móveis para cozinha e decoração em Espargos.",
+    island: "Sal", municipality: "Sal", location: "Espargos, ilha do Sal",
+    phone: "+238 915 12 71 / +238 978 05 77",
+    source: "https://www.paginasamarelas.cv/business-category/moveis-p-cozinha/business-details/493230-costa-goudiaby-moveis-e-decoracao",
+    sourceLabel: "Páginas Amarelas · ficha comercial e telefones consultados em 2026-12-17",
+    description: "Negócio listado na categoria de móveis para cozinha e decoração em Espargos. A ficha pública apresenta dois números móveis, mas indica que a empresa ainda não foi verificada pelo diretório; confirmar atividade, catálogo e contactos antes de divulgação.",
   },
   {
     id: "FUR-018", name: "Carpilux — Serviços de Carpintaria, Lda",
@@ -1395,6 +1396,32 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     source: "https://www.anacao.cv/wp-content/uploads/2026/07/Jornal-A-NACAO-Ed.-987-completo.pdf#page=15",
     sourceLabel: "Apresentação institucional publicada em A Nação, julho de 2026 · consultada em 2026-12-17",
     description: "Empresa de limpeza e segurança privada com serviços expressamente anunciados de limpeza de cadeiras, sofás, carpetes, carros e estofos. A apresentação institucional de 2026 indica operação em várias ilhas; incluída como prestador complementar para conservação de interiores e mobiliário.",
+  },
+
+  {
+    id: "FUR-159", name: "Eliane Mary Wilson — Baleia Azul Artesanato Souvenirs",
+    category: "Artesanato, acessórios e lembranças feitas à mão",
+    island: "Boa Vista", municipality: "Sal Rei", location: "Aeroporto Internacional Aristides Pereira, Sal Rei, Boa Vista",
+    source: "https://www.caboverde-airports.cv/loja/eliane-mary-wilson-baleia-azul-artisanata-souvenirs/",
+    sourceLabel: "Website oficial dos Aeroportos de Cabo Verde · ficha de loja consultada em 2026-12-17",
+    description: "Loja e oficina de artesanato em operação na Boa Vista desde 2002, segundo a ficha oficial dos Aeroportos de Cabo Verde. Produz pulseiras, colares, tornozeleiras, chaveiros, sinos e sabão natural, além de comercializar bolsas, chapéus, têxteis, quadros e lembranças. A ficha não apresenta telefone direto; confirmar contacto e funcionamento atual.",
+  },
+  {
+    id: "FUR-160", name: "Aromas d'Sodade — Handmade",
+    category: "Artesanato, costura criativa e acessórios",
+    island: "Boa Vista", municipality: "Sal Rei", location: "Sal Rei, ilha da Boa Vista",
+    phone: "+238 996 43 07",
+    source: "https://www.fashyas.com/CV/Sal-Rei/1481548835484304/Aromas-d%27Sodade---Handmade",
+    sourceLabel: "Perfil comercial público com contacto e descrição de produtos · consultado em 2026-12-17",
+    description: "Pequeno negócio artesanal identificado em Sal Rei, com trabalhos divulgados de costura criativa, acessórios, artesanato e produtos de argila. O perfil apresenta telefone, mas não confirma morada detalhada nem atividade atual; validar diretamente com a artesã.",
+  },
+  {
+    id: "FUR-161", name: "Mimos da Kris — Bijuterias e Acessórios",
+    category: "Artesanato, bijuteria e acessórios",
+    island: "Boa Vista", municipality: "Sal Rei", location: "Sal Rei, ilha da Boa Vista",
+    source: "https://inforpress.cv/pt/boavistamimosdakrisbijuteriaseacessriosemexposionocentrodearteecultura",
+    sourceLabel: "Inforpress, reportagem de 14/08/2024 sobre exposição no Centro de Arte e Cultura da Boa Vista",
+    description: "Marca artesanal da criadora Kris Soares, apresentada pela Inforpress numa exposição-venda no Centro de Arte e Cultura da Boa Vista em agosto de 2024. Produz bijuterias e acessórios; a reportagem também descreve a ligação familiar à cestaria e ao croché. Não foi encontrado contacto direto; confirmar atividade, localização e formas de encomenda.",
   },
 ]; 
 
