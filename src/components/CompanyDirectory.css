@@ -9,3 +9,8 @@
 .company-directory-info{max-width:100%;text-align:right}
 .company-directory-publish{justify-self:start;margin-top:.7rem;padding:.72rem 1rem;border:1px solid #3f9f83;border-radius:10px;background:#123a35;color:#d9fff0;font:inherit;font-weight:800;cursor:pointer}
 @media(max-width:480px){.company-directory-card-top{align-items:flex-start;flex-direction:column}.company-directory-info{text-align:left}}
+
+.company-directory-status{margin:0!important;padding:.5rem .65rem;border:1px solid #4b5c74;border-radius:8px;background:#192a40;color:#d3dfed!important;font-size:.72rem!important;line-height:1.45}
+.company-directory-card-footer{align-items:center}
+.company-directory-card-footer a{overflow-wrap:anywhere}
+.company-directory-request-links{align-items:center}
