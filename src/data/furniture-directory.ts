@@ -181,7 +181,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "São Vicente", municipality: "São Vicente", location: "Ribeirinha, Areia Branca, Mindelo",
     phone: "+238 231 82 62", source: "https://www.paginasamarelas.cv/search-results/carpintarias%20e%20marcenarias",
     sourceLabel: "Páginas Amarelas · referência de diretório sem confirmação recente · consultada em 17-12-2026" + researchDate,
-    description: "Oficina identificada no diretório público de carpintarias e marcenarias em São Vicente. A listagem fornece nome, categoria, localização e telefone, mas não foi encontrada confirmação recente em fonte oficial ou página própria. Contacto e atividade atual por confirmar diretamente antes de prospeção.,
+    description: "Oficina identificada no diretório público de carpintarias e marcenarias em São Vicente. A listagem fornece nome, categoria, localização e telefone, mas não foi encontrada confirmação recente em fonte oficial ou página própria. Contacto e atividade atual por confirmar diretamente antes de prospeção.",
   },
   {
     id: "FUR-021", name: "Habimóvel — Cabo Verde, Lda",
@@ -189,7 +189,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "São Vicente", municipality: "São Vicente", location: "Mercado Municipal, Mindelo",
     phone: "+238 232 13 15", source: "https://www.paginasamarelas.cv/search-results/carpintarias%20e%20marcenarias",
     sourceLabel: "Páginas Amarelas · referência de diretório sem confirmação recente · consultada em 17-12-2026" + researchDate,
-    description: "Empresa referenciada no diretório público na área de mobiliário e carpintaria. A listagem fornece nome, categoria, localização e telefone, mas não foi encontrada confirmação recente em fonte oficial ou página própria. Contacto e atividade atual por confirmar diretamente antes de prospeção.,
+    description: "Empresa referenciada no diretório público na área de mobiliário e carpintaria. A listagem fornece nome, categoria, localização e telefone, mas não foi encontrada confirmação recente em fonte oficial ou página própria. Contacto e atividade atual por confirmar diretamente antes de prospeção.",
   },
   {
     id: "FUR-022", name: "Carpintaria Cunha, Lda",
@@ -199,7 +199,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 241 42 01 / +238 251 27 90",
     source: "https://telephone-directory.paginasamarelas.cv/files/basic-html/page31.html",
     sourceLabel: "Páginas Amarelas · referência de diretório sem confirmação recente · consultada em 17-12-2026" + researchDate,
-    description: "O diretório telefónico público apresenta a Carpintaria Cunha em Lomba Branca, Espargos, e inclui uma referência adicional em Sal Rei, Boa Vista, com contacto telefónico próprio. A relação entre os dois pontos deve ser confirmada diretamente com a empresa. A listagem fornece nome, categoria, localização e telefone, mas não foi encontrada confirmação recente em fonte oficial ou página própria. Contacto e atividade atual por confirmar diretamente antes de prospeção.,
+    description: "O diretório telefónico público apresenta a Carpintaria Cunha em Lomba Branca, Espargos, e inclui uma referência adicional em Sal Rei, Boa Vista, com contacto telefónico próprio. A relação entre os dois pontos deve ser confirmada diretamente com a empresa. A listagem fornece nome, categoria, localização e telefone, mas não foi encontrada confirmação recente em fonte oficial ou página própria. Contacto e atividade atual por confirmar diretamente antes de prospeção.",
   },
   {
     id: "FUR-023", name: "Madel, Lda",
@@ -207,7 +207,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Sal", municipality: "Sal", location: "Preguiça, Espargos",
     phone: "+238 241 28 40 / +238 241 35 73", source: "https://www.paginasamarelas.cv/search-results/carpintarias%20e%20marcenarias",
     sourceLabel: "Páginas Amarelas · referência de diretório sem confirmação recente · consultada em 17-12-2026" + researchDate,
-    description: "Empresa referenciada no diretório público de carpintarias e marcenarias em Espargos. A listagem fornece nome, categoria, localização e telefone, mas não foi encontrada confirmação recente em fonte oficial ou página própria. Contacto e atividade atual por confirmar diretamente antes de prospeção.,
+    description: "Empresa referenciada no diretório público de carpintarias e marcenarias em Espargos. A listagem fornece nome, categoria, localização e telefone, mas não foi encontrada confirmação recente em fonte oficial ou página própria. Contacto e atividade atual por confirmar diretamente antes de prospeção.",
   },
   {
     id: "FUR-024", name: "Mix-Carpintaria",
@@ -215,7 +215,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Santiago", municipality: "Praia", location: "Achada São Filipe, Praia",
     phone: "+238 264 00 45", source: "https://www.paginasamarelas.cv/search-results/carpintarias%20e%20marcenarias",
     sourceLabel: "Páginas Amarelas · referência de diretório sem confirmação recente · consultada em 17-12-2026" + researchDate,
-    description: "Oficina de carpintaria referenciada em Achada São Filipe, Praia. A listagem fornece nome, categoria, localização e telefone, mas não foi encontrada confirmação recente em fonte oficial ou página própria. Contacto e atividade atual por confirmar diretamente antes de prospeção.,
+    description: "Oficina de carpintaria referenciada em Achada São Filipe, Praia. A listagem fornece nome, categoria, localização e telefone, mas não foi encontrada confirmação recente em fonte oficial ou página própria. Contacto e atividade atual por confirmar diretamente antes de prospeção.",
   },
   {
     id: "FUR-025", name: "Rujacor — Sociedade de Carpintaria e Marcenaria",
@@ -223,7 +223,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Santiago", municipality: "Praia", location: "Tira-Chapéu, Praia",
     phone: "+238 262 72 40", source: "https://www.paginasamarelas.cv/search-results/carpintarias%20e%20marcenarias",
     sourceLabel: "Páginas Amarelas · referência de diretório sem confirmação recente · consultada em 17-12-2026" + researchDate,
-    description: "Empresa de carpintaria e marcenaria referenciada em Tira-Chapéu, Praia. A listagem fornece nome, categoria, localização e telefone, mas não foi encontrada confirmação recente em fonte oficial ou página própria. Contacto e atividade atual por confirmar diretamente antes de prospeção.,
+    description: "Empresa de carpintaria e marcenaria referenciada em Tira-Chapéu, Praia. A listagem fornece nome, categoria, localização e telefone, mas não foi encontrada confirmação recente em fonte oficial ou página própria. Contacto e atividade atual por confirmar diretamente antes de prospeção.",
   },
   {
     id: "FUR-026", name: "Oajo — Oficina António José Oliveira, Sociedade Unipessoal, Lda",
@@ -239,7 +239,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "São Vicente", municipality: "São Vicente", location: "Travessa 7, Monte Sossego, Mindelo",
     phone: "+238 231 90 89", source: "https://www.paginasamarelas.cv/search-results/carpintarias%20e%20marcenarias",
     sourceLabel: "Páginas Amarelas · referência de diretório sem confirmação recente · consultada em 17-12-2026" + researchDate,
-    description: "Empresa de carpintaria e marcenaria referenciada em Monte Sossego, Mindelo. A listagem fornece nome, categoria, localização e telefone, mas não foi encontrada confirmação recente em fonte oficial ou página própria. Contacto e atividade atual por confirmar diretamente antes de prospeção.,
+    description: "Empresa de carpintaria e marcenaria referenciada em Monte Sossego, Mindelo. A listagem fornece nome, categoria, localização e telefone, mas não foi encontrada confirmação recente em fonte oficial ou página própria. Contacto e atividade atual por confirmar diretamente antes de prospeção.",
   },
   {
     id: "FUR-028", name: "Oficina Carpintaria e Drogaria Ramos",
@@ -247,7 +247,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Maio", municipality: "Maio", location: "Rua Amílcar Cabral, Cidade do Porto Inglês",
     phone: "+238 255 16 17", source: "https://www.paginasamarelas.cv/search-results/carpintarias%20e%20marcenarias",
     sourceLabel: "Páginas Amarelas · referência de diretório sem confirmação recente · consultada em 17-12-2026" + researchDate,
-    description: "Oficina referenciada no diretório público de carpintarias e marcenarias na ilha do Maio. A listagem fornece nome, categoria, localização e telefone, mas não foi encontrada confirmação recente em fonte oficial ou página própria. Contacto e atividade atual por confirmar diretamente antes de prospeção.,
+    description: "Oficina referenciada no diretório público de carpintarias e marcenarias na ilha do Maio. A listagem fornece nome, categoria, localização e telefone, mas não foi encontrada confirmação recente em fonte oficial ou página própria. Contacto e atividade atual por confirmar diretamente antes de prospeção.",
   },
   {
     id: "FUR-029", name: "Sena, Luís Barbosa",
@@ -255,7 +255,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Fogo", municipality: "São Filipe", location: "Santa Filomena, São Filipe",
     phone: "+238 281 14 95", source: "https://www.paginasamarelas.cv/search-results/carpintarias%20e%20marcenarias",
     sourceLabel: "Páginas Amarelas · referência de diretório sem confirmação recente · consultada em 17-12-2026" + researchDate,
-    description: "Profissional referenciado no diretório público na categoria de carpintarias e marcenarias em São Filipe. A listagem fornece nome, categoria, localização e telefone, mas não foi encontrada confirmação recente em fonte oficial ou página própria. Contacto e atividade atual por confirmar diretamente antes de prospeção.,
+    description: "Profissional referenciado no diretório público na categoria de carpintarias e marcenarias em São Filipe. A listagem fornece nome, categoria, localização e telefone, mas não foi encontrada confirmação recente em fonte oficial ou página própria. Contacto e atividade atual por confirmar diretamente antes de prospeção.",
   },
   {
     id: "FUR-030", name: "3L Costura Criativa",
