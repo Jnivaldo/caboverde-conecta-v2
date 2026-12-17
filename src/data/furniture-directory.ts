@@ -867,7 +867,6 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     sourceLabel: "Website oficial Casanova-Interiores · " + researchDate,
     description: "Empresa de soluções de interiores, decoração e revestimentos, incluindo revestimentos para mobiliário. Website oficial publica telefone, email e sede na Zona Industrial de Tira Chapéu; também indica presença comercial em Santa Maria, Sal.",
   },
-,
 
   {
     id: "FUR-101", name: "ORCA Cabo Verde",
@@ -877,6 +876,16 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     source: "https://www.google.com/maps/search/?api=1&query=ORCA+Cabo+Verde+Praia",
     sourceLabel: "Ficha comercial pública em mapas · " + researchDate,
     description: "Loja de artigos para o lar e decoração em Praia. A ficha comercial pública indica também oferta relacionada com mobiliário e espaços de escritório. Confirmar morada exata e gama atual diretamente com a loja.",
+  },
+
+  {
+    id: "FUR-102", name: "CoziModelo",
+    category: "Carpintaria e mobiliário por medida",
+    island: "Santiago", municipality: "Praia", location: "WF58+VR, Praia, ilha de Santiago",
+    phone: "+238 918 59 34",
+    source: "https://www.google.com/maps/search/?api=1&query=CoziModelo+Praia+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · " + researchDate,
+    description: "Estabelecimento listado publicamente como carpintaria em Praia, com contacto telefónico local. A ficha não detalha os tipos de mobiliário ou serviços; confirmar diretamente a especialização, morada e disponibilidade.",
   },
 ];
 
