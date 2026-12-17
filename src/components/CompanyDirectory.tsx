@@ -64,13 +64,14 @@ export default function CompanyDirectory() {
           <article className="company-directory-card" key={company.id}>
             <div className="company-directory-card-top">
               <span className="company-directory-role">{company.role}</span>
-              <span className="company-directory-info">Perfil informativo</span>
+              <span className="company-directory-info">{company.licenceRegistrySnapshot ? "Registo IGOTCI · fev. 2026" : "Referência pública"}</span>
             </div>
             <h2>{company.name}</h2>
             <p>{company.publicFootprint}</p>
             <div className="company-directory-islands">
               {company.knownIslands.map((item) => <span key={item}>{item}</span>)}
             </div>
+            {company.licenceValidUntil && <p className="company-directory-licence">Validade indicada no registo consultado: <strong>{company.licenceValidUntil}</strong>. Confirmar estado atual junto da IGOTCI.</p>}
             <div className="company-directory-card-footer">
               {company.website ? <a href={company.website} target="_blank" rel="noopener noreferrer">Website da empresa ↗</a> : <span>Website não identificado</span>}
               <a href={company.sourceUrl} target="_blank" rel="noopener noreferrer">Referência pública ↗</a>
@@ -83,7 +84,7 @@ export default function CompanyDirectory() {
 
       <footer className="company-directory-note">
         <strong>Nota de transparência</strong>
-        <p>Este diretório reúne referências públicas para descoberta e prospeção. A inclusão não significa parceria, recomendação, validação de licença ou confirmação de disponibilidade de imóveis. Os perfis empresariais oficiais e as páginas Premium serão ativados após contacto, validação e autorização da empresa.</p>
+        <p>Este diretório reúne referências públicas para descoberta e prospeção. A inclusão não significa parceria, recomendação ou confirmação de disponibilidade de imóveis. As referências IGOTCI reproduzem a situação da lista consultada em fevereiro de 2026; não substituem uma confirmação atual de validade, suspensão ou cancelamento. A ausência de uma ilha nesta pesquisa não significa ausência de empresas. Os perfis oficiais e as páginas Premium serão ativados após contacto, validação e autorização da empresa.</p>
       </footer>
     </main>
   );
