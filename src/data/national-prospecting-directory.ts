@@ -1696,6 +1696,67 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Cabo Verde Info · ficha de alojamento; contacto corroborado por plataformas turísticas",
     notes: "Ficha turística publica a localização em Vila Nova Sintra e o telefone móvel +238 979 49 34. Alojamento também aparece em plataformas de hospedagem com o mesmo contacto e localização. Registo para apresentação e contacto direto, sem intermediação de reservas pelo CaboVerde Conecta; confirmar disponibilidade e contacto antes da abordagem."
   },
+
+  {
+    id: "CV-NAT-0144",
+    name: "Transporte e Construção Edy Mendes S.U. Lda.",
+    category: "Transporte de mercadorias e construção",
+    island: "Fogo",
+    municipality: "Mosteiros",
+    location: "Ribeira do Ilhéu, zona de Igreja, Mosteiros, ilha do Fogo",
+    phone: "+238 582 28 58",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Transporte+e+Construcao+Edy+Mendes+Fogo",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    notes: "Ficha comercial local identifica a sociedade na área de transporte e construção, em Ribeira do Ilhéu, Mosteiros, e publica o telefone +238 582 28 58. Confirmar diretamente se presta mudanças, transporte de materiais ou outras modalidades, bem como a atividade atual."
+  },
+  {
+    id: "CV-NAT-0145",
+    name: "Funco Du Santos",
+    category: "Alojamento local e hospedagem familiar",
+    island: "Fogo",
+    municipality: "Santa Catarina",
+    location: "Portela, Chã das Caldeiras, ilha do Fogo",
+    phone: "+238 997 72 79",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Funco+Du+Santos+Portela+Fogo",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    notes: "Ficha comercial local identifica alojamento familiar em Portela, Chã das Caldeiras, e publica o contacto +238 997 72 79. O CaboVerde Conecta deve apresentar a hospedagem e os contactos do anfitrião, sem intermediar reservas ou pagamentos. Confirmar disponibilidade e contacto."
+  },
+  {
+    id: "CV-NAT-0146",
+    name: "Qualitur",
+    category: "Transporte turístico, excursões e circuitos",
+    island: "Fogo e Brava",
+    municipality: "São Filipe",
+    location: "Praça 4 de Setembro, São Filipe, ilha do Fogo",
+    phone: "+238 997 11 42",
+    sourceUrl: "https://www.bookaway.com/suppliers/qualitur",
+    sourceLabel: "Bookaway · ficha pública do operador e serviços",
+    notes: "Ficha de operador identifica base em São Filipe, telefone e serviços de excursões e transporte no Fogo e na Brava, além de circuitos noutras ilhas. Confirmar diretamente a designação legal, serviços atuais e disponibilidade."
+  },
+  {
+    id: "CV-NAT-0147",
+    name: "Constrol — Projetos e Fiscalização",
+    category: "Construção civil, projetos, fiscalização e consultoria técnica",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Edifício Berlim, Rua da Ilha Brava, Cidadela, Praia",
+    phone: "+238 992 04 11",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Constrol+Projetos+Fiscalizacao+Praia+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    notes: "Ficha comercial local identifica empresa de projetos e fiscalização na Cidadela, Praia, e publica telefone. A atividade apresentada abrange construção, projeto, orçamento, consultoria e fiscalização; confirmar diretamente o âmbito dos serviços e a atividade atual."
+  },
+  {
+    id: "CV-NAT-0148",
+    name: "Setelima",
+    category: "Limpeza profissional, higiene e segurança privada",
+    island: "Santiago, São Vicente, Sal, Santo Antão, Brava, Fogo e Boa Vista",
+    municipality: "Praia e cobertura em várias ilhas",
+    location: "Achada Grande Frente, Fazenda 133/C, Praia; serviços divulgados em várias ilhas",
+    phone: "+238 263 31 30 / +238 997 76 83",
+    sourceUrl: "https://www.anacao.cv/wp-content/uploads/2026/03/Jornal-A-Nacao-ED-_966.pdf",
+    sourceLabel: "Jornal A Nação · anúncio institucional de serviços e contactos",
+    notes: "Anúncio institucional publicado em março de 2026 identifica serviços de limpeza e higiene, conservação e segurança privada, endereço na Praia e cobertura divulgada em Santiago, São Vicente, Sal, Santo Antão, Brava, Fogo e Boa Vista. Confirmar diretamente disponibilidade e cobertura atual."
+  },
 ];
 
 export const nationalProspectingResearchMeta = {
