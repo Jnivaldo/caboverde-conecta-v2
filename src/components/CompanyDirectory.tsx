@@ -8,6 +8,7 @@ export default function CompanyDirectory() {
   const [query, setQuery] = useState("");
   const [role, setRole] = useState("Todas");
   const [island, setIsland] = useState("Todas");
+  const [source, setSource] = useState("Todas");
 
   const islands = useMemo(
     () => Array.from(new Set(agencyProspectingDirectory.flatMap((company) => company.knownIslands))).sort((a, b) => a.localeCompare(b, "pt")),
@@ -20,10 +21,11 @@ export default function CompanyDirectory() {
     return agencyProspectingDirectory.filter((company) => {
       const matchesRole = role === "Todas" || company.role === role;
       const matchesIsland = island === "Todas" || company.knownIslands.includes(island);
+      const matchesSource = source === "Todas" || (source === "IGOTCI" ? Boolean(company.licenceRegistrySnapshot) : !company.licenceRegistrySnapshot);
       const haystack = normalize([company.name, company.role, company.knownIslands.join(" "), company.publicFootprint].join(" "));
-      return matchesRole && matchesIsland && (!term || haystack.includes(term));
+      return matchesRole && matchesIsland && matchesSource && (!term || haystack.includes(term));
     }).sort((a, b) => a.name.localeCompare(b.name, "pt"));
-  }, [query, role, island]);
+  }, [query, role, island, source]);
 
   return (
     <main className="company-directory-page">
@@ -55,6 +57,11 @@ export default function CompanyDirectory() {
         <select value={island} onChange={(event) => setIsland(event.target.value)} aria-label="Filtrar por ilha">
           <option value="Todas">Todas as ilhas</option>
           {islands.map((item) => <option key={item} value={item}>{item}</option>)}
+        </select>
+        <select value={source} onChange={(event) => setSource(event.target.value)} aria-label="Filtrar por origem da informação">
+          <option value="Todas">Todas as fontes</option>
+          <option value="IGOTCI">Registo oficial IGOTCI</option>
+          <option value="Outras">Outras referências públicas</option>
         </select>
       </section>
 
