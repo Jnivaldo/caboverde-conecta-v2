@@ -887,6 +887,23 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     sourceLabel: "Ficha comercial pública em mapas · " + researchDate,
     description: "Estabelecimento listado publicamente como carpintaria em Praia, com contacto telefónico local. A ficha não detalha os tipos de mobiliário ou serviços; confirmar diretamente a especialização, morada e disponibilidade.",
   },
+  {
+    id: "FUR-103", name: "Oficina de João Fortes",
+    category: "Carpintaria e marcenaria",
+    island: "São Vicente", municipality: "Mindelo", location: "V2Q6+MWG, Travessa do Cadamostro, Mindelo",
+    phone: "+238 231 44 39",
+    source: "https://www.google.com/maps/search/?api=1&query=Oficina+de+Joao+Fortes+Mindelo+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · 2026-12-17",
+    description: "Pequena oficina identificada publicamente como carpintaria em Mindelo, São Vicente. A ficha apresenta localização na Travessa do Cadamostro e telefone. Serviços específicos, atividade atual e eventual fabrico de mobiliário devem ser confirmados diretamente.",
+  },
+  {
+    id: "FUR-104", name: "Reis, Rui J",
+    category: "Carpintaria e marcenaria",
+    island: "Sal", municipality: "Espargos", location: "Rua 8 de Março, Espargos, ilha do Sal",
+    source: "https://www.paginasamarelas.cv/search-results/8",
+    sourceLabel: "Páginas Amarelas · categoria Carpintarias e Marcenarias · 2026-12-17",
+    description: "Registo comercial identificado na categoria de carpintarias e marcenarias, com localização indicada na Rua 8 de Março, Espargos. Não foi localizado telefone público nesta pesquisa; nome completo, contacto e atividade atual ficam pendentes de validação.",
+  },
 ];
 
 export const furnitureDirectoryResearchNotes = {
