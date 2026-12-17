@@ -1470,6 +1470,17 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     description: "Espaço cultural e turístico que promove produtos locais, café do Fogo e artesanato, incluindo criações próprias e recordações. A fonte disponível é antiga; confirmar se o espaço continua ativo e se mantém a oferta artesanal antes de apresentar como anunciante atual.",
   },
 
+  {
+    id: "FUR-168", name: "Novita Interiores",
+    category: "Mobiliário, decoração, iluminação, tapetes e cozinhas por medida",
+    island: "Sal", municipality: "Espargos", location: "Ilha do Sal, Cabo Verde (morada detalhada da loja a confirmar)",
+    phone: "+238 934 89 36 / +238 334 10 86",
+    email: "info@novitacaboverde.com",
+    source: "https://novitacaboverde.com/pt",
+    sourceLabel: "Website oficial Novita Cabo Verde · consultado em 2026-12-17",
+    description: "Filial da marca Novita na ilha do Sal, presente em Cabo Verde desde 2018. O website oficial apresenta mobiliário, tapetes, iluminação, acessórios, camas box spring, eletrónica e cozinhas feitas à medida. Confirmar morada exata, horário e disponibilidade atual de cada linha de produtos.",
+  },
+
 ]; 
 
 export const furnitureDirectoryResearchNotes = {
