@@ -2,11 +2,9 @@ import React, { useMemo, useState } from "react";
 import { agencyProspectingDirectory } from "../data/agency-prospecting-directory";
 import "./CompanyDirectory.css";
 
-type CompanyDirectoryProps = { onPublish?: () => void };
-
 const normalize = (value: string) => value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLocaleLowerCase("pt").trim();
 
-export default function CompanyDirectory({ onPublish }: CompanyDirectoryProps) {
+export default function CompanyDirectory() {
   const [query, setQuery] = useState("");
   const [role, setRole] = useState("Todas");
   const [island, setIsland] = useState("Todas");
@@ -35,7 +33,7 @@ export default function CompanyDirectory({ onPublish }: CompanyDirectoryProps) {
         <p>Descubra agências, promotores imobiliários e empresas de construção com presença pública em Cabo Verde.</p>
         <div className="company-directory-stats">
           <div><strong>{agencyProspectingDirectory.length}</strong><span>empresas identificadas</span></div>
-          <div><strong>9</strong><span>ilhas abrangidas na pesquisa</span></div>
+          <div><strong>{islands.length}</strong><span>ilhas abrangidas na pesquisa</span></div>
           <div><strong>1</strong><span>rede nacional</span></div>
         </div>
       </section>
