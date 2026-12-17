@@ -491,9 +491,10 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     id: "FUR-057", name: "Oficina de Carpintaria e Marcenaria Chico Pinto",
     category: "Carpintaria e marcenaria",
     island: "Sal", municipality: "Sal", location: "Palmeira, ilha do Sal",
-    source: "https://www.paginasamarelas.cv/search-results/oficina-de-carpintaria-e-marcenaria-chico-pinto",
-    sourceLabel: "Páginas Amarelas de Cabo Verde · " + researchDate,
-    description: "Candidata identificada no diretório público de carpintarias e marcenarias, com localização em Palmeira. Contacto direto ainda não apresentado na página consultada.",
+    phone: "+238 241 25 15",
+    source: "https://cabo-verde.cv/listing/oficina-de-carpintaria-e-marcenaria-chico-pinto/",
+    sourceLabel: "Diretório Cabo-Verde.CV e Páginas Amarelas · " + researchDate,
+    description: "Oficina de carpintaria e marcenaria localizada em Palmeira, Sal. O diretório Cabo-Verde.CV publica o telefone +238 241 25 15; confirmar atividade e contacto antes de encaminhar pedidos.",
   },
   {
     id: "FUR-058", name: "Oficina Carpintaria e Marcenaria C.S.M.",
@@ -1101,10 +1102,28 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     sourceLabel: "Página comercial pública e diretório empresarial · 2026-12-17",
     description: "Pequeno negócio de costura em Santa Maria, divulgado com venda de tecidos africanos e outros tecidos, confeção por medida e trabalhos de impressão/serigrafia. Um segundo diretório usa o nome Gratificatextile lucasshops e o mesmo telefone; tratar como provável correspondência comercial, a confirmar diretamente.",
   },
+  {
+    id: "FUR-128", name: "Estofo Irmãos Lopes",
+    category: "Estofos, reparação e revestimento de mobiliário",
+    island: "Sal", municipality: "Sal", location: "Santa Maria, ilha do Sal",
+    phone: "+238 590 93 02",
+    source: "https://www.paginasamarelas.cv/business-category/estofos-e-estofadores/business-details/495019-estofo-irmaos-lopes",
+    sourceLabel: "Ficha individual nas Páginas Amarelas · 2026-12-17",
+    description: "Pequeno negócio de estofos e estofadores em Santa Maria. A ficha pública apresenta ainda os números +238 973 58 75, +238 976 18 09 e +238 992 58 14. Confirmar qual contacto está ativo e que tipos de estofos/reparações são atualmente executados.",
+  },
+  {
+    id: "FUR-129", name: "SICOR, Lda",
+    category: "Distribuição de madeira em bruto e produtos derivados",
+    island: "São Vicente", municipality: "São Vicente", location: "Zona Industrial, Mindelo",
+    phone: "+238 232 62 68", email: "armazemsv@sicor.cv",
+    source: "https://www.camara.cv/associados/vitrina-de-associados/sicor-lda/",
+    sourceLabel: "Vitrina de Associados da Câmara de Comércio de Barlavento · 2026-12-17",
+    description: "Empresa com situação ativa na ficha da Câmara de Comércio, dedicada à importação e comercialização de madeira e derivados por grosso. Fornecedor relevante para carpintarias, marcenarias e fabricantes de mobiliário; confirmar catálogo, espécies, dimensões e condições de fornecimento.",
+  },
 ];
 
 export const furnitureDirectoryResearchNotes = {
   consultedAt: "2026-12-17",
-  scope: "Levantamento público aprofundado: lojas, fabricantes, carpintarias, marcenarias, decoração, estofos, tecidos, cortinados e têxteis para o lar, com atenção a Sal e Boa Vista.",
+  scope: "Levantamento público aprofundado: lojas, fabricantes, carpintarias, marcenarias, decoração, estofos, tecidos, cortinados e fornecedores de madeira e derivados, com atenção a todas as ilhas.",
   limitation: "As referências não representam confirmação de atividade atual, parceria ou validação comercial. Contactos e moradas devem ser reconfirmados antes de campanhas de contacto.",
 };
