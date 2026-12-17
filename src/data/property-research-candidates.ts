@@ -821,6 +821,250 @@ export const propertyResearchCandidates: PropertyResearchCandidate[] = [
     source:"CCore Investments — DUAG_01C10P3C2",sourceUrl:"https://www.ccoreinvestments.com/detail-de-la-propriete/appartements-%C3%A0-vendre-nouveaux-t1-t2-t3-t4-penthouses-%C3%AEle-santiago-ville-de-praia-cap-vert-citadelle-nouvel-appartement-en-construction-avec-piscine-salle-de-sp/905884",secondarySource:"",secondaryUrl:"",
     contact:"+238 998 9559 / geral@ccoreinvestments.com",photos:"",notes:"Mesmo condomínio geral de DUA_002A02P1 e DUAG_02P3B08; não contar o projeto como uma nova propriedade física."
   },
+
+  {
+    id:"CV-IMO-SV-MINDELO-LAZARETO-LASROCHAS-T2-65M2",island:"São Vicente",municipality:"São Vicente",locality:"Aparthotel Las Rochas, Lazareto, Mindelo",category:"Apartamento",type:"T2 mobilado",
+    price:"145.000 EUR / 15.988.425 CVE",alternatePrice:"",area:"65 m²",landArea:"",rooms:"2",bathrooms:"1",
+    features:"5.º andar; mobilado e equipado; vista oceano e Monte Cara; estacionamento na garagem subterrânea; piscina comum e elevador.",
+    description:"Apartamento T2 de 65 m² no 5.º andar do Aparthotel Las Rochas, Lazareto, Mindelo. Confirmar condomínio, estado, fração e disponibilidade.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova oportunidade individual; distinto da oferta T2 de 81 m² no 4.º andar, mas confirmar fração",
+    source:"AMICV — T2 Las Rochas, 5.º andar",sourceUrl:"https://amicv.cv/property/t2-lasrochas-5/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 231 4867 / +238 997 1504",photos:"",notes:"A página descreve 65 m², 5.º andar e preço 145.000 EUR. Manter separado do T2 de 81 m²/4.º andar e do T1 de 3.º andar; confirmar números de fração."
+  },
+  {
+    id:"CV-IMO-SV-MINDELO-CHAALECRIM-T2-GROUP",island:"São Vicente",municipality:"São Vicente",locality:"Chã de Alecrim, Mindelo",category:"Projeto / Apartamentos",type:"Dois apartamentos T2 — 1.º e 2.º andar",
+    price:"74.336 EUR / 8.200.000 CVE por unidade, conforme anúncio; confirmar",alternatePrice:"",area:"Não indicada",landArea:"",rooms:"2",bathrooms:"1",
+    features:"Duas unidades T2 anunciadas no mesmo prédio; cozinha open space; sala de jantar e estar; varanda.",
+    description:"A AMICV anuncia dois apartamentos T2 em Chã de Alecrim, um no primeiro e outro no segundo andar. Registar como oferta agrupada até obter áreas, frações e confirmação do preço por unidade.",
+    availability:"Página indica duas unidades disponíveis; disponibilidade atual por confirmar",verification:"Nova oportunidade agrupada; não criar duas fichas de imóvel físico sem números de fração",
+    source:"AMICV — T2 Chã de Alecrim",sourceUrl:"https://amicv.cv/property/t1-t2-cha-de-alecrim/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 231 4867 / info@amicv.cv",photos:"",notes:"A página apresenta preço 8.200.000 CVE/74.336 EUR, mas não esclarece explicitamente se é por unidade ou para ambas. Confirmar com a agência."
+  },
+  {
+    id:"CV-IMO-SV-MINDELO-AV12SETEMBRO-APT0022SX06",island:"São Vicente",municipality:"São Vicente",locality:"Avenida 12 de Setembro, Fonte Cónego, Mindelo",category:"Apartamento",type:"Penthouse T2",
+    price:"161.883 EUR / 17.850.000 CVE",alternatePrice:"",area:"111 m²",landArea:"",rooms:"2",bathrooms:"2",
+    features:"6.º andar; terraço panorâmico com vista para Mindelo e Monte Cara; elevador; suíte e varanda.",
+    description:"Penthouse T2 de 111 m² na Avenida 12 de Setembro, perto do Estádio Adérito Sena, Mindelo. A página diz que era a última unidade disponível; confirmar se continua à venda.",
+    availability:"Anúncio indica última unidade; disponibilidade atual por confirmar",verification:"Nova referência individual AMICV; confirmar estado comercial recente",
+    source:"AMICV — referência APT-0022-SX-06",sourceUrl:"https://amicv.cv/property/t2-t3-avenida-12-de-setembro/",secondarySource:"",secondaryUrl:"",
+    contact:"AMICV — contacto através da página do anúncio",photos:"",notes:"A página agrupa tipologias T2/T3, mas identifica esta oferta final como penthouse T2 no 6.º andar."
+  },
+  {
+    id:"CV-IMO-SV-CALHAU-MARTINIRESORT-VIVT2",island:"São Vicente",municipality:"São Vicente",locality:"Martini Resort, Calhau",category:"Moradia / Vila",type:"Vivenda T2",
+    price:"136.035–136.036 EUR / 15.000.000 CVE",alternatePrice:"",area:"150 m²",landArea:"",rooms:"2",bathrooms:"3",
+    features:"Condomínio fechado; piscina privada automatizada; acesso direto à praia; mobilada e equipada; ar condicionado; terraço e área exterior.",
+    description:"Vivenda T2 de 150 m² no Martini Resort, Calhau, com piscina privada e acesso à praia. As páginas AMICV apresentam uma diferença de um euro no preço; confirmar o valor atual e disponibilidade.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova oportunidade; duas páginas AMICV parecem referir a mesma vivenda, não contar como dois imóveis",
+    source:"AMICV — Vivenda T2 Martini Resort",sourceUrl:"https://amicv.cv/property/vivenda-t2-martini-resort-com-piscina-3/",secondarySource:"AMICV — versão mobilada",secondaryUrl:"https://amicv.cv/property/vivenda-t2-martini-resort-com-piscina-mobiliada/",
+    contact:"+238 231 4867 / +238 997 1504",photos:"",notes:"As páginas mostram 136.035 EUR e 136.036 EUR, mas ambas indicam 15.000.000 CVE e 150 m²; tratar como uma única oferta."
+  },
+  {
+    id:"CV-IMO-SV-CALHAU-MORADIA-T3T1-564M2",island:"São Vicente",municipality:"São Vicente",locality:"Calhau",category:"Moradia / Investimento",type:"Moradia com duas unidades independentes T3 + T1",
+    price:"Sob consulta; índice AMICV também apresenta 475.000 EUR — confirmar",alternatePrice:"",area:"Terreno 564 m²; áreas privativas aproximadas 120 m² (T3) + 50 m² (T1)",landArea:"564 m²",rooms:"4",bathrooms:"4",
+    features:"A 30 metros da praia; duas entradas independentes; T3 no rés-do-chão e T1 no primeiro andar; estacionamento para três veículos; mobiliada.",
+    description:"Moradia T3+T1 no Calhau, São Vicente, com terreno de 564 m² e duas unidades habitacionais independentes. A página detalhada apresenta preço sob consulta, enquanto o índice AMICV lista 475.000 EUR; confirmar preço e disponibilidade.",
+    availability:"Anunciado para compra; preço e disponibilidade por confirmar",verification:"Nova oportunidade; divergência de preço entre detalhe e índice",
+    source:"AMICV — Moradia T3+T1 Calhau",sourceUrl:"https://amicv.cv/property/moradia-t3t1-calhau-30m-da-praia/",secondarySource:"Índice AMICV Calhau",secondaryUrl:"https://amicv.cv/city/calhau/",
+    contact:"+238 231 4867 / +324 858 27973",photos:"",notes:"Uma propriedade com duas unidades independentes; não criar duas moradias físicas sem frações/documentos separados."
+  },
+  {
+    id:"CV-IMO-SV-BAIADASGATAS-VIVT4-326M2",island:"São Vicente",municipality:"São Vicente",locality:"Baía das Gatas",category:"Moradia",type:"Vivenda T3+1 (título comercial T4)",
+    price:"280.000 EUR / 30.874.200 CVE",alternatePrice:"",area:"326 m²",landArea:"",rooms:"4",bathrooms:"3",
+    features:"Dois pisos; garagem; ar condicionado; escritório; boas condições; vendida sem mobília segundo a ficha.",
+    description:"Vivenda T3+1 de 326 m² na Baía das Gatas, São Vicente, anunciada como T4. Confirmar estado, documentação e disponibilidade.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova referência individual AMICV; comparação com outros imóveis da Baía das Gatas pendente",
+    source:"AMICV — Vivenda T4 Baía das Gatas, VIV-0048-EX-05",sourceUrl:"https://amicv.cv/property/vivenda-t4-baia-das-gatas/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 986 4620",photos:"",notes:"A descrição detalhada chama-lhe T3+1, enquanto o título e os metadados dizem T4; preservar a divergência."
+  },
+  {
+    id:"CV-IMO-SV-BAIADASGATAS-VIVT3-320M2",island:"São Vicente",municipality:"São Vicente",locality:"Baía das Gatas",category:"Moradia",type:"Vivenda T3 em construção",
+    price:"127.000 EUR / 14.003.655 CVE",alternatePrice:"",area:"320 m²",landArea:"",rooms:"3",bathrooms:"3",
+    features:"Duas suítes; três casas de banho; garagem; obra por terminar, permitindo ao comprador personalizar acabamentos.",
+    description:"Vivenda T3 em construção na Baía das Gatas, com 320 m². O anúncio indica que o comprador pode concluir e personalizar a obra; confirmar estágio atual e licenças.",
+    availability:"Anunciado para compra; estado atual da obra e disponibilidade por confirmar",verification:"Nova referência individual AMICV",
+    source:"AMICV — referência VIV-0052-EX-05",sourceUrl:"https://amicv.cv/property/vivenda-t2-baia-das-gatas-em-construcao/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 986 4620",photos:"",notes:"O slug do URL contém T2, mas o título e o detalhe identificam T3; preservar esta divergência."
+  },
+  {
+    id:"CV-IMO-SV-BAIADASGATAS-DUPLEXT3",island:"São Vicente",municipality:"São Vicente",locality:"Baía das Gatas",category:"Moradia / Duplex",type:"Duplex T3",
+    price:"108.828 EUR / 12.000.000 CVE",alternatePrice:"",area:"Não indicada",landArea:"",rooms:"3",bathrooms:"3",
+    features:"Rés-do-chão com cozinha/sala open space, despensa, WC e pátio; primeiro andar com suíte e dois quartos; possibilidade de estacionamento interno.",
+    description:"Duplex T3 novo na Baía das Gatas. A página fala em duplexes no plural, sem identificar fração individual; manter como oferta agrupada até obter números de unidade.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova oportunidade agrupada; não multiplicar sem identificação das unidades",
+    source:"AMICV — Duplex T3 Baía das Gatas",sourceUrl:"https://amicv.cv/property/duplex-t3-baia-das-gatas/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 231 4867 / +238 997 1504",photos:"",notes:"Não confundir com o Duplex T3 Norte de Baía de 70 m², já registado; este anúncio não indica área."
+  },
+  {
+    id:"CV-IMO-SV-LAZARETO-LASROCHAS-T1-3FLOOR",island:"São Vicente",municipality:"São Vicente",locality:"Aparthotel Las Rochas, Lazareto, Mindelo",category:"Apartamento",type:"T1 mobilado",
+    price:"100.000 EUR / 11.026.500 CVE",alternatePrice:"",area:"Não indicada",landArea:"",rooms:"1",bathrooms:"1",
+    features:"3.º andar; mobilado e equipado; vista oceano e Monte Cara; estacionamento em garagem; piscina comum e elevador.",
+    description:"Apartamento T1 no 3.º andar do Aparthotel Las Rochas, Lazareto, Mindelo, mobilado e equipado. Confirmar área, fração, condomínio e disponibilidade.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova referência de unidade; não confundir com T2 de 65 m² ou 81 m² no mesmo aparthotel",
+    source:"AMICV — T1 Las Rochas",sourceUrl:"https://amicv.cv/property/t1-las-rochas-vista-oceano/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 231 4867 / +238 997 1504",photos:"",notes:"A página não apresenta área nem número de fração; não inventar esses dados."
+  },
+  {
+    id:"CV-IMO-SV-LAZARETO-MORADIAAMARELA-T10",island:"São Vicente",municipality:"São Vicente",locality:"Lazareto, Mindelo",category:"Moradia / Edifício residencial",type:"Moradia T10 dividida em três unidades",
+    price:"345.000 EUR / 38.041.425 CVE",alternatePrice:"",area:"446,56 m²",landArea:"",rooms:"10",bathrooms:"6",
+    features:"Pátio e garagem; cave com apartamento T2; rés-do-chão T3; duplex T5 no primeiro andar com terraço panorâmico; exterior recentemente pintado.",
+    description:"Moradia T10 de 446,56 m² em Lazareto, Mindelo, já dividida em dois apartamentos e um duplex. Confirmar legalização das unidades, áreas, estado e disponibilidade.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova oportunidade; uma propriedade com três unidades internas, não três imóveis físicos automaticamente",
+    source:"AMICV — Moradia Amarela T10 Lazareto",sourceUrl:"https://amicv.cv/property/moradia-amarela-lazareto/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 231 4867 / +238 997 1504",photos:"",notes:"Não somar as três unidades internas como imóveis independentes sem confirmação de frações autónomas."
+  },
+  {
+    id:"CV-IMO-SV-LAZARETO-DUPLEXT4-270M2",island:"São Vicente",municipality:"São Vicente",locality:"Lazareto, Mindelo",category:"Apartamento",type:"Duplex T4",
+    price:"195.000 EUR / 21.501.224 CVE",alternatePrice:"",area:"270 m²",landArea:"",rooms:"4",bathrooms:"4",
+    features:"3.º andar; vista panorâmica 360°; varanda em todo o piso; mobilado e equipado; edifício de 2008 remodelado em julho de 2023.",
+    description:"Apartamento duplex T4 de 270 m² em Lazareto, Mindelo, mobilado e equipado, com vista panorâmica e varanda em todo o piso. Confirmar disponibilidade e custos de condomínio.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova referência individual AMICV",
+    source:"AMICV — referência APT-0031-EX-07",sourceUrl:"https://amicv.cv/property/duplex-t4-lazareto-vista-mar/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 952 2747",photos:"",notes:"A página descreve dois níveis internos no mesmo duplex; contar como uma unidade."
+  },
+  {
+    id:"CV-IMO-SV-LAZARETO-VIVENDAT2DELUXE-303M2",island:"São Vicente",municipality:"São Vicente",locality:"Lazareto, Mindelo",category:"Moradia / Vila",type:"Vivenda T2 deluxe",
+    price:"280.000 EUR / 30.874.200 CVE",alternatePrice:"",area:"303 m²",landArea:"",rooms:"2",bathrooms:"3",
+    features:"Duas suítes; jardim privado; quintal; varanda panorâmica com vista para a baía e oceano; mobilada e equipada; videovigilância e ar condicionado.",
+    description:"Vivenda T2 deluxe de 303 m² em Lazareto, Mindelo, totalmente mobilada e equipada. Confirmar documentação, custos e disponibilidade.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova oportunidade individual AMICV",
+    source:"AMICV — referência VIV-0036-SX-02",sourceUrl:"https://amicv.cv/property/vivenda-t2-deluxe-lazareto/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 231 4867 / +238 997 1504",photos:"",notes:"A página indica possibilidade de construir piscina no quintal; não afirmar que existe piscina privada instalada."
+  },
+  {
+    id:"CV-IMO-SV-LAZARETO-MORADIA9APARTAMENTOS-442M2",island:"São Vicente",municipality:"São Vicente",locality:"Lazareto, Mindelo",category:"Projeto residencial / Investimento",type:"Edifício para projeto de nove apartamentos",
+    price:"200.000 EUR / 22.053.000 CVE",alternatePrice:"",area:"442,50 m²",landArea:"",rooms:"9 apartamentos previstos",bathrooms:"",
+    features:"Projeto para seis T2 no primeiro piso, dois T2 e um T1 no segundo piso; cave com estacionamento fechado para 10 carros.",
+    description:"Imóvel/projeto em Lazareto, Mindelo, com 442,50 m² e projeto anunciado para nove apartamentos. Confirmar estado de construção, licenças, áreas e se o projeto pode ser executado como apresentado.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Oportunidade de projeto agrupada; não contar nove apartamentos como unidades concluídas",
+    source:"AMICV — Moradia 9 Apartamentos Lazareto",sourceUrl:"https://amicv.cv/property/moradia-9-apartamentos-lazareto/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 231 4867 / +238 997 1504",photos:"",notes:"A mesma oferta aparece também como 'Moradia com 9 apartamentos Lazareto – 1.ª linha mar'; tratar as duas páginas como uma única oportunidade."
+  },
+  {
+    id:"CV-IMO-SV-MINDELO-CHADEMARINHA-VIVT4-608M2",island:"São Vicente",municipality:"São Vicente",locality:"Chã de Marinha, Mindelo",category:"Moradia",type:"Vivenda T4",
+    price:"430.000 EUR / 47.413.950 CVE",alternatePrice:"",area:"608 m²",landArea:"",rooms:"4",bathrooms:"6",
+    features:"Quatro suítes; dois pisos; cave; anexos com duas garagens; piscina; churrasqueira; jardim e armazém/área técnica.",
+    description:"Vivenda T4 de 608 m² em Chã de Marinha, Mindelo, com piscina, jardim e anexos. Confirmar estado, documentação e disponibilidade.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova oportunidade individual AMICV; não confundir com outras vivendas T4 de Chã de Marinha marcadas como vendidas/reservadas",
+    source:"AMICV — Vivenda T4 Chã de Marinha",sourceUrl:"https://amicv.cv/property/vivenda-chademarinha600/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 231 4867 / +238 997 1504",photos:"",notes:"A página detalha quatro suítes e seis casas de banho, embora a tipologia comercial seja T4."
+  },
+  {
+    id:"CV-IMO-SV-MINDELO-CHADEMARINHA-VIVT5-360M2",island:"São Vicente",municipality:"São Vicente",locality:"Chã de Marinha, Mindelo",category:"Moradia",type:"Vivenda T5",
+    price:"320.000 EUR / 35.284.800 CVE",alternatePrice:"",area:"360 m²",landArea:"",rooms:"5",bathrooms:"4",
+    features:"Anúncio de venda ativo no índice AMICV; detalhe de áreas internas, terreno e características ainda por recuperar.",
+    description:"Vivenda T5 de 360 m² em Chã de Marinha, Mindelo, anunciada por 320.000 EUR. A pesquisa recuperou a ficha no índice da área, mas ainda não o detalhe completo; confirmar morada, documentação e disponibilidade.",
+    availability:"Anunciado para compra no índice AMICV; disponibilidade por confirmar",verification:"Candidato preliminar baseado em índice de categoria; ficha detalhada pendente",
+    source:"AMICV — índice Chã de Marinha",sourceUrl:"https://amicv.cv/area/cha-de-marinha/",secondarySource:"",secondaryUrl:"",
+    contact:"AMICV — contacto através do portal",photos:"",notes:"Não confundir com a vivenda T4 de 608 m² nem com imóveis T4 marcados vendidos/reservados na mesma zona."
+  },
+  {
+    id:"CV-IMO-SV-MINDELO-RIBEIRAJULIAO-VIVT7-360M2",island:"São Vicente",municipality:"São Vicente",locality:"Ribeira de Julião, Mindelo",category:"Moradia",type:"Vivenda T7",
+    price:"370.000 EUR / 40.798.050 CVE",alternatePrice:"",area:"360 m²",landArea:"",rooms:"7",bathrooms:"5",
+    features:"Garagem para quatro carros; escritório; quarto de empregada com WC; cinco quartos e uma suíte no primeiro andar.",
+    description:"Vivenda T7 de 360 m² em Ribeira de Julião, Mindelo, anunciada para venda e com potencial de arrendamento de quartos. Confirmar documentação e disponibilidade.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova referência individual AMICV",
+    source:"AMICV — referência VIV-0011-EX-05",sourceUrl:"https://amicv.cv/property/vivenda-t7-ribeira-de-juliao/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 986 4620",photos:"",notes:"Não confundir com os terrenos de Ribeira de Julião já registados; esta é uma moradia distinta."
+  },
+  {
+    id:"CV-IMO-SV-MINDELO-MONTESOSSEGO-T3-103M2",island:"São Vicente",municipality:"São Vicente",locality:"Monte Sossego, atrás do correio, Mindelo",category:"Apartamento",type:"T3",
+    price:"81.621 EUR / 9.000.000 CVE",alternatePrice:"",area:"103 m²",landArea:"",rooms:"3",bathrooms:"1",
+    features:"2.º andar; grande terraço; arrecadação; cozinha; sala de estar/jantar; vendido sem mobília.",
+    description:"Apartamento T3 de 103 m² no Monte Sossego, Mindelo, atrás do correio. Confirmar disponibilidade, estado e documentação.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova referência AMICV — APT-0028-EX-06",
+    source:"AMICV — T3 Monte Sossego",sourceUrl:"https://amicv.cv/property/t3-monte-sossego-4/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 986 4619",photos:"",notes:"Não confundir com a moradia Olt Casa d'Água nem com os projetos T2/T3 perto do Liceu Ludgero Lima."
+  },
+  {
+    id:"CV-IMO-SV-MINDELO-MONTESOSSEGO-VIVOLT-120M2",island:"São Vicente",municipality:"São Vicente",locality:"Olt Casa d’Água, Monte Sossego, Mindelo",category:"Moradia",type:"Moradia T2",
+    price:"72.552 EUR / 8.000.000 CVE",alternatePrice:"",area:"120 m²",landArea:"",rooms:"2",bathrooms:"2",
+    features:"Dois pisos; duas cozinhas; varanda; terraço; quintal; possibilidade anunciada de construir mais um piso.",
+    description:"Moradia T2 de 120 m² na zona Olt Casa d’Água, Monte Sossego, Mindelo. Confirmar situação urbanística da possibilidade de construir mais um piso e disponibilidade.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova referência AMICV — VIV-0035-EX-05",
+    source:"AMICV — Moradia Monte Sossego Olt Casa d’Água",sourceUrl:"https://amicv.cv/property/moradia-monte-sossego-olt-casa-dagua/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 231 4867 / +238 997 1504",photos:"",notes:"A possibilidade de construir mais um piso é informação comercial; confirmar licença e parâmetros municipais."
+  },
+  {
+    id:"CV-IMO-SV-MINDELO-SANTAFILOMENA-T4-309M2",island:"São Vicente",municipality:"São Vicente",locality:"Santa Filomena, Mindelo",category:"Apartamento",type:"T4",
+    price:"250.000 EUR / 27.566.250 CVE",alternatePrice:"",area:"309 m²",landArea:"",rooms:"4",bathrooms:"3",
+    features:"3.º andar; varanda com vista mar; garagem; duas suítes; escritório; terraço; opção de compra mobilado ou sem mobília com preço diferenciado.",
+    description:"Apartamento T4 de 309 m² em Santa Filomena, Mindelo, com vista mar e garagem. Confirmar se o preço anunciado inclui mobília e disponibilidade.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova referência individual AMICV; comparar com projetos T2/T3 de Santa Filomena sem fusão",
+    source:"AMICV — T4 Santa Filomena",sourceUrl:"https://amicv.cv/property/t4-santa-filomena/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 231 4867 / +238 997 1504",photos:"",notes:"A página indica preço atual com mobília 250.000 EUR e preço anterior 300.000 EUR; não usar o preço riscado."
+  },
+  {
+    id:"CV-IMO-SV-CALHAU-TERRENO-1557-VILLAS",island:"São Vicente",municipality:"São Vicente",locality:"Calhau, frente mar",category:"Terreno / Projeto",type:"Terreno com projeto anunciado para seis villas",
+    price:"Sob consulta",alternatePrice:"",area:"1.557 m²",landArea:"1.557 m²",rooms:"",bathrooms:"",
+    features:"Frente mar; projeto anunciado como aprovado para construção de seis villas com vista mar.",
+    description:"Terreno de 1.557 m² em frente ao mar no Calhau, São Vicente, com projeto anunciado para seis villas. Confirmar aprovação, validade, titularidade e preço.",
+    availability:"Anunciado para compra; preço e disponibilidade por confirmar",verification:"Nova oportunidade de terreno/projeto; não contar seis villas como construídas ou imóveis individuais",
+    source:"AMICV — Terreno Calhau 1557 m²",sourceUrl:"https://amicv.cv/property/terreno-calhau-1557m2-frente-mar/",secondarySource:"",secondaryUrl:"",
+    contact:"+324 858 27973",photos:"",notes:"O anúncio diz projeto aprovado, mas não apresenta número de licença ou prazo de validade; verificar junto da Câmara Municipal."
+  },
+  {
+    id:"CV-IMO-SV-SAOPEDRO-AQUILES-ECOHOTEL",island:"São Vicente",municipality:"São Vicente",locality:"Praça principal, São Pedro",category:"Hotel / Comercial",type:"Aquiles Eco Hotel — hotel de 13 quartos",
+    price:"Sob consulta",alternatePrice:"",area:"Não indicada",landArea:"",rooms:"13",bathrooms:"14",
+    features:"A 30 m da praia e 7 km do Mindelo; 13 quartos; receção, restaurante, cozinha, lavandaria e terraço; construção com soluções de reutilização de água.",
+    description:"Aquiles Eco Hotel em São Pedro, São Vicente, com 13 quartos e 14 casas de banho, anunciado para venda por preço sob consulta. Confirmar área, licenças de atividade, titularidade e disponibilidade.",
+    availability:"Anunciado para compra; preço e disponibilidade por confirmar",verification:"Nova oportunidade comercial/hoteleira; não classificar como moradia comum",
+    source:"AMICV — Aquiles Eco Hotel",sourceUrl:"https://amicv.cv/property/aquile-eco-hotel-deluxe-sao-pedro/",secondarySource:"",secondaryUrl:"",
+    contact:"+324 858 27973",photos:"",notes:"A descrição refere 13 quartos em estrutura de betão e madeira; confirmar licenciamento turístico e condições operacionais."
+  },
+  {
+    id:"CV-IMO-SV-MINDELO-CENTRO-RESIDENCIALDELUXE-370M2",island:"São Vicente",municipality:"São Vicente",locality:"Centro da cidade, Mindelo",category:"Hotel / Comercial",type:"Residencial T5+1 com espaço comercial",
+    price:"Sob pedido",alternatePrice:"",area:"370 m² no detalhe; índice secundário indica 392 m²",landArea:"",rooms:"6",bathrooms:"7",
+    features:"Residencial equipado e mobilado; piscina; esplanada; cave com espaço comercial de 132 m²; painéis solares e baterias; videovigilância e ar condicionado.",
+    description:"Residencial T5+1 no centro do Mindelo, com seis quartos/unidades, piscina e espaço comercial. O detalhe indica 370 m², enquanto um índice de categoria apresenta 392 m²; confirmar área e preço.",
+    availability:"Anunciado para compra; preço sob pedido; disponibilidade por confirmar",verification:"Nova oportunidade comercial; divergência de área entre detalhe e índice",
+    source:"AMICV — Residencial Deluxe Centro Cidade do Mindelo",sourceUrl:"https://amicv.cv/property/residencial-deluxe-centro-cidade-do-mindelo/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 231 4867 / +238 997 1504",photos:"",notes:"Uma propriedade mista residencial/comercial; não separar o espaço comercial como imóvel autónomo sem fração/documentação."
+  },
+  {
+    id:"CV-IMO-SANTOANTAO-CHADIGREJA-KASA-EC0LODGE",island:"Santo Antão",municipality:"Ribeira Grande",locality:"Chã d’Igreja",category:"Hotel / Alojamento turístico",type:"Kasa d’Igreja Ecolodge",
+    price:"500.000 EUR / 55.132.500 CVE",alternatePrice:"",area:"Terreno 4.000 m²",landArea:"4.000 m²",rooms:"",bathrooms:"",
+    features:"Ecolodge com casa principal em pedra, quartos, receção, escritório, cozinha e terraços; materiais locais; vista oceano e montanha.",
+    description:"Kasa d’Igreja Ecolodge em Chã d’Igreja, Santo Antão, anunciado por 500.000 EUR e com terreno de 4.000 m². Confirmar área construída, número de quartos, licenças e disponibilidade.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova oportunidade de alojamento; possível sobreposição com Retreat Chã de Igreja, não contar como imóvel físico novo até comparar",
+    source:"AMICV — Kasa d’Igreja Ecolodge",sourceUrl:"https://amicv.cv/property/kasa-digreja-ecolodge-2/",secondarySource:"",secondaryUrl:"",
+    contact:"AMICV — contacto através da página do anúncio",photos:"",notes:"Localidade e tipo de empreendimento aproximam-se do Retreat Chã de Igreja (HTL-0010-SX-02), mas área e preço diferem; verificar se são propriedades distintas ou duas apresentações do mesmo local."
+  },
+  {
+    id:"CV-IMO-SANTOANTAO-CHADIGREJA-RETREAT-HTL0010",island:"Santo Antão",municipality:"Ribeira Grande",locality:"Chã de Igreja",category:"Hotel / Alojamento turístico",type:"Retreat com casa privada e três bangalôs",
+    price:"375.000 EUR / 41.349.375 CVE",alternatePrice:"",area:"5.000 m²",landArea:"5.000 m²",rooms:"4 unidades de alojamento principais",bathrooms:"",
+    features:"Casa privada de 50 m²; três bangalôs de 24 m² cada; casa tradicional de pedra/cozinha; jardim botânico com mais de 500 plantas; mobiliado e equipado.",
+    description:"Retreat em Chã de Igreja, Ribeira Grande, Santo Antão, com 5.000 m² e casa privada mais três bangalôs. Confirmar licenças turísticas, área predial e disponibilidade.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova oportunidade hoteleira; possível cruzamento com Kasa d’Igreja Ecolodge, manter como possível duplicado",
+    source:"AMICV — referência HTL-0010-SX-02",sourceUrl:"https://amicv.cv/property/retreat-cha-de-igreja-santo-antao/",secondarySource:"",secondaryUrl:"",
+    contact:"+324 858 27973",photos:"",notes:"A localização e tipologia são próximas de Kasa d’Igreja; diferenças de área/descrição não bastam para confirmar dois imóveis físicos."
+  },
+  {
+    id:"CV-IMO-SV-CALHAU-RESIDENCIALGOA-2000M2",island:"São Vicente",municipality:"São Vicente",locality:"Calhau, primeira linha do mar",category:"Hotel / Comercial",type:"Hotel-residencial GOA",
+    price:"Sob pedido",alternatePrice:"",area:"2.000 m²",landArea:"",rooms:"10 quartos + 1 apartamento T1",bathrooms:"13",
+    features:"Primeira linha do mar; 10 quartos com casas de banho privativas; apartamento T1 independente; restaurante/serviços e áreas comuns.",
+    description:"Hotel-residencial GOA em Calhau, São Vicente, com 2.000 m², dez quartos e um apartamento T1 independente. Confirmar área construída, licenças, preço e disponibilidade.",
+    availability:"Anunciado para compra; preço e disponibilidade por confirmar",verification:"Nova oportunidade comercial/hoteleira; uma propriedade, não 11 imóveis independentes",
+    source:"AMICV — Residencial GOA Calhau",sourceUrl:"https://amicv.cv/property/residencial-goa-calhau-1-linha-mar/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 231 4867 / info@amicv.cv",photos:"",notes:"A página indica 10 quartos e um T1 independente; manter como uma unidade hoteleira mista até comprovar frações autónomas."
+  },
+  {
+    id:"CV-IMO-SV-MINDELO-ALTOMORABEZA-TERRENO-556",island:"São Vicente",municipality:"São Vicente",locality:"Alto Morabeza, Mindelo",category:"Terreno",type:"Lote para construção",
+    price:"299.000 EUR / 32.969.235 CVE",alternatePrice:"",area:"556 m²",landArea:"556 m²",rooms:"",bathrooms:"",
+    features:"Perto da praia da Laginha; bons acessos; zona residencial consolidada.",
+    description:"Terreno de 556 m² no Alto Morabeza, Mindelo, anunciado por 299.000 EUR. Confirmar limites, titularidade e parâmetros urbanísticos.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova referência AMICV; não confundir com outros terrenos de Mindelo de áreas diferentes",
+    source:"AMICV — Terreno Alto Morabeza 556 m²",sourceUrl:"https://amicv.cv/property/terreno-alto-morabeza-556m2/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 231 4867 / +238 997 1504",photos:"",notes:"O anúncio não apresenta número cadastral nem parâmetros de construção; não assumir volumetria."
+  },
+  {
+    id:"CV-IMO-SAO-NICOLAU-TARRAFAL-VIVENDA-335M2",island:"São Nicolau",municipality:"Tarrafal",locality:"Alto Cadjeta, Tarrafal",category:"Moradia",type:"Vivenda T2",
+    price:"130.000 EUR / 14.338.450 CVE",alternatePrice:"",area:"335 m² total indicado; construção 140 m²",landArea:"",rooms:"2",bathrooms:"2",
+    features:"A 100 m do mar; mobilada; garagem; jardim com árvores de fruto; varanda coberta; sistema fotovoltaico independente de 3 kW.",
+    description:"Vivenda T2 em Alto Cadjeta, Tarrafal de São Nicolau, com 335 m² totais indicados e cerca de 140 m² de construção. Confirmar área do terreno, documentação e disponibilidade.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova oportunidade numa ilha diferente de Santiago; confirmar discriminação entre área construída e terreno",
+    source:"AMICV — Vivenda Tarrafal, São Nicolau",sourceUrl:"https://amicv.cv/property/vivenda-tarrafal/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 231 4867 / +238 997 1504",photos:"",notes:"Tarrafal de São Nicolau, não Tarrafal de Santiago. A página distingue 140 m² de construção e 335 m² totais."
+  },
   ];
 
 
