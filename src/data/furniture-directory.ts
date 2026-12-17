@@ -1288,6 +1288,25 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     sourceLabel: "Website oficial e diretório comercial verificado · consultados em 2026-12-17",
     description: "Empresa fundada em 2008, especializada em drywall e construção a seco. Comercializa placas de gesso, perfis, tetos, isolamentos e materiais de acabamento, e presta serviços de instalação, revestimentos, estuque, microcimento e formação. Incluída como fornecedor complementar para obras, remodelação e decoração de interiores; possui loja em São Filipe, Fogo.",
   },
+
+  {
+    id: "FUR-148", name: "Associação dos Artesãos da Ilha de Santiago — AAIS",
+    category: "Associação, promoção e comercialização de artesanato",
+    island: "Santiago", municipality: "Praia", location: "Avenida Amílcar Cabral, n.º 12, Plateau, Praia",
+    phone: "+238 530 65 01",
+    source: "https://www.google.com/maps/search/?api=1&query=Associa%C3%A7%C3%A3o+dos+Artes%C3%B5es+da+Ilha+de+Santiago+Praia",
+    sourceLabel: "Ficha pública de estabelecimento e registo no Boletim Oficial · referências consultadas em 2026-12-17",
+    description: "Associação dedicada à valorização e comercialização do artesanato da ilha de Santiago. Uma reportagem de 2021 descreveu cerca de 50 membros ativos em áreas como barro, pedra, cabedal, bijuteria, vestuário, rendas e bordados; ficha comercial pública apresenta morada na Avenida Amílcar Cabral e telefone. Confirmar funcionamento atual, horário e contactos antes de divulgação.",
+  },
+  {
+    id: "FUR-149", name: "Ateliê Artes & Costura Manique Moreno",
+    category: "Artesanato em cabedal, costura, reciclagem e cestaria",
+    island: "Santiago", municipality: "Praia", location: "Rua Che-Guevara, Palmarejo, Praia",
+    phone: "+238 917 37 67",
+    source: "https://cv.linkedin.com/in/maniqui-mendes-moreno-73abb5327",
+    sourceLabel: "Perfil profissional e catálogo WhatsApp público; reportagem RTC de 14/11/2022",
+    description: "Ateliê artesanal associado ao artesão Manique Moreno. Fontes públicas identificam trabalhos em cabedal, costura, reciclagem e cestaria; a RTC apresentou o artesão num programa dedicado ao empreendedorismo artesanal em 2022. Perfil profissional partilha catálogo WhatsApp. Confirmar morada e disponibilidade atual.",
+  },
 ]; 
 
 export const furnitureDirectoryResearchNotes = {
