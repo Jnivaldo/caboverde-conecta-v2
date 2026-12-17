@@ -2785,6 +2785,31 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Website oficial Hotel Rocha · página de contactos e endereço · consultada em 17-12-2026",
     notes: "Website oficial publica o telefone +238 951 37 99, email reserva@hotelrocha.cv e endereço na Rua n.º 11, Povoação, Ribeira Grande. O site apresenta quartos, restaurante, bar e esplanadas. Registado para divulgação e contacto direto; não pressupõe gestão de reservas ou pagamentos pela plataforma."
   },
+
+  {
+    id: "CV-NAT-0236",
+    name: "Sabor de Casa",
+    category: "Restaurante familiar e refeições",
+    island: "Fogo",
+    municipality: "São Filipe",
+    location: "Rua 4 de Setembro, zona Ilha do Foco, São Filipe, ilha do Fogo, Cabo Verde",
+    phone: "+238 987 38 97",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Sabor+de+Casa+Rua+4+de+Setembro+Sao+Filipe+Fogo",
+    sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados · consultada em 17-12-2026",
+    notes: "Ficha comercial pública identifica o Sabor de Casa como restaurante familiar na Rua 4 de Setembro, zona Ilha do Foco, em São Filipe, e publica o telefone +238 987 38 97. Não foi encontrada página própria ou confirmação institucional independente; confirmar contacto, atividade e serviços atuais antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0237",
+    name: "Coral Bar & Restaurante",
+    category: "Bar e restauração",
+    island: "Fogo",
+    municipality: "São Filipe",
+    location: "Bila Baixo, São Filipe, ilha do Fogo, Cabo Verde",
+    phone: "+238 955 54 10",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Coral+Bar+Restaurante+Bila+Baixo+Sao+Filipe+Fogo",
+    sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados · consultada em 17-12-2026",
+    notes: "Ficha comercial pública identifica o Coral Bar & Restaurante na zona de Bila Baixo, em São Filipe, e publica o telefone +238 955 54 10. A descrição pública apresenta-o como pequeno estabelecimento local de restauração. Não foi encontrada página própria ou confirmação institucional independente; confirmar contacto e atividade atual antes de abordagem."
+  },
 ]; 
 
 export const nationalProspectingResearchMeta = {
