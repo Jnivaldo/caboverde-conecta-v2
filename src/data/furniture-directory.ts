@@ -474,7 +474,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     source: "https://www.goafricaonline.com/cv/directory/furniture-stores",
     sourceLabel: "Diretório comercial Go Africa Online · " + researchDate,
     description: "Empresa listada individualmente na categoria de mobiliário, com morada postal CP 62 na Vila do Maio e telefone publicado. A ficha consultada não detalha o sortido nem confirma atividade atual; recomenda-se validação direta.",
-  },,
+  },
 
   {
     id: "FUR-054", name: "Oficina Cláudio Freitas — Móveis Claudio",
