@@ -2904,7 +2904,7 @@ export default function App() {
               </div>
             </section>
 
-            <section aria-label="Presença digital para empresas" style={{ margin: "0 auto 1.5rem", padding: "clamp(1.15rem, 3vw, 1.8rem)", borderRadius: 18, border: "1px solid rgba(56,214,160,.32)", background: "linear-gradient(120deg,#10182A 0%,#14233D 60%,#102A35 100%)", boxShadow: "0 16px 38px rgba(0,0,0,.2)", display: "grid", gridTemplateColumns: "minmax(0,1.4fr) minmax(220px,.8fr)", gap: "1.2rem", alignItems: "center" }}>
+            <section aria-label="Presença digital para empresas" style={{ margin: "0 auto 1.5rem", padding: "clamp(1.15rem, 3vw, 1.8rem)", borderRadius: 18, border: "1px solid rgba(56,214,160,.32)", background: "linear-gradient(120deg,#10182A 0%,#14233D 60%,#102A35 100%)", boxShadow: "0 16px 38px rgba(0,0,0,.2)", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: "1.2rem", alignItems: "center" }}>
               <div>
                 <span style={{ color: "#8EF0C8", fontSize: ".74rem", fontWeight: 850, letterSpacing: ".13em", textTransform: "uppercase" }}>PARA EMPRESAS E PROFISSIONAIS</span>
                 <h2 style={{ margin: ".45rem 0", color: "#F8FAFC", fontSize: "clamp(1.35rem,3vw,2rem)", lineHeight: 1.15, letterSpacing: "-.035em" }}>O seu negócio merece uma presença profissional na internet.</h2>
@@ -3297,7 +3297,7 @@ export default function App() {
                 <div style={{ color: "#F8FAFC", fontSize: "1.65rem", fontWeight: 900, letterSpacing: "-.04em" }}>Orçamento personalizado</div>
                 <p style={{ margin: 0, color: "#C6D4E5", fontSize: ".86rem", lineHeight: 1.55 }}>Cada empresa tem necessidades diferentes. Analisamos o projeto e apresentamos uma proposta antes de qualquer contratação.</p>
                 <ul style={{ margin: 0, paddingLeft: "1.15rem", color: "#DCE7F5", fontSize: ".86rem", lineHeight: 1.85 }}>
-                  <li>Design com identidade da empresa</li><li>Páginas e conteúdos à medida</li><li>Catálogo, portefólio ou serviços</li><li>Formulários e integrações necessárias</li><li>Domínio próprio, conforme proposta</li><li>Experiência adaptada a telemóveis</li>
+                  <li>Design com identidade da empresa</li><li>Páginas e conteúdos à medida</li><li>Catálogo, portefólio ou serviços</li><li>Formulários e integrações necessárias</li><li>Domínio, alojamento e manutenção definidos na proposta</li><li>Experiência adaptada a telemóveis</li>
                 </ul>
                 <button type="button" onClick={() => { setPresenceType("Site próprio"); document.getElementById("presence-request")?.scrollIntoView({behavior:"smooth",block:"start"}); }} style={{ ...primaryBtnStyle, background: "#2563EB", marginTop: ".25rem" }}>Solicitar orçamento</button>
               </article>
