@@ -1233,7 +1233,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Santiago", municipality: "Praia", location: "Parque 5 de Julho, Praia; natural de João Teves, São Lourenço dos Órgãos",
     source: "https://inforpress.cv/en/artesosonhalevarosseustrabalhosaosgrandeseventosnacionaiseinternacionalizarasuacriao",
     sourceLabel: "Reportagem Inforpress · 03/08/2024",
-    description: "Artesão e marceneiro entrevistado pela Inforpress em 2024. Produz miniaturas e peças decorativas em madeira, metal e vidro, recorrendo também a materiais reciclados e motivos da cultura cabo-verdiana e africana. A reportagem refere encomendas e revendedores em Santiago, Sal e São Vicente. Não foi localizado telefone ou email direto; confirmar localização atual e contacto antes de divulgação.",
+    description: "Artesão e marceneiro residente na Praia, entrevistado pela Inforpress em agosto de 2024. Produz miniaturas e peças decorativas em madeira, metal e vidro, incluindo trabalhos com materiais reciclados e referências culturais cabo-verdianas e africanas; a reportagem refere também encomendas de mobiliário e decoração. A notícia confirma atividade em 2024, mas não fornece contacto direto nem prova continuidade atual. Validar disponibilidade, localização e contacto antes de publicação.",
   },
   {
     id: "FUR-142", name: "Son & Art — Centro Cultural e Loja de Artesanato",
@@ -1242,7 +1242,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 222 12 34 / +238 988 84 93", email: "sonyart.portonovo@gmail.com",
     source: "https://www.caboverde-info.com/Ilhas/Santo-Antao/Porto-Novo/Son-Art",
     sourceLabel: "Diretório turístico de Santo Antão · ficha pública consultada em 2026-12-17",
-    description: "Loja de artesanato identificada na Gare Marítima de Porto Novo. Guia turístico de Santo Antão descreve oferta de artesanato, bijuterias, cosméticos, música e grogue. Contactos e atividade atual carecem de confirmação; incluir como ponto de venda de produção artesanal local, não como fabricante de mobiliário.",
+    description: "Ponto de venda apresentado num diretório turístico na Gare Marítima de Porto Novo, com oferta descrita de artesanato, bijuterias, cosméticos e outros artigos. Não foi encontrada confirmação independente recente da atividade, dos contactos ou do catálogo. Tratar como potencial loja de artesanato, não como fabricante de mobiliário, e confirmar tudo diretamente.",
   },
   {
     id: "FUR-143", name: "Made in Cabo Verde — Artesanatos",
@@ -1251,7 +1251,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 971 16 17 / +238 991 45 27", email: "madeincaboverdeartesanatos@gmail.com",
     source: "https://visitsantoantao.net/portfolio-item/made-in-cabo-verde-artesanatos/",
     sourceLabel: "Visit Santo Antão — perfil turístico e selo de origem · 2026-12-17",
-    description: "Loja aderente ao Selo de Origem, com filosofia de comércio justo e objetivo de facilitar o acesso dos produtores artesanais cabo-verdianos ao mercado, com atenção à participação de mulheres e famílias produtoras. O perfil não especifica que todas as peças sejam de madeira ou mobiliário; classificada como ponto de venda e promoção de artesanato local. Confirmar atividade e catálogo atuais.",
+    description: "Perfil turístico Visit Santo Antão apresenta a iniciativa como ponto de promoção e comercialização de artesanato cabo-verdiano, associado ao comércio justo e ao acesso dos produtores locais ao mercado. A informação consultada não confirma catálogo de madeira/mobiliário nem atividade e contactos atuais. Manter como potencial ponto de venda de artesanato e validar diretamente.",
   },
 
   {
@@ -1261,7 +1261,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 596 29 02 / +238 932 83 73",
     source: "https://www.paginasamarelas.cv/business-category/moveis-e-mobilias-lojas/business-details/517288-mgcriativo-mobilias-e-decoracoes",
     sourceLabel: "Páginas Amarelas de Cabo Verde · ficha comercial não verificada · 2026-12-17",
-    description: "Negócio listado na categoria de carpintarias e marcenarias, com designação comercial associada a mobílias e decoração. Contactos e morada publicados no diretório; atividade e gama de produtos devem ser confirmadas diretamente.",
+    description: "Ficha de diretório comercial identifica um negócio em Terra Branca, Praia, na área de mobílias e decoração, e publica dois números de telefone. Não foi encontrada confirmação independente recente da atividade, morada ou catálogo; os contactos devem ser tratados como não verificados até confirmação direta.",
   },
   {
     id: "FUR-145", name: "Loja de Artesanato — Ribeira Grande",
@@ -1270,7 +1270,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 221 28 32 / +238 992 26 35",
     source: "https://www.caboverde-info.com/Ilhas/Santo-Antao/Ribeira-Grande/Loja-de-Artesanato",
     sourceLabel: "Guia turístico Cabo Verde Info · ficha pública consultada em 2026-12-17",
-    description: "Ponto de venda identificado como loja de artesanato em Ribeira Grande. A ficha pública apresenta telefone fixo e móvel, mas não detalha os artesãos fornecedores nem o catálogo; confirmar atividade, contacto e origem dos produtos.",
+    description: "Diretório turístico identifica uma loja de artesanato em Ribeira Grande, Santo Antão, e publica contactos fixo e móvel. Não foi localizada confirmação independente recente nem informação sobre fornecedores ou catálogo. Confirmar funcionamento, contactos e origem dos produtos antes de apresentar como anunciante ativo.",
   },
   {
     id: "FUR-146", name: "Oficina Carpintaria Inter-Ilhas",
@@ -1278,7 +1278,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Santiago", municipality: "Santa Catarina", location: "Assomada, Santa Catarina",
     source: "https://cabo-verde.cv/listing/oficina-carpintaria-inter-ilhas/",
     sourceLabel: "Diretório Cabo-Verde.CV · ficha pública consultada em 2026-12-17",
-    description: "Oficina listada na categoria de carpintaria e marcenaria em Assomada. A ficha não apresenta telefone nem email direto e não permite confirmar serviços ou atividade atual; manter como contacto potencial para validação.",
+    description: "Diretório Cabo-Verde.CV lista uma oficina de carpintaria em Assomada, mas não apresenta contacto direto nem detalhes suficientes para confirmar atividade atual. A pesquisa encontrou também uma oficina com nome semelhante associada à Praia, sem prova de que seja a mesma entidade; não misturar localizações ou contactos. Validar identidade e morada antes de divulgação.",
   },
   {
     id: "FUR-147", name: "Gesso & Perfil CV — Construções e Comércio, Lda",
@@ -1289,7 +1289,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     email: "comercial@gessoperfil.com; lojafogo@gessoperfil.com", website: "https://www.gessoeperfil.cv/",
     source: "https://www.gessoeperfil.cv/contactos",
     sourceLabel: "Website oficial e diretório comercial verificado · consultados em 2026-12-17",
-    description: "Empresa fundada em 2008, especializada em drywall e construção a seco. Comercializa placas de gesso, perfis, tetos, isolamentos e materiais de acabamento, e presta serviços de instalação, revestimentos, estuque, microcimento e formação. Incluída como fornecedor complementar para obras, remodelação e decoração de interiores; possui loja em São Filipe, Fogo.",
+    description: "Empresa fundada em 2008, especializada em drywall e construção a seco. O website oficial confirma venda e distribuição de placas de gesso e materiais associados, montagem e revestimentos, estuque, reboco projetado, microcimento e formação. Publica contactos para a sede na Zona Industrial de Tira-Chapéu, Praia, e para a loja de Achada Pato, São Filipe, Fogo. Fonte oficial consultada em dezembro de 2026.",
   },
 
   {
@@ -1299,7 +1299,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 530 65 01",
     source: "https://www.google.com/maps/search/?api=1&query=Associa%C3%A7%C3%A3o+dos+Artes%C3%B5es+da+Ilha+de+Santiago+Praia",
     sourceLabel: "Ficha pública de estabelecimento e registo no Boletim Oficial · referências consultadas em 2026-12-17",
-    description: "Associação dedicada à valorização e comercialização do artesanato da ilha de Santiago. Uma reportagem de 2021 descreveu cerca de 50 membros ativos em áreas como barro, pedra, cabedal, bijuteria, vestuário, rendas e bordados; ficha comercial pública apresenta morada na Avenida Amílcar Cabral e telefone. Confirmar funcionamento atual, horário e contactos antes de divulgação.",
+    description: "Associação e espaço de comercialização de artesanato no Plateau, Praia. A ficha comercial pública consultada confirma morada na Avenida Amílcar Cabral, n.º 12, e telefone +238 530 65 01; a pesquisa de estabelecimentos também apresenta a associação nesse endereço. A informação histórica sobre membros e áreas artesanais não comprova o número atual de associados. Confirmar horário e funcionamento diretamente.",
   },
   {
     id: "FUR-149", name: "Ateliê Artes & Costura Manique Moreno",
@@ -1308,7 +1308,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 917 37 67",
     source: "https://cv.linkedin.com/in/maniqui-mendes-moreno-73abb5327",
     sourceLabel: "Perfil profissional e catálogo WhatsApp público; reportagem RTC de 14/11/2022",
-    description: "Ateliê artesanal associado ao artesão Manique Moreno. Fontes públicas identificam trabalhos em cabedal, costura, reciclagem e cestaria; a RTC apresentou o artesão num programa dedicado ao empreendedorismo artesanal em 2022. Perfil profissional partilha catálogo WhatsApp. Confirmar morada e disponibilidade atual.",
+    description: "Ateliê artesanal associado a Manique/Maniqui Moreno, com trabalhos divulgados em cabedal, costura e outras técnicas artesanais. A ficha de estabelecimento consultada apresenta a Rua Che-Guevara, Palmarejo, Praia, e o telefone +238 917 37 67; há referências públicas anteriores ao artesão no setor do cabedal. Confirmar catálogo, morada e disponibilidade atuais antes de publicar como contacto ativo.",
   },
 
   {
@@ -1318,7 +1318,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 970 77 77",
     source: "https://www.furniture1000.com/CV/Praia/107047104385640/Mobili%C3%A1rios-Cabo-Verde",
     sourceLabel: "Diretório comercial público e ficha Cabo-Verde.CV · consultados em 2026-12-17",
-    description: "Loja de mobiliário identificada em Terra Branca, Praia, com telefone publicado. A ficha não detalha o catálogo nem confirma se fabrica ou apenas comercializa móveis; validar diretamente antes de encaminhar pedidos.",
+    description: "Diretório comercial identifica uma loja de mobiliário em Terra Branca, Praia, e publica o telefone +238 970 77 77. Não foi encontrada fonte oficial independente que confirme catálogo, atividade atual ou se fabrica ou apenas revende móveis. Contacto por validar.",
   },
   {
     id: "FUR-151", name: "Gil Ribeiro Sofa",
@@ -1327,7 +1327,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 975 83 17",
     source: "https://www.furniture1000.com/CV/Praia/100588865982240/Gil-Ribeiro-sofa",
     sourceLabel: "Perfil comercial público · consultado em 2026-12-17",
-    description: "Negócio listado na categoria de mobiliário, com designação associada a sofás e telefone público. A ficha não apresenta morada detalhada nem catálogo; confirmar especialidade, localização e atividade atual.",
+    description: "Perfil comercial de terceiros lista o nome na categoria de mobiliário/sofás e publica o telefone +238 975 83 17. Não foi encontrada confirmação independente da morada, catálogo ou atividade atual. Tratar como potencial contacto não verificado.",
   },
   {
     id: "FUR-152", name: "DP Clean Estofados",
@@ -1338,7 +1338,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     website: "https://dpcleanestofados.my.canva.site/",
     source: "https://dpcleanestofados.my.canva.site/",
     sourceLabel: "Página comercial pública com serviços, preços e contactos · consultada em 2026-12-17",
-    description: "Serviço especializado em limpeza e higienização de sofás, colchões, cadeiras e estofos automóveis, com atendimento ao domicílio. A página publica telefone e email; confirmar cobertura, disponibilidade e preços diretamente.",
+    description: "Página comercial própria apresenta serviços de limpeza e higienização de sofás, colchões, cadeiras e estofos automóveis, com atendimento ao domicílio, e publica email e o número +238 982 22 24. A pesquisa de estabelecimentos devolveu um número internacional diferente associado ao mesmo nome; por existir divergência de contacto, não substituir o número da página sem confirmação direta. Validar telefone, cobertura e preços.",
   },
   {
     id: "FUR-153", name: "TOP WASH — Conservação e Restauro Têxtil",
@@ -1348,7 +1348,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     email: "info@topwash.cv", website: "https://topwash.cv/",
     source: "https://topwash.cv/",
     sourceLabel: "Website oficial e páginas de serviços/contactos · consultados em 2026-12-17",
-    description: "Serviço técnico especializado na conservação e restauro de estofos, colchões, tapetes e têxteis delicados, com avaliação prévia e métodos específicos de tratamento. O website oficial publica morada, telefone e email.",
+    description: "Website oficial confirma serviços de conservação e restauro têxtil, diagnóstico e consultoria, com localização na Cidadela, Praia. Publica o telefone +238 346 48 84, Viber +238 995 13 67 e email info@topwash.cv. Fonte primária consultada; confirmar disponibilidade e âmbito de cada serviço no contacto.",
   },
   {
     id: "FUR-154", name: "Lavandaria Lavamais",
@@ -1358,7 +1358,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     website: "https://www.facebook.com/lavandarialavamais.lda",
     source: "https://www.furniture1000.com/CV/Praia/102454047996678/Lavandaria-Lavamais",
     sourceLabel: "Perfil comercial com publicações recentes e contactos · consultado em 2026-12-17",
-    description: "Lavandaria que divulga limpeza a seco de têxteis e peles, higienização de sofás e colchões, limpeza de cadeiras e tapetes, incluindo recolha/entrega e atendimento ao domicílio. Publicações recentes de novembro de 2026 documentam estes serviços.",
+    description: "Perfil comercial divulga limpeza a seco de têxteis e peles, higienização de sofás e colchões, cadeiras e tapetes, incluindo recolha/entrega e atendimento ao domicílio. Um registo público do Ministério das Finanças identifica a sociedade LAVANDARIA LAVAMAIS SOCIEDADE UNIP LDA em Santiago em 2021, mas não comprova por si só a operação atual nem os números publicados no diretório. Confirmar contactos, morada e serviços atuais.",
   },
   {
     id: "FUR-155", name: "BClean",
@@ -1367,7 +1367,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 934 39 70",
     source: "https://www.findglocal.com/CV/Praia/43019-40",
     sourceLabel: "Perfil público de serviços locais · consultado em 2026-12-17",
-    description: "Serviço divulgado para lavagem, higienização e impermeabilização de estofados ao domicílio, com atendimento anunciado em todas as ilhas de Cabo Verde. O contacto foi publicado em diretório local; confirmar diretamente cobertura e disponibilidade.",
+    description: "Diretório local apresenta um serviço de lavagem, higienização e impermeabilização de estofados ao domicílio e publica o telefone +238 934 39 70. Não foi localizada confirmação independente recente da cobertura nacional anunciada ou da atividade atual. Confirmar áreas de atendimento, preços e contacto antes de divulgação.",
   },
   {
     id: "FUR-156", name: "Noz ku Noz",
