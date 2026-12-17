@@ -621,9 +621,9 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     municipality: "Sal Rei",
     location: "Rua do Polidesportivo, Sal Rei, Boa Vista, Cabo Verde",
     phone: "+238 992 48 72",
-    sourceUrl: "",
-    sourceLabel: "Ficha pública de negócio (listagem local)",
-    notes: "Telefone e localização publicados em ficha de negócio; confirmar diretamente antes de prospeção."
+    sourceUrl: "https://caboverdeonline.cv/services/morena-rent-a-car/",
+    sourceLabel: "Ficha pública de negócio e CaboVerdeOnline · duas listagens",
+    notes: "O telefone +238 992 48 72 também aparece numa ficha comercial de Morena Rent a Car. A ficha anterior localiza a agência na Rua do Polidesportivo, enquanto CaboVerdeOnline indica Rua dos Emigrantes; consolidado num único registo por partilhar o mesmo número. Confirmar nome comercial e morada atual diretamente."
   },
   {
     id: "CV-NAT-0054",
@@ -1975,18 +1975,6 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://caboverdeonline.cv/services/boa-viagem-lda-rent-a-car-boavista/",
     sourceLabel: "CaboVerdeOnline · ficha comercial",
     notes: "Diretório comercial publica nome, telefone, localização em Sal Rei e atividade de aluguer de viaturas. Confirmar grafia da zona, contacto e atividade atual."
-  },
-  {
-    id: "CV-NAT-0167",
-    name: "Morena Rent a Car",
-    category: "Aluguer de viaturas",
-    island: "Boa Vista",
-    municipality: "Boa Vista",
-    location: "Rua dos Emigrantes, Sal Rei, ilha da Boa Vista",
-    phone: "+238 992 48 72",
-    sourceUrl: "https://caboverdeonline.cv/services/morena-rent-a-car/",
-    sourceLabel: "CaboVerdeOnline · ficha comercial",
-    notes: "Diretório comercial publica telefone, localização na Rua dos Emigrantes e atividade de aluguer de viaturas. Confirmar contacto, localização exata e disponibilidade atual."
   },
   {
     id: "CV-NAT-0168",
