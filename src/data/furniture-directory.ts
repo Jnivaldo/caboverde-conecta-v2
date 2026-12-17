@@ -525,7 +525,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     source: "https://www.paginasamarelas.cv/search-results/oficina-carpintaria-e-marcenaria-chico-pinto",
     sourceLabel: "Páginas Amarelas de Cabo Verde · " + researchDate,
     description: "Candidata identificada no diretório público de carpintarias e marcenarias, com localização em Ribeirinha, Areia Branca. Contacto direto ainda não apresentado na página consultada.",
-  },,
+  },
 
   {
     id: "FUR-060", name: "LC Produção Carpintaria",
