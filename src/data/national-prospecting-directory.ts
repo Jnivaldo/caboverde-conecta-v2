@@ -2760,6 +2760,43 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Maio Cape Verde · diretório local de serviços, publicado em 9-10-2020",
     notes: "Diretório local identifica a Barbearia Manú em Vila do Maio e publica o telefone +238 582 4023. A referência é de outubro de 2020; o número foi normalizado para +238 582 40 23. Contacto e funcionamento atuais necessitam de confirmação direta."
   },
+
+  {
+    id: "CV-NAT-0233",
+    name: "Padaria Variedade",
+    category: "Padaria e pastelaria",
+    island: "Fogo",
+    municipality: "São Filipe",
+    location: "VGX3+CF6, São Filipe, ilha do Fogo, Cabo Verde",
+    phone: "+238 281 15 01",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Padaria+Variedade+Sao+Filipe+Fogo+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados · consultada em 17-12-2026",
+    notes: "Ficha comercial em mapas identifica uma padaria/pastelaria em São Filipe, no ponto de localização VGX3+CF6, e publica o telefone +238 281 15 01. Não foi encontrada página própria ou confirmação institucional independente; reconfirmar contacto, morada e atividade atual antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0234",
+    name: "Divin’Art — Saberes & Sabores",
+    category: "Restauração e alojamento local",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "João Dias, Ribeira Grande, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 221 18 32",
+    sourceUrl: "https://www.google.com/travel/hotels/entity/ChkIoOGWu7_JpegzGg0vZy8xMWM0OHBoYnJiEAE",
+    sourceLabel: "Ficha pública Google Hotels/Maps · nome, telefone e localização · consultada em 17-12-2026",
+    notes: "Ficha pública identifica Divin’Art em Ribeira Grande, com telefone +238 221 18 32; a presença turística também descreve o espaço como restaurante e alojamento. O nome e o número não aparecem nos restantes ficheiros de prospeção consultados. Confirmar diretamente a morada exata, serviços atuais e contacto antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0235",
+    name: "Hotel Rocha",
+    category: "Alojamento, restauração e lazer",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Rua n.º 11, Povoação, Ribeira Grande, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 951 37 99",
+    sourceUrl: "https://hotelrocha.cv/contato/",
+    sourceLabel: "Website oficial Hotel Rocha · página de contactos e endereço · consultada em 17-12-2026",
+    notes: "Website oficial publica o telefone +238 951 37 99, email reserva@hotelrocha.cv e endereço na Rua n.º 11, Povoação, Ribeira Grande. O site apresenta quartos, restaurante, bar e esplanadas. Registado para divulgação e contacto direto; não pressupõe gestão de reservas ou pagamentos pela plataforma."
+  },
 ]; 
 
 export const nationalProspectingResearchMeta = {
