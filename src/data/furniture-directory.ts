@@ -1909,6 +1909,53 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     description: "Empresa de comercialização e distribuição de materiais de construção com loja identificada em Serrado, Ribeira Grande, Santo Antão, além de pontos em Mindelo e Praia. A oferta divulgada inclui acessórios de banho, torneiras, cerâmica, pavimentos, sanitários, móveis de banho, ferragens para carpintaria, cozinhas e gesso cartonado. Potencial anunciante e fornecedor para obras, remodelações e interiores; confirmar disponibilidade local e contactos."
   },
 
+
+  {
+    id: "FUR-216", name: "China Melhor Alumínio",
+    category: "Serralharia de alumínio, soldadura e fabrico por medida",
+    island: "Santo Antão", municipality: "Porto Novo", location: "Abufadouro, Porto Novo, ilha de Santo Antão",
+    phone: "+238 222 30 00",
+    source: "https://www.google.com/maps/search/?api=1&query=China+Melhor+Aluminio+Porto+Novo",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Pequena oficina identificada como prestadora de trabalhos de alumínio e soldadura na zona de Abufadouro, Porto Novo. A ficha comercial publica telefone e horário semanal. Confirmar diretamente se executa caixilharia, portas, janelas, estruturas e reparações, bem como a disponibilidade atual."
+  },
+  {
+    id: "FUR-217", name: "Serralharia Veríssimo — Sociedade Unipessoal, Lda",
+    category: "Serralharia e trabalhos metalúrgicos",
+    island: "São Vicente", municipality: "Mindelo", location: "Lombo Tanque, Mindelo, São Vicente",
+    phone: "+238 231 88 23",
+    source: "https://cabo-verde.cv/listing/serralharia-verissimo-sociedade-unipessoal-lda/",
+    sourceLabel: "Diretório comercial Cabo-Verde.CV · consultado em 17-12-2026",
+    description: "Serralharia listada em Lombo Tanque, Mindelo, com telefone fixo publicado. A ficha não detalha portefólio nem tipos de trabalho; confirmar atividade atual, serviços de soldadura, grades, portões, estruturas e reparações."
+  },
+  {
+    id: "FUR-218", name: "SADEP — Serralharia Artística, Sociedade Unipessoal",
+    category: "Serralharia artística e metalomecânica",
+    island: "Santiago", municipality: "Praia", location: "Achada São Filipe, Praia",
+    phone: "+238 264 13 13",
+    source: "https://cabo-verde.cv/listing/sadep-serralharia-artistica-soc-unipessoal/",
+    sourceLabel: "Diretório comercial Cabo-Verde.CV · consultado em 17-12-2026",
+    description: "Empresa/oficina listada como serralharia artística em Achada São Filipe, Praia, com telefone fixo publicado. Confirmar se realiza peças decorativas, estruturas metálicas, portões, grades, mobiliário metálico ou outros trabalhos por encomenda."
+  },
+  {
+    id: "FUR-219", name: "Serralharia Artística, Lda",
+    category: "Serralharia e construção metálica",
+    island: "Santiago", municipality: "Praia", location: "Tira-Chapéu, Praia",
+    phone: "+238 261 15 13",
+    source: "https://cabo-verde.cv/es/listing/serralharia-artistica-lda/",
+    sourceLabel: "Diretório comercial Cabo-Verde.CV · consultado em 17-12-2026",
+    description: "Oficina listada em Tira-Chapéu, Praia, na categoria de construção com estruturas metálicas, com telefone fixo publicado. O nome é semelhante ao de outras empresas do setor, mas a ficha consultada apresenta registo e contacto próprios; confirmar identidade, atividade e eventual relação com outras oficinas antes de abordagem."
+  },
+  {
+    id: "FUR-220", name: "Serralharia Arte CV",
+    category: "Serralharia e fabrico metalúrgico",
+    island: "Santiago", municipality: "Praia", location: "Praia, Santiago (morada detalhada não publicada)",
+    phone: "+238 919 09 63",
+    source: "https://www.paginasamarelas.cv/business-category/null/business-details/515254-serralharia-arte-cv",
+    sourceLabel: "Páginas Amarelas · ficha comercial pública consultada em 17-12-2026",
+    description: "Pequena serralharia listada na Praia, com número móvel publicado no diretório. A ficha não disponibiliza morada detalhada, portefólio ou confirmação da atividade; manter como pista de prospeção e validar presencialmente ou por telefone."
+  },
+
 ];
 
 export const furnitureDirectoryResearchNotes = {
