@@ -14,3 +14,5 @@
 .company-directory-card-footer{align-items:center}
 .company-directory-card-footer a{overflow-wrap:anywhere}
 .company-directory-request-links{align-items:center}
+
+.company-directory-source-note{display:block;color:#8fa1b8;font-size:.68rem;line-height:1.45}
