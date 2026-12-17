@@ -2030,6 +2030,24 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     description: "Loja de comércio justo fundada por Dilma Gomes, dedicada à divulgação e venda de artesanato produzido no arquipélago e de peças de artistas locais das várias ilhas. É um potencial anunciante e ponto de contacto para produtores artesanais. Atenção: existem referências públicas a uma mudança de espaço após danos no edifício do Centro Cultural do Mindelo; confirmar morada e funcionamento atuais antes de qualquer contacto ou divulgação."
   },
 
+  {
+    id: "FUR-229", name: "EZ Tech — Easy Tecnologia, Lda",
+    category: "Fabrico personalizado, corte e gravação a laser, router CNC e comunicação visual",
+    island: "Santiago", municipality: "Praia", location: "Cidadela, nas proximidades do Jornal A Nação, Praia",
+    phone: "+238 536 59 66", email: "easy@eztechcv.com",
+    source: "https://eztechcv.com/",
+    sourceLabel: "Website oficial EZ Tech · serviços e contactos consultados em 17-12-2026",
+    description: "Empresa cabo-verdiana que apresenta serviços próprios de corte e gravação a laser, soldadura a laser, corte por router CNC, sublimação e produção de letras-caixa. Potencial anunciante para a categoria de fabricantes, personalização, sinalética e serviços empresariais. Contacto, morada e portefólio publicados no website oficial."
+  },
+  {
+    id: "FUR-230", name: "LUNA Arte & Design, Lda",
+    category: "Design, brindes personalizados, decoração e sinalética fabricada a laser",
+    island: "Santiago", municipality: "Praia", location: "Rua Ilha de Santa Luzia, Praia",
+    source: "https://www.findglocal.com/CV/Praia/219578805142752/LUNA-Arte-%26-Design",
+    sourceLabel: "Perfil comercial público e publicações recentes de 2025–2026; registo societário no Boletim Oficial de 23-01-2025",
+    description: "Empresa cabo-verdiana de design e fabrico de brindes, peças decorativas e sinalética com recurso a corte e gravação a laser. Publicações comerciais recentes em 2025 e 2026 indicam continuidade de comunicação e encomendas. A ficha consultada não apresenta telefone direto; contacto através dos canais sociais da empresa e confirmação de morada antes de abordagem."
+  },
+
 ];
 
 export const furnitureDirectoryResearchNotes = {
