@@ -1864,6 +1864,51 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     description: "Artesã de São Nicolau que confeciona roupas de renda para crianças, mulheres e homens, acessórios e bordados, combinando rendas com diferentes tecidos. A reportagem recente identifica a artesã e descreve participação recorrente na feira URDI e desfiles das suas criações. Não foi localizado contacto direto; registo para prospeção através de organização de artesãos/URDI, com atividade a reconfirmar."
   },
 
+
+  {
+    id: "FUR-211", name: "Brava TUR Ltd — Loja de Souvenirs e Produtos Locais",
+    category: "Artesanato, lembranças e artigos culturais",
+    island: "Brava", municipality: "Nova Sintra", location: "Travessa da Shell, Nova Sintra, ilha Brava",
+    source: "https://www.google.com/maps/search/?api=1&query=Brava+TUR+Ltd+Nova+Sintra+Brava",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Pequeno ponto comercial associado à operação Brava TUR, com referências públicas a souvenirs, camisolas, cerâmica e artigos ligados à cultura local. A ficha não apresentou contacto telefónico direto. Confirmar se comercializa peças de artesãos locais e se aceita divulgação de produtos próprios; não presumir que todos os artigos sejam de fabrico local."
+  },
+  {
+    id: "FUR-212", name: "CreaJade — Atelier de Artesanato",
+    category: "Artesanato, bijuteria, cerâmica e objetos criativos",
+    island: "Santo Antão", municipality: "Ribeira Grande", location: "Rua Central, Ponta do Sol, Santo Antão",
+    source: "https://www.google.com/maps/search/?api=1&query=CreaJade+Ponta+do+Sol+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Pequeno atelier/loja de artesanato em Ponta do Sol, identificado em mapas nas categorias de artesanato, estúdio de arte, bijuteria e cerâmica. A ficha apresenta avaliações e horário, mas não foi localizado telefone direto. Confirmar catálogo, produção própria e contacto presencialmente."
+  },
+  {
+    id: "FUR-213", name: "Carpintaria João Rocha",
+    category: "Carpintaria e trabalhos em madeira",
+    island: "Santo Antão", municipality: "Ribeira Grande", location: "Zona de Cruzinha–Manta Velha, Santo Antão",
+    source: "https://www.google.com/maps/search/?api=1&query=Carpintaria+Joao+Rocha+Cruzinha+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Oficina/serviço de carpinteiro identificado na zona de Cruzinha–Manta Velha, concelho de Ribeira Grande. Não foi encontrado telefone, email ou portefólio público. Manter como pista de prospeção local e confirmar presencialmente os trabalhos realizados, disponibilidade e contacto."
+  },
+  {
+    id: "FUR-214", name: "TINTAS BARBOT — Loja do Maio",
+    category: "Tintas, revestimentos e materiais para manutenção",
+    island: "Maio", municipality: "Maio", location: "Vila do Maio (Porto Inglês), ilha do Maio",
+    phone: "+238 584 43 97",
+    source: "https://www.google.com/maps/search/?api=1&query=TINTAS+BARBOT+Loja+do+Maio",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Loja de tintas e revestimentos identificada em Vila do Maio, com telefone e horário comercial publicados. Potencial anunciante para materiais de pintura, acabamentos e manutenção de imóveis; confirmar gama de produtos, ligação comercial à marca e contacto atual."
+  },
+  {
+    id: "FUR-215", name: "MJ — Materiais de Construção (Loja Nova Aliança)",
+    category: "Materiais de construção, ferragens e acabamentos para interiores",
+    island: "Santo Antão", islands: ["Santo Antão", "São Vicente", "Santiago"], municipality: "Ribeira Grande, São Vicente e Praia", location: "Loja Nova Aliança, Serrado, Ribeira Grande, Santo Antão; outras lojas em Mindelo e Praia",
+    phone: "+238 352 52 84 / +238 938 03 29 (Santo Antão); +238 231 90 21 / +238 938 03 28 (Mindelo)",
+    website: "https://mj.cv/contactos/",
+    source: "https://mj.cv/contactos/",
+    sourceLabel: "Website oficial · contactos e lojas consultados em 17-12-2026",
+    description: "Empresa de comercialização e distribuição de materiais de construção com loja identificada em Serrado, Ribeira Grande, Santo Antão, além de pontos em Mindelo e Praia. A oferta divulgada inclui acessórios de banho, torneiras, cerâmica, pavimentos, sanitários, móveis de banho, ferragens para carpintaria, cozinhas e gesso cartonado. Potencial anunciante e fornecedor para obras, remodelações e interiores; confirmar disponibilidade local e contactos."
+  },
+
 ];
 
 export const furnitureDirectoryResearchNotes = {
