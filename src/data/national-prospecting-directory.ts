@@ -236,12 +236,109 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://vanytaxidrivers.wixsite.com/centraltaxicv/maintenance",
     sourceLabel: "Website público da oficina",
     notes: "Serviços publicados incluem diagnóstico, mecânica, bate-chapa, pintura, lavagem, pneus e venda de peças."
+  },,
+
+  {
+    id: "CV-NAT-0019",
+    name: "SS Travel",
+    category: "Agência de viagens, turismo e serviços de viagem",
+    island: "Santiago e São Nicolau",
+    municipality: "Praia e Ribeira Brava",
+    location: "Avenida de Santo Antão, n.º 126, 1.º piso, Praça do Palmarejo, Praia; Rua Baltazar Lopes da Silva, Ribeira Brava, São Nicolau",
+    phone: "+238 582 14 81 / +238 534 84 98 / +238 235 18 30",
+    sourceUrl: "https://sstravel.cv/contactos/",
+    sourceLabel: "Website oficial SS Travel · contactos e agências",
+    notes: "Agência de viagens com presença publicada em Santiago e São Nicolau; registada uma vez para evitar duplicação por agência."
+  },
+  {
+    id: "CV-NAT-0020",
+    name: "EUMA — Engenharia e Construções, Lda.",
+    category: "Engenharia, construção civil e promoção imobiliária",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Zona de Bom Sossego Norte, Sal Rei, Boa Vista",
+    phone: "+238 992 93 33",
+    sourceUrl: "https://euma.cv/",
+    sourceLabel: "Website da empresa · apresentação e contactos",
+    notes: "Empresa de engenharia e construção com projetos publicados na Boa Vista; telefone e localização indicados no website."
+  },
+  {
+    id: "CV-NAT-0021",
+    name: "Soldifogo Coop",
+    category: "Cooperativa e serviços de microfinanças",
+    island: "Fogo",
+    municipality: "São Filipe",
+    location: "Ao lado da Farmácia São Filipe, São Filipe, ilha do Fogo",
+    phone: "+238 281 31 67 / +238 989 33 70",
+    sourceUrl: "https://soldifogocoop.org/index.php/contatos/",
+    sourceLabel: "Website oficial · página de contactos",
+    notes: "Cooperativa com serviços de microfinanças; contactos e endereço publicados na página institucional."
+  },
+  {
+    id: "CV-NAT-0022",
+    name: "Souvenir Ciz",
+    category: "Comércio de lembranças e produtos locais",
+    island: "Fogo",
+    municipality: "Santa Catarina",
+    location: "Portela, Chã das Caldeiras, ilha do Fogo",
+    phone: "+238 954 04 81",
+    sourceUrl: "https://ilhadefogo.org/onde-ficar-comer-e-visitar/",
+    sourceLabel: "Rede Natour-Fogo · diretório de restaurantes e produtos locais",
+    notes: "Estabelecimento de souvenirs listado na rede local de turismo; confirmar contacto antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0023",
+    name: "ADEGA CHA",
+    category: "Produção e comercialização de vinho e produtos locais",
+    island: "Fogo",
+    municipality: "Santa Catarina",
+    location: "Cova Tina, Chã das Caldeiras, ilha do Fogo",
+    phone: "+238 996 54 35",
+    sourceUrl: "https://ilhadefogo.org/onde-ficar-comer-e-visitar/",
+    sourceLabel: "Rede Natour-Fogo · diretório de produtos locais",
+    notes: "Adega listada na rede local de turismo e produtos; telefone e localização publicados."
+  },
+  {
+    id: "CV-NAT-0024",
+    name: "Cooperativa Coopap",
+    category: "Cooperativa agrícola e produtos locais",
+    island: "Fogo",
+    municipality: "Fogo",
+    location: "Ilha do Fogo, Cabo Verde; localização detalhada a confirmar",
+    phone: "+238 995 10 30 / +238 989 00 55",
+    sourceUrl: "https://ilhadefogo.org/onde-ficar-comer-e-visitar/",
+    sourceLabel: "Rede Natour-Fogo · diretório de produtos locais",
+    notes: "Cooperativa listada no diretório da rede local; a página consultada publica telefone, mas não especifica o município."
+  },
+  {
+    id: "CV-NAT-0025",
+    name: "Zebra Travel, Turismo e Viagens",
+    category: "Agência de viagens e turismo",
+    island: "Fogo",
+    municipality: "São Filipe",
+    location: "Alto São Pedro, São Filipe, ilha do Fogo",
+    phone: "+238 281 33 73",
+    sourceUrl: "https://ilhadefogo.org/onde-ficar-comer-e-visitar/",
+    sourceLabel: "Rede Natour-Fogo · diretório de guias e agências de viagem",
+    notes: "Agência de turismo listada no diretório local; o mesmo telefone também aparece associado a The Colonial Guest House, pelo que deve ser confirmado se o contacto é partilhado."
+  },
+  {
+    id: "CV-NAT-0026",
+    name: "Vista Verde Tours, Lda.",
+    category: "Operador turístico e organização de excursões",
+    island: "Fogo",
+    municipality: "São Filipe",
+    location: "Lém de Baixo, junto ao novo Mercado Sucupira, São Filipe, ilha do Fogo",
+    phone: "+238 281 23 80 / +238 281 11 29 / +238 973 72 61",
+    sourceUrl: "https://ilhadefogo.org/onde-ficar-comer-e-visitar/",
+    sourceLabel: "Rede Natour-Fogo · diretório de guias e agências de viagem",
+    notes: "Operador turístico listado no diretório local; contactos publicados sem indicação de email ou website."
   },
 ];
 
 export const nationalProspectingResearchMeta = {
   consultedAt: "2026-12-17",
-  scope: "Primeira ronda de pesquisa diversificada por categorias e ilhas de Cabo Verde.",
+  scope: "Pesquisa nacional acumulativa: ronda inicial e expansão por turismo, comércio, engenharia, microfinanças e produtos locais, com prioridade a ilhas menos representadas.",
   inclusionRule: "Nome + telefone + localização. Email, website e fonte institucional não são requisitos.",
   limitation: "A inclusão regista informação comercial publicamente divulgada; não confirma contacto funcional, atividade atual, licença, parceria ou intenção de anunciar.",
 };
