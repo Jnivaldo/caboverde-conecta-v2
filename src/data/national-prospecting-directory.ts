@@ -383,6 +383,127 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Website da empresa · loja São Nicolau e sede",
     notes: "Registada uma única vez para representar a empresa e as suas localizações, evitando duplicação por filial. Comercializa rações, sementes, ferramentas e equipamentos agropecuários."
   },
+
+  {
+    id: "CV-NAT-0034",
+    name: "Mini Mercado Almeida e Graça",
+    category: "Supermercado e comércio alimentar",
+    island: "São Nicolau",
+    municipality: "Ribeira Brava",
+    location: "Ribeira Brava, ilha de São Nicolau, Cabo Verde",
+    phone: "+238 236 11 73",
+    sourceUrl: "https://www.camara.cv/associados/vitrina-de-associados/mini-mercado-almeida-e-graca/",
+    sourceLabel: "Câmara de Comércio de Barlavento · vitrina de associados",
+    notes: "Ficha de associado indica situação ativa e telefone fixo; número original publicado sem indicativo internacional."
+  },
+  {
+    id: "CV-NAT-0035",
+    name: "Farmácia Gabi",
+    category: "Farmácia e comércio de produtos de saúde",
+    island: "São Nicolau",
+    municipality: "São Nicolau",
+    location: "Ilha de São Nicolau, Cabo Verde; município exato não especificado na ficha",
+    phone: "+238 235 11 73",
+    sourceUrl: "https://www.camara.cv/associados/vitrina-de-associados/farmacia-gabi/",
+    sourceLabel: "Câmara de Comércio de Barlavento · vitrina de associados",
+    notes: "Ficha de associado indica situação ativa e telefone; confirmar localização municipal exata antes de contacto."
+  },
+  {
+    id: "CV-NAT-0036",
+    name: "Padaria Toffer — Sociedade Unipessoal, Lda.",
+    category: "Padaria e pastelaria",
+    island: "São Nicolau",
+    municipality: "Ribeira Brava",
+    location: "Ribeira Brava, ilha de São Nicolau, Cabo Verde",
+    phone: "+238 237 10 38",
+    sourceUrl: "https://www.camara.cv/associados/vitrina-de-associados/padaria-toffer-sociedade-unipessoal-lda/",
+    sourceLabel: "Câmara de Comércio de Barlavento · vitrina de associados",
+    notes: "Atividade de panificação, bolachas, biscoitos e pastelaria; telefone publicado na ficha de associado."
+  },
+  {
+    id: "CV-NAT-0037",
+    name: "Mercearia Preguiça, Lda.",
+    category: "Mercearia e comércio alimentar",
+    island: "São Nicolau",
+    municipality: "Preguiça",
+    location: "Localidade de Preguiça, ilha de São Nicolau, Cabo Verde",
+    phone: "+238 235 15 92",
+    sourceUrl: "https://www.camara.cv/associados/vitrina-de-associados/mercearia-preguica-lda/",
+    sourceLabel: "Câmara de Comércio de Barlavento · vitrina de associados",
+    notes: "Ficha de associado indica comércio alimentar e telefone fixo; confirmar morada mais detalhada."
+  },
+  {
+    id: "CV-NAT-0038",
+    name: "Sociedade Lopes & Filhos, Lda.",
+    category: "Comércio grossista e distribuição alimentar",
+    island: "Santo Antão",
+    municipality: "Porto Novo",
+    location: "Abufadouro, Porto Novo, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 222 18 47 / +238 993 90 82",
+    sourceUrl: "https://www.camara.cv/associados/vitrina-de-associados/sociedade-lopes-filhos-lda/",
+    sourceLabel: "Câmara de Comércio de Barlavento e website da empresa",
+    notes: "Empresa familiar de comércio geral; a ficha da Câmara e o website apresentam contactos distintos associados à mesma empresa. Consolidada num único registo."
+  },
+  {
+    id: "CV-NAT-0039",
+    name: "Delfortes — Comércio & Importações, Lda.",
+    category: "Comércio e importação de cosméticos, higiene e produtos alimentares",
+    island: "Santo Antão",
+    municipality: "Porto Novo",
+    location: "Porto Novo, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 352 74 66",
+    sourceUrl: "https://www.camara.cv/associados/vitrina-de-associados/delfortes-comercio-importacoes-lda/",
+    sourceLabel: "Câmara de Comércio de Barlavento · vitrina de associados",
+    notes: "Ficha de associado indica situação ativa, telefone e atividades de comércio de produtos de beleza, higiene, cosméticos e carne."
+  },
+  {
+    id: "CV-NAT-0040",
+    name: "Casa Delgado, Lda.",
+    category: "Importação e comércio de produtos alimentares",
+    island: "Santo Antão",
+    municipality: "Porto Novo",
+    location: "Porto Novo, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 222 13 72",
+    sourceUrl: "https://www.camara.cv/associados/vitrina-de-associados/casa-delgado-lda/",
+    sourceLabel: "Câmara de Comércio de Barlavento · vitrina de associados",
+    notes: "Ficha de associado indica situação ativa e telefone fixo; comércio de produtos alimentares."
+  },
+  {
+    id: "CV-NAT-0041",
+    name: "Sociedade Comercial Valmonte, Lda.",
+    category: "Comércio grossista e distribuição de produtos alimentares",
+    island: "Santo Antão",
+    municipality: "Porto Novo",
+    location: "Porto Novo, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 222 22 14",
+    sourceUrl: "https://www.camara.cv/associados/vitrina-de-associados/sociedade-comercial-valmonte-lda/",
+    sourceLabel: "Câmara de Comércio de Barlavento · vitrina de associados",
+    notes: "Ficha de associado indica situação ativa, telefone e comércio/distribuição grossista de produtos alimentares."
+  },
+  {
+    id: "CV-NAT-0042",
+    name: "Águas de Porto Novo, S.A.",
+    category: "Serviços de água, tratamento e distribuição",
+    island: "Santo Antão",
+    municipality: "Porto Novo",
+    location: "Porto Novo, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 222 27 32",
+    sourceUrl: "https://www.camara.cv/associados/vitrina-de-associados/aguas-de-porto-novo-s-a/",
+    sourceLabel: "Câmara de Comércio de Barlavento · vitrina de associados",
+    notes: "Empresa de captação, tratamento e distribuição de água; ficha de associado indica situação ativa e telefone."
+  },
+  {
+    id: "CV-NAT-0043",
+    name: "Cabo Sementes",
+    category: "Comércio de sementes, produtos e equipamentos agrícolas",
+    island: "Santo Antão, Fogo e Santiago",
+    municipality: "Porto Novo, São Filipe e Praia",
+    location: "Loja em Estrada Abufadouro, Porto Novo; loja em Cruz de Passo, São Filipe; sede em Achada São Filipe, Praia",
+    phone: "+238 222 21 01 / +238 597 17 18 / +238 281 48 58 / +238 264 75 05",
+    sourceUrl: "https://cabosementes.com/contacto/",
+    sourceLabel: "Website da empresa · contactos e lojas",
+    notes: "Empresa com lojas publicadas em Santo Antão, Fogo e Santiago; consolidada num único registo para evitar duplicação por filial."
+  },
 ];
 
 export const nationalProspectingResearchMeta = {
