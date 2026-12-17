@@ -3,6 +3,7 @@ export type FurnitureDirectoryRecord = {
   name: string;
   category: string;
   island: string;
+  islands?: string[];
   municipality: string;
   location: string;
   phone?: string;
@@ -129,7 +130,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
   {
     id: "FUR-014", name: "Silvia Antunes Sociedade Unipessoal, Lda",
     category: "Mobiliário de escritório e equipamento",
-    island: "Várias ilhas", municipality: "Várias ilhas", location: "Lojas indicadas em Praia, Mindelo, Espargos e Sal Rei",
+    island: "Santiago", islands: ["Santiago", "São Vicente", "Sal", "Boa Vista"], municipality: "Várias localidades", location: "Lojas indicadas em Praia, Mindelo, Espargos e Sal Rei",
     website: "https://cv.asb-ie.com/about/",
     source: "https://cv.asb-ie.com/about/",
     sourceLabel: "Website da empresa · " + researchDate,
