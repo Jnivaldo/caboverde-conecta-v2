@@ -2735,6 +2735,31 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Ficha comercial pública em mapas · contacto e localização publicados",
     notes: "Ficha comercial em mapas identifica Produtos Locais — Neemias como negócio de artesanato em Campanas de Baixo e publica o telefone +238 976 66 27. A descrição pública associa a atividade a produtos tradicionais e trabalhos em pedra vulcânica. Não foi encontrada página própria; confirmar diretamente catálogo, contacto e atividade atual antes de abordagem."
   },
+
+  {
+    id: "CV-NAT-0231",
+    name: "Padaria Maria Augusta",
+    category: "Padaria, pastelaria e produtos tradicionais",
+    island: "Fogo",
+    municipality: "São Filipe",
+    location: "Rua da Biblioteca Municipal, São Filipe, ilha do Fogo, Cabo Verde",
+    phone: "+238 281 10 99",
+    sourceUrl: "https://www.marcopolo.de/reisefuehrer/fogo-2739071",
+    sourceLabel: "Guia MARCO POLO · ficha de estabelecimento, morada e telefone",
+    notes: "Guia de viagem identifica a Padaria Maria Augusta na Rua da Biblioteca Municipal, em São Filipe, e publica o telefone +238 281 10 99. Descreve produção tradicional de bolachas e produtos de padaria. A ficha não é uma confirmação direta da empresa; reconfirmar contacto e atividade antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0232",
+    name: "Barbearia Manú",
+    category: "Barbearia e cuidados pessoais",
+    island: "Maio",
+    municipality: "Vila do Maio",
+    location: "Vila do Maio, ilha do Maio, Cabo Verde",
+    phone: "+238 582 40 23",
+    sourceUrl: "https://www.maiocapeverde.com/latest/maio-shops-services-suppliers-and-businesses.html",
+    sourceLabel: "Maio Cape Verde · diretório local de serviços, publicado em 9-10-2020",
+    notes: "Diretório local identifica a Barbearia Manú em Vila do Maio e publica o telefone +238 582 4023. A referência é de outubro de 2020; o número foi normalizado para +238 582 40 23. Contacto e funcionamento atuais necessitam de confirmação direta."
+  },
 ]; 
 
 export const nationalProspectingResearchMeta = {
