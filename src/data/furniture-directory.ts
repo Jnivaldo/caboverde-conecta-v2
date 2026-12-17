@@ -2289,6 +2289,17 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     description: "Estabelecimento comercial no Plateau, listado como fornecedor de materiais de construção e artigos para coberturas/telhados. A ficha comercial em mapas coincide com a morada Rua 5 de Julho, 45, Praia, e o telefone +238 261 13 69; a categoria indicada é fornecedor de artigos para coberturas. Confirmar catálogo e contacto comercial."
   },
   {
+    id: "FUR-257", name: "Pinto & Cruz Cabo Verde, Lda",
+    category: "Ferragens, sistemas para carpintaria, cozinhas e roupeiros; materiais de construção",
+    island: "Santiago", municipality: "Praia", location: "Loja e showroom, Estrada Toyota, Achada Grande Trás, Praia",
+    phone: "+238 930 79 32",
+    email: "agt.cv@pintocruz.pt",
+    website: "https://pintocruz.pt/pt/cabo-verde/",
+    source: "https://pintocruz.pt/pt/cabo-verde/tubagens-e-materiais-de-construcao/",
+    sourceLabel: "Website oficial Pinto & Cruz Cabo Verde · catálogo de serralharia e carpintaria · " + researchDate,
+    description: "Website oficial confirma loja e showroom na Estrada Toyota, Praia, telefone +238 930 79 32 e email agt.cv@pintocruz.pt. O catálogo inclui artigos para serralharia e carpintaria, como orlas para madeira, sistemas de roupeiro, ferragens para cozinhas, dobradiças, fechos e puxadores. É um fornecedor complementar de materiais e ferragens, não um fabricante de mobiliário; contacto publicado pela própria empresa.",
+  },
+  {
     id: "FUR-250", name: "Tecla Projetos e Obras",
     category: "Arquitetura, projetos e acompanhamento de obras",
     island: "Boa Vista", municipality: "Sal Rei", location: "Sal Rei, ilha da Boa Vista",
