@@ -343,8 +343,8 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     municipality: "Vila do Maio",
     location: "Vila do Maio (Porto Inglês), ilha do Maio, Cabo Verde",
     phone: "+238 995 57 01",
-    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Casa+Evora+Vila+do+Maio",
-    sourceLabel: "Ficha comercial pública em mapas",
+    sourceUrl: "",
+    sourceLabel: "Ficha comercial pública em mapas · URL de origem não disponibilizada",
     notes: "Alojamento identificado em Vila do Maio; contacto telefónico divulgado em ficha comercial. Confirmar diretamente antes de abordagem."
   },
   {
@@ -377,10 +377,10 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     category: "Supermercado e comércio alimentar",
     island: "Brava",
     municipality: "Nova Sintra",
-    location: "Achada Losna, Vila Nova Sintra, ilha Brava, Cabo Verde",
+    location: "Vila Nova Sintra, ilha Brava, Cabo Verde",
     phone: "+238 285 11 36",
-    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Supermercado+Poupanca+Nova+Sintra+Brava",
-    sourceLabel: "Ficha comercial pública em mapas",
+    sourceUrl: "",
+    sourceLabel: "Ficha comercial pública em mapas · URL de origem não disponibilizada",
     notes: "Estabelecimento de comércio alimentar localizado em Nova Sintra; nome empresarial Mini Mercado Poupança, Lda. aparece associado ao negócio. Confirmar contacto antes de abordagem."
   },
   {
