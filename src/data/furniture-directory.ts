@@ -448,6 +448,33 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     source: "https://www.paginasamarelas.cv/business-category/null/business-details/493991-kahim-oficina-carpintaria-mercenaria",
     sourceLabel: "Ficha individual nas Páginas Amarelas · " + researchDate,
     description: "Oficina de carpintaria e marcenaria listada individualmente em Ribeira Brava, São Nicolau. O diretório publica contacto telefónico; confirmar diretamente os serviços, a atividade atual e a disponibilidade.",
+  },,
+
+  {
+    id: "FUR-051", name: "18 Pilar Carpint, Comércio de Derivados, Lda",
+    category: "Fabrico de mobiliário, carpintaria e comércio de madeira",
+    island: "Boa Vista", municipality: "Boa Vista", location: "Zona Industrial, Boa Vista",
+    email: "calulima68@gmail.com",
+    source: "https://www.camara.cv/associados/vitrina-de-associados/18-pilar-carpint-comercio-de-derivados-lda/",
+    sourceLabel: "Vitrina de Associados da Câmara de Comércio de Barlavento · " + researchDate,
+    description: "A ficha empresarial identifica fabrico de mobiliário, obras de carpintaria para construção e comércio de madeira. A Câmara de Comércio apresenta a situação como ativa e publica o email empresarial.",
+  },
+  {
+    id: "FUR-052", name: "EDDU LOPEZ ART — Sociedade Unipessoal, Lda",
+    category: "Fabrico de artigos de madeira, cortiça, cestaria e trabalhos artesanais",
+    island: "Boa Vista", municipality: "Boa Vista", location: "Santa Isabel, Boa Vista",
+    source: "https://www.camara.cv/associados/vitrina-de-associados/eddu-lopez-art-soc-unip-lda/",
+    sourceLabel: "Vitrina de Associados da Câmara de Comércio de Barlavento · " + researchDate,
+    description: "A ficha da Câmara de Comércio indica fabricação de outras obras de madeira e artigos de cortiça, espartaria e cestaria, com situação ativa. Não foi encontrado contacto direto na ficha consultada.",
+  },
+  {
+    id: "FUR-053", name: "IMMOBILIER CAP VERT",
+    category: "Comércio de mobiliário",
+    island: "Maio", municipality: "Maio", location: "Vila do Maio, ilha do Maio",
+    phone: "+238 255 16 97",
+    source: "https://www.goafricaonline.com/cv/directory/furniture-stores",
+    sourceLabel: "Diretório comercial Go Africa Online · " + researchDate,
+    description: "Empresa listada individualmente na categoria de mobiliário, com morada postal CP 62 na Vila do Maio e telefone publicado. A ficha consultada não detalha o sortido nem confirma atividade atual; recomenda-se validação direta.",
   },
 ];
 
