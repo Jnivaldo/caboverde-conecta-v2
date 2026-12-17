@@ -13,7 +13,7 @@ export type FurnitureProspectStatus =
 
 export const furnitureProspecting = furnitureDirectory.map((record) => {
   const evidence = `${record.sourceLabel} ${record.description}`;
-  const inactive = /situação inativo|situação: inativo|não incluir na lista de prospeção ativa/i.test(evidence);
+  const inactive = /situação inativo|situação: inativo|não incluir na lista de prospeção ativa|encerramento definitivo|encerrada definitivamente|empresa encerrada|loja encerrada|atividade encerrada|permanentemente encerrad[oa]/i.test(evidence);
   const strongSource = /website oficial|website da empresa|câmara de comércio|igotci|boletim oficial|catálogo oficial|fonte própria/i.test(evidence);
   const hasPublishedContact = Boolean(record.phone || record.email || record.website);
 
