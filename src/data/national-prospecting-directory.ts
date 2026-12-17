@@ -1383,6 +1383,138 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Loja Samsung Cabo Verde · diretório de técnicos credenciados",
     notes: "O diretório identifica o profissional como técnico credenciado para instalação, manutenção e assistência técnica Samsung AC e informa que os contactos divulgados foram autorizados pelos próprios profissionais. Confirmar diretamente especialidades, disponibilidade e área de serviço."
   },
+  {
+    id: "CV-NAT-0118",
+    name: "KAZA3A — 3A, Sociedade Unipessoal, Lda.",
+    category: "Arquitetura, engenharia, instalações técnicas e energias renováveis",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Rua Porto Novo nº 25, Palmarejo, Praia",
+    phone: "+238 356 24 61 / +238 934 94 75",
+    sourceUrl: "https://kaza3a.com/contacto/",
+    sourceLabel: "Website oficial KAZA3A · contactos",
+    notes: "A página oficial publica endereço e contactos do gabinete de arquitetura, especialidades e instalações/sistemas de energias renováveis."
+  },
+  {
+    id: "CV-NAT-0119",
+    name: "Power Solution",
+    category: "Informática, eletrónica, redes, eletricidade e manutenção técnica",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Avenida Santiago 28, Palmarejo, 6.º andar, Praia",
+    phone: "+238 534 85 60 / +238 991 20 56",
+    sourceUrl: "https://powersolutioncv.com/contact/",
+    sourceLabel: "Website oficial Power Solution · contactos e serviços",
+    notes: "Website oficial apresenta serviços de informática, eletrónica, redes, eletricidade, energia fotovoltaica e manutenção de equipamentos. Contactos e endereço confirmados na página."
+  },
+  {
+    id: "CV-NAT-0120",
+    name: "Elevator Company, Lda.",
+    category: "Elevadores, portões automáticos, energia solar e sistemas de segurança",
+    island: "Santiago e São Vicente",
+    municipality: "Praia e Mindelo",
+    location: "Rua nº 96, Avenida São Vicente, Palmarejo, Praia; filial em Mindelo, São Vicente",
+    phone: "+238 262 77 50 / +238 912 51 31",
+    sourceUrl: "https://www.elevatorcompany.cv/contactos",
+    sourceLabel: "Website oficial Elevator Company · contactos",
+    notes: "Empresa informa sede na Praia, filial no Mindelo e prestação de serviços em todas as ilhas. Serviços incluem fornecimento, instalação e manutenção de elevadores, portões, painéis solares e sistemas de segurança."
+  },
+  {
+    id: "CV-NAT-0121",
+    name: "HRCE — Serviços e Comércio, Lda.",
+    category: "Contabilidade, consultoria, informática e comércio tecnológico",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Tira Chapéu, Praia",
+    phone: "+238 593 19 38",
+    sourceUrl: "https://hrceloja.cv/termos-e-condicoes",
+    sourceLabel: "Website oficial HRCe Loja · identificação do vendedor e contactos",
+    notes: "Termos oficiais identificam a empresa, sede em Tira Chapéu e telefone/WhatsApp. A atividade inclui comércio de tecnologia e serviços profissionais; confirmar diretamente a disponibilidade de cada serviço."
+  },
+  {
+    id: "CV-NAT-0122",
+    name: "Next — Instalação Técnica",
+    category: "Canalização, eletricidade e assistência técnica",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Fontom, Praia",
+    phone: "+238 932 31 03",
+    sourceUrl: "https://www.paginasamarelas.cv/business-category/canalizadores/business-details/519305-next-instalacao-tecnica",
+    sourceLabel: "Páginas Amarelas de Cabo Verde · ficha comercial",
+    notes: "Ficha comercial identifica a empresa como prestadora de canalização em Fontom e publica o contacto móvel. Diretório assinala o negócio como não verificado; confirmar identidade, serviços e disponibilidade."
+  },
+  {
+    id: "CV-NAT-0123",
+    name: "EMPRESA ETCC",
+    category: "Eletricidade, telecomunicações, climatização e canalização",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Palmarejo / Monte Vermelho, Praia",
+    phone: "+238 346 18 02",
+    sourceUrl: "",
+    sourceLabel: "Google Maps · ficha comercial local",
+    notes: "Registo comercial local apresenta a empresa como prestadora de serviços técnicos nas áreas de eletricidade, climatização, telecomunicações e canalização. Confirmar contacto e designação jurídica diretamente."
+  },
+  {
+    id: "CV-NAT-0124",
+    name: "Mô na Obra, Sociedade Unipessoal",
+    category: "Eletricidade, climatização, refrigeração e telecomunicações",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Palmarejo, perto do Campus de Justiça, Praia",
+    phone: "+238 955 17 79",
+    sourceUrl: "",
+    sourceLabel: "Google Maps · ficha comercial local",
+    notes: "Ficha comercial local identifica a sociedade e o contacto, com categorias de eletricista, reparação de ar condicionado, frigoríficos e serviços de telecomunicações. Confirmar portefólio e cobertura."
+  },
+  {
+    id: "CV-NAT-0125",
+    name: "Irmãos Rodrigues Eletro, Lda.",
+    category: "Eletricidade, canalização, pintura, caixilharia de alumínio e energia solar",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Achada São Filipe, Praia",
+    phone: "+238 935 74 31",
+    sourceUrl: "",
+    sourceLabel: "Google Maps · ficha comercial local",
+    notes: "Ficha comercial local associa o contacto à empresa e apresenta várias categorias de serviços para edifícios. Confirmar diretamente a lista de especialidades e disponibilidade."
+  },
+  {
+    id: "CV-NAT-0126",
+    name: "FT Central de Serviços",
+    category: "Engenharia eletrónica e serviços técnicos",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Rua Che-Guevara, Praia",
+    phone: "+238 520 25 07",
+    sourceUrl: "",
+    sourceLabel: "Google Maps · ficha comercial local",
+    notes: "Registo comercial local identifica a atividade como serviço de engenharia eletrónica e publica telefone e localização. Serviços específicos carecem de confirmação direta."
+  },
+  {
+    id: "CV-NAT-0127",
+    name: "PV Serviços",
+    category: "Instalações elétricas",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "WFMP+7P7, Praia",
+    phone: "+238 976 14 05",
+    sourceUrl: "",
+    sourceLabel: "Google Maps · ficha comercial local",
+    notes: "Ficha comercial local identifica serviço de instalação elétrica e publica telefone e Plus Code. Confirmar morada detalhada, especialidades e cobertura."
+  },
+  {
+    id: "CV-NAT-0128",
+    name: "Soft Energy — Eletrotécnica e Climatização",
+    category: "Eletrotécnica, eletricidade e climatização",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Rua da Vila do Tarrafal, atrás da loja Worten, Praia",
+    phone: "+238 973 77 66",
+    sourceUrl: "",
+    sourceLabel: "Google Maps · ficha comercial local",
+    notes: "Ficha comercial local identifica prestador de serviços eletrotécnicos e de climatização, com contacto e referência de localização. Confirmar diretamente os serviços e a disponibilidade."
+  },
 ];
 
 export const nationalProspectingResearchMeta = {
