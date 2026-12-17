@@ -315,8 +315,9 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     category: "Loja de artigos para o lar e decoração",
     island: "Santiago", municipality: "Praia", location: "Avenida Amílcar Cabral, Plateau, Praia",
     phone: "+238 261 33 02",
-    source: "https://www.google.com/maps/search/?api=1&query=Anjos+Mundilar+Praia+Cabo+Verde",
-    sourceLabel: "Ficha comercial pública em mapas · " + researchDate,
+    email: "anjosmundilar1@gmail.com",
+    source: "https://www.africabizinfo.com/pt-CV/anjos-mundilar-261-33-02",
+    sourceLabel: "AfricaBizInfo · ficha comercial pública · " + researchDate,
     description: "Loja de artigos para o lar e decoração referenciada na Avenida Amílcar Cabral, no Plateau. A seleção de produtos deve ser confirmada diretamente.",
   },
   {
@@ -621,6 +622,15 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     source: "https://www.paginasamarelas.cv/search-results/jo%20carpintaria",
     sourceLabel: "Páginas Amarelas de Cabo Verde · " + researchDate,
     description: "Candidata identificada na categoria de carpintarias e marcenarias, com localização em Mindelo. Contacto direto não apresentado na ficha consultada.",
+  },
+  {
+    id: "FUR-074", name: "Palete Tavares — Indústria e Serviços, Lda.",
+    category: "Fabrico de mobiliário e decoração",
+    island: "Santiago", municipality: "Praia", location: "Achada Grande Frente, Praia",
+    phone: "+238 911 17 83",
+    source: "https://cabo-verde.cv/listing/palete-tavares-industria-e-servicos-lda/",
+    sourceLabel: "Diretório Cabo Verde · reportagem A Nação · " + researchDate,
+    description: "Empresa de fabrico de mobiliário a partir de paletes, incluindo móveis para quarto, cozinha e sala. Reportagem publicada em 2023 descreve o trabalho de Carlos Manuel Tavares e a parceria que deu origem à empresa. Contacto telefónico encontrado em perfil comercial; confirmar atividade e contacto antes de divulgação.",
   },
 ];
 
