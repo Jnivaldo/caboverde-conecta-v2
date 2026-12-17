@@ -311,18 +311,6 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     notes: "Cooperativa listada no diretório da rede local; a página consultada publica telefone, mas não especifica o município."
   },
   {
-    id: "CV-NAT-0025",
-    name: "Zebra Travel, Turismo e Viagens",
-    category: "Agência de viagens e turismo",
-    island: "Fogo",
-    municipality: "São Filipe",
-    location: "Alto São Pedro, São Filipe, ilha do Fogo",
-    phone: "+238 281 33 73",
-    sourceUrl: "https://ilhadefogo.org/onde-ficar-comer-e-visitar/",
-    sourceLabel: "Rede Natour-Fogo · diretório de guias e agências de viagem",
-    notes: "Agência de turismo listada no diretório local; o mesmo telefone também aparece associado a The Colonial Guest House, pelo que deve ser confirmado se o contacto é partilhado."
-  },
-  {
     id: "CV-NAT-0026",
     name: "Vista Verde Tours, Lda.",
     category: "Operador turístico e organização de excursões",
@@ -335,18 +323,6 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     notes: "Operador turístico listado no diretório local; contactos publicados sem indicação de email ou website."
   },
 
-  {
-    id: "CV-NAT-0027",
-    name: "Casa Evora",
-    category: "Alojamento e hospedagem",
-    island: "Maio",
-    municipality: "Vila do Maio",
-    location: "Vila do Maio (Porto Inglês), ilha do Maio, Cabo Verde",
-    phone: "+238 995 57 01",
-    sourceUrl: "",
-    sourceLabel: "Ficha comercial pública em mapas · URL de origem não disponibilizada",
-    notes: "Alojamento identificado em Vila do Maio; contacto telefónico divulgado em ficha comercial. Confirmar diretamente antes de abordagem."
-  },
   {
     id: "CV-NAT-0028",
     name: "Tuttifrutti — Restaurante",
@@ -382,18 +358,6 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "",
     sourceLabel: "Ficha comercial pública em mapas · URL de origem não disponibilizada",
     notes: "Estabelecimento de comércio alimentar localizado em Nova Sintra; nome empresarial Mini Mercado Poupança, Lda. aparece associado ao negócio. Confirmar contacto antes de abordagem."
-  },
-  {
-    id: "CV-NAT-0031",
-    name: "Edifício Mágico",
-    category: "Alojamento, apartamentos turísticos e hospedagem",
-    island: "São Nicolau",
-    municipality: "Tarrafal de São Nicolau",
-    location: "Praia da Telha, Avenida Assis Cadorio, Tarrafal de São Nicolau, Cabo Verde",
-    phone: "+238 236 19 41 / +238 982 03 01",
-    sourceUrl: "https://turismo.cv/tms/SN/APHT/edificio-magico-707",
-    sourceLabel: "Turismo de Cabo Verde · ficha de alojamento",
-    notes: "Aparthotel com nove apartamentos equipados; contactos publicados em diretório turístico oficial."
   },
   {
     id: "CV-NAT-0032",
