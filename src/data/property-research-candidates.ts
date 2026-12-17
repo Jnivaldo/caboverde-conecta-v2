@@ -730,6 +730,97 @@ export const propertyResearchCandidates: PropertyResearchCandidate[] = [
     source:"NH21 Investment — Beach Living PJ8",sourceUrl:"https://www.nh21investment.com/projects-cape-verde/beach-living-boavista/",secondarySource:"NH21 — página do 4.º piso",secondaryUrl:"https://www.nh21investment.com/listings/beach-living-fourth-floor-boavista-salrei-cabralbeach-pj8/",
     contact:"+238 971 7077 / info@nh21investments.com",photos:"",notes:"A página do 4.º piso detalha quatro apartamentos com terraços privados; o projeto é descrito como 29 apartamentos em cinco pisos. Não somar os anúncios por piso como imóveis físicos adicionais."
   },
+
+  {
+    id:"CV-IMO-SANTIAGO-PRAIA-CIDADELA-DUAG-02P3B08",island:"Santiago",municipality:"Praia",locality:"Cidadela",category:"Apartamento",type:"T2",
+    price:"197.418 EUR",alternatePrice:"",area:"116 m²",landArea:"",rooms:"2",bathrooms:"2",
+    features:"Dois quartos com casa de banho privativa; varanda; condomínio privado com piscina, ginásio, jardins, segurança e elevador.",
+    description:"Apartamento T2 de 116 m² na Cidadela, Praia, anunciado pela CCore como parte do condomínio privado de 84 apartamentos e 32 villas. Confirmar bloco, fração, disponibilidade e se coincide com alguma unidade já pesquisada do mesmo empreendimento.",
+    availability:"Anunciado em construção; disponibilidade atual por confirmar",verification:"Nova referência individual dentro do condomínio Cidadela; possível ligação a outras referências DUAG/DUA, não fundir sem fração",
+    source:"CCore Investments — DUAG_02P3B08",sourceUrl:"https://www.ccoreinvestments.com/detalhe-propriedade/apartamento-t2-novo-para-venda-ilha-de-santiago-cidade-da-praia-cabo-verde/849867",secondarySource:"",secondaryUrl:"",
+    contact:"+238 998 9559 / geral@ccoreinvestments.com",photos:"",notes:"A página repete o projeto de 84 apartamentos e 32 villas associado a DUA_002A02P1. Registar como unidade individual distinta, sem contar o projeto novamente."
+  },
+  {
+    id:"CV-IMO-SANTIAGO-PRAIA-PALMAREJOBAIXO-ROMAURO-02P1",island:"Santiago",municipality:"Praia",locality:"Palmarejo de Baixo",category:"Apartamento",type:"T2",
+    price:"126.967 EUR",alternatePrice:"",area:"65,85 m²",landArea:"",rooms:"2",bathrooms:"2",
+    features:"1.º andar; suíte; varanda; cozinha equipada; rooftop com piscina; elevador; condomínio com estacionamento monitorizado.",
+    description:"Apartamento T2 de 65,85 m² em Palmarejo de Baixo, Praia, num novo condomínio com piscina no rooftop. Conclusão indicada para fevereiro de 2027; confirmar fração e disponibilidade.",
+    availability:"Anunciado em construção; conclusão prevista fevereiro de 2027; disponibilidade por confirmar",verification:"Nova referência CCore; comparar com outros T2 de Palmarejo de Baixo sem fusão por bairro",
+    source:"CCore Investments — ROM_AURO_02P1",sourceUrl:"https://www.ccoreinvestments.com/detalhe-propriedade/apartamentos-para-venda-novos-em-palmarejo-de-baixo-nova-constru%C3%A7ao-apartamento-t2-para-venda-na-ilha-de-santiago-cabo-verde-nova-constru%C3%A7ao-palmarejo-baixo/903889",secondarySource:"",secondaryUrl:"",
+    contact:"+238 998 9559 / geral@ccoreinvestments.com",photos:"",notes:"A ficha descreve uma unidade T2 individual. Não confundir com o T3 Palmarejo Grande/Blocos já presente noutros cruzamentos."
+  },
+  {
+    id:"CV-IMO-SANTIAGO-PRAIA-CIDADELA-ESPER-02B5P",island:"Santiago",municipality:"Praia",locality:"Cidadela",category:"Apartamento",type:"T2",
+    price:"123.000 EUR",alternatePrice:"",area:"107,96 m²",landArea:"",rooms:"2",bathrooms:"2",
+    features:"5.º andar; suíte; varanda; piscina no rooftop; elevador; pré-instalação de ar condicionado; projeto de 15 apartamentos T1/T2.",
+    description:"Apartamento T2 de 107,96 m² no 5.º andar de um edifício com 15 apartamentos e piscina no rooftop, na Cidadela, Praia. A conclusão estava indicada para dezembro de 2026; confirmar se foi concluído e se permanece disponível.",
+    availability:"Por confirmar — prazo de conclusão publicado é dezembro de 2026",verification:"Nova referência CCore; possível proximidade a outros projetos da Cidadela, mas projeto descrito com 15 unidades",
+    source:"CCore Investments — ESPER_02B5P",sourceUrl:"https://www.ccoreinvestments.com/detalhe-propriedade/apartamento-t2-novo-para-venda-ilha-de-santiago-cidade-da-praia-cabo-verde/849933",secondarySource:"",secondaryUrl:"",
+    contact:"+238 998 9559 / geral@ccoreinvestments.com",photos:"",notes:"Não assumir que pertence ao condomínio de 84 apartamentos/32 villas: a página descreve um edifício de 15 unidades. Confirmar morada e promotor."
+  },
+  {
+    id:"CV-IMO-BOAVISTA-SALREI-BVIRESIDENCE-01P33-3",island:"Boa Vista",municipality:"Boa Vista",locality:"Praia do Estoril, Sal Rei",category:"Apartamento",type:"T1",
+    price:"128.000 EUR",alternatePrice:"",area:"65,63 m²",landArea:"",rooms:"1",bathrooms:"1",
+    features:"3.º andar; varanda; empreendimento com piscina e ginásio; em construção.",
+    description:"Apartamento T1 de 65,63 m² no terceiro andar de um empreendimento na Praia do Estoril, Sal Rei. Confirmar nome do edifício, fração, conclusão e disponibilidade.",
+    availability:"Anunciado para venda; disponibilidade atual por confirmar",verification:"Nova referência CCore; comparar com outros empreendimentos do Estoril sem fundir por localização",
+    source:"CCore Investments — BVIRESIDENCE_01P33.3",sourceUrl:"https://www.ccoreinvestments.com/pt/detalhe-propriedade/cabo-verde-apartamento-t1-noco-para-venda-sal-rei-praia-do-estoril-ilha-da-boavista-apartamentos-para-venda-na-ilha-da-boavista-praia-do-estoril-vista-mar-em-fr/907256",secondarySource:"",secondaryUrl:"",
+    contact:"+238 998 9559 / geral@ccoreinvestments.com",photos:"",notes:"Não confundir com o estúdio BVIIPLZRESIDENCE_00A1.7 ou o T1 BVIIPLZRESIDENCE_01A1.12; códigos e áreas diferentes."
+  },
+  {
+    id:"CV-IMO-BOAVISTA-SALREI-BVIIPLZRESIDENCE-01A112",island:"Boa Vista",municipality:"Boa Vista",locality:"Praia do Estoril, Sal Rei",category:"Apartamento",type:"T1",
+    price:"115.495 EUR",alternatePrice:"",area:"82,5 m²",landArea:"",rooms:"1",bathrooms:"1",
+    features:"Apartamento em construção em empreendimento com piscina no rooftop; junto à Praia do Estoril.",
+    description:"Apartamento T1 de 82,5 m² no empreendimento BII Plaza, em frente à Praia do Estoril, Sal Rei. Confirmar piso, fração, conclusão e disponibilidade atual.",
+    availability:"Anunciado em construção; disponibilidade atual por confirmar",verification:"Nova referência individual; ligação ao projeto BII Plaza, não contar como empreendimento adicional",
+    source:"CCore Investments — BVIIPLZRESIDENCE_01A1.12",sourceUrl:"https://www.ccoreinvestments.com/pt/detalhe-propriedade/cabo-verde-apartamento-t1-noco-para-venda-sal-rei-praia-do-estoril-ilha-da-boavista-apartamentos-para-venda-na-ilha-da-boavista-praia-do-estoril-vista-mar-em-fr/907554",secondarySource:"",secondaryUrl:"",
+    contact:"+238 998 9559 / geral@ccoreinvestments.com",photos:"",notes:"Mesmo empreendimento amplo que BVIIPLZRESIDENCE_00A1.7; esta é outra tipologia/referência comercial. Não fundir."
+  },
+  {
+    id:"CV-IMO-SAL-SANTAMARIA-CONDM-002B1P",island:"Sal",municipality:"Sal",locality:"Santa Maria",category:"Apartamento",type:"T2",
+    price:"150.000 EUR",alternatePrice:"",area:"79,12 m²",landArea:"",rooms:"2",bathrooms:"2",
+    features:"1.º andar; duas varandas; piscina comum de 40 m²; mobilado; condomínio privado com 54 frações T0/T1/T2.",
+    description:"Apartamento T2 de 79,12 m² no primeiro andar de um condomínio privado em Santa Maria, com piscina comum. O anúncio indica início de obra em setembro de 2026 e entrega em setembro de 2028; confirmar fração e disponibilidade.",
+    availability:"Anunciado em construção; entrega indicada setembro de 2028; disponibilidade por confirmar",verification:"Nova referência individual; projeto de 54 frações, não multiplicar sem identificação individual",
+    source:"CCore Investments — CONDM_002B1P",sourceUrl:"https://www.ccoreinvestments.com/pt/detalhe-propriedade/aparatmentos-para-venda-em-santa-maria-novos-apartamento-estudio-t0-novo-na-praia-antonio-sousa-santa-maria-ilha-do-sal-apartamento-novo-com-oiscina-pra-venda-n/848029",secondarySource:"",secondaryUrl:"",
+    contact:"+238 998 9559 / geral@ccoreinvestments.com",photos:"",notes:"O detalhe discrimina 79,12 m². Confirmar se o apartamento é entregue mobilado, como refere o anúncio."
+  },
+  {
+    id:"CV-IMO-SAL-SANTAMARIA-CONDM-001PC",island:"Sal",municipality:"Sal",locality:"Santa Maria",category:"Apartamento",type:"T1",
+    price:"112.500 EUR",alternatePrice:"",area:"51,07 m²",landArea:"",rooms:"1",bathrooms:"1",
+    features:"1.º andar; varanda; piscina comum; mobilado; condomínio privado com 54 frações T0/T1/T2.",
+    description:"Apartamento T1 de 51,07 m² no primeiro andar de um condomínio privado em Santa Maria, com piscina comum. O anúncio indica início de obra em setembro de 2026 e entrega em setembro de 2028; confirmar fração e disponibilidade.",
+    availability:"Anunciado em construção; entrega indicada setembro de 2028; disponibilidade por confirmar",verification:"Nova referência individual no mesmo projeto de CONDM_002B1P; não fundir as frações",
+    source:"CCore Investments — CONDM_001PC",sourceUrl:"https://www.ccoreinvestments.com/detalhe-propriedade/aparatmentos-para-venda-em-santa-maria-novos-apartamento-estudio-t0-novo-na-praia-antonio-sousa-santa-maria-ilha-do-sal-apartamento-novo-com-oiscina-pra-venda-n/845819",secondarySource:"",secondaryUrl:"",
+    contact:"+238 998 9559 / geral@ccoreinvestments.com",photos:"",notes:"Mesmo condomínio de 54 frações da referência CONDM_002B1P, mas tipologia T1 e referência próprias."
+  },
+  {
+    id:"CV-IMO-SAL-SANTAMARIA-PRANTSOUS-02",island:"Sal",municipality:"Sal",locality:"Praia António Sousa, Santa Maria",category:"Apartamento",type:"T2 usado",
+    price:"145.000 EUR",alternatePrice:"",area:"80 m²",landArea:"",rooms:"2",bathrooms:"1",
+    features:"1.º piso; varanda frontal; mobilado e equipado; perto da praia.",
+    description:"Apartamento T2 usado de 80 m² na Praia António Sousa, Santa Maria, mobilado e equipado. Confirmar estado, fração, condomínio e disponibilidade.",
+    availability:"Anunciado para venda; disponibilidade atual por confirmar",verification:"Nova referência CCore; comparar com outros T2 na mesma zona, sem fusão automática",
+    source:"CCore Investments — PRANTSOUS_02",sourceUrl:"https://www.ccoreinvestments.com/detail-de-la-propriete/ile-de-sal-cap-vert-appartement-3-chambres-a-vendre-avec-terrasse-et-balcon-au-rez-de-chaussee-santa-maria-ile-sal-acbo-verde-appartement-doccasion-2-chambres-a/900273",secondarySource:"",secondaryUrl:"",
+    contact:"+238 998 9559 / geral@ccoreinvestments.com",photos:"",notes:"A página descreve um apartamento usado e mobilado, distinto dos projetos em construção na Praia António Sousa."
+  },
+  {
+    id:"CV-IMO-SAL-SANTAMARIA-CASCAMP-000P2",island:"Sal",municipality:"Sal",locality:"Centro de Santa Maria",category:"Estúdio",type:"T0 / Estúdio",
+    price:"138.000 EUR",alternatePrice:"",area:"41,77 m²",landArea:"",rooms:"",bathrooms:"1",
+    features:"2.º andar; cozinha equipada; varanda; empreendimento em fase final de conclusão.",
+    description:"Estúdio novo de 41,77 m² no centro de Santa Maria, no segundo andar de um empreendimento em fase final de conclusão. Confirmar entrega, fração e disponibilidade.",
+    availability:"Anunciado em fase final de conclusão; disponibilidade atual por confirmar",verification:"Nova referência CCore; validar se obra foi concluída e se anúncio continua ativo",
+    source:"CCore Investments — CASCAMP_000P2",sourceUrl:"https://www.ccoreinvestments.com/detail-de-la-propriete/nouveaux-studios-a-vendre-a-santa-maria-ile-de-sal-cap-vert-appartements-a-vendre-a-lile-de-sal-santa-maria-cap-vert-nouveaux-appartements-a-vendre-t0-t1-t2-t3-/900311",secondarySource:"",secondaryUrl:"",
+    contact:"+238 998 9559 / geral@ccoreinvestments.com",photos:"",notes:"A página descreve possibilidade de arrendamento particular, sem garantir rendimentos."
+  },
+  {
+    id:"CV-IMO-SANTIAGO-PRAIA-CIDADELA-DUAG-01C10P3C2",island:"Santiago",municipality:"Praia",locality:"Cidadela",category:"Apartamento",type:"T1",
+    price:"119.900 EUR",alternatePrice:"",area:"76 m²",landArea:"",rooms:"1",bathrooms:"1",
+    features:"Varanda; orientação noroeste; acesso direto da sala e quarto à varanda; piscina e ginásio no condomínio.",
+    description:"Apartamento T1 de 76 m² na Cidadela, Praia, integrado no grande condomínio descrito pela CCore com 84 apartamentos e 32 villas. Confirmar bloco, fração e disponibilidade.",
+    availability:"Anunciado em construção; disponibilidade atual por confirmar",verification:"Nova referência individual do condomínio Cidadela; possível ligação às referências DUA/DUAVILL já registadas",
+    source:"CCore Investments — DUAG_01C10P3C2",sourceUrl:"https://www.ccoreinvestments.com/detail-de-la-propriete/appartements-%C3%A0-vendre-nouveaux-t1-t2-t3-t4-penthouses-%C3%AEle-santiago-ville-de-praia-cap-vert-citadelle-nouvel-appartement-en-construction-avec-piscine-salle-de-sp/905884",secondarySource:"",secondaryUrl:"",
+    contact:"+238 998 9559 / geral@ccoreinvestments.com",photos:"",notes:"Mesmo condomínio geral de DUA_002A02P1 e DUAG_02P3B08; não contar o projeto como uma nova propriedade física."
+  },
   ];
 
 
