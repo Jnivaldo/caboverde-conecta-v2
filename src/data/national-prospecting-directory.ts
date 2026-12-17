@@ -2564,7 +2564,19 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Ficha comercial pública em mapas",
     notes: "Ficha comercial identifica alojamento tipo apart-hotel/guesthouse no centro da Ribeira Grande e publica telefone. Confirmar contacto e designação oficial; sem intermediação de reservas.",
   }
-];
+  {
+    id: "CV-NAT-0217",
+    name: "Stella Maris Exclusive Village",
+    category: "Alojamento local, apartamentos e villas de férias",
+    island: "Maio",
+    municipality: "Vila do Maio",
+    location: "Calhetinha / Ponta Preta, Vila do Maio, ilha do Maio",
+    phone: "+238 953 73 93",
+    sourceUrl: "https://stellamarisexclusive.com/",
+    sourceLabel: "Website oficial do empreendimento para identificação e localização; telefone publicado em ficha comercial de mapas · consultado em 17-12-2026",
+    notes: "A página oficial confirma o empreendimento Stella Maris Village na ilha do Maio e descreve villas e apartamentos em Calhetinha, entre as praias de Biches Rocha e Ponta Preta. O telefone +238 953 73 93 consta numa ficha comercial pública de mapas associada a Stella Maris Exclusive; confirmar se é o contacto comercial atual e se abrange todo o empreendimento. Divulgação apenas com contacto direto, sem intermediação de reservas ou pagamentos."
+  },
+]; 
 
 export const nationalProspectingResearchMeta = {
   consultedAt: "2026-12-17",
