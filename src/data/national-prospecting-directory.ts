@@ -2848,6 +2848,19 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Petit Futé 2026; Cabo Verde Info; Hopsa · fichas públicas de localização e contacto consultadas em 17-12-2026",
     notes: "Fichas públicas identificam O Curral como restaurante em Chã de João Vaz, no Vale do Paul, e publicam o telefone +238 223 12 13. As fontes descrevem cozinha cabo-verdiana tradicional e produtos locais; uma ficha também o associa à produção de grogue. Contacto e localização corroborados por mais de uma listagem pública; confirmar diretamente a atividade atual e os serviços antes de abordagem."
   },
+
+  {
+    id: "CV-NAT-0241",
+    name: "Biflores — Associação de Conservação da Biodiversidade",
+    category: "Conservação da biodiversidade, educação ambiental e desenvolvimento rural comunitário",
+    island: "Brava",
+    municipality: "Nova Sintra",
+    location: "Ponta Achada, Nova Sintra, ilha Brava, Cabo Verde",
+    phone: "+238 970 05 50",
+    sourceUrl: "https://biflores.org/",
+    sourceLabel: "Website oficial Biflores; Convenção das Nações Unidas de Combate à Desertificação (UNCCD) · perfil de organização da sociedade civil · consultados em 17-12-2026",
+    notes: "Associação local com sede em Ponta Achada, Brava. O website oficial publica telefone +238 970 05 50, email institucional e programas de conservação terrestre e marinha, educação ambiental, agroecologia, desenvolvimento rural comunitário e apoio a meios de vida sustentáveis. A UNCCD confirma telefone, endereço em Ponta Achada e reconhecimento como organização da sociedade civil. Registo incluído como organização comunitária e potencial entidade de serviços/oportunidades, não como empresa comercial; confirmar contacto e interesse antes de qualquer abordagem."
+  },
 ]; 
 
 export const nationalProspectingResearchMeta = {
