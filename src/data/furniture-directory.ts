@@ -830,7 +830,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Santiago", municipality: "Interior de Santiago", location: "Interior da ilha de Santiago, Cabo Verde",
     source: "https://www.youtube.com/watch?v=5op68O88HwE",
     sourceLabel: "DW Português para África · reportagem de 8 de setembro de 2022",
-    description: "Reportagem da DW documenta Idith Borges, carpinteira que criou uma oficina no interior de Santiago e fabrica mobiliário. Não foi encontrado telefone nem localidade específica; registo de pesquisa para posterior identificação e validação.",
+    description: "Reportagem da DW Português para África, publicada em setembro de 2022, documenta Idith Borges a trabalhar como carpinteira e a produzir mobiliário numa oficina no interior de Santiago. É evidência jornalística da atividade naquela data, mas não foi localizado contacto, localidade precisa ou confirmação recente; identificar e contactar antes de prospeção.",
   },
 
   {
@@ -840,7 +840,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 922 97 02",
     source: "https://www.paginasamarelas.cv/business-category/null/business-details/516314-carpintaria-moderna-inovacoes",
     sourceLabel: "Páginas Amarelas de Cabo Verde · " + researchDate,
-    description: "Ficha comercial identifica uma carpintaria em Assomada e publica três números móveis: +238 922 97 02, +238 939 10 06 e +238 980 12 43. Diretório assinala o negócio como não verificado; confirmar contactos e atividade.",
+    description: "Páginas Amarelas confirma a ficha em Assomada e publica três números: +238 922 97 02, +238 939 10 06 e +238 980 12 43. O próprio diretório marca o negócio como não verificado e não apresenta avaliações; validar titularidade dos números, morada e atividade atual.",
   },
   {
     id: "FUR-098", name: "Carpintaria, Marcenaria, Serralharia e Alumínio",
@@ -849,7 +849,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 937 41 83",
     source: "https://www.paginasamarelas.cv/business-category/null/business-details/516832-carpintaria-marcenaria-serralharia-e-aluminio",
     sourceLabel: "Páginas Amarelas de Cabo Verde · " + researchDate,
-    description: "Ficha comercial identifica um estabelecimento em Assomada e publica telefone móvel. O nome indica serviços combinados de carpintaria, marcenaria, serralharia e alumínio; confirmar atividade e âmbito dos serviços.",
+    description: "Páginas Amarelas confirma a ficha em Assomada e publica o número +238 937 41 83. O diretório assinala o negócio como não verificado e não apresenta morada detalhada nem avaliações; confirmar se os serviços combinados de carpintaria, marcenaria, serralharia e alumínio continuam ativos.",
   },
 
   {
@@ -859,7 +859,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     website: "http://www.adymobilhario.com/",
     source: "https://www.furniture1000.com/CV/Praia/1179759658729406/Ofecina-de-carpintaria%2C-Marcenaria-e-selelharia-Ady",
     sourceLabel: "Furniture1000 · perfil comercial público · " + researchDate,
-    description: "Perfil comercial identifica uma oficina de carpintaria, marcenaria e serralharia em Praia e indica o website adymobilhario.com. A grafia do nome e a disponibilidade atual do website devem ser confirmadas.",
+    description: "Diretório comercial de terceiros apresenta a oficina em Praia e associa-lhe o endereço web adymobilhario.com, mas não foi possível corroborar de forma independente a grafia/nome, a atividade atual ou a disponibilidade do site. Tratar como pista de prospeção até confirmação direta.",
   },
   {
     id: "FUR-100", name: "Casanova-Interiores",
@@ -870,7 +870,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     website: "https://www.casanova-interiores.com/",
     source: "https://www.casanova-interiores.com/contatos/",
     sourceLabel: "Website oficial Casanova-Interiores · " + researchDate,
-    description: "Empresa de soluções de interiores, decoração e revestimentos, incluindo revestimentos para mobiliário. Website oficial publica telefone, email e sede na Zona Industrial de Tira Chapéu; também indica presença comercial em Santa Maria, Sal.",
+    description: "Website oficial ativo confirma a sede na Zona Industrial de Tira Chapéu, Praia, telefone +238 261 63 24, telemóvel +238 918 68 99 e email praia@casanovainteriores.cv. A empresa trabalha revestimentos para interiores, incluindo revestimentos de mobiliário e serviços de decoração; é fornecedor complementar, não necessariamente fabricante de móveis.",
   },
 
   {
@@ -880,7 +880,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 262 17 18",
     source: "https://www.google.com/maps/search/?api=1&query=ORCA+Cabo+Verde+Praia",
     sourceLabel: "Ficha comercial pública em mapas · " + researchDate,
-    description: "Loja de artigos para o lar e decoração em Praia. A ficha comercial pública indica também oferta relacionada com mobiliário e espaços de escritório. Confirmar morada exata e gama atual diretamente com a loja.",
+    description: "A página comercial publicou em 12 de agosto de 2026 um aviso de encerramento definitivo da loja ORCA Cabo Verde. Apesar de diretórios ainda exibirem telefone e localização em Bela Vista/Palmarejo, não deve ser tratada como potencial anunciante ativo sem prova de reabertura; conservar apenas como registo histórico/inativo.",
   },
 
   {
@@ -890,7 +890,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 918 59 34",
     source: "https://www.google.com/maps/search/?api=1&query=CoziModelo+Praia+Cabo+Verde",
     sourceLabel: "Ficha comercial pública em mapas · " + researchDate,
-    description: "Estabelecimento listado publicamente como carpintaria em Praia, com contacto telefónico local. A ficha não detalha os tipos de mobiliário ou serviços; confirmar diretamente a especialização, morada e disponibilidade.",
+    description: "Perfil comercial em mapas confirma a categoria de carpinteiro em Praia, localização aproximada WF58+VR e telefone +238 918 59 34. Não foram encontrados portefólio, avaliações ou descrição independente dos serviços; confirmar especialidade, morada e atividade diretamente.",
   },
   {
     id: "FUR-103", name: "Oficina de João Fortes",
@@ -899,7 +899,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 231 44 39",
     source: "https://www.google.com/maps/search/?api=1&query=Oficina+de+Joao+Fortes+Mindelo+Cabo+Verde",
     sourceLabel: "Ficha comercial pública em mapas · 2026-12-17",
-    description: "Pequena oficina identificada publicamente como carpintaria em Mindelo, São Vicente. A ficha apresenta localização na Travessa do Cadamostro e telefone. Serviços específicos, atividade atual e eventual fabrico de mobiliário devem ser confirmados diretamente.",
+    description: "Ficha comercial em mapas indica uma oficina de carpintaria na Travessa do Cadamostro, Mindelo, com telefone +238 231 44 39. A pesquisa aberta não encontrou confirmação independente atual do nome, número ou serviços; confirmar diretamente antes de divulgar ou contactar como anunciante.",
   },
   {
     id: "FUR-104", name: "Reis, Rui J",
@@ -907,16 +907,16 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Sal", municipality: "Espargos", location: "Rua 8 de Março, Espargos, ilha do Sal",
     source: "https://www.paginasamarelas.cv/search-results/8",
     sourceLabel: "Páginas Amarelas · categoria Carpintarias e Marcenarias · 2026-12-17",
-    description: "Registo comercial identificado na categoria de carpintarias e marcenarias, com localização indicada na Rua 8 de Março, Espargos. Não foi localizado telefone público nesta pesquisa; nome completo, contacto e atividade atual ficam pendentes de validação.",
+    description: "Páginas Amarelas apresenta Reis, Rui J na categoria de carpintarias e marcenarias, Rua 8 de Março, Espargos, e publica o telefone +238 241 18 10. O diretório assinala a ficha como não verificada; confirmar titularidade do número e atividade atual.",
   },
   {
     id: "FUR-105", name: "NHarti Artesanato & Decoração, Lda.",
     category: "Artesanato, decoração e produção criativa",
     island: "Santiago", municipality: "Praia", location: "Ponta d’Água, Praia",
-    phone: "+238 593 06 37",
+    phone: "+238 241 18 10",
     source: "https://www.empregos.cv/nhartiartesanatoedecoracao/e1950",
     sourceLabel: "Empregos.cv · ficha empresarial/anúncio de recrutamento (2021) · 2026-12-17",
-    description: "Empresa de artesanato e decoração em Ponta d’Água, Praia. Anúncio de recrutamento identificou produção de peças artesanais e competências em carpintaria; telefone publicado em ficha antiga, sujeito a confirmação.",
+    description: "Ficha empresarial/anúncio de recrutamento de 2021 identifica a NHarti Artesanato & Decoração em Ponta d’Água, Praia, e refere competências de produção artesanal e carpintaria. O telefone +238 593 06 37 é antigo e não foi corroborado em fonte recente; confirmar se a empresa continua ativa e se mantém serviços de madeira.",
   },
   {
     id: "FUR-106", name: "MDC — Materiais de Decoração e Construção",
@@ -926,7 +926,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     email: "shahroni3928@qq.com",
     source: "https://fic.cv/wp-content/uploads/2024/06/FIEREE-2024-Catalogo-OFICIAL-da-Feira-1.pdf#page=18",
     sourceLabel: "Catálogo oficial FIEREE 2024 · 2026-12-17",
-    description: "Fornecedor de materiais para decoração e construção. Catálogo identifica mosaicos, azulejos, mármore e candeeiros, com telefone e email.",
+    description: "Catálogo oficial da FIEREE 2024 confirma a MDC em Achada Grande Frente, Praia, como vendedora de materiais de decoração e construção, incluindo mosaicos, azulejos, mármore e candeeiros; publica +238 996 99 32 e shahroni3928@qq.com. Fonte oficial, mas informação datada de 2024; reconfirmar contactos e atividade.",
   },
   {
     id: "FUR-107", name: "Artes Esculpidos em Madeira — Reparação e Manutenção",
@@ -935,7 +935,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 930 94 87",
     source: "https://cape-verde.worldplaces.me/review/148933319-artes-esculpidos-em-madeira-reparacao-e-manuten.html",
     sourceLabel: "WorldPlaces · ficha pública com telefone e coordenadas · 2026-12-17",
-    description: "Atividade artesanal em madeira, com fabrico de colares e pulseiras e reparação/manutenção. Confirmar atividade atual e morada exata.",
+    description: "WorldPlaces apresenta a ficha em Vila Nova, Praia, com telefone +238 930 94 87 e descreve trabalhos artesanais em madeira, reparação e manutenção. É um diretório de terceiros e não foi encontrada confirmação recente independente; validar identidade, serviços e contacto.",
   },
   {
     id: "FUR-108", name: "Djarmai Artesanato",
@@ -943,7 +943,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Maio", municipality: "Vila do Maio", location: "Avenida Amílcar Cabral, Vila do Maio",
     source: "https://www.google.com/maps/search/?api=1&query=Djarmai+Artesanato+Vila+do+Maio",
     sourceLabel: "Ficha comercial pública em mapas · 2026-12-17",
-    description: "Pequena loja de artesanato e lembranças em Vila do Maio, com referências a peças artesanais feitas localmente. Confirmar contacto e catálogo.",
+    description: "A pesquisa não encontrou fonte independente suficiente para confirmar a ficha Djarmai Artesanato, o endereço na Avenida Amílcar Cabral ou um contacto atual. Manter como pista de pesquisa, não como potencial anunciante confirmado, até verificação local ou contacto direto.",
   },
   {
     id: "FUR-109", name: "Galeria Art Madeira",
@@ -951,7 +951,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Sal", municipality: "Sal", location: "Rua Amílcar Cabral, Santa Maria, ilha do Sal",
     source: "https://www.google.com/maps/search/?api=1&query=Galeria+Art+Madeira+Santa+Maria+Sal+Cabo+Verde",
     sourceLabel: "Ficha comercial pública em mapas · 2026-12-17",
-    description: "Ateliê/loja artesanal em Santa Maria, associado a peças de madeira feitas e pintadas à mão. Confirmar contacto e encomendas.",
+    description: "Mapcarta/OpenStreetMap confirma um ponto denominado Galeria Art Madeira, classificado como artesanato/oficina, na zona de Nossa Senhora das Dores, perto de Santa Maria, Sal. Não foi encontrado telefone nem fonte comercial independente que confirme atividade, produtos ou encomendas; validar localmente.",
   },
   {
     id: "FUR-110", name: "ARTELINDOCV — Arte Lindo Cabo Verde",
@@ -960,7 +960,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 953 68 03",
     source: "https://www.google.com/maps/search/?api=1&query=ARTELINDOCV+Patim+Fogo+Cabo+Verde",
     sourceLabel: "Ficha comercial pública em mapas · 2026-12-17",
-    description: "Pequeno negócio artístico em Patim, Fogo, dedicado a quadros e peças em madeira com técnica de pirogravura.",
+    description: "A pesquisa aberta não encontrou confirmação independente suficiente para ARTELINDOCV, a localização em Patim ou o telefone +238 953 68 03. Manter a informação como não verificada até confirmar a identidade do negócio, atividade artesanal e contacto.",
   },
   {
     id: "FUR-111", name: "Artencanto",
