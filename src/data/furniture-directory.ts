@@ -448,8 +448,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     source: "https://www.paginasamarelas.cv/business-category/null/business-details/493991-kahim-oficina-carpintaria-mercenaria",
     sourceLabel: "Ficha individual nas Páginas Amarelas · " + researchDate,
     description: "Oficina de carpintaria e marcenaria listada individualmente em Ribeira Brava, São Nicolau. O diretório publica contacto telefónico; confirmar diretamente os serviços, a atividade atual e a disponibilidade.",
-  },,
-
+  },
   {
     id: "FUR-051", name: "18 Pilar Carpint, Comércio de Derivados, Lda",
     category: "Fabrico de mobiliário, carpintaria e comércio de madeira",
