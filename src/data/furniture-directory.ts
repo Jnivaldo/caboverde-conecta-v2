@@ -1956,10 +1956,73 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     description: "Pequena serralharia listada na Praia, com número móvel publicado no diretório. A ficha não disponibiliza morada detalhada, portefólio ou confirmação da atividade; manter como pista de prospeção e validar presencialmente ou por telefone."
   },
 
+  {
+    id: "FUR-221", name: "Atelier de Violão Aniceto Gomes",
+    category: "Fabrico artesanal de instrumentos musicais — violões e cavaquinhos",
+    island: "São Vicente", municipality: "Mindelo", location: "Monte Sossego, Mindelo, nas imediações do cemitério",
+    source: "https://www.google.com/maps/search/?api=1&query=Atelier+de+Violao+Aniceto+Gomes+Mindelo",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Pequena oficina de luthieria e fabrico artesanal de instrumentos de cordas, com destaque para violões e cavaquinhos. A ficha comercial identifica o atelier em Monte Sossego e apresenta avaliações de clientes. Não foi confirmado telefone direto; contactar presencialmente ou através de referências locais antes de qualquer divulgação."
+  },
+  {
+    id: "FUR-222", name: "A Poutada CV, Lda",
+    category: "Fabrico de redes, cordoaria e equipamentos de pesca",
+    island: "São Vicente", municipality: "Mindelo", location: "Chã de Cemitério, atrás da Fabricha Favorita, Mindelo",
+    phone: "+238 582 80 26 / +238 353 05 33",
+    email: "apoutadacv@gmail.com",
+    source: "https://fic.cv/wp-content/uploads/2024/11/EXPOMAR-2024-Catalogo-OFICIAL.pdf#page=22",
+    sourceLabel: "Catálogo oficial EXPOMAR 2024 · ficha de expositor",
+    description: "Empresa identificada no catálogo oficial da EXPOMAR como indústria de fabricação de cordoarias e redes, incluindo palangres, anzóis e redes de pesca. O catálogo publica morada, telefone móvel, telefone fixo e email, com responsável identificado como Heidlenir Gomes. Contactos e atividade devem ser reconfirmados, pois a fonte é o catálogo de 2024."
+  },
+  {
+    id: "FUR-223", name: "Terracota — Atelier de Cerâmica",
+    category: "Cerâmica, olaria e peças decorativas por encomenda",
+    island: "São Vicente", municipality: "Mindelo", location: "Rua Henrique Sena, 1, Mindelo",
+    phone: "+238 989 78 65",
+    source: "https://www.google.com/maps/search/?api=1&query=Terracota+Rua+Henrique+Sena+1+Mindelo",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Pequeno atelier de cerâmica identificado como fabricante de peças artesanais em barro, com trabalhos por encomenda. A ficha comercial publica morada e telefone. Confirmar diretamente catálogo, prazos de produção e disponibilidade para receber encomendas."
+  },
+  {
+    id: "FUR-224", name: "Atelier Shop LizArt",
+    category: "Artesanato, bijuteria e acessórios feitos à mão",
+    island: "São Vicente", municipality: "Mindelo", location: "Rua da Praia, Mindelo",
+    phone: "+238 953 65 75",
+    source: "https://www.google.com/maps/search/?api=1&query=Atelier+Shop+LizArt+Mindelo",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Atelier e pequena loja de artesanato com foco em peças feitas à mão e joalharia, incluindo utilização de materiais naturais e reciclados. A ficha comercial publica telefone e localização na Rua da Praia. Confirmar atividade atual, catálogo e se aceita encomendas personalizadas."
+  },
+  {
+    id: "FUR-225", name: "Atelier Arte e Mãos — Quintal das Artes",
+    category: "Artesanato, arte decorativa e reaproveitamento criativo",
+    island: "São Vicente", municipality: "Mindelo", location: "Avenida da República, espaço Quintal das Artes, em frente ao Mercado do Peixe",
+    phone: "+238 984 63 98",
+    source: "https://www.google.com/maps/search/?api=1&query=Atelier+Arte+e+Maos+Quintal+das+Artes+Mindelo",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Atelier associado ao espaço criativo Quintal das Artes, com referências a objetos artísticos e decorativos, trabalhos manuais e reaproveitamento de materiais. A ficha comercial publica telefone e localização. Confirmar diretamente quais peças são produzidas pelo atelier e a disponibilidade para divulgação."
+  },
+  {
+    id: "FUR-226", name: "Atelier Paulo Sexto",
+    category: "Atelier de arte, criação e peças decorativas",
+    island: "São Vicente", municipality: "Mindelo", location: "Quintal das Artes, Rua da Praia, Mindelo",
+    phone: "+238 584 68 50",
+    source: "https://www.google.com/maps/search/?api=1&query=Atelier+Paulo+Sexto+Quintal+das+Artes+Mindelo",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Estúdio individual localizado no espaço Quintal das Artes, em Mindelo, identificado em ficha comercial como atelier de arte. A ficha publica telefone e localização. Confirmar especialidade, peças disponíveis e se o contacto continua ativo antes de apresentar o profissional como fornecedor."
+  },
+  {
+    id: "FUR-227", name: "Vanessa Monteiro Design",
+    category: "Design de interiores, decoração e design de moda",
+    island: "São Vicente", municipality: "Mindelo", location: "Rua da Moeda, 22A, Mindelo",
+    phone: "+238 589 79 58",
+    source: "https://www.google.com/maps/search/?api=1&query=Vanessa+Monteiro+Design+Rua+da+Moeda+Mindelo",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Atelier de design independente em Mindelo, com serviços referenciados de design de interiores, decoração e design de moda. Potencial anunciante na área de profissionais criativos e serviços para casa e empresas. Confirmar portefólio, âmbito atual dos serviços e contacto."
+  },
 ];
 
 export const furnitureDirectoryResearchNotes = {
   consultedAt: "2026-12-17",
-  scope: "Levantamento público aprofundado: lojas, fabricantes, carpintarias, marcenarias, decoração, estofos, tecidos, cortinados e fornecedores de madeira e derivados, com atenção a todas as ilhas.",
+  scope: "Levantamento público nacional: lojas, fabricantes, carpintarias, marcenarias, decoração, estofos, têxteis, cortinados, materiais de construção e acabamentos, artesãos, cerâmica, instrumentos musicais, metais, pedra, cordoaria e serviços de design, com atenção a todas as ilhas.",
   limitation: "As referências não representam confirmação de atividade atual, parceria ou validação comercial. Contactos e moradas devem ser reconfirmados antes de campanhas de contacto.",
 };
