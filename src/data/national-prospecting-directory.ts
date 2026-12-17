@@ -673,6 +673,67 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Rede médica publicada pela Garantia Seguros",
     notes: "Prestador listado na rede médica com dois contactos; confirmar morada detalhada e atividade atual."
   }
+
+  {
+    id: "CV-NAT-0058",
+    name: "Kulor Café, Sociedade Unipessoal, Lda.",
+    category: "Café, restaurante, minimercado e alojamento",
+    island: "Maio",
+    municipality: "Porto Inglês (Nossa Senhora da Luz)",
+    location: "Vila do Maio, junto ao Mercado Municipal, ilha do Maio, Cabo Verde",
+    phone: "+238 981 13 03",
+    sourceUrl: "https://kulor-cafe.com/",
+    sourceLabel: "Website oficial da empresa e OpenStreetMap",
+    notes: "Estabelecimento com café/bar, mercearia e apartamentos para alojamento. O website publica 981 13 03; diretório externo apresenta também 255 21 16, a confirmar diretamente."
+  },
+  {
+    id: "CV-NAT-0059",
+    name: "São Nicolau Diving",
+    category: "Mergulho, formação e experiências marítimas",
+    island: "São Nicolau",
+    municipality: "Tarrafal de São Nicolau",
+    location: "Casa do Pescador, Avenida Assis Cadório, Tarrafal de São Nicolau, Cabo Verde",
+    phone: "+238 975 46 56",
+    sourceUrl: "https://www.saonicolaudiving.com/visit-us",
+    sourceLabel: "Website oficial da empresa",
+    notes: "Centro de mergulho que anuncia atividades, cursos e eventos privados; website informa funcionamento durante todo o ano."
+  },
+  {
+    id: "CV-NAT-0060",
+    name: "Cardiomed — Centro Cardiológico, Sociedade Unipessoal, Lda. (Boa Vista)",
+    category: "Clínica médica e cardiologia",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Lado da Escola Secundária, Sal Rei, ilha da Boa Vista, Cabo Verde",
+    phone: "+238 251 27 91 / +238 918 88 86",
+    sourceUrl: "https://www.garantia.cv/pt/empresas/saude/rede_prestadores_em_cabo_verde/Paginas/Rede-Medica-Cabo-Verde.aspx",
+    sourceLabel: "Rede médica publicada pela Garantia Seguros",
+    notes: "Prestador identificado na rede médica para Boa Vista; confirmar contactos e situação atual antes de abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0061",
+    name: "Esperança Clínica Médica, Lda.",
+    category: "Clínica médica e cuidados de saúde",
+    island: "Boa Vista",
+    municipality: "Rabil e Sal Rei",
+    location: "Rua do Caboco, Rabil; e Estoril, Sal Rei, ilha da Boa Vista, Cabo Verde",
+    phone: "+238 251 14 16 / +238 955 24 24 / +238 251 14 66 / +238 997 23 76",
+    sourceUrl: "https://www.garantia.cv/pt/empresas/saude/rede_prestadores_em_cabo_verde/Paginas/Rede-Medica-Cabo-Verde.aspx",
+    sourceLabel: "Rede médica publicada pela Garantia Seguros",
+    notes: "A rede médica apresenta duas moradas e quatro contactos. Consolidada num único registo empresarial para evitar duplicação por unidade."
+  },
+  {
+    id: "CV-NAT-0062",
+    name: "Tavares Laboratórios, Sociedade Unipessoal, Lda.",
+    category: "Laboratório de análises clínicas",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "João Questão Norte, Santa Isabel, Sal Rei, Boa Vista, Cabo Verde",
+    phone: "+238 598 45 48 / +238 984 76 20",
+    sourceUrl: "https://www.garantia.cv/pt/empresas/saude/rede_prestadores_em_cabo_verde/Paginas/Rede-Medica-Cabo-Verde.aspx",
+    sourceLabel: "Rede médica publicada pela Garantia Seguros",
+    notes: "Laboratório listado na rede médica com dois contactos; confirmar serviços, morada e contactos atuais."
+  }
 ];
 
 export const nationalProspectingResearchMeta = {
