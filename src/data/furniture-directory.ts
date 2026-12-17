@@ -1510,7 +1510,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     email: "sotacoronel@gmail.com",
     source: "https://fic.cv/wp-content/uploads/2024/11/EXPOMAR-2024-Catalogo-OFICIAL.pdf",
     sourceLabel: "Catálogo oficial EXPOMAR 2024 · ficha de expositor, stand 5",
-    description: "Ateliê/atividade de artes e artesanato de Sóta Coronel, com produção de batik e tapeçarias. O catálogo oficial EXPOMAR 2024 identifica a localização em Alto Solarine e publica telefone e email; confirmar atividade e disponibilidade de encomendas.",
+    description: "Catálogo oficial EXPOMAR 2024 identifica Sóta Coronel, em Alto Solarine, Mindelo, como expositora de artes e artesanato, com batik e tapeçarias. Publica o telefone +238 992 79 33 e email sotacoronel@gmail.com. É uma fonte institucional de 2024, não uma confirmação de atividade em 2026; validar contacto e encomendas atuais.",
   },
   {
     id: "FUR-172", name: "Seri Lopes — Confeção, Bordados, Serigrafia e Design Gráfico",
@@ -1521,7 +1521,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     website: "https://serilopes.cv/2021/contato/",
     source: "https://serilopes.cv/2021/contato/",
     sourceLabel: "Website oficial Seri Lopes · contactos institucionais",
-    description: "Empresa cabo-verdiana no mercado desde 1993, com sede em São Vicente. Trabalha confeção, bordados, serigrafia e design gráfico, podendo servir encomendas de personalização têxtil e promocional. Contactos e morada publicados no website oficial; confirmar portefólio e prazos.",
+    description: "Website oficial confirma que a Seri Lopes atua desde 1993 em confeção, bordados, serigrafia e design gráfico, incluindo uniformes e impressão DTF. Publica morada em Monte Sossego, Rua Mini Mercado Pilar Vermelho, Mindelo, e telefones +238 232 42 38, 951 78 49 e 980 59 11, além de emails comerciais. Confirmar portefólio, prazos e disponibilidade atuais.",
   },
   {
     id: "FUR-173", name: "CapVertDesign + Artesanato, SARL",
@@ -1531,7 +1531,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     email: "francoise.ascher@gmail.com",
     source: "https://www.camara.cv/associados/vitrina-de-associados/capvertdesign-artesanato-sarl/",
     sourceLabel: "Câmara de Comércio do Barlavento · Vitrina de Associados; situação ativa",
-    description: "Empresa associada à comercialização de produtos de artesanato, registada na Vitrina de Associados da Câmara de Comércio do Barlavento como ativa. A ficha publica telefone, email e sede em Mindelo; confirmar gama atual de produtos e horário.",
+    description: "A Vitrina de Associados da Câmara de Comércio do Barlavento apresenta a CapVertDesign + Artesanato, SARL como sócio ativo, com atividade de comercialização de artesanato e sede na Avenida 5 de Julho, Mindelo. A ficha institucional publica +238 232 58 37 e francoise.ascher@gmail.com. Um registo comercial de terceiros aponta outro telefone e sinaliza encerramento temporário; confirmar diretamente o estado da loja e o contacto antes de encaminhar clientes.",
   },
   {
     id: "FUR-174", name: "Cooperativa Arte e Cerâmica — Fonte de Lima",
@@ -1540,7 +1540,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 991 43 30",
     source: "https://cooperativafontedelima.wordpress.com/",
     sourceLabel: "Website da Cooperativa Fonte de Lima · projeto de cerâmica artesanal",
-    description: "Cooperativa de mulheres artesãs em Fonte Lima, Santa Catarina, dedicada à produção de cerâmica tradicional, incluindo bindes, potes, vasos e bijuteria. O projeto descreve cerca de sete mulheres envolvidas na preservação e transmissão de técnicas tradicionais. A página disponível é antiga; confirmar funcionamento, contacto e encomendas atuais.",
+    description: "Website do projeto descreve a Cooperativa Arte e Cerâmica de Fonte Lima, Santa Catarina, formada por mulheres artesãs que produzem peças tradicionais e contemporâneas em barro, incluindo bindes, potes, vasos e pequenas peças decorativas. A informação pública data de 2018–2019 e não confirma funcionamento ou telefone atuais; o contacto publicado deve ser validado antes de divulgação.",
   },
 
   {
@@ -1550,7 +1550,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 583 79 64", email: "help@oficinagabrielcv.com", website: "https://oficinagabrielcv.com/",
     source: "https://oficinagabrielcv.com/sobre-nos/",
     sourceLabel: "Website oficial da Oficina Gabriel · consultado em 17-12-2026",
-    description: "Marcenaria artesanal que apresenta móveis feitos à mão em madeira maciça para sala, cozinha, quarto e casa de banho. O website descreve projetos por medida, desenho, produção, entrega e montagem em toda a ilha de Santiago, e publica telefone, email e localização. Confirmar disponibilidade e condições diretamente.",
+    description: "Website oficial ativo apresenta a Oficina Gabriel como marcenaria artesanal em Palmarejo, Praia, com móveis feitos à mão em madeira maciça e projetos por medida para sala, cozinha, quarto e casa de banho. Mostra peças disponíveis, preços e entrega/montagem em Santiago. Publica +238 583 79 64 e help@oficinagabrielcv.com; confirmar stock e condições diretamente.",
   },
   {
     id: "FUR-176", name: "CARIB.CV — Importação e Exportação",
@@ -1559,7 +1559,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 951 68 37", email: "geral@carib.cv", website: "https://carib.cv/",
     source: "https://carib.cv/contactos/",
     sourceLabel: "Website oficial CARIB.CV · contactos e catálogo consultados em 17-12-2026",
-    description: "Fornecedor e importador de madeiras e derivados, papel e ferragens. O website apresenta pinho nórdico, mogno, carvalho, faia e ferragens para mobiliário, construção e acabamentos interiores. A empresa informa ter armazém em Santiago e publica telefone, email e morada. Confirmar stock, espécies, dimensões e entregas.",
+    description: "Website oficial confirma a CARIB.CV como importadora e fornecedora de derivados de madeira e ferragens, com catálogo que inclui pinho nórdico, mogno africano, carvalho e faia, além de ferragens HS Group. Publica armazém na Estrada do Paiol, Praia, telefone +238 951 68 37 e geral@carib.cv. Esta ficha duplica a entidade já registada como FUR-132; não contar como empresa distinta nem criar dois perfis públicos.",
   },
   {
     id: "FUR-177", name: "Atelier Maniqui Moreno",
@@ -1568,7 +1568,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 917 37 67", website: "https://cv.linkedin.com/in/maniqui-mendes-moreno-73abb5327",
     source: "https://cv.linkedin.com/in/maniqui-mendes-moreno-73abb5327",
     sourceLabel: "Perfil profissional público e catálogo WhatsApp; reportagem ONU/CNAD de 2021",
-    description: "Atelier artesanal associado a Maniqui Moreno, artesão de Santiago, com trabalho em couro e artes manuais. O perfil profissional disponibiliza catálogo WhatsApp e telefone; fontes institucionais documentam a participação do artesão em iniciativa de promoção do artesanato cabo-verdiano. Confirmar morada, catálogo e atividade atual.",
+    description: "Perfil profissional e referências públicas associam o atelier a Maniqui/Manique Moreno e a trabalhos artesanais, incluindo couro e costura. O telefone publicado é +238 917 37 67. Esta ficha aparenta duplicar FUR-149, que já identifica o mesmo artesão/atelier; confirmar a grafia do nome e consolidar os dois registos num único perfil, sem duplicar o potencial anunciante.",
   },
 
   {
@@ -1578,7 +1578,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 261 21 77 / +238 918 29 40", email: "orcamentos@svidal.cv", website: "https://www.svidal.cv/",
     source: "https://www.svidal.cv/",
     sourceLabel: "Website oficial e identificação legal da empresa · consultados em 17-12-2026",
-    description: "Empresa fundada em 2009, com oficina própria na Praia e presença anunciada em todas as ilhas. Trabalha ferro, alumínio e inox; fabrica estruturas metálicas, portões, gradeamentos, janelas, portas, marquises e fachadas, com projeto e montagem. Contactos e morada publicados no website oficial.",
+    description: "Website oficial atualizado confirma a Serralharia Vidal CV, fundada em 2009, com oficina em Achada Grande Trás, Praia, e trabalhos de ferro, alumínio e inox: estruturas metálicas, portões, gradeamentos, caixilharia, coberturas e fachadas. Publica +238 261 21 77, WhatsApp +238 918 29 40 e orcamentos@svidal.cv. A empresa declara cobertura nacional e presença no Sal; morada e contactos corroborados pela identificação legal do próprio website.",
   },
   {
     id: "FUR-179", name: "ALUVIDRO, Lda",
@@ -1587,7 +1587,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 581 43 67",
     source: "https://www.google.com/maps/search/?api=1&query=ALUVIDRO+Lda+Praia+Cabo+Verde",
     sourceLabel: "Ficha comercial pública e localização em mapas · consultada em 17-12-2026",
-    description: "Empresa identificada na Praia como fabricante/fornecedor de soluções em alumínio e vidro, associada à zona industrial de Tira Chapéu. A ficha pública apresenta telefone; confirmar catálogo, morada exata e serviços de fabrico e instalação.",
+    description: "Website da própria Aluvidro confirma atividade em alumínio, vidro e PVC, com soluções para portas, janelas, divisórias e fachadas, e localização em Tira Chapéu, Praia. Há divergência de telefone entre diretórios: +238 581 43 67 e publicações comerciais de 2026 com +238 595 80 43. Não substituir o número original sem confirmação direta; validar o contacto atual antes de publicação.",
   },
   {
     id: "FUR-180", name: "TPO — Alumínio e Vidro, Tira Chapéu",
@@ -1596,7 +1596,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 933 36 66",
     source: "https://www.google.com/maps/search/?api=1&query=TPO+Aluminio+e+Vidro+Tira+Chapeu+Praia",
     sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
-    description: "Pequeno fornecedor/oficina local listado nas categorias de perfis de alumínio, janelas, portas, portões e vidro/espelhos. A ficha apresenta telefone e localização na Avenida Grão-Ducado do Luxemburgo; confirmar serviços, stock e instalação diretamente.",
+    description: "Diretório Cybo identifica TPO — Alumínio e Vidro na Avenida Grão-Ducado do Luxemburgo, Tira Chapéu, Praia, com telefone +238 933 36 66 e atividade em esquadrias, janelas, vidraçaria e portas de garagem. A ficha apresenta uma avaliação datada de 2025, mas não é fonte oficial; confirmar catálogo, instalação e funcionamento atuais.",
   },
   {
     id: "FUR-181", name: "Portinox CV",
@@ -1605,7 +1605,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 955 57 57",
     source: "https://www.google.com/maps/search/?api=1&query=Portinox+CV+Praia+Cabo+Verde",
     sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
-    description: "Oficina/empresa de metalomecânica identificada na Praia, com trabalhos divulgados em inox e ferro, incluindo gradeamentos, portões e peças por medida. A ficha pública apresenta telefone; confirmar morada, automatismos, montagem e atividade atual.",
+    description: "Ficha de negócio em Praia identifica a Portinox CV como fabricante/serralharia, na Avenida Grão-Ducado do Luxemburgo, e publica +238 955 57 57. A descrição comercial associa a empresa a trabalhos por medida em inox e ferro, como corrimãos, gradeamentos e portões. Confirmar diretamente catálogo, morada exata e disponibilidade.",
   },
   {
     id: "FUR-182", name: "Serralharia Déry Pro",
@@ -1614,7 +1614,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 982 03 44",
     source: "https://www.google.com/maps/search/?api=1&query=Serralharia+Dery+Pro+Praia+Cabo+Verde",
     sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
-    description: "Pequeno negócio listado como serralharia/metalomecânica em Vila Vitória, Praia, com telefone público. A ficha não especifica os produtos ou serviços concretos; confirmar se executa portões, grades, soldadura, alumínio ou reparações.",
+    description: "Ficha de negócio identifica a Serralharia Déry Pro em Vila Vitória, Praia, e publica +238 982 03 44. A categoria é metalomecânica/serralharia, mas não foi encontrada lista de serviços confirmada para esta entidade específica. Validar materiais trabalhados, fabrico, reparações e instalação antes de publicar detalhes.",
   },
   {
     id: "FUR-183", name: "ALUTEV — Alumínio, Inox, Ferro e Portões Automáticos",
@@ -1623,7 +1623,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 955 11 41",
     source: "https://www.google.com/maps/search/?api=1&query=ALUTEV+Aluminio+Inox+Ferro+Praia",
     sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
-    description: "Prestador identificado na Praia para trabalhos em alumínio, inox e ferro, incluindo caixilharia e portões automáticos. A ficha pública disponibiliza telefone e referência de localização; confirmar morada exata, gama de serviços e condições de instalação.",
+    description: "Ficha de negócio identifica a ALUTEV na Praia, com trabalhos associados a alumínio, inox, ferro e portões automáticos, e publica +238 955 11 41. Um diretório mais antigo apresenta outra localização e o telefone +238 917 48 90; há divergência que deve ser confirmada diretamente. Não assumir que ambos os números ou moradas são atuais.",
   },
   {
     id: "FUR-184", name: "King's Alumínio",
@@ -1632,7 +1632,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 995 10 69",
     source: "https://www.google.com/maps/search/?api=1&query=Kings+Aluminio+Praia+Cabo+Verde",
     sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
-    description: "Fornecedor local identificado na categoria de materiais de alumínio, com telefone público e localização aproximada por código de mapa na Praia. Confirmar endereço de levantamento, ligas, perfis disponíveis e venda a oficinas/particulares.",
+    description: "Diretório de negócios lista King's Alumínio na Praia e publica o telefone +238 995 10 69, com localização aproximada por código de mapa. Não foi encontrada confirmação independente suficiente sobre catálogo ou atividade atual. Confirmar endereço de levantamento, perfis e ligas disponíveis, e se vende a oficinas e particulares.",
   },
   {
     id: "FUR-185", name: "Serralharia OL — Olívio Lopes Sociedade Unipessoal, Lda",
@@ -1641,7 +1641,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 939 44 67",
     source: "https://www.google.com/maps/search/?api=1&query=Serralharia+Ol+Olivio+Lopes+Pensamento+Praia",
     sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
-    description: "Empresa/oficina listada como serralharia em Campo Pensamento, Praia, com telefone público. A ficha não detalha o tipo de fabrico; confirmar trabalhos por medida, materiais, deslocação e instalação.",
+    description: "Ficha de estabelecimento identifica Serralharia OL — Olívio Lopes Sociedade Unipessoal, Lda em Campo Pensamento, Praia. A pesquisa de negócios confirma o endereço e o telefone +238 939 44 67. Está classificada como serralharia, mas a ficha não detalha o tipo de fabrico; confirmar trabalhos por medida, materiais, deslocação e instalação.",
   },
   {
     id: "FUR-186", name: "Steel, SARL",
