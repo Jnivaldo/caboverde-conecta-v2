@@ -1376,7 +1376,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 534 82 31",
     source: "https://fr.cybo.com/CV/praia/magasins-de-meubles",
     sourceLabel: "Diretório comercial de lojas de mobiliário · consultado em 2026-12-17",
-    description: "Loja de mobiliário identificada em Achada São Filipe, Praia, com telefone publicado em diretório comercial. Catálogo, morada exata e atividade atual carecem de confirmação direta.",
+    description: "Diretório de estabelecimentos e pesquisa de negócios identificam Noz ku Noz como loja de mobiliário na zona de Achada São Filipe, Praia, com telefone +238 534 82 31. A localização e o ramo são corroborados por ficha de negócio, mas não há catálogo oficial nem confirmação recente de stock ou atividade; validar diretamente.",
   },
   {
     id: "FUR-157", name: "Onimobel",
@@ -1385,7 +1385,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 596 71 96",
     source: "https://fr.cybo.com/CV/praia/magasins-de-meubles",
     sourceLabel: "Diretório comercial de lojas de mobiliário · consultado em 2026-12-17",
-    description: "Loja de mobiliário identificada em diretório comercial na Praia, com telefone público. Não foi localizada nesta pesquisa uma página oficial com catálogo ou morada detalhada; confirmar diretamente os dados e os produtos comercializados.",
+    description: "Ficha de negócio e diretório comercial identificam Onimobel como loja de mobiliário na Praia e publicam o telefone +238 596 71 96. Não foi encontrada página oficial com catálogo ou endereço detalhado; tratar o contacto como publicado, mas confirmar atividade, localização e produtos diretamente.",
   },
   {
     id: "FUR-158", name: "Setelima Group",
@@ -1397,7 +1397,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     website: "https://www.setelima.com/",
     source: "https://www.anacao.cv/wp-content/uploads/2026/07/Jornal-A-NACAO-Ed.-987-completo.pdf#page=15",
     sourceLabel: "Apresentação institucional publicada em A Nação, julho de 2026 · consultada em 2026-12-17",
-    description: "Empresa de limpeza e segurança privada com serviços expressamente anunciados de limpeza de cadeiras, sofás, carpetes, carros e estofos. A apresentação institucional de 2026 indica operação em várias ilhas; incluída como prestador complementar para conservação de interiores e mobiliário.",
+    description: "Empresa cabo-verdiana de limpeza profissional e segurança. O website oficial confirma limpeza de tapetes e estofos e indica operação em Santiago, Sal, Boa Vista e São Vicente, com avaliação caso a caso para outras ilhas. Publica sede na Travessa SeteLima, Achada Grande Frente, Praia, telefone +238 263 31 30 e email geral@setelima.com. A publicidade institucional de 2026 também lista limpeza de cadeiras, sofás, carpetes, carros e estofos.",
   },
 
   {
@@ -1406,7 +1406,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Boa Vista", municipality: "Sal Rei", location: "Aeroporto Internacional Aristides Pereira, Sal Rei, Boa Vista",
     source: "https://www.caboverde-airports.cv/loja/eliane-mary-wilson-baleia-azul-artisanata-souvenirs/",
     sourceLabel: "Website oficial dos Aeroportos de Cabo Verde · ficha de loja consultada em 2026-12-17",
-    description: "Loja e oficina de artesanato em operação na Boa Vista desde 2002, segundo a ficha oficial dos Aeroportos de Cabo Verde. Produz pulseiras, colares, tornozeleiras, chaveiros, sinos e sabão natural, além de comercializar bolsas, chapéus, têxteis, quadros e lembranças. A ficha não apresenta telefone direto; confirmar contacto e funcionamento atual.",
+    description: "Ficha oficial dos Aeroportos de Cabo Verde identifica a Baleia Azul como loja de artesanato/souvenirs no Aeroporto Internacional Aristides Pereira, em Sal Rei, Boa Vista. A oferta descrita inclui bijuteria, lembranças, têxteis e artigos artesanais. A fonte oficial sustenta a presença no aeroporto, mas não publica telefone direto; confirmar horário, operação atual e contacto comercial.",
   },
   {
     id: "FUR-160", name: "Aromas d'Sodade — Handmade",
@@ -1415,7 +1415,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 996 43 07",
     source: "https://www.fashyas.com/CV/Sal-Rei/1481548835484304/Aromas-d%27Sodade---Handmade",
     sourceLabel: "Perfil comercial público com contacto e descrição de produtos · consultado em 2026-12-17",
-    description: "Pequeno negócio artesanal identificado em Sal Rei, com trabalhos divulgados de costura criativa, acessórios, artesanato e produtos de argila. O perfil apresenta telefone, mas não confirma morada detalhada nem atividade atual; validar diretamente com a artesã.",
+    description: "Perfil comercial de terceiros apresenta Aromas d'Sodade — Handmade em Sal Rei, com trabalhos de costura criativa, acessórios e artesanato, e publica o telefone +238 996 43 07. Não foi encontrada confirmação oficial independente nem morada detalhada; validar atividade, catálogo e contacto diretamente.",
   },
   {
     id: "FUR-161", name: "Mimos da Kris — Bijuterias e Acessórios",
@@ -1423,7 +1423,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Boa Vista", municipality: "Sal Rei", location: "Sal Rei, ilha da Boa Vista",
     source: "https://inforpress.cv/pt/boavistamimosdakrisbijuteriaseacessriosemexposionocentrodearteecultura",
     sourceLabel: "Inforpress, reportagem de 14/08/2024 sobre exposição no Centro de Arte e Cultura da Boa Vista",
-    description: "Marca artesanal da criadora Kris Soares, apresentada pela Inforpress numa exposição-venda no Centro de Arte e Cultura da Boa Vista em agosto de 2024. Produz bijuterias e acessórios; a reportagem também descreve a ligação familiar à cestaria e ao croché. Não foi encontrado contacto direto; confirmar atividade, localização e formas de encomenda.",
+    description: "Marca artesanal associada a Kris Soares, apresentada pela Inforpress numa exposição-venda no Centro de Arte e Cultura da Boa Vista em agosto de 2024, com bijuterias e acessórios. Uma ficha comercial mais recente identifica Mimos da Kris CV como negócio de artesanato na Praia e publica telefone diferente (+238 983 46 98), pelo que não se deve assumir que seja a mesma operação da Boa Vista. Confirmar identidade, localização e contacto antes de atualizar a ficha.",
   },
   {
     id: "FUR-162", name: "Mobilias Correia",
@@ -1432,7 +1432,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 521 30 52",
     source: "https://www.google.com/maps/search/?api=1&query=Mobilias+Correia+Sao+Filipe+Cabo+Verde",
     sourceLabel: "Ficha pública de negócio/localização consultada em 2026-12-17",
-    description: "Oficina/loja classificada como estabelecimento de trabalhos em madeira (millwork) em São Filipe. A ficha pública apresenta telefone e localização municipal, mas não detalha catálogo, fabrico próprio nem estado atual de atividade; confirmar diretamente antes de publicar.",
+    description: "Ficha de negócio identifica Mobilias Correia como oficina de trabalhos em madeira em São Filipe, Fogo, e publica o telefone +238 521 30 52. A classificação confirma a atividade geral de marcenaria, mas não especifica catálogo, fabrico próprio ou morada de rua; validar diretamente.",
   },
 
   {
@@ -1442,7 +1442,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 985 73 23",
     source: "https://www.petitfute.com/v52054-sao-filipe/c1168-shopping-mode-cadeaux/c408-galerie-d-art/715328-cusas-di-fogo-artesanato.html",
     sourceLabel: "Petit Futé · ficha comercial de artesanato · consultada em 2026-12-17",
-    description: "Ponto comercial de artesanato produzido por artistas da ilha do Fogo, segundo a ficha turística. A descrição menciona também produtos alimentares locais; não há indicação de fabrico de mobiliário. Confirmar atividade, horário e contacto antes da publicação.",
+    description: "Diretório turístico Petit Futé identifica CUSAS DI FOGO ARTESANATO como ponto de venda de artesanato local em São Filipe. A ficha não comprova fabrico de mobiliário nem a atividade atual; manter na categoria de artesanato e confirmar horário, telefone e catálogo antes de apresentar como anunciante ativo.",
   },
   {
     id: "FUR-165", name: "Fetu na Mon",
@@ -1451,7 +1451,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 919 74 88",
     source: "https://www.findglocal.com/CV/Praia/542973485735482/Fetu-na-Mon",
     sourceLabel: "Perfil comercial público com publicações e contacto · consultado em 2026-12-17",
-    description: "Pequeno negócio artesanal com publicações de peças feitas à mão, incluindo pegas para panelas, bases de pratos e outros artigos têxteis/txapa-txapa. O perfil apresenta publicações até 2025 e telefone; confirmar atividade e encomendas atuais.",
+    description: "Perfil comercial apresenta Fetu na Mon, na Rua da UCCLA, Achada de Santo António, Praia, com telefone +238 919 74 88. Publicações descrevem peças feitas à mão com tecidos africanos e reutilização de materiais, incluindo utilitários têxteis para casa; há publicações visíveis até janeiro de 2025. Confirmar atividade e encomendas atuais.",
   },
   {
     id: "FUR-166", name: "Arte Baratá — Stevão Brito Silva",
@@ -1459,7 +1459,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Santo Antão", municipality: "Porto Novo", location: "Povoação Velha, Santo Antão (local de origem referido na reportagem; residência/produção atual a confirmar)",
     source: "https://www.anacao.cv/noticia/2024/08/16/stevao-brito-silva-um-taxista-artesao/",
     sourceLabel: "A Nação · reportagem de 16-08-2024 sobre artesão reconhecido pelo Cartão Nacional do Artesão",
-    description: "Marca artesanal de Stevão Brito Silva, que produz cestaria, peças decorativas e chapéus de palha com fibras vegetais. A reportagem de 2024 refere reconhecimento pelo Cartão Nacional do Artesão e participação na URDI. Não foi identificado contacto comercial direto; confirmar disponibilidade e local de produção.",
+    description: "Reportagem de A Nação identifica Stevão Brito Silva como artesão, associado à marca Arte Baratá, com trabalhos de cestaria, peças decorativas e chapéus de palha. A publicação de agosto de 2024 refere reconhecimento pelo Cartão Nacional do Artesão e participação na URDI. Não foi localizado contacto comercial direto nem confirmação da morada de produção atual.",
   },
   {
     id: "FUR-167", name: "Dja’r Fogo — Cultura, Turismo e Animação",
@@ -1469,7 +1469,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     email: "agnelo.fogo@gmail.com",
     source: "https://ilhadefogo.org/djar-fogo-cultura-turismo-e-animacao/",
     sourceLabel: "Ilha de Fogo · ficha de entidade local; referência publicada em 2019 e perfil comercial consultado em 2026",
-    description: "Espaço cultural e turístico que promove produtos locais, café do Fogo e artesanato, incluindo criações próprias e recordações. A fonte disponível é antiga; confirmar se o espaço continua ativo e se mantém a oferta artesanal antes de apresentar como anunciante atual.",
+    description: "Ficha de entidade local e registo de negócio identificam Dja'r Fogo em São Filipe como espaço cultural/turístico com venda de artesanato e produtos locais, incluindo Café do Fogo. A ficha comercial apresenta telefone +238 281 28 79 e a Rua Dr. Costa, mas parte da informação institucional disponível é antiga. Confirmar funcionamento, horário e oferta atuais.",
   },
 
   {
@@ -1480,7 +1480,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     email: "info@novitacaboverde.com",
     source: "https://novitacaboverde.com/pt",
     sourceLabel: "Website oficial Novita Cabo Verde · consultado em 2026-12-17",
-    description: "Filial da marca Novita na ilha do Sal, presente em Cabo Verde desde 2018. O website oficial apresenta mobiliário, tapetes, iluminação, acessórios, camas box spring, eletrónica e cozinhas feitas à medida. Confirmar morada exata, horário e disponibilidade atual de cada linha de produtos.",
+    description: "Website oficial confirma que Novita Interiores está na ilha do Sal desde 2018 e comercializa mobiliário, tapetes, iluminação, acessórios, camas box spring e eletrónica, além de cozinhas por medida. Publica os telefones/WhatsApp +238 934 89 36 e +238 334 10 86 e o email info@novitacaboverde.com. A morada exata e o horário devem ser confirmados diretamente.",
   },
 
   {
@@ -1489,7 +1489,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Sal", municipality: "Palmeira", location: "Vila da Palmeira, ilha do Sal",
     source: "https://www.anacao.cv/noticia/2026/04/03/mae-mulher-e-carpinteira-jany-e-as-suas-transformacoes-com-madeiras0001/",
     sourceLabel: "A Nação · reportagem de 03-04-2026 sobre a carpinteira e o projeto Casa das Marias",
-    description: "Projeto de carpintaria artesanal desenvolvido por Jany Carla Ramos Brito na vila da Palmeira. A reportagem de abril de 2026 refere produção de camas, cadeiras, mesas, sofás, estantes, guarda-fatos e peças decorativas para eventos, utilizando paletes, madeira e MDF. A atividade é conciliada com outro emprego e ainda não foi confirmada uma oficina/loja aberta ao público; não foi encontrado telefone comercial direto. Contacto e disponibilidade de encomendas por confirmar.",
+    description: "Reportagem de A Nação, publicada em 3 de abril de 2026, confirma o projeto Casa das Marias, de Jany Carla Ramos Brito, na vila da Palmeira, ilha do Sal. Produz camas, cadeiras, mesas, sofás, estantes, guarda-fatos e decoração com paletes e MDF. A própria reportagem refere que a atividade é paralela ao emprego principal e que a criação de uma oficina/loja é um objetivo futuro; não apresentar como loja aberta ao público. Contacto comercial e disponibilidade de encomendas por confirmar.",
   },
 
   {
@@ -1500,7 +1500,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     website: "https://www.instagram.com/chinelos_criolinhas/",
     source: "https://www.balai.cv/balai-style/viviana-lima-a-empresaria-que-transformou-a-criatividade-em-oportunidade-com-a-criolinhas/",
     sourceLabel: "Balai · reportagem de 20-02-2026; catálogo FIC 2024 e perfil público",
-    description: "Empresa fundada por Viviana Lima em São Vicente, especializada em produtos e brindes personalizados. A reportagem de 2026 destaca enxovais para bebé, canecas e artigos de madeira gravados a laser, além de outros produtos personalizados; o catálogo FIC 2024 inclui almofadas, enxoval, souvenirs e artigos de decoração. A marca anuncia envios para todas as ilhas; confirmar catálogo e prazos atuais.",
+    description: "Reportagem Balai de fevereiro de 2026 identifica Viviana Lima como fundadora da Criolinhas, em São Vicente, dedicada a brindes e produtos personalizados. As referências incluem enxovais para bebé, canecas, artigos de madeira gravados a laser e decoração. A ficha apresenta os contactos +238 973 76 47 / +238 231 19 09 e Rua Franz Fanon, Mindelo; confirmar catálogo, morada e prazos de entrega atuais.",
   },
   {
     id: "FUR-171", name: "Arte Sota — Sóta Coronel",
