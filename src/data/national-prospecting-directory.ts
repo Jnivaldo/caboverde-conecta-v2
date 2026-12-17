@@ -504,6 +504,175 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Website da empresa · contactos e lojas",
     notes: "Empresa com lojas publicadas em Santo Antão, Fogo e Santiago; consolidada num único registo para evitar duplicação por filial."
   },
+
+  {
+    id: "CV-NAT-0044",
+    name: "Terra Mediação Imobiliária, S.A. (Terra Cabo Verde)",
+    category: "Mediação e gestão imobiliária",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Avenida 4 de Julho, Palácio Entrada, 5111 Sal Rei, Boa Vista, Cabo Verde",
+    phone: "+238 998 78 53",
+    sourceUrl: "https://www.terracaboverde.com/pt/contactos/",
+    sourceLabel: "Website oficial da empresa",
+    notes: "Agência imobiliária com serviços de compra, venda, arrendamento e gestão imobiliária; contacto publicado no website."
+  },
+  {
+    id: "CV-NAT-0045",
+    name: "BBAS — Barbosa Bettencourt AutoService",
+    category: "Oficina e assistência automóvel",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Sal Rei, ilha da Boa Vista, Cabo Verde",
+    phone: "+238 241 13 21",
+    sourceUrl: "https://www.turismo.cv/page/rent-car",
+    sourceLabel: "Diretório oficial de turismo de Cabo Verde",
+    notes: "Listado no diretório de rent-a-car/serviços automóveis; confirmar se o contacto continua ativo."
+  },
+  {
+    id: "CV-NAT-0046",
+    name: "Alucar — Rent-a-Car",
+    category: "Aluguer de viaturas",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Sal Rei, ilha da Boa Vista, Cabo Verde",
+    phone: "+238 251 14 45",
+    sourceUrl: "https://www.turismo.cv/page/rent-car",
+    sourceLabel: "Diretório oficial de turismo de Cabo Verde",
+    notes: "Contacto publicado no diretório nacional de rent-a-car; confirmar atualidade antes de contacto comercial."
+  },
+  {
+    id: "CV-NAT-0047",
+    name: "Olicar — Rent-a-Car",
+    category: "Aluguer de viaturas",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Largo Santa Isabel, Sal Rei, Boa Vista, Cabo Verde",
+    phone: "+238 251 17 43 / +238 251 80 57",
+    sourceUrl: "https://www.turismo.cv/page/rent-car",
+    sourceLabel: "Diretório oficial de turismo de Cabo Verde",
+    notes: "Dois contactos telefónicos publicados no diretório nacional; confirmar atualidade."
+  },
+  {
+    id: "CV-NAT-0048",
+    name: "OnCarus Rent a Car",
+    category: "Aluguer de viaturas",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Rua 4 de Julho, Sal Rei, Boa Vista, Cabo Verde",
+    phone: "+238 939 33 70",
+    sourceUrl: "https://www.oncarus.com/",
+    sourceLabel: "Website empresarial e ficha pública de negócio",
+    notes: "Contacto e localização associados à empresa em Sal Rei; verificar diretamente antes de abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0049",
+    name: "Autovilla Rent a Car",
+    category: "Aluguer de viaturas",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Sal Rei, ilha da Boa Vista, Cabo Verde",
+    phone: "+238 973 92 66",
+    sourceUrl: "https://www.autovilla.cv/",
+    sourceLabel: "Website empresarial e ficha pública de negócio",
+    notes: "Contacto telefónico publicado em ficha de negócio; confirmar endereço exato e disponibilidade."
+  },
+  {
+    id: "CV-NAT-0050",
+    name: "La Perla Rent a Car",
+    category: "Aluguer de viaturas",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Largo Santa Isabel, Sal Rei, Boa Vista, Cabo Verde",
+    phone: "+238 997 48 63",
+    sourceUrl: "https://www.laperlarentacar.com/",
+    sourceLabel: "Website empresarial e ficha pública de negócio",
+    notes: "Agência de aluguer de viaturas identificada em Sal Rei; confirmar contacto antes de prospeção."
+  },
+  {
+    id: "CV-NAT-0051",
+    name: "A&V Tours, Lda.",
+    category: "Agência de viagens, turismo e aluguer de viaturas",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Rua Bom Sossego, Sal Rei, Boa Vista, Cabo Verde",
+    phone: "+238 251 21 01 / +238 598 33 91",
+    sourceUrl: "https://www.avtourbv.com/",
+    sourceLabel: "Website oficial da empresa",
+    notes: "Empresa apresenta serviços de turismo, viagens, aluguer de carros/motos e apoio a alojamento; os dois números aparecem associados aos seus serviços."
+  },
+  {
+    id: "CV-NAT-0052",
+    name: "Melitour — Rent a Car",
+    category: "Aluguer de viaturas",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Avenida 4 de Julho, Sal Rei, Boa Vista, Cabo Verde",
+    phone: "+238 958 27 03",
+    sourceUrl: "https://www.turismo.cv/page/rent-car",
+    sourceLabel: "Ficha pública de negócio; diretório de turismo consultado para contexto do setor",
+    notes: "Telefone e localização obtidos em ficha pública de negócio; confirmar contacto e operação."
+  },
+  {
+    id: "CV-NAT-0053",
+    name: "Morena Agência de Viagem e Rent a Car",
+    category: "Agência de viagens e aluguer de viaturas",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Rua do Polidesportivo, Sal Rei, Boa Vista, Cabo Verde",
+    phone: "+238 992 48 72",
+    sourceUrl: "https://www.turismo.cv/",
+    sourceLabel: "Ficha pública de negócio",
+    notes: "Telefone e localização publicados em ficha de negócio; confirmar diretamente antes de prospeção."
+  },
+  {
+    id: "CV-NAT-0054",
+    name: "SGC — Sociedade de Gestão e Administração de Condomínios, Lda.",
+    category: "Gestão de condomínios, arrendamento e administração imobiliária",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Loja D, Prédio Zodiaco, Avenida 4 de Julho, Sal Rei, Boa Vista, Cabo Verde",
+    phone: "+238 592 78 84",
+    sourceUrl: "https://sgcboavista.com/pt",
+    sourceLabel: "Website oficial da empresa",
+    notes: "Website apresenta serviços de gestão de condomínios, arrendamento e venda/gestão imobiliária; contacto WhatsApp Business publicado."
+  },
+  {
+    id: "CV-NAT-0055",
+    name: "Clínica Dentária Dentoestética, Sociedade Unipessoal, Lda.",
+    category: "Clínica dentária e saúde oral",
+    island: "Santo Antão",
+    municipality: "Porto Novo",
+    location: "Avenida Amílcar Cabral, localidade de Armazém, Porto Novo, Santo Antão, Cabo Verde",
+    phone: "+238 222 26 90 / +238 998 97 96",
+    sourceUrl: "https://www.garantia.cv/pt/empresas/saude/rede_prestadores_em_cabo_verde/Paginas/Rede-Medica-Cabo-Verde.aspx",
+    sourceLabel: "Rede médica publicada pela Garantia Seguros",
+    notes: "Prestador listado na rede médica; confirmar se mantém convenção e contactos antes de contacto comercial."
+  },
+  {
+    id: "CV-NAT-0056",
+    name: "Fisiolótus — Clínica de Fisioterapia e Yoga, Sociedade Unipessoal, Lda.",
+    category: "Fisioterapia e bem-estar",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Rua Padre Fernando Barreto, Terreiro, Povoação, Ribeira Grande, Santo Antão, Cabo Verde",
+    phone: "+238 221 30 80 / +238 984 05 20",
+    sourceUrl: "https://www.garantia.cv/pt/empresas/saude/rede_prestadores_em_cabo_verde/Paginas/Rede-Medica-Cabo-Verde.aspx",
+    sourceLabel: "Rede médica publicada pela Garantia Seguros",
+    notes: "Clínica listada na rede médica; confirmar contactos e atividade atual antes de contacto comercial."
+  },
+  {
+    id: "CV-NAT-0057",
+    name: "Medicentro — Prestação de Serviços de Saúde, Lda. (Porto Novo)",
+    category: "Clínica e prestação de serviços de saúde",
+    island: "Santo Antão",
+    municipality: "Porto Novo",
+    location: "Porto Novo, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 352 73 01 / +238 581 32 71",
+    sourceUrl: "https://www.garantia.cv/pt/empresas/saude/rede_prestadores_em_cabo_verde/Paginas/Rede-Medica-Cabo-Verde.aspx",
+    sourceLabel: "Rede médica publicada pela Garantia Seguros",
+    notes: "Prestador listado na rede médica com dois contactos; confirmar morada detalhada e atividade atual."
+  }
 ];
 
 export const nationalProspectingResearchMeta = {
