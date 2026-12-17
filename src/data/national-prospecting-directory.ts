@@ -878,7 +878,164 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Ficha comercial pública em mapas · nome, contacto e localização",
     notes: "Ficha comercial local identifica o prestador como empresa de construção/habitações e publica telefone e localização na EN3-FG 01, área de São Filipe. Não foi encontrada página institucional independente; confirmar diretamente atividade, especialidades e contacto antes de abordagem."
   },
-];
+
+  {
+    id: "CV-NAT-0076",
+    name: "TPO — Construção Comércio Geral, Sociedade Unipessoal, Lda.",
+    category: "Construção civil, comércio geral e alumínio",
+    island: "Fogo",
+    municipality: "São Filipe",
+    location: "São Filipe, ilha do Fogo, Cabo Verde",
+    phone: "+238 281 23 50",
+    sourceUrl: "https://www.paginasamarelas.cv/business-category/aluminio/business-details/484009-tpo-construcao-comercio-geral-soc-unip-lda",
+    sourceLabel: "Páginas Amarelas Cabo Verde · ficha comercial e contacto",
+    notes: "Ficha comercial identifica a empresa em São Filipe e publica o telefone. A categoria indicada é alumínio; o nome empresarial também refere construção e comércio geral. Confirmar especialidades e contacto antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0077",
+    name: "Mercearia Leão",
+    category: "Mercearia e comércio a retalho",
+    island: "São Nicolau",
+    municipality: "Tarrafal de São Nicolau",
+    location: "Avenida Assis Cadório, Tarrafal de São Nicolau, Cabo Verde",
+    phone: "+238 236 13 52",
+    sourceUrl: "https://paginasamarelas.cybo.com/CV/santa-cruz-%28concelho-de-cabo-verde%29-hQNxc/mercearias-e-supermercados?p=4",
+    sourceLabel: "Cybo / diretório comercial · ficha Mercearia Leão",
+    notes: "Ficha comercial local publica nome, telefone e localização na Avenida Assis Cadório, Tarrafal. A atividade é identificada como mercearia; confirmar diretamente o contacto e a disponibilidade comercial."
+  },
+  {
+    id: "CV-NAT-0078",
+    name: "Super Rodrigo — Casa Rodrigo, Lda.",
+    category: "Supermercado e comércio geral",
+    island: "Fogo",
+    municipality: "São Filipe",
+    location: "Rua do Pensão Las Vegas, zona de Xaguate, São Filipe, ilha do Fogo, Cabo Verde",
+    phone: "+238 281 13 06",
+    sourceUrl: "",
+    sourceLabel: "Fichas comerciais locais · Super Rodrigo / Casa Rodrigo, Lda.",
+    notes: "Duas designações comerciais locais associam-se ao mesmo telefone e à área central de São Filipe; consolidadas num único registo para evitar duplicação. Confirmar diretamente a designação empresarial e a morada exata."
+  },
+  {
+    id: "CV-NAT-0079",
+    name: "Nos Mini-Mimercado Aguinaldo",
+    category: "Minimercado e comércio alimentar",
+    island: "Fogo",
+    municipality: "São Filipe",
+    location: "VGX3+6FQ, São Filipe, ilha do Fogo, Cabo Verde",
+    phone: "+238 281 19 63",
+    sourceUrl: "",
+    sourceLabel: "Ficha comercial local · Google Maps",
+    notes: "Ficha comercial local identifica o minimercado em São Filipe e publica o telefone. A morada está indicada por Plus Code; confirmar diretamente a localização e a atividade atual."
+  },
+  {
+    id: "CV-NAT-0080",
+    name: "Minimercado Mercadofido",
+    category: "Minimercado e comércio alimentar",
+    island: "Fogo",
+    municipality: "Mosteiros",
+    location: "Junto ao Centro de Saúde dos Mosteiros, Fajãzinha, Mosteiros, ilha do Fogo, Cabo Verde",
+    phone: "+238 283 22 70",
+    sourceUrl: "",
+    sourceLabel: "Ficha comercial local · Google Maps",
+    notes: "Ficha comercial local publica o telefone e situa o minimercado junto ao Centro de Saúde dos Mosteiros, em Fajãzinha. Confirmar diretamente a atividade e o contacto."
+  },
+  {
+    id: "CV-NAT-0081",
+    name: "Erick dos Santos",
+    category: "Guia turístico independente",
+    island: "São Nicolau",
+    municipality: "São Nicolau (localidade não especificada)",
+    location: "Ilha de São Nicolau, Cabo Verde; base/localidade de atuação não indicada na fonte",
+    phone: "+238 591 35 67",
+    sourceUrl: "https://visitsaonicolau.net/blog/portfolio-item/guias-sn/",
+    sourceLabel: "Visit São Nicolau · diretório de guias turísticos",
+    notes: "Listado pelo diretório turístico de São Nicolau como guia, com telefone publicado. A fonte não especifica a localidade-base; confirmar área de atuação, serviços e disponibilidade."
+  },
+  {
+    id: "CV-NAT-0082",
+    name: "Ivanildo Araújo",
+    category: "Guia turístico independente",
+    island: "São Nicolau",
+    municipality: "São Nicolau (localidade não especificada)",
+    location: "Ilha de São Nicolau, Cabo Verde; base/localidade de atuação não indicada na fonte",
+    phone: "+238 972 44 83",
+    sourceUrl: "https://visitsaonicolau.net/blog/portfolio-item/guias-sn/",
+    sourceLabel: "Visit São Nicolau · diretório de guias turísticos",
+    notes: "Listado pelo diretório turístico de São Nicolau como guia, com telefone publicado. A fonte não especifica a localidade-base; confirmar área de atuação, serviços e disponibilidade."
+  },
+  {
+    id: "CV-NAT-0083",
+    name: "Silvani Silva",
+    category: "Guia turístico independente",
+    island: "São Nicolau",
+    municipality: "São Nicolau (localidade não especificada)",
+    location: "Ilha de São Nicolau, Cabo Verde; base/localidade de atuação não indicada na fonte",
+    phone: "+238 959 67 03",
+    sourceUrl: "https://visitsaonicolau.net/blog/portfolio-item/guias-sn/",
+    sourceLabel: "Visit São Nicolau · diretório de guias turísticos",
+    notes: "Listado pelo diretório turístico de São Nicolau como guia, com telefone publicado. A fonte não especifica a localidade-base; confirmar área de atuação, serviços e disponibilidade."
+  },
+  {
+    id: "CV-NAT-0084",
+    name: "José Monteiro",
+    category: "Guia turístico independente",
+    island: "São Nicolau",
+    municipality: "São Nicolau (localidade não especificada)",
+    location: "Ilha de São Nicolau, Cabo Verde; base/localidade de atuação não indicada na fonte",
+    phone: "+238 986 85 99",
+    sourceUrl: "https://visitsaonicolau.net/blog/portfolio-item/guias-sn/",
+    sourceLabel: "Visit São Nicolau · diretório de guias turísticos",
+    notes: "Listado pelo diretório turístico de São Nicolau como guia, com telefone publicado. A fonte não especifica a localidade-base; confirmar área de atuação, serviços e disponibilidade."
+  },
+  {
+    id: "CV-NAT-0085",
+    name: "Aldair Soares",
+    category: "Guia turístico independente",
+    island: "São Nicolau",
+    municipality: "São Nicolau (localidade não especificada)",
+    location: "Ilha de São Nicolau, Cabo Verde; base/localidade de atuação não indicada na fonte",
+    phone: "+238 584 14 39",
+    sourceUrl: "https://visitsaonicolau.net/blog/portfolio-item/guias-sn/",
+    sourceLabel: "Visit São Nicolau · diretório de guias turísticos",
+    notes: "Listado pelo diretório turístico de São Nicolau como guia, com telefone publicado. A fonte não especifica a localidade-base; confirmar área de atuação, serviços e disponibilidade."
+  },
+  {
+    id: "CV-NAT-0086",
+    name: "Silvino Brito",
+    category: "Guia turístico independente",
+    island: "São Nicolau",
+    municipality: "São Nicolau (localidade não especificada)",
+    location: "Ilha de São Nicolau, Cabo Verde; base/localidade de atuação não indicada na fonte",
+    phone: "+238 986 14 06",
+    sourceUrl: "https://visitsaonicolau.net/blog/portfolio-item/guias-sn/",
+    sourceLabel: "Visit São Nicolau · diretório de guias turísticos",
+    notes: "Listado pelo diretório turístico de São Nicolau como guia, com telefone publicado. A fonte não especifica a localidade-base; confirmar área de atuação, serviços e disponibilidade."
+  },
+  {
+    id: "CV-NAT-0087",
+    name: "Aquilino Ramos",
+    category: "Guia turístico independente",
+    island: "São Nicolau",
+    municipality: "São Nicolau (localidade não especificada)",
+    location: "Ilha de São Nicolau, Cabo Verde; base/localidade de atuação não indicada na fonte",
+    phone: "+238 959 85 85",
+    sourceUrl: "https://visitsaonicolau.net/blog/portfolio-item/guias-sn/",
+    sourceLabel: "Visit São Nicolau · diretório de guias turísticos",
+    notes: "Listado pelo diretório turístico de São Nicolau como guia, com telefone publicado. A fonte não especifica a localidade-base; confirmar área de atuação, serviços e disponibilidade."
+  },
+  {
+    id: "CV-NAT-0088",
+    name: "Fredy",
+    category: "Guia turístico independente",
+    island: "São Nicolau",
+    municipality: "São Nicolau (localidade não especificada)",
+    location: "Ilha de São Nicolau, Cabo Verde; base/localidade de atuação não indicada na fonte",
+    phone: "+238 589 51 62",
+    sourceUrl: "https://visitsaonicolau.net/blog/portfolio-item/guias-sn/",
+    sourceLabel: "Visit São Nicolau · diretório de guias turísticos",
+    notes: "Listado pelo diretório turístico de São Nicolau como guia, com telefone publicado. A fonte não especifica a localidade-base; confirmar nome completo, área de atuação, serviços e disponibilidade."
+  },
+ ];
 
 export const nationalProspectingResearchMeta = {
   consultedAt: "2026-12-17",
