@@ -146,7 +146,7 @@ export default function CompanyDirectory({ onPublish }: CompanyDirectoryProps) {
       <section className="company-directory-controls" aria-label="Pesquisar diretório nacional">
         <button type="button" className={"company-directory-sector-filter" + (furnitureOnly ? " is-active" : "")} aria-pressed={furnitureOnly} onClick={() => { setFurnitureOnly((value) => !value); setCategory("Todas"); setMunicipality("Todos"); }}>{furnitureOnly ? "✓ Mobiliário & Lar" : "Filtrar: Mobiliário & Lar"}</button>
         <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Pesquisar nome, atividade ou localidade…" aria-label="Pesquisar nome, atividade ou localidade" />
-        <select value={category} onChange={(event) => { setCategory(event.target.value); setFurnitureOnly(false); setMunicipality("Todos"); }} aria-label="Filtrar por atividade">
+        <select value={category} onChange={(event) => { setCategory(event.target.value); setFurnitureGroup("Todas"); setMunicipality("Todos"); }} aria-label="Filtrar por atividade">
           <option value="Todas">Todas as atividades</option>
           {categories.map((item) => <option key={item} value={item}>{item}</option>)}
         </select>
