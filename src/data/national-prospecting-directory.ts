@@ -2861,6 +2861,43 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Website oficial Biflores; Convenção das Nações Unidas de Combate à Desertificação (UNCCD) · perfil de organização da sociedade civil · consultados em 17-12-2026",
     notes: "Associação local com sede em Ponta Achada, Brava. O website oficial publica telefone +238 970 05 50, email institucional e programas de conservação terrestre e marinha, educação ambiental, agroecologia, desenvolvimento rural comunitário e apoio a meios de vida sustentáveis. A UNCCD confirma telefone, endereço em Ponta Achada e reconhecimento como organização da sociedade civil. Registo incluído como organização comunitária e potencial entidade de serviços/oportunidades, não como empresa comercial; confirmar contacto e interesse antes de qualquer abordagem."
   },
+
+  {
+    id: "CV-NAT-0242",
+    name: "Adega de Monte Barro — Vinha Maria Chaves",
+    category: "Viticultura, produção de vinho, bebidas locais e enoturismo",
+    island: "Fogo",
+    municipality: "São Filipe",
+    location: "Monte Barro, a norte da cidade de São Filipe, ilha do Fogo, Cabo Verde",
+    phone: "+238 992 52 63",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Adega+de+Monte+Barro+Sao+Filipe+Fogo",
+    sourceLabel: "Ficha comercial pública em mapas · contacto telefónico; Inforpress · atividade vitivinícola confirmada em 29-11-2025; Inventário dos Recursos Turísticos da Ilha do Fogo · localização e atividade · consultados em 17-12-2026",
+    notes: "Adega ligada à Vinha Maria Chaves, situada em Monte Barro, São Filipe. O contacto +238 992 52 63 consta da ficha comercial pública em mapas. O inventário turístico da ilha descreve a produção e transformação de uvas em vinho e a possibilidade de visita e degustação; a Inforpress noticiou em 29-11-2025 a visita de participantes do Provinho à adega, confirmando atividade vitivinícola recente. O número telefónico ainda deve ser reconfirmado diretamente."
+  },
+  {
+    id: "CV-NAT-0243",
+    name: "UNICOOP Fogo — União das Cooperativas de Consumo do Fogo",
+    category: "Cooperativa de consumo, comércio e abastecimento local",
+    island: "Fogo",
+    municipality: "São Filipe",
+    location: "Cidade de São Filipe, zona de Lém / Nossa Senhora da Conceição, ilha do Fogo, Cabo Verde",
+    phone: "+238 281 14 35",
+    sourceUrl: "https://www.paginasamarelas.cv/business-category/cooperativas/business-details/8177-unicoop-uniao-das-cooperativas-de-consumo",
+    sourceLabel: "Páginas Amarelas de Cabo Verde · ficha comercial com telefone; Boletim Oficial da República de Cabo Verde, II Série n.º 64, 07-04-2026 · registo de nomeação de órgãos sociais · consultados em 17-12-2026",
+    notes: "Cooperativa de consumo com sede na cidade de São Filipe. O diretório comercial publica o telefone +238 281 14 35; o Boletim Oficial de 07-04-2026 confirma registo recente de nomeação de novos órgãos sociais da sociedade UNICOOP FOGO. Outra ficha de diretório apresenta uma entidade de nome semelhante e telefone diferente (+238 283 14 40), associada a Corvo; não foi fundida neste registo por possível diferença de entidade/localização. Confirmar o contacto e a morada operacional antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0244",
+    name: "Associação Coletivo de Artistas Projeto Chiquinho",
+    category: "Artes, cultura, formação artística, teatro, música e artesanato",
+    island: "São Nicolau",
+    municipality: "Ribeira Brava",
+    location: "Ribeira Brava, ilha de São Nicolau, Cabo Verde",
+    phone: "+238 589 24 00",
+    sourceUrl: "https://www.tripecaboverde.org/projeto-chiquinho",
+    sourceLabel: "Projeto Tri*Pé · perfil da associação e contacto; Balai · atividade cultural noticiada em 08-11-2024 · consultados em 17-12-2026",
+    notes: "Associação cultural sediada em Ribeira Brava, formada por artistas e dedicada à criação, formação e promoção cultural, incluindo teatro, música, dança, artesanato e residências artísticas. O perfil público do Projeto Tri*Pé publica o telefone +238 589 24 00. A atividade foi novamente referida em notícia de novembro de 2024 sobre a apresentação da peça Isola Ment. Confirmar se o telefone publicado continua ativo antes de qualquer contacto."
+  },
 ]; 
 
 export const nationalProspectingResearchMeta = {
