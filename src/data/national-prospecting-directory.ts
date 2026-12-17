@@ -334,11 +334,96 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Rede Natour-Fogo · diretório de guias e agências de viagem",
     notes: "Operador turístico listado no diretório local; contactos publicados sem indicação de email ou website."
   },
+
+  {
+    id: "CV-NAT-0027",
+    name: "Casa Evora",
+    category: "Alojamento e hospedagem",
+    island: "Maio",
+    municipality: "Vila do Maio",
+    location: "Vila do Maio (Porto Inglês), ilha do Maio, Cabo Verde",
+    phone: "+238 995 57 01",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Casa+Evora+Vila+do+Maio",
+    sourceLabel: "Ficha comercial pública em mapas",
+    notes: "Alojamento identificado em Vila do Maio; contacto telefónico divulgado em ficha comercial. Confirmar diretamente antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0028",
+    name: "Tuttifrutti — Restaurante",
+    category: "Restauração",
+    island: "Maio",
+    municipality: "Porto Inglês",
+    location: "Porto Inglês, ilha do Maio, Cabo Verde",
+    phone: "+238 255 15 75 / +238 997 91 95",
+    sourceUrl: "https://www.caboverde-info.com/Economia/Empresas/Tuttifrutti-Restaurante",
+    sourceLabel: "Diretório comercial Cabo Verde Info",
+    notes: "Restaurante listado no diretório comercial; registo com publicação antiga, confirmar se o estabelecimento e os contactos continuam ativos."
+  },
+  {
+    id: "CV-NAT-0029",
+    name: "Casablanca Minimarket — Mariama in Morro",
+    category: "Minimercado, comércio alimentar e restauração",
+    island: "Maio",
+    municipality: "Morro",
+    location: "Rua principal, Morro, ilha do Maio, Cabo Verde",
+    phone: "+238 956 41 49",
+    sourceUrl: "https://www.maiocapeverde.com/casablanca-mercado-morro",
+    sourceLabel: "Maiocapeverde.com · ficha do minimercado",
+    notes: "Minimercado e café/restaurante local com contacto e morada publicados."
+  },
+  {
+    id: "CV-NAT-0030",
+    name: "Supermercado Poupança — Mini Mercado Poupança, Lda.",
+    category: "Supermercado e comércio alimentar",
+    island: "Brava",
+    municipality: "Nova Sintra",
+    location: "Achada Losna, Vila Nova Sintra, ilha Brava, Cabo Verde",
+    phone: "+238 285 11 36",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Supermercado+Poupanca+Nova+Sintra+Brava",
+    sourceLabel: "Ficha comercial pública em mapas",
+    notes: "Estabelecimento de comércio alimentar localizado em Nova Sintra; nome empresarial Mini Mercado Poupança, Lda. aparece associado ao negócio. Confirmar contacto antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0031",
+    name: "Edifício Mágico",
+    category: "Alojamento, apartamentos turísticos e hospedagem",
+    island: "São Nicolau",
+    municipality: "Tarrafal de São Nicolau",
+    location: "Praia da Telha, Avenida Assis Cadorio, Tarrafal de São Nicolau, Cabo Verde",
+    phone: "+238 236 19 41 / +238 982 03 01",
+    sourceUrl: "https://turismo.cv/tms/SN/APHT/edificio-magico-707",
+    sourceLabel: "Turismo de Cabo Verde · ficha de alojamento",
+    notes: "Aparthotel com nove apartamentos equipados; contactos publicados em diretório turístico oficial."
+  },
+  {
+    id: "CV-NAT-0032",
+    name: "Rent-a-Car Lopes, Lda.",
+    category: "Aluguer de viaturas e serviços de transporte",
+    island: "São Nicolau",
+    municipality: "Tarrafal de São Nicolau",
+    location: "Edifício Mar & Sol, Telha, Tarrafal de São Nicolau, Cabo Verde",
+    phone: "+238 994 51 46",
+    sourceUrl: "https://lopescars.com/contactos/",
+    sourceLabel: "Website oficial · contactos",
+    notes: "Empresa de rent-a-car com aluguer com/sem condutor e serviços de motorista e transfer."
+  },
+  {
+    id: "CV-NAT-0033",
+    name: "Casa do Agricultor, Lda.",
+    category: "Comércio de produtos e equipamentos agrícolas e pecuários",
+    island: "São Vicente e São Nicolau",
+    municipality: "Mindelo e Tarrafal de São Nicolau",
+    location: "Sede: Monte Sossego, Mindelo, São Vicente; loja: Praia Tedja, Tarrafal de São Nicolau",
+    phone: "+238 231 38 22 / +238 919 13 25",
+    sourceUrl: "https://www.casadoagricultor.online/c%C3%B3pia-loja-ribeira-grande",
+    sourceLabel: "Website da empresa · loja São Nicolau e sede",
+    notes: "Registada uma única vez para representar a empresa e as suas localizações, evitando duplicação por filial. Comercializa rações, sementes, ferramentas e equipamentos agropecuários."
+  },
 ];
 
 export const nationalProspectingResearchMeta = {
   consultedAt: "2026-12-17",
-  scope: "Pesquisa nacional acumulativa: ronda inicial e expansão por turismo, comércio, engenharia, microfinanças e produtos locais, com prioridade a ilhas menos representadas.",
+  scope: "Pesquisa nacional acumulativa: ronda inicial e expansões por turismo, comércio, engenharia, microfinanças, produtos locais, alojamento, restauração e serviços, com prioridade a ilhas menos representadas.",
   inclusionRule: "Nome + telefone + localização. Email, website e fonte institucional não são requisitos.",
   limitation: "A inclusão regista informação comercial publicamente divulgada; não confirma contacto funcional, atividade atual, licença, parceria ou intenção de anunciar.",
 };
