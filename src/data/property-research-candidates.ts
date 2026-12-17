@@ -241,6 +241,106 @@ export const propertyResearchCandidates: PropertyResearchCandidate[] = [
   {id:"CV-IMO-SAL-SANTAMARIA-PENTHOUSE-T2-ID152",island:"Sal",municipality:"Sal",locality:"Rua Amílcar Cabral — centro de Santa Maria",category:"Apartamento",type:"Penthouse T2",price:"625.000 EUR",alternatePrice:"",area:"248,61 m² total indicado; 72,98 m² interiores descritos; 7,91 m² varandas; 86,83 m² cobertura",landArea:"",rooms:"2",bathrooms:"2",features:"Terraço privativo na cobertura com piscina; duas varandas; acesso à cobertura por cartão especial.",description:"Penthouse T2 no centro de Santa Maria, Rua Amílcar Cabral. A área interior tem divergência entre cabeçalho e descrição; preservar ambos e confirmar plantas.",availability:"Por confirmar",verification:"Oportunidade identificada; divergência de áreas e comparação com histórico 299 pendentes",source:"Overseas Cape Verde",sourceUrl:"https://www.overseascapeverde.com/pt/property-detail/luxury-t2-penthouse-with-private-rooftop-terrace-and-swimming-pool-%E2%80%93-in-the-heart-of-santa-maria-sal-island/909944",secondarySource:"",secondaryUrl:"",contact:"+238 936 28 36",photos:"",notes:"Cabeçalho lista 80,89 m² como área intermédia; texto detalhado indica 72,98 m² interiores. Não fundir com ID_151, que é T4 e tem áreas/terraço diferentes."},
   {id:"CV-IMO-SAL-SANTAMARIA-PENTHOUSE-T4-ID151",island:"Sal",municipality:"Sal",locality:"Rua Amílcar Cabral — centro de Santa Maria",category:"Apartamento",type:"Penthouse T4",price:"775.000 EUR",alternatePrice:"",area:"228,86 m² total indicado; 163,35 m² interiores; 121,51 m² espaços exteriores na cobertura",landArea:"",rooms:"4 quartos + escritório",bathrooms:"2",features:"Terraço privativo 85,66 m²; deck com piscina privativa 35,85 m²; elevador; edifício indicado com cinco pisos.",description:"Penthouse T4 de luxo na Rua Amílcar Cabral, Santa Maria. Não publicar antes de confirmar fração, áreas e disponibilidade.",availability:"Por confirmar",verification:"Oportunidade identificada; divergência entre área total e soma das áreas discriminadas pendente",source:"Overseas Cape Verde",sourceUrl:"https://www.overseascapeverde.com/detalhe-propriedade/ilha-do-sal-sal/909933",secondarySource:"",secondaryUrl:"",contact:"+238 936 28 36",photos:"",notes:"O cabeçalho indica 228,86 m², enquanto a descrição indica 163,35 m² interiores e 121,51 m² exteriores; manter os campos separados. Não fundir com ID_152."},
 
+
+  {
+    id:"CV-IMO-SANTOANTAO-PORTONOVO-APT0044",island:"Santo Antão",municipality:"Porto Novo",locality:"Porto Novo",category:"Apartamento",type:"T3",
+    price:"95.000 EUR / 10.475.175 CVE",alternatePrice:"",area:"96 m²",landArea:"",rooms:"3",bathrooms:"2",
+    features:"3.º andar; varanda com vista mar; despensa e área de serviço; anúncio marcado como exclusivo AMICV.",
+    description:"Apartamento T3 no Porto Novo, Santo Antão, com 96 m² e varanda com vista mar. Registo de investigação; confirmar disponibilidade, fração e documentação antes de qualquer publicação.",
+    availability:"Por confirmar diretamente com AMICV",verification:"Nova oportunidade de ficha face aos ficheiros internos consultados; comparação com a lista-mãe histórica dos 299 pendente",
+    source:"AMICV — referência APT-0044-EX-05",sourceUrl:"https://amicv.cv/property/t3-porto-novo-com-varanda-vista-mar/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 986 4620",photos:"",notes:"A versão inglesa da mesma página confirma a referência APT-0044-EX-05; não contar a versão linguística como anúncio separado."
+  },
+  {
+    id:"CV-IMO-SANTOANTAO-RIBEIRAGRANDE-LOMBOBRANCO-3000",island:"Santo Antão",municipality:"Ribeira Grande",locality:"Lombo Branco",category:"Terreno",type:"Terreno para projeto turístico/residencial",
+    price:"90.000 EUR / 9.923.850 CVE",alternatePrice:"",area:"3.000 m²",landArea:"3.000 m²",rooms:"",bathrooms:"",
+    features:"A agência indica projeto aprovado para construção de 8 vilas com estacionamento; confirmar validade, conteúdo e titularidade do projeto junto das entidades competentes.",
+    description:"Terreno de 3.000 m² em Lombo Branco, Ribeira Grande, Santo Antão. A AMICV anuncia projeto aprovado para oito vilas. Não assumir que as licenças permanecem válidas sem confirmação.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova oportunidade de ficha; projeto/licenciamento carece de validação independente",
+    source:"AMICV",sourceUrl:"https://amicv.cv/property/terreno-lombobranco-santoantao/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 231 4867 / +238 997 1504",photos:"",notes:"Um terreno/parcela anunciado com projeto para oito unidades; não criar oito registos de imóveis físicos a partir da capacidade projetada."
+  },
+  {
+    id:"CV-IMO-SANTOANTAO-PORTONOVO-VIV0050",island:"Santo Antão",municipality:"Porto Novo",locality:"Praia do Topo",category:"Moradia / Residencial",type:"Vivenda-residencial T4",
+    price:"250.000 EUR / 27.566.250 CVE",alternatePrice:"",area:"1.600 m² (área indicada da propriedade)",landArea:"",rooms:"4",bathrooms:"4",
+    features:"Apartamento T1 independente; três quartos para hóspedes; painéis solares; reserva de água de 4.000 litros; garagem e terraços. A página classifica também a propriedade como hotel/vivenda.",
+    description:"Vivenda-residencial T4 na Praia do Topo, Porto Novo, com unidade T1 independente e quartos para hóspedes. Potencial de uso misto/hospedagem indicado pela agência; confirmar enquadramento e licenças.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova oportunidade de ficha; classificação de uso e área do terreno a confirmar",
+    source:"AMICV — referência VIV-0050-EX-05",sourceUrl:"https://amicv.cv/property/vivenda-residencial-t4-praia-do-topo-porto-novo/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 986 4620",photos:"",notes:"Não confundir com os lotes de terreno também anunciados na Praia do Topo; a moradia tem identificação própria VIV-0050-EX-05."
+  },
+  {
+    id:"CV-IMO-SANTOANTAO-PORTONOVO-TOPOLLOTS-3X1600",island:"Santo Antão",municipality:"Porto Novo",locality:"Praia do Topo",category:"Terreno",type:"Conjunto anunciado de 3 lotes",
+    price:"56.000 EUR / 6.174.840 CVE por lote de 1.600 m²; 168.000 EUR / 18.524.520 CVE pelo conjunto",alternatePrice:"",area:"1.600 m² cada; 4.800 m² total",landArea:"4.800 m² total",rooms:"",bathrooms:"",
+    features:"A poucos metros do mar, segundo o anúncio. Três lotes apresentados em conjunto, sem números de parcela publicados.",
+    description:"Conjunto de três lotes de terreno na Praia do Topo, Porto Novo, com 1.600 m² cada (4.800 m² no total). Registar como uma oferta agrupada até obter identificação cadastral individual de cada lote.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Oportunidade agrupada; não multiplicar em três imóveis confirmados sem números de lote/documentos",
+    source:"AMICV",sourceUrl:"https://amicv.cv/property/terrenos-praia-de-topo-porto-novo/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 952 2747",photos:"",notes:"A página indica preço unitário e preço total. Manter a distinção entre três lotes comerciais e a ausência de referências cadastrais individuais."
+  },
+  {
+    id:"CV-IMO-SANTOANTAO-PORTONOVO-TRR400",island:"Santo Antão",municipality:"Porto Novo",locality:"Zona SOTUR",category:"Terreno",type:"Lote",
+    price:"25.000 EUR / 2.756.625 CVE",alternatePrice:"",area:"400 m²",landArea:"400 m²",rooms:"",bathrooms:"",
+    features:"O anúncio descreve a localização como excelente; não apresenta parâmetros urbanísticos nem número de lote.",
+    description:"Terreno de 400 m² na zona SOTUR, Porto Novo, Santo Antão. Confirmar limites, acesso, titularidade e viabilidade de construção.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova oportunidade de ficha; documentação e parâmetros urbanísticos não apresentados na página",
+    source:"AMICV",sourceUrl:"https://amicv.cv/property/terreno-porto-novo-400m2/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 231 4867 / +238 997 1504",photos:"",notes:"Não confundir com o terreno de 228 m² em Porto Novo já registado no inventário; áreas e anúncios são distintos."
+  },
+  {
+    id:"CV-IMO-SV-BAIADASGATAS-TRR0054-600",island:"São Vicente",municipality:"São Vicente",locality:"Baía das Gatas",category:"Terreno",type:"Lote para construção",
+    price:"30.000 EUR / 3.307.950 CVE",alternatePrice:"",area:"600 m²",landArea:"600 m²",rooms:"",bathrooms:"",
+    features:"A agência refere bons acessos, proximidade da praia e do centro da localidade; lote indicado para moradia unifamiliar, casa de férias ou investimento turístico.",
+    description:"Terreno de 600 m² em Baía das Gatas, São Vicente. Confirmar situação registral, acesso, limites e parâmetros de construção.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova oportunidade de ficha; confirmar documentação e disponibilidade",
+    source:"AMICV — referência TRR-0054-EX-06",sourceUrl:"https://amicv.cv/property/terreno-baia-das-gatas-600m2/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 986 4619",photos:"",notes:"Não fundir com outros terrenos de Baía das Gatas de 569 m², 625 m², 626 m² ou 776 m²; áreas e referências devem permanecer separadas."
+  },
+  {
+    id:"CV-IMO-SV-MINDELO-HORTASECA-TRR0026-12370",island:"São Vicente",municipality:"São Vicente",locality:"Horta Seca, Mindelo",category:"Terreno",type:"Lote com projeto",
+    price:"20.000 EUR / 2.205.300 CVE",alternatePrice:"",area:"123,70 m²",landArea:"123,70 m²",rooms:"",bathrooms:"",
+    features:"A AMICV anuncia projeto aprovado e indica que está pronto para iniciar construção; confirmar validade do projeto e respetivas condições.",
+    description:"Terreno de 123,70 m² em Horta Seca, Mindelo, com projeto de construção aprovado segundo o anúncio. A aprovação e a validade devem ser verificadas junto da Câmara Municipal.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova oportunidade de ficha; projeto aprovado carece de confirmação documental",
+    source:"AMICV — referência TRR-0026-EX-05",sourceUrl:"https://amicv.cv/property/terreno-horta-seca-com-projeto-12370m2/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 986 4620",photos:"",notes:"Não confundir com outros lotes Horta Seca de 68,23 m² ou 192 m² que surgem noutras páginas da agência."
+  },
+  {
+    id:"CV-IMO-SV-MINDELO-RIBEIRINHA-200",island:"São Vicente",municipality:"São Vicente",locality:"Ribeirinha, Mindelo",category:"Terreno",type:"Lote para edifício",
+    price:"45.345 EUR / 5.000.000 CVE",alternatePrice:"",area:"200 m²",landArea:"200 m²",rooms:"",bathrooms:"",
+    features:"A agência indica projeto aprovado para edifício de cinco pisos; confirmar o projeto, a sua validade e parâmetros urbanísticos.",
+    description:"Terreno de 200 m² na Ribeirinha, Mindelo, com projeto para prédio de cinco pisos segundo o anúncio. Confirmar aprovação, titularidade e condições de construção.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova oportunidade de ficha; projeto e documentação pendentes de confirmação",
+    source:"AMICV",sourceUrl:"https://amicv.cv/property/terreno-ribeirinha-3/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 952 2747",photos:"",notes:"Não confundir com o terreno Ribeira de Julião de 200 m² que aparece noutra ficha AMICV; são localidades diferentes."
+  },
+  {
+    id:"CV-IMO-SV-MINDELO-MADEIRALZINHO-APT0030",island:"São Vicente",municipality:"São Vicente",locality:"Madeiralzinho, Mindelo",category:"Apartamento",type:"T3",
+    price:"167.778 EUR / 18.500.000 CVE",alternatePrice:"",area:"150 m²",landArea:"",rooms:"3",bathrooms:"2",
+    features:"1.º andar; vendido sem mobília; vídeo-vigilância; cozinha equipada com eletrodomésticos Siemens; varanda. Anúncio marcado como exclusivo AMICV.",
+    description:"Apartamento T3 de 150 m² no Madeiralzinho, Mindelo, perto da Sita. A página identifica a referência APT-0030-EX-05; confirmar disponibilidade e estado atual.",
+    availability:"Anunciado para compra; disponibilidade atual por confirmar",verification:"Nova oportunidade de ficha face aos ficheiros internos consultados; comparação com histórico 299 pendente",
+    source:"AMICV — referência APT-0030-EX-05",sourceUrl:"https://amicv.cv/property/t3-madeiralzinho/",secondarySource:"",secondaryUrl:"",
+    contact:"+238 986 4620",photos:"",notes:"O índice AMICV Madeiralzinho apresenta também outras unidades T3/T2 e uma penthouse reservada; não as fundir com esta referência individual."
+  },
+  {
+    id:"CV-IMO-SV-MINDELO-EDIFICIOLISBOA-T2",island:"São Vicente",municipality:"São Vicente",locality:"Rua Senador Vera-Cruz, centro do Mindelo",category:"Projeto imobiliário / Apartamentos",type:"Edifício em construção com unidades T2 e loja",
+    price:"143.000–162.000 EUR para T2 de 102 m²; outras unidades até 154.000 EUR para 107 m²",alternatePrice:"Loja de 102,40 m² anunciada por 150.000 EUR",area:"102–107 m² por apartamento",landArea:"",rooms:"2",bathrooms:"3",
+    features:"Edifício Lisboa; perto de Laginha, centro da cidade e terminal de cruzeiros. A página lista unidades em diferentes pisos e indica o 7.º andar como vendido.",
+    description:"Projeto Edifício Lisboa, em construção, na Rua Senador Vera-Cruz, Mindelo. A ficha reúne várias unidades T2 e uma loja; registar como oferta de projeto, não como uma única fração nem como múltiplas unidades confirmadas sem números de fração.",
+    availability:"Página indica unidades disponíveis e uma fração vendida; reconfirmar mapa de disponibilidade",verification:"Nova oportunidade de projeto; unidades individuais e disponibilidade carecem de reconfirmação",
+    source:"AMICV",sourceUrl:"https://amicv.cv/property/t2-edificio-lisboa-centro-cidade-do-mindelo/",secondarySource:"",secondaryUrl:"",
+    contact:"AMICV — +238 231 4867 / info@amicv.cv",photos:"",notes:"Os preços e áreas variam por piso/unidade. Não somar todas as frações como novas propriedades sem lista de unidades e números cadastrais."
+  },
+  {
+    id:"CV-IMO-SV-MINDELO-ALTOFORTIM-T2T3-PROJETO",island:"São Vicente",municipality:"São Vicente",locality:"Alto Fortim, Mindelo",category:"Projeto imobiliário / Apartamentos",type:"Edifício em construção com unidades T2/T3 e penthouse",
+    price:"T2 desde 130.000 EUR; T3 de 116,05 m² anunciado por 174.000 EUR",alternatePrice:"Outras unidades T2 anunciadas entre 135.000 e 141.000 EUR",area:"93–221 m² conforme tipologia/unidade",landArea:"",rooms:"2–3",bathrooms:"2–4",
+    features:"Possibilidade de estacionamento fechado; penthouse com piscina privada. A página indica várias frações reservadas e outras anunciadas como disponíveis.",
+    description:"Projeto residencial Alto Fortim, Mindelo, com apartamentos T2/T3 em construção. A página detalha áreas e preços por piso; confirmar o mapa atualizado de disponibilidade antes de promover qualquer fração.",
+    availability:"Parcialmente reservado segundo a página; disponibilidade atual por confirmar",verification:"Nova oportunidade de projeto; não multiplicar as unidades nem assumir que todas continuam disponíveis",
+    source:"AMICV",sourceUrl:"https://amicv.cv/property/predio-alto-fortim-t2-e-t3/",secondarySource:"",secondaryUrl:"",
+    contact:"AMICV — +238 231 4867 / +238 997 1504",photos:"",notes:"A penthouse T3 e algumas unidades T2/T3 surgem como reservadas. Manter os preços e áreas por piso separados em eventual fase de fichas individuais."
+  },
   ];
 
 
