@@ -1423,6 +1423,26 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     sourceLabel: "Inforpress, reportagem de 14/08/2024 sobre exposição no Centro de Arte e Cultura da Boa Vista",
     description: "Marca artesanal da criadora Kris Soares, apresentada pela Inforpress numa exposição-venda no Centro de Arte e Cultura da Boa Vista em agosto de 2024. Produz bijuterias e acessórios; a reportagem também descreve a ligação familiar à cestaria e ao croché. Não foi encontrado contacto direto; confirmar atividade, localização e formas de encomenda.",
   },
+  {
+    id: "FUR-162", name: "Mobilias Correia",
+    category: "Carpintaria, marcenaria e mobiliário",
+    island: "Fogo", municipality: "São Filipe", location: "São Filipe, ilha do Fogo",
+    phone: "+238 521 30 52",
+    source: "https://www.google.com/maps/search/?api=1&query=Mobilias+Correia+Sao+Filipe+Cabo+Verde",
+    sourceLabel: "Ficha pública de negócio/localização consultada em 2026-12-17",
+    description: "Oficina/loja classificada como estabelecimento de trabalhos em madeira (millwork) em São Filipe. A ficha pública apresenta telefone e localização municipal, mas não detalha catálogo, fabrico próprio nem estado atual de atividade; confirmar diretamente antes de publicar.",
+  },
+  {
+    id: "FUR-163", name: "Made In Cabo Verde — Artesanatos",
+    category: "Artesanato cabo-verdiano, artigos têxteis e presentes",
+    island: "Santo Antão", municipality: "Porto Novo", location: "Gare Marítimo, Porto Novo, Santo Antão",
+    phone: "+238 971 16 17 / +238 991 45 27",
+    email: "madeincaboverdeartesanatos@gmail.com",
+    source: "https://visitsantoantao.net/portfolio-item/made-in-cabo-verde-artesanatos/",
+    sourceLabel: "Visit Santo Antão · ficha comercial com contactos e descrição · consultada em 2026-12-17",
+    description: "Ponto de venda de artesanato cabo-verdiano na Gare Marítima de Porto Novo, aderente ao Selo de Origem. A ficha descreve uma iniciativa de comércio justo que facilita o acesso dos produtores, especialmente mulheres, ao mercado, e informa que os artigos são produzidos em Cabo Verde salvo indicação em contrário. Confirmar horário e disponibilidade atual.",
+  },
+
 ]; 
 
 export const furnitureDirectoryResearchNotes = {
