@@ -804,6 +804,42 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://www.google.com/maps/search/?api=1&query=Clinica+Dentaria+SOFIDENT+Sal+Rei+Boa+Vista",
     sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados",
     notes: "Ficha comercial pública identifica a clínica dentária junto ao Centro de Saúde, em João Questão, Sal Rei, e publica o telefone. Confirmar diretamente os serviços e a atividade atual."
+  },
+  {
+    id: "CV-NAT-0070",
+    name: "No Limits Adventure Boa Vista",
+    category: "Operador turístico, excursões e atividades de aventura",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Entrada de Sal Rei, Sal Rei, ilha da Boa Vista, Cabo Verde",
+    phone: "+238 988 59 69",
+    sourceUrl: "https://www.petitfute.co.uk/v51984-sal-rei/c1171-sports-loisirs/c1251-loisirs-et-sports-mecaniques/2094184-no-limits-adventure-boa-vista.html",
+    sourceLabel: "Petit Futé · ficha comercial 2026; contacto e localização publicados",
+    notes: "Operador listado em Sal Rei para excursões e atividades de aventura. A ficha comercial consultada em 2026 publica o telefone e a localização; confirmar diretamente os serviços e a disponibilidade atual."
+  },
+  {
+    id: "CV-NAT-0071",
+    name: "CaboKai Tours Lda. — CaboKaiTours",
+    category: "Agência de turismo e excursões guiadas",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Boa Vista, Cabo Verde; base operacional em Sal Rei",
+    phone: "+238 979 30 90",
+    sourceUrl: "https://cabokaitours.com/pt/pages/contact",
+    sourceLabel: "Website oficial CaboKaiTours · contactos e identificação empresarial",
+    notes: "A empresa identifica-se como CaboKai Tours Lda. e publica o WhatsApp +238 979 30 90. Organiza visitas guiadas e excursões na Boa Vista. A localização municipal é corroborada pelo website e pela ficha comercial; confirmar morada completa antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0072",
+    name: "Baobab Tour Lda.",
+    category: "Operador turístico, excursões e caminhadas",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Rua 4 de Julho, Condomínio Sal Rei, Sal Rei, ilha da Boa Vista, Cabo Verde",
+    phone: "+238 952 30 07",
+    sourceUrl: "https://www.mybaobabtour.com/impressum/",
+    sourceLabel: "Website oficial Baobab Tour · identificação legal e contactos",
+    notes: "Website oficial identifica Baobab Tour Lda., publica a morada em Sal Rei e o telefone +238 952 30 07. A empresa apresenta serviços de excursões, caminhadas e trekking."
   }
 ];
 
