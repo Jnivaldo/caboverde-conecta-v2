@@ -2236,7 +2236,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     description: "Fornecedor orientado a profissionais da construção, serralharia, carpintaria, indústria e manutenção. O website oficial apresenta catálogo de ferramentas, EPI, automatismos e consumíveis, endereço, contactos e catálogo 2026. Potencial anunciante de materiais e serviços técnicos."
   },
   {
-    id: "FUR-245", name: "VIAC – Comércio, Importação e Exportação, Lda.",
+    id: "FUR-251", name: "VIAC – Comércio, Importação e Exportação, Lda.",
     category: "Comércio por grosso de materiais de construção, ferragens, vidros e equipamento sanitário",
     island: "São Vicente", municipality: "Mindelo", location: "Avenida do Poder Local, Ribeira da Craquinha, Mindelo",
     email: "viacimpexp@gmail.com",
@@ -2245,7 +2245,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     description: "Empresa identificada como associada ativa da Câmara de Comércio, com atividade de importação e comercialização de materiais de construção, ferragens, vidros e equipamento sanitário. A ficha institucional publica email e localização; telefone direto não indicado na página consultada."
   },
   {
-    id: "FUR-246", name: "PROLAR – Materiais, Soluções e Serviços",
+    id: "FUR-252", name: "PROLAR – Materiais, Soluções e Serviços",
     category: "Materiais de construção, ferragens, vidros e equipamento sanitário",
     island: "São Vicente", municipality: "Mindelo", location: "Ribeirinha, Mindelo",
     phone: "+238 232 35 50",
@@ -2255,7 +2255,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     description: "Empresa identificada como associada da Câmara de Comércio, com atividade de importação e comercialização de materiais de construção, ferragens, vidros e equipamento sanitário. A ficha institucional publica telefone, email e localização em Ribeirinha, Mindelo."
   },
   {
-    id: "FUR-247", name: "Garas & Obras, Construção e Transporte, Lda.",
+    id: "FUR-253", name: "Garas & Obras, Construção e Transporte, Lda.",
     category: "Construção civil, transporte e fornecimento de materiais e equipamentos",
     island: "Maio", municipality: "Calheta", location: "Calheta, ilha do Maio",
     phone: "+238 911 42 74 / +238 935 02 42",
@@ -2264,7 +2264,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     description: "Empresa listada em Calheta do Maio na categoria de construção e obras públicas — materiais e equipamentos. A ficha pública apresenta dois contactos móveis, mas não tem morada detalhada nem confirmação de atividade; validar serviços e localização antes da abordagem."
   },
   {
-    id: "FUR-248", name: "Oficina de Torno Ail",
+    id: "FUR-254", name: "Oficina de Torno Ail",
     category: "Serviços de torno, usinagem e apoio à reparação mecânica",
     island: "Santiago", municipality: "Praia", location: "Em frente à Gráfica da Praia, zona de Tira Chapéu",
     phone: "+238 593 68 79",
