@@ -84,7 +84,16 @@ export default function CompanyDirectory({ onPublish }: CompanyDirectoryProps) {
   const [island, setIsland] = useState("Todas");
   const [municipality, setMunicipality] = useState("Todos");
   const [source, setSource] = useState("Todas");
-  const [furnitureOnly, setFurnitureOnly] = useState(false);
+  const [furnitureGroup, setFurnitureGroup] = useState("Fora");
+  const furnitureOnly = furnitureGroup !== "Fora";
+  const getFurnitureGroup = (item: DirectoryEntry) => {
+    const text = normalize(item.category + " " + item.description);
+    if (text.includes("escritorio")) return "Escritório";
+    if (/(carpint|marcen|fabrico|oficina|trabalhos por medida)/.test(text)) return "Carpintarias & móveis por medida";
+    if (/(decor|estof|textil|têxt|cama, mesa)/.test(text)) return "Decoração & têxteis";
+    return "Lojas de mobiliário & lar";
+  };
+  const furnitureGroups = ["Lojas de mobiliário & lar", "Carpintarias & móveis por medida", "Decoração & têxteis", "Escritório"];
 
   const categories = useMemo(
     () => Array.from(new Set(uniqueDirectoryEntries.map((item) => item.category))).sort((a, b) => a.localeCompare(b, "pt")),
@@ -98,7 +107,9 @@ export default function CompanyDirectory({ onPublish }: CompanyDirectoryProps) {
   const filtered = useMemo(() => {
     const term = normalize(query);
     return uniqueDirectoryEntries.filter((item) => {
-      const matchesCategory = (category === "Todas" || item.category === category) && (!furnitureOnly || item.category.startsWith("Mobiliário · "));
+      const isFurniture = item.category.startsWith("Mobiliário · ");
+      const matchesCategory = (category === "Todas" || item.category === category) &&
+        (!furnitureOnly || (isFurniture && (furnitureGroup === "Todas" || getFurnitureGroup(item) === furnitureGroup)));
       const matchesIsland = island === "Todas" || item.islands.includes(island);
       const matchesMunicipality = municipality === "Todos" || item.municipality === municipality;
       const isIgotci = item.source.toLowerCase().includes("igotci") || item.sourceLabel.toLowerCase().includes("igotci");
@@ -106,7 +117,7 @@ export default function CompanyDirectory({ onPublish }: CompanyDirectoryProps) {
       const haystack = normalize([item.name, item.category, item.islands.join(" "), item.municipality, item.location, item.description].join(" "));
       return matchesCategory && matchesIsland && matchesMunicipality && matchesSource && (!term || haystack.includes(term));
     }).sort((a, b) => a.name.localeCompare(b.name, "pt"));
-  }, [query, category, island, municipality, source, furnitureOnly]);
+  }, [query, category, island, municipality, source, furnitureGroup]);
 
   const municipalities = useMemo(
     () => Array.from(new Set(filtered.filter((item) => island === "Todas" || item.islands.includes(island)).map((item) => item.municipality).filter(Boolean))).sort((a, b) => a.localeCompare(b, "pt")),
@@ -144,9 +155,14 @@ export default function CompanyDirectory({ onPublish }: CompanyDirectoryProps) {
       </section>
 
       <section className="company-directory-controls" aria-label="Pesquisar diretório nacional">
-        <button type="button" className={"company-directory-sector-filter" + (furnitureOnly ? " is-active" : "")} aria-pressed={furnitureOnly} onClick={() => { setFurnitureOnly((value) => !value); setCategory("Todas"); setMunicipality("Todos"); }}>{furnitureOnly ? "✓ Mobiliário & Lar" : "Filtrar: Mobiliário & Lar"}</button>
+        <div className="company-directory-sector-filters" aria-label="Secções de mobiliário">
+          <button type="button" className={"company-directory-sector-filter" + (furnitureOnly ? " is-active" : "")} aria-pressed={furnitureOnly} onClick={() => { setFurnitureGroup(furnitureOnly ? "Fora" : "Todas"); setCategory("Todas"); setMunicipality("Todos"); }}>{furnitureOnly ? "Todas as secções de mobiliário" : "Explorar Mobiliário & Lar"}</button>
+          {furnitureOnly && furnitureGroups.map((group) => (
+            <button key={group} type="button" className={"company-directory-sector-filter" + (furnitureGroup === group ? " is-active" : "")} aria-pressed={furnitureGroup === group} onClick={() => { setFurnitureGroup(group); setCategory("Todas"); setMunicipality("Todos"); }}>{group}</button>
+          ))}
+        </div>
         <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Pesquisar nome, atividade ou localidade…" aria-label="Pesquisar nome, atividade ou localidade" />
-        <select value={category} onChange={(event) => { setCategory(event.target.value); setFurnitureGroup("Todas"); setMunicipality("Todos"); }} aria-label="Filtrar por atividade">
+        <select value={category} onChange={(event) => { setCategory(event.target.value); setFurnitureGroup("Fora"); setMunicipality("Todos"); }} aria-label="Filtrar por atividade">
           <option value="Todas">Todas as atividades</option>
           {categories.map((item) => <option key={item} value={item}>{item}</option>)}
         </select>
