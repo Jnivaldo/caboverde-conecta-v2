@@ -1433,6 +1433,43 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     description: "Oficina/loja classificada como estabelecimento de trabalhos em madeira (millwork) em São Filipe. A ficha pública apresenta telefone e localização municipal, mas não detalha catálogo, fabrico próprio nem estado atual de atividade; confirmar diretamente antes de publicar.",
   },
 
+  {
+    id: "FUR-164", name: "CUSAS DI FOGO ARTESANATO",
+    category: "Artesanato local, peças decorativas e presentes",
+    island: "Fogo", municipality: "São Filipe", location: "Centro da cidade, São Filipe, ilha do Fogo",
+    phone: "+238 985 73 23",
+    source: "https://www.petitfute.com/v52054-sao-filipe/c1168-shopping-mode-cadeaux/c408-galerie-d-art/715328-cusas-di-fogo-artesanato.html",
+    sourceLabel: "Petit Futé · ficha comercial de artesanato · consultada em 2026-12-17",
+    description: "Ponto comercial de artesanato produzido por artistas da ilha do Fogo, segundo a ficha turística. A descrição menciona também produtos alimentares locais; não há indicação de fabrico de mobiliário. Confirmar atividade, horário e contacto antes da publicação.",
+  },
+  {
+    id: "FUR-165", name: "Fetu na Mon",
+    category: "Artesanato têxtil, costura criativa e artigos para casa",
+    island: "Santiago", municipality: "Praia", location: "Rua da UCCLA, Achada de Santo António, Praia",
+    phone: "+238 919 74 88",
+    source: "https://www.findglocal.com/CV/Praia/542973485735482/Fetu-na-Mon",
+    sourceLabel: "Perfil comercial público com publicações e contacto · consultado em 2026-12-17",
+    description: "Pequeno negócio artesanal com publicações de peças feitas à mão, incluindo pegas para panelas, bases de pratos e outros artigos têxteis/txapa-txapa. O perfil apresenta publicações até 2025 e telefone; confirmar atividade e encomendas atuais.",
+  },
+  {
+    id: "FUR-166", name: "Arte Baratá — Stevão Brito Silva",
+    category: "Artesanato tradicional, cestaria e decoração",
+    island: "Santo Antão", municipality: "Porto Novo", location: "Povoação Velha, Santo Antão (local de origem referido na reportagem; residência/produção atual a confirmar)",
+    source: "https://www.anacao.cv/noticia/2024/08/16/stevao-brito-silva-um-taxista-artesao/",
+    sourceLabel: "A Nação · reportagem de 16-08-2024 sobre artesão reconhecido pelo Cartão Nacional do Artesão",
+    description: "Marca artesanal de Stevão Brito Silva, que produz cestaria, peças decorativas e chapéus de palha com fibras vegetais. A reportagem de 2024 refere reconhecimento pelo Cartão Nacional do Artesão e participação na URDI. Não foi identificado contacto comercial direto; confirmar disponibilidade e local de produção.",
+  },
+  {
+    id: "FUR-167", name: "Dja’r Fogo — Cultura, Turismo e Animação",
+    category: "Artesanato, produtos locais e artigos decorativos",
+    island: "Fogo", municipality: "São Filipe", location: "Rua Dr. Costa, centro histórico de São Filipe, ilha do Fogo",
+    phone: "+238 281 28 79",
+    email: "agnelo.fogo@gmail.com",
+    source: "https://ilhadefogo.org/djar-fogo-cultura-turismo-e-animacao/",
+    sourceLabel: "Ilha de Fogo · ficha de entidade local; referência publicada em 2019 e perfil comercial consultado em 2026",
+    description: "Espaço cultural e turístico que promove produtos locais, café do Fogo e artesanato, incluindo criações próprias e recordações. A fonte disponível é antiga; confirmar se o espaço continua ativo e se mantém a oferta artesanal antes de apresentar como anunciante atual.",
+  },
+
 ]; 
 
 export const furnitureDirectoryResearchNotes = {
