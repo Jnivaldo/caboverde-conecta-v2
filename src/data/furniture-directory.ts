@@ -697,7 +697,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Fogo", municipality: "Mosteiros", location: "Fajãzinha, Mosteiros, ilha do Fogo (código de localização 2MQ9+HGW)",
     source: "https://www.google.com/maps/search/?api=1&query=Oficina+Carpintaria+Miranda+Fajazinha+Mosteiros+Cabo+Verde",
     sourceLabel: "Perfil comercial em mapas · " + researchDate,
-    description: "Oficina local de carpintaria identificada em Fajãzinha, no município dos Mosteiros. O perfil consultado não apresenta telefone; nome comercial e atividade carecem de confirmação.",
+    description: "Perfil de mapas confirma a categoria de carpinteiro em Fajãzinha, Mosteiros, com código 2MQ9+HGW e horário publicado. Não há telefone nem avaliações; confirmar identidade, serviços e contacto diretamente.",
   },
   {
     id: "FUR-082", name: "Mobílias Correia",
@@ -706,7 +706,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 521 30 52",
     source: "https://www.google.com/maps/search/?api=1&query=Mobilias+Correia+Sao+Filipe+Fogo+Cabo+Verde",
     sourceLabel: "Perfil comercial em mapas · " + researchDate,
-    description: "Oficina de trabalhos em madeira/mobiliário identificada em São Filipe, com telefone público. Morada detalhada, portefólio e atividade atual ainda por confirmar.",
+    description: "Perfil comercial em mapas confirma a atividade como oficina de trabalhos em madeira em São Filipe e apresenta o telefone +238 521 30 52. Sem morada de rua e com poucas avaliações; confirmar disponibilidade e serviços.",
   },
   {
     id: "FUR-083", name: "Carpintaria Domingos Robalo",
@@ -715,7 +715,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 993 32 38",
     source: "https://www.africabizinfo.com/pt-CV/carpintaria-domingos-robalo-993-32-38",
     sourceLabel: "AfricaBizInfo · " + researchDate,
-    description: "Oficina de reparação de mobiliário e carpintaria localizada em Safende, com telefone publicado. Diretório indica horário comercial; confirmar disponibilidade e serviços antes de divulgação.",
+    description: "Diretório independente confirma a ficha em Safende, Praia, telefone +238 993 32 38 e atividade de reparação de mobiliário. Não foi localizado site oficial; confirmar diretamente se também executa carpintaria por medida.",
   },
   {
     id: "FUR-084", name: "JAJAC Carpintaria & Marcenaria",
@@ -725,7 +725,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     email: "jajaconstrucao5@gmail.com",
     source: "https://www.estateagents1.com/CV/Praia/102774852376129/JAJAC-Carpintaria-%26-Marcenaria",
     sourceLabel: "Página comercial pública · " + researchDate,
-    description: "Oficina de carpintaria e marcenaria que divulga produção de peças de mobiliário por medida. Contactos publicados em publicações comerciais de 2022; confirmar se continuam válidos.",
+    description: "Página comercial pública recente descreve especialização em carpintaria e marcenaria para projetos residenciais e comerciais, com telefone +238 927 96 79 e horário publicado. O contacto coincide com o registo; confirmar se permanece ativo.",
   },
   {
     id: "FUR-085", name: "MADEV — Madeira e Derivados, Lda.",
@@ -734,7 +734,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 263 35 76",
     source: "https://www.furniture1000.com/CV/Praia/546586325531895/MADEV---Madeira-e-Derivados%2C-LDA.",
     sourceLabel: "Diretório comercial · " + researchDate,
-    description: "Fornecedor que se apresenta como servindo os setores da construção civil, carpintaria e marcenaria. Incluído como fornecedor complementar de materiais e derivados de madeira; confirmar morada e atividade atual.",
+    description: "Fontes comerciais recentes confirmam a MADEV como fornecedora de madeira, derivados e materiais de construção na Zona Industrial de Achada Grande Trás; site indicado: madev.cv. Existem números públicos divergentes entre diretórios e perfis, pelo que o telefone desta ficha deve ser reconfirmado antes de contacto.",
   },
   {
     id: "FUR-086", name: "Carpintaria Ramos Modernidade",
@@ -742,7 +742,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Santiago", municipality: "São Lourenço dos Órgãos", location: "Achada Riba, Santiago",
     source: "https://www.paginasamarelas.cv/search-results/carpintaria%20ramos%20modernidade",
     sourceLabel: "Páginas Amarelas de Cabo Verde · " + researchDate,
-    description: "Candidata identificada na categoria de carpintarias e marcenarias, com localização indicada em Achada Riba. A página consultada não apresenta contacto direto; confirmar município, morada e atividade.",
+    description: "Páginas Amarelas apresenta a ficha na categoria de carpintarias e marcenarias em Achada Riba, Santiago, mas assinala-a como não verificada e não disponibiliza contacto visível. Tratar como pista de prospeção, não como negócio confirmado.",
   },
   {
     id: "FUR-087", name: "Djery Tecnic",
@@ -751,7 +751,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 595 97 94",
     source: "https://www.google.com/maps/search/?api=1&query=Djery+Tecnic+Praia+Cabo+Verde",
     sourceLabel: "Perfil comercial em mapas · " + researchDate,
-    description: "Serviço local de reparação de mobiliário em Praia; avaliações públicas mencionam trabalhos de carpintaria. Morada detalhada e âmbito atual dos serviços ainda por confirmar.",
+    description: "Perfil comercial em mapas confirma a categoria de reparação de mobiliário em Praia, telefone +238 595 97 94 e horário publicado. A morada é genérica; confirmar endereço exato e âmbito dos serviços.",
   },
 
   {
@@ -761,7 +761,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 932 12 03",
     source: "https://www.google.com/maps/search/?api=1&query=Milton+Carpinteiro+Praia+Cabo+Verde",
     sourceLabel: "Perfil comercial em mapas · " + researchDate,
-    description: "Profissional identificado publicamente como carpinteiro na cidade da Praia, com telefone de contacto. Nome comercial, especialidades e atividade atual ainda carecem de confirmação direta.",
+    description: "Perfil de mapas confirma um profissional listado como carpinteiro em Praia e apresenta o telefone +238 932 12 03. Sem morada detalhada, avaliações ou portefólio; confirmar nome completo, especialidades e atividade.",
   },
   {
     id: "FUR-089", name: "Carpintaria Sandro",
@@ -769,7 +769,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Santiago", municipality: "Praia", location: "Praia, Santiago (código de localização WF7G+CHG)",
     source: "https://www.google.com/maps/search/?api=1&query=Carpintaria+Sandro+WF7G%2BCHG+Praia+Cabo+Verde",
     sourceLabel: "Perfil comercial em mapas · " + researchDate,
-    description: "Oficina identificada como carpintaria na Praia. O perfil público fornece localização aproximada, mas não apresenta telefone ou descrição detalhada dos serviços.",
+    description: "Perfil de mapas confirma uma carpintaria na Praia, no código WF7G+CHG. Não apresenta telefone, avaliações ou descrição detalhada; localizar fisicamente e confirmar a identidade antes de incluir numa campanha de contacto.",
   },
   {
     id: "FUR-090", name: "Cruz Serviços",
@@ -778,7 +778,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 581 24 06",
     source: "https://www.google.com/maps/search/?api=1&query=Cruz+Servicos+Achada+Mato+Praia+Cabo+Verde",
     sourceLabel: "Perfil comercial em mapas · " + researchDate,
-    description: "Serviço local listado na categoria de carpinteiro em Achada Mato, com telefone público. Confirmar se executa fabrico de mobiliário, carpintaria de construção ou ambos.",
+    description: "Perfil comercial em mapas confirma Cruz Serviços como negócio da categoria carpinteiro em Achada Mato, Praia, com telefone +238 581 24 06. Não há avaliações nem menu de serviços; confirmar se trabalha madeira/mobiliário e quais os serviços efetivamente prestados.",
   },
   {
     id: "FUR-091", name: "Casa C & E",
@@ -786,7 +786,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Santiago", municipality: "Praia", location: "Avenida Amílcar Cabral, n.º 28, Praia",
     source: "https://www.google.com/maps/search/?api=1&query=Casa+C+%26+E+Avenida+Amilcar+Cabral+28+Praia+Cabo+Verde",
     sourceLabel: "Perfil comercial em mapas · " + researchDate,
-    description: "Pequena loja identificada na categoria de mobiliário de cozinha, situada na Avenida Amílcar Cabral. O perfil consultado não apresenta telefone; confirmar gama de produtos e atividade atual.",
+    description: "Perfil de mapas confirma uma loja de mobiliário de cozinha na Avenida Amílcar Cabral, n.º 28, Praia. O perfil apresenta duas avaliações, mas não publica telefone; confirmar gama de produtos, atividade e contacto.",
   },
   {
     id: "FUR-092", name: "Mendes Marcenaria, Lda.",
@@ -794,7 +794,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Santiago", municipality: "Praia", location: "Praia, ilha de Santiago",
     source: "https://www.google.com/maps/search/?api=1&query=Mendes+Marcenaria+Lda+Praia+Cabo+Verde",
     sourceLabel: "Perfil comercial em mapas · " + researchDate,
-    description: "Empresa identificada publicamente como marcenaria na cidade da Praia. Não foi encontrado contacto direto nem morada detalhada; confirmar serviços, endereço e atividade atual.",
+    description: "Perfil comercial em mapas confirma uma ficha de marcenaria/carpintaria em Praia e apresenta horário de funcionamento. Não foi encontrado telefone nem endereço de rua; confirmar identidade, localização e serviços diretamente.",
   },
 
   {
@@ -804,7 +804,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 911 67 62",
     source: "https://www.paginasamarelas.cv/business-category/carpintarias-e-marcenarias/business-details/516773-carpintaria-domingos-vitoria",
     sourceLabel: "Páginas Amarelas de Cabo Verde · " + researchDate,
-    description: "Ficha comercial identifica uma carpintaria em Safende, Praia, e publica telefone móvel. Diretório assinala o negócio como não verificado; confirmar atividade e contacto.",
+    description: "Páginas Amarelas apresenta a ficha em Safende, Praia, com telefone +238 911 67 62, mas classifica o negócio como não verificado. Manter como contacto por validar e confirmar se o número pertence atualmente à carpintaria.",
   },
   {
     id: "FUR-094", name: "Oficina de Carpintaria Eduardo Alves",
@@ -813,7 +813,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 981 67 14",
     source: "https://www.paginasamarelas.cv/business-category/null/business-details/516674-oficina-de-carpintaria-eduardo-alves",
     sourceLabel: "Páginas Amarelas de Cabo Verde · " + researchDate,
-    description: "Ficha comercial identifica uma oficina de carpintaria na Praia e publica telefone móvel. O diretório classifica o negócio como não verificado; confirmar morada e atividade atual.",
+    description: "A ficha do diretório Cabo-Verde.CV confirma a existência de uma entrada com este nome em Praia, mas não fornece contacto independente. O telefone publicado nas Páginas Amarelas continua sem confirmação externa e a ficha deve ser tratada como não verificada.",
   },
   {
     id: "FUR-095", name: "Carpintaria Faria",
@@ -822,7 +822,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 919 70 23",
     source: "https://www.paginasamarelas.cv/business-category/null/business-details/516725-carpintaria-faria",
     sourceLabel: "Páginas Amarelas de Cabo Verde · " + researchDate,
-    description: "Ficha comercial identifica carpintaria em Calabaceira, Praia, com telefone móvel. Negócio não verificado pelo diretório; confirmar atividade e serviços.",
+    description: "Páginas Amarelas apresenta uma ficha em Calabaceira, Praia, com telefone +238 919 70 23, mas sem confirmação independente encontrada nesta pesquisa. Não confundir com a Carpintaria A. Faria de Portugal; validar identidade, atividade e titularidade do número.",
   },
   {
     id: "FUR-096", name: "Oficina de Idith Borges",
