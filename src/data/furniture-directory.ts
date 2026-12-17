@@ -2308,6 +2308,33 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     description: "Atividade listada na categoria de arquitetura e estudos de projetos, com localização em Sal Rei, Boa Vista. A ficha de pesquisa não disponibiliza contacto direto nem detalhe de serviços; confirmar nome legal, portefólio, contacto e atividade atual antes da prospeção."
   },
 
+  {
+    id: "FUR-258", name: "Daniel Cabañas — Sociedade Unipessoal, Lda",
+    category: "Fabricação de mobiliário de madeira, carpintaria para construção e montagem de cozinhas e roupeiros",
+    island: "São Vicente", municipality: "Mindelo", location: "Zona Industrial Sul, Campinho, Mindelo",
+    source: "https://boe.incv.cv/Bulletins/Download/3786#page=7",
+    sourceLabel: "Boletim Oficial da República de Cabo Verde · extrato de alteração de sociedade, 23-06-2021",
+    description: "O Boletim Oficial identifica a sociedade e declara como objeto a fabricação de obras de carpintaria para construção, fabricação de mobiliário de madeira e comércio de mobiliário e artigos para uso doméstico. Indica sede na Zona Industrial Sul, Campinho, Mindelo. Uma listagem comercial de Mindelo descreve ainda montagem e acabamentos de cozinhas, portas, roupeiros e decoração de interiores, mas não foi possível confirmar um contacto telefónico atual; validar identidade, atividade e contacto antes da abordagem."
+  },
+  {
+    id: "FUR-259", name: "Oficina de Carpintaria Mobi Fortes",
+    category: "Carpintaria e marcenaria",
+    island: "São Vicente", municipality: "Mindelo", location: "Travessa do Cadamostro 8, Mindelo",
+    phone: "+238 995 60 99",
+    source: "https://www.google.com/maps/search/?api=1&query=Oficina+de+Carpintaria+Mobi+Fortes+Mindelo+Cabo+Verde",
+    sourceLabel: "Ficha comercial em mapas · contacto e localização publicados · consultada em 17-12-2026",
+    description: "Ficha comercial em mapas identifica uma oficina de carpintaria em Travessa do Cadamostro 8, Mindelo, e publica o telefone +238 995 60 99. Não foi encontrada uma lista pública detalhada de serviços ou portefólio; confirmar diretamente os trabalhos executados e a atividade atual."
+  },
+  {
+    id: "FUR-260", name: "Remade in CV",
+    category: "Carpintaria e trabalhos em madeira",
+    island: "São Vicente", municipality: "Mindelo", location: "Rua Matadouro Velho, Mindelo",
+    phone: "+238 232 12 44",
+    source: "https://www.google.com/maps/search/?api=1&query=Remade+in+CV+Mindelo+Cabo+Verde",
+    sourceLabel: "Ficha comercial em mapas · contacto e localização publicados · consultada em 17-12-2026",
+    description: "Ficha comercial em mapas lista Remade in CV como negócio de carpintaria em Rua Matadouro Velho, Mindelo, com telefone +238 232 12 44. A informação pública sobre especialidades, catálogo e portefólio é limitada; confirmar diretamente os serviços e a atividade atual antes de convidar para anunciar."
+  },
+
 ];
 
 export const furnitureDirectoryResearchNotes = {
