@@ -969,7 +969,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 952 82 95",
     source: "https://www.google.com/maps/search/?api=1&query=Artencanto+Fazenda+Praia+Cabo+Verde",
     sourceLabel: "Ficha comercial pública em mapas · 2026-12-17",
-    description: "Loja de artigos decorativos e artesanato na Fazenda, Praia. Confirmar variedade de produtos e encomendas de artesãos.",
+    description: "Perfil comercial em mapas confirma a loja de artesanato e artigos para o lar na Fazenda, junto à última paragem de autocarro, Praia, com telefone +238 952 82 95 e 8 avaliações (classificação pública 4,6/5). Boa candidata a anunciante de artesanato/decoração; confirmar catálogo e encomendas diretamente.",
   },
   {
     id: "FUR-112", name: "Poli&Artes",
@@ -977,7 +977,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Santiago", municipality: "Praia", location: "Palmarejo Grande, Praia",
     source: "https://www.findglocal.com/CV/Praia/43019-51/genre/2216/Materiais%2Bde%2Bconstru%C3%A7%C3%A3o",
     sourceLabel: "FindGlocal · perfil comercial público · 2026-12-17",
-    description: "Negócio de produção de artes decorativas para interiores e exteriores em Palmarejo Grande. Informação pública sucinta; confirmar catálogo e contacto.",
+    description: "A ficha de terceiros associa Poli&Artes a Palmarejo Grande, Praia, e a produção de artes decorativas para interiores e exteriores. Não foi possível confirmar telefone, catálogo ou atividade atual em fonte oficial; manter como pista de prospeção até validação direta.",
   },
   {
     id: "FUR-113", name: "CVFlamingo — Comércio de Produtos Especializados, Lda",
@@ -988,7 +988,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     website: "https://www.cvflamingo.cv/pt/home",
     source: "https://www.cvflamingo.cv/pt/areas-de-atuacao/material-e-mobiliario-de-escritorio",
     sourceLabel: "Website oficial · área de mobiliário de escritório · 2026-12-17",
-    description: "Fornecedor de cadeiras, secretárias, estantes, armários e outros artigos de escritório. O site declara distribuição para todas as ilhas de Cabo Verde; oportunidade relevante para empresas, escolas, hotéis e instituições.",
+    description: "Website oficial confirma CVFlamingo, sede no Largo da Igreja, Palmarejo, Praia, telefone +238 356 33 08 / +238 526 81 03 e email geral@cvflamingo.cv. A empresa declara áreas de material e mobiliário de escritório, mas a atividade central descrita é gráfica offset/digital, papéis, equipamentos e consumíveis; classificar como fornecedor complementar, não como fabricante de móveis.",
   },
 
 
@@ -999,7 +999,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 924 75 99",
     source: "https://www.google.com/maps/search/?api=1&query=Amonest+Comercial+Praia+Cabo+Verde",
     sourceLabel: "Ficha comercial pública em mapas · 2026-12-17",
-    description: "Negócio classificado como fabricante de mobiliário/carpintaria na Praia. A ficha pública associa a empresa a trabalhos de madeira e mobiliário por medida; confirmar morada detalhada, catálogo e contacto.",
+    description: "Perfil comercial em mapas confirma Amonest Comercial, Lda como fabricante de mobiliário na Praia, frente à Decorami, telefone +238 924 75 99. O perfil apresenta avaliação média baixa (2,5/5 em duas avaliações), pelo que convém verificar qualidade, portefólio, morada e disponibilidade antes de recomendar publicamente.",
   },
   {
     id: "FUR-117", name: "Móveis e Carpintaria Francisco Rodrigues",
@@ -1008,7 +1008,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 995 43 58",
     source: "https://cape-verde.worldplaces.me/review/89169696-moveis-e-carpintaria-francisco-rodrigues.html",
     sourceLabel: "Perfil comercial público · 2026-12-17",
-    description: "Oficina descrita como especializada na produção de móveis, utensílios decorativos e peças de arte em madeira. Horário e localização publicados em perfil comercial; confirmar diretamente.",
+    description: "Perfil comercial em mapas confirma a oficina de móveis e carpintaria na Rua do Sol, Mindelo, telefone +238 995 43 58 e uma avaliação pública. O nome também surge como Francisco Rodrigues de Miguel Rodrigues; confirmar nome comercial, portefólio e serviços atuais diretamente.",
   },
   {
     id: "FUR-118", name: "SOCID, S.A. — Socid Importação & Exportação",
@@ -1018,7 +1018,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     website: "https://socid.cv/",
     source: "https://socid.cv/",
     sourceLabel: "Website oficial · 2026-12-17",
-    description: "Importador e distribuidor nacional com oferta declarada de móveis, eletrodomésticos, bricolage, construção e materiais de acabamento. Potencial fornecedor para projetos residenciais, comerciais e de alojamento.",
+    description: "Website oficial confirma a SOCID, S.A. como importadora e distribuidora nacional de materiais de bricolage, construção, móveis e eletrodomésticos. O contacto publicado no website é +238 262 95 00 e a morada é Avenida Santiago, Palmarejo, Praia; um perfil de mapas apresenta número diferente (+238 918 20 01), não o substituir sem confirmação da empresa.",
   },
   {
     id: "FUR-119", name: "Hotel's Solutions",
@@ -1027,7 +1027,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 920 38 10",
     source: "https://www.google.com/maps/search/?api=1&query=Hotel%27s+Solutions+Palmarejo+Praia+Cabo+Verde",
     sourceLabel: "Ficha comercial pública em mapas · 2026-12-17",
-    description: "Fornecedor orientado para hotéis e turismo, com produtos e serviços para operações de alojamento. Incluído como fornecedor complementar do ecossistema de mobiliário e equipamento hoteleiro; confirmar morada exata e gama de equipamentos.",
+    description: "Perfil comercial em mapas confirma Hotel's Solutions em Praia, com telefone +238 920 38 10 e atividade de fornecimento de produtos/equipamentos para hotelaria, incluindo têxteis e artigos para hóspedes. A morada detalhada e catálogo atual devem ser confirmados diretamente.",
   },
   {
     id: "FUR-120", name: "Mindolflex — CV, Lda",
@@ -1036,7 +1036,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 262 47 57",
     source: "https://boe.incv.cv/Bulletins/View?id=20971",
     sourceLabel: "Boletim Oficial e ficha comercial pública · 2026-12-17",
-    description: "Empresa cujo objeto social publicado inclui fabricação de colchões e mobiliário. O Boletim Oficial confirma a sede histórica na Rua 13 de Janeiro, Achada Santo António; uma ficha comercial atual apresenta o contacto telefónico e a loja nessa rua. Confirmar atividade fabril, catálogo e morada operacional antes de divulgação.",
+    description: "Boletim Oficial de 2014 confirma a sociedade MINDOLFLEX-CV, Lda e o objeto social de fabricação de colchões e mobiliário, com sede então na Rua 13 de Janeiro, Achada Santo António. Perfil comercial atual em mapas indica loja no n.º 4 da mesma rua e telefone +238 262 47 57; a atividade fabril atual ainda deve ser reconfirmada.",
   },
   {
     id: "FUR-121", name: "Cozinhas y Armarios a Medida",
@@ -1045,7 +1045,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 994 18 85",
     source: "https://www.paginasamarelas.cv/business-category/moveis-e-mobilias-lojas/business-details/497101-cozinhas-y-armarios-a-medida",
     sourceLabel: "Páginas Amarelas · fabricante não verificado · 2026-12-17",
-    description: "Empresa listada como fabricante de móveis e mobiliário, com designação que indica especialização em cozinhas e armários por medida. A ficha não publica morada detalhada; telefone e atividade devem ser confirmados diretamente.",
+    description: "Páginas Amarelas apresenta a ficha como fabricante de móveis em Mindelo e publica o telefone +238 994 18 85, mas não fornece morada detalhada nem confirmação independente. O nome sugere cozinhas e armários por medida; confirmar se a empresa continua ativa e os serviços realmente prestados.",
   },
   {
     id: "FUR-122", name: "Kafar Indústria, Lda",
@@ -1055,7 +1055,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     website: "https://kafarcv.com/",
     source: "https://smbhomeonline.com/business/kafar-industria-lda-praia-cv/6ab983e197a740d98b7a2ae64b2f6a72",
     sourceLabel: "Diretório comercial com website indicado · 2026-12-17",
-    description: "Fabricante de cozinhas, roupeiros e móveis por medida. O diretório publica telefone e domínio próprio; confirmar endereço da fábrica/showroom e se o website está operacional.",
+    description: "Diretório comercial associa Kafar Indústria, Lda ao domínio kafarcv.com e ao telefone +238 918 59 34, mas a pesquisa não encontrou confirmação atual independente de que o website esteja operacional nem de que a empresa fabrique cozinhas/roupeiros. Além disso, o Boletim Oficial histórico de 2007 descreve a Kafar com objeto ligado a comércio, serviços e equipamentos industriais; validar a identidade jurídica e atividade antes de prospeção.",
   },
   {
     id: "FUR-123", name: "MJ Materiais de Construção, Lda",
@@ -1065,7 +1065,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     website: "http://www.mj.cv/",
     source: "https://www.equipment10.com/CV/Mindelo/368960856610314/MJ-Materiais-de-Constru%C3%A7%C3%A3o",
     sourceLabel: "Perfil comercial público · 2026-12-17",
-    description: "Fornecedor de materiais de construção, acessórios de carpintaria, cozinhas, móveis de banho, espelhos, portas e ferragens. A ficha comercial indica integração no grupo empresarial associado à produção e distribuição de mobiliário; confirmar gama e disponibilidade atuais.",
+    description: "Perfil comercial atual em mapas confirma MJ Materiais de Construção na Avenida Manuel Matos, Mindelo, telefone +238 231 90 21 e 42 avaliações públicas. A ficha do negócio descreve fornecimento de materiais de construção e melhoramento doméstico; a relação com acessórios específicos de carpintaria e mobiliário deve ser confirmada pelo catálogo atual.",
   },
   {
     id: "FUR-124", name: "Binisilva — Materiais de Construção, Lda",
@@ -1075,7 +1075,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     website: "https://binisilva-lda-materiais-de.business.site/",
     source: "https://paginasamarelas.cybo.com/CV-biz/binisilva-materiais-de-constru%C3%A7%C3%A3o-lda",
     sourceLabel: "Perfil empresarial público · 2026-12-17",
-    description: "Distribuidor grossista de materiais de construção com ferragens para carpintaria, armários de casa de banho, madeira lacada, azulejos e artigos de acabamento. Fornecedor complementar para marceneiros, instaladores e remodelações.",
+    description: "Perfil empresarial de terceiros identifica a Binisilva em Mindelo, Avenida de Setembro, Lote 6, e publica o telefone +238 231 60 28. Não foi encontrada confirmação independente recente do website indicado nem do catálogo específico de ferragens/materiais para carpintaria; reconfirmar endereço, contacto e gama de produtos.",
   },
   {
     id: "FUR-125", name: "Bô Casa — Comércio de Têxteis, Lda",
@@ -1085,7 +1085,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     website: "https://bocasacv.com/",
     source: "https://bocasacv.com/",
     sourceLabel: "Website comercial e diretório público · 2026-12-17",
-    description: "Comércio de tecidos a metro, tecidos de decoração, soluções para estofos e revestimentos automóveis, além de têxteis para cama, banho, mesa e artigos de retrosaria. A marca surge também numa ficha comercial em Santa Maria, Sal (+238 242 22 42); a ligação entre as duas localizações deve ser confirmada antes de as apresentar como filiais.",
+    description: "Perfil comercial em mapas confirma Bô Casa em Achada São Filipe/Monteagarro, Praia, telefone +238 261 67 83 e avaliações públicas. O negócio é de tecidos, têxteis para o lar e artigos de retrosaria, incluindo tecidos relevantes para decoração e estofos. A localização de Santa Maria e o número +238 242 22 42 devem ser tratados como referência separada até confirmar se é filial.",
   },
   {
     id: "FUR-126", name: "EASY DECOR — Decoração Rápida, Atelier de Costura",
