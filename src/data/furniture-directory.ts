@@ -1250,6 +1250,44 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     sourceLabel: "Visit Santo Antão — perfil turístico e selo de origem · 2026-12-17",
     description: "Loja aderente ao Selo de Origem, com filosofia de comércio justo e objetivo de facilitar o acesso dos produtores artesanais cabo-verdianos ao mercado, com atenção à participação de mulheres e famílias produtoras. O perfil não especifica que todas as peças sejam de madeira ou mobiliário; classificada como ponto de venda e promoção de artesanato local. Confirmar atividade e catálogo atuais.",
   },
+
+  {
+    id: "FUR-144", name: "Mgcriativo Mobílias e Decorações",
+    category: "Mobiliário, carpintaria e decoração",
+    island: "Santiago", municipality: "Praia", location: "Terra Branca, Praia",
+    phone: "+238 596 29 02 / +238 932 83 73",
+    source: "https://www.paginasamarelas.cv/business-category/moveis-e-mobilias-lojas/business-details/517288-mgcriativo-mobilias-e-decoracoes",
+    sourceLabel: "Páginas Amarelas de Cabo Verde · ficha comercial não verificada · 2026-12-17",
+    description: "Negócio listado na categoria de carpintarias e marcenarias, com designação comercial associada a mobílias e decoração. Contactos e morada publicados no diretório; atividade e gama de produtos devem ser confirmadas diretamente.",
+  },
+  {
+    id: "FUR-145", name: "Loja de Artesanato — Ribeira Grande",
+    category: "Artesanato e artigos decorativos",
+    island: "Santo Antão", municipality: "Ribeira Grande", location: "Ribeira Grande, Santo Antão",
+    phone: "+238 221 28 32 / +238 992 26 35",
+    source: "https://www.caboverde-info.com/Ilhas/Santo-Antao/Ribeira-Grande/Loja-de-Artesanato",
+    sourceLabel: "Guia turístico Cabo Verde Info · ficha pública consultada em 2026-12-17",
+    description: "Ponto de venda identificado como loja de artesanato em Ribeira Grande. A ficha pública apresenta telefone fixo e móvel, mas não detalha os artesãos fornecedores nem o catálogo; confirmar atividade, contacto e origem dos produtos.",
+  },
+  {
+    id: "FUR-146", name: "Oficina Carpintaria Inter-Ilhas",
+    category: "Carpintaria e marcenaria",
+    island: "Santiago", municipality: "Santa Catarina", location: "Assomada, Santa Catarina",
+    source: "https://cabo-verde.cv/listing/oficina-carpintaria-inter-ilhas/",
+    sourceLabel: "Diretório Cabo-Verde.CV · ficha pública consultada em 2026-12-17",
+    description: "Oficina listada na categoria de carpintaria e marcenaria em Assomada. A ficha não apresenta telefone nem email direto e não permite confirmar serviços ou atividade atual; manter como contacto potencial para validação.",
+  },
+  {
+    id: "FUR-147", name: "Gesso & Perfil CV — Construções e Comércio, Lda",
+    category: "Materiais de interiores, drywall, tetos falsos e acabamentos",
+    island: "Santiago e Fogo", municipality: "Praia e São Filipe",
+    location: "Zona Industrial de Tira-Chapéu, Praia; Palmarejo, Praia; Achada Pato, Rua Farmácia, São Filipe, Fogo",
+    phone: "+238 263 10 75 / +238 938 79 37 / +238 938 79 47; Loja Fogo: +238 281 46 09 / +238 938 23 91",
+    email: "comercial@gessoperfil.com; lojafogo@gessoperfil.com", website: "https://www.gessoeperfil.cv/",
+    source: "https://www.gessoeperfil.cv/contactos",
+    sourceLabel: "Website oficial e diretório comercial verificado · consultados em 2026-12-17",
+    description: "Empresa fundada em 2008, especializada em drywall e construção a seco. Comercializa placas de gesso, perfis, tetos, isolamentos e materiais de acabamento, e presta serviços de instalação, revestimentos, estuque, microcimento e formação. Incluída como fornecedor complementar para obras, remodelação e decoração de interiores; possui loja em São Filipe, Fogo.",
+  },
 ]; 
 
 export const furnitureDirectoryResearchNotes = {
