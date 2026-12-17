@@ -1738,6 +1738,69 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     description: "Pequeno prestador local identificado na categoria de estofador automóvel, com referência de localização em mapas na Praia. Não foi encontrado telefone ou email público nesta consulta; incluir apenas como pista de prospeção e confirmar contacto e atividade presencialmente."
   },
 
+  {
+    id: "FUR-197", name: "TESOURO DO MAR — Artesanato Souvenir",
+    category: "Artesanato, decoração e lembranças feitas à mão",
+    island: "Boa Vista", municipality: "Boa Vista", location: "Avenida dos Pescadores, Sal Rei, Boa Vista",
+    phone: "+238 978 01 83", email: "tesourodomar2018@gmail.com",
+    source: "https://www.cybo.com/CV-biz/tesouro-do-mar-artesanato-souvenir",
+    sourceLabel: "Ficha comercial pública e artigo local sobre o atelier · contacto consultado em 17-12-2026",
+    description: "Pequena loja/atelier de artesanato em Sal Rei, associada a peças decorativas e joalharia criadas com materiais recolhidos na costa, madeira, vidro e conchas. O artigo local sobre o projeto é de 2019; o telefone consta de uma ficha comercial mais recente. Confirmar atividade, email e catálogo diretamente."
+  },
+  {
+    id: "FUR-198", name: "ART DE MAR — Atelier de Artesanato",
+    category: "Artesanato, joalharia e decoração com materiais naturais",
+    island: "Boa Vista", municipality: "Boa Vista", location: "Rua da Cruz, zona de Santa Bárbara, Sal Rei, Boa Vista",
+    phone: "+238 973 18 43",
+    source: "https://www.google.com/maps/search/?api=1&query=ART+DE+MAR+Rua+da+Cruz+Sal+Rei+Boa+Vista",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Pequeno atelier/boutique de artesanato em Sal Rei, com peças feitas à mão, joalharia e objetos decorativos associados a materiais recolhidos no litoral. A ficha comercial publica telefone e localização. Confirmar atividade e portefólio atual."
+  },
+  {
+    id: "FUR-199", name: "CRIOL ART",
+    category: "Artesanato, joalharia e objetos decorativos",
+    island: "Boa Vista", municipality: "Boa Vista", location: "Casa de Pescadores, junto ao Mercado de Peixe, Sal Rei, Boa Vista",
+    phone: "+238 596 38 69",
+    source: "https://www.petitfute.es/v51984-sal-rei/c1168-shopping-mode-cadeaux/c408-galerie-d-art/1551647-criol-art.html",
+    sourceLabel: "Guia local de artes e ficha comercial em mapas · consultados em 17-12-2026",
+    description: "Pequena loja/atelier junto ao mercado de peixe, com criações artesanais feitas a partir de materiais encontrados nas praias, incluindo joalharia e peças decorativas; também comercializa cerâmica de Rabil. O telefone foi identificado em ficha comercial de mapas. Confirmar atividade e contacto."
+  },
+  {
+    id: "FUR-200", name: "Laboratório de Cerâmica Alcides Morais — Txita do Rabil",
+    category: "Cerâmica e olaria tradicional; produção artesanal",
+    island: "Boa Vista", municipality: "Boa Vista", location: "Cabeçada, Rabil, Boa Vista",
+    phone: "+238 988 74 16",
+    source: "https://inforpress.cv/en/ameartesoalcidesmoraisexibeprodutosartesanaisdaboavistanumaricaculturaetalentolocal",
+    sourceLabel: "Inforpress e ficha comercial pública em mapas · consultadas em 17-12-2026",
+    description: "Atelier e loja de cerâmica tradicional em Rabil, associado ao oleiro Alcides Morais (Txita), com produção de peças em barro e atividades de transmissão de técnicas artesanais. A Inforpress identificou o artesão e a origem em Rabil; a ficha comercial publica telefone. Confirmar horários e condições de encomenda."
+  },
+  {
+    id: "FUR-201", name: "Boutique Dos Ilhas",
+    category: "Artesanato, acessórios e artigos de decoração",
+    island: "Boa Vista", municipality: "Boa Vista", location: "Zona do Estoril, Sal Rei, Boa Vista",
+    phone: "+238 581 47 25",
+    source: "https://www.google.com/maps/search/?api=1&query=Boutique+Dos+Ilhas+Estoril+Sal+Rei",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Pequena boutique na zona do Estoril, associada à venda de peças artesanais, malas, acessórios e artigos decorativos de produção local. A ficha comercial publica telefone e localização geral. Confirmar se mantém produção própria ou apenas revenda."
+  },
+  {
+    id: "FUR-202", name: "Puru Spiritu Kabuverdianu",
+    category: "Produtos locais, artesanato e artigos para oferta",
+    island: "Boa Vista", municipality: "Boa Vista", location: "53GJ+CMC, Sal Rei, Boa Vista",
+    phone: "+238 599 69 50",
+    source: "https://www.google.com/maps/search/?api=1&query=Puru+Spiritu+Kabuverdianu+Sal+Rei",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Loja de produtos locais e artigos de inspiração cabo-verdiana em Sal Rei, com potencial para divulgação de produtos artesanais e presentes. A ficha comercial publica telefone e referência de localização. Confirmar gama de produtos e existência de artigos de fabrico próprio."
+  },
+  {
+    id: "FUR-203", name: "FODICO COMERCIO SA",
+    category: "Decoração de interiores",
+    island: "Boa Vista", municipality: "Boa Vista", location: "Nossa Senhora da Graça, Estrela do Mar, Sal Rei, Boa Vista",
+    source: "https://www.google.com/maps/search/?api=1&query=FODICO+COMERCIO+SA+Sal+Rei+Boa+Vista",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Negócio listado na categoria de decoração de interiores, com referência de localização em Estrela do Mar, Sal Rei. Não foi encontrado telefone ou email público nesta pesquisa; manter como pista de prospeção e confirmar presencialmente atividade e contacto."
+  },
+
 ];
 
 export const furnitureDirectoryResearchNotes = {
