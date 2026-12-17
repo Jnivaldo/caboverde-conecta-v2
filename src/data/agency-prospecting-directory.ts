@@ -19,6 +19,9 @@ export type AgencyProspect = {
   verification: string;
 };
 
+const standardVerification =
+  "Lead de prospeção, não validação de licença. Confirmar entidade legal, licença aplicável, representante, contactos e autorização para cada anúncio antes do onboarding.";
+
 export const agencyProspectingDirectory: AgencyProspect[] = [
   {
     id: "CV-AGENCY-CCORE",
@@ -148,7 +151,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     knownIslands: ["Maio"],
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf#page=1",
-    publicFootprint: "Consta da relação oficial de empresas licenciadas consultada, com município do Maio e validade indicada até 07/05/2028.",
+    publicFootprint: "Consta da relação oficial de empresas licenciadas consultada em fevereiro de 2026, com município do Maio e validade indicada até 07/05/2028.",
     onboardingPriority: "Alta",
     verification: "Reconfirmar validade e dados diretamente no IGOTCI antes de ativar conta profissional."
   },
@@ -159,7 +162,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     knownIslands: ["São Vicente"],
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf#page=1",
-    publicFootprint: "Consta da relação oficial consultada, com município de São Vicente e validade indicada até 02/06/2028.",
+    publicFootprint: "Consta da relação oficial consultada em fevereiro de 2026, com município de São Vicente e validade indicada até 02/06/2028.",
     onboardingPriority: "Alta",
     verification: "Reconfirmar validade, marca comercial e contactos junto da empresa e do IGOTCI."
   },
@@ -170,7 +173,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     knownIslands: ["Sal"],
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf#page=1",
-    publicFootprint: "Consta da relação oficial consultada, com município do Sal e validade indicada até 17/06/2028.",
+    publicFootprint: "Consta da relação oficial consultada em fevereiro de 2026, com município do Sal e validade indicada até 17/06/2028.",
     onboardingPriority: "Alta",
     verification: "Reconfirmar validade, contactos e nome comercial antes do contacto comercial."
   },
@@ -181,7 +184,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     knownIslands: ["Sal"],
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf#page=1",
-    publicFootprint: "Consta da relação oficial consultada, com município do Sal e validade indicada até 06/05/2030.",
+    publicFootprint: "Consta da relação oficial consultada em fevereiro de 2026, com município do Sal e validade indicada até 06/05/2030.",
     onboardingPriority: "Alta",
     verification: "Reconfirmar validade, contactos e atividade efetiva junto da entidade."
   },
@@ -192,7 +195,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     knownIslands: ["Boa Vista"],
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf#page=1",
-    publicFootprint: "Consta da relação oficial consultada, com município da Boa Vista e validade indicada até 21/11/2030.",
+    publicFootprint: "Consta da relação oficial consultada em fevereiro de 2026, com município da Boa Vista e validade indicada até 21/11/2030.",
     onboardingPriority: "Alta",
     verification: "Reconfirmar validade, contactos e carteira atual junto da empresa e do IGOTCI."
   },
@@ -203,8 +206,195 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     knownIslands: ["Santiago"],
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf#page=1",
-    publicFootprint: "Consta da relação oficial consultada, com município da Praia e validade indicada até 29/01/2030.",
+    publicFootprint: "Consta da relação oficial consultada em fevereiro de 2026, com município da Praia e validade indicada até 29/01/2030.",
     onboardingPriority: "Alta",
     verification: "Reconfirmar validade, contactos e atividade antes do onboarding."
+  },
+  {
+    id: "CV-AGENCY-AIMCV",
+    name: "AIMCV - Agência de Mediação Imobiliária de Cabo Verde",
+    role: "Imobiliária",
+    knownIslands: ["São Vicente"],
+    website: "https://www.amicv.cv/",
+    sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf#page=1",
+    publicFootprint: "Consta da relação oficial de fevereiro de 2026, com município de São Vicente e validade indicada até 04/11/2030; a Câmara de Comércio também apresenta a AMICV como membro ativo.",
+    onboardingPriority: "Alta",
+    verification: "Confirmar se a marca AMICV corresponde exatamente à entidade licenciada e validar representante e autorização dos anúncios."
+  },
+  {
+    id: "CV-AGENCY-AMICV",
+    name: "AMICV – Agência de Mediação Imobiliária de Cabo Verde, Lda",
+    role: "Imobiliária",
+    knownIslands: ["São Vicente"],
+    website: "https://www.amicv.cv/",
+    sourceUrl: "https://www.camara.cv/associados/vitrina-de-associados/amicv-agencia-de-mediacao-imobiliaria-de-cabo-verdelda/",
+    publicFootprint: "Perfil da Câmara de Comércio indica membro ativo e atividade de compra e venda de apartamentos, terrenos, vivendas e hotéis.",
+    onboardingPriority: "Alta",
+    verification: "Confirmar a correspondência entre a denominação social, licença IGOTCI e marca usada publicamente."
+  },
+  {
+    id: "CV-AGENCY-AYODELE",
+    name: "Ayodele Imobiliária",
+    role: "Imobiliária",
+    knownIslands: ["São Vicente"],
+    website: "",
+    sourceUrl: "https://cv.agentiz.com/en/agencies",
+    publicFootprint: "Perfil de agência listado no diretório Agentiz, com localização indicada no Mindelo.",
+    onboardingPriority: "Média",
+    verification: standardVerification
+  },
+  {
+    id: "CV-AGENCY-CAPITANI-LEVY",
+    name: "Capitani Levy",
+    role: "Imobiliária",
+    knownIslands: ["Sal"],
+    website: "",
+    sourceUrl: "https://cv.agentiz.com/en/agencies",
+    publicFootprint: "Perfil de agência listado no diretório Agentiz, com localização indicada em Espargos.",
+    onboardingPriority: "Média",
+    verification: standardVerification
+  },
+  {
+    id: "CV-AGENCY-IMOR",
+    name: "IMOR - Mediação Imobiliária e Representações",
+    role: "Imobiliária",
+    knownIslands: ["Santiago"],
+    website: "",
+    sourceUrl: "https://cv.agentiz.com/en/agencies",
+    publicFootprint: "Perfil de agência listado no diretório Agentiz, com localização indicada na Praia.",
+    onboardingPriority: "Alta",
+    verification: standardVerification
+  },
+  {
+    id: "CV-AGENCY-ISLAND-HOMES",
+    name: "Island Homes Cabo Verde",
+    role: "Imobiliária",
+    knownIslands: ["São Vicente"],
+    website: "",
+    sourceUrl: "https://cv.agentiz.com/en/agencies",
+    publicFootprint: "Perfil de agência listado no diretório Agentiz, com localização indicada no Mindelo.",
+    onboardingPriority: "Média",
+    verification: standardVerification
+  },
+  {
+    id: "CV-AGENCY-JM-INOVA",
+    name: "JM INOVA - Mediação Imobiliária",
+    role: "Imobiliária",
+    knownIslands: ["Santiago"],
+    website: "",
+    sourceUrl: "https://cv.agentiz.com/en/agencies",
+    publicFootprint: "Perfil de agência listado no diretório Agentiz, com localização indicada na Praia.",
+    onboardingPriority: "Alta",
+    verification: standardVerification
+  },
+  {
+    id: "CV-AGENCY-M-IMOBILIARIA",
+    name: "M Imobiliária - Mediação Imobiliária e Representações",
+    role: "Imobiliária",
+    knownIslands: ["Santiago"],
+    website: "",
+    sourceUrl: "https://cv.agentiz.com/en/agencies",
+    publicFootprint: "Perfil de agência listado no diretório Agentiz, com localização indicada na Praia.",
+    onboardingPriority: "Média",
+    verification: standardVerification
+  },
+  {
+    id: "CV-AGENCY-SPENCERHOMES",
+    name: "Spencerhomes - Mediação Imobiliária",
+    role: "Imobiliária",
+    knownIslands: ["Santiago"],
+    website: "",
+    sourceUrl: "https://cv.agentiz.com/en/agencies",
+    publicFootprint: "Perfil de agência listado no diretório Agentiz, com localização indicada na Praia.",
+    onboardingPriority: "Média",
+    verification: standardVerification
+  },
+  {
+    id: "CV-AGENCY-VM-CONSULTORIA",
+    name: "VM Consultoria Imobiliária",
+    role: "Imobiliária",
+    knownIslands: ["Santiago"],
+    website: "",
+    sourceUrl: "https://cv.agentiz.com/en/agencies",
+    publicFootprint: "Perfil de agência listado no diretório Agentiz, com localização indicada na Praia.",
+    onboardingPriority: "Média",
+    verification: standardVerification
+  },
+  {
+    id: "CV-AGENCY-HF-MEDIACAO",
+    name: "HF - Mediação Imobiliária, Lda",
+    role: "Imobiliária",
+    knownIslands: ["São Vicente"],
+    website: "",
+    sourceUrl: "https://www.camara.cv/associados/vitrina-de-associados/hf-mediacao-imobiliaria-lda/",
+    publicFootprint: "Perfil da Câmara de Comércio indica membro ativo e atuação anunciada em casas e terrenos em várias ilhas.",
+    onboardingPriority: "Alta",
+    verification: "Confirmar licença atual, cobertura efetiva, representante e autorização dos proprietários antes de ativar anúncios."
+  },
+  {
+    id: "CV-AGENCY-EMIKAPPA",
+    name: "Emikappa Mediações",
+    role: "Imobiliária",
+    knownIslands: ["Fogo"],
+    website: "",
+    sourceUrl: "https://www.paginasamarelas.cv/business-category/mediadores",
+    publicFootprint: "Listada no diretório Páginas Amarelas na categoria de mediadores, com localização indicada em São Filipe, Fogo.",
+    onboardingPriority: "Alta",
+    verification: standardVerification
+  },
+  {
+    id: "CV-AGENCY-IMOFLEX",
+    name: "Imoflex Mediação Imobiliária e Administração de Condomínios, Lda",
+    role: "Imobiliária",
+    knownIslands: ["Santiago"],
+    website: "",
+    sourceUrl: "https://www.paginasamarelas.cv/business-category/mediadores",
+    publicFootprint: "Listada no diretório Páginas Amarelas, com localização indicada em Palmarejo, Santiago.",
+    onboardingPriority: "Alta",
+    verification: standardVerification
+  },
+  {
+    id: "CV-AGENCY-TOP-CASAS",
+    name: "Top Casas Intermediação Imobiliária",
+    role: "Imobiliária",
+    knownIslands: ["Santiago"],
+    website: "",
+    sourceUrl: "https://www.paginasamarelas.cv/business-category/mediadores",
+    publicFootprint: "Listada no diretório Páginas Amarelas, com localização indicada na Cidadela, Santiago.",
+    onboardingPriority: "Média",
+    verification: standardVerification
+  },
+  {
+    id: "CV-AGENCY-SEMEDO",
+    name: "Semedo Imobiliários",
+    role: "Imobiliária",
+    knownIslands: ["Santiago"],
+    website: "",
+    sourceUrl: "https://www.paginasamarelas.cv/business-category/mediadores-imobiliarios",
+    publicFootprint: "Listada no diretório Páginas Amarelas na categoria de mediadores imobiliários, com localização indicada em Palmarejo.",
+    onboardingPriority: "Média",
+    verification: standardVerification
+  },
+  {
+    id: "CV-AGENCY-CABOCAN",
+    name: "Cabocan, Lda",
+    role: "Imobiliária",
+    knownIslands: ["Sal"],
+    website: "",
+    sourceUrl: "https://www.paginasamarelas.cv/business-category/mediadores",
+    publicFootprint: "Listada no diretório Páginas Amarelas na categoria de mediadores, com localização indicada em Santa Maria, Sal.",
+    onboardingPriority: "Média",
+    verification: standardVerification
+  },
+  {
+    id: "CV-AGENCY-CIF",
+    name: "CIF - Construção Imobiliária e Mediação",
+    role: "Imobiliária",
+    knownIslands: ["Santiago"],
+    website: "",
+    sourceUrl: "https://www.paginasamarelas.cv/business-category/mediadores",
+    publicFootprint: "Listada no diretório Páginas Amarelas na categoria de mediadores, com localização indicada na Praia.",
+    onboardingPriority: "Alta",
+    verification: "Confirmar se a atividade atual inclui mediação imobiliária licenciada, além de construção, antes do onboarding."
   }
 ];
