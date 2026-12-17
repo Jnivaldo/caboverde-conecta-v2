@@ -2179,6 +2179,41 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     description: "Pequena empresa listada na área de construção e topografia, com localização indicada em Tabuadinha, Porto Novo. A grafia do nome foi mantida conforme a ficha consultada. Confirmar nome comercial, serviços, morada e contacto."
   },
 
+
+  {
+    id: "FUR-245", name: "Rotex – Construções e Serviços, Lda.",
+    category: "Materiais e equipamentos para construção civil",
+    island: "São Nicolau", municipality: "Ribeira Brava", location: "Ribeira Brava e Alto Saco, São Nicolau; sucursal também na Praia",
+    phone: "+238 235 18 26",
+    source: "https://www.paginasamarelas.cv/business-category/null/business-details/496342-rotex-construcoes-servicos-lda",
+    sourceLabel: "Páginas Amarelas · ficha comercial pública consultada em 17-12-2026",
+    description: "Empresa listada na área de materiais e equipamentos para construção, com presença indicada em Ribeira Brava e Alto Saco, na ilha de São Nicolau, e sucursal na Praia. A ficha publica telefone da sede em Ribeira Brava; confirmar catálogo, moradas e contacto comercial."
+  },
+  {
+    id: "FUR-246", name: "MJ Ribeira Grande",
+    category: "Materiais de construção e artigos para melhoria da habitação",
+    island: "Santo Antão", municipality: "Ribeira Grande", location: "Ribeira Grande, Santo Antão",
+    source: "https://www.google.com/maps/search/?api=1&query=MJ+Ribeira+Grande+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Loja local de materiais de construção identificada em Ribeira Grande. A ficha comercial não apresenta telefone direto; há referência pública a expedição de encomendas através dos Correios de Cabo Verde. Confirmar contacto, catálogo e condições de entrega antes da prospeção."
+  },
+  {
+    id: "FUR-247", name: "Construções – David de Jesus, Sociedade Unipessoal, Lda.",
+    category: "Construção civil e obras",
+    island: "Brava", municipality: "Brava", location: "Ilha Brava, Cabo Verde",
+    source: "https://igotci-backend.gov.cv/uploads/2_Rel_Pequen_Operadores_Titulo_Registo_Valido_Abr2025_4556400e3a.pdf",
+    sourceLabel: "IGOTCI · relação oficial de pequenos operadores com título de registo válido, abril de 2025",
+    description: "Empresa identificada no registo oficial de operadores de construção com localização na ilha Brava e título indicado como válido até 15-10-2027. O documento consultado não disponibiliza telefone ou morada detalhada; confirmar os dados junto da empresa antes de qualquer contacto comercial."
+  },
+  {
+    id: "FUR-248", name: "Construções – Roberto Pinto, Sociedade Unipessoal, Lda.",
+    category: "Construção civil e obras",
+    island: "Brava", municipality: "Brava", location: "Ilha Brava, Cabo Verde",
+    source: "https://igotci-backend.gov.cv/uploads/2_Rel_Pequen_Operadores_Titulo_Registo_Valido_Abr2025_4556400e3a.pdf",
+    sourceLabel: "IGOTCI · relação oficial de pequenos operadores com título de registo válido, abril de 2025",
+    description: "Empresa identificada no registo oficial de operadores de construção com localização na ilha Brava e título indicado como válido até 21-08-2027. O documento consultado não disponibiliza telefone ou morada detalhada; confirmar os dados junto da empresa antes de qualquer contacto comercial."
+  },
+
 ];
 
 export const furnitureDirectoryResearchNotes = {
