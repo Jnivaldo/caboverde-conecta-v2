@@ -2722,6 +2722,19 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Website público da empresa · apresentação, serviços e contactos",
     notes: "Página pública apresenta a Smarde Solutions como startup cabo-verdiana de consultoria de vendas, marketing, branding, gestão de redes sociais, design gráfico e webdesign. Publica telefone, email e localização em São Filipe. A página não fornece morada de rua; confirmar atividade e contacto antes de abordagem."
   },
+
+  {
+    id: "CV-NAT-0230",
+    name: "Produtos Locais — Neemias",
+    category: "Artesanato, produtos locais e artigos tradicionais",
+    island: "Fogo",
+    municipality: "São Filipe",
+    location: "Campanas de Baixo, Chã das Caldeiras, São Filipe, ilha do Fogo, Cabo Verde",
+    phone: "+238 976 66 27",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Produtos+Locais+Neemias+Campanas+de+Baixo+Fogo",
+    sourceLabel: "Ficha comercial pública em mapas · contacto e localização publicados",
+    notes: "Ficha comercial em mapas identifica Produtos Locais — Neemias como negócio de artesanato em Campanas de Baixo e publica o telefone +238 976 66 27. A descrição pública associa a atividade a produtos tradicionais e trabalhos em pedra vulcânica. Não foi encontrada página própria; confirmar diretamente catálogo, contacto e atividade atual antes de abordagem."
+  },
 ]; 
 
 export const nationalProspectingResearchMeta = {
