@@ -2661,6 +2661,67 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Website oficial IMPAR Seguros · página de contactos e endereços",
     notes: "O website oficial da seguradora publica a agência de Ribeira Brava, a morada Rua Dr. José Dias e os dois contactos telefónicos. Registada como presença local da empresa, não como seguradora independente."
   },
+
+  {
+    id: "CV-NAT-0225",
+    name: "Auto Mais, Lda.",
+    category: "Comércio de automóveis, acessórios e peças",
+    island: "São Nicolau",
+    municipality: "Ribeira Brava",
+    location: "Alto Saco, Ribeira Brava, ilha de São Nicolau, Cabo Verde",
+    phone: "+238 236 13 96",
+    sourceUrl: "https://www.paginasamarelas.cv/business-category/automoveis-acessorios-e-pecas/business-details/461937-auto-mais-lda",
+    sourceLabel: "Páginas Amarelas de Cabo Verde · ficha comercial pública",
+    notes: "Ficha comercial identifica a Auto Mais, Lda. na categoria de automóveis, acessórios e peças, em Alto Saco, São Nicolau, e publica o telefone +238 236 13 96. O diretório assinala o negócio como não verificado; confirmar atividade e contacto antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0226",
+    name: "Boutique Brasil, Sociedade Unipessoal, Lda.",
+    category: "Boutique e comércio de vestuário",
+    island: "São Nicolau",
+    municipality: "Tarrafal de São Nicolau",
+    location: "Rua de São Francisco, Telha, Tarrafal de São Nicolau, Cabo Verde",
+    phone: "+238 236 12 98 / +238 236 16 89 / +238 985 78 49 / +238 996 81 83",
+    sourceUrl: "https://www.paginasamarelas.cv/business-category/null/business-details/329077-boutique-brasil-sociedade-unipessoal-lda",
+    sourceLabel: "Páginas Amarelas de Cabo Verde · ficha comercial pública",
+    notes: "Ficha comercial identifica a sociedade na categoria de boutiques, com localização na Rua de São Francisco, Telha, e quatro contactos publicados. O diretório assinala o negócio como não verificado; confirmar os números e a atividade atual."
+  },
+  {
+    id: "CV-NAT-0227",
+    name: "A Grelha — Tarrafal de São Nicolau",
+    category: "Restauração e refeições grelhadas",
+    island: "São Nicolau",
+    municipality: "Tarrafal de São Nicolau",
+    location: "Tarrafal de São Nicolau, ilha de São Nicolau, Cabo Verde",
+    phone: "+238 596 42 62",
+    sourceUrl: "https://www.paginasamarelas.cv/business-category/restaurantes/business-details/518305-a-grelha-tarrafal-de-sao-nicolau",
+    sourceLabel: "Páginas Amarelas de Cabo Verde · ficha comercial pública",
+    notes: "Ficha comercial lista o restaurante A Grelha no Tarrafal de São Nicolau e publica o telefone +238 596 42 62. A localização detalhada não está disponível na ficha; confirmar morada e atividade antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0228",
+    name: "António Lopes Évora",
+    category: "Restauração",
+    island: "São Nicolau",
+    municipality: "Tarrafal de São Nicolau",
+    location: "Tarrafal de São Nicolau, ilha de São Nicolau, Cabo Verde",
+    phone: "+238 977 05 97",
+    sourceUrl: "https://www.paginasamarelas.cv/business-category/null/business-details/441250-antonio-lopes-evora",
+    sourceLabel: "Páginas Amarelas de Cabo Verde · ficha comercial pública",
+    notes: "Ficha comercial lista António Lopes Évora na categoria de restaurantes, no Tarrafal de São Nicolau, com contacto móvel publicado. A localização detalhada e o nome comercial do estabelecimento não estão especificados; confirmar diretamente."
+  },
+  {
+    id: "CV-NAT-0229",
+    name: "Smarde Solutions",
+    category: "Consultoria comercial, marketing, design e comunicação",
+    island: "Fogo",
+    municipality: "São Filipe",
+    location: "São Filipe, ilha do Fogo, Cabo Verde",
+    phone: "+238 587 49 60",
+    sourceUrl: "https://smardesolutions.my.canva.site/",
+    sourceLabel: "Website público da empresa · apresentação, serviços e contactos",
+    notes: "Página pública apresenta a Smarde Solutions como startup cabo-verdiana de consultoria de vendas, marketing, branding, gestão de redes sociais, design gráfico e webdesign. Publica telefone, email e localização em São Filipe. A página não fornece morada de rua; confirmar atividade e contacto antes de abordagem."
+  },
 ]; 
 
 export const nationalProspectingResearchMeta = {
