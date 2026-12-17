@@ -561,8 +561,8 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     municipality: "Sal Rei",
     location: "Rua 4 de Julho, Sal Rei, Boa Vista, Cabo Verde",
     phone: "+238 939 33 70",
-    sourceUrl: "https://www.oncarus.com/",
-    sourceLabel: "Website empresarial e ficha pública de negócio",
+    sourceUrl: "",
+    sourceLabel: "Ficha pública de negócio (listagem local)",
     notes: "Contacto e localização associados à empresa em Sal Rei; verificar diretamente antes de abordagem comercial."
   },
   {
@@ -573,8 +573,8 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     municipality: "Sal Rei",
     location: "Sal Rei, ilha da Boa Vista, Cabo Verde",
     phone: "+238 973 92 66",
-    sourceUrl: "https://www.autovilla.cv/",
-    sourceLabel: "Website empresarial e ficha pública de negócio",
+    sourceUrl: "",
+    sourceLabel: "Ficha pública de negócio (listagem local)",
     notes: "Contacto telefónico publicado em ficha de negócio; confirmar endereço exato e disponibilidade."
   },
   {
@@ -585,8 +585,8 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     municipality: "Sal Rei",
     location: "Largo Santa Isabel, Sal Rei, Boa Vista, Cabo Verde",
     phone: "+238 997 48 63",
-    sourceUrl: "https://www.laperlarentacar.com/",
-    sourceLabel: "Website empresarial e ficha pública de negócio",
+    sourceUrl: "",
+    sourceLabel: "Ficha pública de negócio (listagem local)",
     notes: "Agência de aluguer de viaturas identificada em Sal Rei; confirmar contacto antes de prospeção."
   },
   {
@@ -609,8 +609,8 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     municipality: "Sal Rei",
     location: "Avenida 4 de Julho, Sal Rei, Boa Vista, Cabo Verde",
     phone: "+238 958 27 03",
-    sourceUrl: "https://www.turismo.cv/page/rent-car",
-    sourceLabel: "Ficha pública de negócio; diretório de turismo consultado para contexto do setor",
+    sourceUrl: "",
+    sourceLabel: "Ficha pública de negócio (listagem local)",
     notes: "Telefone e localização obtidos em ficha pública de negócio; confirmar contacto e operação."
   },
   {
@@ -621,8 +621,8 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     municipality: "Sal Rei",
     location: "Rua do Polidesportivo, Sal Rei, Boa Vista, Cabo Verde",
     phone: "+238 992 48 72",
-    sourceUrl: "https://www.turismo.cv/",
-    sourceLabel: "Ficha pública de negócio",
+    sourceUrl: "",
+    sourceLabel: "Ficha pública de negócio (listagem local)",
     notes: "Telefone e localização publicados em ficha de negócio; confirmar diretamente antes de prospeção."
   },
   {
