@@ -45,6 +45,8 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     sourceUrl: "https://casacaboverde.com/pt/agents",
     publicFootprint: "Fonte independente acompanha mais de uma centena de anúncios atribuídos à agência.",
     onboardingPriority: "Alta",
+    licenceValidUntil: "2030-06-02",
+    licenceRegistrySnapshot: "2026-02",
     verification: "Confirmar site oficial, entidade, licença aplicável e autorização para publicação de cada oferta."
   },
   {
@@ -155,6 +157,8 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf#page=1",
     publicFootprint: "Consta da relação oficial de empresas licenciadas consultada em fevereiro de 2026, com município do Maio e validade indicada até 07/05/2028.",
     onboardingPriority: "Alta",
+    licenceValidUntil: "2028-05-07",
+    licenceRegistrySnapshot: "2026-02",
     verification: "Reconfirmar validade e dados diretamente no IGOTCI antes de ativar conta profissional."
   },
   {
@@ -166,6 +170,8 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf#page=1",
     publicFootprint: "Consta da relação oficial consultada em fevereiro de 2026, com município de São Vicente e validade indicada até 02/06/2028.",
     onboardingPriority: "Alta",
+    licenceValidUntil: "2028-06-02",
+    licenceRegistrySnapshot: "2026-02",
     verification: "Reconfirmar validade, marca comercial e contactos junto da empresa e do IGOTCI."
   },
   {
@@ -177,6 +183,8 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf#page=1",
     publicFootprint: "Consta da relação oficial consultada em fevereiro de 2026, com município do Sal e validade indicada até 17/06/2028.",
     onboardingPriority: "Alta",
+    licenceValidUntil: "2028-06-17",
+    licenceRegistrySnapshot: "2026-02",
     verification: "Reconfirmar validade, contactos e nome comercial antes do contacto comercial."
   },
   {
@@ -188,6 +196,8 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf#page=1",
     publicFootprint: "Consta da relação oficial consultada em fevereiro de 2026, com município do Sal e validade indicada até 06/05/2030.",
     onboardingPriority: "Alta",
+    licenceValidUntil: "2030-05-06",
+    licenceRegistrySnapshot: "2026-02",
     verification: "Reconfirmar validade, contactos e atividade efetiva junto da entidade."
   },
   {
@@ -199,6 +209,8 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf#page=1",
     publicFootprint: "Consta da relação oficial consultada em fevereiro de 2026, com município da Boa Vista e validade indicada até 21/11/2030.",
     onboardingPriority: "Alta",
+    licenceValidUntil: "2030-11-21",
+    licenceRegistrySnapshot: "2026-02",
     verification: "Reconfirmar validade, contactos e carteira atual junto da empresa e do IGOTCI."
   },
   {
@@ -210,6 +222,8 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf#page=1",
     publicFootprint: "Consta da relação oficial consultada em fevereiro de 2026, com município da Praia e validade indicada até 29/01/2030.",
     onboardingPriority: "Alta",
+    licenceValidUntil: "2030-01-29",
+    licenceRegistrySnapshot: "2026-02",
     verification: "Reconfirmar validade, contactos e atividade antes do onboarding."
   },
   {
@@ -221,6 +235,8 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf#page=1",
     publicFootprint: "Consta da relação oficial de fevereiro de 2026, com município de São Vicente e validade indicada até 04/11/2030; a Câmara de Comércio também apresenta a AMICV como membro ativo.",
     onboardingPriority: "Alta",
+    licenceValidUntil: "2030-11-04",
+    licenceRegistrySnapshot: "2026-02",
     verification: "Confirmar se a marca AMICV corresponde exatamente à entidade licenciada e validar representante e autorização dos anúncios."
   },
 
@@ -244,6 +260,8 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     sourceUrl: "https://cv.agentiz.com/en/agencies",
     publicFootprint: "Perfil de agência listado no diretório Agentiz, com localização indicada em Espargos.",
     onboardingPriority: "Média",
+    licenceValidUntil: "2027-05-01",
+    licenceRegistrySnapshot: "2026-02",
     verification: standardVerification
   },
   {
@@ -277,6 +295,8 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     sourceUrl: "https://cv.agentiz.com/en/agencies",
     publicFootprint: "Perfil de agência listado no diretório Agentiz, com localização indicada na Praia.",
     onboardingPriority: "Alta",
+    licenceValidUntil: "2027-05-29",
+    licenceRegistrySnapshot: "2026-02",
     verification: standardVerification
   },
   {
@@ -432,6 +452,8 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     sourceUrl: "https://www.vitoriacaboverde.com/quem-somos",
     publicFootprint: "Empresa constituída na Praia; apresenta construção de edifícios, loteamentos, mediação e promoção de empreendimentos.",
     onboardingPriority: "Alta",
+    licenceValidUntil: "2027-08-30",
+    licenceRegistrySnapshot: "2026-02",
     verification: "Confirmar alvará de construção, licença de mediação aplicável e portefólio atualmente disponível."
   },
   {
