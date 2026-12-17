@@ -2019,6 +2019,17 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
     description: "Atelier de design independente em Mindelo, com serviços referenciados de design de interiores, decoração e design de moda. Potencial anunciante na área de profissionais criativos e serviços para casa e empresas. Confirmar portefólio, âmbito atual dos serviços e contacto."
   },
+  {
+    id: "FUR-228", name: "Art D’Cretcheu",
+    category: "Artesanato cabo-verdiano, comércio justo e produtos de artistas locais",
+    island: "São Vicente", municipality: "Mindelo", location: "Mindelo; localização física a reconfirmar após mudança reportada do Centro Cultural do Mindelo para o Museu do Mar",
+    phone: "+238 959 85 76",
+    email: "artdcretcheu@gmail.com",
+    source: "https://www.futuroscriativos.org/iniciativas/art-dcretcheu/",
+    sourceLabel: "Futuros Criativos · perfil da iniciativa; cruzado com publicações e diretórios locais consultados em 17-12-2026",
+    description: "Loja de comércio justo fundada por Dilma Gomes, dedicada à divulgação e venda de artesanato produzido no arquipélago e de peças de artistas locais das várias ilhas. É um potencial anunciante e ponto de contacto para produtores artesanais. Atenção: existem referências públicas a uma mudança de espaço após danos no edifício do Centro Cultural do Mindelo; confirmar morada e funcionamento atuais antes de qualquer contacto ou divulgação."
+  },
+
 ];
 
 export const furnitureDirectoryResearchNotes = {
