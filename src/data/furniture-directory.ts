@@ -1837,6 +1837,33 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     description: "Artesã da Brava identificada publicamente pelo trabalho em rendas, bordados, costura e outras peças artesanais, com distribuição das criações na ilha e fora dela. A notícia é de 2023 e não publica contacto direto nem morada precisa; registo de prospeção de baixa confiança, sujeito a confirmação local da atividade atual."
   },
 
+  {
+    id: "FUR-208", name: "Oficina Raiz de Terra",
+    category: "Reparação, restauro e conservação de mobiliário",
+    island: "São Nicolau", municipality: "Ribeira Brava", location: "Fajã de Baixo, São Nicolau (referência JMXG+CG6)",
+    phone: "+238 237 14 84",
+    source: "https://www.google.com/maps/search/?api=1&query=Oficina+Raiz+de+Terra+Faja+de+Baixo+Sao+Nicolau",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Pequena oficina identificada como serviço de reparação e restauro de mobiliário em Fajã de Baixo, ilha de São Nicolau. A ficha comercial publica telefone e referência de localização. A presença digital é limitada; confirmar diretamente os serviços, horário e atividade atual."
+  },
+  {
+    id: "FUR-209", name: "Artesanato con amor",
+    category: "Artesanato, artigos decorativos e lembranças",
+    island: "Maio", municipality: "Vila do Maio", location: "Vila do Maio (Porto Inglês), ilha do Maio",
+    phone: "+238 592 33 74",
+    source: "https://www.google.com/maps/search/?api=1&query=Artesanato+con+amor+Vila+do+Maio",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Pequeno negócio de artesanato em Vila do Maio, com telefone publicado e horário semanal indicado na ficha comercial. Não foi encontrado catálogo ou informação suficiente sobre as peças produzidas; confirmar se fabrica artigos próprios ou comercializa trabalhos de outros artesãos."
+  },
+  {
+    id: "FUR-210", name: "Maria de Lourdes Delgado — Rendas, Bordados e Acessórios",
+    category: "Têxteis artesanais, rendas, bordados e confeção",
+    island: "São Nicolau", municipality: "Ribeira Brava", location: "São Nicolau (morada exata não publicada); participa na feira URDI, em Mindelo",
+    source: "https://mindelinsite.com/cultura/artesas-destacam-dificuldades-na-aquisicao-de-materiais-e-importancia-da-urdi-para-divulgar-os-seus-trabalhos/",
+    sourceLabel: "Mindel Insite · reportagem publicada em dezembro de 2026",
+    description: "Artesã de São Nicolau que confeciona roupas de renda para crianças, mulheres e homens, acessórios e bordados, combinando rendas com diferentes tecidos. A reportagem recente identifica a artesã e descreve participação recorrente na feira URDI e desfiles das suas criações. Não foi localizado contacto direto; registo para prospeção através de organização de artesãos/URDI, com atividade a reconfirmar."
+  },
+
 ];
 
 export const furnitureDirectoryResearchNotes = {
