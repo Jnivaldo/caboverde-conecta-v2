@@ -2,3 +2,10 @@
 .company-directory-licence{margin:0!important;padding:.55rem .65rem;border:1px solid #52627a;border-radius:8px;background:#192a40;color:#d6e0ed!important;font-size:.72rem!important}.company-directory-licence strong{color:#fff}
 
 @media(max-width:900px) and (min-width:701px){.company-directory-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.company-directory-request-links{display:flex;flex-wrap:wrap;gap:.45rem .8rem;padding-top:.7rem;border-top:1px solid #33445b}
+.company-directory-request-links a{color:#8ee5c7;font-size:.72rem;font-weight:750;text-decoration:none}
+.company-directory-request-links a:hover{text-decoration:underline}
+.company-directory-info{max-width:100%;text-align:right}
+.company-directory-publish{justify-self:start;margin-top:.7rem;padding:.72rem 1rem;border:1px solid #3f9f83;border-radius:10px;background:#123a35;color:#d9fff0;font:inherit;font-weight:800;cursor:pointer}
+@media(max-width:480px){.company-directory-card-top{align-items:flex-start;flex-direction:column}.company-directory-info{text-align:left}}
