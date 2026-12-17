@@ -847,6 +847,27 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     description: "Ficha comercial identifica um estabelecimento em Assomada e publica telefone móvel. O nome indica serviços combinados de carpintaria, marcenaria, serralharia e alumínio; confirmar atividade e âmbito dos serviços.",
   },
 
+  {
+    id: "FUR-099", name: "Oficina Ady — Carpintaria, Marcenaria e Serralharia",
+    category: "Carpintaria, marcenaria e serralharia",
+    island: "Santiago", municipality: "Praia", location: "Praia, ilha de Santiago",
+    website: "http://www.adymobilhario.com/",
+    source: "https://www.furniture1000.com/CV/Praia/1179759658729406/Ofecina-de-carpintaria%2C-Marcenaria-e-selelharia-Ady",
+    sourceLabel: "Furniture1000 · perfil comercial público · " + researchDate,
+    description: "Perfil comercial identifica uma oficina de carpintaria, marcenaria e serralharia em Praia e indica o website adymobilhario.com. A grafia do nome e a disponibilidade atual do website devem ser confirmadas.",
+  },
+  {
+    id: "FUR-100", name: "Casanova-Interiores",
+    category: "Interiores, decoração e revestimentos para mobiliário",
+    island: "Santiago", municipality: "Praia", location: "Zona Industrial, Tira Chapéu, Praia",
+    phone: "+238 261 63 24",
+    email: "praia@casanovainteriores.cv",
+    website: "https://www.casanova-interiores.com/",
+    source: "https://www.casanova-interiores.com/contatos/",
+    sourceLabel: "Website oficial Casanova-Interiores · " + researchDate,
+    description: "Empresa de soluções de interiores, decoração e revestimentos, incluindo revestimentos para mobiliário. Website oficial publica telefone, email e sede na Zona Industrial de Tira Chapéu; também indica presença comercial em Santa Maria, Sal.",
+  },
+
 ];
 
 export const furnitureDirectoryResearchNotes = {
