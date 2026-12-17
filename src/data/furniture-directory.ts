@@ -363,8 +363,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     source: "https://www.google.com/maps/search/?api=1&query=Oficina+Carpintaria+Interilhas+Praia+Cabo+Verde",
     sourceLabel: "Ficha comercial pública em mapas · " + researchDate,
     description: "Oficina referenciada publicamente como carpintaria e fabricante de mobiliário. Confirmar diretamente os tipos de trabalho, prazos e disponibilidade.",
-  },,
-
+  },
   {
     id: "FUR-042", name: "D'Kaza — Indústria de Mobiliário",
     category: "Fabrico industrial de mobiliário e projetos por medida",
