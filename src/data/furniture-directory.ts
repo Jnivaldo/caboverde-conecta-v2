@@ -632,6 +632,51 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     sourceLabel: "Diretório Cabo Verde · reportagem A Nação · " + researchDate,
     description: "Empresa de fabrico de mobiliário a partir de paletes, incluindo móveis para quarto, cozinha e sala. Reportagem publicada em 2023 descreve o trabalho de Carlos Manuel Tavares e a parceria que deu origem à empresa. Contacto telefónico encontrado em perfil comercial; confirmar atividade e contacto antes de divulgação.",
   },
+  {
+    id: "FUR-075", name: "Carpintaria Soares & Delgado",
+    category: "Carpintaria e marcenaria",
+    island: "Santiago", municipality: "Tarrafal", location: "Rua Nhô Djilipse, Tarrafal",
+    phone: "+238 973 81 86",
+    source: "https://www.google.com/maps/search/?api=1&query=Carpintaria+Soares+%26+Delgado+Tarrafal+Cabo+Verde",
+    sourceLabel: "Perfil comercial em mapas · " + researchDate,
+    description: "Oficina de carpintaria identificada em Tarrafal, com morada na Rua Nhô Djilipse e telefone publicado. Serviços específicos e atividade atual carecem de confirmação direta.",
+  },
+  {
+    id: "FUR-076", name: "JC-Marcenaria, Lda. & Oficina Zezi",
+    category: "Marcenaria e fabrico de mobiliário",
+    island: "Santiago", municipality: "Praia", location: "Praia, Santiago",
+    phone: "+238 984 42 55",
+    source: "https://www.google.com/maps/search/?api=1&query=JC-Marcenaria+Lda+Oficina+Zezi+Praia+Cabo+Verde",
+    sourceLabel: "Perfil comercial em mapas · " + researchDate,
+    description: "Negócio de marcenaria identificado na Praia, com telefone público. Morada detalhada, portefólio e atividade atual ainda por confirmar.",
+  },
+  {
+    id: "FUR-077", name: "Assis Carpintaria",
+    category: "Carpintaria",
+    island: "Santiago", municipality: "Praia", location: "Praia, Santiago",
+    phone: "+238 954 75 78",
+    source: "https://www.google.com/maps/search/?api=1&query=Assis+Carpintaria+Praia+Cabo+Verde",
+    sourceLabel: "Perfil comercial em mapas · " + researchDate,
+    description: "Serviço de carpintaria identificado na Praia, com telefone público. Morada exata, especialidades e atividade atual carecem de confirmação.",
+  },
+  {
+    id: "FUR-078", name: "Carpintaria com Amor",
+    category: "Carpintaria",
+    island: "Santiago", municipality: "Praia", location: "Praia, Santiago",
+    phone: "+238 516 48 15",
+    source: "https://www.google.com/maps/search/?api=1&query=Carpintaria+com+Amor+Praia+Cabo+Verde",
+    sourceLabel: "Perfil comercial em mapas · " + researchDate,
+    description: "Negócio de carpintaria identificado na Praia, com telefone público. Morada exata, serviços e atividade atual ainda por confirmar.",
+  },
+  {
+    id: "FUR-079", name: "Oficina de Carpintaria — Paúl",
+    category: "Carpintaria e trabalhos em madeira",
+    island: "Santo Antão", municipality: "Paúl", location: "Paúl, Santo Antão (código de localização 4XXM+PQP)",
+    source: "https://www.google.com/maps/search/?api=1&query=4XXM%2BPQP+Paul+Santo+Antao+Cabo+Verde",
+    sourceLabel: "Perfil de local em mapas · " + researchDate,
+    description: "Oficina de carpintaria identificada no município do Paúl. O perfil público não apresenta telefone, website ou horário; nome comercial específico e serviços devem ser confirmados presencialmente.",
+  },
+
 ];
 
 export const furnitureDirectoryResearchNotes = {
