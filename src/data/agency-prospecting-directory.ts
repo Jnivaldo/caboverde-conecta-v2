@@ -1,10 +1,12 @@
 /**
- * Prospecting directory of real-estate agencies and property developers
- * with a public source reference or official registry entry in Cabo Verde.
+ * Editorial directory of Cabo Verde businesses and sector references.
  *
- * These are B2B onboarding leads, not endorsements or verified licence records.
- * Before account activation, verify legal identity, current licence where
- * applicable, representative authority, contact details and consent to publish.
+ * Entries are based on the public source recorded in each item. Inclusion is
+ * for discovery only: it is not an endorsement, partnership, live-status
+ * check, licence confirmation, or evidence that the business manages this page.
+ * Public-source facts may be displayed without requiring prior account creation,
+ * commercial adhesion, payment, or a claim. Keep source URLs attached to entries.
+ * Do not add private personal data, unsupported claims, or third-party media.
  */
 
 export type AgencyProspect = {
@@ -22,7 +24,7 @@ export type AgencyProspect = {
 };
 
 const standardVerification =
-  "Lead de prospeção, não validação de licença. Confirmar entidade legal, licença aplicável, representante, contactos e autorização para cada anúncio antes do onboarding.";
+  "Referência editorial baseada em fonte pública. A inclusão não confirma atividade atual, licença, disponibilidade, parceria ou gestão desta ficha pela empresa.";
 
 export const agencyProspectingDirectory: AgencyProspect[] = [
   {
