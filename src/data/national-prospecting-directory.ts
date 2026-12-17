@@ -2612,6 +2612,55 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Tripadvisor · ficha pública de restaurante com telefone e morada · consultada em 17-12-2026",
     notes: "Ficha pública de restaurante apresenta o telefone +238 951 96 88 e a morada Avenida Amílcar Cabral 238, Vila do Maio. Confirmar contacto e atividade atual antes de abordagem comercial."
   },
+
+  {
+    id: "CV-NAT-0221",
+    name: "Fogo TV, Lda.",
+    category: "Instalações elétricas e serviços técnicos",
+    island: "Fogo",
+    municipality: "São Filipe",
+    location: "São Filipe, ilha do Fogo, Cabo Verde",
+    phone: "+238 912 22 35 / +238 971 09 68",
+    sourceUrl: "https://www.paginasamarelas.cv/business-category/instalacoes-electricas/business-details/517219-fogo-tv-lda",
+    sourceLabel: "Páginas Amarelas de Cabo Verde · ficha comercial pública",
+    notes: "Ficha comercial lista Fogo TV, Lda. na categoria de instalações elétricas, em São Filipe, com dois contactos móveis. Negócio assinalado como não verificado pelo diretório; confirmar identidade, especialidades e atividade atual antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0222",
+    name: "SUCLA, Lda.",
+    category: "Indústria, transformação e conserva de pescado",
+    island: "São Nicolau",
+    municipality: "Tarrafal de São Nicolau",
+    location: "Tarrafal de São Nicolau, ilha de São Nicolau, Cabo Verde",
+    phone: "+238 236 11 82",
+    sourceUrl: "https://www.camara.cv/associados/vitrina-de-associados/sucla-lda/",
+    sourceLabel: "Câmara de Comércio de Barlavento · vitrina oficial de associados · situação indicada como ativa",
+    notes: "Ficha institucional identifica a SUCLA, Lda. como empresa de indústria, transformação e conserva de pescado, com situação indicada como Ativo, telefone e localização no Tarrafal de São Nicolau."
+  },
+  {
+    id: "CV-NAT-0223",
+    name: "Escola de Condução Morais e Graça, Soc. Unip., Lda.",
+    category: "Formação e escola de condução",
+    island: "São Nicolau",
+    municipality: "Ribeira Brava",
+    location: "Ribeira Brava, ilha de São Nicolau, Cabo Verde",
+    phone: "+238 235 24 84",
+    sourceUrl: "https://www.camara.cv/associados/vitrina-de-associados/escola-de-conducao-morais-e-graca-soc-unip-lda/",
+    sourceLabel: "Câmara de Comércio de Barlavento · vitrina oficial de associados · situação indicada como ativa",
+    notes: "Ficha institucional identifica formação para cartas de condução de ligeiros, pesados e motociclos, com situação indicada como Ativo e contacto telefónico publicado."
+  },
+  {
+    id: "CV-NAT-0224",
+    name: "IMPAR Seguros — Agência de Ribeira Brava",
+    category: "Seguros e serviços financeiros",
+    island: "São Nicolau",
+    municipality: "Ribeira Brava",
+    location: "Rua Dr. José Dias, Ribeira Brava, ilha de São Nicolau, Cabo Verde",
+    phone: "+238 235 14 53 / +238 982 83 21",
+    sourceUrl: "https://impar.cv/contactos/enderecos",
+    sourceLabel: "Website oficial IMPAR Seguros · página de contactos e endereços",
+    notes: "O website oficial da seguradora publica a agência de Ribeira Brava, a morada Rua Dr. José Dias e os dois contactos telefónicos. Registada como presença local da empresa, não como seguradora independente."
+  },
 ]; 
 
 export const nationalProspectingResearchMeta = {
