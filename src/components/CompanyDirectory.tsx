@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 import { agencyProspectingDirectory } from "../data/agency-prospecting-directory";
 import "./CompanyDirectory.css";
 
-const normalize = (value: string) => value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLocaleLowerCase("pt").trim();
+const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt").trim();
 
 export default function CompanyDirectory() {
   const [query, setQuery] = useState("");
