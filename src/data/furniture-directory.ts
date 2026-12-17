@@ -498,7 +498,6 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     category: "Comércio de mobiliário, sofás, cadeiras e iluminação decorativa",
     island: "São Vicente", municipality: "Mindelo", location: "Fonte Meio, Largo atrás da Enacol, Mindelo",
     phone: "+238 232 69 22", email: "hello@aoc.cv",
-    website: "https://www.aoc.cv/",
     source: "https://www.camara.cv/associados/vitrina-de-associados/art-afficial-concept-soc-unip-lda/",
     sourceLabel: "Câmara de Comércio de Barlavento · " + researchDate,
     description: "A ficha empresarial inclui importação e comércio de mobiliário, sofás, cadeiras e iluminação decorativa; situação indicada como ativa.",
