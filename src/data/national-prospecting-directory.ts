@@ -1635,6 +1635,67 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Visit Santo Antão · ficha de produtos locais",
     notes: "Ficha turística identifica a empresa, localização, contacto, produção de doces e licores com ingredientes de Santo Antão, e serviços de restauração e animação turística."
   },
+
+  {
+    id: "CV-NAT-0139",
+    name: "G Family Investimentos, Lda.",
+    category: "Construção civil e obras",
+    island: "Fogo",
+    municipality: "São Filipe",
+    location: "Santa Marta, São Filipe, ilha do Fogo",
+    phone: "+238 975 67 42",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=G+Family+Investimentos+Santa+Marta+Sao+Filipe+Fogo",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    notes: "Ficha comercial local identifica uma empresa de construção em Santa Marta, São Filipe, e publica o telefone +238 975 67 42. Não foi encontrada página institucional independente; confirmar identidade jurídica, especialidades e atividade atual antes de contacto comercial."
+  },
+  {
+    id: "CV-NAT-0140",
+    name: "Tanque Monte Grande Fogo",
+    category: "Construção civil e obras",
+    island: "Fogo",
+    municipality: "São Filipe",
+    location: "Patim / Monte Grande, São Filipe, ilha do Fogo",
+    phone: "+238 970 86 87",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Tanque+Monte+Grande+Fogo+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    notes: "Ficha comercial local apresenta um prestador de construção/edificação na zona de Patim, Monte Grande, e publica o telefone +238 970 86 87. A designação pode corresponder a nome comercial local; confirmar responsável, serviços e atividade atual."
+  },
+  {
+    id: "CV-NAT-0141",
+    name: "CM - Construções",
+    category: "Construção civil, projetos, reabilitação e remodelação",
+    island: "São Nicolau",
+    municipality: "Tarrafal de São Nicolau",
+    location: "Telha, Tarrafal de São Nicolau, ilha de São Nicolau",
+    phone: "+238 988 69 53",
+    sourceUrl: "https://cv.linkedin.com/company/cm-constru%C3%A7%C3%B5es",
+    sourceLabel: "Página pública da empresa no LinkedIn · apresentação e contactos",
+    notes: "A página pública da empresa identifica a sede em Telha, Tarrafal de São Nicolau, telefone +238 988 69 53 e serviços de conceção de projetos, construção nova, reabilitação, remodelação e decoração. A empresa apresenta-se como pequena empresa local; confirmar disponibilidade e contacto antes da prospeção."
+  },
+  {
+    id: "CV-NAT-0142",
+    name: "Valdes, Lda.",
+    category: "Construção civil e arquitetura",
+    island: "São Nicolau",
+    municipality: "Tarrafal de São Nicolau",
+    location: "Telha, em frente ao Cais de Cabotagem, Tarrafal de São Nicolau",
+    phone: "+238 523 12 41",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Valdes+Lda+Telha+Tarrafal+Sao+Nicolau",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    notes: "Ficha comercial local lista a empresa nas categorias de empreiteiro geral e arquitetura, com endereço em Telha, em frente ao Cais de Cabotagem, e telefone +238 523 12 41. Confirmar serviços efetivamente prestados, identidade e atividade atual."
+  },
+  {
+    id: "CV-NAT-0143",
+    name: "Djabraba's Eco-Lodge",
+    category: "Alojamento turístico e hospedagem",
+    island: "Brava",
+    municipality: "Nova Sintra",
+    location: "Vila Nova Sintra, ilha Brava",
+    phone: "+238 979 49 34",
+    sourceUrl: "https://www.caboverde-info.com/Ilhas/Brava/Nova-Sintra/Djabraba-s-Eco-Lodge",
+    sourceLabel: "Cabo Verde Info · ficha de alojamento; contacto corroborado por plataformas turísticas",
+    notes: "Ficha turística publica a localização em Vila Nova Sintra e o telefone móvel +238 979 49 34. Alojamento também aparece em plataformas de hospedagem com o mesmo contacto e localização. Registo para apresentação e contacto direto, sem intermediação de reservas pelo CaboVerde Conecta; confirmar disponibilidade e contacto antes da abordagem."
+  },
 ];
 
 export const nationalProspectingResearchMeta = {
