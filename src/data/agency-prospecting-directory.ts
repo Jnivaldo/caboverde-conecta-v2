@@ -600,8 +600,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     publicFootprint: "Nome incluído na relação oficial de empresas detentoras de alvará consultada em fevereiro de 2026.",
     onboardingPriority: "Média",
     verification: "Confirmar presença e atividade em Cabo Verde, alvará atual e eventual carteira de imóveis próprios."
-  }
-
+  },
   {
     id: "CV-IGOTCI-FAROL",
     name: "FAROL Mediação Imobiliária, Lda",
@@ -610,7 +609,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: São Vicente.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "20/06/2028",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 20/06/2028. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -623,7 +622,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Sal.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "29/09/2029",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 29/09/2029. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -636,7 +635,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Santiago.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "25/01/2027",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 25/01/2027. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -649,7 +648,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Santiago.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "21/02/2027",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 21/02/2027. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -662,7 +661,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Sal.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "21/04/2027",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 21/04/2027. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -675,7 +674,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Santiago.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "27/04/2027",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 27/04/2027. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -688,7 +687,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Santiago.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "27/04/2027",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 27/04/2027. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -701,7 +700,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Santiago.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "22/05/2027",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 22/05/2027. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -714,7 +713,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Santiago.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "06/06/2027",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 06/06/2027. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -727,7 +726,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Santiago.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "03/05/2027",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 03/05/2027. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -740,7 +739,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Sal.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "17/07/2027",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 17/07/2027. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -753,7 +752,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Santiago.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "16/08/2027",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 16/08/2027. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -766,7 +765,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Sal.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "21/03/2028",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 21/03/2028. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -779,7 +778,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Santiago.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "17/04/2028",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 17/04/2028. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -792,7 +791,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Sal.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "08/05/2028",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 08/05/2028. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -805,7 +804,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Sal.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "18/06/2028",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 18/06/2028. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -818,7 +817,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Boa Vista.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "15/08/2028",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 15/08/2028. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -831,7 +830,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Santiago.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "21/08/2028",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 21/08/2028. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -844,7 +843,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Sal.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "02/11/2028",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 02/11/2028. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -857,7 +856,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Sal.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "24/04/2029",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 24/04/2029. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -870,7 +869,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Sal.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "08/09/2029",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 08/09/2029. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -883,7 +882,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Santiago.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "11/09/2029",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 11/09/2029. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -896,7 +895,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Sal.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "15/01/2030",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 15/01/2030. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -909,7 +908,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Sal.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "30/03/2030",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 30/03/2030. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -922,7 +921,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: São Vicente.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "30/03/2030",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 30/03/2030. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -935,7 +934,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Sal.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "10/04/2030",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 10/04/2030. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -948,7 +947,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Sal.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "06/05/2030",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 06/05/2030. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -961,7 +960,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Santiago.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "08/05/2030",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 08/05/2030. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -974,7 +973,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Sal.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "04/05/2030",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 04/05/2030. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -987,7 +986,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Santiago.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "08/07/2030",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 08/07/2030. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -1000,7 +999,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Sal.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "12/08/2030",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 12/08/2030. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -1013,7 +1012,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Santiago.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "05/10/2030",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 05/10/2030. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -1026,7 +1025,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Sal.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "29/10/2030",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 29/10/2030. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -1039,7 +1038,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Sal.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "29/01/2031",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 29/01/2031. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
@@ -1052,7 +1051,7 @@ export const agencyProspectingDirectory: AgencyProspect[] = [
     website: "",
     sourceUrl: "https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf",
     publicFootprint: "Constava da relação oficial da IGOTCI de empresas detentoras de licença de mediação imobiliária consultada em fevereiro de 2026; município indicado: Sal.",
-    onboardingPriority: Alta,
+    onboardingPriority: "Alta",
     licenceValidUntil: "31/01/2031",
     licenceRegistrySnapshot: "2026-02",
     verification: "A validade indicada no registo consultado estende-se até 31/01/2031. Confirmar junto da IGOTCI se a licença permanece ativa, sem suspensão ou cancelamento, e validar entidade, representante, contactos e autorização para publicar."
