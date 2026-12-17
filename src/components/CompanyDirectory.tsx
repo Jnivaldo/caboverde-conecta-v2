@@ -58,7 +58,7 @@ const directoryEntries: DirectoryEntry[] = [
   })),
   ...furnitureDirectory.map((item): DirectoryEntry => ({
     id: item.id, name: item.name, category: "Mobiliário · " + item.category,
-    islands: [item.island], municipality: item.municipality, location: item.location,
+    islands: item.islands || [item.island], municipality: item.municipality, location: item.location,
     phone: item.phone, email: item.email, website: item.website, source: item.source,
     sourceLabel: item.sourceLabel, description: item.description,
   })),
