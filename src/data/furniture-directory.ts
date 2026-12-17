@@ -749,6 +749,49 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     description: "Serviço local de reparação de mobiliário em Praia; avaliações públicas mencionam trabalhos de carpintaria. Morada detalhada e âmbito atual dos serviços ainda por confirmar.",
   },
 
+  {
+    id: "FUR-088", name: "Milton — Carpinteiro",
+    category: "Carpintaria e trabalhos em madeira",
+    island: "Santiago", municipality: "Praia", location: "Praia, ilha de Santiago",
+    phone: "+238 932 12 03",
+    source: "https://www.google.com/maps/search/?api=1&query=Milton+Carpinteiro+Praia+Cabo+Verde",
+    sourceLabel: "Perfil comercial em mapas · " + researchDate,
+    description: "Profissional identificado publicamente como carpinteiro na cidade da Praia, com telefone de contacto. Nome comercial, especialidades e atividade atual ainda carecem de confirmação direta.",
+  },
+  {
+    id: "FUR-089", name: "Carpintaria Sandro",
+    category: "Carpintaria e trabalhos em madeira",
+    island: "Santiago", municipality: "Praia", location: "Praia, Santiago (código de localização WF7G+CHG)",
+    source: "https://www.google.com/maps/search/?api=1&query=Carpintaria+Sandro+WF7G%2BCHG+Praia+Cabo+Verde",
+    sourceLabel: "Perfil comercial em mapas · " + researchDate,
+    description: "Oficina identificada como carpintaria na Praia. O perfil público fornece localização aproximada, mas não apresenta telefone ou descrição detalhada dos serviços.",
+  },
+  {
+    id: "FUR-090", name: "Cruz Serviços",
+    category: "Carpintaria e serviços em madeira",
+    island: "Santiago", municipality: "Praia", location: "Achada Mato, Praia",
+    phone: "+238 581 24 06",
+    source: "https://www.google.com/maps/search/?api=1&query=Cruz+Servicos+Achada+Mato+Praia+Cabo+Verde",
+    sourceLabel: "Perfil comercial em mapas · " + researchDate,
+    description: "Serviço local listado na categoria de carpinteiro em Achada Mato, com telefone público. Confirmar se executa fabrico de mobiliário, carpintaria de construção ou ambos.",
+  },
+  {
+    id: "FUR-091", name: "Casa C & E",
+    category: "Loja de mobiliário de cozinha",
+    island: "Santiago", municipality: "Praia", location: "Avenida Amílcar Cabral, n.º 28, Praia",
+    source: "https://www.google.com/maps/search/?api=1&query=Casa+C+%26+E+Avenida+Amilcar+Cabral+28+Praia+Cabo+Verde",
+    sourceLabel: "Perfil comercial em mapas · " + researchDate,
+    description: "Pequena loja identificada na categoria de mobiliário de cozinha, situada na Avenida Amílcar Cabral. O perfil consultado não apresenta telefone; confirmar gama de produtos e atividade atual.",
+  },
+  {
+    id: "FUR-092", name: "Mendes Marcenaria, Lda.",
+    category: "Marcenaria e trabalhos em madeira",
+    island: "Santiago", municipality: "Praia", location: "Praia, ilha de Santiago",
+    source: "https://www.google.com/maps/search/?api=1&query=Mendes+Marcenaria+Lda+Praia+Cabo+Verde",
+    sourceLabel: "Perfil comercial em mapas · " + researchDate,
+    description: "Empresa identificada publicamente como marcenaria na cidade da Praia. Não foi encontrado contacto direto nem morada detalhada; confirmar serviços, endereço e atividade atual.",
+  },
+
 ];
 
 export const furnitureDirectoryResearchNotes = {
