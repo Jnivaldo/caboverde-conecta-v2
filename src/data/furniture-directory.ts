@@ -1073,10 +1073,38 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     sourceLabel: "Perfil empresarial público · 2026-12-17",
     description: "Distribuidor grossista de materiais de construção com ferragens para carpintaria, armários de casa de banho, madeira lacada, azulejos e artigos de acabamento. Fornecedor complementar para marceneiros, instaladores e remodelações.",
   },
+  {
+    id: "FUR-125", name: "Bô Casa — Comércio de Têxteis, Lda",
+    category: "Tecidos para decoração, estofos e têxteis para o lar",
+    island: "Santiago", municipality: "Praia", location: "Achada São Filipe / Monteagarro, Praia",
+    phone: "+238 261 67 83", email: "bocasa.cv@gmail.com",
+    website: "https://bocasacv.com/",
+    source: "https://bocasacv.com/",
+    sourceLabel: "Website comercial e diretório público · 2026-12-17",
+    description: "Comércio de tecidos a metro, tecidos de decoração, soluções para estofos e revestimentos automóveis, além de têxteis para cama, banho, mesa e artigos de retrosaria. A marca surge também numa ficha comercial em Santa Maria, Sal (+238 242 22 42); a ligação entre as duas localizações deve ser confirmada antes de as apresentar como filiais.",
+  },
+  {
+    id: "FUR-126", name: "EASY DECOR — Decoração Rápida, Atelier de Costura",
+    category: "Ateliê de costura e decoração têxtil",
+    island: "Sal", municipality: "Sal", location: "Santa Maria, Sal",
+    source: "https://cabo-verde.cv/listing/easy-decor-%C2%96-decoracao-rapida-atelier-de-costura/",
+    sourceLabel: "Diretório público de empresas · 2026-12-17",
+    description: "Ateliê de costura identificado em Santa Maria e classificado no diretório na área de decoração rápida. Não foi localizado contacto telefónico público nesta pesquisa; confirmar se executa cortinados, capas, almofadas ou outros trabalhos têxteis para interiores.",
+  },
+  {
+    id: "FUR-127", name: "Gráfica Textile Santa Maria — Gratificatextile",
+    category: "Tecidos, costura por medida e confeção têxtil",
+    island: "Sal", municipality: "Sal", location: "Rue Traversa da Independência / CP 51, Santa Maria, Sal",
+    phone: "+238 923 55 88",
+    website: "https://www.facebook.com/graficatextiles",
+    source: "https://www.globuya.com/CV/Santa-Maria/1608331232780063/Grafica-textile-Santa-Maria",
+    sourceLabel: "Página comercial pública e diretório empresarial · 2026-12-17",
+    description: "Pequeno negócio de costura em Santa Maria, divulgado com venda de tecidos africanos e outros tecidos, confeção por medida e trabalhos de impressão/serigrafia. Um segundo diretório usa o nome Gratificatextile lucasshops e o mesmo telefone; tratar como provável correspondência comercial, a confirmar diretamente.",
+  },
 ];
 
 export const furnitureDirectoryResearchNotes = {
   consultedAt: "2026-12-17",
-  scope: "Segundo levantamento público: lojas, fabricantes, carpintarias, marcenarias, decoração e têxteis para o lar em várias ilhas.",
+  scope: "Levantamento público aprofundado: lojas, fabricantes, carpintarias, marcenarias, decoração, estofos, tecidos, cortinados e têxteis para o lar, com atenção a Sal e Boa Vista.",
   limitation: "As referências não representam confirmação de atividade atual, parceria ou validação comercial. Contactos e moradas devem ser reconfirmados antes de campanhas de contacto.",
 };
