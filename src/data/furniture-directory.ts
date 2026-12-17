@@ -2067,8 +2067,8 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Fogo", municipality: "São Filipe", location: "São Filipe, Ilha do Fogo",
     phone: "+238 987 28 47",
     source: "https://www.google.com/maps/search/?api=1&query=Reinovacao+Sao+Filipe+Fogo+Cabo+Verde",
-    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
-    description: "Empresa local de construção e remodelação, com serviços referenciados de arquitetura, conceção e execução de obras. Potencial anunciante na categoria de empresas e profissionais da construção. Confirmar portefólio, morada operacional e disponibilidade atual."
+    sourceLabel: "Website oficial Reinovação · consultado em 17-12-2026",
+    description: "Empresa de arquitetura, design e construção sediada em São Filipe, Fogo. O website oficial descreve planeamento e desenho, construção nova, remodelação e renovação, e apresenta projetos realizados em várias ilhas. O telefone constante na ficha comercial (+238 987 28 47) ainda deve ser confirmado diretamente."
   },
   {
     id: "FUR-233", name: "Ferreiro Ferro Fase",
@@ -2094,8 +2094,8 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Fogo", municipality: "São Filipe", location: "Bila Baixo, São Filipe",
     phone: "+238 976 88 57",
     source: "https://www.google.com/maps/search/?api=1&query=Teixeira+Engenharia+Construcao+Lda+Sao+Filipe",
-    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
-    description: "Empresa listada na área de engenharia civil e construção, com localização indicada em Bila Baixo, São Filipe. A informação pública disponível é limitada e não inclui portefólio ou website; confirmar serviços prestados, morada e referências de obras."
+    sourceLabel: "Boletim Oficial da República de Cabo Verde · 25-11-2024; ficha comercial em mapas",
+    description: "A alteração societária publicada no Boletim Oficial confirma a denominação Teixeira Engenharia e Construção, Sociedade Unipessoal Lda., e a sede em Nossa Senhora da Conceição, São Filipe, Fogo. O telefone indicado na ficha comercial (+238 976 88 57) não foi confirmado por fonte oficial. Validar contacto e atividade operacional antes da prospeção."
   },
   {
     id: "FUR-236", name: "Cabo Verde Gift's",
@@ -2115,8 +2115,8 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 221 23 23 (Santo Antão) / +238 222 27 37 (Porto Novo) / +238 232 56 56 (Mindelo) / +238 262 03 03 (Praia)",
     email: "sci@cvtelecom.cv",
     source: "https://www.sci.cv/",
-    sourceLabel: "Website oficial e Câmara de Comércio de Barlavento · consultados em 17-12-2026",
-    description: "Empresa cabo-verdiana de construção civil e obras públicas. Website oficial e vitrina da Câmara de Comércio confirmam a sede em Ponta de Lavada, Ribeira Grande, o telefone +238 221 23 23, email sci@cvtelecom.cv e situação ativa. O website lista também sucursais e contactos em Porto Novo, Mindelo e Praia, bem como serviços de arquitetura, engenharia, fabrico de blocos, alumínio e ferro. Registo validado por fontes próprias e institucionais."
+    sourceLabel: "Website oficial SCI e Vitrina de Associados da Câmara de Comércio · consultados em 17-12-2026",
+    description: "Empresa cabo-verdiana de construção civil e obras públicas, com sede em Ponta de Lavada, Ribeira Grande, Santo Antão. O website oficial publica o telefone +238 221 23 23, email sci@cvtelecom.cv e contactos das sucursais de Porto Novo, Mindelo e Praia; descreve ainda serviços de arquitetura, engenharia, fabrico de blocos, alumínio e ferro. A Câmara de Comércio assinala a empresa como associada ativa. Confirmação por fontes próprias e institucionais."
   },
   {
     id: "FUR-238", name: "Atelier Reinventar",
@@ -2142,8 +2142,8 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Santo Antão", municipality: "Porto Novo", location: "Porto Novo, Santo Antão",
     phone: "+238 222 17 66",
     source: "https://www.google.com/maps/search/?api=1&query=Concept+Lda+Porto+Novo+Santo+Antao",
-    sourceLabel: "Câmara de Comércio de Barlavento · vitrina oficial de associados, situação Inativo · consultada em 17-12-2026",
-    description: "A ficha comercial em mapas apresenta telefone +238 222 17 66 e localização em Porto Novo, mas a vitrina oficial da Câmara de Comércio assinala a empresa com situação Inativo. Manter apenas para histórico e não abordar como potencial anunciante ativo até reconfirmação direta."
+    sourceLabel: "Ficha comercial em mapas e Câmara de Comércio de Barlavento · situação Inativo em 17-12-2026",
+    description: "A ficha comercial em mapas apresenta telefone +238 222 17 66 e localização em Porto Novo, mas a vitrina oficial da Câmara de Comércio assinala a empresa com situação Inativo. Não incluir na lista de prospeção ativa; conservar apenas como registo histórico até eventual confirmação direta de reativação."
   },
   {
     id: "FUR-241", name: "TECNAE Contruções",
@@ -2198,7 +2198,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Santo Antão", municipality: "Ribeira Grande", location: "Serrado, Ribeira Grande, Santo Antão",
     phone: "+238 352 52 84 / +238 938 03 29",
     source: "https://mj.cv/contactos/",
-    sourceLabel: "Website oficial MJ · página de contactos consultada em 17-12-2026",
+    sourceLabel: "Website oficial MJ · páginas Contactos e Nova Aliança consultadas em 17-12-2026",
     description: "Loja oficial da rede MJ em Santo Antão, identificada no website da empresa como Loja Nova Aliança, em Serrado, Ribeira Grande. A página oficial publica os telefones +238 352 52 84 e +238 938 03 29. A marca comercializa materiais de construção e equipamentos sanitários. Existência, localização, atividade e contactos confirmados por fonte própria."
   },
   {
