@@ -1093,7 +1093,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Sal", municipality: "Sal", location: "Santa Maria, Sal",
     source: "https://cabo-verde.cv/listing/easy-decor-%C2%96-decoracao-rapida-atelier-de-costura/",
     sourceLabel: "Diretório público de empresas · 2026-12-17",
-    description: "Ateliê de costura identificado em Santa Maria e classificado no diretório na área de decoração rápida. Não foi localizado contacto telefónico público nesta pesquisa; confirmar se executa cortinados, capas, almofadas ou outros trabalhos têxteis para interiores.",
+    description: "Diretório cabo-verdiano mantém uma ficha para o ateliê em Santa Maria, Sal, mas não foi possível confirmar telefone, redes sociais ativas ou serviços específicos de decoração têxtil. Manter como pista de prospeção; confirmar se continua em atividade e se produz cortinados, capas ou estofos.",
   },
   {
     id: "FUR-127", name: "Gráfica Textile Santa Maria — Gratificatextile",
@@ -1103,7 +1103,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     website: "https://www.facebook.com/graficatextiles",
     source: "https://www.globuya.com/CV/Santa-Maria/1608331232780063/Grafica-textile-Santa-Maria",
     sourceLabel: "Página comercial pública e diretório empresarial · 2026-12-17",
-    description: "Pequeno negócio de costura em Santa Maria, divulgado com venda de tecidos africanos e outros tecidos, confeção por medida e trabalhos de impressão/serigrafia. Um segundo diretório usa o nome Gratificatextile lucasshops e o mesmo telefone; tratar como provável correspondência comercial, a confirmar diretamente.",
+    description: "Página comercial e diretório associam o negócio a Santa Maria, Sal, e publicam +238 923 55 88, com trabalhos de costura, tecidos africanos e impressão/serigrafia. O nome Gratificatextile surge associado ao mesmo telefone; confirmar se são a mesma entidade e se o contacto permanece ativo.",
   },
   {
     id: "FUR-128", name: "Estofo Irmãos Lopes",
@@ -1112,7 +1112,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 590 93 02",
     source: "https://www.paginasamarelas.cv/business-category/estofos-e-estofadores/business-details/495019-estofo-irmaos-lopes",
     sourceLabel: "Ficha individual nas Páginas Amarelas · 2026-12-17",
-    description: "Pequeno negócio de estofos e estofadores em Santa Maria. A ficha pública apresenta ainda os números +238 973 58 75, +238 976 18 09 e +238 992 58 14. Confirmar qual contacto está ativo e que tipos de estofos/reparações são atualmente executados.",
+    description: "Páginas Amarelas apresenta a ficha de estofador em Santa Maria, Sal, e publica quatro números (+238 590 93 02, 973 58 75, 976 18 09 e 992 58 14), mas marca o negócio como não verificado. Confirmar titularidade e quais contactos estão ativos antes de usar na prospeção.",
   },
   {
     id: "FUR-129", name: "SICOR, Lda",
@@ -1121,7 +1121,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 232 62 68", email: "armazemsv@sicor.cv",
     source: "https://www.camara.cv/associados/vitrina-de-associados/sicor-lda/",
     sourceLabel: "Vitrina de Associados da Câmara de Comércio de Barlavento · 2026-12-17",
-    description: "Empresa com situação ativa na ficha da Câmara de Comércio, dedicada à importação e comercialização de madeira e derivados por grosso. Fornecedor relevante para carpintarias, marcenarias e fabricantes de mobiliário; confirmar catálogo, espécies, dimensões e condições de fornecimento.",
+    description: "A Câmara de Comércio de Barlavento apresenta a SICOR, Lda como associada ativa em Mindelo, na Zona Industrial, com telefone +238 232 62 68 e email armazemsv@sicor.cv. Perfil comercial recente também identifica uma operação SICOR – Madeira e Derivados na Praia/Achada Grande Trás, com contacto distinto +238 263 50 59; confirmar se são filiais/unidades da mesma sociedade antes de juntar os contactos.",
   },
 
   {
@@ -1131,7 +1131,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 916 73 48 / +238 977 05 31 / +238 992 49 95",
     source: "https://www.paginasamarelas.cv/business-category/estofos-e-estofadores/business-details/518242-oficina-arte-estofo-luisinho",
     sourceLabel: "Páginas Amarelas · ficha individual não verificada · 2026-12-17",
-    description: "Oficina local listada na categoria de estofos e estofadores. A ficha publica três números de telemóvel e indica a localização em Lém Ferreira. Confirmar diretamente a atividade atual, os contactos ativos e os tipos de estofos executados.",
+    description: "Páginas Amarelas apresenta a oficina em Lém Ferreira, Praia, com três números móveis (+238 916 73 48, 977 05 31 e 992 49 95), mas assinala a ficha como não verificada. Confirmar existência, localização e titularidade dos contactos; não tratar os três números como ativos sem validação.",
   },
   {
     id: "FUR-131", name: "Carpintaria e Marcenaria Duarte",
@@ -1140,7 +1140,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 926 80 70 / +238 954 89 80 / +238 956 47 28",
     source: "https://www.paginasamarelas.cv/business-category/carpintarias-e-marcenarias/business-details/515221-carpintaria-e-marcenaria-duarte",
     sourceLabel: "Páginas Amarelas · ficha individual não verificada · 2026-12-17",
-    description: "Oficina de carpintaria e marcenaria identificada em Assomada. A ficha pública disponibiliza três contactos móveis, mas não detalha os produtos fabricados; confirmar atividade, localização exata e serviços diretamente.",
+    description: "Páginas Amarelas apresenta a Carpintaria e Marcenaria Duarte em Assomada e publica três números (+238 926 80 70, 954 89 80 e 956 47 28), mas classifica o negócio como não verificado. Confirmar morada, atividade e contactos diretamente.",
   },
   {
     id: "FUR-132", name: "CARIB.CV — Importação e Exportação, Lda",
@@ -1150,7 +1150,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     website: "https://carib.cv/",
     source: "https://carib.cv/",
     sourceLabel: "Website oficial e Boletim Oficial · 2026-12-17",
-    description: "Importador e distribuidor com catálogo de madeiras selecionadas (pinho nórdico/casquinha, mogno, carvalho e faia) e ferragens. O objeto social publicado inclui também comércio de têxteis, cortinados, carpetes, revestimentos e mobiliário. O website apresenta armazém na ilha de Santiago; confirmar disponibilidade e gama atual de cada categoria.",
+    description: "Website oficial da CARIB.CV confirma a atividade de importação e distribuição de papel, derivados de madeira e ferragens, madeiras como pinho nórdico, mogno, carvalho e faia, armazém em Coqueiro-Paiol/Estrada do Paiol, Praia, telefone +238 951 68 37 e email geral@carib.cv. O catálogo atual sustenta a inclusão como fornecedor de madeira e ferragens para carpintaria.",
   },
   {
     id: "FUR-133", name: "SOCIEX — Sociedade Cabo-Verdiana de Importação e Exportação, S.A.",
@@ -1161,7 +1161,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     email: "sociex@sociex.cv", website: "https://sociex.cv/",
     source: "https://cv.linkedin.com/company/sociex-sa-sociedade-cabo-verdiana-de-importa%C3%A7%C3%A3o-e-exporta%C3%A7%C3%A3o",
     sourceLabel: "Perfil empresarial público, publicação da empresa e diretório · 2026-12-17",
-    description: "Empresa de importação e comercialização de materiais de construção, incluindo madeira (mogno, pinho e casquinha) e aglomerados de madeira. A empresa divulga sede em Mindelo e delegações em Santo Antão e Sal. Confirmar contactos e disponibilidade de madeira por delegação antes de encaminhar clientes.",
+    description: "Perfil empresarial público identifica a SOCIEX como importadora e distribuidora com presença em Mindelo e delegações indicadas noutras ilhas, mas não foi possível confirmar independentemente a lista completa de contactos e catálogo atual. Validar telefone por delegação, email e disponibilidade de madeira antes de encaminhar clientes.",
   },
   {
     id: "FUR-134", name: "Tanry, Lda",
@@ -1170,7 +1170,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 231 05 67",
     source: "https://boe.incv.cv/Bulletins/View?id=100895",
     sourceLabel: "Boletim Oficial de Cabo Verde e reportagem empresarial · 2026-12-17",
-    description: "Empresa com atividade atualizada em publicação oficial de 2026, incluindo comércio por grosso de madeira em bruto e derivados, fabricação de mobiliário de madeira e mobiliário estofado. Uma reportagem de maio de 2026 documenta a apresentação de soluções para carpintaria e design de interiores em parceria com a FINSA. Contacto e morada carecem de confirmação direta.",
+    description: "Boletim Oficial de 17-04-2026 confirma alteração do pacto social da TANRY, LDA e inclui comércio por grosso de madeira/derivados e fabricação de mobiliário de madeira e estofado. Reportagem de 22-05-2026 documenta apresentação de soluções para carpintaria e design de interiores em São Vicente; diretório público lista Bela Vista, Mindelo, telefone +238 231 05 67. Forte evidência de atividade setorial recente; confirmar contacto diretamente.",
   },
   {
     id: "FUR-135", name: "Alucarpin",
@@ -1179,7 +1179,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 599 54 99 / +238 920 87 88 / +238 983 72 90",
     source: "https://www.paginasamarelas.cv/business-category/madeiras-importadores-e-exportadores/business-details/514889-alucarpin",
     sourceLabel: "Páginas Amarelas e diretório público de fornecedores de madeira · 2026-12-17",
-    description: "Fornecedor listado na categoria de importadores e exportadores de madeira, com localização em Tira-Chapéu e três contactos móveis publicados. A ficha não detalha espécies, dimensões ou disponibilidade; confirmar a atividade e o catálogo diretamente.",
+    description: "Páginas Amarelas confirma uma ficha na categoria de importadores/exportadores de madeira em Tira-Chapéu, mas marca Alucarpin como negócio não verificado. Publica +238 599 54 99, +238 920 87 88 e +238 983 72 90; confirmar existência, atividade e titularidade dos números.",
   },
 
   {
@@ -1189,7 +1189,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 263 38 33 / +238 998 85 28",
     source: "https://www.paginasamarelas.cv/business-category/moveis-e-mobilias-lojas/business-details/441211-moveis-criativos-sociedade-unipessoal-lda",
     sourceLabel: "Páginas Amarelas · ficha individual não verificada · 2026-12-17",
-    description: "Empresa listada em Tira-Chapéu na categoria de lojas para comércio em geral, também associada em diretórios à área de móveis e mobiliário. A ficha publica telefone fixo e móvel; confirmar diretamente se comercializa ou fabrica mobiliário e qual a oferta atual.",
+    description: "Páginas Amarelas apresenta Móveis Criativos — Sociedade Unipessoal, Lda em Tira-Chapéu e publica +238 263 38 33 e +238 998 85 28, mas classifica a ficha como não verificada. A associação a comércio de mobiliário aparece em diretórios; confirmar se comercializa ou fabrica móveis e se os contactos permanecem válidos.",
   },
   {
     id: "FUR-137", name: "Monteiro Marcenaria e Vendas de Móveis",
@@ -1198,7 +1198,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 935 82 58 / +238 957 89 10",
     source: "https://www.paginasamarelas.cv/business-category/carpintarias-e-marcenarias/business-details/514988-monteiro-marcenaria-e-vendas-de-moveis",
     sourceLabel: "Páginas Amarelas · ficha individual não verificada · 2026-12-17",
-    description: "Pequena marcenaria e venda de móveis identificada em Achada Riba. A ficha pública disponibiliza dois contactos móveis; confirmar serviços, localização exata e atividade atual diretamente.",
+    description: "Páginas Amarelas apresenta Monteiro Marcenaria e Vendas de Móveis em Achada Riba, Santa Cruz, com +238 935 82 58 e +238 957 89 10, mas assinala o negócio como não verificado. Confirmar atividade, localização e titularidade dos números antes de contacto.",
   },
   {
     id: "FUR-138", name: "Pintura Móveis, Lda",
@@ -1207,7 +1207,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 987 80 23 / +238 997 80 23",
     source: "https://www.paginasamarelas.cv/business-category/carpintarias-e-marcenarias/business-details/496972-pintura-moveis-lda",
     sourceLabel: "Páginas Amarelas · ficha individual não verificada · 2026-12-17",
-    description: "Empresa listada na categoria de carpintarias e marcenarias em Monte Sossego, com nome que sugere especialização em pintura/acabamento de móveis. Confirmar se presta serviços de pintura, restauro ou fabrico e quais os contactos ativos.",
+    description: "Páginas Amarelas apresenta Pintura Móveis, Lda em Monte Sossego, Mindelo, na categoria de carpintarias e marcenarias, com +238 987 80 23 e +238 997 80 23, mas a ficha não está verificada. Confirmar se presta pintura/restauro de mobiliário ou fabrico, bem como os contactos ativos.",
   },
   {
     id: "FUR-139", name: "Rei dos Móveis — Móveis Calú",
@@ -1216,7 +1216,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 525 22 22 / +238 917 13 43 / +238 997 88 67",
     source: "https://www.paginasamarelas.cv/business-category/carpintarias-e-marcenarias/business-details/516075-rei-dos-moveis-moveis-calu",
     sourceLabel: "Páginas Amarelas · ficha individual não verificada · 2026-12-17",
-    description: "Negócio identificado na categoria de carpintarias e marcenarias em Santa Cruz, com a designação comercial Rei dos Móveis — Móveis Calú. A ficha publica três contactos móveis; confirmar se fabrica, repara ou comercializa mobiliário.",
+    description: "Páginas Amarelas apresenta Rei dos Móveis — Móveis Calú em Santa Cruz, com três números (+238 525 22 22, 917 13 43 e 997 88 67), mas assinala o negócio como não verificado. Confirmar se fabrica, repara ou comercializa mobiliário e quais os contactos atuais.",
   },
   {
     id: "FUR-140", name: "Gutu Mobiliários",
@@ -1224,7 +1224,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Santiago", municipality: "Praia", location: "Tira-Chapéu, Praia",
     source: "https://cabo-verde.cv/listing-category/furniture-manufacturing/",
     sourceLabel: "Diretório público de fabricantes de mobiliário · 2026-12-17",
-    description: "Fabricante incluído na categoria pública de produção de mobiliário em Cabo Verde, com localização indicada em Tira-Chapéu. Não foi localizado contacto direto nesta pesquisa; confirmar a atividade atual e os meios de contacto antes de divulgação.",
+    description: "Diretório público inclui Gutu Mobiliários na categoria de fabricantes de mobiliário e indica Tira-Chapéu, Praia, mas não foi localizado telefone, website ou fonte independente que confirme atividade atual. Manter como pista não qualificada até identificar responsável e contacto.",
   },
 
   {
