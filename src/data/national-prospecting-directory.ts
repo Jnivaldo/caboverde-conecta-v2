@@ -2898,6 +2898,43 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Projeto Tri*Pé · perfil da associação e contacto; Balai · atividade cultural noticiada em 08-11-2024 · consultados em 17-12-2026",
     notes: "Associação cultural sediada em Ribeira Brava, formada por artistas e dedicada à criação, formação e promoção cultural, incluindo teatro, música, dança, artesanato e residências artísticas. O perfil público do Projeto Tri*Pé publica o telefone +238 589 24 00. A atividade foi novamente referida em notícia de novembro de 2024 sobre a apresentação da peça Isola Ment. Confirmar se o telefone publicado continua ativo antes de qualquer contacto."
   },
+
+  {
+    id: "CV-NAT-0245",
+    name: "Loja Cabo (também referida como Loja Calo Mini Market)",
+    category: "Minimercado e comércio alimentar de proximidade",
+    island: "Brava",
+    municipality: "Brava",
+    location: "Fajã de Água, ilha Brava, Cabo Verde",
+    phone: "+238 592 86 01",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Loja+Cabo+Faja+de+Agua+Brava+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · nome, telefone e localização · consultada em 17-12-2026",
+    notes: "Pequeno comércio de proximidade listado em Fajã de Água. A ficha pública apresenta o nome Loja Cabo e o telefone +238 592 86 01; outra referência descritiva associa o nome alternativo Loja Calo Mini Market. Não foi encontrada fonte oficial própria. Confirmar denominação usada pelo estabelecimento, contacto e atividade atual antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0246",
+    name: "Humberto C. Burgo — Mini-Mercado",
+    category: "Mini-mercado e comércio alimentar",
+    island: "Brava",
+    municipality: "Nova Sintra",
+    location: "Praça, Nova Sintra, ilha Brava, Cabo Verde",
+    phone: "+238 285 14 03",
+    sourceUrl: "https://www.paginasamarelas.cv/business-category/mini-mercados/business-details/5462-burgo-humberto-c",
+    sourceLabel: "Páginas Amarelas de Cabo Verde · ficha comercial pública · consultada em 17-12-2026",
+    notes: "Ficha comercial identifica Humberto C. Burgo na categoria de mini-mercados, com localização na Praça de Nova Sintra e telefone +238 285 14 03. A ficha está assinalada como negócio não verificado; confirmar nome comercial, contacto e atividade atual diretamente."
+  },
+  {
+    id: "CV-NAT-0247",
+    name: "Fogo Coffee Spirit, Lda. (possível referência comercial: Lavas Coffee Spirit, Lda.)",
+    category: "Transformação, torrefação e comercialização de café",
+    island: "Fogo",
+    municipality: "Mosteiros",
+    location: "Mosteiros e zona de Mosteiro Trás, ilha do Fogo, Cabo Verde",
+    phone: "+238 283 22 03 / +238 991 74 84",
+    sourceUrl: "https://www.paginasamarelas.cv/business-category/null/business-details/509258-fogo-coffee-spirit-lda",
+    sourceLabel: "Páginas Amarelas de Cabo Verde · ficha comercial; Cabo Verde Info · listagem Fogo Coffee Spirit; AfroRate · ficha Lavas Coffee Spirit · consultados em 17-12-2026",
+    notes: "A ficha das Páginas Amarelas publica Fogo Coffee Spirit, Lda., Mosteiros, telefone +238 283 22 03; Cabo Verde Info confirma o mesmo nome, município e contacto. Uma ficha separada com o nome Lavas Coffee Spirit, Lda. publica o telefone +238 991 74 84 e localização em Mosteiro Trás. Os nomes e contactos podem corresponder à mesma operação, mas a relação jurídica/comercial não está confirmada; foram conservados num único registo provisório para evitar duplicação, devendo a denominação e ambos os números ser confirmados."
+  },
 ]; 
 
 export const nationalProspectingResearchMeta = {
