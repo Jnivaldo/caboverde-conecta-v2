@@ -1178,6 +1178,51 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     sourceLabel: "Páginas Amarelas e diretório público de fornecedores de madeira · 2026-12-17",
     description: "Fornecedor listado na categoria de importadores e exportadores de madeira, com localização em Tira-Chapéu e três contactos móveis publicados. A ficha não detalha espécies, dimensões ou disponibilidade; confirmar a atividade e o catálogo diretamente.",
   },
+
+  {
+    id: "FUR-136", name: "Móveis Criativos — Sociedade Unipessoal, Lda",
+    category: "Comércio de mobiliário e artigos para casa",
+    island: "Santiago", municipality: "Praia", location: "Tira-Chapéu, Praia",
+    phone: "+238 263 38 33 / +238 998 85 28",
+    source: "https://www.paginasamarelas.cv/business-category/moveis-e-mobilias-lojas/business-details/441211-moveis-criativos-sociedade-unipessoal-lda",
+    sourceLabel: "Páginas Amarelas · ficha individual não verificada · 2026-12-17",
+    description: "Empresa listada em Tira-Chapéu na categoria de lojas para comércio em geral, também associada em diretórios à área de móveis e mobiliário. A ficha publica telefone fixo e móvel; confirmar diretamente se comercializa ou fabrica mobiliário e qual a oferta atual.",
+  },
+  {
+    id: "FUR-137", name: "Monteiro Marcenaria e Vendas de Móveis",
+    category: "Marcenaria e venda de mobiliário",
+    island: "Santiago", municipality: "Santa Cruz", location: "Achada Riba, Santa Cruz",
+    phone: "+238 935 82 58 / +238 957 89 10",
+    source: "https://www.paginasamarelas.cv/business-category/carpintarias-e-marcenarias/business-details/514988-monteiro-marcenaria-e-vendas-de-moveis",
+    sourceLabel: "Páginas Amarelas · ficha individual não verificada · 2026-12-17",
+    description: "Pequena marcenaria e venda de móveis identificada em Achada Riba. A ficha pública disponibiliza dois contactos móveis; confirmar serviços, localização exata e atividade atual diretamente.",
+  },
+  {
+    id: "FUR-138", name: "Pintura Móveis, Lda",
+    category: "Carpintaria, marcenaria e acabamento de mobiliário",
+    island: "São Vicente", municipality: "São Vicente", location: "Monte Sossego, Mindelo",
+    phone: "+238 987 80 23 / +238 997 80 23",
+    source: "https://www.paginasamarelas.cv/business-category/carpintarias-e-marcenarias/business-details/496972-pintura-moveis-lda",
+    sourceLabel: "Páginas Amarelas · ficha individual não verificada · 2026-12-17",
+    description: "Empresa listada na categoria de carpintarias e marcenarias em Monte Sossego, com nome que sugere especialização em pintura/acabamento de móveis. Confirmar se presta serviços de pintura, restauro ou fabrico e quais os contactos ativos.",
+  },
+  {
+    id: "FUR-139", name: "Rei dos Móveis — Móveis Calú",
+    category: "Carpintaria, marcenaria e mobiliário",
+    island: "Santiago", municipality: "Santa Cruz", location: "Santa Cruz, Santiago",
+    phone: "+238 525 22 22 / +238 917 13 43 / +238 997 88 67",
+    source: "https://www.paginasamarelas.cv/business-category/carpintarias-e-marcenarias/business-details/516075-rei-dos-moveis-moveis-calu",
+    sourceLabel: "Páginas Amarelas · ficha individual não verificada · 2026-12-17",
+    description: "Negócio identificado na categoria de carpintarias e marcenarias em Santa Cruz, com a designação comercial Rei dos Móveis — Móveis Calú. A ficha publica três contactos móveis; confirmar se fabrica, repara ou comercializa mobiliário.",
+  },
+  {
+    id: "FUR-140", name: "Gutu Mobiliários",
+    category: "Fabricação de mobiliário",
+    island: "Santiago", municipality: "Praia", location: "Tira-Chapéu, Praia",
+    source: "https://cabo-verde.cv/listing-category/furniture-manufacturing/",
+    sourceLabel: "Diretório público de fabricantes de mobiliário · 2026-12-17",
+    description: "Fabricante incluído na categoria pública de produção de mobiliário em Cabo Verde, com localização indicada em Tira-Chapéu. Não foi localizado contacto direto nesta pesquisa; confirmar a atividade atual e os meios de contacto antes de divulgação.",
+  },
 ]; 
 
 export const furnitureDirectoryResearchNotes = {
