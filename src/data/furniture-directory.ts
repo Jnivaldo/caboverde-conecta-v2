@@ -2104,6 +2104,81 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     description: "Estabelecimento listado na categoria de artesanato e artigos regionais, em Sal Rei, Boa Vista. O diretório publica telefone e localização no Largo de Santa Isabel, mas assinala a ficha como negócio não verificado; confirmar atividade, produtos e contacto antes da prospeção."
   },
 
+
+  {
+    id: "FUR-237", name: "SCI – Spencer Construções & Imobiliária, Lda.",
+    category: "Construção civil, obras públicas, arquitetura, engenharia e imobiliária",
+    island: "Santo Antão", municipality: "Ribeira Grande", location: "Ponta de Lavada, Ribeira Grande; sucursal em Porto Novo",
+    phone: "+238 221 23 23",
+    email: "sci@cvtelecom.cv",
+    source: "https://www.sci.cv/",
+    sourceLabel: "Website oficial da empresa · consultado em 17-12-2026",
+    description: "Empresa cabo-verdiana de construção civil e obras públicas, com sede em Santo Antão e sucursais em Porto Novo, São Vicente e Praia. O website oficial apresenta serviços de arquitetura, engenharia, remodelação, fabrico de blocos e trabalhos em alumínio e ferro. Potencial anunciante empresarial; confirmar contacto comercial e interesse em divulgação."
+  },
+  {
+    id: "FUR-238", name: "Atelier Reinventar",
+    category: "Arquitetura, urbanismo, design e engenharia civil",
+    island: "Santo Antão", municipality: "Porto Novo", location: "Avenida Amílcar Cabral, Porto Novo",
+    phone: "+238 352 22 67",
+    source: "https://www.google.com/maps/search/?api=1&query=Atelier+Reinventar+Porto+Novo+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Atelier profissional listado em Porto Novo, com serviços associados a arquitetura, urbanismo, design e engenharia civil. A ficha apresenta telefone e avaliações públicas; confirmar portefólio, serviços atuais e disponibilidade para novos projetos."
+  },
+  {
+    id: "FUR-239", name: "Construções Amador – Sociedade Unipessoal, Lda.",
+    category: "Construção de edifícios e obras",
+    island: "Santo Antão", municipality: "Porto Novo", location: "Abufadouro, Porto Novo",
+    phone: "+238 953 65 65",
+    source: "https://www.google.com/maps/search/?api=1&query=Construcoes+Amador+Porto+Novo+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Empresa local listada na área de construção de edifícios, com localização indicada em Abufadouro, Porto Novo. A ficha pública apresenta telefone, mas não disponibiliza portefólio detalhado; confirmar atividade, especialidades e referências de obras."
+  },
+  {
+    id: "FUR-240", name: "Concept, Lda.",
+    category: "Arquitetura e serviços técnicos para construção",
+    island: "Santo Antão", municipality: "Porto Novo", location: "Porto Novo, Santo Antão",
+    phone: "+238 222 17 66",
+    source: "https://www.google.com/maps/search/?api=1&query=Concept+Lda+Porto+Novo+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Empresa listada em Porto Novo na categoria de arquitetura e serviços relacionados com construção. A ficha comercial apresenta contacto telefónico e localização aproximada; confirmar âmbito dos serviços, morada e portefólio antes da prospeção."
+  },
+  {
+    id: "FUR-241", name: "TECNAE Construções",
+    category: "Construção civil e serviços técnicos",
+    island: "Santo Antão", municipality: "Porto Novo", location: "Lombo Meio, Porto Novo",
+    phone: "+238 352 72 37",
+    source: "https://www.google.com/maps/search/?api=1&query=TECNAE+Construcoes+Porto+Novo",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Empresa listada como prestadora de serviços na área da construção, com localização indicada em Lombo Meio, Porto Novo. A presença pública é limitada; confirmar atividade, serviços efetivamente prestados e referências antes de qualquer divulgação."
+  },
+  {
+    id: "FUR-242", name: "Drogaria Benvindo",
+    category: "Materiais de construção, ferragens e artigos para obras",
+    island: "Santo Antão", municipality: "Porto Novo", location: "Avenida 5 de Julho, Porto Novo",
+    phone: "+238 999 01 13",
+    source: "https://www.google.com/maps/search/?api=1&query=Drogaria+Benvindo+Porto+Novo+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Estabelecimento comercial local de materiais de construção e artigos para reparação e melhoria da habitação, situado na Avenida 5 de Julho, Porto Novo. Confirmar catálogo, horário e contacto antes de abordagem."
+  },
+  {
+    id: "FUR-243", name: "Digital Solar",
+    category: "Soluções elétricas e energia solar",
+    island: "Maio", municipality: "Vila do Maio", location: "Zona dos Correios, Vila do Maio",
+    phone: "+238 993 20 20",
+    source: "https://www.google.com/maps/search/?api=1&query=Digital+Solar+Vila+do+Maio+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Prestador local listado na área de serviços elétricos e soluções de energia solar, com localização na Zona dos Correios, Vila do Maio. A ficha apresenta telefone, mas não detalha marcas, instalações ou assistência; confirmar especialidades e cobertura."
+  },
+  {
+    id: "FUR-244", name: "Topografia e Contruções",
+    category: "Topografia e apoio à construção civil",
+    island: "Santo Antão", municipality: "Porto Novo", location: "Tabuadinha, Porto Novo",
+    phone: "+238 599 60 99",
+    source: "https://www.google.com/maps/search/?api=1&query=Topografia+e+Contrucoes+Tabuadinha+Porto+Novo",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    description: "Pequena empresa listada na área de construção e topografia, com localização indicada em Tabuadinha, Porto Novo. A grafia do nome foi mantida conforme a ficha consultada. Confirmar nome comercial, serviços, morada e contacto."
+  },
+
 ];
 
 export const furnitureDirectoryResearchNotes = {
