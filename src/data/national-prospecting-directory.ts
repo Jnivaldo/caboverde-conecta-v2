@@ -1951,6 +1951,115 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Ficha comercial pública em mapas · contacto e localização",
     notes: "Ficha comercial identifica alojamento local com snack-bar em São Filipe e publica telefone. Confirmar endereço detalhado, contacto e atividade atual. A plataforma apenas apresenta a unidade e os contactos do responsável, sem intermediação de reservas ou pagamentos."
   },
+
+  {
+    id: "CV-NAT-0165",
+    name: "Nostira Xperiences Rent a Car",
+    category: "Aluguer de viaturas e experiências turísticas",
+    island: "Boa Vista",
+    municipality: "Boa Vista",
+    location: "Avenida 4 de Julho, Sal Rei, ilha da Boa Vista",
+    phone: "+238 592 19 07",
+    sourceUrl: "https://nostiraxperiences.com/contact-us/",
+    sourceLabel: "Website oficial · contactos e frota",
+    notes: "Website próprio publica morada em Sal Rei, telefone/WhatsApp e serviço de aluguer de viaturas, além de experiências turísticas. Confirmar diretamente a disponibilidade da frota e os contactos antes da abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0166",
+    name: "Boa Viagem, Lda. — Rent a Car",
+    category: "Aluguer de viaturas",
+    island: "Boa Vista",
+    municipality: "Boa Vista",
+    location: "Zona Bom Sossego, junto ao Jardim Sorriso das Crianças, Sal Rei",
+    phone: "+238 982 00 84",
+    sourceUrl: "https://caboverdeonline.cv/services/boa-viagem-lda-rent-a-car-boavista/",
+    sourceLabel: "CaboVerdeOnline · ficha comercial",
+    notes: "Diretório comercial publica nome, telefone, localização em Sal Rei e atividade de aluguer de viaturas. Confirmar grafia da zona, contacto e atividade atual."
+  },
+  {
+    id: "CV-NAT-0167",
+    name: "Morena Rent a Car",
+    category: "Aluguer de viaturas",
+    island: "Boa Vista",
+    municipality: "Boa Vista",
+    location: "Rua dos Emigrantes, Sal Rei, ilha da Boa Vista",
+    phone: "+238 992 48 72",
+    sourceUrl: "https://caboverdeonline.cv/services/morena-rent-a-car/",
+    sourceLabel: "CaboVerdeOnline · ficha comercial",
+    notes: "Diretório comercial publica telefone, localização na Rua dos Emigrantes e atividade de aluguer de viaturas. Confirmar contacto, localização exata e disponibilidade atual."
+  },
+  {
+    id: "CV-NAT-0168",
+    name: "Transturística, Lda.",
+    category: "Aluguer de veículos automóveis",
+    island: "Boa Vista",
+    municipality: "Boa Vista",
+    location: "Largo Santa Isabel, Sal Rei, ilha da Boa Vista",
+    phone: "+238 251 17 15 / +238 993 48 21 / +238 958 55 56",
+    sourceUrl: "https://www.caboverde-info.com/Economia/Empresas/Transturistica-Lda",
+    sourceLabel: "Cabo Verde Info · ficha empresarial",
+    notes: "Ficha empresarial identifica atividade de aluguer de veículos, endereço em Sal Rei e três contactos telefónicos. A fonte não é recente; confirmar se a empresa mantém atividade e se os números continuam válidos."
+  },
+  {
+    id: "CV-NAT-0169",
+    name: "Rotex — Construções e Serviços, Lda.",
+    category: "Construção civil, materiais e equipamentos",
+    island: "São Nicolau e Santiago",
+    municipality: "Ribeira Brava e Praia",
+    location: "Ribeira Brava, ilha de São Nicolau; sucursal em Alto Saco",
+    phone: "+238 235 18 26 / +238 236 18 26",
+    sourceUrl: "https://www.paginasamarelas.cv/business-category/null/business-details/496342-rotex-construcoes-servicos-lda",
+    sourceLabel: "Páginas Amarelas de Cabo Verde · ficha comercial e sucursais",
+    notes: "Diretório comercial identifica a empresa na categoria de construção e materiais/equipamentos, publica contacto em Ribeira Brava e sucursal em Alto Saco, além de presença na Praia. A ficha está assinalada como negócio não verificado; confirmar atividade e contactos."
+  },
+  {
+    id: "CV-NAT-0170",
+    name: "SCI — Spencer Construções & Imobiliária, Lda.",
+    category: "Construção civil, imobiliária, engenharia e arquitetura",
+    island: "Santo Antão, São Vicente e Santiago",
+    municipality: "Ribeira Grande, Porto Novo, Mindelo e Praia",
+    location: "Sede em Ponta de Lavada, Ribeira Grande, Santo Antão; sucursais em Porto Novo, Mindelo e Praia",
+    phone: "+238 221 23 23 / +238 976 51 10 / +238 222 27 37 / +238 232 56 56 / +238 262 03 03",
+    sourceUrl: "https://www.sci.cv/?page_id=46",
+    sourceLabel: "Website oficial · contactos, sede e sucursais",
+    notes: "Website próprio publica sede e sucursais em várias ilhas, com serviços de construção, imobiliária, arquitetura e engenharia. A Câmara de Comércio também apresenta a empresa como ativa. Consolidada num único registo para evitar duplicar sucursais; confirmar os contactos antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0171",
+    name: "Hotel Pensão Paulo & Restaurant",
+    category: "Hospedagem e restauração",
+    island: "Brava",
+    municipality: "São Filipe de Brava",
+    location: "Vila Nova Sintra, ilha Brava",
+    phone: "+238 580 73 04",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Hotel+Pensao+Paulo+Restaurant+Nova+Sintra+Brava+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · contacto e localização",
+    notes: "Ficha comercial pública identifica pensão e restaurante em Nova Sintra e publica telefone. Confirmar nome comercial, endereço detalhado, contacto e atividade atual. No portal, alojamento será apenas apresentado com contacto direto, sem intermediação de reservas ou pagamentos."
+  },
+  {
+    id: "CV-NAT-0172",
+    name: "Hotel Nazareth (também referido como Hotel Nova Sintra)",
+    category: "Hotelaria e hospedagem",
+    island: "Brava",
+    municipality: "São Filipe de Brava",
+    location: "Avenida Principal, Nova Sintra, ilha Brava",
+    phone: "+238 983 10 53",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Hotel+Nazareth+Nova+Sintra+Brava+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · contacto e localização",
+    notes: "Ficha comercial e referências de alojamento associam os nomes Hotel Nazareth e Hotel Nova Sintra à mesma unidade em Nova Sintra, com telefone publicado. Mantido um único registo para evitar duplicação por alias; confirmar nome usado atualmente e contacto. A plataforma apenas divulga a ficha e o contacto direto."
+  },
+  {
+    id: "CV-NAT-0173",
+    name: "Imo-Maio, Lda.",
+    category: "Mediação imobiliária, gestão de imóveis e apoio a construção",
+    island: "Maio",
+    municipality: "Maio",
+    location: "Avenida Amílcar Cabral, Vila do Maio, ilha do Maio",
+    phone: "+238 255 16 97",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Imo-Maio+Lda+Vila+do+Maio+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · imobiliária e contacto",
+    notes: "Ficha comercial identifica agência imobiliária em Vila do Maio, publica telefone e descreve apoio a imóveis e projetos de construção/renovação. A ficha apresenta poucas avaliações e não confirma situação atual; validar diretamente a atividade e os serviços."
+  },
 ];
 
 export const nationalProspectingResearchMeta = {
