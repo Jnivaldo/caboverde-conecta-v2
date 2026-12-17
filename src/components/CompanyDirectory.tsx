@@ -34,7 +34,7 @@ export default function CompanyDirectory() {
         <h1>Empresas &amp; Imobiliárias</h1>
         <p>Descubra agências, promotores imobiliários e empresas de construção com presença pública em Cabo Verde.</p>
         <div className="company-directory-stats">
-          <div><strong>{agencyProspectingDirectory.length}</strong><span>empresas identificadas</span></div>
+          <div><strong>{agencyProspectingDirectory.length}</strong><span>referências empresariais</span></div>
           <div><strong>{islands.length}</strong><span>ilhas abrangidas na pesquisa</span></div>
           <div><strong>1</strong><span>rede nacional</span></div>
         </div>
@@ -65,7 +65,7 @@ export default function CompanyDirectory() {
         </select>
       </section>
 
-      <div className="company-directory-result-count">{companies.length} empresas encontradas</div>
+      <div className="company-directory-result-count">{companies.length} referências encontradas</div>
       <section className="company-directory-grid">
         {companies.map((company) => (
           <article className="company-directory-card" key={company.id}>
