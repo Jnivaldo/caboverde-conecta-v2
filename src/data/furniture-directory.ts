@@ -2140,7 +2140,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 222 17 66",
     source: "https://www.google.com/maps/search/?api=1&query=Concept+Lda+Porto+Novo+Santo+Antao",
     sourceLabel: "Câmara de Comércio de Barlavento · vitrina oficial de associados, situação Inativo · consultada em 17-12-2026",
-    description: "Empresa listada em Porto Novo na categoria de arquitetura e serviços relacionados com construção. A ficha comercial apresenta contacto telefónico e localização aproximada; confirmar âmbito dos serviços, morada e portefólio antes da prospeção."
+    description: "A ficha comercial em mapas apresenta telefone +238 222 17 66 e localização em Porto Novo, mas a vitrina oficial da Câmara de Comércio assinala a empresa com situação Inativo. Manter apenas para histórico e não abordar como potencial anunciante ativo até reconfirmação direta."
   },
   {
     id: "FUR-241", name: "TECNAE Contruções",
