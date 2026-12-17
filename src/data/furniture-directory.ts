@@ -1801,6 +1801,42 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     description: "Negócio listado na categoria de decoração de interiores, com referência de localização em Estrela do Mar, Sal Rei. Não foi encontrado telefone ou email público nesta pesquisa; manter como pista de prospeção e confirmar presencialmente atividade e contacto."
   },
 
+  {
+    id: "FUR-204", name: "Oficina de Carpintaria e Mercenaria — Sociedade Unipessoal, Lda",
+    category: "Fabrico de mobiliário de madeira e obras de carpintaria",
+    island: "Santo Antão", municipality: "Porto Novo", location: "Porto Novo, ilha de Santo Antão",
+    email: "jacimardelgado@gmail.com",
+    source: "https://www.camara.cv/associados/vitrina-de-associados/oficina-de-carpintaria-e-mercenaria-sociedade-unipessoal-lda/",
+    sourceLabel: "Vitrina oficial de associados da Câmara de Comércio · situação ativa consultada em 17-12-2026",
+    description: "Sociedade unipessoal registada como ativa na vitrina de associados da Câmara de Comércio. A atividade principal indicada é fabrico de mobiliário de madeira e obras para construção. O registo publica email e representante Davitson Rildo Jesus Lima; não foi identificado telefone nem morada mais precisa. Potencial anunciante de carpintaria e mobiliário por medida."
+  },
+  {
+    id: "FUR-205", name: "Atelier Mar — Artes e Ofícios (delegações de Santo Antão)",
+    category: "Artes e ofícios, formação e produção artesanal",
+    island: "Santo Antão", islands: ["Santo Antão", "São Vicente"], municipality: "Porto Novo, Ribeira das Patas e Lagedo", location: "Bairro Posolana, Porto Novo; Ribeira Patas; Lagedo, Santo Antão",
+    phone: "+238 222 26 65 (Porto Novo) / +238 227 10 44 (Lagedo)",
+    email: "sitio.museu@cvtelecom.cv",
+    source: "https://www.paginasamarelas.cv/business-category/organizacoes-nao-governamentais-ong-s/business-details/28012-atelier-mar-artes-e-oficios",
+    sourceLabel: "Páginas Amarelas · ficha com várias localizações e contactos consultada em 17-12-2026",
+    description: "Organização de artes e ofícios com pontos de atividade em Santo Antão e São Vicente. A ficha pública identifica delegações em Porto Novo, Ribeira das Patas e Lagedo, com telefones para Porto Novo e Lagedo e email associado ao núcleo de Ribeira das Patas. Confirmar serviços atuais, natureza das atividades e contactos antes de abordagem comercial."
+  },
+  {
+    id: "FUR-206", name: "Noé Cruz — Atelier de Tambores e Navios de São João",
+    category: "Artesanato em madeira e fabrico de instrumentos tradicionais",
+    island: "Santo Antão", municipality: "Porto Novo", location: "Porto Novo, ilha de Santo Antão (atelier; morada exata não publicada)",
+    source: "https://inforpress.cv/pt/porto-novo-sao-joao-artesao-noe-cruz-satisfeito-com-procura-dos-seus-tambores-no-mercado",
+    sourceLabel: "Inforpress · reportagem de 02-06-2026",
+    description: "Artesão de Porto Novo que fabrica tambores tradicionais de São João e miniaturas de navios tradicionais em madeira. A reportagem da Inforpress de junho de 2026 descreve procura pelos seus produtos em Cabo Verde e no estrangeiro e confirma a existência de atelier. Não foi publicado telefone ou email direto; contactar através de referências locais ou associações de artesãos."
+  },
+  {
+    id: "FUR-207", name: "Adelina Lopes — Rendas, Bordados e Costura Artesanal",
+    category: "Têxteis, rendas, bordados e artesanato",
+    island: "Brava", municipality: "Nova Sintra", location: "Ilha Brava; localidade/morada exata não publicada",
+    source: "https://www.brava.news/brava-mulher-e-capaz-de-fazer-tudo-desde-que-o-faca-com-amor-e-dedicacao-adelina-lopes",
+    sourceLabel: "Brava News / entrevista da Inforpress · 29-03-2023",
+    description: "Artesã da Brava identificada publicamente pelo trabalho em rendas, bordados, costura e outras peças artesanais, com distribuição das criações na ilha e fora dela. A notícia é de 2023 e não publica contacto direto nem morada precisa; registo de prospeção de baixa confiança, sujeito a confirmação local da atividade atual."
+  },
+
 ];
 
 export const furnitureDirectoryResearchNotes = {
