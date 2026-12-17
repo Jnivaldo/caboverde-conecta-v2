@@ -22,10 +22,10 @@ const researchDate = "Consulta em 17/12/2026";
 export const furnitureDirectory: FurnitureDirectoryRecord[] = [
   {
     id: "FUR-001", name: "Farran CV Store", category: "Mobiliário e artigos para o lar",
-    island: "Santiago", municipality: "Praia", location: "Achada São Filipe, Praia",
+    island: "Santiago", municipality: "Praia", location: "Achada São Filipe, ao lado de 3M Jet Blue, Praia",
     email: "farranhussein88@gmail.com", source: yellowPagesManufacturers,
-    sourceLabel: "Páginas Amarelas · " + researchDate,
-    description: "Referência pública de fornecedor na categoria de fabricantes de mobiliário. A ficha consultada indica presença em Achada São Filipe.",
+    sourceLabel: "Páginas Amarelas · localização e email consultados em " + researchDate,
+    description: "Fornecedor referenciado publicamente na categoria de fabricantes de mobiliário. A ficha consultada indica a localização em Achada São Filipe, ao lado de 3M Jet Blue, e disponibiliza um endereço de email empresarial.",
   },
   {
     id: "FUR-002", name: "Acácia Madeiras — Indústria de Carpintaria e Mobiliário, S.A.",
@@ -154,11 +154,12 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
   },
   {
     id: "FUR-018", name: "Carpilux — Serviços de Carpintaria, Lda",
-    category: "Carpintaria e marcenaria",
+    category: "Carpintaria industrial, mobiliário e trabalhos por medida",
     island: "São Vicente", municipality: "São Vicente", location: "Zona Industrial, Mindelo",
-    phone: "+238 232 96 77", source: "https://www.paginasamarelas.cv/business-category/carpintarias-e-marcenarias/business-details/501254-carpilux-servicos-de-carpintaria-lda",
-    sourceLabel: "Páginas Amarelas · " + researchDate,
-    description: "Oficina de carpintaria identificada na Zona Industrial do Mindelo. A ficha pública apresenta o contacto telefónico; confirmar disponibilidade e serviços.",
+    phone: "+238 232 96 77", website: "https://carpilux.cv/",
+    source: "https://carpilux.cv/sobre-nos/",
+    sourceLabel: "Website oficial da Carpilux e diretório telefónico público · " + researchDate,
+    description: "A empresa apresenta-se como carpintaria industrial criada em 2018. No website declara trabalhar madeira e derivados, produzir mobiliário, executar pintura, embalagem, montagem e manutenção, e prestar apoio de arquitetura. Refere capacidade para responder a trabalhos em qualquer ilha de Cabo Verde. O telefone consta também do diretório telefónico público.",
   },
   {
     id: "FUR-019", name: "Oficina Éva, Lda",
@@ -187,10 +188,12 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
   {
     id: "FUR-022", name: "Carpintaria Cunha, Lda",
     category: "Carpintaria e marcenaria",
-    island: "Sal", municipality: "Sal", location: "Lomba Branca, Espargos",
-    phone: "+238 241 42 01", source: "https://www.paginasamarelas.cv/search-results/carpintarias%20e%20marcenarias",
-    sourceLabel: "Páginas Amarelas · " + researchDate,
-    description: "Carpintaria referenciada em Espargos, com uma segunda referência de localização em Sal Rei no diretório consultado. Confirmar a cobertura atual.",
+    island: "Sal", islands: ["Sal", "Boa Vista"], municipality: "Sal e Boa Vista",
+    location: "Lomba Branca, Espargos (Sal); referência adicional em Sal Rei (Boa Vista)",
+    phone: "+238 241 42 01 / +238 251 27 90",
+    source: "https://telephone-directory.paginasamarelas.cv/files/basic-html/page31.html",
+    sourceLabel: "Diretório telefónico Páginas Amarelas · página 31 · " + researchDate,
+    description: "O diretório telefónico público apresenta a Carpintaria Cunha em Lomba Branca, Espargos, e inclui uma referência adicional em Sal Rei, Boa Vista, com contacto telefónico próprio. A relação entre os dois pontos deve ser confirmada diretamente com a empresa.",
   },
   {
     id: "FUR-023", name: "Madel, Lda",
