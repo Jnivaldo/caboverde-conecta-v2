@@ -13,7 +13,8 @@ A experiência pública deve parecer uma única plataforma. Internamente, cada �
 3. **Loja Conecta** — lojas, catálogos de produtos, disponibilidade declarada, encomendas e contacto direto com o comerciante.
 4. **Turismo e descoberta local** — alojamentos, restaurantes, transportes e serviços turísticos, com informação e contacto.
 5. **Procuro & Ofereço** — pedidos e ofertas que não se enquadram num anúncio tradicional.
-6. **Conteúdo e informação** — guias, informação útil e conteúdos editoriais.
+6. **Emprego e recrutamento** — perfis/CV, vagas, candidaturas e área reservada para empregadores.
+7. **Conteúdo e informação** — guias, informação útil e conteúdos editoriais.
 
 Estas áreas não devem duplicar entidades sem necessidade. Uma empresa pode ter página institucional, loja, profissionais associados e vários anúncios, tudo ligado à mesma organização.
 
@@ -51,6 +52,11 @@ Uma pessoa pode pertencer a várias organizações. Uma organização pode ter v
 - products: artigos de catálogo ligados a uma loja.
 - orders: encomendas submetidas a uma loja, com estados próprios.
 - service_requests: pedidos e ofertas de serviços.
+- employer_companies: organizações empregadoras e respetivos responsáveis.
+- job_vacancies: vagas publicadas por empregadores.
+- candidate_profiles: perfis profissionais/CV com campos de visibilidade controlada.
+- job_applications: candidaturas associadas a uma vaga e a um candidato.
+- candidate_documents e job_application_documents: documentos privados com acesso estritamente controlado.
 
 Uma mesma propriedade pode ter várias ofertas independentes de agências ou proprietários. Preço, descrição, fotografias, disponibilidade e contacto pertencem à oferta. Não impor unicidade global por morada ou imóvel. Detetar possíveis duplicados do mesmo anunciante apenas como aviso.
 
@@ -112,6 +118,12 @@ Identificada → contactada → documentação pendente → verificada → conse
 Loja: rascunho → revisão → publicada → suspensa.
 Produto: rascunho → publicado → indisponível/arquivado.
 Encomenda: recebida → aceite/recusada → em preparação → pronta/enviada → concluída/cancelada. Os estados finais e notificações devem ser confirmados pelo comerciante e pelo cliente.
+
+### Emprego e recrutamento
+Perfil/CV: privado por defeito → publicação seletiva com campos públicos explícitos → ocultado/retirado.
+Vaga: rascunho → revisão → publicada → encerrada/expirada.
+Candidatura: submetida → em análise → em entrevista/decisão → encerrada. O candidato consulta as próprias candidaturas; o empregador consulta apenas candidaturas às suas vagas.
+Documentos de candidatos devem ficar em armazenamento privado, com políticas de acesso e partilha explícita; nunca devem ser expostos por diretórios ou RPCs públicos.
 
 ### Denúncias
 Recebida → triagem → em análise → ação tomada/sem infração → encerrada. Limites antiabuso e histórico devem existir sem expor o denunciante publicamente.
