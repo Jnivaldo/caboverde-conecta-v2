@@ -1223,6 +1223,33 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     sourceLabel: "Diretório público de fabricantes de mobiliário · 2026-12-17",
     description: "Fabricante incluído na categoria pública de produção de mobiliário em Cabo Verde, com localização indicada em Tira-Chapéu. Não foi localizado contacto direto nesta pesquisa; confirmar a atividade atual e os meios de contacto antes de divulgação.",
   },
+
+  {
+    id: "FUR-141", name: "Sandro Moniz — Artesanato e Marcenaria",
+    category: "Artesanato em madeira, miniaturas e peças decorativas",
+    island: "Santiago", municipality: "Praia", location: "Parque 5 de Julho, Praia; natural de João Teves, São Lourenço dos Órgãos",
+    source: "https://inforpress.cv/en/artesosonhalevarosseustrabalhosaosgrandeseventosnacionaiseinternacionalizarasuacriao",
+    sourceLabel: "Reportagem Inforpress · 03/08/2024",
+    description: "Artesão e marceneiro entrevistado pela Inforpress em 2024. Produz miniaturas e peças decorativas em madeira, metal e vidro, recorrendo também a materiais reciclados e motivos da cultura cabo-verdiana e africana. A reportagem refere encomendas e revendedores em Santiago, Sal e São Vicente. Não foi localizado telefone ou email direto; confirmar localização atual e contacto antes de divulgação.",
+  },
+  {
+    id: "FUR-142", name: "Son & Art — Centro Cultural e Loja de Artesanato",
+    category: "Artesanato, decoração e produtos criativos locais",
+    island: "Santo Antão", municipality: "Porto Novo", location: "2.º piso da Gare Marítima, Porto Novo",
+    phone: "+238 222 12 34 / +238 988 84 93", email: "sonyart.portonovo@gmail.com",
+    source: "https://www.caboverde-info.com/Ilhas/Santo-Antao/Porto-Novo/Son-Art",
+    sourceLabel: "Diretório turístico de Santo Antão · ficha pública consultada em 2026-12-17",
+    description: "Loja de artesanato identificada na Gare Marítima de Porto Novo. Guia turístico de Santo Antão descreve oferta de artesanato, bijuterias, cosméticos, música e grogue. Contactos e atividade atual carecem de confirmação; incluir como ponto de venda de produção artesanal local, não como fabricante de mobiliário.",
+  },
+  {
+    id: "FUR-143", name: "Made in Cabo Verde — Artesanatos",
+    category: "Artesanato cabo-verdiano e comércio justo",
+    island: "Santo Antão", municipality: "Porto Novo", location: "Gare Marítima, Porto Novo",
+    phone: "+238 971 16 17 / +238 991 45 27", email: "madeincaboverdeartesanatos@gmail.com",
+    source: "https://visitsantoantao.net/portfolio-item/made-in-cabo-verde-artesanatos/",
+    sourceLabel: "Visit Santo Antão — perfil turístico e selo de origem · 2026-12-17",
+    description: "Loja aderente ao Selo de Origem, com filosofia de comércio justo e objetivo de facilitar o acesso dos produtores artesanais cabo-verdianos ao mercado, com atenção à participação de mulheres e famílias produtoras. O perfil não especifica que todas as peças sejam de madeira ou mobiliário; classificada como ponto de venda e promoção de artesanato local. Confirmar atividade e catálogo atuais.",
+  },
 ]; 
 
 export const furnitureDirectoryResearchNotes = {
