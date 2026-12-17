@@ -720,6 +720,90 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://www.garantia.cv/pt/empresas/saude/rede_prestadores_em_cabo_verde/Paginas/Rede-Medica-Cabo-Verde.aspx",
     sourceLabel: "Rede médica publicada pela Garantia Seguros",
     notes: "Laboratório listado na rede médica com dois contactos; confirmar serviços, morada e contactos atuais."
+  },
+  {
+    id: "CV-NAT-0063",
+    name: "CFS — Construções Figueiredo e Soares, S.A.",
+    category: "Construção civil e promoção imobiliária",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Sal Rei, ilha da Boa Vista, Cabo Verde",
+    phone: "+238 991 22 14",
+    sourceUrl: "https://cfs.cv/quem-somos",
+    sourceLabel: "Website oficial CFS · apresentação e contactos",
+    notes: "Empresa de construção civil e promoção imobiliária com sede em Sal Rei. O website institucional publica telefone e localização; confirmar contacto comercial e interesse em anunciar."
+  },
+  {
+    id: "CV-NAT-0064",
+    name: "KatlantiK Group Lda. — Excursões e Hospitality",
+    category: "Operador turístico, excursões, alugueres e gestão de alojamento",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Estoril Beach, Sal Rei, Boa Vista, Cabo Verde",
+    phone: "+238 582 43 13 / +238 950 93 89 / +238 950 67 71 / +238 983 00 55",
+    sourceUrl: "https://www.katlantik.com/contact",
+    sourceLabel: "Website oficial KatlantiK · página de contacto",
+    notes: "A empresa publica quatro contactos por função e endereço em Estoril Beach, Sal Rei. Registada como uma única entidade; oferece excursões, alugueres e serviços ligados a alojamento."
+  },
+  {
+    id: "CV-NAT-0065",
+    name: "Lorisma, Lda. — Doce Vida Padaria e Pastelaria",
+    category: "Padaria, pastelaria e café",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Estoril, Rua João Cristóvão, Sal Rei, Boa Vista, Cabo Verde",
+    phone: "+238 251 15 33",
+    sourceUrl: "https://cabo-verde.cv/listing/lorisma-lda-doce-vida-padaria-e-pastelaria/",
+    sourceLabel: "Diretório comercial Cabo Verde · ficha Doce Vida",
+    notes: "Ficha comercial identifica a entidade Lorisma, Lda. e o estabelecimento Doce Vida em Estoril, com telefone publicado. O Tripadvisor apresenta a mesma localização e contacto; confirmar dados antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0066",
+    name: "Fefetours Adventures",
+    category: "Operador turístico, excursões e transfers",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Sal Rei, ilha da Boa Vista, Cabo Verde",
+    phone: "+238 976 41 88",
+    sourceUrl: "https://fefetoursadventures.com/",
+    sourceLabel: "Website oficial Fefetours Adventures · contactos",
+    notes: "Website oficial publica WhatsApp, email e localização em Sal Rei e descreve excursões e transfers. Contacto e oferta publicados pela própria empresa."
+  },
+  {
+    id: "CV-NAT-0067",
+    name: "ETC Cafe",
+    category: "Café e restauração",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Praia de Cabral, A402, Sal Rei, Boa Vista, Cabo Verde",
+    phone: "+238 251 15 60",
+    sourceUrl: "https://www.tripadvisor.pt/Restaurant_Review-g1185333-d8732439-Reviews-ETC_Cafe-Sal_Rei_Boa_Vista.html",
+    sourceLabel: "Tripadvisor · ficha comercial e contacto",
+    notes: "Ficha pública apresenta telefone e morada em Praia de Cabral, Sal Rei. Confirmar atividade e contacto atual antes da abordagem."
+  },
+  {
+    id: "CV-NAT-0068",
+    name: "Boa Vista Betões, Lda.",
+    category: "Materiais e serviços para construção civil",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Sal Rei, ilha da Boa Vista, Cabo Verde",
+    phone: "+238 251 19 32",
+    sourceUrl: "https://cabo-verde.cv/listing/boa-vista-betoes-lda/",
+    sourceLabel: "Diretório comercial Cabo Verde · ficha de empresa",
+    notes: "Ficha comercial lista a empresa na categoria de obras públicas e materiais/equipamentos para construção, em Sal Rei, com telefone publicado. Confirmar catálogo, morada detalhada e atividade atual."
+  },
+  {
+    id: "CV-NAT-0069",
+    name: "Clínica Dentária SOFIDENT",
+    category: "Clínica dentária e saúde oral",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Junto ao Centro de Saúde, João Questão, Sal Rei, Boa Vista, Cabo Verde",
+    phone: "+238 251 15 00",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Clinica+Dentaria+SOFIDENT+Sal+Rei+Boa+Vista",
+    sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados",
+    notes: "Ficha comercial pública identifica a clínica dentária junto ao Centro de Saúde, em João Questão, Sal Rei, e publica o telefone. Confirmar diretamente os serviços e a atividade atual."
   }
 ];
 
