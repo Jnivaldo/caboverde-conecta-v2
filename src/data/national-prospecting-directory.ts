@@ -2047,7 +2047,7 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://www.google.com/maps/search/?api=1&query=Imo-Maio+Lda+Vila+do+Maio+Cabo+Verde",
     sourceLabel: "Ficha comercial pública em mapas · imobiliária e contacto",
     notes: "Ficha comercial identifica agência imobiliária em Vila do Maio, publica telefone e descreve apoio a imóveis e projetos de construção/renovação. A ficha apresenta poucas avaliações e não confirma situação atual; validar diretamente a atividade e os serviços."
-  },,
+  },
   {
     id: "CV-NAT-0174",
     name: "TUACAR Cabo Verde",
