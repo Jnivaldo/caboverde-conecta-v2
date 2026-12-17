@@ -2167,7 +2167,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 993 20 20",
     source: "https://www.google.com/maps/search/?api=1&query=Digital+Solar+Vila+do+Maio+Cabo+Verde",
     sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
-    description: "Prestador local listado na área de serviços elétricos e soluções de energia solar, com localização na Zona dos Correios, Vila do Maio. A ficha apresenta telefone, mas não detalha marcas, instalações ou assistência; confirmar especialidades e cobertura."
+    description: "Prestador local listado na área de serviços elétricos e soluções de energia solar, com localização na Zona dos Correios, Vila do Maio. A ficha comercial em mapas coincide com o nome, a Zona dos Correios, Vila do Maio, e o telefone +238 993 20 20. A categoria apresentada é serviços elétricos/energia; não há avaliações nem website oficial encontrado. Contacto e existência listados, mas atividade e especialidades ainda carecem de confirmação direta."
   },
   {
     id: "FUR-244", name: "Topografia e Contruções",
@@ -2176,7 +2176,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 599 60 99",
     source: "https://www.google.com/maps/search/?api=1&query=Topografia+e+Contrucoes+Tabuadinha+Porto+Novo",
     sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
-    description: "Pequena empresa listada na área de construção e topografia, com localização indicada em Tabuadinha, Porto Novo. A grafia do nome foi mantida conforme a ficha consultada. Confirmar nome comercial, serviços, morada e contacto."
+    description: "Pequena empresa listada na área de construção e topografia, com localização indicada em Tabuadinha, Porto Novo. A ficha de mapas coincide com a localização em Tabuadinha, Porto Novo, e o telefone +238 599 60 99. O nome aparece com a grafia “Contruções”; a categoria pública é empresa de construção. Serviços de topografia não foram comprovados separadamente e devem ser confirmados diretamente."
   },
 
 
@@ -2190,12 +2190,13 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     description: "Empresa listada na área de materiais e equipamentos para construção, com presença indicada em Ribeira Brava e Alto Saco, na ilha de São Nicolau, e sucursal na Praia. A ficha publica telefone da sede em Ribeira Brava; confirmar catálogo, moradas e contacto comercial."
   },
   {
-    id: "FUR-246", name: "MJ Ribeira Grande",
+    id: "FUR-246", name: "MJ – Loja Nova Aliança (Ribeira Grande)",
     category: "Materiais de construção e artigos para melhoria da habitação",
-    island: "Santo Antão", municipality: "Ribeira Grande", location: "Ribeira Grande, Santo Antão",
-    source: "https://www.google.com/maps/search/?api=1&query=MJ+Ribeira+Grande+Santo+Antao",
-    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
-    description: "Loja local de materiais de construção identificada em Ribeira Grande. A ficha comercial não apresenta telefone direto; há referência pública a expedição de encomendas através dos Correios de Cabo Verde. Confirmar contacto, catálogo e condições de entrega antes da prospeção."
+    island: "Santo Antão", municipality: "Ribeira Grande", location: "Serrado, Ribeira Grande, Santo Antão",
+    phone: "+238 352 52 84 / +238 938 03 29",
+    source: "https://mj.cv/contactos/",
+    sourceLabel: "Website oficial MJ · página de contactos consultada em 17-12-2026",
+    description: "Loja oficial da rede MJ em Santo Antão, identificada no website da empresa como Loja Nova Aliança, em Serrado, Ribeira Grande. A página oficial publica os telefones +238 352 52 84 e +238 938 03 29. A marca comercializa materiais de construção e equipamentos sanitários. Existência, localização, atividade e contactos confirmados por fonte própria."
   },
   {
     id: "FUR-247", name: "Construções – David de Jesus, Sociedade Unipessoal, Lda.",
@@ -2220,10 +2221,10 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     category: "Comércio de materiais de construção, ferragens, vidros e equipamento sanitário",
     island: "São Nicolau", municipality: "Ribeira Brava", location: "Ribeira Brava, São Nicolau; morada de correspondência indicada em Mindelo",
     phone: "+238 235 11 64",
-    email: "arealves@cvtelecom.cv",
+    email: "arealves@cvtelecm.cv",
     source: "https://www.camara.cv/associados/vitrina-de-associados/jose-joaquim-alves-jo-hrs-lda-casa-alves/",
     sourceLabel: "Câmara de Comércio de Barlavento · vitrina oficial de associados · consultada em 17-12-2026",
-    description: "Associado ativo da Câmara de Comércio, com sede indicada na ilha de São Nicolau. Atividade principal: importação e comercialização de materiais de construção, ferragens, vidros e equipamento sanitário. A ficha institucional publica telefone e email; confirmar a morada de atendimento em Ribeira Brava antes de contacto presencial."
+    description: "Associado ativo da Câmara de Comércio, com sede indicada na ilha de São Nicolau. Atividade principal: importação e comercialização de materiais de construção, ferragens, vidros e equipamento sanitário. A ficha institucional publica telefone +238 235 11 64 e email arealves@cvtelecm.cv. A Câmara indica São Nicolau como ilha da sede; a morada de correspondência indicada em Mindelo deve ser distinguida da localização operacional."
   },
   {
     id: "FUR-256", name: "Drogaria Nacional",
@@ -2232,8 +2233,8 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 346 38 50 / +238 991 35 08",
     email: "comercial01@drogarianacional.cv",
     source: "https://www.drogarianacional.cv/",
-    sourceLabel: "Website oficial · consultado em 17-12-2026",
-    description: "Fornecedor orientado a profissionais da construção, serralharia, carpintaria, indústria e manutenção. O website oficial apresenta catálogo de ferramentas, EPI, automatismos e consumíveis, endereço, contactos e catálogo 2026. Potencial anunciante de materiais e serviços técnicos."
+    sourceLabel: "Website oficial, contactos e termos legais atualizados em 2026 · consultado em 17-12-2026",
+    description: "Fornecedor orientado a profissionais da construção, serralharia, carpintaria, indústria e manutenção. O website oficial apresenta catálogo de ferramentas, EPI, automatismos e consumíveis, endereço, contactos e catálogo 2026. Atividade, morada, telefone fixo, WhatsApp, email e catálogo 2026 confirmados no website oficial. Potencial anunciante de materiais e serviços técnicos."
   },
   {
     id: "FUR-251", name: "VIAC – Comércio, Importação e Exportação, Lda.",
@@ -2241,8 +2242,8 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "São Vicente", municipality: "Mindelo", location: "Avenida do Poder Local, Ribeira da Craquinha, Mindelo",
     email: "viacimpexp@gmail.com",
     source: "https://www.camara.cv/associados/vitrina-de-associados/viac-comercio-importacao-e-exportacao-lda/",
-    sourceLabel: "Câmara de Comércio de Barlavento · vitrina oficial de associados · consultada em 17-12-2026",
-    description: "Empresa identificada como associada ativa da Câmara de Comércio, com atividade de importação e comercialização de materiais de construção, ferragens, vidros e equipamento sanitário. A ficha institucional publica email e localização; telefone direto não indicado na página consultada."
+    sourceLabel: "Câmara de Comércio de Barlavento · vitrina oficial de associados, situação Ativo · consultada em 17-12-2026",
+    description: "Empresa identificada como associada ativa da Câmara de Comércio, com atividade de importação e comercialização de materiais de construção, ferragens, vidros e equipamento sanitário. A ficha institucional confirma a situação Ativo, atividade, email viacimpexp@gmail.com e localização em Ribeira da Craquinha, Mindelo. Não publica telefone direto."
   },
   {
     id: "FUR-252", name: "PROLAR – Materiais, Soluções e Serviços",
@@ -2251,8 +2252,8 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 232 35 50",
     email: "prolarcv@gmail.com",
     source: "https://www.camara.cv/associados/vitrina-de-associados/prolar-materiais-solucoes-e-servicos/",
-    sourceLabel: "Câmara de Comércio de Barlavento · vitrina oficial de associados · consultada em 17-12-2026",
-    description: "Empresa identificada como associada da Câmara de Comércio, com atividade de importação e comercialização de materiais de construção, ferragens, vidros e equipamento sanitário. A ficha institucional publica telefone, email e localização em Ribeirinha, Mindelo."
+    sourceLabel: "Câmara de Comércio de Barlavento · vitrina oficial de associados, situação Ativo · consultada em 17-12-2026",
+    description: "Empresa identificada como associada da Câmara de Comércio, com atividade de importação e comercialização de materiais de construção, ferragens, vidros e equipamento sanitário. A ficha institucional confirma a situação Ativo, telefone +238 232 35 50, email prolarcv@gmail.com e localização em Ribeirinha, Mindelo."
   },
   {
     id: "FUR-253", name: "Garas & Obras, Construção e Transporte, Lda.",
@@ -2270,7 +2271,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 593 68 79",
     source: "https://www.google.com/maps/search/?api=1&query=Oficina+de+Torno+Ail+Praia+Cabo+Verde",
     sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
-    description: "Pequena oficina identificada na Praia, em frente à Gráfica da Praia. A ficha pública classifica o negócio como reparação e manutenção automóvel; o nome sugere trabalhos de torno, mas essa especialidade deve ser confirmada diretamente. Contacto telefónico publicado."
+    description: "Pequena oficina identificada na Praia, em frente à Gráfica da Praia. A ficha comercial em mapas coincide com a localização “Frente Gráfica da Praia” e o telefone +238 593 68 79, mas classifica o negócio como reparação e manutenção automóvel. Trabalhos de torno/usinagem são inferidos pelo nome e ainda não foram confirmados."
   },
   {
     id: "FUR-249", name: "JBC, Lda.",
@@ -2279,7 +2280,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 261 13 69",
     source: "https://www.google.com/maps/search/?api=1&query=JBC+Lda+Rua+5+de+Julho+Praia+Cabo+Verde",
     sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
-    description: "Estabelecimento comercial no Plateau, listado como fornecedor de materiais de construção e artigos para coberturas/telhados. A presença comercial comunica uma oferta de ferramentas e artigos para casa e construção; confirmar catálogo e contacto comercial."
+    description: "Estabelecimento comercial no Plateau, listado como fornecedor de materiais de construção e artigos para coberturas/telhados. A ficha comercial em mapas coincide com a morada Rua 5 de Julho, 45, Praia, e o telefone +238 261 13 69; a categoria indicada é fornecedor de artigos para coberturas. Confirmar catálogo e contacto comercial."
   },
   {
     id: "FUR-250", name: "Tecla Projetos e Obras",
