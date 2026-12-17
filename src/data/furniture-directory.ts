@@ -1541,7 +1541,35 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     description: "Cooperativa de mulheres artesãs em Fonte Lima, Santa Catarina, dedicada à produção de cerâmica tradicional, incluindo bindes, potes, vasos e bijuteria. O projeto descreve cerca de sete mulheres envolvidas na preservação e transmissão de técnicas tradicionais. A página disponível é antiga; confirmar funcionamento, contacto e encomendas atuais.",
   },
 
-]; 
+  {
+    id: "FUR-175", name: "Oficina Gabriel — Marcenaria Artesanal",
+    category: "Marcenaria artesanal e mobiliário por medida",
+    island: "Santiago", municipality: "Praia", location: "Palmarejo, perto do Mini Mercado Beto, Praia",
+    phone: "+238 583 79 64", email: "help@oficinagabrielcv.com", website: "https://oficinagabrielcv.com/",
+    source: "https://oficinagabrielcv.com/sobre-nos/",
+    sourceLabel: "Website oficial da Oficina Gabriel · consultado em 17-12-2026",
+    description: "Marcenaria artesanal que apresenta móveis feitos à mão em madeira maciça para sala, cozinha, quarto e casa de banho. O website descreve projetos por medida, desenho, produção, entrega e montagem em toda a ilha de Santiago, e publica telefone, email e localização. Confirmar disponibilidade e condições diretamente.",
+  },
+  {
+    id: "FUR-176", name: "CARIB.CV — Importação e Exportação",
+    category: "Fornecimento de madeiras, derivados e ferragens",
+    island: "Santiago", municipality: "Praia", location: "Coqueiro-Paiol, Estrada Paiol, Praia",
+    phone: "+238 951 68 37", email: "geral@carib.cv", website: "https://carib.cv/",
+    source: "https://carib.cv/contactos/",
+    sourceLabel: "Website oficial CARIB.CV · contactos e catálogo consultados em 17-12-2026",
+    description: "Fornecedor e importador de madeiras e derivados, papel e ferragens. O website apresenta pinho nórdico, mogno, carvalho, faia e ferragens para mobiliário, construção e acabamentos interiores. A empresa informa ter armazém em Santiago e publica telefone, email e morada. Confirmar stock, espécies, dimensões e entregas.",
+  },
+  {
+    id: "FUR-177", name: "Atelier Maniqui Moreno",
+    category: "Artesanato em couro, costura e artigos feitos à mão",
+    island: "Santiago", municipality: "Praia", location: "Praia, Santiago (morada exata do atelier a confirmar)",
+    phone: "+238 917 37 67", website: "https://cv.linkedin.com/in/maniqui-mendes-moreno-73abb5327",
+    source: "https://cv.linkedin.com/in/maniqui-mendes-moreno-73abb5327",
+    sourceLabel: "Perfil profissional público e catálogo WhatsApp; reportagem ONU/CNAD de 2021",
+    description: "Atelier artesanal associado a Maniqui Moreno, artesão de Santiago, com trabalho em couro e artes manuais. O perfil profissional disponibiliza catálogo WhatsApp e telefone; fontes institucionais documentam a participação do artesão em iniciativa de promoção do artesanato cabo-verdiano. Confirmar morada, catálogo e atividade atual.",
+  },
+
+];
 
 export const furnitureDirectoryResearchNotes = {
   consultedAt: "2026-12-17",
