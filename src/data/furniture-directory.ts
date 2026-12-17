@@ -2108,12 +2108,12 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
   {
     id: "FUR-237", name: "SCI – Spencer Construções & Imobiliária, Lda.",
     category: "Construção civil, obras públicas, arquitetura, engenharia e imobiliária",
-    island: "Santo Antão", municipality: "Ribeira Grande", location: "Ponta de Lavada, Ribeira Grande; sucursal em Porto Novo",
-    phone: "+238 221 23 23",
+    island: "Santo Antão", municipality: "Ribeira Grande", location: "Sede: Ponta de Lavada, Ribeira Grande; sucursais em Porto Novo, Mindelo e Praia",
+    phone: "+238 221 23 23 (Santo Antão) / +238 222 27 37 (Porto Novo) / +238 232 56 56 (Mindelo) / +238 262 03 03 (Praia)",
     email: "sci@cvtelecom.cv",
     source: "https://www.sci.cv/",
-    sourceLabel: "Website oficial da empresa · consultado em 17-12-2026",
-    description: "Empresa cabo-verdiana de construção civil e obras públicas, com sede em Santo Antão e sucursais em Porto Novo, São Vicente e Praia. O website oficial apresenta serviços de arquitetura, engenharia, remodelação, fabrico de blocos e trabalhos em alumínio e ferro. Potencial anunciante empresarial; confirmar contacto comercial e interesse em divulgação."
+    sourceLabel: "Website oficial e Câmara de Comércio de Barlavento · consultados em 17-12-2026",
+    description: "Empresa cabo-verdiana de construção civil e obras públicas. Website oficial e vitrina da Câmara de Comércio confirmam a sede em Ponta de Lavada, Ribeira Grande, o telefone +238 221 23 23, email sci@cvtelecom.cv e situação ativa. O website lista também sucursais e contactos em Porto Novo, Mindelo e Praia, bem como serviços de arquitetura, engenharia, fabrico de blocos, alumínio e ferro. Registo validado por fontes próprias e institucionais."
   },
   {
     id: "FUR-238", name: "Atelier Reinventar",
@@ -2122,7 +2122,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 352 22 67",
     source: "https://www.google.com/maps/search/?api=1&query=Atelier+Reinventar+Porto+Novo+Santo+Antao",
     sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
-    description: "Atelier profissional listado em Porto Novo, com serviços associados a arquitetura, urbanismo, design e engenharia civil. A ficha apresenta telefone e avaliações públicas; confirmar portefólio, serviços atuais e disponibilidade para novos projetos."
+    description: "Atelier profissional listado em Porto Novo, com serviços associados a arquitetura, urbanismo, design e engenharia civil. A ficha comercial em mapas coincide com o nome, Avenida Amílcar Cabral, Porto Novo, e telefone +238 352 22 67; apresenta avaliações públicas. Existência e contacto corroborados por diretório local; portefólio e disponibilidade atual ainda carecem de confirmação direta."
   },
   {
     id: "FUR-239", name: "Construções Amador – Sociedade Unipessoal, Lda.",
@@ -2131,7 +2131,7 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     phone: "+238 953 65 65",
     source: "https://www.google.com/maps/search/?api=1&query=Construcoes+Amador+Porto+Novo+Santo+Antao",
     sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
-    description: "Empresa local listada na área de construção de edifícios, com localização indicada em Abufadouro, Porto Novo. A ficha pública apresenta telefone, mas não disponibiliza portefólio detalhado; confirmar atividade, especialidades e referências de obras."
+    description: "Empresa local listada na área de construção de edifícios, com localização indicada em Abufadouro, Porto Novo. A ficha comercial em mapas coincide com o nome, Abufadouro, Porto Novo, e telefone +238 953 65 65. A categoria apresentada é construção de habitações; não foi encontrado website próprio ou confirmação institucional independente. Contacto e presença em diretório corroborados, atividade atual por confirmar."
   },
   {
     id: "FUR-240", name: "Concept, Lda.",
@@ -2139,17 +2139,17 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     island: "Santo Antão", municipality: "Porto Novo", location: "Porto Novo, Santo Antão",
     phone: "+238 222 17 66",
     source: "https://www.google.com/maps/search/?api=1&query=Concept+Lda+Porto+Novo+Santo+Antao",
-    sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
+    sourceLabel: "Câmara de Comércio de Barlavento · vitrina oficial de associados, situação Inativo · consultada em 17-12-2026",
     description: "Empresa listada em Porto Novo na categoria de arquitetura e serviços relacionados com construção. A ficha comercial apresenta contacto telefónico e localização aproximada; confirmar âmbito dos serviços, morada e portefólio antes da prospeção."
   },
   {
-    id: "FUR-241", name: "TECNAE Construções",
+    id: "FUR-241", name: "TECNAE Contruções",
     category: "Construção civil e serviços técnicos",
     island: "Santo Antão", municipality: "Porto Novo", location: "Lombo Meio, Porto Novo",
     phone: "+238 352 72 37",
     source: "https://www.google.com/maps/search/?api=1&query=TECNAE+Construcoes+Porto+Novo",
     sourceLabel: "Ficha comercial pública em mapas · consultada em 17-12-2026",
-    description: "Empresa listada como prestadora de serviços na área da construção, com localização indicada em Lombo Meio, Porto Novo. A presença pública é limitada; confirmar atividade, serviços efetivamente prestados e referências antes de qualquer divulgação."
+    description: "Empresa listada como prestadora de serviços na área da construção, com localização indicada em Lombo Meio, Porto Novo. A ficha comercial em mapas coincide com a grafia “TECNAE Contruções”, localização em Lombo Meio, Porto Novo, e telefone +238 352 72 37. Não foi encontrada lista pública detalhada de serviços nem avaliações; presença e contacto em diretório corroborados, atividade atual e especialidades por confirmar."
   },
   {
     id: "FUR-242", name: "Drogaria Benvindo",
