@@ -868,12 +868,12 @@ export const furnitureDirectory: FurnitureDirectoryRecord[] = [
     id: "FUR-100", name: "Casanova-Interiores",
     category: "Interiores, decoração e revestimentos para mobiliário",
     island: "Santiago", municipality: "Praia", location: "Zona Industrial, Tira Chapéu, Praia",
-    phone: "+238 261 63 24",
+    phone: "+238 261 63 24 / +238 918 68 99",
     email: "praia@casanovainteriores.cv",
     website: "https://www.casanova-interiores.com/",
     source: "https://www.casanova-interiores.com/contatos/",
     sourceLabel: "Website oficial Casanova-Interiores · " + researchDate,
-    description: "Website oficial ativo confirma a sede na Zona Industrial de Tira Chapéu, Praia, telefone +238 261 63 24, telemóvel +238 918 68 99 e email praia@casanovainteriores.cv. A empresa trabalha revestimentos para interiores, incluindo revestimentos de mobiliário e serviços de decoração; é fornecedor complementar, não necessariamente fabricante de móveis.",
+    description: "Website oficial ativo confirma a sede na Zona Industrial de Tira Chapéu, Praia, telefone fixo +238 261 63 24, telemóvel +238 918 68 99 e email praia@casanovainteriores.cv. A empresa trabalha revestimentos para interiores, incluindo revestimentos de mobiliário e serviços de decoração; é fornecedor complementar, não necessariamente fabricante de móveis. Contactos publicados pela própria empresa; disponibilidade da linha e interesse em anunciar devem ser confirmados diretamente.",
   },
 
   {
