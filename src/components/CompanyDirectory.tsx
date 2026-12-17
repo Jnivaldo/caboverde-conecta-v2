@@ -4,7 +4,9 @@ import "./CompanyDirectory.css";
 
 const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt").trim();
 
-export default function CompanyDirectory() {
+type CompanyDirectoryProps = { onPublish?: () => void };
+
+export default function CompanyDirectory({ onPublish }: CompanyDirectoryProps) {
   const [query, setQuery] = useState("");
   const [role, setRole] = useState("Todas");
   const [island, setIsland] = useState("Todas");
@@ -27,26 +29,34 @@ export default function CompanyDirectory() {
     }).sort((a, b) => a.name.localeCompare(b.name, "pt"));
   }, [query, role, island, source]);
 
+  const requestLink = (companyName: string, request: "gestão" | "correção" | "remoção") => {
+    const subject = encodeURIComponent("CaboVerde Conecta — pedido de " + request + " de ficha empresarial");
+    const body = encodeURIComponent(
+      "Olá,\n\nPretendo solicitar " + request + " da ficha pública da empresa: " + companyName + ".\n\nNome e função na empresa:\nContacto profissional:\nInformação a corrigir / motivo do pedido:\n\nObrigado."
+    );
+    return "mailto:jnivaldoliveira@gmail.com?subject=" + subject + "&body=" + body;
+  };
+
   return (
     <main className="company-directory-page">
       <section className="company-directory-hero">
-        <span className="company-directory-eyebrow">REDE EMPRESARIAL DE CABO VERDE</span>
+        <span className="company-directory-eyebrow">DIRETÓRIO NACIONAL · CABO VERDE</span>
         <h1>Empresas &amp; Imobiliárias</h1>
-        <p>Descubra agências, promotores imobiliários e empresas de construção com presença pública em Cabo Verde.</p>
+        <p>Encontre empresas, imobiliárias, promotores e construtoras com presença identificada em fontes públicas. Compare opções e contacte cada entidade através dos seus canais publicados.</p>
         <div className="company-directory-stats">
-          <div><strong>{agencyProspectingDirectory.length}</strong><span>referências empresariais</span></div>
+          <div><strong>{agencyProspectingDirectory.length}</strong><span>entidades e referências públicas</span></div>
           <div><strong>{islands.length}</strong><span>ilhas abrangidas na pesquisa</span></div>
-          <div><strong>1</strong><span>rede nacional</span></div>
+          <div><strong>1</strong><span>diretório nacional</span></div>
         </div>
       </section>
 
       <section className="company-directory-premium">
         <div>
-          <span className="company-directory-premium-label">NOVA OPORTUNIDADE · EM PREPARAÇÃO</span>
-          <h2>A sua empresa merece uma presença à altura.</h2>
-          <p>Estamos a preparar páginas empresariais Premium com apresentação personalizada, projetos em destaque, galeria multimédia e contactos diretos para clientes.</p>
+          <span className="company-directory-premium-label">PRESENÇA EMPRESARIAL</span>
+          <h2>A sua empresa pode gerir gratuitamente a sua ficha.</h2>
+          <p>Se representa uma das empresas apresentadas, pode pedir a gestão da página, corrigir dados ou acrescentar informação e contactos empresariais. A ficha básica de diretório não exige adesão nem pagamento.</p>
         </div>
-        <span className="company-directory-premium-mark">PREMIUM</span>
+        <span className="company-directory-premium-mark">GESTÃO GRATUITA</span>
       </section>
 
       <section className="company-directory-controls" aria-label="Pesquisar empresas">
@@ -60,38 +70,50 @@ export default function CompanyDirectory() {
         </select>
         <select value={source} onChange={(event) => setSource(event.target.value)} aria-label="Filtrar por origem da informação">
           <option value="Todas">Todas as fontes</option>
-          <option value="IGOTCI">Registo oficial IGOTCI</option>
+          <option value="IGOTCI">Registo IGOTCI consultado</option>
           <option value="Outras">Outras referências públicas</option>
         </select>
       </section>
 
-      <div className="company-directory-result-count">{companies.length} referências encontradas</div>
+      <div className="company-directory-result-count">{companies.length} entidades e referências encontradas</div>
       <section className="company-directory-grid">
         {companies.map((company) => (
           <article className="company-directory-card" key={company.id}>
             <div className="company-directory-card-top">
               <span className="company-directory-role">{company.role}</span>
-              <span className="company-directory-info">{company.licenceRegistrySnapshot ? "Registo IGOTCI · fev. 2026" : "Referência pública"}</span>
+              <span className="company-directory-info">Ficha pública · não gerida pela empresa</span>
             </div>
             <h2>{company.name}</h2>
             <p>{company.publicFootprint}</p>
             <div className="company-directory-islands">
               {company.knownIslands.map((item) => <span key={item}>{item}</span>)}
             </div>
-            {company.licenceValidUntil && <p className="company-directory-licence">Validade indicada no registo consultado: <strong>{company.licenceValidUntil}</strong>. Confirmar estado atual junto da IGOTCI.</p>}
+            {company.licenceRegistrySnapshot && (
+              <p className="company-directory-licence">
+                Referência no registo IGOTCI consultado em fevereiro de 2026
+                {company.licenceValidUntil ? <> · validade indicada nessa consulta: <strong>{company.licenceValidUntil}</strong></> : ""}.
+                Esta referência histórica não confirma o estado atual da licença.
+              </p>
+            )}
             <div className="company-directory-card-footer">
-              {company.website ? <a href={company.website} target="_blank" rel="noopener noreferrer">Website da empresa ↗</a> : <span>Website não identificado</span>}
-              <a href={company.sourceUrl} target="_blank" rel="noopener noreferrer">Referência pública ↗</a>
+              {company.website ? <a href={company.website} target="_blank" rel="noopener noreferrer">Website público ↗</a> : <span>Website não identificado</span>}
+              <a href={company.sourceUrl} target="_blank" rel="noopener noreferrer">Consultar fonte ↗</a>
             </div>
-            <small>Presença pública identificada. A atividade, os contactos, as licenças aplicáveis e a autorização de publicação carecem de confirmação.</small>
+            <div className="company-directory-request-links">
+              <a href={requestLink(company.name, "gestão")}>Representa esta empresa? Gerir ficha</a>
+              <a href={requestLink(company.name, "correção")}>Corrigir informação</a>
+              <a href={requestLink(company.name, "remoção")}>Pedir remoção</a>
+            </div>
           </article>
         ))}
         {companies.length === 0 && <div className="company-directory-empty">Não encontrámos empresas com estes filtros. Experimente outra pesquisa.</div>}
       </section>
 
       <footer className="company-directory-note">
-        <strong>Nota de transparência</strong>
-        <p>Este diretório reúne referências públicas para descoberta e prospeção. A inclusão não significa parceria, recomendação ou confirmação de disponibilidade de imóveis. As referências IGOTCI reproduzem a situação da lista consultada em fevereiro de 2026; não substituem uma confirmação atual de validade, suspensão ou cancelamento. A ausência de uma ilha nesta pesquisa não significa ausência de empresas. Os perfis oficiais e as páginas Premium serão ativados após contacto, validação e autorização da empresa.</p>
+        <strong>Informação pública e transparência</strong>
+        <p>As fichas são criadas a partir das fontes indicadas e podem ser consultadas sem adesão da empresa. A inclusão não significa parceria, recomendação, patrocínio, atividade atual, licença válida ou disponibilidade de imóveis. Os dados podem ser corrigidos ou removidos mediante pedido. Não publicamos contactos pessoais privados nem copiamos fotografias ou materiais protegidos de terceiros. A ausência de uma ilha nesta pesquisa não significa ausência de empresas.</p>
+        <p>Para gerir, corrigir ou pedir a remoção de uma ficha, utilize os respetivos links ou contacte jnivaldoliveira@gmail.com · WhatsApp +238 982 38 35.</p>
+        {onPublish && <button type="button" className="company-directory-publish" onClick={onPublish}>Publicar anúncio na plataforma</button>}
       </footer>
     </main>
   );
