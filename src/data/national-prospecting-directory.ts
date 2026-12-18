@@ -5633,7 +5633,44 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://www.google.com/maps/search/?api=1&query=Restaurant+Alto+Mira+Tarrafal+Cabo+Verde",
     sourceLabel: "Ficha comercial pública em mapas · telefone, categoria e localização publicados · consultada em 18-12-2026",
     notes: "Restaurante e pizzaria no centro de Tarrafal, com pratos italianos e peixe do dia descritos na ficha comercial. Confirmar diretamente atividade, horário e contacto comercial."
-  }
+  },
+
+  {
+    id: "CV-NAT-0468",
+    name: "Bar Restaurante Zeny",
+    category: "Bar e restaurante",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Chão Bom, município do Tarrafal, Santiago, Cabo Verde",
+    phone: "+238 934 73 41",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Bar+Restaurante+Zeny+Chao+Bom+Tarrafal+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone, categoria e localização publicados · consultada em 18-12-2026",
+    notes: "Estabelecimento identificado em Chão Bom. A ficha pública apresenta o contacto e a categoria de bar/restaurante; confirmar diretamente atividade, horário e contacto antes de qualquer abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0469",
+    name: "TecLife",
+    category: "Comércio de tecnologia e eletrónica",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Sarrado Cabinda, avenida principal, perto da Shell, Tarrafal, Santiago, Cabo Verde",
+    phone: "+238 922 45 21",
+    sourceUrl: "https://dfave.com/cv/tarrafal/store/",
+    sourceLabel: "Diretório comercial público DFAVE · nome, telefone e localização publicados · consultado em 18-12-2026",
+    notes: "Ficha de diretório identifica TecLife em Tarrafal. A especialidade comercial não está detalhada na fonte; categoria tecnológica é indicativa pelo nome e deve ser confirmada diretamente."
+  },
+  {
+    id: "CV-NAT-0470",
+    name: "Hortifrute, Lda.",
+    category: "Comércio de produtos hortofrutícolas",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Achada Baixo, município do Tarrafal, Santiago, Cabo Verde",
+    phone: "+238 927 02 06",
+    sourceUrl: "https://dfave.com/cv/tarrafal/store/",
+    sourceLabel: "Diretório comercial público DFAVE · nome, telefone e localização publicados · consultado em 18-12-2026",
+    notes: "Ficha pública identifica estabelecimento em Achada Baixo. Confirmar diretamente designação, atividade atual e contacto antes de qualquer abordagem comercial."
+  },
 ];
 
 export const nationalProspectingResearchMeta = {
