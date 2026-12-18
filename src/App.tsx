@@ -123,7 +123,6 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Copiar código": "Copy code",
     "Banco para transferência": "Bank for transfer",
     "A registar pedido…": "Registering request…",
-    "Atualizar para Premium · 1.000 CVE": "Upgrade to Premium · 1,000 CVE",
     "Voltar a publicar": "Republish",
     "Cancelar edição": "Cancel editing",
     "Editar anúncio": "Edit listing",
@@ -474,7 +473,6 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Voluntariado": "Volunteering",
     "Outras oportunidades": "Other opportunities",
   },
-    "Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios são gratuitos e podem ser analisados pela equipa depois da publicação.":"Publiez avec quatre éléments essentiels : titre, photo, localisation et contact. Les annonces sont gratuites et peuvent être examinées par notre équipe après publication.",
   fr: {
     "Anúncios gratuitos · Página Premium: 2.000 CVE/mês por empresa":"Annonces gratuites · Page Premium : 2 000 CVE/mois par entreprise",
     "Minha Conta":"Mon compte","Os Meus Anúncios":"Mes annonces","Página Profissional":"Page professionnelle",
