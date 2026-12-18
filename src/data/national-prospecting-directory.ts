@@ -5302,6 +5302,44 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     notes: "Produtor e ponto de comercialização local de grogue/aguardente, identificado na zona de Pia de Cima, Chã de Pedras. A ficha comercial pública apresenta o telefone +238 972 56 40. Confirmar diretamente a atividade atual, os produtos disponíveis e a morada exata antes de abordagem."
   }
 
+
+  {
+    id: "CV-NAT-0441",
+    name: "Do Carmo e Santos",
+    category: "Transformação e fabricação de produtos alimentares",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "João Dias, Ribeira Grande, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 992 36 27",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Do+Carmo+e+Santos+Joao+Dias+Ribeira+Grande+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · fabricante alimentar, telefone e localização · consultada em 18-12-2026",
+    notes: "Pequena unidade identificada publicamente como fabricante de produtos alimentares em João Dias, Ribeira Grande. A ficha comercial apresenta o telefone +238 992 36 27 e localização na ilha de Santo Antão. Não foi encontrada descrição pública detalhada do catálogo; confirmar produtos, atividade e contacto diretamente."
+  },
+  {
+    id: "CV-NAT-0442",
+    name: "Picnic d'Guida",
+    category: "Mercado local e comercialização de produtos agrícolas",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Ribeira Fria, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 979 78 47",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Picnic+d+Guida+Ribeira+Fria+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · mercado de produtos agrícolas, telefone e localização · consultada em 18-12-2026",
+    notes: "Pequeno ponto de comercialização de produtos agrícolas identificado em Ribeira Fria. A ficha comercial pública apresenta o telefone +238 979 78 47. Confirmar diretamente os produtos vendidos, horário e atividade atual."
+  },
+  {
+    id: "CV-NAT-0443",
+    name: "Mercearia E&L",
+    category: "Mercearia e comércio local de produtos alimentares",
+    island: "Santo Antão",
+    municipality: "Porto Novo",
+    location: "Chã de Feijoal, Planalto Norte / Tabuadinho, Porto Novo, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 598 72 01",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Mercearia+E%26L+Cha+de+Feijoal+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · mercearia, telefone e localização · consultada em 18-12-2026",
+    notes: "Pequena mercearia de proximidade identificada em Chã de Feijoal, na zona do Planalto Norte / Tabuadinho. A ficha comercial pública apresenta o telefone +238 598 72 01. Confirmar diretamente o horário, catálogo e atividade atual."
+  }
+
 ];
 
 export const nationalProspectingResearchMeta = {
