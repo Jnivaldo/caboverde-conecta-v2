@@ -66,23 +66,42 @@ A decisão comercial aprovada é **Página Premium — 2.000 CVE/mês**. Não re
 - As PRs #100 e #101 permanecem abertas e em Draft.
 - Build, TypeScript e validação visual da nova branch ainda têm de ser executados; não considerar esta consolidação pronta para produção.
 
-### Auditoria técnica do fluxo comercial — 18/12/2026
+### Modelo comercial aprovado — 18/12/2026
 
-A revisão de código identificou dependências que impedem uma simples troca de texto ou preço:
+A decisão do proprietário do produto está confirmada:
+
+- **Página Premium: 2.000 CVE por mês, por empresa/página.**
+- Cada empresa ou profissional subscreve a sua própria Página Premium; não existe uma subscrição única que cubra várias empresas independentes.
+- Uma Página Premium reúne a apresentação da empresa e os seus serviços e anúncios associados. Uma subscrição cobre os conteúdos associados àquela página, sem cobrança individual por anúncio, publicação ou destaque.
+- A presença normal no diretório continua distinta da Página Premium; não se deve bloquear a publicação normal nem cobrar por anúncio.
+- Não existe produto autónomo de destaque pago por anúncio. O destaque superior passa a fazer parte da Página Premium.
+- Empresas diferentes, mesmo que tenham o mesmo proprietário, mantêm páginas e subscrições independentes.
+- A Página Premium deve aproveitar os recursos já existentes em `professional_pages`, `professional_services` e `professional_page_listings`: identidade visual/logo, nome, setor, apresentação, localização, contactos, serviços, galeria, website/redes sociais e associação dos anúncios da empresa.
+- O destaque deve ser claramente superior à presença normal e visualmente premium, mantendo o sistema visual V2 aprovado. Não prometer posições específicas, métricas, tráfego, verificação ou benefícios que ainda não estejam implementados.
+- O valor mensal é fixo em 2.000 CVE. Não foram aprovados descontos, períodos de tolerância, planos anuais ou regras especiais de renovação.
+
+### Auditoria técnica e plano de migração comercial — 18/12/2026
+
+A revisão técnica confirmou que o modelo antigo está ligado a regras de servidor, não apenas a textos da interface:
 
 - O formulário de publicação consulta `get_launch_campaign_status`, calcula as vagas restantes e escolhe entre `submit_listing` e `submit_paid_listing`.
-- A função `submit_listing` ainda reserva uma das 50 vagas e cria o anúncio com `free_launch`; a função `submit_paid_listing` rejeita a submissão enquanto ainda existirem vagas da campanha. Portanto, a campanha faz parte da lógica transacional da base de dados, não apenas da interface.
-- A migração `20261126200000_secure_listing_payment_workflow.sql` define pagamentos por anúncio com valor fixo inicial de 1.500 CVE. A migração `20261128084728_admin_revenue_summary_and_payment_amounts.sql` limita os valores aceites para pagamentos por anúncio a 1.500 ou 2.500 CVE.
-- A tabela e a função de pedidos de destaque Premium também têm valores e duração próprios (incluindo 2.500 CVE/30 dias e 1.000 CVE para atualizações adicionais em partes da interface). Estes pedidos não são a mesma coisa que a Página Premium mensal.
-- O componente `ListingPaymentsPanel` cria pedidos de pagamento através de RPC, apresenta códigos CVC e permite confirmação administrativa. O fluxo exige que os montantes e as regras do servidor sejam coerentes com o que a interface promete.
+- A função `submit_listing` reserva uma das 50 vagas e cria anúncios com `free_launch`; `submit_paid_listing` rejeita a submissão enquanto houver vagas da campanha.
+- A migração `20261126200000_secure_listing_payment_workflow.sql` define pagamentos por anúncio de 1.500 CVE. A migração `20261128084728_admin_revenue_summary_and_payment_amounts.sql` limita os montantes a 1.500 ou 2.500 CVE.
+- Os pedidos de destaque por anúncio têm RPCs, montantes e duração próprios. Estes fluxos deixam de ser um produto pago autónomo.
+- `ListingPaymentsPanel` apresenta pedidos de pagamento e códigos CVC e precisa ser substituído/adaptado para gerir subscrições de Página Premium, com confirmação administrativa.
 
-**Decisão pendente antes de alterar o modelo de pagamentos:** confirmar se a Página Premium a 2.000 CVE/mês substitui os pagamentos por anúncio e os destaques pagos, ou se é um produto separado. Não inferir esta relação nem criar novos preços, benefícios, prazos, renovações ou regras de ativação.
+**Plano obrigatório antes do lançamento:**
 
-Até essa decisão, manter intactas as RPCs e tabelas de pagamento, não criar pagamentos fictícios e não executar migrações na base de dados.
+1. Remover da interface, traduções e mensagens toda a campanha antiga de 50 vagas, cobranças por anúncio, cobranças por destaque e referências a tolerância de sete dias.
+2. Criar um modelo de subscrição ligado ao ID da Página/empresa, não apenas ao utilizador. Cada página tem o seu próprio estado e histórico; uma empresa não pode ativar ou pagar a subscrição de outra por engano.
+3. Implementar pedido de subscrição por 2.000 CVE/mês, geração de referência/código de pagamento, confirmação ou rejeição pelo administrador e registo auditável da decisão.
+4. Associar todos os anúncios e serviços da empresa à sua página, sem criar cobranças individuais. A publicação normal não deve depender da subscrição Premium.
+5. Aplicar o destaque superior apenas quando a subscrição daquela página estiver ativa. Quando terminar, a página regressa à apresentação normal sem apagar a página, os serviços ou os anúncios.
+6. Atualizar o painel administrativo para mostrar cada página, empresa, estado da subscrição, pagamentos pendentes e histórico.
+7. Testar expiração, renovação, rejeição, tentativas duplicadas, permissões do proprietário e isolamento entre empresas. Não ativar subscrições com dados fictícios.
 
-### Validação técnica atualizada
+A migração deverá preservar histórico financeiro existente e não apagar registos antigos. Pedidos e pagamentos antigos devem ser reconciliados antes de qualquer conversão. Não executar SQL nem alterar dados reais até a migração estar revista, testada em ambiente seguro e aprovada.
 
-- A execução GitHub Actions nº 128, no commit `f86d5b7ba0431d2335155385e5d6a6bb9801011e`, concluiu com sucesso: TypeScript e build Vite aprovados.
-- A correção incluiu sete separadores em falta no diretório interno e a tipagem opcional dos campos `email` e `website` de prospeção.
-- Ainda não foi encontrado um deployment Preview Vercel para este commit; a validação visual desktop/mobile permanece pendente.
-- A PR continua em Draft e não foi integrada na `main`.
+### Estado de segurança da alteração
+
+A decisão comercial está aprovada, mas **a implementação ainda não foi aplicada**. As RPCs, tabelas e registos existentes permanecem intactos. Nenhuma subscrição ou pagamento foi criado, ativado, cancelado ou alterado nesta etapa.
