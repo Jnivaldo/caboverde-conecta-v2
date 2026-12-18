@@ -4428,7 +4428,43 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Rede Natour-Fogo · diretório de alojamentos · consultado em 18-12-2026",
     notes: "Pensão familiar em Portela. O diretório local publica dois números de telefone e email; referências comerciais associam o alojamento a serviço de restaurante e refeições típicas. Confirmar diretamente atividade e serviços."
   }
-
+,
+  {
+    id: "CV-NAT-0370",
+    name: "Adega Sodade",
+    category: "Produção artesanal de vinho, licores, aguardentes e enoturismo",
+    island: "Fogo",
+    municipality: "Mosteiros",
+    location: "Achada Grande, Mosteiros, ilha do Fogo, Cabo Verde",
+    phone: "+238 283 27 93",
+    sourceUrl: "https://www.caboverde-info.com/esp/Economia/Empresas/Adega-Sodade",
+    sourceLabel: "Diretório comercial Cabo Verde Info · contacto e localização; A Nação, 21-08-2025 · reportagem sobre a cooperativa e produção",
+    notes: "Adega/cooperativa ligada à marca Sodade e à produção local de vinho branco, tinto, rosé, vinhos doces, passitos, bagaceira e licores. O diretório comercial publica telefone e localização em Achada Grande; reportagem de 2025 descreve o projeto e a participação de pequenos produtores de Achada Grande, Relva e Corvo. Confirmar diretamente contacto, visitas e degustações.",
+  },
+  {
+    id: "CV-NAT-0371",
+    name: "Café Fixi e Salão Lulu",
+    category: "Café, bar e pequeno comércio local",
+    island: "Fogo",
+    municipality: "São Filipe",
+    location: "VGV2+XV6, Rua sem nome, São Filipe, ilha do Fogo, Cabo Verde",
+    phone: "+238 996 72 07",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Cafe+Fixi+e+Salao+Lulu+Sao+Filipe+Fogo",
+    sourceLabel: "Ficha comercial pública em mapas · telefone e localização · consultada em 18-12-2026",
+    notes: "Pequeno café/bar local identificado em São Filipe. A ficha comercial pública apresenta telefone e localização por código Plus; confirmar diretamente atividade atual, serviços e eventual componente de salão.",
+  },
+  {
+    id: "CV-NAT-0372",
+    name: "Black & White Bar Café",
+    category: "Bar, café e restauração ligeira",
+    island: "Fogo",
+    municipality: "São Filipe",
+    location: "VGW4+M6M, São Filipe, ilha do Fogo, Cabo Verde",
+    phone: "+238 583 20 15",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Black+and+White+Bar+Cafe+Sao+Filipe+Fogo",
+    sourceLabel: "Ficha comercial pública em mapas · telefone e localização · consultada em 18-12-2026",
+    notes: "Bar-café local em São Filipe, com serviço de bebidas e refeições ligeiras referido em informação comercial pública. Confirmar diretamente atividade, horário e contacto antes de abordagem.",
+  }
 ];
 
 export const nationalProspectingResearchMeta = {
