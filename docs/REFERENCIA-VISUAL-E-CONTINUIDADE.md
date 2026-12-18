@@ -53,11 +53,20 @@ As cores e medidas exatas devem ser extraídas do próprio V2 aprovado; não inv
 - Não inventar empresas, anúncios, tarifas bancárias, avaliações, pagamentos ou dados reais.
 - Não executar alterações irreversíveis em produção, base de dados ou dados de utilizadores sem autorização explícita.
 
-## 5. Continuidade entre conversas e limitações do plano
+## 5. Modelo comercial aprovado — Página Premium
+
+Decisão confirmada pelo utilizador em 18-12-2026:
+- Manter a **Página Premium de 2.000 CVE por mês** como modelo comercial.
+- Não manter a campanha antiga das 50 vagas gratuitas durante 3 meses nem a cobrança de 1.500 CVE por anúncio como oferta principal da homepage.
+- A comunicação comercial deve apresentar a Página Premium com clareza, sem inventar funcionalidades, benefícios ou condições ainda não aprovados.
+- O pagamento e a ativação devem respeitar o fluxo já definido no projeto; não simular pagamentos nem ativar subscrições sem confirmação real.
+- Esta decisão comercial não autoriza redesenhar o visual V2: integrar a comunicação Premium na estrutura e identidade visual já aprovadas.
+
+## 6. Continuidade entre conversas e limitações do plano
 
 Este ficheiro é a fonte persistente de continuidade, independente do histórico disponível numa conversa específica. Ao iniciar uma nova conversa, abrir primeiro este documento e os documentos técnicos referenciados nele. Atualizar este ficheiro quando o utilizador aprovar uma nova decisão; não depender apenas da memória do chat.
 
 **Instrução de arranque para qualquer sessão futura:** “Continuar o CaboVerde Conecta a partir do documento docs/REFERENCIA-VISUAL-E-CONTINUIDADE.md. A referência visual oficial é o V2 aprovado. Não redesenhar nem substituir o visual; primeiro inspecionar a implementação existente e preservar as decisões registadas.”
 
 ---
-Última atualização: 18-12-2026.
+Última atualização: 18-12-2026 — modelo Página Premium confirmado.
