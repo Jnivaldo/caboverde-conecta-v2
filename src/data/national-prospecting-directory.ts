@@ -4167,7 +4167,85 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Website oficial · consultado em 18-12-2026",
     notes: "Centro de desportos náuticos com base principal em Kite Beach e centros adicionais na baía de Santa Maria. Oferece kitesurf, wingfoil, surf, SUP, aluguer e armazenamento de equipamento; confirmar diretamente contacto e serviços."
   }
-]; 
+,
+  {
+    id: "CV-NAT-0350",
+    name: "Explore Cape Verde",
+    category: "Ecoturismo, excursões de natureza e observação de vida marinha",
+    island: "Sal",
+    municipality: "Sal",
+    location: "Rua 1 de Junho, Santa Maria, ilha do Sal, Cabo Verde",
+    phone: "+238 590 15 49",
+    email: "info@explorecv.com",
+    website: "https://www.explorecv.com/",
+    sourceUrl: "https://www.explorecv.com/contact",
+    sourceLabel: "Website oficial · contactos e localização · consultado em 18-12-2026",
+    notes: "Operador familiar de ecoturismo estabelecido em Santa Maria, com excursões de natureza, observação de vida marinha e experiências educativas ligadas à conservação. Website oficial publica telefone, WhatsApp, email e endereço. Não confundir a presença em diretórios com confirmação de disponibilidade imediata."
+  },
+  {
+    id: "CV-NAT-0351",
+    name: "Caramau Tours",
+    category: "Guia turístico local, excursões e transfers",
+    island: "Sal",
+    municipality: "Sal",
+    location: "Fischersteg, Santa Maria, ilha do Sal, Cabo Verde",
+    phone: "+238 983 42 51 / +238 982 25 66",
+    sourceUrl: "https://www.caramau-sal.com/english-1/",
+    sourceLabel: "Website oficial Caramau Tours · contacto e apresentação · consultado em 18-12-2026",
+    notes: "Operador/guia local cabo-verdiano com excursões personalizadas pela ilha do Sal e serviço de transfers. Website próprio publica os dois números de telefone e WhatsApp; localização Fischersteg confirmada em ficha comercial pública. Confirmar disponibilidade e serviços diretamente."
+  },
+  {
+    id: "CV-NAT-0352",
+    name: "Paradise Adventures with Gus",
+    category: "Operador turístico local, excursões e experiências de aventura",
+    island: "Sal",
+    municipality: "Sal",
+    location: "Santa Maria, ilha do Sal, Cabo Verde",
+    phone: "+238 997 67 35",
+    website: "https://gusadventures.com/",
+    sourceUrl: "https://gusadventures.com/sal/",
+    sourceLabel: "Website oficial para atividades e equipa; telefone/localização em ficha comercial pública · consultado em 18-12-2026",
+    notes: "Operador criado por Gus, cabo-verdiano, que apresenta excursões na ilha e trabalho com guias e motoristas locais. Website oficial descreve a equipa e as atividades; telefone +238 997 67 35 e localização em Santa Maria constam de ficha comercial pública. Confirmar contacto antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0353",
+    name: "Annes Info-Point Lda",
+    category: "Pequeno operador turístico, excursões locais e transfers",
+    island: "Sal",
+    municipality: "Sal",
+    location: "Santa Maria, ilha do Sal, Cabo Verde",
+    phone: "+238 998 66 54 / +238 986 51 18",
+    website: "https://www.annes-insel-info.de/",
+    sourceUrl: "https://www.annes-insel-info.de/kontakt/",
+    sourceLabel: "Website oficial · contactos e atividades · consultado em 18-12-2026",
+    notes: "Pequeno operador local com excursões não diárias, experiências de natureza e transfers. O website informa que trabalha com guias locais e publica WhatsApp e telefone alternativo. Confirmar disponibilidade e contacto antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0354",
+    name: "Spot Travel Tours",
+    category: "Agência de viagens, turismo e excursões",
+    island: "Sal, Boa Vista e São Vicente",
+    municipality: "Santa Maria, Sal; presença também na Boa Vista e São Vicente",
+    location: "Entrada de, Santa Maria, ilha do Sal, Cabo Verde; presença publicada também nas ilhas da Boa Vista e São Vicente",
+    phone: "+238 999 19 28",
+    email: "spottraveltours@gmail.com",
+    sourceUrl: "https://www.caboverde-airports.cv/servico/spot-travel-tours/",
+    sourceLabel: "Cabo Verde Airports · ficha de serviço e contactos · consultado em 18-12-2026",
+    notes: "Agência de viagens e turismo que declara como atividade o agenciamento turístico, venda de passagens e excursões diversificadas. A ficha de Cabo Verde Airports publica telefone e presença nas ilhas do Sal, Boa Vista e São Vicente; localização em Santa Maria corroborada por ficha comercial pública. Confirmar endereço operacional e contacto."
+  },
+  {
+    id: "CV-NAT-0355",
+    name: "Sal & Boa Vista Travel Club Lda",
+    category: "Passeios marítimos, cruzeiros costeiros e experiências de barco",
+    island: "Sal",
+    municipality: "Sal",
+    location: "Praia, Santa Maria, ilha do Sal, Cabo Verde",
+    phone: "+238 524 21 12",
+    sourceUrl: "https://salnavigator.com/tours/sal-and-boa-vista-travel-club-lda",
+    sourceLabel: "Ficha comercial pública e diretório turístico · consultado em 18-12-2026",
+    notes: "Operador de passeios marítimos em pequenos grupos, com cruzeiros costeiros em embarcação de capacidade reduzida. Telefone e localização publicados em ficha comercial; atividade e contacto devem ser reconfirmados diretamente."
+  }
+];
 
 export const nationalProspectingResearchMeta = {
   consultedAt: "2026-12-18",
