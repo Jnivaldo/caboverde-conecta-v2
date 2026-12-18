@@ -4909,7 +4909,20 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Rotas Gastronómicas · ficha de restaurante, telefone e localização · consultada em 18-12-2026",
     notes: "Restaurante com esplanada e vista sobre a baía do Tarrafal, listado com pratos de peixe, marisco e cozinha local/internacional. A ficha pública apresenta telefone +238 911 31 11 e email de contacto; confirmar funcionamento e contacto antes de abordagem."
   }
+,
 
+  {
+    id: "CV-NAT-0409",
+    name: "Kabungo Surf School & Beach Bar",
+    category: "Escola de surf, bar de praia e experiências náuticas",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Praia do Tarrafal, Tarrafal, ilha de Santiago, Cabo Verde",
+    phone: "+238 937 53 54",
+    sourceUrl: "https://kabungosurfschool.cv/activities/fishing",
+    sourceLabel: "Website oficial Kabungo · atividades e passeios de pesca; contacto corroborado em ficha comercial pública · consultado em 18-12-2026",
+    notes: "Operador local associado a escola de surf e bar de praia. O website oficial publica passeios guiados de pesca tradicional com barco e tripulação, passeios de barco, bodyboard, kayak e paddle board. O telefone +238 937 53 54 consta da ficha comercial pública do estabelecimento; confirmar diretamente se é o canal atual de WhatsApp e contacto comercial."
+  },
 ];
 
 export const nationalProspectingResearchMeta = {
