@@ -4299,6 +4299,31 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Ficha comercial pública em mapas · consultado em 18-12-2026",
     notes: "Pequeno operador listado em Sal Rei, especializado em experiências de pesca submarina e saídas de pesca no mar. A ficha comercial pública apresenta telefone e localização; confirmar diretamente modalidades, condições de segurança, licenças aplicáveis e atividade atual."
   }
+,
+  {
+    id: "CV-NAT-0360",
+    name: "Nezito Louenço Francisco Fernande",
+    category: "Guia turístico independente, caminhadas vulcânicas e experiências locais",
+    island: "Fogo",
+    municipality: "Santa Catarina do Fogo",
+    location: "Chã das Caldeiras, município de Santa Catarina do Fogo, ilha do Fogo, Cabo Verde",
+    phone: "+238 973 72 90",
+    sourceUrl: "https://www.petitfute.co.uk/v52055-cha-das-caldeiras/c1173-visites-points-d-interet/c1157-visites-guidees/1502880-nezito-louenco-francisco-fernande.html",
+    sourceLabel: "Petit Futé · ficha pública de guia turístico e contacto · consultado em 18-12-2026",
+    notes: "Guia local nascido em Chã das Caldeiras, apresentado como conhecedor do vulcão e da comunidade, com acompanhamento de visitantes e apoio a experiências e logística local. A ficha pública indica telefone e localização. Confirmar diretamente disponibilidade, idiomas e condições de acompanhamento."
+  },
+  {
+    id: "CV-NAT-0361",
+    name: "Maiuca — Guia e motorista independente",
+    category: "Guia turístico independente, transporte local e excursões ao Pico do Fogo",
+    island: "Fogo",
+    municipality: "São Filipe / Santa Catarina do Fogo",
+    location: "São Filipe e Chã das Caldeiras, ilha do Fogo, Cabo Verde",
+    phone: "+238 993 80 58",
+    sourceUrl: "https://laforaecolodge.com/aboutyourstay",
+    sourceLabel: "La Fora Ecolodge · informação pública sobre guias e motoristas independentes · consultado em 18-12-2026",
+    notes: "Motorista e guia independente indicado por alojamento local para organizar excursões ao Pico do Fogo e a Chã das Caldeiras. A fonte publica o número de contacto, idiomas de atendimento e modalidade de contratação direta. Nome divulgado apenas como Maiuca; confirmar nome completo, disponibilidade, serviços e condições de segurança."
+  }
 ];
 
 export const nationalProspectingResearchMeta = {
