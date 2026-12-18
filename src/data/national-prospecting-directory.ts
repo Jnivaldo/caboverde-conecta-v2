@@ -4245,6 +4245,60 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Ficha comercial pública e diretório turístico · consultado em 18-12-2026",
     notes: "Operador de passeios marítimos em pequenos grupos, com cruzeiros costeiros em embarcação de capacidade reduzida. Telefone e localização publicados em ficha comercial; atividade e contacto devem ser reconfirmados diretamente."
   }
+,
+  {
+    id: "CV-NAT-0356",
+    name: "Ecoturism Tours",
+    category: "Turismo comunitário, excursões culturais, experiências rurais e oficinas de artesanato",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Sal Rei, ilha da Boa Vista, Cabo Verde",
+    phone: "+238 956 92 30",
+    email: "info@ecoturismtours.com",
+    website: "https://ecoturismtours.com/",
+    sourceUrl: "https://ecoturismtours.com/",
+    sourceLabel: "Website oficial e ficha comercial pública · consultado em 18-12-2026",
+    notes: "Operador local que apresenta experiências em pequenas comunidades, visitas a quintas e aldeias, degustação de queijo de cabra, oficina de katxupa e oficina de cerâmica com artesãos de Rabil. Website publica email, telefone e localização em Sal Rei. Confirmar diretamente a disponibilidade e os parceiros comunitários."
+  },
+  {
+    id: "CV-NAT-0357",
+    name: "RLTOURS.CV",
+    category: "Excursões locais, visitas guiadas e transfers",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Sal Rei, ilha da Boa Vista, Cabo Verde",
+    phone: "+238 971 43 63",
+    email: "booking@rltours.cv",
+    website: "https://rltours.cv/",
+    sourceUrl: "https://rltours.cv/contact-us/",
+    sourceLabel: "Website oficial · página de contacto · consultado em 18-12-2026",
+    notes: "Pequeno operador apresentado como liderado por Ravi e uma equipa de guias e motoristas locais. Publica passeios na ilha, transfers e serviço de táxi, com WhatsApp, email e localização em Sal Rei. Confirmar diretamente serviços e disponibilidade."
+  },
+  {
+    id: "CV-NAT-0358",
+    name: "Momo Tour Boa Vista",
+    category: "Guia turístico independente, excursões personalizadas e passeios 4x4",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Avenida dos Pescadores, Sal Rei, ilha da Boa Vista, Cabo Verde",
+    phone: "+238 934 54 18",
+    email: "sambdoudou47@gmail.com",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Momo+Tour+Boa+Vista+Sal+Rei",
+    sourceLabel: "Ficha comercial pública em mapas e contactos públicos de viajantes · consultado em 18-12-2026",
+    notes: "Guia/operador local associado a excursões personalizadas pela ilha em viatura 4x4 e experiências terrestres e marítimas. Ficha comercial em mapas publica telefone e localização na Avenida dos Pescadores; email consta de referências públicas de viajantes. Reconfirmar o contacto diretamente."
+  },
+  {
+    id: "CV-NAT-0359",
+    name: "Spearfishing BV",
+    category: "Pesca submarina, experiências de pesca e turismo marítimo",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Sal Rei, ilha da Boa Vista, Cabo Verde",
+    phone: "+238 589 80 08",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Spearfishing+BV+Sal+Rei+Boa+Vista",
+    sourceLabel: "Ficha comercial pública em mapas · consultado em 18-12-2026",
+    notes: "Pequeno operador listado em Sal Rei, especializado em experiências de pesca submarina e saídas de pesca no mar. A ficha comercial pública apresenta telefone e localização; confirmar diretamente modalidades, condições de segurança, licenças aplicáveis e atividade atual."
+  }
 ];
 
 export const nationalProspectingResearchMeta = {
