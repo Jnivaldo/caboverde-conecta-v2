@@ -3832,10 +3832,10 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     island: "Boa Vista e Sal",
     municipality: "Sal Rei e Santa Maria",
     location: "Rabil–Sal Rei, ilha da Boa Vista; operação turística também publicada na ilha do Sal, Cabo Verde",
-    phone: "+238 251 21 21",
-    sourceUrl: "https://clamtour.com/excursoes_boavista.html",
-    sourceLabel: "Website oficial Clamtour e ficha comercial GoAfricaOnline · consultados em 18-12-2026",
-    notes: "Operador com excursões 4x4, moto4, barco e observação sazonal de baleias e tartarugas na Boa Vista; página própria também apresenta excursões no Sal. Telefone e localização de Rabil–Sal Rei publicados em diretório comercial; confirmar contacto e base atual antes da abordagem."
+    phone: "+238 242 10 55 / +238 251 21 21",
+    sourceUrl: "https://clamtour.com/excursoes_sal.html",
+    sourceLabel: "Website oficial Clamtour · páginas de excursões e contactos no Sal e Boa Vista · consultado em 18-12-2026",
+    notes: "Operador com excursões 4x4, moto4, barco e observação sazonal de baleias e tartarugas na Boa Vista; website também apresenta excursões no Sal. A página oficial do Sal publica +238 242 10 55, enquanto diretório comercial associado à base de Rabil–Sal Rei publica +238 251 21 21. Ambos mantidos no mesmo registo por discrepância de contacto; confirmar diretamente qual é o número atual."
   },
   {
     id: "CV-NAT-0323",
@@ -3896,6 +3896,78 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://www.petitfute.com/v67179-tarrafal/c1122-voyage-transports/c1083-location-de-vehicules/2091954-veiga-servicos-travel.html",
     sourceLabel: "Petit Futé · ficha comercial e avaliações de atividades turísticas · consultada em 18-12-2026",
     notes: "Ficha comercial publica telefone e localização em Tarrafal. Avaliações recentes descrevem organização de transfers, caminhadas e experiências com pesca tradicional e pescadores locais. Confirmar diretamente o catálogo de serviços e o contacto."
+  },
+  {
+    id: "CV-NAT-0328",
+    name: "José Lopes Turismo — Guia Santiago & Tarrafal",
+    category: "Guia independente, trekking, transfers, passeios de barco, snorkeling e pesca",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Tarrafal, ilha de Santiago, Cabo Verde",
+    phone: "+238 926 66 89",
+    sourceUrl: "https://www.jose-lopes-tourisme.com/portugu%C3%AAs",
+    sourceLabel: "Website pessoal do guia · página de serviços e contacto · consultado em 18-12-2026",
+    notes: "Guia local com formação em turismo rural sustentável, apresenta caminhadas, trekking e experiências em Santiago e Tarrafal. Website publica telefone e serviços; confirmar diretamente disponibilidade e nome comercial."
+  },
+  {
+    id: "CV-NAT-0329",
+    name: "Rotcha-Tours",
+    category: "Operador turístico, excursões e experiências culturais e naturais",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Rua Santa Isabel, Sal Rei, ilha da Boa Vista, Cabo Verde",
+    phone: "+238 986 42 09",
+    sourceUrl: "https://www.rotchatours.com/contact-us/",
+    sourceLabel: "Website oficial Rotcha-Tours · página de contactos · consultado em 18-12-2026",
+    notes: "Operador local de excursões em Boa Vista; website oficial publica telefone/WhatsApp e contacto. Incluído como empresa local; confirmar diretamente serviços atuais e localização de atendimento."
+  },
+  {
+    id: "CV-NAT-0330",
+    name: "Calutours",
+    category: "Tours de ilha, transporte turístico e observação de tartarugas",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Sal Rei, ilha da Boa Vista, Cabo Verde",
+    phone: "+238 982 22 70",
+    sourceUrl: "https://calutoursboavista.webnode.pt/contacto/",
+    sourceLabel: "Website público Calutours · página de contacto · consultado em 18-12-2026",
+    notes: "Operador local que combina excursões pela ilha com serviço de táxi e transfers. Página de contacto publica telefone, email e localização em Sal Rei."
+  },
+  {
+    id: "CV-NAT-0331",
+    name: "Sidy Tours",
+    category: "Guia local, excursões, experiências de pesca e observação de tartarugas",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Rua de Rego, Sal Rei, ilha da Boa Vista, Cabo Verde",
+    phone: "+238 939 70 26",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Sidy+Tours+Sal+Rei+Boa+Vista",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 18-12-2026",
+    notes: "Ficha comercial identifica prestador local de excursões e guia em Sal Rei, com telefone e localização. Descrições públicas de visitantes referem tours pela ilha, observação de tartarugas e experiências de pesca; confirmar diretamente serviços e contacto."
+  },
+  {
+    id: "CV-NAT-0332",
+    name: "Luna Tours Cabo Verde",
+    category: "Agência de excursões, tours de ilha e experiências de natureza",
+    island: "Sal",
+    municipality: "Santa Maria",
+    location: "Santa Maria, ilha do Sal, Cabo Verde",
+    phone: "+238 935 18 33",
+    sourceUrl: "https://www.lunatourscaboverde.com/en/en_home/",
+    sourceLabel: "Website oficial Luna Tours Cabo Verde · contactos e programas · consultado em 18-12-2026",
+    notes: "Operador turístico que publica tours de dia inteiro, excursões de meio dia e tours privados pela ilha do Sal, incluindo Murdeira, Palmeira, Espargos e Santa Maria. Website publica telefone/WhatsApp e email."
+  },
+  {
+    id: "CV-NAT-0333",
+    name: "On Trip CV — Local Guide in Santo Antão",
+    category: "Guia local independente, caminhadas e experiências de natureza e cultura",
+    island: "Santo Antão",
+    municipality: "Paul",
+    location: "Paul, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 950 15 28",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=On+Trip+CV+Local+Guide+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 18-12-2026",
+    notes: "Ficha comercial identifica serviço local de guia e excursões sediado na zona do Paul, com telefone e localização. Descrição pública apresenta caminhadas privadas e experiências de natureza e cultura; confirmar diretamente disponibilidade e serviços."
   }
 ]; 
 
