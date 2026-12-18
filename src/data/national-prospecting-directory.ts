@@ -6332,6 +6332,55 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     notes: "Oficina local listada para reparação e manutenção automóvel, com referência a serviços de chaparia e pintura. Confirmar diretamente atividade atual, especialidades e contacto antes de abordagem comercial."
   },
 
+
+  {
+    id: "CV-NAT-0526",
+    name: "SITA — Sociedade Industrial de Tintas, S.A.",
+    category: "Tintas, vernizes, esmaltes e materiais para pintura",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Sede/fábrica: Zona Industrial de Tira Chapéu; lojas em Achada Santo António, Fazenda e Palmarejo, Praia",
+    phone: "+238 262 72 74 / +238 262 72 75 / +238 262 72 67; loja ASA: +238 262 60 47; Fazenda: +238 261 89 05; Palmarejo: +238 436 43 80",
+    sourceUrl: "https://lojaonline.sita.cv/contactos/",
+    sourceLabel: "Website oficial SITA · contactos e localizações · consultado em 18-12-2026",
+    notes: "Fabricante e rede comercial de tintas com sede/fábrica e várias lojas na Praia. Registada como uma única empresa, não por cada loja. Contactos e moradas publicados pela própria empresa; confirmar o contacto comercial adequado antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0527",
+    name: "IB Toner Cabo Verde",
+    category: "Toners, material de escritório, papelaria e consumíveis",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Achada Grande Trás, Praia",
+    phone: "+238 999 04 00 / +238 919 40 40",
+    sourceUrl: "https://businesscaboverde.com/ib-toner-material-de-escritorio-toners-em-cabo-verde-2/",
+    sourceLabel: "Business Cabo Verde · ficha comercial com contactos e morada · consultada em 18-12-2026",
+    notes: "Fornecedor de toners, papelaria, consumíveis de escritório e produtos de pintura. A ficha pública apresenta dois telefones, email e morada. Confirmar atividade e contacto comercial antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0528",
+    name: "Rendall Electric",
+    category: "Materiais e equipamentos elétricos",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Terra Branca / Palmarejo, Praia",
+    phone: "+238 261 92 52",
+    sourceUrl: "https://paginasamarelas.cybo.com/CV-biz/rendall-electric",
+    sourceLabel: "Cybo · ficha comercial com telefone, email, website e atividade · consultada em 18-12-2026",
+    notes: "Loja de materiais de construção e equipamentos elétricos. A ficha comercial publica o telefone +238 261 92 52 e email rendallelectric@sapo.cv; outra listagem local situa a loja em Terra Branca. Confirmar morada exata e atividade antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0529",
+    name: "MTCV — Instalações Técnicas",
+    category: "Instalações técnicas, infraestruturas e serviços eletromecânicos",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Zona Industrial de Achada Grande Trás, Lote 8, Praia",
+    phone: "+238 262 75 70",
+    sourceUrl: "https://www.german-energy-solutions.de/GES/Redaktion/DE/Publikationen/Marktanalysen/2025/zma-kapverde.pdf?__blob=publicationFile&v=1#page=36",
+    sourceLabel: "German Energy Solutions · análise de mercado de energia de Cabo Verde, 2025 · consultada em 18-12-2026",
+    notes: "Empresa identificada em publicação setorial de 2025 na área de infraestruturas, com telefone, morada e email publicados. O website indicado na fonte não estava disponível no momento da consulta; confirmar atividade e contacto antes de abordagem."
+  },
 ];
 
 export const nationalProspectingResearchMeta = {
