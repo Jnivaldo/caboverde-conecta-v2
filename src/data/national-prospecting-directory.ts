@@ -5536,6 +5536,43 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     notes: "Loja alimentar especializada em produtos congelados, com venda de carnes, pescado e outros artigos alimentares. A ficha pública apresenta o telefone +238 262 18 07 e localização por Plus Code WF8F+J47, Praia; confirmar diretamente catálogo e atividade atual."
   },
 
+,
+  {
+    id: "CV-NAT-0460",
+    name: "Buzio Relax",
+    category: "Restauração, cafetaria e lazer",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Tarrafal, Santiago, Cabo Verde",
+    phone: "+238 958 37 24",
+    sourceUrl: "https://www.tripadvisor.pt/Restaurant_Review-g482851-d26828994-Reviews-Buzio_Relax-Tarrafal_Santiago.html",
+    sourceLabel: "Tripadvisor · ficha reivindicada pelo estabelecimento, telefone e atividade publicados · consultada em 18-12-2026",
+    notes: "Restaurante e espaço de lazer com cozinha africana, mediterrânica e marisco, além de cafetaria e bar. A RTC também publicou uma reportagem sobre o projeto empresarial Búzio Relax em Tarrafal. Confirmar diretamente a morada exata, o contacto e a atividade atual antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0461",
+    name: "Je T’aime",
+    category: "Restauração e cozinha internacional",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Santo Amaro Town, Tarrafal, Santiago, Cabo Verde",
+    phone: "+238 537 19 27",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Je+T%27aime+Tarrafal+Santiago+Cabo+Verde",
+    sourceLabel: "Ficha comercial em mapas · telefone, categoria e localização publicados · consultada em 18-12-2026",
+    notes: "Restaurante de cozinha francesa, identificado em Santo Amaro Town. A ficha comercial pública apresenta o telefone +238 537 19 27 e o email booking@jetaimetarrafal.com. Confirmar diretamente atividade, horário e contacto comercial."
+  },
+  {
+    id: "CV-NAT-0462",
+    name: "Orbitur Tarrafal",
+    category: "Agência de viagens e serviços turísticos",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Rua Macaco, 76HX+78G, Tarrafal, Santiago, Cabo Verde",
+    phone: "+238 266 21 38",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Orbitur+Tarrafal+Rua+Macaco+Cabo+Verde",
+    sourceLabel: "Ficha comercial em mapas · telefone e localização publicados · consultada em 18-12-2026",
+    notes: "Ponto de atendimento de agência de viagens identificado em Rua Macaco, Tarrafal. A ficha pública apresenta o telefone +238 266 21 38. Confirmar diretamente se o balcão permanece ativo e quais serviços são prestados localmente."
+  }
 ];
 
 export const nationalProspectingResearchMeta = {
