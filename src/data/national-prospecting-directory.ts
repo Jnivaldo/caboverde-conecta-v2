@@ -2931,9 +2931,9 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     municipality: "Mosteiros",
     location: "Mosteiros e zona de Mosteiro Trás, ilha do Fogo, Cabo Verde",
     phone: "+238 283 22 03 / +238 991 74 84",
-    sourceUrl: "https://www.paginasamarelas.cv/business-category/null/business-details/509258-fogo-coffee-spirit-lda",
-    sourceLabel: "Páginas Amarelas de Cabo Verde · ficha comercial; Cabo Verde Info · listagem Fogo Coffee Spirit; AfroRate · ficha Lavas Coffee Spirit · consultados em 17-12-2026",
-    notes: "A ficha das Páginas Amarelas publica Fogo Coffee Spirit, Lda., Mosteiros, telefone +238 283 22 03; Cabo Verde Info confirma o mesmo nome, município e contacto. Uma ficha separada com o nome Lavas Coffee Spirit, Lda. publica o telefone +238 991 74 84 e localização em Mosteiro Trás. Os nomes e contactos podem corresponder à mesma operação, mas a relação jurídica/comercial não está confirmada; foram conservados num único registo provisório para evitar duplicação, devendo a denominação e ambos os números ser confirmados."
+    sourceUrl: "https://www.go.cv/en/store/AA15",
+    sourceLabel: "Portal oficial GO Cabo Verde · loja Lavas Coffee Spirit e produto Café do Fogo; Páginas Amarelas de Cabo Verde · ficha Fogo Coffee Spirit; consultados em 18-12-2026",
+    notes: "O portal oficial GO Cabo Verde identifica Lavas Coffee Spirit, email lavascomercial@gmx.com, telefone +238 283 22 03 e localização em Queimada Trás, Igreja, Fogo, e apresenta a venda de café natural 100% arábica em vários formatos. A ficha das Páginas Amarelas publica Fogo Coffee Spirit, Lda., Mosteiros, os telefones +238 283 22 03 e +238 991 74 84. Os nomes podem corresponder à mesma operação, mas a relação jurídica/comercial não está confirmada; os dois números foram conservados provisoriamente e devem ser validados diretamente. A existência de produto no portal comercial não confirma, por si só, disponibilidade atual ou atividade operacional contínua."
   },
 
   {
