@@ -5009,6 +5009,55 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados · consultada em 18-12-2026",
     notes: "Operador de passeios de catamarã em Santa Maria, com experiências partilhadas e privadas, navegação costeira e paragens para banho ou snorkeling. A ficha comercial apresenta telefone +238 970 08 99 e localização na Rua Amílcar Cabral. Confirmar diretamente ponto de embarque, modalidades e atividade atual."
   },
+
+  {
+    id: "CV-NAT-0417",
+    name: "Salina Sails",
+    category: "Passeios de barco à vela e observação de baleias",
+    island: "Boa Vista",
+    municipality: "Boa Vista",
+    location: "Zona Estrela do Mar, Sal Rei, ilha da Boa Vista, Cabo Verde",
+    phone: "+238 911 71 03",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Salina+Sails+Boa+Vista+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados · consultada em 18-12-2026",
+    notes: "Operador de passeios marítimos em Sal Rei, associado a saídas à vela e observação de baleias. A ficha comercial pública apresenta telefone +238 911 71 03 e localização na zona Estrela do Mar. Confirmar diretamente embarcação, atividades atualmente disponíveis e ponto de embarque."
+  },
+  {
+    id: "CV-NAT-0418",
+    name: "Angel Tour Island",
+    category: "Guia turístico local e excursões privadas",
+    island: "Boa Vista",
+    municipality: "Boa Vista",
+    location: "Sal Rei, ilha da Boa Vista, Cabo Verde",
+    phone: "+238 982 31 42",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Angel+Tour+Island+Boa+Vista+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados · consultada em 18-12-2026",
+    notes: "Pequeno operador/guia local em Sal Rei, com excursões privadas e personalizadas pela ilha, incluindo visitas a localidades e pontos naturais. A ficha comercial apresenta telefone +238 982 31 42. Confirmar diretamente serviços, veículo, disponibilidade e atividade atual."
+  },
+  {
+    id: "CV-NAT-0419",
+    name: "Enjoy Boa Vista",
+    category: "Operador turístico, experiências locais e transfers",
+    island: "Boa Vista",
+    municipality: "Boa Vista",
+    location: "Sal Rei, ilha da Boa Vista, Cabo Verde",
+    phone: "+238 984 82 30",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Enjoy+Boa+Vista+Sal+Rei+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados · consultada em 18-12-2026",
+    notes: "Operador local de excursões e experiências em Boa Vista, com serviços turísticos e transporte/transfer. A ficha comercial pública apresenta telefone +238 984 82 30. Confirmar diretamente catálogo, serviços e atividade atual."
+  },
+  {
+    id: "CV-NAT-0420",
+    name: "Dada Excursion Guide",
+    category: "Guia turístico local, excursões e transporte",
+    island: "Boa Vista",
+    municipality: "Boa Vista",
+    location: "Avenida Amílcar Cabral, Sal Rei, ilha da Boa Vista, Cabo Verde",
+    phone: "+238 993 65 61",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Dada+Excursion+Guide+Boa+Vista+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados · consultada em 18-12-2026",
+    notes: "Serviço local de guia e motorista em Sal Rei, com excursões personalizadas pela ilha. A ficha comercial pública apresenta telefone +238 993 65 61 e localização na Avenida Amílcar Cabral. Confirmar diretamente idiomas, serviços, disponibilidade e atividade atual."
+  },
 ];
 
 export const nationalProspectingResearchMeta = {
