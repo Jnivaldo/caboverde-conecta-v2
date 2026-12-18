@@ -371,7 +371,7 @@ begin
 end;
 $function$;
 
-revoke all on function public.submit_paid_listing(text, text, text, text, text, text, text, text, text, text, boolean) from public;
+revoke all on function public.submit_paid_listing(text, text, text, text, text, text, text, text, text, text, boolean) from public, anon, authenticated;
 
 -- Retire creation of new standalone paid listing highlights; historical requests remain readable.
 create or replace function public.request_listing_featured_promotion(
@@ -388,7 +388,7 @@ begin
 end;
 $function$;
 
-revoke all on function public.request_listing_featured_promotion(uuid, text) from public;
+revoke all on function public.request_listing_featured_promotion(uuid, text) from public, anon, authenticated;
 
 
 commit;
