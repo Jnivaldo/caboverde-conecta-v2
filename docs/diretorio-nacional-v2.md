@@ -111,12 +111,12 @@ A decisão comercial está aprovada, mas **a implementação ainda não foi apli
 A inspeção direta do esquema e do código confirmou dois bloqueios adicionais que precisam ser tratados antes de ativar o modelo comercial:
 
 - A tabela `professional_pages` possui a restrição única `professional_pages_one_per_owner` sobre `owner_id`. Isto impede um proprietário de criar páginas para duas ou mais empresas independentes. A migração deverá substituir essa regra por permissões de propriedade por página, preservando o isolamento de cada `page_id`.
-- O carregamento atual no `src/App.tsx` consulta apenas `owner_id, slug` e cria um mapa indexado por `owner_id`. Esse modelo também pressupõe uma página por utilizador e terá de ser revisto para suportar várias páginas sem sobrescrever a associação entre empresas.
-- O formulário de publicação ainda consulta `get_launch_campaign_status` e alterna entre `submit_listing` e `submit_paid_listing`. As duas rotinas de servidor continuam a impor a campanha de 50 vagas e a cobrança antiga. A substituição deve garantir publicação normal gratuita sem depender da subscrição Premium.
-- O destaque individual continua ligado às rotinas `request_listing_featured_promotion` e `review_listing_featured_promotion`; não pode continuar a ativar destaque autónomo por anúncio quando o novo destaque pertence à página Premium.
+- O mapa antigo de slugs indexado apenas por `owner_id` foi removido do `src/App.tsx`. O novo painel carrega páginas por `id` e associa subscrições/serviços a `page_id`, permitindo várias páginas por conta depois de aplicada a migração.
+- O formulário de publicação no frontend passou a chamar apenas `submit_listing`, sem consultar a campanha nem escolher uma rotina paga. A migração proposta substitui a função de servidor para publicação gratuita; essa alteração ainda não foi aplicada ao Supabase.
+- O frontend deixou de criar pedidos de destaque individual. A migração proposta desativa a RPC de novos pedidos e mantém a revisão administrativa apenas para reconciliar pedidos históricos já existentes.
 - As políticas RLS atuais de páginas, serviços e ligações usam `owner_id` e verificações da página. A alteração para várias páginas por proprietário deve manter validação conjunta de `auth.uid()`, `page_id` e `owner_id`, sem permitir que um proprietário associe anúncios de outra pessoa.
 
-**Estado após esta auditoria:** apenas leitura de esquema, funções e políticas. Não foram executadas migrações, alterações de tabelas, alterações de políticas, criação de subscrições ou operações financeiras. O código funcional continua no modelo antigo; o PR permanece em preparação até a implementação e os testes de segurança estarem concluídos.
+**Estado naquela fase da auditoria:** apenas leitura de esquema, funções e políticas. Depois dessa análise, o código do frontend foi atualizado na branch e a migração foi preparada como ficheiro SQL. Não foram executadas migrações, alterações de tabelas, criação de subscrições ou operações financeiras.
 
 ### Primeira migração técnica preparada — 18/12/2026
 
@@ -133,7 +133,7 @@ A proposta:
 - cria RPCs de pedido pelo proprietário da página e de confirmação/rejeição por administrador;
 - faz a renovação começar depois do período já pago, sem sobrepor ou perder dias.
 
-**Bloqueios antes de aplicar esta migração:** o frontend ainda contém a campanha de 50 anúncios, o fluxo de cobrança individual, o destaque pago por anúncio e um mapa de páginas indexado apenas por `owner_id`. Esses fluxos têm de ser substituídos primeiro, incluindo a gestão de várias páginas por conta. A migração não deve ser aplicada isoladamente porque o frontend atual ainda não sabe trabalhar com várias páginas.
+**Bloqueios antes de aplicar esta migração:** apesar da atualização do frontend, ainda é necessário concluir a página pública da empresa e o destaque visual Premium, validar a migração/RLS/RPC num ambiente isolado e executar testes de integração. A migração continua sem ser aplicada ao projeto Supabase ligado.
 
 A migração foi apenas escrita no GitHub. Não foi executada no Supabase; não foram criados pedidos, subscrições ou pagamentos reais. É necessária validação SQL em ambiente isolado, testes de RLS/RPC e integração do frontend antes de qualquer aplicação.
 
