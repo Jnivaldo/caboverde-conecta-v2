@@ -5058,6 +5058,31 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados · consultada em 18-12-2026",
     notes: "Serviço local de guia e motorista em Sal Rei, com excursões personalizadas pela ilha. A ficha comercial pública apresenta telefone +238 993 65 61 e localização na Avenida Amílcar Cabral. Confirmar diretamente idiomas, serviços, disponibilidade e atividade atual."
   },
+
+  {
+    id: "CV-NAT-0421",
+    name: "Casa Mamã",
+    category: "Alojamento familiar, turismo rural e apoio a caminhadas",
+    island: "Fogo",
+    municipality: "Santa Catarina do Fogo",
+    location: "Portela, Chã das Caldeiras, ilha do Fogo, Cabo Verde",
+    phone: "+238 993 59 82",
+    sourceUrl: "https://www.google.com/travel/hotels/entity/CgsI8bPO26e9xI7EARAB",
+    sourceLabel: "Perfil público Google Hotels · nome, contacto e referência de localização · consultado em 18-12-2026",
+    notes: "Pequeno alojamento rural associado a Chã das Caldeiras e a experiências de caminhadas. O perfil público apresenta o telefone +238 993 59 82; a localização detalhada em Portela deve ser confirmada diretamente, assim como os serviços atualmente disponíveis."
+  },
+  {
+    id: "CV-NAT-0422",
+    name: "Casa Marisa 2.0",
+    category: "Alojamento, restauração e atividades de montanha",
+    island: "Fogo",
+    municipality: "Santa Catarina do Fogo",
+    location: "XJ9G+2GG, Chã das Caldeiras, ilha do Fogo, Cabo Verde",
+    phone: "+238 979 23 22",
+    sourceUrl: "https://www.petitfute.com/v52055-cha-das-caldeiras/c1122-voyage-transports/c743-agence-receptive-guide-touristique/2194852-casa-marisa-2-0.html",
+    sourceLabel: "Petit Futé 2026 · ficha de alojamento e guia turístico; contacto corroborado por Google Hotels · consultado em 18-12-2026",
+    notes: "Unidade de alojamento e restauração em Chã das Caldeiras, também divulgada para atividades outdoor, caminhadas técnicas e experiências em terreno vulcânico. O telefone coincide com o contacto público da AGTC, pelo que poderá ser um contacto partilhado do responsável; confirmar diretamente a gestão, serviços e melhor contacto comercial antes da abordagem."
+  },
 ];
 
 export const nationalProspectingResearchMeta = {
