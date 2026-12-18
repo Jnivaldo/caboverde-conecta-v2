@@ -5848,6 +5848,31 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Ficha comercial pública em mapas · telefone, categoria e localização publicados",
     notes: "Estabelecimento associado à venda de pastel de milho, especialidade local. Confirmar diretamente designação comercial, horário, atividade e contacto."
   }
+,
+  {
+    id: "CV-NAT-0486",
+    name: "Farmácia Nos Origem",
+    category: "Farmácia e comércio de produtos de saúde",
+    island: "Santiago",
+    municipality: "Ribeira Grande de Santiago",
+    location: "Cidade Velha, Ribeira Grande de Santiago, Santiago, Cabo Verde",
+    phone: "+238 267 13 08 / +238 996 37 16",
+    sourceUrl: "https://eris.cv/index.php/component/jdownloads/?Itemid=101&catid=25&id=987%3Aescala-das-farmacias-de-servico-marco-de-2026&m=0&task=download.send",
+    sourceLabel: "ERIS · escala de farmácias de serviço, março de 2026",
+    notes: "A ERIS identifica Farmácia Nos Origem em Ribeira Grande de Santiago e publica estes contactos na escala de março de 2026. Confirmar diretamente morada exata, contacto e atividade atual antes de abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0487",
+    name: "Farmácia Picos",
+    category: "Farmácia e comércio de produtos de saúde",
+    island: "Santiago",
+    municipality: "São Salvador do Mundo",
+    location: "Picos (Achada Igreja), São Salvador do Mundo, Santiago, Cabo Verde",
+    phone: "+238 985 48 41 / +238 989 92 59",
+    sourceUrl: "https://eris.cv/index.php/component/jdownloads/?Itemid=101&catid=25&id=987%3Aescala-das-farmacias-de-servico-marco-de-2026&m=0&task=download.send",
+    sourceLabel: "ERIS · escala de farmácias de serviço, março de 2026",
+    notes: "A ERIS identifica Farmácia Picos no município de São Salvador do Mundo e publica estes contactos na escala de março de 2026. A localização em Picos/Achada Igreja é indicativa; confirmar morada exata, contacto e atividade atual."
+  }
 ];
 
 export const nationalProspectingResearchMeta = {
