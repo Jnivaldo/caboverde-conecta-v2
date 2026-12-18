@@ -5873,6 +5873,19 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "ERIS · escala de farmácias de serviço, março de 2026",
     notes: "A ERIS identifica Farmácia Picos no município de São Salvador do Mundo e publica estes contactos na escala de março de 2026. A localização em Picos/Achada Igreja é indicativa; confirmar morada exata, contacto e atividade atual."
   }
+,
+  {
+    id: "CV-NAT-0488",
+    name: "Cabral & Martins — Destilaria e Experiências",
+    category: "Produtos tradicionais, destilaria artesanal, turismo cultural e restauração",
+    island: "Santiago",
+    municipality: "Ribeira Grande de Santiago",
+    location: "Vale da Ribeira Grande, Cidade Velha, Ribeira Grande de Santiago, Santiago, Cabo Verde",
+    phone: "+238 267 15 50 / +238 583 28 11",
+    sourceUrl: "https://cabralmartins.com/pt/principal/",
+    sourceLabel: "Website oficial Cabral & Martins; contacto também divulgado no canal público da empresa",
+    notes: "Destilaria familiar de grogue artesanal com experiências de visita e atividade de restauração associada ao Cruzeiro Restaurante. Os contactos são publicados pela própria empresa; confirmar diretamente os serviços, disponibilidade e contacto atual antes de abordagem comercial."
+  }
 ];
 
 export const nationalProspectingResearchMeta = {
