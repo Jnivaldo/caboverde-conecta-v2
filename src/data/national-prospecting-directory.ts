@@ -840,7 +840,7 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://www.mybaobabtour.com/impressum/",
     sourceLabel: "Website oficial Baobab Tour · identificação legal e contactos",
     notes: "Website oficial identifica Baobab Tour Lda., publica a morada em Sal Rei e o telefone +238 952 30 07. A empresa apresenta serviços de excursões, caminhadas e trekking."
-  }
+  },
 
   {
     id: "CV-NAT-0073",
@@ -2563,7 +2563,7 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://www.google.com/maps/search/?api=1&query=U+Aconchego+Ribeira+Grande+Santo+Antao",
     sourceLabel: "Ficha comercial pública em mapas",
     notes: "Ficha comercial identifica alojamento tipo apart-hotel/guesthouse no centro da Ribeira Grande e publica telefone. Confirmar contacto e designação oficial; sem intermediação de reservas.",
-  }
+  },
   {
     id: "CV-NAT-0217",
     name: "Stella Maris Exclusive Village",
@@ -4601,7 +4601,7 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://www.google.com/maps/search/?api=1&query=Guest+House+Vista+Tarrafal+Santo+Antao",
     sourceLabel: "Ficha comercial pública em mapas · telefone e localização · consultado em 18-12-2026",
     notes: "Pequena unidade de alojamento em Tarrafal de Monte Trigo. Confirmar nome do responsável, atividade e serviços atuais.",
-  }
+  },
 
   {
     id: "CV-NAT-0384",
@@ -5250,7 +5250,7 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://www.google.com/maps/search/?api=1&query=Bar+Tchu+Fontainhas+Ponta+do+Sol+Santo+Antao",
     sourceLabel: "Ficha comercial pública em mapas · contacto e localização publicados · consultada em 18-12-2026",
     notes: "Pequeno bar e café de apoio a caminhantes na rota costeira entre Ponta do Sol, Fontainhas e Cruzinha. A ficha comercial pública apresenta telefone +238 597 74 46 e localização na zona de Ponta do Sol. Confirmar diretamente morada exata, horário, menu e atividade atual."
-  }
+  },
 
   {
     id: "CV-NAT-0437",
@@ -5300,7 +5300,7 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://www.google.com/maps/search/?api=1&query=Grogue+de+Santo+Antao+Cha+de+Pedras+Lda",
     sourceLabel: "Ficha comercial pública em mapas · contacto e localização publicados · consultada em 18-12-2026",
     notes: "Produtor e ponto de comercialização local de grogue/aguardente, identificado na zona de Pia de Cima, Chã de Pedras. A ficha comercial pública apresenta o telefone +238 972 56 40. Confirmar diretamente a atividade atual, os produtos disponíveis e a morada exata antes de abordagem."
-  }
+  },
 
 
   {
@@ -6281,7 +6281,7 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://www.google.com/maps/search/?api=1&query=Electrotech+Lda+Mindelo+Sao+Vicente+Cabo+Verde",
     sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados",
     notes: "Informação comercial pública consultada; confirmar diretamente atividade atual, serviços prestados, cobertura geográfica e contacto antes de abordagem comercial."
-  }
+  },
 
   {
     id: "CV-NAT-0522",
@@ -6800,7 +6800,7 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://paginasamarelas.cybo.com/CV/praia-%28cabo-verde%29/barbeiros",
     sourceLabel: "Cybo / Páginas Amarelas · listagem de barbeiros na Praia · consultada em 18-12-2026",
     notes: "Pequeno negócio local identificado em diretório público com telefone e localização na Praia. A listagem de terceiros pode conter dados desatualizados; confirmar nome, contacto, endereço e atividade diretamente antes de qualquer abordagem comercial."
-  }
+  },
 
   {
     id: "CV-NAT-0565",
