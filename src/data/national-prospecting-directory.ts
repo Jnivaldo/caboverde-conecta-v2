@@ -3788,7 +3788,7 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://iledesantoantao.com/sur-place/guide-cap-vert/",
     sourceLabel: "Ile de Santo Antao · diretório público de guias locais · consultado em 18-12-2026",
     notes: "Diretório turístico publica Jesus Delgado como guia em Porto Novo, com telefone. Contacto de fonte de terceiros; reconfirmar diretamente nome, atividade e disponibilidade."
-  },,
+  },
   {
     id: "CV-NAT-0319",
     name: "Herimar Adventures",
@@ -4690,7 +4690,7 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://www.google.com/maps/search/?api=1&query=Curral+De+Aguardente+Caibros+Ribeira+de+Jorge+Santo+Antao",
     sourceLabel: "Ficha comercial pública em mapas · telefone, localização e atividade · consultada em 18-12-2026",
     notes: "Pequeno estabelecimento associado à produção tradicional de aguardente/grogue de cana na zona de Caibros de Ribeira de Jorge. Ficha comercial pública apresenta telefone e localização. Confirmar diretamente se recebe visitantes, vende produto e mantém atividade."
-  },,
+  },
   {
     id: "CV-NAT-0391",
     name: "ALVEN — Associação de Desenvolvimento Comunitário Luz Verde do Norte",
@@ -4922,7 +4922,7 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://kabungosurfschool.cv/activities/fishing",
     sourceLabel: "Website oficial Kabungo · atividades e passeios de pesca; contacto corroborado em ficha comercial pública · consultado em 18-12-2026",
     notes: "Operador local associado a escola de surf e bar de praia. O website oficial publica passeios guiados de pesca tradicional com barco e tripulação, passeios de barco, bodyboard, kayak e paddle board. O telefone +238 937 53 54 consta da ficha comercial pública do estabelecimento; confirmar diretamente se é o canal atual de WhatsApp e contacto comercial."
-  },,
+  },
 
   {
     id: "CV-NAT-0410",
@@ -4935,6 +4935,18 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://www.google.com/maps/search/?api=1&query=Centro+de+Artes+e+Oficios+de+Tras+os+Montes+Tarrafal",
     sourceLabel: "Ficha comercial pública em mapas · contacto e localização publicados · consultada em 18-12-2026",
     notes: "Centro comunitário de artes e ofícios na comunidade de Trás-os-Montes, zona reconhecida pela tradição de cerâmica artesanal. A ficha comercial pública apresenta telefone +238 266 11 55 e localização em Trás-os-Montes. Confirmar diretamente a entidade gestora, horário, atividades disponíveis e atualidade do contacto antes da abordagem."
+  },
+  {
+    id: "CV-NAT-0411",
+    name: "Hotel & Restaurante Xinte na Casa",
+    category: "Alojamento e restauração",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Zona MDR, Achada Chão Bom, vila do Tarrafal, Santiago, Cabo Verde",
+    phone: "+238 920 68 15",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Hotel+Restaurante+Xinte+na+Casa+Tarrafal+Santiago+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · contacto e localização publicados · consultada em 18-12-2026",
+    notes: "Pequeno estabelecimento de alojamento identificado como hotel/pensão e restaurante na zona de Achada Chão Bom, Tarrafal. A ficha comercial pública apresenta o telefone +238 920 68 15 e a localização indicada. Confirmar diretamente nome comercial, tipo de alojamento, serviços de restauração, atividade atual e disponibilidade antes da abordagem."
   },
 ];
 
