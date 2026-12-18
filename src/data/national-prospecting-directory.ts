@@ -4652,6 +4652,46 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     notes: "Pequeno café/bar local em Chã de João Vaz, associado a refeições caseiras e gastronomia cabo-verdiana. Confirmar diretamente atividade, horário e serviços atuais."
   },
 
+
+  {
+    id: "CV-NAT-0388",
+    name: "AMUPAUL — Associação das Mulheres do Planalto Leste",
+    category: "Associação de mulheres, agroecologia, viveiro, sementes e transformação alimentar",
+    island: "Santo Antão",
+    municipality: "Porto Novo",
+    location: "Água das Caldeiras, Planalto Leste, Porto Novo, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 998 98 04 / +238 586 73 27",
+    email: "amupal1961amupal@hotmail.com",
+    sourceUrl: "https://www.futuroscriativos.org/iniciativas/associacao-das-mulheres-do-planalto-leste-amupaul/",
+    sourceLabel: "Futuros Criativos · perfil da associação, produtos e contactos; Agrofloresta ADPM · consultados em 18-12-2026",
+    notes: "Associação criada em 2005 e composta maioritariamente por mulheres. Desenvolve iniciativas de geração de rendimento, transformação alimentar (doces, compotas e licores), viveiro de plantas, banco de sementes e agroecologia. As fontes publicam telefone, email e localização em Água das Caldeiras. Confirmar diretamente quais produtos e serviços estão atualmente disponíveis."
+  },
+  {
+    id: "CV-NAT-0389",
+    name: "Mestres do Grogue",
+    category: "Produção artesanal, seleção e comercialização de grogue",
+    island: "Santo Antão",
+    municipality: "Paul",
+    location: "Concelho do Paul, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 583 36 56",
+    email: "contact@mestresgrogue.com",
+    sourceUrl: "https://adpm-mertola.wixsite.com/raizes/post/selo-de-origem-1",
+    sourceLabel: "Projeto RAÍZES / ADPM · adesão ao Selo de Origem e contacto publicado · consultado em 18-12-2026",
+    notes: "Marca/coleção de grogues finos de Santo Antão, aderente ao Selo de Origem. A fonte identifica o projeto como produtor de bebidas artesanais com produtos 100% nacionais e publica telefone e email. A localização foi associada ao Paul por referência ao projeto e à produção da ilha; confirmar morada operacional e entidade responsável."
+  },
+  {
+    id: "CV-NAT-0390",
+    name: "Curral de Aguardente",
+    category: "Produção artesanal de aguardente de cana e experiências de trapiche",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Caibros de Ribeira de Jorge, Ribeira Grande, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 224 16 78",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Curral+De+Aguardente+Caibros+Ribeira+de+Jorge+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · telefone, localização e atividade · consultada em 18-12-2026",
+    notes: "Pequeno estabelecimento associado à produção tradicional de aguardente/grogue de cana na zona de Caibros de Ribeira de Jorge. Ficha comercial pública apresenta telefone e localização. Confirmar diretamente se recebe visitantes, vende produto e mantém atividade."
+  },
+
 ];
 
 export const nationalProspectingResearchMeta = {
