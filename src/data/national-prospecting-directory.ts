@@ -3503,15 +3503,15 @@ export const nationalProspectingDirectory: NationalProspect[] = [
   },
   {
     id: "CV-NAT-0295",
-    name: "Tarradise",
-    category: "Turismo rural, caminhadas e experiências locais",
-    island: "Santo Antão",
-    municipality: "Santo Antão",
-    location: "Ilha de Santo Antão, Cabo Verde",
-    phone: "+238 589 46 92",
-    sourceUrl: "https://anothercapeverde.org/pt/afiliado/",
-    sourceLabel: "Another Cape Verde · lista pública de agências afiliadas · consultado em 18-12-2026",
-    notes: "Lista pública de afiliados de turismo rural e sustentável identifica Tarradise, contacto de Admilson Lopes e atuação em Santiago, Fogo e Santo Antão. A morada não é detalhada na fonte; confirmar base operacional e serviços."
+    name: "Tarradise Tours",
+    category: "Operador turístico, passeios de barco, pesca tradicional, caminhadas e experiências culturais",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Tarrafal, ilha de Santiago, Cabo Verde; serviços e excursões também noutras zonas de Santiago",
+    phone: "+238 970 49 83 / +238 589 46 92",
+    sourceUrl: "https://tarradisetours.cv/",
+    sourceLabel: "Website oficial Tarradise Tours · consultado em 18-12-2026",
+    notes: "Registo anterior Tarradise atualizado com o website oficial e contactos publicados. A empresa apresenta base em Tarrafal e excursões de barco, pesca tradicional, caminhadas, cavernas marinhas e experiências culturais. O número +238 589 46 92 coincide com o contacto do registo anterior; mantém-se um único registo para evitar duplicação."
   },
   {
     id: "CV-NAT-0296",
@@ -3788,7 +3788,115 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://iledesantoantao.com/sur-place/guide-cap-vert/",
     sourceLabel: "Ile de Santo Antao · diretório público de guias locais · consultado em 18-12-2026",
     notes: "Diretório turístico publica Jesus Delgado como guia em Porto Novo, com telefone. Contacto de fonte de terceiros; reconfirmar diretamente nome, atividade e disponibilidade."
+  },,
+  {
+    id: "CV-NAT-0319",
+    name: "Herimar Adventures",
+    category: "Desportos aquáticos, passeios de barco, jet ski, snorkeling, kitesurf e wingfoil",
+    island: "Sal",
+    municipality: "Santa Maria",
+    location: "Ponta Sino, junto ao Corendon Royal Hotel Horizon, Santa Maria, ilha do Sal, Cabo Verde",
+    phone: "+238 591 48 09",
+    sourceUrl: "https://herimaradventures.cv/contact-us/",
+    sourceLabel: "Website oficial Herimar Adventures · página de contactos · consultado em 18-12-2026",
+    notes: "Operador local de atividades marítimas e desportos aquáticos; o website publica endereço em Ponta Sino, telefone/WhatsApp e atividades. Confirmar modalidades e disponibilidade antes de abordagem."
   },
+  {
+    id: "CV-NAT-0320",
+    name: "Sal Eco Tours",
+    category: "Ecoturismo, excursões, snorkeling, observação de aves e experiências de natureza",
+    island: "Sal",
+    municipality: "Santa Maria",
+    location: "Santa Maria, ilha do Sal, Cabo Verde",
+    phone: "+238 981 06 05",
+    sourceUrl: "https://salecotours.com/",
+    sourceLabel: "Website oficial Sal Eco Tours · contactos e atividades · consultado em 18-12-2026",
+    notes: "Operador de turismo de natureza que apresenta excursões pela ilha, snorkeling, observação de aves, experiências com tartarugas e visitas a locais naturais. Website publica telefone e localização em Santa Maria."
+  },
+  {
+    id: "CV-NAT-0321",
+    name: "ZY Tours",
+    category: "Agência de excursões, transfers, catamarã e experiências de natureza",
+    island: "Sal",
+    municipality: "Santa Maria",
+    location: "Santa Maria, ilha do Sal, Cabo Verde",
+    phone: "+238 994 50 92",
+    sourceUrl: "https://zytourscv.com/contact/",
+    sourceLabel: "Website oficial ZY Tours · página de contacto · consultado em 18-12-2026",
+    notes: "Agência apresenta excursões guiadas, passeios de catamarã, atividades aquáticas, buggy, visitas à ilha e transfers. Contacto telefónico e localização publicados no website oficial."
+  },
+  {
+    id: "CV-NAT-0322",
+    name: "Clamtour",
+    category: "Agência de viagens, excursões terrestres e marítimas",
+    island: "Boa Vista e Sal",
+    municipality: "Sal Rei e Santa Maria",
+    location: "Rabil–Sal Rei, ilha da Boa Vista; operação turística também publicada na ilha do Sal, Cabo Verde",
+    phone: "+238 251 21 21",
+    sourceUrl: "https://clamtour.com/excursoes_boavista.html",
+    sourceLabel: "Website oficial Clamtour e ficha comercial GoAfricaOnline · consultados em 18-12-2026",
+    notes: "Operador com excursões 4x4, moto4, barco e observação sazonal de baleias e tartarugas na Boa Vista; página própria também apresenta excursões no Sal. Telefone e localização de Rabil–Sal Rei publicados em diretório comercial; confirmar contacto e base atual antes da abordagem."
+  },
+  {
+    id: "CV-NAT-0323",
+    name: "Kaza Pe de Rotcha — Alojamento & Excursões",
+    category: "Alojamento de montanha, caminhadas guiadas e transfers",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Chã de Pedra, Santo Antão, Cabo Verde",
+    phone: "+238 999 53 50",
+    sourceUrl: "https://kazapederotcha.com/pages/contacto.php",
+    sourceLabel: "Website oficial Kaza Pe de Rotcha · contacto e atividades · consultado em 18-12-2026",
+    notes: "Pequena unidade local que combina alojamento, excursões guiadas pelos trilhos de Santo Antão e transfers. O website publica localização, telefone/WhatsApp e serviços; incluir como fornecedor de alojamento e experiências, sem pressupor interesse em anunciar."
+  },
+  {
+    id: "CV-NAT-0324",
+    name: "Tarrafal 360 Tour",
+    category: "Turismo de experiência, pesca tradicional, passeios de barco e caminhadas",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Tarrafal, ilha de Santiago, Cabo Verde",
+    phone: "+238 994 31 56",
+    sourceUrl: "https://www.trip.com/travel-guide/attraction/tarrafal/tarrafal-360-tour-147098264/",
+    sourceLabel: "Trip.com · ficha pública de operador turístico e telefone · consultado em 18-12-2026",
+    notes: "Ficha pública identifica operador turístico em Tarrafal e publica telefone. Fontes de avaliações recentes descrevem experiências de pesca tradicional, passeios de barco e caminhadas na Serra Malagueta; confirmar diretamente o nome comercial, serviços e contacto."
+  },
+  {
+    id: "CV-NAT-0325",
+    name: "KulturaTour",
+    category: "Guia local, passeios de barco, snorkeling, pesca e caminhadas",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Rua Macaco, Tarrafal, ilha de Santiago, Cabo Verde",
+    phone: "+238 955 50 88",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=KulturaTour+Tarrafal+Santiago+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 18-12-2026",
+    notes: "Prestador local de experiências guiadas em Tarrafal; ficha comercial publica telefone e localização. Listagens de turismo e avaliações descrevem passeios de barco, snorkeling, pesca e caminhadas. Confirmar diretamente o contacto e a atividade atual."
+  },
+  {
+    id: "CV-NAT-0326",
+    name: "Strela Tours",
+    category: "Agência receptiva, guias locais, caminhadas e atividades marítimas",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Centro de Tarrafal, ilha de Santiago, Cabo Verde",
+    phone: "+238 524 37 24 / +238 972 62 44",
+    sourceUrl: "https://www.petitfute.com/v67179-tarrafal/c1122-voyage-transports/c743-agence-receptive-guide-touristique/1757321-strela-tours.html",
+    sourceLabel: "Petit Futé · ficha de operador turístico recomendada em 2026 · consultada em 18-12-2026",
+    notes: "Agência sediada em Tarrafal com excursões, caminhadas na Serra Malagueta, passeios de barco, snorkeling, kayak, bicicleta e experiências artesanais. Diretório publica dois telefones, email e localização; confirmar contacto antes de prospeção."
+  },
+  {
+    id: "CV-NAT-0327",
+    name: "Veiga Serviços Travel",
+    category: "Serviços turísticos, transfers e organização de excursões",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Tarrafal, ilha de Santiago, Cabo Verde",
+    phone: "+238 916 03 89",
+    sourceUrl: "https://www.petitfute.com/v67179-tarrafal/c1122-voyage-transports/c1083-location-de-vehicules/2091954-veiga-servicos-travel.html",
+    sourceLabel: "Petit Futé · ficha comercial e avaliações de atividades turísticas · consultada em 18-12-2026",
+    notes: "Ficha comercial publica telefone e localização em Tarrafal. Avaliações recentes descrevem organização de transfers, caminhadas e experiências com pesca tradicional e pescadores locais. Confirmar diretamente o catálogo de serviços e o contacto."
+  }
 ]; 
 
 export const nationalProspectingResearchMeta = {
