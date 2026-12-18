@@ -5251,6 +5251,57 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Ficha comercial pública em mapas · contacto e localização publicados · consultada em 18-12-2026",
     notes: "Pequeno bar e café de apoio a caminhantes na rota costeira entre Ponta do Sol, Fontainhas e Cruzinha. A ficha comercial pública apresenta telefone +238 597 74 46 e localização na zona de Ponta do Sol. Confirmar diretamente morada exata, horário, menu e atividade atual."
   }
+
+  {
+    id: "CV-NAT-0437",
+    name: "Morabeza — Indústria e Comércio, Lda.",
+    category: "Produção e comercialização de aguardente de cana e produtos naturais",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Produção em Agriões, vale de Chã de Pedras, Ribeira Grande; contacto comercial publicado em Chã de Faneco, Mindelo, São Vicente",
+    phone: "+238 995 63 23 / +238 917 67 76",
+    sourceUrl: "https://morabezaic.cv/contacto/",
+    sourceLabel: "Website oficial Morabeza · páginas Sobre Nós, Contacto e loja · consultado em 18-12-2026",
+    notes: "Empresa identifica a produção e engarrafamento de aguardente e derivados provenientes de Agriões, no vale de Chã de Pedras, Santo Antão. A página oficial de contacto publica os telefones +238 995 63 23 e +238 917 67 76, mas indica o ponto comercial em Chã de Faneco, Mindelo. Registo associado à unidade produtiva de Santo Antão; confirmar diretamente o contacto e a localização operacional antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0438",
+    name: "CONGROG — Confraria do Grogue de Santo Antão",
+    category: "Associação e confraria de produtores de grogue",
+    island: "Santo Antão",
+    municipality: "Não especificado",
+    location: "Santo Antão, Cabo Verde; município e morada da sede não detalhados na ficha institucional",
+    phone: "+238 221 11 99",
+    email: "confraria.congrog.sa@gmail.com",
+    sourceUrl: "https://www.camara.cv/associados/vitrina-de-associados/associacao-congrog-confraria-do-grogue-de-santo-antao/",
+    sourceLabel: "Câmara de Comércio de Barlavento · vitrina oficial de associados, situação Ativo · consultada em 18-12-2026",
+    notes: "A Câmara de Comércio identifica a associação como ativa, com atividade de confraria e indústria de grogue, representante Alberto Carlos Lima e contacto telefónico publicado como 2211199. A ficha indica Santo Antão, mas não especifica o município; confirmar a sede e o contacto antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0439",
+    name: "Drageiro Grogue — Sociedade Unipessoal",
+    category: "Produção de grogue e aguardente de cana",
+    island: "Santo Antão",
+    municipality: "Paul",
+    location: "Eito, Vale do Paúl, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 986 76 88",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Drageiro+Grogue+Eito+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · fabricante, contacto e localização publicados · consultada em 18-12-2026",
+    notes: "Pequeno fabricante de grogue localizado em Eito, no Vale do Paúl. A ficha comercial em mapas publica o telefone +238 986 76 88; o nome aparece com uma gralha na designação jurídica da ficha (“Sociedae”). A existência, contacto e localização estão listados, mas a atividade atual e os produtos disponíveis devem ser confirmados diretamente."
+  },
+  {
+    id: "CV-NAT-0440",
+    name: "Grogue de Santo Antão Chã de Pedras, Lda.",
+    category: "Produção e comercialização de grogue e aguardente de cana",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Pia de Cima, Chã de Pedras, Ribeira Grande, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 972 56 40",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Grogue+de+Santo+Antao+Cha+de+Pedras+Lda",
+    sourceLabel: "Ficha comercial pública em mapas · contacto e localização publicados · consultada em 18-12-2026",
+    notes: "Produtor e ponto de comercialização local de grogue/aguardente, identificado na zona de Pia de Cima, Chã de Pedras. A ficha comercial pública apresenta o telefone +238 972 56 40. Confirmar diretamente a atividade atual, os produtos disponíveis e a morada exata antes de abordagem."
+  }
+
 ];
 
 export const nationalProspectingResearchMeta = {
