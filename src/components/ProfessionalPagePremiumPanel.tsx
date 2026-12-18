@@ -156,28 +156,25 @@ export default function ProfessionalPagePremiumPanel({
     setPages(pageRows);
     const pageIds = pageRows.map((page) => page.id);
 
+    const subscriptionResult = await supabase.from("professional_page_subscriptions")
+      .select("id,page_id,amount_cve,bank,payment_code,payment_reference,status,starts_at,ends_at,created_at,admin_note")
+      .order("created_at", { ascending: false });
+    if (subscriptionResult.error) {
+      setSubscriptionSchemaReady(false);
+      setSubscriptions([]);
+    } else {
+      setSubscriptionSchemaReady(true);
+      setSubscriptions((subscriptionResult.data ?? []) as PageSubscription[]);
+    }
+
     if (pageIds.length) {
-      const [subscriptionResult, serviceResult] = await Promise.all([
-        supabase.from("professional_page_subscriptions")
-          .select("id,page_id,amount_cve,bank,payment_code,payment_reference,status,starts_at,ends_at,created_at,admin_note")
-          .order("created_at", { ascending: false }),
-        supabase.from("professional_services")
-          .select("id,page_id,title,summary,description,slug,media_url,media_type,is_active")
-          .in("page_id", pageIds)
-          .order("created_at", { ascending: false }),
-      ]);
-      if (subscriptionResult.error) {
-        setSubscriptionSchemaReady(false);
-        setSubscriptions([]);
-      } else {
-        setSubscriptionSchemaReady(true);
-        setSubscriptions((subscriptionResult.data ?? []) as PageSubscription[]);
-      }
+      const serviceResult = await supabase.from("professional_services")
+        .select("id,page_id,title,summary,description,slug,media_url,media_type,is_active")
+        .in("page_id", pageIds)
+        .order("created_at", { ascending: false });
       setServices((serviceResult.data ?? []) as PageService[]);
     } else {
-      setSubscriptions([]);
       setServices([]);
-      setSubscriptionSchemaReady(true);
     }
 
     const ownPageIds = pageRows.filter((page) => page.owner_id === userId).map((page) => page.id);
