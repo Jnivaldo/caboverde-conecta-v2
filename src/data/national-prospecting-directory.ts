@@ -6381,7 +6381,6 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "German Energy Solutions · análise de mercado de energia de Cabo Verde, 2025 · consultada em 18-12-2026",
     notes: "Empresa identificada em publicação setorial de 2025 na área de infraestruturas, com telefone, morada e email publicados. O website indicado na fonte não estava disponível no momento da consulta; confirmar atividade e contacto antes de abordagem."
   },
-,
   {
     id: "CV-NAT-0530",
     name: "Varela & Engenharia, Sociedade Unipessoal, Lda",
