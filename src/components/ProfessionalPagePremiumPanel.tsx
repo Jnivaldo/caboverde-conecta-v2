@@ -431,6 +431,7 @@ export default function ProfessionalPagePremiumPanel({
               <div style={{ display: "grid", gap: ".2rem" }}>
                 <strong style={{ color: "#F8FAFC", fontSize: "1.08rem" }}>{page.business_name}</strong>
                 <span style={{ color: "#94A3B8", fontSize: ".8rem" }}>{page.sector} · {page.municipality}, {page.island} · /{page.slug}</span>
+                <a href={"/empresa/" + encodeURIComponent(page.slug)} style={{ color: "#93C5FD", fontSize: ".8rem", fontWeight: 750, textDecoration: "none" }}>Ver página pública ↗</a>
               </div>
               <span style={{ border: "1px solid rgba(56,214,160,.4)", borderRadius: 999, padding: ".3rem .6rem", color: activeSubscription ? "#A7F3D0" : "#CBD5E1", fontSize: ".74rem", fontWeight: 800 }}>
                 {activeSubscription ? "PREMIUM ATIVO" : pending ? "PAGAMENTO PENDENTE" : page.status === "active" ? "PÁGINA NORMAL" : "SUSPENSA"}
