@@ -3968,6 +3968,42 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://www.google.com/maps/search/?api=1&query=On+Trip+CV+Local+Guide+Santo+Antao",
     sourceLabel: "Ficha comercial pública em mapas · consultada em 18-12-2026",
     notes: "Ficha comercial identifica serviço local de guia e excursões sediado na zona do Paul, com telefone e localização. Descrição pública apresenta caminhadas privadas e experiências de natureza e cultura; confirmar diretamente disponibilidade e serviços."
+  },
+  {
+    id: "CV-NAT-0334",
+    name: "Restaurante Gosto & Sabor",
+    category: "Restaurante local, cozinha tradicional e peixe",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Ribeira da Prata, município do Tarrafal, ilha de Santiago, Cabo Verde",
+    phone: "+238 912 32 87",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Restaurante+Gosto+e+Sabor+Ribeira+da+Prata+Tarrafal",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 18-12-2026",
+    notes: "Pequeno restaurante local identificado em Ribeira da Prata; ficha comercial pública apresenta telefone e localização. Incluído como oportunidade de visibilidade para restauração fora do centro turístico; confirmar contacto, horário e serviços diretamente."
+  },
+  {
+    id: "CV-NAT-0335",
+    name: "Big Bar",
+    category: "Bar local, bebidas e experiências junto à praia",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Santa Amaro, Ribeira da Prata, município do Tarrafal, ilha de Santiago, Cabo Verde",
+    phone: "+238 931 35 99",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Big+Bar+Santa+Amaro+Ribeira+da+Prata+Tarrafal",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 18-12-2026",
+    notes: "Pequeno bar local na zona costeira de Ribeira da Prata; ficha comercial pública apresenta telefone e localização. Descrições públicas referem bebidas, produtos locais e ligação a experiências de natureza/pesca; confirmar diretamente serviços e contacto."
+  },
+  {
+    id: "CV-NAT-0336",
+    name: "Sabores Diferentes",
+    category: "Restaurante local, cozinha internacional e vegetariana",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Zona central, próximo da praia e do porto de pesca, Tarrafal, ilha de Santiago, Cabo Verde",
+    phone: "+238 912 38 74",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Sabores+Diferentes+Tarrafal+Santiago+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 18-12-2026",
+    notes: "Pequeno restaurante de gestão local com oferta mexicana e vegetariana, identificado em ficha comercial pública com telefone e localização. Confirmar diretamente o nome comercial, contacto e atividade atual antes de abordagem."
   }
 ]; 
 
