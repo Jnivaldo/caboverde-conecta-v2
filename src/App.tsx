@@ -2568,7 +2568,7 @@ export default function App() {
                 <span>CABO</span><span style={{ color: "#38D6A0" }}>VERDE</span> <span style={{ color: "#FFD43B" }}>CONECTA</span>
               </strong>
               <div className="site-brand-campaign" style={{ fontSize: "0.82rem", color: "#38D6A0", fontWeight: 600 }}>
-                {t("Campanha de lançamento: até 50 anúncios gratuitos · 3 meses · Após campanha: 1.500 CVE")}
+                {t("A maior plataforma digital de conexões, negócios e oportunidades de Cabo Verde.")}
               </div>
             </div>
           </div>
@@ -2807,9 +2807,7 @@ export default function App() {
             <section aria-label={t("Página Profissional Premium")} style={{ margin: "0 auto 1.5rem", padding: "clamp(1.05rem, 3vw, 1.5rem)", borderRadius: 18, border: "1px solid rgba(56,214,160,.28)", background: "linear-gradient(125deg,#10182A 0%,#14233D 62%,#102A35 100%)", boxShadow: "0 16px 36px rgba(0,0,0,.2)", display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", alignItems: "center", gap: "1rem" }}>
               <div>
                 <div style={{ color: "#6EE7B7", fontSize: ".73rem", fontWeight: 850, letterSpacing: ".13em", textTransform: "uppercase", marginBottom: ".4rem" }}>{t("Página Profissional Premium")}</div>
-                <h2 style={{ color: "#F8FAFC", fontSize: "clamp(1.2rem,2.8vw,1.65rem)", lineHeight: 1.2, margin: "0 0 .4rem", fontWeight: 850 }}>{t("Dê presença própria à sua empresa no diretório nacional.")}</h2>
-                <p style={{ color: "#CBD5E1", fontSize: ".85rem", lineHeight: 1.55, margin: 0 }}>{t("Perfil próprio, contactos diretos, serviços, fotografias e localização.")}</p>
-                <p style={{ color: "#94A3B8", fontSize: ".76rem", lineHeight: 1.5, margin: ".35rem 0 0" }}>{t("Ativação após confirmação manual da transferência. Renovação mensal com 7 dias de tolerância.")}</p>
+                <h2 style={{ color: "#F8FAFC", fontSize: "clamp(1.2rem,2.8vw,1.65rem)", lineHeight: 1.2, margin: "0 0 .4rem", fontWeight: 850 }}>{t("Página Premium para empresas e profissionais.")}</h2>
               </div>
               <div style={{ display: "grid", justifyItems: "end", gap: ".55rem" }}>
                 <strong style={{ color: "#6EE7B7", fontSize: "clamp(1.35rem,3vw,1.9rem)", whiteSpace: "nowrap", letterSpacing: "-.04em" }}>{t("2.000 CVE / mês")}</strong>
