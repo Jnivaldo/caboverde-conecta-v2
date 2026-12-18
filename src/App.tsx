@@ -5,6 +5,7 @@ import TranslatedListingContent from "./components/TranslatedListingContent";
 import TourismGuide from "./components/TourismGuide";
 import StoreDirectory from "./components/StoreDirectory";
 import NationalDirectoryCore from "./components/NationalDirectoryCore";
+import ProfessionalPagePremiumPanel from "./components/ProfessionalPagePremiumPanel";
 type SiteLanguage = "pt" | "en" | "fr" | "es";
 const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   pt: {},
@@ -3294,6 +3295,8 @@ export default function App() {
               )}
             </div>
 
+            {authUser && <ProfessionalPagePremiumPanel userId={authUser.id} canAdmin={false} />}
+
             {authUser && accountEmail.trim() && (
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(125px, 1fr))", gap: "0.65rem", marginBottom: "1rem" }}>
                 {[
@@ -3458,6 +3461,7 @@ export default function App() {
         {tab === "admin" && (
           <section style={panelStyle}>
             <AdminErrorBoundary title="O painel administrativo encontrou um erro ao carregar.">
+            <ProfessionalPagePremiumPanel userId={authUser?.id ?? null} canAdmin={canAdmin} />
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><FinancePanel canAdmin={canAdmin} /></React.Suspense>
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><MonetizationPanel canAdmin={canAdmin} /></React.Suspense>
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><ListingPaymentsPanel userId={authUser?.id ?? null} listings={accountListings} canAdmin={canAdmin} onPaymentReviewed={(listingId) => {
