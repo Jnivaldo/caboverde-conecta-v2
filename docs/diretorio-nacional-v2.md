@@ -117,3 +117,22 @@ A inspeção direta do esquema e do código confirmou dois bloqueios adicionais 
 - As políticas RLS atuais de páginas, serviços e ligações usam `owner_id` e verificações da página. A alteração para várias páginas por proprietário deve manter validação conjunta de `auth.uid()`, `page_id` e `owner_id`, sem permitir que um proprietário associe anúncios de outra pessoa.
 
 **Estado após esta auditoria:** apenas leitura de esquema, funções e políticas. Não foram executadas migrações, alterações de tabelas, alterações de políticas, criação de subscrições ou operações financeiras. O código funcional continua no modelo antigo; o PR permanece em preparação até a implementação e os testes de segurança estarem concluídos.
+
+### Primeira migração técnica preparada — 18/12/2026
+
+Foi adicionada à branch uma migração SQL proposta, ainda não aplicada a qualquer base de dados:
+
+`supabase/migrations/20261218120000_company_page_premium_subscriptions.sql`
+
+A proposta:
+- remove a restrição de uma página profissional por proprietário;
+- cria histórico de pedidos/subscrições Premium associados a `page_id`, com valor fixo de 2.000 CVE;
+- mantém código de pagamento, banco, referência, estado, datas do período e auditoria de revisão;
+- permite apenas um pedido pendente por página;
+- separa a leitura pública do estado Premium dos dados privados de pagamento;
+- cria RPCs de pedido pelo proprietário da página e de confirmação/rejeição por administrador;
+- faz a renovação começar depois do período já pago, sem sobrepor ou perder dias.
+
+**Bloqueios antes de aplicar esta migração:** o frontend ainda contém a campanha de 50 anúncios, o fluxo de cobrança individual, o destaque pago por anúncio e um mapa de páginas indexado apenas por `owner_id`. Esses fluxos têm de ser substituídos primeiro, incluindo a gestão de várias páginas por conta. A migração não deve ser aplicada isoladamente porque o frontend atual ainda não sabe trabalhar com várias páginas.
+
+A migração foi apenas escrita no GitHub. Não foi executada no Supabase; não foram criados pedidos, subscrições ou pagamentos reais. É necessária validação SQL em ambiente isolado, testes de RLS/RPC e integração do frontend antes de qualquer aplicação.
