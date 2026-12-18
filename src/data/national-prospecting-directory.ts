@@ -4690,7 +4690,55 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://www.google.com/maps/search/?api=1&query=Curral+De+Aguardente+Caibros+Ribeira+de+Jorge+Santo+Antao",
     sourceLabel: "Ficha comercial pública em mapas · telefone, localização e atividade · consultada em 18-12-2026",
     notes: "Pequeno estabelecimento associado à produção tradicional de aguardente/grogue de cana na zona de Caibros de Ribeira de Jorge. Ficha comercial pública apresenta telefone e localização. Confirmar diretamente se recebe visitantes, vende produto e mantém atividade."
+  },,
+  {
+    id: "CV-NAT-0391",
+    name: "ALVEN — Associação de Desenvolvimento Comunitário Luz Verde do Norte",
+    category: "Associação comunitária e desenvolvimento rural",
+    island: "Santo Antão",
+    municipality: "Porto Novo",
+    location: "Chã de Feijoal, Planalto Norte, Porto Novo, Santo Antão",
+    phone: "+238 227 41 60 / +238 227 42 05 / +238 984 85 30",
+    sourceUrl: "https://agroflorestacv.adpm.pt/",
+    sourceLabel: "Projeto Agrofloresta ADPM · sede, contactos e atuação da associação",
+    notes: "Associação comunitária sediada em Chã de Feijoal e ligada ao desenvolvimento rural do Planalto Norte. A região é reconhecida pela criação de cabras e produção tradicional de queijo. Contacto comunitário útil para encaminhar interessados; não significa que a associação comercialize diretamente queijo. Confirmar contactos e oferta atual."
   },
+  {
+    id: "CV-NAT-0392",
+    name: "Hospedagem Lilua",
+    category: "Alojamento rural e apoio a caminhantes",
+    island: "Santo Antão",
+    municipality: "Porto Novo",
+    location: "Chã de Feijoal, Planalto Norte, Porto Novo, Santo Antão",
+    phone: "+238 980 81 47",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Hospedagem+Lilua+Cha+de+Feijoal+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · contacto e localização",
+    notes: "Pequeno alojamento rural no Planalto Norte, associado a estadias de caminhantes e experiências locais. Contacto e localização publicados em ficha comercial; confirmar disponibilidade e serviços diretamente."
+  },
+  {
+    id: "CV-NAT-0393",
+    name: "Sombra & Chávena",
+    category: "Café, bebidas e paragem de caminhantes",
+    island: "Santo Antão",
+    municipality: "Paul",
+    location: "Eito, Vale do Paul, Santo Antão",
+    phone: "+238 597 30 99",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Sombra+e+Chavena+Eito+Paul+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · contacto e localização",
+    notes: "Pequeno estabelecimento de apoio a visitantes e caminhantes, associado a café local, sumos e bebidas. Contacto e localização publicados em ficha comercial; confirmar diretamente a oferta atual."
+  },
+  {
+    id: "CV-NAT-0394",
+    name: "Restaurante Pizzaria Madá",
+    category: "Restauração e pizzaria",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Povoação, Ribeira Grande, Santo Antão",
+    phone: "+238 988 67 21",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Restaurante+Pizzaria+Mada+Ribeira+Grande+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · contacto e localização",
+    notes: "Restaurante local com oferta de refeições e pizzaria, situado em Ribeira Grande. Contacto e localização publicados em ficha comercial; confirmar horário e atividade antes da abordagem."
+  }
 
 ];
 
