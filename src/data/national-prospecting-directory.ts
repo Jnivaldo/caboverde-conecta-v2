@@ -3021,6 +3021,42 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "DFAVE · diretório público de negócios da ilha do Maio · consultado em 18-12-2026",
     notes: "O diretório público DFAVE identifica Tourismaio como agência de turismo, com telefone +238 975 69 64 e localização em Vila do Maio. Não foi localizada nesta ronda uma página oficial própria para confirmar serviços, endereço detalhado ou atividade atual; reconfirmar todos os dados antes de contacto."
   },
+  {
+    id: "CV-NAT-0255",
+    name: "Residencial Tocely",
+    category: "Alojamento local, residencial e hospedagem",
+    island: "São Nicolau",
+    municipality: "Tarrafal de São Nicolau",
+    location: "Rua António Assis Cadório, Telha, Tarrafal de São Nicolau, Cabo Verde",
+    phone: "+238 236 10 40",
+    sourceUrl: "https://www.google.com/travel/hotels/entity/ChoIzomWh8r5lOvBARoNL2cvMTFmNHd0Z25fNhAB",
+    sourceLabel: "Google Hotels e Trip.com · ficha de alojamento, morada e telefone; consultados em 18-12-2026",
+    notes: "O Google Hotels apresenta a morada HJ8R+99M, Rua António Assis Cadório, Telha, Tarrafal, e o telefone +238 236 10 40; Trip.com também publica o mesmo telefone e endereço. Um diretório antigo apresenta contactos móveis adicionais divergentes, pelo que se conserva aqui apenas o número corroborado pelas fichas recentes. Confirmar diretamente antes de abordagem. Apenas divulgação e contacto direto, sem intermediação de reservas."
+  },
+  {
+    id: "CV-NAT-0256",
+    name: "Marlin Sport Fishing Cabo Verde, Lda.",
+    category: "Pesca desportiva, passeios marítimos e turismo náutico",
+    island: "São Nicolau",
+    municipality: "Tarrafal de São Nicolau",
+    location: "Tarrafal, ilha de São Nicolau, Cabo Verde; sede societária histórica indicada no Alto de Calheta",
+    phone: "+238 236 10 64 / +238 974 32 75",
+    sourceUrl: "https://www.caboverdesmart.com/pages/361064.htm",
+    sourceLabel: "CaboVerdeSmart · ficha de pesca desportiva e contactos; Boletim Oficial de Cabo Verde, constituição societária em 2009",
+    notes: "A ficha pública descreve pesca desportiva e passeios de pesca em São Nicolau, com telefone fixo +238 236 10 64 e móvel +238 974 32 75. O Boletim Oficial documenta a constituição da sociedade e o objeto de passeios turísticos e pesca desportiva, com sede histórica no Alto de Calheta. A informação de contacto disponível é antiga; confirmar atividade, localização atual e números antes de qualquer abordagem."
+  },
+  {
+    id: "CV-NAT-0257",
+    name: "Rotxa Skribida Hiking and Tours",
+    category: "Guias turísticos, caminhadas, excursões e experiências locais",
+    island: "São Nicolau",
+    municipality: "Tarrafal de São Nicolau",
+    location: "Zona de Telha, CP 76, Tarrafal de São Nicolau, Cabo Verde",
+    phone: "+238 236 18 27 / +238 994 51 46",
+    sourceUrl: "https://www.caboverdesmart.com/pages/361827.htm",
+    sourceLabel: "CaboVerdeSmart · perfil do operador e contactos; website indicado: Hiking São Nicolau",
+    notes: "O perfil identifica António Lopes (Toi d'Armanda), guia turístico desde 2005 e sócio-gerente da Rotxa Skribida Hiking and Tours. Publica caminhadas, passeios de barco, pesca artesanal e serviços de motorista, com morada na Zona de Telha e contactos +238 236 18 27 / +238 994 51 46. Fonte de diretório sem confirmação recente independente; reconfirmar atividade e números antes de abordagem."
+  },
 ]; 
 
 export const nationalProspectingResearchMeta = {
