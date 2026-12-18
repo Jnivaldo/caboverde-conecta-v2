@@ -4835,6 +4835,19 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Google Business Profile · ficha comercial com telefone e localização",
     notes: "Pequeno operador de excursões na Boa Vista, associado a passeios de barco, pesca e snorkeling. Ficha comercial apresenta telefone e base em Sal Rei; confirmar diretamente atividade, serviços e contacto."
   }
+  ,
+  {
+    id: "CV-NAT-0403",
+    name: "Casa Monte Amarelo",
+    category: "Alojamento familiar, pensão, visitas guiadas e transfers",
+    island: "Fogo",
+    municipality: "Santa Catarina do Fogo",
+    location: "Chã das Caldeiras, ilha do Fogo, Cabo Verde",
+    phone: "+238 999 99 18",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Casa+Monte+Amarelo+Cha+das+Caldeiras+Fogo",
+    sourceLabel: "Ficha comercial pública em mapas · contacto e localização publicados · consultada em 18-12-2026",
+    notes: "Pequena pensão familiar em Chã das Caldeiras, também associada a organização de visitas pela ilha, guias e transfers. A ficha comercial pública apresenta o telefone +238 999 99 18 e localização em Chã das Caldeiras. Confirmar diretamente nome comercial atual, serviços e contacto antes de abordagem."
+  }
 
 ];
 
