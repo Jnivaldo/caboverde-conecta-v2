@@ -5226,6 +5226,30 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://www.google.com/maps/search/?api=1&query=Chateau+Georgette+Paul+Santo+Antao",
     sourceLabel: "Ficha comercial pública em mapas · contacto e localização publicados · consultada em 18-12-2026",
     notes: "Unidade hoteleira com restaurante, situada na zona rural de Eito, no Vale do Paúl. A ficha comercial pública apresenta telefone +238 351 20 20 e serviços de alojamento e restauração. Confirmar diretamente disponibilidade, serviços e atividade atual."
+  },
+  {
+    id: "CV-NAT-0435",
+    name: "Walhalla Seahouse",
+    category: "Alojamento turístico e hospedagem junto ao mar",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Cruzinha, costa norte de Santo Antão, Cabo Verde",
+    phone: "+238 987 12 28",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Walhalla+Seahouse+Cruzinha+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · contacto e localização publicados · consultada em 18-12-2026",
+    notes: "Pequena unidade hoteleira junto ao mar, na zona de Cruzinha, com posicionamento de alojamento de pequena escala e apoio a visitantes que percorrem os trilhos costeiros. A ficha comercial pública apresenta o telefone +238 987 12 28. Confirmar diretamente morada exata, serviços, disponibilidade e atividade atual."
+  },
+  {
+    id: "CV-NAT-0436",
+    name: "Bar Tchù",
+    category: "Bar, café e restauração local",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Ponta do Sol / zona de Fontainhas, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 597 74 46",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Bar+Tchu+Fontainhas+Ponta+do+Sol+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · contacto e localização publicados · consultada em 18-12-2026",
+    notes: "Pequeno bar e café de apoio a caminhantes na rota costeira entre Ponta do Sol, Fontainhas e Cruzinha. A ficha comercial pública apresenta telefone +238 597 74 46 e localização na zona de Ponta do Sol. Confirmar diretamente morada exata, horário, menu e atividade atual."
   }
 ];
 
