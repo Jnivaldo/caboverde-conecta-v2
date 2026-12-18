@@ -5388,6 +5388,55 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Ficha comercial pública em mapas · nome, telefone e localização · consultada em 18-12-2026",
     notes: "Pequeno operador comercial listado na categoria de mercado de produtos agrícolas, em Abufadouro, Porto Novo. A ficha pública apresenta o telefone +238 593 97 32. Confirmar diretamente os produtos comercializados, horário e atividade atual."
   }
+  ,
+  {
+    id: "CV-NAT-0448",
+    name: "Cooperativa Agrícola e Pecuária dos Criadores das Montanhas",
+    category: "Cooperativa agropecuária e produção tradicional de queijo de cabra",
+    island: "Santo Antão",
+    municipality: "Porto Novo",
+    location: "Planalto Norte, Porto Novo, Santo Antão",
+    phone: "+238 995 57 35 / +238 981 80 47",
+    sourceUrl: "https://www.fondazioneslowfood.com/en/slow-food-presidia/bolona-planalto-matured-goat-cheese/",
+    sourceLabel: "Slow Food Foundation · Presidium Planalto Norte · produtores e coordenadores publicados · consultada em 18-12-2026",
+    notes: "Cooperativa que reúne criadores e produtores de queijo de cabra do Planalto Norte. A fonte identifica 22 produtores e publica contactos dos coordenadores do Presidium. Os números são contactos dos coordenadores, não uma linha institucional confirmada da cooperativa; confirmar a melhor pessoa de contacto antes de abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0449",
+    name: "Mini Mercado Lima Fonseca",
+    category: "Minimercado e comércio alimentar de proximidade",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Ponta do Sol, Ribeira Grande, Santo Antão",
+    phone: "+238 599 86 76",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Mini+Mercado+Lima+Fonseca+Ponta+do+Sol+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · nome, telefone e localização · consultada em 18-12-2026",
+    notes: "Pequeno minimercado de proximidade identificado em Ponta do Sol. A ficha comercial pública apresenta o telefone +238 599 86 76. Confirmar diretamente o horário, catálogo e atividade atual."
+  },
+  {
+    id: "CV-NAT-0450",
+    name: "Atalhos de Cabo Verde",
+    category: "Comércio e intermediação de produtos alimentares",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Ribeira Grande, Santo Antão",
+    phone: "+238 581 95 68",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Atalhos+de+Cabo+Verde+Ribeira+Grande+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · categoria, telefone e localização · consultada em 18-12-2026",
+    notes: "Entidade local listada como intermediário/comerciante de produtos alimentares em Ribeira Grande. A ficha pública apresenta o telefone +238 581 95 68. Confirmar diretamente a natureza da atividade, produtos e atividade atual antes da abordagem."
+  },
+  {
+    id: "CV-NAT-0451",
+    name: "Lopes e Pires, Lda.",
+    category: "Produção e distribuição de produtos alimentares",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Fajã Matos, Ribeira Grande, Santo Antão",
+    phone: "+238 226 20 88",
+    sourceUrl: "https://cabo-verde.cv/listing/lopes-e-pires-lda/",
+    sourceLabel: "Cabo-Verde.cv · ficha comercial de produção e distribuição alimentar · consultada em 18-12-2026",
+    notes: "Empresa listada na categoria de produção e distribuição alimentar, com localização em Fajã Matos e telefone publicado. Confirmar diretamente o tipo de produtos, catálogo e atividade atual antes de convidar para anunciar."
+  }
 
 ];
 
