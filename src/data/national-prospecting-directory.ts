@@ -3057,6 +3057,30 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "CaboVerdeSmart · perfil do operador e contactos; website indicado: Hiking São Nicolau",
     notes: "O perfil identifica António Lopes (Toi d'Armanda), guia turístico desde 2005 e sócio-gerente da Rotxa Skribida Hiking and Tours. Publica caminhadas, passeios de barco, pesca artesanal e serviços de motorista, com morada na Zona de Telha e contactos +238 236 18 27 / +238 994 51 46. Fonte de diretório sem confirmação recente independente; reconfirmar atividade e números antes de abordagem."
   },
+  {
+    id: "CV-NAT-0258",
+    name: "Hotel Pousada Nova Sintra",
+    category: "Alojamento local, hotelaria e hospedagem",
+    island: "Brava",
+    municipality: "Nova Sintra",
+    location: "Rua Direita n.º 1, Nova Sintra, ilha Brava, Cabo Verde",
+    phone: "+238 262 04 44",
+    sourceUrl: "https://www.google.com/travel/hotels/entity/ChkIk8nY9N_qmI4OGg0vZy8xMWNtX2h0MHJqEAE",
+    sourceLabel: "Google Hotels e Mapcarta · ficha de hotel, morada e telefone; consultados em 18-12-2026",
+    notes: "Google Hotels publica Rua Direita n.º 1, Nova Sintra, e telefone +238 262 04 44; Mapcarta confirma o mesmo contacto e localização na Brava. Uma avaliação externa refere que o alojamento poderá estar relacionado com o Hotel Cruz Grande; relação operacional e gestão devem ser confirmadas antes de tratar como entidade totalmente independente. Divulgação e contacto direto, sem intermediação de reservas."
+  },
+  {
+    id: "CV-NAT-0259",
+    name: "M&C — Prestação de Serviços e Representações, Lda.",
+    category: "Agência de viagens, turismo e serviços de representação",
+    island: "São Nicolau",
+    municipality: "Tarrafal de São Nicolau",
+    location: "Zona de Telha, Tarrafal de São Nicolau, Cabo Verde",
+    phone: "+238 236 10 69",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=M%26C%20Prestacao%20de%20Servicos%20e%20Representacoes%20Tarrafal%20Sao%20Nicolau",
+    sourceLabel: "Ficha comercial pública em Google Maps · categoria, telefone e localização apresentados na pesquisa local; consultada em 18-12-2026",
+    notes: "Ficha comercial local apresenta M&C — Prestação de Serviços e Representações, Lda. como agência de viagens/operador turístico em Telha, Tarrafal de São Nicolau, com telefone +238 236 10 69. Não foi localizada nesta ronda uma página institucional própria; confirmar nome comercial, serviços, localização precisa e contacto diretamente antes de abordagem."
+  },
 ]; 
 
 export const nationalProspectingResearchMeta = {
