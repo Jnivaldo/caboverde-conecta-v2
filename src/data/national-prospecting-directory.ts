@@ -4054,6 +4054,44 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Ficha comercial pública em mapas · consultada em 18-12-2026",
     notes: "Café/restaurante local com pequeno-almoço, café e refeições ligeiras, identificado em ficha comercial pública com telefone e localização. Confirmar diretamente serviços e contacto."
   }
+,
+  {
+    id: "CV-NAT-0341",
+    name: "Oficina Lo Mecânica",
+    category: "Oficina mecânica, borracharia, peças e assistência automóvel",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Achada Baixo, município do Tarrafal, ilha de Santiago, Cabo Verde",
+    phone: "+238 912 57 32 / +238 915 06 76",
+    sourceUrl: "https://www.caboverde-info.com/eng/Modern-Economy/Axes-of-the-Economy/TOURISM/Produto-Turistico-ver-Inventarios/Inventario-dos-Recursos-Turisticos-do-Tarrafal-Santiago#page=56",
+    sourceLabel: "Inventário dos Recursos Turísticos do Tarrafal · fonte histórica, consultada em 18-12-2026",
+    notes: "Oficina mecânica, borracharia, venda de peças e assistência remota, identificada no inventário municipal na zona de Achada Baixo. Contactos publicados em documento antigo; confirmar se continuam ativos e se o negócio mantém atividade antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0342",
+    name: "AGRO-COLONATO — Associação dos Agricultores e Criadores de Colonato",
+    category: "Associação agrícola, produção agropecuária e desenvolvimento rural",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Colonato, Chão Bom, município do Tarrafal, ilha de Santiago, Cabo Verde",
+    phone: "+238 985 14 05",
+    sourceUrl: "https://www.platongs.org.cv/wp-content/uploads/2021/06/LISTA-GERAL-ACTUALIZADA-ONG-2021_2.pdf",
+    sourceLabel: "Lista geral de ONG de Cabo Verde · 2021",
+    notes: "Associação de agricultores e criadores com atuação agro-silvo-pastoril, ambiente, desenvolvimento comunitário e atividades geradoras de rendimento. Contacto de 2021; confirmar atualização, representante e atividade atual. Registada como organização comunitária, não como empresa."
+  },
+  {
+    id: "CV-NAT-0343",
+    name: "AGRO-TENDA — Associação dos Agricultores, Avicultores e Pecuários de Achada Tenda",
+    category: "Associação agrícola, avicultura, pecuária e produção local",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Achada Tenda, município do Tarrafal, ilha de Santiago, Cabo Verde",
+    phone: "+238 994 38 09 / +238 955 81 85",
+    email: "agro-tenda@hotmail.com",
+    sourceUrl: "https://www.platongs.org.cv/wp-content/uploads/2021/06/LISTA-GERAL-ACTUALIZADA-ONG-2021_2.pdf",
+    sourceLabel: "Lista geral de ONG de Cabo Verde · 2021",
+    notes: "Associação de agricultores, avicultores e pecuários, com atuação em desenvolvimento comunitário, ambiente e habitação social. Contactos publicados em 2021; confirmar se continuam ativos e identificar representante. Registada como organização comunitária, não como empresa."
+  }
 ]; 
 
 export const nationalProspectingResearchMeta = {
