@@ -150,7 +150,7 @@ A branch passou a incluir `src/components/ProfessionalPagePremiumPanel.tsx`, int
 
 O formulário de publicação foi alterado para usar apenas a rotina gratuita `submit_listing`. A migração substitui essa rotina para remover o limite da campanha e a validade de três meses, desativa a rotina antiga de anúncios pagos e impede novos pedidos de destaque individual. Os fluxos administrativos antigos permanecem apenas para reconciliação de pagamentos já existentes.
 
-**Ainda não concluído:** a página pública de cada empresa e o seu destaque visual Premium no diretório ainda precisam de integração; também é necessário confirmar o build, testar o formulário e testar a migração/RLS/RPC num ambiente isolado. O Preview Vercel continua sujeito ao limite de builds. Nenhuma migração foi executada no projeto Supabase ligado.
+**Estado atual:** a página pública por slug (`/empresa/:slug`) foi integrada e apresenta identidade da empresa, contactos, galeria, serviços e anúncios associados; consulta a RPC de estado Premium para aplicar o destaque visual apenas quando a subscrição está ativa. O GitHub Actions nº 155 passou em TypeScript e build no commit `4668ebe63af59fee45b1cc83ab8e5beab72cce12`. Ainda faltam testes funcionais da página e dos fluxos de subscrição, bem como testes da migração/RLS/RPC em ambiente isolado. O Preview Vercel para este commit não existe; o READY encontrado pertence a um commit anterior. Nenhuma migração foi executada no projeto Supabase ligado.
 
 ### Validação de código e estado do Preview — 18/12/2026
 
@@ -160,3 +160,13 @@ O formulário de publicação foi alterado para usar apenas a rotina gratuita `s
 - A Vercel continua a reportar o limite diário de deployments da conta. Não se deve usar o Preview antigo para validar alterações posteriores.
 
 A branch permanece em Draft. Não houve promoção, merge ou alteração da base de dados Supabase.
+
+### Página pública de empresa integrada — 18/12/2026
+
+Foi criada a rota `/empresa/:slug` através de `src/components/PublicProfessionalPage.tsx`. A página carrega apenas páginas ativas, apresenta identidade, localização, contactos, website/redes sociais, galeria, serviços ativos e anúncios publicados associados. O estado Premium é consultado pela função pública segura `professional_page_has_active_premium`; quando a subscrição está ativa, a apresentação usa uma moldura e identidade visual Premium mais destacada. Quando não está ativa, a página continua disponível com apresentação normal.
+
+O painel de gestão inclui agora um link para abrir a página pública. A integração foi compilada com sucesso no GitHub Actions nº 155. Não foi possível fazer validação visual, porque não existe deployment Vercel para o SHA atual.
+
+### Limite de testes Supabase
+
+A consulta de branches do projeto encontrou apenas a branch principal; não existe uma branch de desenvolvimento isolada. A criação de uma branch Supabase pode gerar custo horário, pelo que não será criada sem o custo exato ser apresentado e aceite. A migração proposta continua apenas no GitHub.
