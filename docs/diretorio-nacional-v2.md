@@ -136,3 +136,18 @@ A proposta:
 **Bloqueios antes de aplicar esta migração:** o frontend ainda contém a campanha de 50 anúncios, o fluxo de cobrança individual, o destaque pago por anúncio e um mapa de páginas indexado apenas por `owner_id`. Esses fluxos têm de ser substituídos primeiro, incluindo a gestão de várias páginas por conta. A migração não deve ser aplicada isoladamente porque o frontend atual ainda não sabe trabalhar com várias páginas.
 
 A migração foi apenas escrita no GitHub. Não foi executada no Supabase; não foram criados pedidos, subscrições ou pagamentos reais. É necessária validação SQL em ambiente isolado, testes de RLS/RPC e integração do frontend antes de qualquer aplicação.
+
+### Implementação inicial no frontend — 18/12/2026
+
+A branch passou a incluir `src/components/ProfessionalPagePremiumPanel.tsx`, integrado em Minha Conta e no painel administrativo. A primeira versão permite:
+- criar uma página por empresa/profissional com identidade, setor, contactos, localização, descrição e links;
+- gerir páginas independentes da mesma conta (dependente da migração que remove a restrição antiga por proprietário);
+- associar anúncios publicados do proprietário à página;
+- adicionar serviços à página;
+- solicitar Premium por página, com escolha BCA/BCN e código CVC;
+- mostrar estado e histórico da subscrição;
+- apresentar ao administrador os pedidos pendentes e permitir confirmar/rejeitar pela RPC.
+
+O formulário de publicação foi alterado para usar apenas a rotina gratuita `submit_listing`. A migração substitui essa rotina para remover o limite da campanha e a validade de três meses, desativa a rotina antiga de anúncios pagos e impede novos pedidos de destaque individual. Os fluxos administrativos antigos permanecem apenas para reconciliação de pagamentos já existentes.
+
+**Ainda não concluído:** a página pública de cada empresa e o seu destaque visual Premium no diretório ainda precisam de integração; também é necessário confirmar o build, testar o formulário e testar a migração/RLS/RPC num ambiente isolado. O Preview Vercel continua sujeito ao limite de builds. Nenhuma migração foi executada no projeto Supabase ligado.
