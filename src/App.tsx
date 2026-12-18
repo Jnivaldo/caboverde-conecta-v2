@@ -6,6 +6,7 @@ import TourismGuide from "./components/TourismGuide";
 import StoreDirectory from "./components/StoreDirectory";
 import NationalDirectoryCore from "./components/NationalDirectoryCore";
 import ProfessionalPagePremiumPanel from "./components/ProfessionalPagePremiumPanel";
+import PublicProfessionalPage from "./components/PublicProfessionalPage";
 type SiteLanguage = "pt" | "en" | "fr" | "es";
 const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   pt: {},
@@ -2410,6 +2411,13 @@ export default function App() {
     });
     addAudit(`Anúncio ${item.id} eliminado pelo administrador, incluindo os respetivos ficheiros multimédia.`);
     if (auditError) console.error("Não foi possível gravar a auditoria da eliminação:", auditError.message);
+  }
+
+  const companyPageMatch = window.location.pathname.match(/^\/empresa\/([^/]+)\/?$/);
+  if (companyPageMatch) {
+    let companySlug = "";
+    try { companySlug = decodeURIComponent(companyPageMatch[1]); } catch { companySlug = companyPageMatch[1]; }
+    return <PublicProfessionalPage slug={companySlug} />;
   }
 
   if (window.location.pathname === "/encomendas-rotas") return <React.Suspense fallback={<div style={{padding:40}}>{t("A carregar…")}</div>}>{authLoading ? <div role="status" style={{padding:40,color:"#B5C3D8"}}>{t("A verificar a sua sessão…")}</div> : <ConectaEncomendasRotas language={language} user={authUser} isAdmin={canAdmin} onAuthClick={() => { window.history.pushState({}, "", "/"); setTab("account"); }} />}</React.Suspense>;
