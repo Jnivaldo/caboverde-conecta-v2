@@ -6282,11 +6282,61 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados",
     notes: "Informação comercial pública consultada; confirmar diretamente atividade atual, serviços prestados, cobertura geográfica e contacto antes de abordagem comercial."
   }
+
+  {
+    id: "CV-NAT-0522",
+    name: "China Melhor Alumínio",
+    category: "Serralharia, soldadura e trabalhos em alumínio",
+    island: "Santo Antão",
+    municipality: "Porto Novo",
+    location: "Abufadouro, Porto Novo, Santo Antão, Cabo Verde",
+    phone: "+238 222 30 00",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=China+Melhor+Aluminio+Abufadouro+Porto+Novo+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 18-12-2026",
+    notes: "Negócio local listado na área de trabalhos em alumínio/soldadura, com localização em Abufadouro e telefone publicado. Confirmar diretamente atividade atual, serviços executados e contacto antes de abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0523",
+    name: "Nos Caminho Café & Tourism Center",
+    category: "Cafetaria, comércio de lembranças e apoio turístico",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Rua Don Luis, Povoação, Ribeira Grande, Santo Antão, Cabo Verde",
+    phone: "+238 522 29 69",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Nos+Caminho+Cafe+Tourism+Center+Povoacao+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 18-12-2026",
+    notes: "Estabelecimento local listado como cafetaria, loja de lembranças e ponto de apoio turístico em Povoação. Confirmar diretamente atividade atual, serviços e contacto antes de abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0524",
+    name: "Atelier Bar Restaurante Made in Sampadiu",
+    category: "Restauração e bar",
+    island: "Santo Antão",
+    municipality: "Paul",
+    location: "Paul, Santo Antão, Cabo Verde",
+    phone: "+238 590 23 91",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Atelier+Bar+Restaurante+Made+in+Sampadiu+Paul+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 18-12-2026",
+    notes: "Pequeno estabelecimento de restauração listado na zona de Paul, com telefone público. Confirmar diretamente nome comercial, localização exata, atividade atual e contacto antes de abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0525",
+    name: "Oficina Mega Arte",
+    category: "Reparação e manutenção automóvel, chaparia e pintura",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Boca Aboboda, Ribeira Grande, Santo Antão, Cabo Verde",
+    phone: "+238 915 11 23",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Oficina+Mega+Arte+Boca+Aboboda+Ribeira+Grande+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 18-12-2026",
+    notes: "Oficina local listada para reparação e manutenção automóvel, com referência a serviços de chaparia e pintura. Confirmar diretamente atividade atual, especialidades e contacto antes de abordagem comercial."
+  },
+
 ];
 
 export const nationalProspectingResearchMeta = {
   consultedAt: "2026-12-18",
-  scope: "Pesquisa nacional acumulativa: turismo, comércio, engenharia, construção, imobiliária, tecnologia, microfinanças, produtos locais, alojamento, restauração e serviços, com cobertura progressiva de todas as ilhas. Foco progressivo em todas as ilhas e concelhos; ronda atual reforça São Miguel, Santa Cruz, São Domingos e São Lourenço dos Órgãos, em Santiago.",
+  scope: "Pesquisa nacional acumulativa: turismo, comércio, engenharia, construção, imobiliária, tecnologia, microfinanças, produtos locais, alojamento, restauração e serviços, com cobertura progressiva de todas as ilhas. Foco progressivo em todas as ilhas e concelhos; ronda atual reforça Santo Antão, com negócios em Porto Novo, Ribeira Grande e Paul.",
   inclusionRule: "Nome + telefone + localização. Email, website e fonte institucional não são requisitos.",
   limitation: "A inclusão regista informação comercial publicamente divulgada; não confirma contacto funcional, atividade atual, licença, parceria ou intenção de anunciar.",
 };
