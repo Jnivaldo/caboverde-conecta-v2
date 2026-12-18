@@ -6863,11 +6863,36 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Perfil público GAMA SERVICE · GovServ · contacto divulgado em publicações",
     notes: "Perfil público descreve instalações elétricas, manutenção de máquinas/equipamentos e limpeza; o telefone aparece em publicações antigas de 2022–2023. Confirmar se a empresa continua ativa, se o contacto permanece válido e se também presta transporte antes de qualquer abordagem comercial."
   },
+
+  {
+    id: "CV-NAT-0570",
+    name: "Isal Andrade",
+    category: "Reparação e venda de telemóveis e acessórios",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Palmarejo, Monte Vermelho, Praia, Santiago, Cabo Verde",
+    phone: "+238 989 90 24",
+    sourceUrl: "https://www.furniture1000.com/CV/Praia/106368284614991/Isal-Andrade",
+    sourceLabel: "Ficha pública Isal Andrade · Furniture1000 · consultada em 18-12-2026",
+    notes: "Ficha pública descreve desbloqueio, reparação e venda de telemóveis e acessórios, com telefone e localização em Palmarejo/Monte Vermelho. Confirmar contacto, endereço e atividade atual diretamente antes de qualquer abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0571",
+    name: "Annbusinesscenter",
+    category: "Loja de telemóveis",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Praia, Santiago, Cabo Verde",
+    phone: "+238 921 69 71",
+    sourceUrl: "https://www.findglocal.com/CV/Praia/525835210615219/Annbusinesscenter",
+    sourceLabel: "Ficha pública Annbusinesscenter · FindGlocal · consultada em 18-12-2026",
+    notes: "Ficha pública identifica loja de telemóveis na Praia e publica telefone. A morada é genérica; confirmar endereço, contacto e atividade atual diretamente antes de qualquer abordagem comercial."
+  },
 ]; 
 
 export const nationalProspectingResearchMeta = {
   consultedAt: "2026-12-18",
-  scope: "Pesquisa nacional acumulativa de negócios e profissionais em todas as ilhas; rondas recentes reforçam a Praia com construção, engenharia, oficinas automóveis, bate-chapa, barbearias e serviços técnicos e de limpeza.",
+  scope: "Pesquisa nacional acumulativa de negócios e profissionais em todas as ilhas; rondas recentes reforçam a Praia com construção, engenharia, oficinas, bate-chapa, barbearias, reparação e comércio de telemóveis e serviços técnicos.",
   inclusionRule: "Nome + telefone público + localização + URL direta da fonte consultada. Email e website próprio não são requisitos; fichas individuais de diretórios públicos podem servir de fonte.",
   limitation: "A inclusão regista informação comercial publicamente divulgada; não confirma contacto funcional, atividade atual, licença, parceria ou intenção de anunciar.",
 };
