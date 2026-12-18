@@ -5178,6 +5178,54 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://www.windelo.com/pt/informacoes",
     sourceLabel: "Website Solar Windelo · referência a operador local, serviços e contactos publicados · consultado em 18-12-2026",
     notes: "Equipa local de transporte com serviços de ligações coletivas entre Porto Novo, Ponta do Sol, Ribeira Grande e Paul, além de passeios pela ilha e apoio à organização de excursões. O website consultado publica três contactos; confirmar diretamente horários, tarifas e disponibilidade."
+  },
+  {
+    id: "CV-NAT-0431",
+    name: "Bar Pedra Balea",
+    category: "Restaurante, bar e gastronomia local",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Cruzinha, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 591 71 37",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Bar+Pedra+Balea+Cruzinha+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · contacto e localização publicados · consultada em 18-12-2026",
+    notes: "Pequeno bar-restaurante junto ao mar, em Cruzinha, associado a refeições cabo-verdianas e peixe/marisco. A ficha comercial pública apresenta telefone +238 591 71 37. Confirmar diretamente horário, menu, atividade atual e disponibilidade."
+  },
+  {
+    id: "CV-NAT-0432",
+    name: "Bar Crustacio",
+    category: "Bar-restaurante e cozinha local",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Cruzinha, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 983 58 88",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Bar+Crustacio+Cruzinha+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · contacto e localização publicados · consultada em 18-12-2026",
+    notes: "Pequeno bar-restaurante em Cruzinha, com referência pública a comida local e serviço informal. A ficha comercial apresenta o telefone +238 983 58 88. Confirmar diretamente nome, especialidades, horário e atividade atual."
+  },
+  {
+    id: "CV-NAT-0433",
+    name: "Palmeira da Cruz Eco-Lodge",
+    category: "Alojamento turístico e hospedagem ecológica",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Zona de Cruzinha, costa norte de Santo Antão, Cabo Verde",
+    phone: "+238 973 91 09",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Palmeira+da+Cruz+Eco+Lodge+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · contacto e localização regional publicados · consultada em 18-12-2026",
+    notes: "Pequeno eco-lodge divulgado como alojamento tranquilo na costa norte, próximo de Cruzinha e dos percursos pedestres da região. A ficha pública apresenta o telefone +238 973 91 09; confirmar morada exata, serviços e atividade atual diretamente."
+  },
+  {
+    id: "CV-NAT-0434",
+    name: "Hotel Restaurant Château Georgette",
+    category: "Hotel, alojamento e restauração",
+    island: "Santo Antão",
+    municipality: "Paul",
+    location: "Varzinha/Rocha Grande, Eito, Vale do Paúl, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 351 20 20",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Chateau+Georgette+Paul+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · contacto e localização publicados · consultada em 18-12-2026",
+    notes: "Unidade hoteleira com restaurante, situada na zona rural de Eito, no Vale do Paúl. A ficha comercial pública apresenta telefone +238 351 20 20 e serviços de alojamento e restauração. Confirmar diretamente disponibilidade, serviços e atividade atual."
   }
 ];
 
