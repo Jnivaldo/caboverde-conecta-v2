@@ -151,3 +151,12 @@ A branch passou a incluir `src/components/ProfessionalPagePremiumPanel.tsx`, int
 O formulário de publicação foi alterado para usar apenas a rotina gratuita `submit_listing`. A migração substitui essa rotina para remover o limite da campanha e a validade de três meses, desativa a rotina antiga de anúncios pagos e impede novos pedidos de destaque individual. Os fluxos administrativos antigos permanecem apenas para reconciliação de pagamentos já existentes.
 
 **Ainda não concluído:** a página pública de cada empresa e o seu destaque visual Premium no diretório ainda precisam de integração; também é necessário confirmar o build, testar o formulário e testar a migração/RLS/RPC num ambiente isolado. O Preview Vercel continua sujeito ao limite de builds. Nenhuma migração foi executada no projeto Supabase ligado.
+
+### Validação de código e estado do Preview — 18/12/2026
+
+- O GitHub Actions nº 145 concluiu com sucesso **TypeScript and production build** no commit `b2346b89472107d33d6633ba55d8cc4c3cb6bc20`, que já incluía o novo painel de páginas e a integração em Minha Conta/Administração.
+- Foi feita depois uma pequena correção adicional no cartão de anúncios da conta para deixar de apresentar o estado de pagamento individual; essa alteração está no commit `6f4e54fe90774190ef8fcf138c0fe6e800738537` e aguarda a sua própria execução CI.
+- A notificação Vercel READY encontrada corresponde ao commit antigo `ee96f231bc29fbb01d228614c198903d3cdb3624`, não ao código atual. A consulta por SHA ao HEAD atual não encontrou deployment. Portanto, não existe Preview atual validado para esta implementação.
+- A Vercel continua a reportar o limite diário de deployments da conta. Não se deve usar o Preview antigo para validar alterações posteriores.
+
+A branch permanece em Draft. Não houve promoção, merge ou alteração da base de dados Supabase.
