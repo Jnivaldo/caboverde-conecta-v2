@@ -3319,7 +3319,7 @@ export default function App() {
                   <div>
                     <span style={eyebrowStyle("#60A5FA")}>{t("GESTÃO DO ANUNCIANTE")}</span>
                     <h2 style={{ margin: "0.2rem 0 0", fontSize: "1.35rem", color: "#F8FAFC" }}>{t("Os Meus Anúncios")}</h2>
-                    <p style={{ margin: "0.25rem 0 0", color: "#B5C3D8", fontSize: ".86rem" }}>{t("Consulte estados, edite publicações e acompanhe os seus destaques.")}</p>
+                    <p style={{ margin: "0.25rem 0 0", color: "#B5C3D8", fontSize: ".86rem" }}>{t("Consulte estados, edite publicações e acompanhe as páginas das suas empresas.")}</p>
                   </div>
                   <span style={{ ...badgeStyle("#1D4ED8"), fontSize: ".82rem", padding: ".45rem .7rem" }}>{accountListings.length} anúncio(s)</span>
                 </div>
@@ -3369,7 +3369,6 @@ export default function App() {
                     </div>
 
                     <div style={{ display: "flex", gap: "0.45rem", flexWrap: "wrap", fontSize: "0.8rem" }}>
-                      <span style={badgeStyle("#1D4ED8")}>{t("Pagamento:")} {t(item.paymentStatus)}</span>
                       <span style={badgeStyle("#6D28D9")}>{t("Anúncio:")} {t(item.listingStatus)}</span>
                     </div>
 
