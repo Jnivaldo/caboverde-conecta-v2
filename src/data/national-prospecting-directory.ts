@@ -4948,6 +4948,18 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Ficha comercial pública em mapas · contacto e localização publicados · consultada em 18-12-2026",
     notes: "Pequeno estabelecimento de alojamento identificado como hotel/pensão e restaurante na zona de Achada Chão Bom, Tarrafal. A ficha comercial pública apresenta o telefone +238 920 68 15 e a localização indicada. Confirmar diretamente nome comercial, tipo de alojamento, serviços de restauração, atividade atual e disponibilidade antes da abordagem."
   },
+  {
+    id: "CV-NAT-0412",
+    name: "Nos Kausa — Spasu Kultural",
+    category: "Espaço cultural, associação comunitária e atividades artísticas",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Zona central de Tarrafal, Santiago, Cabo Verde",
+    phone: "+238 932 91 69",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Nos+Kausa+Spasu+Kultural+Tarrafal+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados · consultada em 18-12-2026",
+    notes: "Espaço cultural comunitário identificado em Tarrafal, com atividades associadas a exposições e iniciativas artísticas. A ficha pública apresenta telefone +238 932 91 69 e localização em Tarrafal. Confirmar diretamente entidade responsável, programação, serviços e disponibilidade para divulgação."
+  },
 ];
 
 export const nationalProspectingResearchMeta = {
