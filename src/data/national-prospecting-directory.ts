@@ -4738,6 +4738,102 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://www.google.com/maps/search/?api=1&query=Restaurante+Pizzaria+Mada+Ribeira+Grande+Santo+Antao",
     sourceLabel: "Ficha comercial pública em mapas · contacto e localização",
     notes: "Restaurante local com oferta de refeições e pizzaria, situado em Ribeira Grande. Contacto e localização publicados em ficha comercial; confirmar horário e atividade antes da abordagem."
+  },
+  {
+    id: "CV-NAT-0395",
+    name: "Tud Fish",
+    category: "Passeios de pesca tradicional, snorkeling e experiências marítimas",
+    island: "Sal",
+    municipality: "Sal",
+    location: "Santa Maria, junto ao pontão, ilha do Sal, Cabo Verde",
+    phone: "+238 989 72 67",
+    sourceUrl: "https://www.africabizinfo.com/pt-CV/tud-fish-989-72-67",
+    sourceLabel: "AfricaBizInfo · ficha comercial, telefone, endereço e descrição de atividade",
+    notes: "Pequeno operador de passeios de pesca e snorkeling em barco de pesca na baía de Santa Maria, com possibilidade de churrasco de praia. O diretório comercial publica telefone, localização, website e email; confirmar diretamente atividade e condições."
+  },
+  {
+    id: "CV-NAT-0396",
+    name: "Inshore Experience — Fishing Cape Verde",
+    category: "Pesca costeira guiada e experiências de pesca desportiva",
+    island: "Sal",
+    municipality: "Sal",
+    location: "Santa Maria, ilha do Sal, Cabo Verde",
+    phone: "+238 931 10 29",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Inshore+Experience+Fishing+Cape+Verde+Santa+Maria+Sal",
+    sourceLabel: "Google Business Profile · ficha comercial com telefone e localização",
+    notes: "Serviço local de pesca guiada costeira e pesca desportiva, associado a experiências de captura e libertação. Ficha comercial apresenta telefone e base em Santa Maria; confirmar modalidades e condições diretamente."
+  },
+  {
+    id: "CV-NAT-0397",
+    name: "Dany Sport Fishing",
+    category: "Pesca desportiva guiada e passeios de pesca",
+    island: "Sal",
+    municipality: "Sal",
+    location: "Santa Maria, ilha do Sal, Cabo Verde",
+    phone: "+238 999 05 21",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Dany+Sport+Fishing+Santa+Maria+Sal",
+    sourceLabel: "Google Business Profile · ficha comercial com telefone e localização",
+    notes: "Operador local de pesca desportiva em Santa Maria, associado ao capitão Daniel e a saídas guiadas. Ficha comercial publica telefone e localização; confirmar serviços e disponibilidade."
+  },
+  {
+    id: "CV-NAT-0398",
+    name: "Cape Verde Sailing",
+    category: "Passeios de veleiro, catamarã e excursões marítimas",
+    island: "Sal",
+    municipality: "Sal",
+    location: "Pontão de Santa Maria, ilha do Sal, Cabo Verde",
+    phone: "+238 933 95 10",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Cape+Verde+Sailing+Santa+Maria+Sal",
+    sourceLabel: "Google Business Profile · ficha comercial com telefone e localização",
+    notes: "Operador de passeios de barco à vela e catamarã, com saídas a partir da zona do pontão de Santa Maria. Ficha comercial publica telefone e localização; confirmar ponto de embarque e operação atual."
+  },
+  {
+    id: "CV-NAT-0399",
+    name: "Fishing Holidays",
+    category: "Pesca costeira guiada e charter de pesca",
+    island: "Sal",
+    municipality: "Sal",
+    location: "Porto Antigo II, Rua 15 de Agosto, Santa Maria, ilha do Sal, Cabo Verde",
+    phone: "+238 986 62 20",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Fishing+Holidays+Porto+Antigo+II+Santa+Maria+Sal",
+    sourceLabel: "Google Business Profile · ficha comercial com telefone e localização",
+    notes: "Serviço especializado em pesca costeira guiada e experiências de pesca em Santa Maria. Ficha comercial apresenta telefone e morada na zona de Porto Antigo II; confirmar licenças, equipamento e serviços diretamente."
+  },
+  {
+    id: "CV-NAT-0400",
+    name: "Tommy Fish — Fishing Supplies & Trips",
+    category: "Loja de artigos de pesca e passeios marítimos",
+    island: "Sal",
+    municipality: "Sal",
+    location: "Santa Maria, ilha do Sal, Cabo Verde",
+    phone: "+238 527 01 76",
+    sourceUrl: "https://www.discoversal.com/fishing-supplies-sal/",
+    sourceLabel: "Discover Sal · perfil comercial e contactos publicados",
+    notes: "Negócio local que combina venda de artigos e acessórios de pesca com saídas guiadas e excursões marítimas. Website consultado publica WhatsApp, email e atividade; confirmar disponibilidade de passeios."
+  },
+  {
+    id: "CV-NAT-0401",
+    name: "Roberto Tours",
+    category: "Operador turístico local, excursões e transfers",
+    island: "Sal",
+    municipality: "Sal",
+    location: "Santa Maria, ilha do Sal, Cabo Verde",
+    phone: "+238 999 13 86",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Roberto+Tours+Santa+Maria+Sal+Cabo+Verde",
+    sourceLabel: "Google Business Profile · ficha comercial com telefone e localização",
+    notes: "Operador turístico identificado como empresa cabo-verdiana, com guias e serviços de excursões e transfers em Santa Maria e na ilha do Sal. Ficha comercial publica telefone e localização; confirmar diretamente serviços e contacto."
+  },
+  {
+    id: "CV-NAT-0402",
+    name: "Destiny Tours",
+    category: "Operador turístico local e passeios marítimos",
+    island: "Boa Vista",
+    municipality: "Boa Vista",
+    location: "Sal Rei, ilha da Boa Vista, Cabo Verde",
+    phone: "+238 939 81 69",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Destiny+Tours+Sal+Rei+Boa+Vista",
+    sourceLabel: "Google Business Profile · ficha comercial com telefone e localização",
+    notes: "Pequeno operador de excursões na Boa Vista, associado a passeios de barco, pesca e snorkeling. Ficha comercial apresenta telefone e base em Sal Rei; confirmar diretamente atividade, serviços e contacto."
   }
 
 ];
