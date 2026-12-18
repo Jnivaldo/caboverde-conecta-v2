@@ -319,10 +319,6 @@ begin
     raise exception 'INVALID_CONTACT';
   end if;
 
-  if nullif(trim(coalesce(p_image_url, '')), '') is null then
-    raise exception 'LISTING_IMAGE_REQUIRED';
-  end if;
-
   insert into public.listings (
     owner_id, owner_email, title, category, subcategory, island,
     municipality, price, description, whatsapp, phone, image_url,
@@ -336,7 +332,9 @@ begin
     trim(p_island), trim(p_municipality),
     coalesce(nullif(trim(p_price), ''), 'Preço sob consulta'),
     coalesce(p_description, ''), coalesce(p_whatsapp, ''), coalesce(p_phone, ''),
-    trim(p_image_url), 'published', 'confirmed', 'other', null, null, null
+    coalesce(p_image_url, ''),
+    case when nullif(trim(coalesce(p_image_url, '')), '') is not null then 'published' else 'pending' end,
+    'confirmed', 'other', null, null, null
   )
   returning * into v_listing;
 
