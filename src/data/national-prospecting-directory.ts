@@ -2984,6 +2984,43 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Cabo Verde Info · ficha de empresa e contactos; Tripadvisor · perfil gerido por representante do negócio · consultados em 18-12-2026",
     notes: "Ficha pública identifica a empresa em Rua 1.º de Maio, Sal Rei, e publica os números +238 916 13 49 e +238 950 85 94. Perfil comercial descreve serviços de internet, restauração ligeira e organização de excursões. Confirmar quais os serviços atualmente prestados e os contactos ativos antes de abordagem."
   },
+
+  {
+    id: "CV-NAT-0252",
+    name: "AAA Maio Plongée — Centro de Mergulho",
+    category: "Mergulho, formação náutica, turismo marinho e atividades subaquáticas",
+    island: "Maio",
+    municipality: "Maio",
+    location: "Ilha do Maio, Cabo Verde",
+    phone: "+238 951 81 02",
+    sourceUrl: "https://adip-international.org/clubs.php?lang=pt",
+    sourceLabel: "ADIP — Association des Instructeurs de Plongée · lista internacional de clubes, responsável e contacto · consultada em 18-12-2026",
+    notes: "A ADIP identifica AAA Maio Plongée, responsável Bernard Grellier, telefone +238 951 81 02 e email maio.plongee@laposte.net na Ilha do Maio. A fonte não indica morada de atendimento mais precisa; confirmar localização operacional, atividade e contacto antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0253",
+    name: "Torre de Sabina",
+    category: "Alojamento local, casa de hóspedes e turismo rural",
+    island: "Maio",
+    municipality: "Maio",
+    location: "Nossa Senhora da Luz, zona de Calheta, ilha do Maio, Cabo Verde",
+    phone: "+238 256 12 99",
+    sourceUrl: "https://mapcarta.com/pt/N4004518875",
+    sourceLabel: "Mapcarta · ficha de casa de hóspedes com telefone, email e localização · consultada em 18-12-2026",
+    notes: "Ficha cartográfica identifica Torre de Sabina como casa de hóspedes na zona de Nossa Senhora da Luz/Calheta, Maio, e publica +238 256 12 99 e torresabinacv@gmail.com. A morada é aproximada; confirmar localização exata, contacto e funcionamento diretamente. Registo apenas para divulgação e contacto, sem intermediação de reservas."
+  },
+  {
+    id: "CV-NAT-0254",
+    name: "Tourismaio — Agência de Turismo",
+    category: "Turismo, organização de excursões e experiências locais",
+    island: "Maio",
+    municipality: "Maio",
+    location: "Vila do Maio (Porto Inglês), ilha do Maio, Cabo Verde",
+    phone: "+238 975 69 64",
+    sourceUrl: "https://dfave.com/cv/maio/",
+    sourceLabel: "DFAVE · diretório público de negócios da ilha do Maio · consultado em 18-12-2026",
+    notes: "O diretório público DFAVE identifica Tourismaio como agência de turismo, com telefone +238 975 69 64 e localização em Vila do Maio. Não foi localizada nesta ronda uma página oficial própria para confirmar serviços, endereço detalhado ou atividade atual; reconfirmar todos os dados antes de contacto."
+  },
 ]; 
 
 export const nationalProspectingResearchMeta = {
