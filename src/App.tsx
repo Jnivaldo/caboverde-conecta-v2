@@ -499,19 +499,19 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Apenas 7% de comissão sobre o faturamento mensal do seu alojamento.":"Seulement 7 % de commission sur le chiffre d’affaires mensuel de votre hébergement.",
     "Proprietários de alojamento: preparem-se para conhecer uma nova oportunidade.":"Propriétaires d’hébergements : préparez-vous à découvrir une nouvelle opportunité.","A plataforma de anúncios de Cabo Verde":"La plateforme d’annonces du Cap-Vert",
     "Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.":"Immobilier, véhicules, produits, services et opportunités — tout au même endroit.",
-    "Campanha de lançamento":"Campagne de lancement","50 anúncios gratuitos · 3 meses":"50 annonces gratuites · 3 mois","vagas gratuitas restantes":"places gratuites restantes",
+    
     "Garanta uma das 50 vagas de lançamento e publique o seu anúncio gratuitamente durante 3 meses.":"Profitez de l’une des 50 places de lancement pour publier votre annonce gratuitement pendant 3 mois.",
-    "Vagas já utilizadas":"Places déjà utilisées","0 vagas":"0 place","50 vagas":"50 places","% preenchido":"% rempli",
-    "anúncio(s) publicado(s) neste momento":"annonce(s) actuellement publiée(s)","Após os 3 meses gratuitos:":"Après les 3 mois gratuits :","por anúncio":"par annonce",
+    
+    
     "Todas as categorias":"Toutes les catégories","Todas as subcategorias":"Toutes les sous-catégories","Todas as ilhas":"Toutes les îles","Todos os concelhos":"Toutes les communes",
     "Categoria":"Catégorie","Subcategoria":"Sous-catégorie","Ilha":"Île","Concelho":"Commune","Preço mínimo":"Prix minimum","Preço máximo":"Prix maximum","Ordenar anúncios":"Trier les annonces",
     "Entre na sua conta para consultar os anúncios associados ao seu perfil em qualquer dispositivo.":"Connectez-vous pour consulter les annonces associées à votre profil sur n’importe quel appareil.",
     "A verificar sessão segura...":"Vérification de la session sécurisée...","Consulte estados, edite publicações e acompanhe os seus destaques.":"Consultez les statuts, modifiez vos annonces et suivez vos mises en avant.",
     "SUBMISSÃO DE ANÚNCIO":"PUBLICATION D’ANNONCE",
-    "Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios gratuitos são publicados automaticamente; a equipa poderá analisá-los depois e pedir melhorias. O pagamento dos anúncios pagos continua sujeito a confirmação.":"Publiez avec seulement quatre éléments essentiels : titre, au moins une photo, localisation et contact. Les annonces gratuites sont publiées automatiquement ; notre équipe peut les examiner ensuite et demander des améliorations. Les annonces payantes sont publiées après confirmation du paiement.",
+    "Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios gratuitos são publicados automaticamente; a equipa poderá analisá-los depois e pedir melhorias. O pagamento dos anúncios pagos continua sujeito a confirmação.":"Anúncios gratuitos, publicados automaticamente e sujeitos a revisão posterior.",
     "Anúncio submetido com sucesso!":"Annonce envoyée avec succès !",
     "O anúncio fica visível imediatamente e recebe a indicação «Novo anúncio» durante 24 horas. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário.":"Votre annonce est immédiatement visible et marquée « Nouvelle annonce » pendant 24 heures. Notre équipe peut l’examiner ensuite et vous avertir si des améliorations sont nécessaires.",
-    "O anúncio será publicado depois da confirmação do pagamento e da validação dos quatro elementos essenciais.":"Votre annonce sera publiée après confirmation du paiement et validation des quatre informations essentielles.",
+    
     "Continuar":"Continuer",
     "1. Dados Principais e Localização":"1. Informations principales et localisation",
     "Título do anúncio (ex.: Moradia T2 no Tarrafal)":"Titre de l’annonce (ex. : maison T2 à Tarrafal)",
@@ -531,14 +531,14 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "É necessária pelo menos uma fotografia. Vídeos são opcionais.":"Au moins une photo est requise. Les vidéos sont facultatives.",
     "A carregar gestor de fotografias…":"Chargement du gestionnaire de photos…",
     "3. Tipo de anúncio e preço":"3. Type d’annonce et prix",
-    "Os primeiros 50 anúncios Normais são gratuitos durante 3 meses a partir da publicação. Após esse período, a renovação custa 1.500 CVE por anúncio.":"Les 50 premières annonces Standard sont gratuites pendant 3 mois à compter de leur publication. Ensuite, le renouvellement coûte 1 500 CVE par annonce.",
-    "Durante a campanha, os destaques Premium são atribuídos gratuitamente pela administração a anúncios selecionados.":"Pendant la campagne, les mises en avant Premium sont offertes par l’administration à certaines annonces.",
-    "Depois de esgotadas as 50 vagas gratuitas, cada anúncio Normal custa 1.500 CVE por 30 dias. O anúncio Premium custa 2.500 CVE por 30 dias.":"Une fois les 50 places gratuites épuisées, l’annonce Standard coûte 1 500 CVE pour 30 jours. L’annonce Premium coûte 2 500 CVE pour 30 jours.",
-    "Anúncio Normal — 1.500 CVE":"Annonce Standard — 1 500 CVE",
-    "Publicação durante 30 dias":"Publication pendant 30 jours",
-    "Anúncio Premium — 2.500 CVE":"Annonce Premium — 2 500 CVE",
-    "Mais visibilidade e destaque durante 30 dias":"Plus de visibilité et de mise en avant pendant 30 jours",
-    "Depois de submeter, aceda a Minha Conta para gerar o código CVC e efetuar a transferência. A publicação fica pendente até à confirmação do pagamento e moderação.":"Après l’envoi, accédez à Mon compte pour générer le code CVC et effectuer le virement. La publication reste en attente jusqu’à la confirmation du paiement et à la modération.",
+    
+    
+    
+    
+    
+    
+    
+    
     "Pré-visualização do anúncio":"Aperçu de l’annonce",
     "Veja como os dados principais ficarão antes de publicar.":"Voyez à quoi ressembleront les informations principales avant publication.",
     "Ocultar pré-visualização":"Masquer l’aperçu",
@@ -920,19 +920,19 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Apenas 7% de comissão sobre o faturamento mensal do seu alojamento.":"Solo un 7 % de comisión sobre la facturación mensual de su alojamiento.",
     "Proprietários de alojamento: preparem-se para conhecer uma nova oportunidade.":"Propietarios de alojamientos: prepárense para descubrir una nueva oportunidad.","A plataforma de anúncios de Cabo Verde":"La plataforma de anuncios de Cabo Verde",
     "Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.":"Inmuebles, vehículos, productos, servicios y oportunidades — todo en un solo lugar.",
-    "Campanha de lançamento":"Campaña de lanzamiento","50 anúncios gratuitos · 3 meses":"50 anuncios gratis · 3 meses","vagas gratuitas restantes":"plazas gratuitas restantes",
+    
     "Garanta uma das 50 vagas de lançamento e publique o seu anúncio gratuitamente durante 3 meses.":"Asegura una de las primeras 50 plazas y publica tu anuncio gratis durante 3 meses.",
-    "Vagas já utilizadas":"Plazas utilizadas","0 vagas":"0 plazas","50 vagas":"50 plazas","% preenchido":"% completado",
-    "anúncio(s) publicado(s) neste momento":"anuncio(s) publicado(s) actualmente","Após os 3 meses gratuitos:":"Después de los 3 meses gratis:","por anúncio":"por anuncio",
+    
+    
     "Todas as categorias":"Todas las categorías","Todas as subcategorias":"Todas las subcategorías","Todas as ilhas":"Todas las islas","Todos os concelhos":"Todos los municipios",
     "Categoria":"Categoría","Subcategoria":"Subcategoría","Ilha":"Isla","Concelho":"Municipio","Preço mínimo":"Precio mínimo","Preço máximo":"Precio máximo","Ordenar anúncios":"Ordenar anuncios",
     "Entre na sua conta para consultar os anúncios associados ao seu perfil em qualquer dispositivo.":"Inicia sesión para consultar los anuncios asociados a tu perfil desde cualquier dispositivo.",
     "A verificar sessão segura...":"Verificando sesión segura...","Consulte estados, edite publicações e acompanhe os seus destaques.":"Consulta estados, edita publicaciones y sigue tus anuncios destacados.",
     "SUBMISSÃO DE ANÚNCIO":"PUBLICACIÓN DE ANUNCIOS",
-    "Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios gratuitos são publicados automaticamente; a equipa poderá analisá-los depois e pedir melhorias. O pagamento dos anúncios pagos continua sujeito a confirmação.":"Publica con solo cuatro elementos esenciales: título, al menos una foto, ubicación y contacto. Los anuncios gratuitos se publican automáticamente; nuestro equipo puede revisarlos después y solicitar mejoras. Los anuncios de pago se publican tras confirmar el pago.",
+    "Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios gratuitos são publicados automaticamente; a equipa poderá analisá-los depois e pedir melhorias. O pagamento dos anúncios pagos continua sujeito a confirmação.":"Anúncios gratuitos, publicados automaticamente e sujeitos a revisão posterior.",
     "Anúncio submetido com sucesso!":"¡Anuncio enviado correctamente!",
     "O anúncio fica visível imediatamente e recebe a indicação «Novo anúncio» durante 24 horas. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário.":"Tu anuncio será visible inmediatamente y tendrá la etiqueta «Anuncio nuevo» durante 24 horas. Nuestro equipo podrá revisarlo después y avisarte si necesita mejoras.",
-    "O anúncio será publicado depois da confirmação do pagamento e da validação dos quatro elementos essenciais.":"El anuncio se publicará después de confirmar el pago y validar los cuatro datos esenciales.",
+    
     "Continuar":"Continuar",
     "1. Dados Principais e Localização":"1. Datos principales y ubicación",
     "Título do anúncio (ex.: Moradia T2 no Tarrafal)":"Título del anuncio (p. ej., casa de 2 dormitorios en Tarrafal)",
@@ -952,14 +952,14 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "É necessária pelo menos uma fotografia. Vídeos são opcionais.":"Se requiere al menos una fotografía. Los vídeos son opcionales.",
     "A carregar gestor de fotografias…":"Cargando el gestor de fotografías…",
     "3. Tipo de anúncio e preço":"3. Tipo de anuncio y precio",
-    "Os primeiros 50 anúncios Normais são gratuitos durante 3 meses a partir da publicação. Após esse período, a renovação custa 1.500 CVE por anúncio.":"Los primeros 50 anuncios Estándar son gratis durante 3 meses desde su publicación. Después, la renovación cuesta 1.500 CVE por anuncio.",
-    "Durante a campanha, os destaques Premium são atribuídos gratuitamente pela administração a anúncios selecionados.":"Durante la campaña, la administración ofrece destacados Premium gratuitos a anuncios seleccionados.",
-    "Depois de esgotadas as 50 vagas gratuitas, cada anúncio Normal custa 1.500 CVE por 30 dias. O anúncio Premium custa 2.500 CVE por 30 dias.":"Cuando se agoten las 50 plazas gratuitas, el anuncio Estándar costará 1.500 CVE por 30 días y el Premium 2.500 CVE por 30 días.",
-    "Anúncio Normal — 1.500 CVE":"Anuncio Estándar — 1.500 CVE",
-    "Publicação durante 30 dias":"Publicado durante 30 días",
-    "Anúncio Premium — 2.500 CVE":"Anuncio Premium — 2.500 CVE",
-    "Mais visibilidade e destaque durante 30 dias":"Más visibilidad y protagonismo durante 30 días",
-    "Depois de submeter, aceda a Minha Conta para gerar o código CVC e efetuar a transferência. A publicação fica pendente até à confirmação do pagamento e moderação.":"Después de enviar, ve a Mi cuenta para generar el código CVC y realizar la transferencia. La publicación queda pendiente hasta confirmar el pago y la moderación.",
+    
+    
+    
+    
+    
+    
+    
+    
     "Pré-visualização do anúncio":"Vista previa del anuncio",
     "Veja como os dados principais ficarão antes de publicar.":"Mira cómo se verán los datos principales antes de publicar.",
     "Ocultar pré-visualização":"Ocultar vista previa",
