@@ -5437,6 +5437,55 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Cabo-Verde.cv · ficha comercial de produção e distribuição alimentar · consultada em 18-12-2026",
     notes: "Empresa listada na categoria de produção e distribuição alimentar, com localização em Fajã Matos e telefone publicado. Confirmar diretamente o tipo de produtos, catálogo e atividade atual antes de convidar para anunciar."
   }
+,
+  {
+    id: "CV-NAT-0452",
+    name: "Comércio Luna",
+    category: "Comércio alimentar e produtos agrícolas",
+    island: "São Nicolau",
+    municipality: "Ribeira Brava",
+    location: "Ribeira Brava, ilha de São Nicolau",
+    phone: "+238 973 82 69",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Comercio+Luna+Ribeira+Brava+Sao+Nicolau",
+    sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados · consultada em 18-12-2026",
+    notes: "Pequeno estabelecimento local identificado em diretório comercial como loja de produtos agrícolas e provisões, com telefone e localização publicados. Confirmar diretamente catálogo, atividade atual e condições de fornecimento."
+  },
+  {
+    id: "CV-NAT-0453",
+    name: "AGROS — Ração Animal e Produtos Agrícolas, Sociedade Unipessoal, Lda.",
+    category: "Comércio de rações, produtos agrícolas e abastecimento pecuário",
+    island: "São Nicolau",
+    municipality: "Tarrafal de São Nicolau",
+    location: "Tarrafal de São Nicolau, ilha de São Nicolau",
+    phone: "+238 238 10 86",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=AGROS+Racao+Animal+Produtos+Agricolas+Tarrafal+Sao+Nicolau",
+    sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados · consultada em 18-12-2026",
+    notes: "Estabelecimento local dedicado a rações e produtos agrícolas, com telefone e localização publicados em ficha comercial. Confirmar diretamente gama de produtos, horário e atividade atual."
+  },
+  {
+    id: "CV-NAT-0454",
+    name: "Mini Mercado Aliança",
+    category: "Minimercado e comércio alimentar de proximidade",
+    island: "São Nicolau",
+    municipality: "Ribeira Brava",
+    location: "Fajã de Baixo, Ribeira Brava, ilha de São Nicolau",
+    phone: "+238 971 14 32",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Mini+Mercado+Alianca+Faja+de+Baixo+Sao+Nicolau",
+    sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados · consultada em 18-12-2026",
+    notes: "Pequeno mercado de proximidade identificado em ficha comercial pública na localidade de Fajã de Baixo. A ficha publica telefone e localização; confirmar diretamente atividade, produtos e horário."
+  },
+  {
+    id: "CV-NAT-0455",
+    name: "Mada's DeLi",
+    category: "Mercearia especializada e comércio alimentar",
+    island: "São Nicolau",
+    municipality: "Tarrafal de São Nicolau",
+    location: "Avenida Assis Cadório, Tarrafal de São Nicolau",
+    phone: "+238 982 25 74",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Madas+DeLi+Avenida+Assis+Cadorio+Tarrafal+Sao+Nicolau",
+    sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados · consultada em 18-12-2026",
+    notes: "Pequena mercearia/deli identificada em diretório comercial como loja alimentar especializada, com telefone e localização publicados. Confirmar diretamente produtos disponíveis e atividade atual."
+  },
 
 ];
 
