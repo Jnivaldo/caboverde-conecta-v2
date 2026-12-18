@@ -2935,10 +2935,59 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Páginas Amarelas de Cabo Verde · ficha comercial; Cabo Verde Info · listagem Fogo Coffee Spirit; AfroRate · ficha Lavas Coffee Spirit · consultados em 17-12-2026",
     notes: "A ficha das Páginas Amarelas publica Fogo Coffee Spirit, Lda., Mosteiros, telefone +238 283 22 03; Cabo Verde Info confirma o mesmo nome, município e contacto. Uma ficha separada com o nome Lavas Coffee Spirit, Lda. publica o telefone +238 991 74 84 e localização em Mosteiro Trás. Os nomes e contactos podem corresponder à mesma operação, mas a relação jurídica/comercial não está confirmada; foram conservados num único registo provisório para evitar duplicação, devendo a denominação e ambos os números ser confirmados."
   },
+
+  {
+    id: "CV-NAT-0248",
+    name: "Museu dos Náufragos",
+    category: "Museu, cultura, património, arte e turismo cultural",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Bom Sossego, Rua do Museu, Sal Rei, ilha da Boa Vista, Cabo Verde",
+    phone: "+238 528 11 73",
+    sourceUrl: "https://www.museudosnaufragos.com/pt/planeje-a-sua-visita/",
+    sourceLabel: "Website oficial do Museu dos Náufragos · contacto e localização · consultado em 18-12-2026",
+    notes: "Museu privado dedicado à antropologia cultural, história de Cabo Verde, arte e arqueologia subaquática. O website oficial publica o telefone/WhatsApp +238 528 11 73 e indica Sal Rei, Boa Vista. A atividade e o contacto estão descritos na fonte própria; confirmar diretamente a disponibilidade do número antes de abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0249",
+    name: "Boavista Creolo Tour (Creolo Tour Boavista)",
+    category: "Turismo, excursões, visitas guiadas e experiências locais",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Praça Santa Isabel, junto ao banco BCA, Sal Rei, ilha da Boa Vista, Cabo Verde",
+    phone: "+238 593 06 14",
+    sourceUrl: "https://www.imean.ai/attraction/Creolo-Tour-Boavista-27724927",
+    sourceLabel: "Ficha pública de operador turístico com endereço, telefone e email; ficha de negócio em mapas · consultadas em 18-12-2026",
+    notes: "Operador local de excursões e visitas guiadas na Boa Vista. A ficha pública indica contacto +238 593 06 14 e endereço na Praça Santa Isabel, Sal Rei; a ficha de negócio em mapas também identifica a empresa na mesma zona. Confirmar diretamente a morada de atendimento e a atividade atual antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0250",
+    name: "Mercearia Elvis",
+    category: "Mercearia e comércio alimentar de proximidade",
+    island: "Boa Vista",
+    municipality: "Bofareira",
+    location: "Bofareira, ilha da Boa Vista, Cabo Verde",
+    phone: "+238 994 60 65",
+    sourceUrl: "https://dfave.com/cv/boa-vista/b-mercearia-elvi-/",
+    sourceLabel: "DFAVE · ficha pública de estabelecimento, telefone e localização · consultada em 18-12-2026",
+    notes: "Pequeno estabelecimento de comércio alimentar listado em Bofareira. A ficha pública apresenta o telefone +238 994 60 65 e indica estado Active no diretório; essa indicação não substitui confirmação direta de funcionamento. Contacto e localização devem ser reconfirmados."
+  },
+  {
+    id: "CV-NAT-0251",
+    name: "SolaCyber, Lda.",
+    category: "Serviços digitais, internet, restauração ligeira e excursões",
+    island: "Boa Vista",
+    municipality: "Sal Rei",
+    location: "Rua 1.º de Maio, Riba d'Olto, Sal Rei, ilha da Boa Vista, Cabo Verde",
+    phone: "+238 916 13 49 / +238 950 85 94",
+    sourceUrl: "https://www.caboverde-info.com/Ilhas/Boa-Vista/Sal-Rei/Solacyber",
+    sourceLabel: "Cabo Verde Info · ficha de empresa e contactos; Tripadvisor · perfil gerido por representante do negócio · consultados em 18-12-2026",
+    notes: "Ficha pública identifica a empresa em Rua 1.º de Maio, Sal Rei, e publica os números +238 916 13 49 e +238 950 85 94. Perfil comercial descreve serviços de internet, restauração ligeira e organização de excursões. Confirmar quais os serviços atualmente prestados e os contactos ativos antes de abordagem."
+  },
 ]; 
 
 export const nationalProspectingResearchMeta = {
-  consultedAt: "2026-12-17",
+  consultedAt: "2026-12-18",
   scope: "Pesquisa nacional acumulativa: turismo, comércio, engenharia, construção, imobiliária, tecnologia, microfinanças, produtos locais, alojamento, restauração e serviços, com cobertura progressiva de todas as ilhas.",
   inclusionRule: "Nome + telefone + localização. Email, website e fonte institucional não são requisitos.",
   limitation: "A inclusão regista informação comercial publicamente divulgada; não confirma contacto funcional, atividade atual, licença, parceria ou intenção de anunciar.",
