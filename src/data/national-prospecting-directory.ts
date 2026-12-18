@@ -6801,6 +6801,43 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Cybo / Páginas Amarelas · listagem de barbeiros na Praia · consultada em 18-12-2026",
     notes: "Pequeno negócio local identificado em diretório público com telefone e localização na Praia. A listagem de terceiros pode conter dados desatualizados; confirmar nome, contacto, endereço e atividade diretamente antes de qualquer abordagem comercial."
   }
+
+  {
+    id: "CV-NAT-0565",
+    name: "Auto Técnica Praia, Lda",
+    category: "Oficina mecânica e reparação automóvel",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Fazenda / Plateau, Praia, Santiago, Cabo Verde",
+    phone: "+238 261 73 15",
+    sourceUrl: "https://www.paginasamarelas.cv/business-category/null/business-details/510769-auto-tecnica-praia-lda",
+    sourceLabel: "Páginas Amarelas de Cabo Verde · ficha Auto Técnica Praia, Lda · consultada em 18-12-2026",
+    notes: "Ficha pública identifica oficina de reparação automóvel na Praia e publica telefone. Confirmar localização atual, contacto, serviços e atividade diretamente antes de qualquer abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0566",
+    name: "Oficina Tony Caco",
+    category: "Serralharia e metalomecânica",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Praia, Santiago, Cabo Verde",
+    phone: "+238 933 70 01",
+    sourceUrl: "https://www.paginasamarelas.cv/business-category/null/business-details/516855-oficina-tony-caco",
+    sourceLabel: "Páginas Amarelas de Cabo Verde · ficha Oficina Tony Caco · consultada em 18-12-2026",
+    notes: "Diretório público classifica a atividade como oficina metalúrgica/metalomecânica e publica telefone na Praia, sem morada individual. Confirmar endereço, contacto e atividade diretamente antes de qualquer abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0567",
+    name: "Oficina Tony Mecânica e Bate-Chapa",
+    category: "Mecânica automóvel e bate-chapa",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "WF4F+76Q, Praia, Santiago, Cabo Verde",
+    phone: "+238 998 19 83",
+    sourceUrl: "https://www.africabizinfo.com/pt-CV/oficina-tony-mecanica-e-batechapa-998-19-83",
+    sourceLabel: "AfricaBizInfo · ficha Oficina Tony Mecânica e Bate-Chapa · consultada em 18-12-2026",
+    notes: "Diretório público identifica oficina automóvel e publica telefone e código de localização na Praia. Confirmar nome comercial, endereço, contacto e atividade diretamente antes de qualquer abordagem comercial."
+  },
 ];
 
 export const nationalProspectingResearchMeta = {
