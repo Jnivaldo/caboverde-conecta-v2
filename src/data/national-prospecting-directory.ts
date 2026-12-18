@@ -5670,6 +5670,43 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://dfave.com/cv/tarrafal/store/",
     sourceLabel: "Diretório comercial público DFAVE · nome, telefone e localização publicados · consultado em 18-12-2026",
     notes: "Ficha pública identifica estabelecimento em Achada Baixo. Confirmar diretamente designação, atividade atual e contacto antes de qualquer abordagem comercial."
+  },,
+
+  {
+    id: "CV-NAT-0471",
+    name: "Praça Center Assomada",
+    category: "Comércio e espaço comercial",
+    island: "Santiago",
+    municipality: "Santa Catarina",
+    location: "Avenida Liberdade, Praça Center, Assomada, Santa Catarina, Santiago, Cabo Verde",
+    phone: "+238 588 68 46",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Praca+Center+Assomada+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone, categoria e localização publicados · consultada em 18-12-2026",
+    notes: "Espaço comercial identificado na Avenida Liberdade, em Assomada. A ficha pública classifica-o como loja geral; confirmar diretamente a entidade responsável, lojas existentes e contacto comercial."
+  },
+  {
+    id: "CV-NAT-0472",
+    name: "Caetano Parts Assomada",
+    category: "Peças e acessórios automóveis",
+    island: "Santiago",
+    municipality: "Santa Catarina",
+    location: "Estação de Serviço Enacol Nhagar, Assomada, Santa Catarina, Santiago, Cabo Verde",
+    phone: "+238 593 91 86",
+    sourceUrl: "https://caetano.cv/onde-estamos/",
+    sourceLabel: "Website oficial Caetano Cabo Verde · contacto e localização da unidade publicados · consultado em 18-12-2026",
+    notes: "Unidade de peças e após-venda indicada no website oficial da Caetano para Assomada. Confirmar diretamente serviços disponíveis e contacto antes de abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0473",
+    name: "SITA - Loja Assomada",
+    category: "Comércio de produtos alimentares e bens de consumo",
+    island: "Santiago",
+    municipality: "Santa Catarina",
+    location: "Avenida Principal da Bolanha, Assomada, Santa Catarina, Santiago, Cabo Verde",
+    phone: "+238 265 15 65",
+    sourceUrl: "https://lojaonline.sita.cv/contactos/",
+    sourceLabel: "Website oficial SITA · contacto e localização da loja publicados · consultado em 18-12-2026",
+    notes: "Loja de Assomada identificada na página oficial de contactos da SITA. Confirmar diretamente horário, gama de produtos e contacto antes de abordagem comercial."
   },
 ];
 
