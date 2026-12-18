@@ -6838,11 +6838,36 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "AfricaBizInfo · ficha Oficina Tony Mecânica e Bate-Chapa · consultada em 18-12-2026",
     notes: "Diretório público identifica oficina automóvel e publica telefone e código de localização na Praia. Confirmar nome comercial, endereço, contacto e atividade diretamente antes de qualquer abordagem comercial."
   },
-];
+
+  {
+    id: "CV-NAT-0568",
+    name: "Oficina Bate Chapa Jandir Santos",
+    category: "Bate-chapa e acessórios automóveis",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Praia, Santiago, Cabo Verde",
+    phone: "+238 983 03 20",
+    sourceUrl: "https://www.paginasamarelas.cv/business-category/null/business-details/515083-oficina-bate-chapa-jandir-santos",
+    sourceLabel: "Páginas Amarelas de Cabo Verde · ficha Oficina Bate Chapa Jandir Santos · consultada em 18-12-2026",
+    notes: "Ficha pública classifica a atividade em automóveis, acessórios e peças e publica telefone e município. Confirmar endereço, serviços, contacto e atividade atual diretamente antes de qualquer abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0569",
+    name: "GAMA SERVICE-Eletricidade, Limpeza e Transporte, LDA",
+    category: "Instalações elétricas, limpeza e transporte",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Trindade/Vera Cruz, Praia, Santiago, Cabo Verde",
+    phone: "+238 936 84 23",
+    sourceUrl: "https://www.govserv.org/CV/Praia/109997528313251/GAMA-SERVICE-Eletricidade%2C-Limpeza-e-Transporte%2C-LDA",
+    sourceLabel: "Perfil público GAMA SERVICE · GovServ · contacto divulgado em publicações",
+    notes: "Perfil público descreve instalações elétricas, manutenção de máquinas/equipamentos e limpeza; o telefone aparece em publicações antigas de 2022–2023. Confirmar se a empresa continua ativa, se o contacto permanece válido e se também presta transporte antes de qualquer abordagem comercial."
+  },
+]; 
 
 export const nationalProspectingResearchMeta = {
   consultedAt: "2026-12-18",
-  scope: "Pesquisa nacional acumulativa de negócios e profissionais em todas as ilhas; rondas recentes reforçam a Praia com empresas de construção e engenharia e pequenos negócios locais, incluindo barbearias identificadas em diretórios públicos.",
-  inclusionRule: "Nome + telefone + localização. Email, website e fonte institucional não são requisitos.",
+  scope: "Pesquisa nacional acumulativa de negócios e profissionais em todas as ilhas; rondas recentes reforçam a Praia com construção, engenharia, oficinas automóveis, bate-chapa, barbearias e serviços técnicos e de limpeza.",
+  inclusionRule: "Nome + telefone público + localização + URL direta da fonte consultada. Email e website próprio não são requisitos; fichas individuais de diretórios públicos podem servir de fonte.",
   limitation: "A inclusão regista informação comercial publicamente divulgada; não confirma contacto funcional, atividade atual, licença, parceria ou intenção de anunciar.",
 };
