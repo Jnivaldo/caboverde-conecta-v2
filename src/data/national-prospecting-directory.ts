@@ -5339,6 +5339,55 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Ficha comercial pública em mapas · mercearia, telefone e localização · consultada em 18-12-2026",
     notes: "Pequena mercearia de proximidade identificada em Chã de Feijoal, na zona do Planalto Norte / Tabuadinho. A ficha comercial pública apresenta o telefone +238 598 72 01. Confirmar diretamente o horário, catálogo e atividade atual."
   }
+  ,
+  {
+    id: "CV-NAT-0444",
+    name: "G & Patch Comércio Geral, Lda. / Nôj Kantin",
+    category: "Mercearia e comércio local de produtos alimentares",
+    island: "Santo Antão",
+    municipality: "Porto Novo",
+    location: "Alto São Tomé, Porto Novo, Santo Antão",
+    phone: "+238 991 77 02",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=G+%26+Patch+Comercio+Geral+Noj+Kantin+Alto+Sao+Tome+Porto+Novo",
+    sourceLabel: "Ficha comercial pública em mapas · nome, telefone e localização · consultada em 18-12-2026",
+    notes: "Pequeno comércio geral/mercearia identificado em Alto São Tomé, Porto Novo. A ficha pública associa o nome comercial Nôj Kantin à empresa G & Patch Comércio Geral, Lda. e publica o telefone indicado. Confirmar diretamente atividade, horário e designação comercial antes da abordagem."
+  },
+  {
+    id: "CV-NAT-0445",
+    name: "Mercearia Dias",
+    category: "Mercearia e comércio local de produtos alimentares",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Boca de Ambas Ribeiras / Caibros de Ribeira de Jorge, Ribeira Grande, Santo Antão",
+    phone: "+238 224 10 11",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Mercearia+Dias+Boca+de+Ambas+Ribeiras+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · nome, telefone e localização · consultada em 18-12-2026",
+    notes: "Pequena mercearia de proximidade identificada na zona de Boca de Ambas Ribeiras / Caibros de Ribeira de Jorge. A ficha comercial pública apresenta o telefone +238 224 10 11. Confirmar diretamente o horário, catálogo e atividade atual."
+  },
+  {
+    id: "CV-NAT-0446",
+    name: "Mercearia Amizade",
+    category: "Mercearia e comércio local de produtos alimentares",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Cruzinha da Garça, Ribeira Grande, Santo Antão",
+    phone: "+238 226 10 98",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Mercearia+Amizade+Cruzinha+da+Garca+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · nome, telefone e localização · consultada em 18-12-2026",
+    notes: "Comércio de proximidade identificado em Cruzinha da Garça. A ficha comercial pública apresenta o telefone +238 226 10 98 e descreve o estabelecimento como mercearia local. Confirmar diretamente atividade, horário e serviços adicionais antes da abordagem."
+  },
+  {
+    id: "CV-NAT-0447",
+    name: "Neves & Neves",
+    category: "Comércio de produtos agrícolas e mercado local",
+    island: "Santo Antão",
+    municipality: "Porto Novo",
+    location: "Abufadouro, Porto Novo, Santo Antão",
+    phone: "+238 593 97 32",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Neves+%26+Neves+Abufadouro+Porto+Novo+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · nome, telefone e localização · consultada em 18-12-2026",
+    notes: "Pequeno operador comercial listado na categoria de mercado de produtos agrícolas, em Abufadouro, Porto Novo. A ficha pública apresenta o telefone +238 593 97 32. Confirmar diretamente os produtos comercializados, horário e atividade atual."
+  }
 
 ];
 
