@@ -5083,6 +5083,102 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Petit Futé 2026 · ficha de alojamento e guia turístico; contacto corroborado por Google Hotels · consultado em 18-12-2026",
     notes: "Unidade de alojamento e restauração em Chã das Caldeiras, também divulgada para atividades outdoor, caminhadas técnicas e experiências em terreno vulcânico. O telefone coincide com o contacto público da AGTC, pelo que poderá ser um contacto partilhado do responsável; confirmar diretamente a gestão, serviços e melhor contacto comercial antes da abordagem."
   },
+  {
+    id: "CV-NAT-0423",
+    name: "Luz d'Sol — Residencial Familiar",
+    category: "Alojamento familiar e hospedagem rural",
+    island: "Santo Antão",
+    municipality: "Paul",
+    location: "Chã de Margarida, Paul, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 993 43 91",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Luz+d%27Sol+Residencial+Familiar+Paul+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · nome, contacto e localização · consultada em 18-12-2026",
+    notes: "Pequena residencial familiar na zona de Chã de Margarida, Paul. A ficha comercial pública apresenta telefone e localização. Confirmar diretamente responsável, serviços, atividade atual e disponibilidade."
+  },
+  {
+    id: "CV-NAT-0424",
+    name: "Transpinto & Conceição",
+    category: "Transporte local, transfers e serviço de motorista",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Ribeira Grande, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 951 45 35",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Transpinto+Conceicao+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · telefone e localização · consultada em 18-12-2026",
+    notes: "Prestador local listado na área de transporte em Ribeira Grande. Potencial serviço de deslocações e transfers; confirmar modalidades, veículo, cobertura, disponibilidade e contacto."
+  },
+  {
+    id: "CV-NAT-0425",
+    name: "Casa Familiar Gilda",
+    category: "Alojamento familiar e hospedagem rural",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Garça de Cima, Estrada Manta Velha–Cruzinha, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 975 69 87",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Casa+Familiar+Gilda+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · telefone e localização · consultada em 18-12-2026",
+    notes: "Alojamento familiar na zona de Garça de Cima, em ambiente rural. A ficha pública apresenta telefone e localização; confirmar diretamente nome comercial, serviços, acesso e atividade atual."
+  },
+  {
+    id: "CV-NAT-0426",
+    name: "Cecilio Bed and Breakfast",
+    category: "Alojamento familiar e hospedagem",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Ponta do Sol, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 232 42 67",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Cecilio+Bed+and+Breakfast+Ponta+do+Sol",
+    sourceLabel: "Ficha comercial pública em mapas · telefone e localização · consultada em 18-12-2026",
+    notes: "Pequeno alojamento familiar em Ponta do Sol. Diretórios turísticos associam a unidade a apoio logístico para caminhadas e visitantes. Confirmar diretamente contacto, serviços e atividade atual."
+  },
+  {
+    id: "CV-NAT-0427",
+    name: "Quinta da Melícia — Alojamento",
+    category: "Alojamento rural, restaurante e café",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Corda, zona de Ribeira da Torre/Xôxô, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 597 61 27",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Quinta+da+Melicia+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · telefone e localização · consultada em 18-12-2026",
+    notes: "Unidade de alojamento com restaurante/café na zona rural de Corda e Ribeira da Torre. A ficha pública apresenta telefone e localização; confirmar diretamente serviços, morada exata e atividade atual."
+  },
+  {
+    id: "CV-NAT-0428",
+    name: "Adventure Compass CV",
+    category: "Operador turístico, caminhadas e experiências de aventura",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Ribeira Grande, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 931 11 90",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Adventure+Compass+CV+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · telefone e localização · consultada em 18-12-2026",
+    notes: "Operador local de experiências outdoor e visitas guiadas, com referência a caminhadas, programas de vários dias e coordenação de transfers. Confirmar diretamente oferta, guias, idiomas e atividade atual."
+  },
+  {
+    id: "CV-NAT-0429",
+    name: "Randonnée e Trekking au Cap Vert",
+    category: "Operador turístico, caminhadas e trekking",
+    island: "Santo Antão",
+    municipality: "Porto Novo",
+    location: "Alto Peixinho, Porto Novo, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 959 79 11",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Randonnee+Trekking+au+Cap+Vert+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · telefone e localização · consultada em 18-12-2026",
+    notes: "Operador de caminhadas e trekking com base indicada em Alto Peixinho, Porto Novo. Confirmar diretamente nome comercial, equipa, certificações, percursos e atividade atual."
+  },
+  {
+    id: "CV-NAT-0430",
+    name: "Transporte Conforto Chã de Pedras",
+    category: "Transporte de passageiros, transfers e excursões",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Chã de Pedras, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 988 31 55 / +238 999 01 94 / +238 997 80 87",
+    sourceUrl: "https://www.windelo.com/pt/informacoes",
+    sourceLabel: "Website Solar Windelo · referência a operador local, serviços e contactos publicados · consultado em 18-12-2026",
+    notes: "Equipa local de transporte com serviços de ligações coletivas entre Porto Novo, Ponta do Sol, Ribeira Grande e Paul, além de passeios pela ilha e apoio à organização de excursões. O website consultado publica três contactos; confirmar diretamente horários, tarifas e disponibilidade."
+  }
 ];
 
 export const nationalProspectingResearchMeta = {
