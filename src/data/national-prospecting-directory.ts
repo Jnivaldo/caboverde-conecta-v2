@@ -4249,7 +4249,7 @@ export const nationalProspectingDirectory: NationalProspect[] = [
 
 export const nationalProspectingResearchMeta = {
   consultedAt: "2026-12-18",
-  scope: "Pesquisa nacional acumulativa: turismo, comércio, engenharia, construção, imobiliária, tecnologia, microfinanças, produtos locais, alojamento, restauração e serviços, com cobertura progressiva de todas as ilhas.",
+  scope: "Pesquisa nacional acumulativa: turismo, comércio, engenharia, construção, imobiliária, tecnologia, microfinanças, produtos locais, alojamento, restauração e serviços, com cobertura progressiva de todas as ilhas. Foco reforçado em turismo local e experiências nas ilhas do Sal, Boa Vista, Fogo (Chã das Caldeiras), Santo Antão e Santiago (Tarrafal).",
   inclusionRule: "Nome + telefone + localização. Email, website e fonte institucional não são requisitos.",
   limitation: "A inclusão regista informação comercial publicamente divulgada; não confirma contacto funcional, atividade atual, licença, parceria ou intenção de anunciar.",
 };
