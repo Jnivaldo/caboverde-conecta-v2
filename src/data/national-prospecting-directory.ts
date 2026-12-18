@@ -4005,6 +4005,55 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Ficha comercial pública em mapas · consultada em 18-12-2026",
     notes: "Pequeno restaurante de gestão local com oferta mexicana e vegetariana, identificado em ficha comercial pública com telefone e localização. Confirmar diretamente o nome comercial, contacto e atividade atual antes de abordagem."
   }
+,
+  {
+    id: "CV-NAT-0337",
+    name: "Nauticastavares & Fishing Aventura",
+    category: "Pesca desportiva, passeios de barco e experiências marítimas",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Tarrafal, Santiago, Cabo Verde",
+    phone: "+238 923 19 16",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Nauticastavares+Fishing+Aventura+Tarrafal",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 18-12-2026",
+    notes: "Operador local associado a pesca e passeios marítimos, com contacto e localização em ficha comercial pública. Confirmar diretamente modalidades, segurança, disponibilidade e contacto."
+  },
+  {
+    id: "CV-NAT-0338",
+    name: "Camilo's Bakery",
+    category: "Padaria e pastelaria",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Chão Bom, município do Tarrafal, Santiago, Cabo Verde",
+    phone: "+238 922 71 31",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Camilos+Bakery+Chao+Bom+Tarrafal",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 18-12-2026",
+    notes: "Padaria de bairro identificada em Chão Bom, com telefone e localização em ficha comercial pública. Confirmar nome comercial oficial, contacto e atividade atual."
+  },
+  {
+    id: "CV-NAT-0339",
+    name: "Ponta Furna Ceramics",
+    category: "Artesanato, cerâmica tradicional e oficinas",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Ponta Furna / Achada Igreja, Trás-os-Montes, município do Tarrafal, Santiago, Cabo Verde",
+    phone: "+238 922 56 59",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Ponta+Furna+Ceramics+Tarrafal+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 18-12-2026",
+    notes: "Oficina/cooperativa de cerâmica artesanal associada à produção tradicional de Trás-os-Montes e a atividades demonstrativas. Ficha comercial pública apresenta telefone e localização; confirmar contacto, entidade responsável e condições de visita/oficina."
+  },
+  {
+    id: "CV-NAT-0340",
+    name: "Tropical Café Tarrafal",
+    category: "Café, restauração ligeira e produtos artesanais",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Vila do Tarrafal, Santiago, Cabo Verde",
+    phone: "+238 983 68 07",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Tropical+Cafe+Tarrafal+Santiago+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 18-12-2026",
+    notes: "Café/restaurante local com pequeno-almoço, café e refeições ligeiras, identificado em ficha comercial pública com telefone e localização. Confirmar diretamente serviços e contacto."
+  }
 ]; 
 
 export const nationalProspectingResearchMeta = {
