@@ -5573,6 +5573,67 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Ficha comercial em mapas · telefone e localização publicados · consultada em 18-12-2026",
     notes: "Ponto de atendimento de agência de viagens identificado em Rua Macaco, Tarrafal. A ficha pública apresenta o telefone +238 266 21 38. Confirmar diretamente se o balcão permanece ativo e quais serviços são prestados localmente."
   }
+,
+  {
+    id: "CV-NAT-0463",
+    name: "Divecenter Santiago",
+    category: "Mergulho, atividades náuticas e formação",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Ponta de Atum, Tarrafal, Santiago, Cabo Verde",
+    phone: "+238 992 30 50",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Divecenter+Santiago+Tarrafal+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone, categoria e localização publicados · consultada em 18-12-2026",
+    notes: "Centro de mergulho em Ponta de Atum, com atividades guiadas, experiências de iniciação e formação. A ficha comercial pública apresenta o telefone +238 992 30 50. Confirmar diretamente serviços, licenças, atividade atual e contacto comercial."
+  },
+  {
+    id: "CV-NAT-0464",
+    name: "Li Na Quinta",
+    category: "Padaria, pastelaria e cafetaria",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Rua Liceu, Tarrafal, Santiago, Cabo Verde",
+    phone: "+238 939 91 41",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Li+Na+Quinta+Tarrafal+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone, categoria e localização publicados · consultada em 18-12-2026",
+    notes: "Padaria/cafetaria identificada na Rua Liceu, com oferta de café, doces e refeições ligeiras segundo a ficha pública. Confirmar diretamente catálogo, horário e atividade atual."
+  },
+  {
+    id: "CV-NAT-0465",
+    name: "Mini Mercado Dilma",
+    category: "Minimercado e comércio alimentar de proximidade",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Rua Liceu, Tarrafal, Santiago, Cabo Verde",
+    phone: "+238 926 72 85",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Mini+Mercado+Dilma+Tarrafal+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone, categoria e localização publicados · consultada em 18-12-2026",
+    notes: "Minimercado de proximidade identificado na Rua Liceu. A ficha pública apresenta telefone e localização; confirmar diretamente atividade, produtos e horário."
+  },
+  {
+    id: "CV-NAT-0466",
+    name: "Farmácia Tarrafal",
+    category: "Farmácia e comércio de produtos de saúde",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "76GX+MCF, Tarrafal, Santiago, Cabo Verde",
+    phone: "+238 356 64 96",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Farmacia+Tarrafal+Santiago+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone, categoria e localização publicados · consultada em 18-12-2026",
+    notes: "Farmácia comunitária identificada no centro de Tarrafal. O telefone aparece publicado como 356 64 96 e foi normalizado com indicativo +238. Confirmar diretamente contacto, horário e designação comercial."
+  },
+  {
+    id: "CV-NAT-0467",
+    name: "Restaurant Alto Mira",
+    category: "Restauração, pizzaria e cozinha italiana",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Rua Ponte, Tarrafal, Santiago, Cabo Verde",
+    phone: "+238 956 08 74",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Restaurant+Alto+Mira+Tarrafal+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone, categoria e localização publicados · consultada em 18-12-2026",
+    notes: "Restaurante e pizzaria no centro de Tarrafal, com pratos italianos e peixe do dia descritos na ficha comercial. Confirmar diretamente atividade, horário e contacto comercial."
+  }
 ];
 
 export const nationalProspectingResearchMeta = {
