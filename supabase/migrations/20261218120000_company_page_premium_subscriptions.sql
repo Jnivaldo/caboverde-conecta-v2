@@ -342,7 +342,7 @@ begin
 end;
 $function$;
 
-revoke all on function public.submit_listing(text, text, text, text, text, text, text, text, text, text) from public;
+revoke all on function public.submit_listing(text, text, text, text, text, text, text, text, text, text) from public, anon, authenticated;
 grant execute on function public.submit_listing(text, text, text, text, text, text, text, text, text, text) to authenticated;
 
 -- Retire the old per-listing paid submission endpoint without deleting its history.
