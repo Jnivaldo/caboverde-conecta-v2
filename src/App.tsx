@@ -4,6 +4,8 @@ import { supabase } from "./lib/supabase";
 import TranslatedListingContent from "./components/TranslatedListingContent";
 import TourismGuide from "./components/TourismGuide";
 import StoreDirectory from "./components/StoreDirectory";
+import NationalSectorHub from "./components/NationalSectorHub";
+import CompanyDirectory from "./components/CompanyDirectory";
 type SiteLanguage = "pt" | "en" | "fr" | "es";
 const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   pt: {},
@@ -1344,6 +1346,25 @@ interface ChatMessage {
 }
 
 const CATEGORIES: Record<string, string[]> = {
+  Alojamentos: [
+    "Hotéis", "Apart-hotéis", "Pensões e residenciais", "Hostels", "Quartos para hóspedes",
+    "Casas de férias", "Moradias turísticas", "Apartamentos turísticos", "Alojamento rural",
+    "Alojamento de longa duração", "Espaços de campismo", "Outras hospedagens"
+  ],
+  Restaurantes: [
+    "Restaurantes", "Cafés", "Snack-bars", "Pastelarias", "Pizzarias", "Churrasqueiras",
+    "Catering", "Comida tradicional", "Take-away", "Bares e esplanadas", "Outros espaços de restauração"
+  ],
+  Transportes: [
+    "Táxis", "Transfers", "Rent-a-car", "Aluguer de viaturas", "Transporte coletivo",
+    "Transporte marítimo", "Transporte de mercadorias", "Logística e entregas", "Transporte turístico",
+    "Outros serviços de transporte"
+  ],
+  Construção: [
+    "Construção civil", "Empreiteiros", "Obras e remodelações", "Materiais de construção",
+    "Arquitetura", "Engenharia", "Pedreiros", "Eletricistas", "Canalizadores", "Carpintaria",
+    "Serralharia", "Pintura", "Aluguer de equipamentos", "Outros serviços de construção"
+  ],
   Imóveis: [
     "Casas", "Moradias", "Prédios", "Edifícios completos", "Apartamentos", "Estúdios e Kitnets",
     "Quartos", "Terrenos para construção", "Terrenos agrícolas", "Quintas e propriedades rurais",
@@ -1556,7 +1577,7 @@ function ListingDescription({ description, language = "pt" }: { description: str
 
 export default function App() {
   useEffect(() => { document.getElementById('homepage-seo-content')?.remove(); }, []);
-  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide" | "stores">(() => new URLSearchParams(window.location.search).has("cv") ? "careers" : "home");
+  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide" | "stores" | "companies" | "presence">(() => new URLSearchParams(window.location.search).has("cv") ? "careers" : "home");
   const [language, setLanguage] = useState<SiteLanguage>(() => {
     try {
       const saved = window.localStorage.getItem("cv-conecta-language");
@@ -1624,6 +1645,12 @@ export default function App() {
   const [mediaFiles, setMediaFiles] = useState<File[]>([]);
   const [mediaByListing, setMediaByListing] = useState<Record<string, { id: string; url: string; type: "image" | "video"; sort: number }[]>>({});
   const [professionalPageSlugs, setProfessionalPageSlugs] = useState<Record<string, string>>({});
+  const [presenceCompany, setPresenceCompany] = useState("");
+  const [presenceContact, setPresenceContact] = useState("");
+  const [presencePhone, setPresencePhone] = useState("");
+  const [presenceIsland, setPresenceIsland] = useState("");
+  const [presenceType, setPresenceType] = useState<"Página Premium" | "Site próprio" | "Página Premium + Site próprio">("Página Premium");
+  const [presenceNeeds, setPresenceNeeds] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -1986,9 +2013,18 @@ export default function App() {
       const normalized = normalizeListingText(value);
       return normalized.includes("oportun") || normalized === "emprego";
     };
+    const matchesPrimaryCategory = (ad: Listing, selected: string) => {
+      const main = normalizeListingText(ad.category);
+      const sub = normalizeListingText(ad.subcategory);
+      if (selected === "Alojamentos") return ["alojamentos", "hospedagem"].includes(main) || (main === "empresas" && (sub.includes("hotel") || sub.includes("alojamento")));
+      if (selected === "Restaurantes") return main === "restaurantes" || (main === "empresas" && (sub.includes("restaurante") || sub.includes("cafe") || sub.includes("bar"))) || (main === "servicos" && sub.includes("catering"));
+      if (selected === "Transportes") return main === "transportes" || (main === "empresas" && sub.includes("transporte")) || (main === "servicos" && (sub.includes("transporte") || sub.includes("taxi") || sub.includes("entrega") || sub.includes("mudanca"))) || (main === "viaturas" && (sub.includes("taxi") || sub.includes("aluguer")));
+      if (selected === "Construção") return main === "construcao" || (main === "empresas" && sub.includes("construcao")) || (main === "servicos" && (sub.includes("construcao") || sub.includes("canalizacao") || sub.includes("pintura"))) || (main === "profissionais" && (sub.includes("pedreiro") || sub.includes("eletricista") || sub.includes("canalizador") || sub.includes("carpinteiro") || sub.includes("serralheiro") || sub.includes("arquiteto") || sub.includes("engenheiro"))) || (main === "produtos" && sub.includes("material de construcao")) || (main.includes("maquinas") && sub.includes("construcao"));
+      return main === normalizeListingText(selected);
+    };
     const filtered = listings.filter((ad) => {
       if (normalizeListingText(ad.listingStatus) !== "published") return false;
-      if (category === "Oportunidades" ? !isOpportunityCategory(ad.category) : category && ad.category !== category) return false;
+      if (category === "Oportunidades" ? !isOpportunityCategory(ad.category) : category && !matchesPrimaryCategory(ad, category)) return false;
       if (subcategory && normalizeListingText(ad.subcategory) !== normalizeListingText(subcategory)) return false;
       if (island && ad.island !== island) return false;
       if (municipality && ad.municipality !== municipality) return false;
@@ -2573,6 +2609,8 @@ export default function App() {
                 ...(authUser ? [{ key: "myListings", label: t("Os Meus Anúncios") }] : []),
                 { key: "home", label: t("Início") },
                 { key: "stores", label: t("Loja Conecta") },
+                { key: "companies", label: t("Empresas") },
+                { key: "presence", label: t("Página Premium / Site") },
                 { key: "guide", label: t("INFO · Turismo & Guia") },
                 { key: "publish", label: t("Publicar Anúncio") },
                 { key: "requests", label: t("Procuro & Ofereço") },
@@ -2740,38 +2778,12 @@ export default function App() {
               </p>
             </section>
 
-            <section
-              aria-label={t("BREVEMENTE")}
-              style={{
-                maxWidth: 1040,
-                margin: "0 auto 1.45rem",
-                padding: "clamp(1rem, 2.5vw, 1.35rem)",
-                borderRadius: 16,
-                border: "2px solid #FACC15",
-                background: "linear-gradient(115deg, #17243A 0%, #202B3D 58%, #263247 100%)",
-                boxShadow: "0 12px 30px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.06)",
-                display: "grid",
-                gridTemplateColumns: "auto minmax(0, 1fr)",
-                alignItems: "center",
-                gap: ".85rem 1rem",
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 48, height: 48, borderRadius: 13, background: "#FACC15", color: "#172033", fontSize: "1.55rem", fontWeight: 950, boxShadow: "0 4px 14px rgba(250,204,21,.22)" }} aria-hidden="true">!</div>
-              <div style={{ minWidth: 0 }}>
-                <div style={{ display: "inline-flex", alignItems: "center", gap: ".45rem", marginBottom: ".35rem", color: "#FDE047", fontSize: ".76rem", fontWeight: 950, letterSpacing: ".11em", textTransform: "uppercase" }}>
-                  {t("BREVEMENTE")}
-                </div>
-                <p style={{ margin: "0 0 .28rem", color: "#F8FAFC", fontSize: "clamp(.92rem, 1.8vw, 1.08rem)", lineHeight: 1.45, fontWeight: 650 }}>
-                  {t("Uma plataforma premium de alojamento está a chegar a Cabo Verde.")}
-                </p>
-                <p style={{ margin: "0 0 .3rem", color: "#FDE047", fontSize: "clamp(1.12rem, 2.5vw, 1.55rem)", lineHeight: 1.2, fontWeight: 950, letterSpacing: "-.025em" }}>
-                  {t("Apenas 7% de comissão sobre o faturamento mensal do seu alojamento.")}
-                </p>
-                <p style={{ margin: 0, color: "#CBD5E1", fontSize: ".86rem", lineHeight: 1.5 }}>
-                  {t("Proprietários de alojamento: preparem-se para conhecer uma nova oportunidade.")}
-                </p>
-              </div>
-            </section>
+            <NationalSectorHub onExplore={(selectedCategory) => {
+              setCategory(selectedCategory);
+              setSubcategory("");
+              setQuery("");
+              document.getElementById("public-listings-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }} />
 
             <React.Suspense fallback={<div style={{ minHeight: 260 }} />}>
               <HomeSearchSpotlight
@@ -2889,6 +2901,18 @@ export default function App() {
                   <strong style={{ color: "#F8FAFC" }}>{listings.filter((item) => item.listingStatus === "published").length}</strong> {t("anúncio(s) publicado(s) neste momento")}
                 </span>
                 <span style={{ color: "#9FB0C8", fontSize: "0.78rem" }}>{t("Após os 3 meses gratuitos:")} <strong style={{ color: "#F8FAFC" }}>1.500 CVE</strong> por anúncio</span>
+              </div>
+            </section>
+
+            <section aria-label="Presença digital para empresas" style={{ margin: "0 auto 1.5rem", padding: "clamp(1.15rem, 3vw, 1.8rem)", borderRadius: 18, border: "1px solid rgba(56,214,160,.32)", background: "linear-gradient(120deg,#10182A 0%,#14233D 60%,#102A35 100%)", boxShadow: "0 16px 38px rgba(0,0,0,.2)", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: "1.2rem", alignItems: "center" }}>
+              <div>
+                <span style={{ color: "#8EF0C8", fontSize: ".74rem", fontWeight: 850, letterSpacing: ".13em", textTransform: "uppercase" }}>PARA EMPRESAS E PROFISSIONAIS</span>
+                <h2 style={{ margin: ".45rem 0", color: "#F8FAFC", fontSize: "clamp(1.35rem,3vw,2rem)", lineHeight: 1.15, letterSpacing: "-.035em" }}>O seu negócio merece uma presença profissional na internet.</h2>
+                <p style={{ margin: 0, maxWidth: 720, color: "#D1DDEC", fontSize: ".92rem", lineHeight: 1.6 }}>Tenha uma Página Premium no CaboVerde Conecta por 2.000 CVE/mês ou peça um orçamento para criar um site próprio à medida da sua empresa.</p>
+              </div>
+              <div style={{ display: "grid", gap: ".6rem" }}>
+                <button type="button" onClick={() => setTab("presence")} style={{ ...primaryBtnStyle, minHeight: 48, background: "#38D6A0", color: "#071525" }}>Conhecer as opções →</button>
+                <span style={{ color: "#AFC0D6", fontSize: ".75rem", textAlign: "center" }}>Página profissional ou site personalizado</span>
               </div>
             </section>
 
@@ -3206,6 +3230,7 @@ export default function App() {
         )}
 
         {tab === "stores" && <StoreDirectory language={language} />}
+        {tab === "companies" && <CompanyDirectory onPublish={() => setTab("publish")} />}
 
         {tab === "requests" && (
           <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>{t("A carregar Procuro & Ofereço…")}</div>}><ProcuroOfereco language={language} user={authUser} canAdmin={canAdmin} onAuthClick={() => setTab("account")} focusTarget={procurementFocus} /></React.Suspense>
@@ -3244,6 +3269,64 @@ export default function App() {
             }}
             onPublish={() => setTab("publish")}
           />
+        )}
+
+        {tab === "presence" && (
+          <section style={{ ...panelStyle, display: "grid", gap: "1.15rem" }}>
+            <div style={{ maxWidth: 820 }}>
+              <span style={eyebrowStyle("#38D6A0")}>PRESENÇA DIGITAL PARA NEGÓCIOS</span>
+              <h1 style={{ margin: ".35rem 0 .55rem", color: "#F8FAFC", fontSize: "clamp(1.8rem,4vw,2.55rem)", lineHeight: 1.1, letterSpacing: "-.045em" }}>O seu negócio merece ser encontrado.</h1>
+              <p style={{ margin: 0, color: "#C6D4E5", lineHeight: 1.65 }}>Apresente a sua empresa, os seus produtos e serviços com uma presença digital profissional. Escolha uma página integrada no CaboVerde Conecta ou solicite um site independente, desenvolvido de acordo com as suas necessidades.</p>
+            </div>
+
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: ".85rem" }}>
+              <article style={{ border: "1px solid rgba(56,214,160,.45)", borderRadius: 15, padding: "1.1rem", background: "linear-gradient(145deg,#12283A,#10182A)", display: "grid", alignContent: "start", gap: ".7rem" }}>
+                <span style={{ color: "#8EF0C8", fontSize: ".73rem", fontWeight: 850, letterSpacing: ".1em" }}>PLANO MENSAL</span>
+                <h2 style={{ margin: 0, color: "#F8FAFC", fontSize: "1.3rem" }}>Página Premium</h2>
+                <div style={{ color: "#F8FAFC", fontSize: "2rem", fontWeight: 900, letterSpacing: "-.05em" }}>2.000 CVE <span style={{ color: "#AFC0D6", fontSize: ".83rem", fontWeight: 650, letterSpacing: 0 }}>/ mês</span></div>
+                <p style={{ margin: 0, color: "#C6D4E5", fontSize: ".86rem", lineHeight: 1.55 }}>Uma página profissional dentro do CaboVerde Conecta, com estrutura comum para todas as empresas.</p>
+                <ul style={{ margin: 0, paddingLeft: "1.15rem", color: "#DCE7F5", fontSize: ".86rem", lineHeight: 1.85 }}>
+                  <li>Nome, logótipo e apresentação</li><li>Categoria e produtos ou serviços</li><li>Galeria de fotografias</li><li>Telefone, WhatsApp e localização</li><li>Horário e redes sociais</li><li>Botão direto para contacto</li><li>Design adaptado a telemóveis</li>
+                </ul>
+                <button type="button" onClick={() => { setPresenceType("Página Premium"); document.getElementById("presence-request")?.scrollIntoView({behavior:"smooth",block:"start"}); }} style={{ ...primaryBtnStyle, background: "#38D6A0", color: "#071525", marginTop: ".25rem" }}>Quero uma Página Premium</button>
+              </article>
+
+              <article style={{ border: "1px solid rgba(96,165,250,.4)", borderRadius: 15, padding: "1.1rem", background: "linear-gradient(145deg,#17243B,#10182A)", display: "grid", alignContent: "start", gap: ".7rem" }}>
+                <span style={{ color: "#93C5FD", fontSize: ".73rem", fontWeight: 850, letterSpacing: ".1em" }}>PROJETO PERSONALIZADO</span>
+                <h2 style={{ margin: 0, color: "#F8FAFC", fontSize: "1.3rem" }}>Site próprio</h2>
+                <div style={{ color: "#F8FAFC", fontSize: "1.65rem", fontWeight: 900, letterSpacing: "-.04em" }}>Orçamento personalizado</div>
+                <p style={{ margin: 0, color: "#C6D4E5", fontSize: ".86rem", lineHeight: 1.55 }}>Cada empresa tem necessidades diferentes. Analisamos o projeto e apresentamos uma proposta antes de qualquer contratação.</p>
+                <ul style={{ margin: 0, paddingLeft: "1.15rem", color: "#DCE7F5", fontSize: ".86rem", lineHeight: 1.85 }}>
+                  <li>Design com identidade da empresa</li><li>Páginas e conteúdos à medida</li><li>Catálogo, portefólio ou serviços</li><li>Formulários e integrações necessárias</li><li>Domínio, alojamento e manutenção definidos na proposta</li><li>Experiência adaptada a telemóveis</li>
+                </ul>
+                <button type="button" onClick={() => { setPresenceType("Site próprio"); document.getElementById("presence-request")?.scrollIntoView({behavior:"smooth",block:"start"}); }} style={{ ...primaryBtnStyle, background: "#2563EB", marginTop: ".25rem" }}>Solicitar orçamento</button>
+              </article>
+            </div>
+
+            <div id="presence-request" style={{ border: "1px solid rgba(181,195,216,.2)", borderRadius: 15, padding: "clamp(1rem,3vw,1.4rem)", background: "#0B1425", display: "grid", gap: ".8rem", scrollMarginTop: "1rem" }}>
+              <div>
+                <h2 style={{ margin: 0, color: "#F8FAFC", fontSize: "1.2rem" }}>Fale-nos do seu negócio</h2>
+                <p style={{ margin: ".3rem 0 0", color: "#AFC0D6", fontSize: ".84rem", lineHeight: 1.5 }}>Preencha os dados essenciais. O pedido será preparado para enviar à nossa equipa pelo WhatsApp. Não assume qualquer compromisso.</p>
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(210px,1fr))", gap: ".65rem" }}>
+                <input value={presenceCompany} onChange={(e) => setPresenceCompany(e.target.value)} placeholder="Nome da empresa / negócio" aria-label="Nome da empresa ou negócio" style={inputStyle} />
+                <input value={presenceContact} onChange={(e) => setPresenceContact(e.target.value)} placeholder="Nome da pessoa de contacto" aria-label="Nome da pessoa de contacto" style={inputStyle} />
+                <input value={presencePhone} onChange={(e) => setPresencePhone(e.target.value)} placeholder="Telefone / WhatsApp" aria-label="Telefone ou WhatsApp" style={inputStyle} />
+                <input value={presenceIsland} onChange={(e) => setPresenceIsland(e.target.value)} placeholder="Ilha / concelho" aria-label="Ilha ou concelho" style={inputStyle} />
+              </div>
+              <label style={{ display: "grid", gap: ".35rem", color: "#DCE7F5", fontSize: ".83rem", fontWeight: 700 }}>
+                Serviço pretendido
+                <select value={presenceType} onChange={(e) => setPresenceType(e.target.value as typeof presenceType)} style={inputStyle}>
+                  <option value="Página Premium">Página Premium — 2.000 CVE/mês</option>
+                  <option value="Site próprio">Site próprio — solicitar orçamento</option>
+                  <option value="Página Premium + Site próprio">Página Premium + Site próprio</option>
+                </select>
+              </label>
+              <textarea value={presenceNeeds} onChange={(e) => setPresenceNeeds(e.target.value)} rows={3} placeholder="Conte-nos brevemente o que pretende (opcional)." aria-label="Detalhes do pedido" style={{ ...inputStyle, resize: "vertical" }} />
+              <a href={`https://wa.me/2389823835?text=${encodeURIComponent(["Olá! Gostaria de saber mais sobre a presença digital no CaboVerde Conecta.","Empresa/negócio: "+presenceCompany,"Pessoa de contacto: "+presenceContact,"Telefone/WhatsApp: "+presencePhone,"Ilha/concelho: "+presenceIsland,"Serviço pretendido: "+presenceType,"Necessidades: "+presenceNeeds].join("\n"))}`} target="_blank" rel="noopener noreferrer" aria-disabled={!presenceCompany.trim() || !presenceContact.trim() || !presencePhone.trim()} onClick={(event) => { if (!presenceCompany.trim() || !presenceContact.trim() || !presencePhone.trim()) event.preventDefault(); }} style={{ ...primaryBtnStyle, display: "inline-flex", alignItems: "center", justifyContent: "center", textDecoration: "none", minHeight: 48, background: "#16A34A", opacity: !presenceCompany.trim() || !presenceContact.trim() || !presencePhone.trim() ? .55 : 1, pointerEvents: !presenceCompany.trim() || !presenceContact.trim() || !presencePhone.trim() ? "none" : "auto" }}>Enviar pedido pelo WhatsApp ↗</a>
+              <span style={{ color: "#8FA2BD", fontSize: ".74rem" }}>Os campos empresa, pessoa de contacto e telefone são necessários para preparar o pedido.</span>
+            </div>
+          </section>
         )}
 
         {tab === "publish" && (
