@@ -4350,6 +4350,85 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     notes: "Pequeno bar/restaurante local em Portela, associado a refeições cabo-verdianas e vinho produzido na ilha. Ficha comercial pública apresenta telefone e localização; confirmar diretamente atividade, contacto e serviços atuais."
   }
 
+,
+  {
+    id: "CV-NAT-0364",
+    name: "Casa Ramiro",
+    category: "Alojamento familiar, restauração, música tradicional e produtos locais",
+    island: "Fogo",
+    municipality: "Santa Catarina do Fogo",
+    location: "Chã das Caldeiras, ilha do Fogo, Cabo Verde",
+    phone: "+238 587 21 18 / +238 952 49 07",
+    email: "Ramiro.montrond10@gmail.com",
+    sourceUrl: "https://ilhadefogo.org/casa-ramiro/",
+    sourceLabel: "Rede Natour-Fogo · ficha individual de alojamento e produtos locais · consultada em 18-12-2026",
+    notes: "Negócio familiar que combina alojamento e espaço de convívio com música tradicional ao vivo do grupo Pai e Filhos Montrond. A ficha local também refere vinho Manecom, vinho Chã, café do Fogo, uvas passas e queijos. Contactos publicados pela Rede Natour-Fogo; confirmar atividade e serviços diretamente."
+  },
+  {
+    id: "CV-NAT-0365",
+    name: "Bar/Restaurante Escoral — Casa Bebe",
+    category: "Bar, restaurante e gastronomia local",
+    island: "Fogo",
+    municipality: "Santa Catarina do Fogo",
+    location: "Chã das Caldeiras, ilha do Fogo, Cabo Verde",
+    phone: "+238 977 12 33",
+    sourceUrl: "https://ilhadefogo.org/onde-ficar-comer-e-visitar/",
+    sourceLabel: "Rede Natour-Fogo · diretório de restaurantes e produtos locais · consultado em 18-12-2026",
+    notes: "Pequeno bar/restaurante identificado na rede turística local como Escoral — Casa Bebe. A ficha publica contacto telefónico e localização em Chã das Caldeiras. Confirmar nome comercial atual e atividade antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0366",
+    name: "Casa David",
+    category: "Alojamento familiar e apoio a visitantes",
+    island: "Fogo",
+    municipality: "Santa Catarina do Fogo",
+    location: "Chã das Caldeiras, ilha do Fogo, Cabo Verde",
+    phone: "+238 991 42 62 / +238 930 69 62",
+    email: "davidtchan87@gmail.com",
+    sourceUrl: "https://ilhadefogo.org/onde-ficar-comer-e-visitar/",
+    sourceLabel: "Rede Natour-Fogo · diretório de alojamentos · consultado em 18-12-2026",
+    notes: "Alojamento local listado na rede Natour-Fogo, com dois números de telefone e email publicados. Confirmar diretamente disponibilidade, nome do responsável e serviços atuais."
+  },
+  {
+    id: "CV-NAT-0367",
+    name: "Casa Alcindo",
+    category: "Alojamento familiar, refeições locais e apoio a caminhadas",
+    island: "Fogo",
+    municipality: "Santa Catarina do Fogo",
+    location: "Portela, Chã das Caldeiras, ilha do Fogo, Cabo Verde",
+    phone: "+238 992 14 09 / +238 929 94 87",
+    email: "casaalcindofogo@gmail.com",
+    sourceUrl: "https://ilhadefogo.org/onde-ficar-comer-e-visitar/",
+    sourceLabel: "Rede Natour-Fogo · diretório de alojamentos · consultado em 18-12-2026",
+    notes: "Alojamento familiar em Portela, com contacto telefónico e email publicados na rede local. Referências comerciais também associam a casa a refeições com produtos locais e apoio a caminhadas. Confirmar diretamente serviços e atividade."
+  },
+  {
+    id: "CV-NAT-0368",
+    name: "Casa Fernando",
+    category: "Alojamento familiar e turismo rural",
+    island: "Fogo",
+    municipality: "Santa Catarina do Fogo",
+    location: "Bangaeira, Chã das Caldeiras, ilha do Fogo, Cabo Verde",
+    phone: "+238 986 35 40 / +238 915 13 71 / +238 981 76 35",
+    email: "pauloand900@gmail.com",
+    sourceUrl: "https://ilhadefogo.org/onde-ficar-comer-e-visitar/",
+    sourceLabel: "Rede Natour-Fogo · diretório de alojamentos · consultado em 18-12-2026",
+    notes: "Alojamento local em Bangaeira, com três números de telefone e email publicados pela rede turística local. Confirmar diretamente responsável, disponibilidade e serviços atuais."
+  },
+  {
+    id: "CV-NAT-0369",
+    name: "Casa Lavra",
+    category: "Alojamento familiar e restauração",
+    island: "Fogo",
+    municipality: "Santa Catarina do Fogo",
+    location: "Portela, Chã das Caldeiras, ilha do Fogo, Cabo Verde",
+    phone: "+238 988 21 27 / +238 977 11 90",
+    email: "casadelavrafogo@hotmail.com",
+    sourceUrl: "https://ilhadefogo.org/onde-ficar-comer-e-visitar/",
+    sourceLabel: "Rede Natour-Fogo · diretório de alojamentos · consultado em 18-12-2026",
+    notes: "Pensão familiar em Portela. O diretório local publica dois números de telefone e email; referências comerciais associam o alojamento a serviço de restaurante e refeições típicas. Confirmar diretamente atividade e serviços."
+  }
+
 ];
 
 export const nationalProspectingResearchMeta = {
