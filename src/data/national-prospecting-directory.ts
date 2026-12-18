@@ -4602,6 +4602,56 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Ficha comercial pública em mapas · telefone e localização · consultado em 18-12-2026",
     notes: "Pequena unidade de alojamento em Tarrafal de Monte Trigo. Confirmar nome do responsável, atividade e serviços atuais.",
   }
+
+  {
+    id: "CV-NAT-0384",
+    name: "Beth d’Kinha — Trapiche e Restaurante",
+    category: "Produção artesanal de grogue, ponche, licores e restauração",
+    island: "Santo Antão",
+    municipality: "Paul",
+    location: "Eito, Vale do Paul, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 975 34 29",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Beth+d%27Kinha+Eito+Paul+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · contacto e localização · consultada em 18-12-2026",
+    notes: "Pequeno produtor tradicional de grogue em Eito, associado também a restaurante e à produção de ponche e licores de fruta. A ficha comercial pública apresenta telefone e localização. Confirmar diretamente atividade, visitas e produtos atualmente disponíveis."
+  },
+  {
+    id: "CV-NAT-0385",
+    name: "Agro-Comércio Fonseca Dias — Sociedade Unipessoal, Lda.",
+    category: "Produção agrícola e comércio agropecuário",
+    island: "Santo Antão",
+    municipality: "Porto Novo",
+    location: "Lagoa, Porto Novo, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 595 84 58",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Agro-Comercio+Fonseca+Dias+Lagoa+Porto+Novo+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · categoria agrícola, telefone e localização · consultada em 18-12-2026",
+    notes: "Entidade identificada publicamente na categoria de produção agrícola, localizada na zona de Lagoa, Porto Novo. A informação disponível não especifica culturas ou produtos; confirmar diretamente oferta, contacto e atividade."
+  },
+  {
+    id: "CV-NAT-0386",
+    name: "Casa Pedrina Djambai Tours",
+    category: "Alojamento rural, experiências culturais e turismo comunitário",
+    island: "Santo Antão",
+    municipality: "Ribeira Grande",
+    location: "Estrada de Figueiral, Coculi, Ribeira Grande, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 588 06 24",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Casa+Pedrina+Djambai+Tours+Coculi+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · contacto e localização · consultada em 18-12-2026",
+    notes: "Alojamento rural em Coculi associado a experiências de turismo cultural e imersão na vida local, com referência a caminhadas e gastronomia caseira. Confirmar diretamente serviços, disponibilidade e contacto."
+  },
+  {
+    id: "CV-NAT-0387",
+    name: "Pé d’Calipto",
+    category: "Café, bar e gastronomia tradicional",
+    island: "Santo Antão",
+    municipality: "Paul",
+    location: "Chã de João Vaz, Vale do Paul, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 958 73 24",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Pe+d%27Calipto+Cha+de+Joao+Vaz+Paul+Santo+Antao",
+    sourceLabel: "Ficha comercial pública em mapas · contacto, localização e categoria · consultada em 18-12-2026",
+    notes: "Pequeno café/bar local em Chã de João Vaz, associado a refeições caseiras e gastronomia cabo-verdiana. Confirmar diretamente atividade, horário e serviços atuais."
+  },
+
 ];
 
 export const nationalProspectingResearchMeta = {
