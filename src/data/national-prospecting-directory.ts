@@ -4848,6 +4848,67 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Ficha comercial pública em mapas · contacto e localização publicados · consultada em 18-12-2026",
     notes: "Pequena pensão familiar em Chã das Caldeiras, também associada a organização de visitas pela ilha, guias e transfers. A ficha comercial pública apresenta o telefone +238 999 99 18 e localização em Chã das Caldeiras. Confirmar diretamente nome comercial atual, serviços e contacto antes de abordagem."
   }
+,
+  {
+    id: "CV-NAT-0404",
+    name: "Kind Trip Cabo Verde",
+    category: "Operador turístico local, experiências guiadas e excursões",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Tarrafal, ilha de Santiago, Cabo Verde",
+    phone: "+238 972 76 75",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Kind+Trip+Cabo+Verde+Tarrafal",
+    sourceLabel: "Google Business Profile · ficha comercial com telefone e localização · consultada em 18-12-2026",
+    notes: "Pequeno prestador de serviços turísticos listado em Tarrafal. A ficha comercial pública apresenta o telefone +238 972 76 75 e localização em Tarrafal. Confirmar diretamente as experiências, idiomas e atividade atual."
+  },
+  {
+    id: "CV-NAT-0405",
+    name: "Apolo Tours",
+    category: "Excursões, passeios de barco, pesca desportiva e snorkeling",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Vila do Tarrafal, ilha de Santiago, Cabo Verde",
+    phone: "+238 522 13 41",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Apolo+Tours+Tarrafal+Santiago+Cabo+Verde",
+    sourceLabel: "Google Business Profile · ficha comercial com telefone e localização · consultada em 18-12-2026",
+    notes: "Pequeno operador local listado em Vila do Tarrafal. A ficha comercial descreve excursões, passeios de barco, pesca desportiva, snorkeling e caminhadas, e publica telefone +238 522 13 41. Confirmar diretamente disponibilidade e serviços."
+  },
+  {
+    id: "CV-NAT-0406",
+    name: "Li Fora Tours",
+    category: "Agência local de excursões e experiências turísticas",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Chão Bom, Tarrafal, ilha de Santiago, Cabo Verde",
+    phone: "+238 932 61 93",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Li+Fora+Tours+Chao+Bom+Tarrafal",
+    sourceLabel: "Google Business Profile · ficha comercial com telefone e localização · consultada em 18-12-2026",
+    notes: "Operador turístico local identificado em Chão Bom, próximo da vila do Tarrafal. A ficha comercial pública apresenta telefone +238 932 61 93. Confirmar diretamente catálogo de excursões, ponto de encontro e atividade atual."
+  },
+  {
+    id: "CV-NAT-0407",
+    name: "Tarrafal Travel Tours",
+    category: "Agência de viagens e serviços turísticos locais",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Praça do Tarrafal, ilha de Santiago, Cabo Verde",
+    phone: "+238 267 15 20",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Tarrafal+Travel+Tours+Tarrafal+Santiago+Cabo+Verde",
+    sourceLabel: "Google Business Profile · ficha comercial com telefone e localização · consultada em 18-12-2026",
+    notes: "Agência local listada na praça do Tarrafal. A ficha comercial pública apresenta telefone +238 267 15 20. Confirmar diretamente serviços, horário e atividade atual antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0408",
+    name: "Farol Tarrafal",
+    category: "Restaurante, cozinha cabo-verdiana e marisco",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Baía do Tarrafal, ilha de Santiago, Cabo Verde",
+    phone: "+238 911 31 11",
+    sourceUrl: "https://br.rotasgastronomicas.com/restaurante/farol-tarrafal-tarrafal-900861",
+    sourceLabel: "Rotas Gastronómicas · ficha de restaurante, telefone e localização · consultada em 18-12-2026",
+    notes: "Restaurante com esplanada e vista sobre a baía do Tarrafal, listado com pratos de peixe, marisco e cozinha local/internacional. A ficha pública apresenta telefone +238 911 31 11 e email de contacto; confirmar funcionamento e contacto antes de abordagem."
+  }
 
 ];
 
