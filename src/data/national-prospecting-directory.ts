@@ -4922,6 +4922,19 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://kabungosurfschool.cv/activities/fishing",
     sourceLabel: "Website oficial Kabungo · atividades e passeios de pesca; contacto corroborado em ficha comercial pública · consultado em 18-12-2026",
     notes: "Operador local associado a escola de surf e bar de praia. O website oficial publica passeios guiados de pesca tradicional com barco e tripulação, passeios de barco, bodyboard, kayak e paddle board. O telefone +238 937 53 54 consta da ficha comercial pública do estabelecimento; confirmar diretamente se é o canal atual de WhatsApp e contacto comercial."
+  },,
+
+  {
+    id: "CV-NAT-0410",
+    name: "Centro de Artes e Ofícios de Trás-os-Montes",
+    category: "Artesanato, cerâmica tradicional e formação/oficinas culturais",
+    island: "Santiago",
+    municipality: "Tarrafal",
+    location: "Trás-os-Montes, Achada Igreja, município do Tarrafal, Santiago, Cabo Verde",
+    phone: "+238 266 11 55",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Centro+de+Artes+e+Oficios+de+Tras+os+Montes+Tarrafal",
+    sourceLabel: "Ficha comercial pública em mapas · contacto e localização publicados · consultada em 18-12-2026",
+    notes: "Centro comunitário de artes e ofícios na comunidade de Trás-os-Montes, zona reconhecida pela tradição de cerâmica artesanal. A ficha comercial pública apresenta telefone +238 266 11 55 e localização em Trás-os-Montes. Confirmar diretamente a entidade gestora, horário, atividades disponíveis e atualidade do contacto antes da abordagem."
   },
 ];
 
