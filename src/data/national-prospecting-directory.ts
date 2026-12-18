@@ -4092,6 +4092,81 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Lista geral de ONG de Cabo Verde · 2021",
     notes: "Associação de agricultores, avicultores e pecuários, com atuação em desenvolvimento comunitário, ambiente e habitação social. Contactos publicados em 2021; confirmar se continuam ativos e identificar representante. Registada como organização comunitária, não como empresa."
   }
+,
+  {
+    id: "CV-NAT-0344",
+    name: "Ciza e Rose",
+    category: "Alojamento familiar, pensão e apoio a caminhadas do vulcão",
+    island: "Fogo",
+    municipality: "Santa Catarina do Fogo",
+    location: "Portela, Chã das Caldeiras, município de Santa Catarina do Fogo, ilha do Fogo, Cabo Verde",
+    phone: "+238 583 41 12",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Ciza+e+Rose+Portela+Cha+das+Caldeiras+Fogo",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 18-12-2026",
+    notes: "Alojamento familiar em Portela, associado a refeições locais e apoio/organização de caminhadas ao Pico do Fogo. Telefone e localização em ficha comercial pública; confirmar diretamente disponibilidade e serviços."
+  },
+  {
+    id: "CV-NAT-0345",
+    name: "Roca's Cabo Verde",
+    category: "Operador de turismo, caminhadas guiadas, passeios e transfers",
+    island: "Santo Antão",
+    municipality: "Paul",
+    location: "Cidade das Pombas, Paul, ilha de Santo Antão, Cabo Verde",
+    phone: "+238 973 74 00",
+    email: "rocascaboverde@gmail.com",
+    sourceUrl: "https://www.rocas.click/pt/contato",
+    sourceLabel: "Website oficial · consultado em 18-12-2026",
+    notes: "Operador local com propostas personalizadas, guias de caminhadas em Santo Antão e São Vicente, passeios de barco, snorkeling, tours culturais, alojamento e transporte."
+  },
+  {
+    id: "CV-NAT-0346",
+    name: "Mamiwata Eco Village",
+    category: "Alojamento ecológico, turismo sustentável e experiências rurais",
+    island: "Santo Antão",
+    municipality: "Porto Novo",
+    location: "Santo Antão, Cabo Verde",
+    phone: "+238 226 11 22",
+    email: "info@mamiwata-ecovillage.com",
+    sourceUrl: "https://www.mamiwata-ecovillage.com/",
+    sourceLabel: "Website oficial e contacto público · consultado em 18-12-2026",
+    notes: "Alojamento ecológico integrado em jardins e produção orgânica, com posicionamento de turismo sustentável. Contacto telefónico também publicado em vídeo institucional recente; confirmar localização detalhada e contacto antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0347",
+    name: "Casa Pirinha",
+    category: "Alojamento familiar e base para caminhadas vulcânicas",
+    island: "Fogo",
+    municipality: "Santa Catarina do Fogo",
+    location: "Portela, Chã das Caldeiras, ilha do Fogo, Cabo Verde",
+    phone: "+238 583 60 68",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Casa+Pirinha+Portela+Cha+das+Caldeiras+Fogo",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 18-12-2026",
+    notes: "Pequeno alojamento familiar em Portela, utilizado como base para caminhadas na caldeira e subida ao Pico do Fogo. Contacto e localização em ficha comercial pública; confirmar diretamente serviços e atividade."
+  },
+  {
+    id: "CV-NAT-0348",
+    name: "Eco Dive School Cabo Verde",
+    category: "Centro de mergulho, cursos de scuba e snorkeling",
+    island: "Sal",
+    municipality: "Sal",
+    location: "Praia António Sousa, Santa Maria, ilha do Sal, Cabo Verde",
+    phone: "+238 913 75 27",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Eco+Dive+School+Cabo+Verde+Santa+Maria+Sal",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 18-12-2026",
+    notes: "Centro de mergulho e snorkeling com base na Praia António Sousa, Santa Maria. Telefone e localização publicados em ficha comercial; confirmar diretamente cursos, saídas e disponibilidade."
+  },
+  {
+    id: "CV-NAT-0349",
+    name: "Kite Beach Water Sports Center",
+    category: "Escola e centro de desportos náuticos, kitesurf, wingfoil, surf e SUP",
+    island: "Sal",
+    municipality: "Sal",
+    location: "Kite Beach e Santa Maria, ilha do Sal, Cabo Verde",
+    phone: "+238 994 33 49",
+    sourceUrl: "https://www.kitebeachcaboverde.com/",
+    sourceLabel: "Website oficial · consultado em 18-12-2026",
+    notes: "Centro de desportos náuticos com base principal em Kite Beach e centros adicionais na baía de Santa Maria. Oferece kitesurf, wingfoil, surf, SUP, aluguer e armazenamento de equipamento; confirmar diretamente contacto e serviços."
+  }
 ]; 
 
 export const nationalProspectingResearchMeta = {
