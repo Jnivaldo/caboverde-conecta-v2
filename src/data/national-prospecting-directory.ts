@@ -5885,6 +5885,102 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://cabralmartins.com/pt/principal/",
     sourceLabel: "Website oficial Cabral & Martins; contacto também divulgado no canal público da empresa",
     notes: "Destilaria familiar de grogue artesanal com experiências de visita e atividade de restauração associada ao Cruzeiro Restaurante. Os contactos são publicados pela própria empresa; confirmar diretamente os serviços, disponibilidade e contacto atual antes de abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0489",
+    name: "Maria Évora — Helena Artes",
+    category: "Artesanato têxtil, bonecas de pano e lembranças culturais",
+    island: "Santiago",
+    municipality: "Ribeira Grande de Santiago",
+    location: "Oficina Helena Artes, Cidade Velha, Ribeira Grande de Santiago, Santiago, Cabo Verde",
+    phone: "+238 914 88 63",
+    sourceUrl: "https://www.ovpm.org/wp-content/uploads/2018/09/folleto-artesanos-cidade-velha-1.pdf",
+    sourceLabel: "Organização das Cidades Património Mundial · catálogo Artesãos e Empreendedores de Cidade Velha",
+    notes: "Perfil de artesã e contacto publicados no catálogo institucional de artesãos da Cidade Velha. O documento consultado é histórico (2018); confirmar se a oficina, produção e contacto continuam atuais."
+  },
+  {
+    id: "CV-NAT-0490",
+    name: "Andreza Produções Sociedade Unipessoal, LDA — Rua Banana",
+    category: "Produção artesanal de ponche e bebidas tradicionais",
+    island: "Santiago",
+    municipality: "Ribeira Grande de Santiago",
+    location: "Centro Cultural Cidade Velha, Rua Banana, Ribeira Grande de Santiago, Santiago, Cabo Verde",
+    phone: "+238 983 99 09",
+    sourceUrl: "https://www.ovpm.org/wp-content/uploads/2018/09/folleto-artesanos-cidade-velha-1.pdf",
+    sourceLabel: "Organização das Cidades Património Mundial · catálogo Artesãos e Empreendedores de Cidade Velha",
+    notes: "Catálogo institucional descreve produção e comercialização de ponche artesanal sob a marca Rua Banana. Contacto e atividade constam de documento histórico (2018); confirmar situação atual."
+  },
+  {
+    id: "CV-NAT-0491",
+    name: "Joana Évora — Artes Gráficas",
+    category: "Artesanato, pintura, estampagem têxtil e bijuteria",
+    island: "Santiago",
+    municipality: "Ribeira Grande de Santiago",
+    location: "Centro Cultural Cidade Velha, Ribeira Grande de Santiago, Santiago, Cabo Verde",
+    phone: "+238 996 84 29",
+    sourceUrl: "https://www.ovpm.org/wp-content/uploads/2018/09/folleto-artesanos-cidade-velha-1.pdf",
+    sourceLabel: "Organização das Cidades Património Mundial · catálogo Artesãos e Empreendedores de Cidade Velha",
+    notes: "Perfil de artesã e telefone publicados no catálogo institucional de artesãos da Cidade Velha. Informação histórica (2018); confirmar continuidade da atividade, ponto de venda e contacto."
+  },
+  {
+    id: "CV-NAT-0492",
+    name: "Victor Lopes — Fidjos di Ribeira Grande",
+    category: "Personalização de vestuário, estampagem e produtos promocionais",
+    island: "Santiago",
+    municipality: "Ribeira Grande de Santiago",
+    location: "Centro Cultural Cidade Velha, Ribeira Grande de Santiago, Santiago, Cabo Verde",
+    phone: "+238 976 53 32",
+    sourceUrl: "https://www.ovpm.org/wp-content/uploads/2018/09/folleto-artesanos-cidade-velha-1.pdf",
+    sourceLabel: "Organização das Cidades Património Mundial · catálogo Artesãos e Empreendedores de Cidade Velha",
+    notes: "Catálogo institucional identifica a atividade de estampagem personalizada e o Instagram Fidjos di Ribeira Grande. Contacto publicado em documento histórico (2018); confirmar atividade e canais atuais."
+  },
+  {
+    id: "CV-NAT-0493",
+    name: "Leonor Soares — Nonó",
+    category: "Cosmética artesanal, sabonetes naturais e produtos de higiene",
+    island: "Santiago",
+    municipality: "Ribeira Grande de Santiago",
+    location: "Centro Cultural Cidade Velha, Rua Banana, Ribeira Grande de Santiago, Santiago, Cabo Verde",
+    phone: "+238 525 72 64",
+    sourceUrl: "https://www.ovpm.org/wp-content/uploads/2018/09/folleto-artesanos-cidade-velha-1.pdf",
+    sourceLabel: "Organização das Cidades Património Mundial · catálogo Artesãos e Empreendedores de Cidade Velha",
+    notes: "Perfil de produtora artesanal e contacto publicados no catálogo institucional de artesãos da Cidade Velha. Documento histórico (2018); confirmar produção, ponto de venda e contacto atuais."
+  },
+  {
+    id: "CV-NAT-0494",
+    name: "Maria Tavares — Cooperativa SULADA",
+    category: "Artesanato, cosmética artesanal, corte e costura, sisal e doces",
+    island: "Santiago",
+    municipality: "Ribeira Grande de Santiago",
+    location: "São João Batista e Centro Cultural Cidade Velha, Ribeira Grande de Santiago, Santiago, Cabo Verde",
+    phone: "+238 955 61 11",
+    sourceUrl: "https://www.ovpm.org/wp-content/uploads/2018/09/folleto-artesanos-cidade-velha-1.pdf",
+    sourceLabel: "Organização das Cidades Património Mundial · catálogo Artesãos e Empreendedores de Cidade Velha",
+    notes: "Catálogo institucional associa a artesã à cooperativa SULADA, com sede em Gouveia, e indica exposição de produtos no Centro Cultural Cidade Velha. Contacto histórico (2018); confirmar atividade e ligação atual à cooperativa."
+  },
+  {
+    id: "CV-NAT-0495",
+    name: "Filomena Arlete — Confeitaria e Artesanato",
+    category: "Confeitaria artesanal, doces, geleias, bijuteria e acessórios",
+    island: "Santiago",
+    municipality: "Ribeira Grande de Santiago",
+    location: "Centro Cultural Cidade Velha, Ribeira Grande de Santiago, Santiago, Cabo Verde",
+    phone: "+238 920 82 66",
+    sourceUrl: "https://www.ovpm.org/wp-content/uploads/2018/09/folleto-artesanos-cidade-velha-1.pdf",
+    sourceLabel: "Organização das Cidades Património Mundial · catálogo Artesãos e Empreendedores de Cidade Velha",
+    notes: "Catálogo institucional descreve produção familiar de doces, geleias, bijuteria e acessórios para exposição e venda no Centro Cultural. Contacto histórico (2018); confirmar atividade e contacto atuais."
+  },
+  {
+    id: "CV-NAT-0496",
+    name: "HDCenter — Papelaria, Reprografia e Informática, LDA",
+    category: "Papelaria, impressão, reprografia e comércio de informática",
+    island: "Santiago",
+    municipality: "Ribeira Grande de Santiago",
+    location: "São Sebastião, Cidade Velha, Ribeira Grande de Santiago, Santiago, Cabo Verde",
+    phone: "+238 595 19 10",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=HDCenter+Papelaria+Reprografia+Informatica+Cidade+Velha+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados",
+    notes: "Ficha comercial pública em mapas apresenta telefone, designação e localização em São Sebastião. Confirmar diretamente atividade, serviços e contacto antes da abordagem comercial."
   }
 ];
 
