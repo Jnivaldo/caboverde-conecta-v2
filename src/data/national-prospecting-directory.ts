@@ -5486,7 +5486,6 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados · consultada em 18-12-2026",
     notes: "Pequena mercearia/deli identificada em diretório comercial como loja alimentar especializada, com telefone e localização publicados. Confirmar diretamente produtos disponíveis e atividade atual."
   },
-,
   {
     id: "CV-NAT-0456",
     name: "Minimarket Leonel & Domingas, LDA.",
@@ -5535,8 +5534,6 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Ficha comercial em mapas · telefone, categoria e localização publicados · consultada em 18-12-2026",
     notes: "Loja alimentar especializada em produtos congelados, com venda de carnes, pescado e outros artigos alimentares. A ficha pública apresenta o telefone +238 262 18 07 e localização por Plus Code WF8F+J47, Praia; confirmar diretamente catálogo e atividade atual."
   },
-
-,
   {
     id: "CV-NAT-0460",
     name: "Buzio Relax",
@@ -5670,8 +5667,7 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://dfave.com/cv/tarrafal/store/",
     sourceLabel: "Diretório comercial público DFAVE · nome, telefone e localização publicados · consultado em 18-12-2026",
     notes: "Ficha pública identifica estabelecimento em Achada Baixo. Confirmar diretamente designação, atividade atual e contacto antes de qualquer abordagem comercial."
-  },,
-
+  },
   {
     id: "CV-NAT-0471",
     name: "Praça Center Assomada",
@@ -5707,8 +5703,7 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://lojaonline.sita.cv/contactos/",
     sourceLabel: "Website oficial SITA · contacto e localização da loja publicados · consultado em 18-12-2026",
     notes: "Loja de Assomada identificada na página oficial de contactos da SITA. Confirmar diretamente horário, gama de produtos e contacto antes de abordagem comercial."
-  },,
-
+  },
   {
     id: "CV-NAT-0474",
     name: "Minimercado Princi",
@@ -5769,7 +5764,6 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados · consultada em 18-12-2026",
     notes: "Pequena mercearia identificada em Assomada por código de localização. Confirmar diretamente morada exata, atividade e contacto antes de abordagem comercial."
   },
-,
   {
     id: "CV-NAT-0479",
     name: "Farmácia Calheta São Miguel",
