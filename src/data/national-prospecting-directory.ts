@@ -6888,11 +6888,71 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Ficha pública Annbusinesscenter · FindGlocal · consultada em 18-12-2026",
     notes: "Ficha pública identifica loja de telemóveis na Praia e publica telefone. A morada é genérica; confirmar endereço, contacto e atividade atual diretamente antes de qualquer abordagem comercial."
   },
+  {
+    id: "CV-NAT-0572",
+    name: "Nha Stilo — Barbershop & Salão de Beleza",
+    category: "Barbearia, cabeleireiro e estética",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Edifício Morna, Praça Center, Palmarejo, Praia, Santiago, Cabo Verde",
+    phone: "+238 595 11 17",
+    sourceUrl: "https://nhastilo.cv/",
+    sourceLabel: "Website oficial Nha Stilo · contactos e localização · consultado em 18-12-2026",
+    notes: "Website oficial divulga serviços de barbearia, tranças, tratamentos capilares, manicure e pedicure, telefone e endereço no Praça Center. Confirmar contacto, horários e atividade atual antes de qualquer abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0573",
+    name: "Lucyafrodite Praia Cabo Verde",
+    category: "Salão de beleza e estética",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "WF5P+92J, Praia, Santiago, Cabo Verde",
+    phone: "+238 985 90 98",
+    sourceUrl: "https://www.africabizinfo.com/pt-CV/lucyafrodite-praia-cabo-verde-985-90-98",
+    sourceLabel: "AfricaBizInfo · ficha Lucyafrodite Praia Cabo Verde · consultada em 18-12-2026",
+    notes: "Ficha pública descreve serviços de cabeleireiro, manicure, pedicure e estética, e publica telefone e código de localização. Confirmar serviços atuais, contacto e atividade diretamente antes de qualquer abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0574",
+    name: "Kuale Miniz",
+    category: "Salão de beleza e cuidados capilares",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Rua do Paul, Praia, Santiago, Cabo Verde",
+    phone: "+238 593 88 60",
+    sourceUrl: "https://www.baraafrika.com/listings/kuale-miniz-praia",
+    sourceLabel: "BARA Afrika · ficha Kuale Miniz · consultada em 18-12-2026",
+    notes: "Ficha pública identifica salão de beleza e serviços de cuidados capilares, com endereço e telefone. Confirmar contacto, gama de serviços e atividade atual antes de qualquer abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0575",
+    name: "Ecv Electrónica De Cabo Verde",
+    category: "Venda e reparação de equipamentos eletrónicos",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Praia, Santiago, Cabo Verde",
+    phone: "+238 262 82 86",
+    sourceUrl: "https://www.paginasamarelas.cv/business-category/null/business-details/310121-ecv-electronica-de-cabo-verde",
+    sourceLabel: "Páginas Amarelas de Cabo Verde · ficha ECV Electrónica de Cabo Verde · consultada em 18-12-2026",
+    notes: "Ficha pública classifica a empresa em equipamentos e reparações eletrónicas e publica telefone e município, sem morada detalhada. Confirmar endereço, serviços, contacto e atividade atual antes de qualquer abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0576",
+    name: "Jovem Hair Salon e Cosmética Preta",
+    category: "Salão de cabeleireiro e cosmética",
+    island: "Santiago",
+    municipality: "Santa Catarina",
+    location: "Achada Riba, Assomada, Santa Catarina, Santiago, Cabo Verde",
+    phone: "+238 921 16 99",
+    sourceUrl: "https://www.beautynailhairsalons.com/CV/Praia/1663549257227908/Jovem-Hair-salon--e-Cosm%C3%A9tica-Preta",
+    sourceLabel: "BeautyNailHairSalons · ficha Jovem Hair Salon e Cosmética Preta · consultada em 18-12-2026",
+    notes: "Ficha pública identifica salão e loja de cosmética em Achada Riba, Assomada, com telefone. O diretório agrupa a ficha sob Praia, mas a localização descrita aponta para Assomada/Santa Catarina; confirmar município, endereço, contacto e atividade antes de qualquer abordagem comercial."
+  },
 ]; 
 
 export const nationalProspectingResearchMeta = {
   consultedAt: "2026-12-18",
-  scope: "Pesquisa nacional acumulativa de negócios e profissionais em todas as ilhas; rondas recentes reforçam a Praia com construção, engenharia, oficinas, bate-chapa, barbearias, reparação e comércio de telemóveis e serviços técnicos.",
+  scope: "Pesquisa nacional acumulativa de negócios e profissionais em todas as ilhas; rondas recentes reforçam a Praia com construção, engenharia, oficinas, reparação eletrónica, barbearias e salões de beleza, incluindo Assomada em Santiago.",
   inclusionRule: "Nome + telefone público + localização + URL direta da fonte consultada. Email e website próprio não são requisitos; fichas individuais de diretórios públicos podem servir de fonte.",
   limitation: "A inclusão regista informação comercial publicamente divulgada; não confirma contacto funcional, atividade atual, licença, parceria ou intenção de anunciar.",
 };
