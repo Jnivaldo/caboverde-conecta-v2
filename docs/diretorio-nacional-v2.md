@@ -65,3 +65,24 @@ A decisão comercial aprovada é **Página Premium — 2.000 CVE/mês**. Não re
 - Os módulos de investigação continuam sem ligação à homepage e sem importação para Supabase.
 - As PRs #100 e #101 permanecem abertas e em Draft.
 - Build, TypeScript e validação visual da nova branch ainda têm de ser executados; não considerar esta consolidação pronta para produção.
+
+### Auditoria técnica do fluxo comercial — 18/12/2026
+
+A revisão de código identificou dependências que impedem uma simples troca de texto ou preço:
+
+- O formulário de publicação consulta `get_launch_campaign_status`, calcula as vagas restantes e escolhe entre `submit_listing` e `submit_paid_listing`.
+- A função `submit_listing` ainda reserva uma das 50 vagas e cria o anúncio com `free_launch`; a função `submit_paid_listing` rejeita a submissão enquanto ainda existirem vagas da campanha. Portanto, a campanha faz parte da lógica transacional da base de dados, não apenas da interface.
+- A migração `20261126200000_secure_listing_payment_workflow.sql` define pagamentos por anúncio com valor fixo inicial de 1.500 CVE. A migração `20261128084728_admin_revenue_summary_and_payment_amounts.sql` limita os valores aceites para pagamentos por anúncio a 1.500 ou 2.500 CVE.
+- A tabela e a função de pedidos de destaque Premium também têm valores e duração próprios (incluindo 2.500 CVE/30 dias e 1.000 CVE para atualizações adicionais em partes da interface). Estes pedidos não são a mesma coisa que a Página Premium mensal.
+- O componente `ListingPaymentsPanel` cria pedidos de pagamento através de RPC, apresenta códigos CVC e permite confirmação administrativa. O fluxo exige que os montantes e as regras do servidor sejam coerentes com o que a interface promete.
+
+**Decisão pendente antes de alterar o modelo de pagamentos:** confirmar se a Página Premium a 2.000 CVE/mês substitui os pagamentos por anúncio e os destaques pagos, ou se é um produto separado. Não inferir esta relação nem criar novos preços, benefícios, prazos, renovações ou regras de ativação.
+
+Até essa decisão, manter intactas as RPCs e tabelas de pagamento, não criar pagamentos fictícios e não executar migrações na base de dados.
+
+### Validação técnica atualizada
+
+- A execução GitHub Actions nº 128, no commit `f86d5b7ba0431d2335155385e5d6a6bb9801011e`, concluiu com sucesso: TypeScript e build Vite aprovados.
+- A correção incluiu sete separadores em falta no diretório interno e a tipagem opcional dos campos `email` e `website` de prospeção.
+- Ainda não foi encontrado um deployment Preview Vercel para este commit; a validação visual desktop/mobile permanece pendente.
+- A PR continua em Draft e não foi integrada na `main`.
