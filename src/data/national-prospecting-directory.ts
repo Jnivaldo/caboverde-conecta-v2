@@ -5486,6 +5486,55 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados · consultada em 18-12-2026",
     notes: "Pequena mercearia/deli identificada em diretório comercial como loja alimentar especializada, com telefone e localização publicados. Confirmar diretamente produtos disponíveis e atividade atual."
   },
+,
+  {
+    id: "CV-NAT-0456",
+    name: "Minimarket Leonel & Domingas, LDA.",
+    category: "Minimercado e comércio alimentar de proximidade",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Zona Marrocos, Achada Grande Trás, Praia, Santiago",
+    phone: "+238 526 50 43",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Minimarket+Leonel+Domingas+Zona+Marrocos+Achada+Grande+Tras+Praia",
+    sourceLabel: "Ficha comercial em mapas · telefone, localização e horário publicados · consultada em 18-12-2026",
+    notes: "Minimercado de bairro localizado na Zona Marrocos, Achada Grande Trás. A ficha pública apresenta telefone +238 526 50 43 e informação de funcionamento. Confirmar diretamente atividade, catálogo e contacto comercial antes da abordagem."
+  },
+  {
+    id: "CV-NAT-0457",
+    name: "L’Émotion Boulangerie",
+    category: "Padaria, pastelaria artesanal e cafetaria",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Rua da Cidade da Praia, Palmarejo, Praia, Santiago",
+    phone: "+238 347 72 45",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=L%27Emotion+Boulangerie+Palmarejo+Praia",
+    sourceLabel: "Ficha comercial em mapas · telefone, categoria e localização publicados · consultada em 18-12-2026",
+    notes: "Padaria e pastelaria de estilo artesanal na zona de Palmarejo, com oferta de pão, viennoiseries, pastelaria e café. A ficha pública apresenta o telefone +238 347 72 45; confirmar diretamente produtos e atividade atual."
+  },
+  {
+    id: "CV-NAT-0458",
+    name: "Atelier Pimentel",
+    category: "Pastelaria, confeitaria e cafetaria",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "Palmarejo, Praia, Santiago",
+    phone: "+238 262 06 02",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Atelier+Pimentel+Palmarejo+Praia+Cabo+Verde",
+    sourceLabel: "Ficha comercial em mapas · telefone, categoria e localização publicados · consultada em 18-12-2026",
+    notes: "Estabelecimento de pastelaria/confeitaria e café em Palmarejo. A ficha pública apresenta o telefone +238 262 06 02 e referências a encomendas de bolos e entregas programadas para eventos; confirmar diretamente os serviços atuais."
+  },
+  {
+    id: "CV-NAT-0459",
+    name: "Boutique dos Congelados",
+    category: "Comércio alimentar especializado e produtos congelados",
+    island: "Santiago",
+    municipality: "Praia",
+    location: "WF8F+J47, Praia, Santiago",
+    phone: "+238 262 18 07",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Boutique+dos+Congelados+WF8F+J47+Praia",
+    sourceLabel: "Ficha comercial em mapas · telefone, categoria e localização publicados · consultada em 18-12-2026",
+    notes: "Loja alimentar especializada em produtos congelados, com venda de carnes, pescado e outros artigos alimentares. A ficha pública apresenta o telefone +238 262 18 07 e localização por Plus Code WF8F+J47, Praia; confirmar diretamente catálogo e atividade atual."
+  },
 
 ];
 
