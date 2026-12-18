@@ -20,7 +20,7 @@ create table if not exists public.professional_page_subscriptions (
   starts_at timestamptz,
   ends_at timestamptz,
   admin_note text,
-  reviewed_by uuid references auth.users(id) on delete set null,
+  reviewed_by uuid references auth.users(id) on delete restrict,
   reviewed_at timestamptz,
   created_at timestamptz not null default now(),
   constraint professional_page_subscriptions_review_state check (
@@ -182,7 +182,7 @@ begin
     raise exception 'FORBIDDEN';
   end if;
 
-  if p_decision not in ('confirm', 'reject') then
+  if p_decision is null or p_decision not in ('confirm', 'reject') then
     raise exception 'INVALID_DECISION';
   end if;
 
