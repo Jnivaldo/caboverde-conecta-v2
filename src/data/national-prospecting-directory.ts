@@ -5769,11 +5769,96 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados · consultada em 18-12-2026",
     notes: "Pequena mercearia identificada em Assomada por código de localização. Confirmar diretamente morada exata, atividade e contacto antes de abordagem comercial."
   },
+,
+  {
+    id: "CV-NAT-0479",
+    name: "Farmácia Calheta São Miguel",
+    category: "Farmácia e comércio de produtos de saúde",
+    island: "Santiago",
+    municipality: "São Miguel",
+    location: "Calheta de São Miguel, Santiago, Cabo Verde",
+    phone: "+238 273 22 33 / +238 998 19 98",
+    sourceUrl: "https://www.eris.cv/index.php/institucional-eris/42-setor-farmaceutico/farmacias-de-servico/349-farmacias-de-servico-regime-de-chamadas",
+    sourceLabel: "ERIS · lista pública de farmácias e contactos",
+    notes: "Farmácia identificada pela entidade reguladora ERIS na localidade de Calheta de São Miguel. Confirmar diretamente horário, contacto e atividade antes de abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0480",
+    name: "Farmácia Pedra Badejo",
+    category: "Farmácia e comércio de produtos de saúde",
+    island: "Santiago",
+    municipality: "Santa Cruz",
+    location: "Pedra Badejo, Santa Cruz, Santiago, Cabo Verde",
+    phone: "+238 269 23 02 / +238 977 01 53 / +238 987 41 31",
+    sourceUrl: "https://www.eris.cv/index.php/institucional-eris/42-setor-farmaceutico/farmacias-de-servico/349-farmacias-de-servico-regime-de-chamadas",
+    sourceLabel: "ERIS · lista pública de farmácias e contactos",
+    notes: "Farmácia identificada pela ERIS em Santa Cruz. Confirmar diretamente horário, contacto e atividade antes de abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0481",
+    name: "Farmácia Joseana",
+    category: "Farmácia e comércio de produtos de saúde",
+    island: "Santiago",
+    municipality: "São Domingos",
+    location: "São Domingos, Santiago, Cabo Verde",
+    phone: "+238 268 22 22 / +238 979 93 94",
+    sourceUrl: "https://www.eris.cv/index.php/institucional-eris/42-setor-farmaceutico/farmacias-de-servico/349-farmacias-de-servico-regime-de-chamadas",
+    sourceLabel: "ERIS · lista pública de farmácias e contactos",
+    notes: "Farmácia identificada pela ERIS no concelho de São Domingos. Confirmar diretamente horário, contacto e atividade antes de abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0482",
+    name: "Farmácia Botânica",
+    category: "Farmácia e comércio de produtos de saúde",
+    island: "Santiago",
+    municipality: "São Lourenço dos Órgãos",
+    location: "João Teves, São Lourenço dos Órgãos, Santiago, Cabo Verde",
+    phone: "+238 271 10 47 / +238 937 45 76",
+    sourceUrl: "https://www.eris.cv/index.php/institucional-eris/42-setor-farmaceutico/farmacias-de-servico/349-farmacias-de-servico-regime-de-chamadas",
+    sourceLabel: "ERIS · lista pública de farmácias e contactos; localização corroborada por saude.cv",
+    notes: "Farmácia identificada pela ERIS no concelho de São Lourenço dos Órgãos; o diretório saude.cv situa-a em João Teves. Confirmar diretamente horário, contacto e atividade."
+  },
+  {
+    id: "CV-NAT-0483",
+    name: "3F Investimentos & Comércio Náutica, LDA",
+    category: "Náutica, pesca, construção e reparação de embarcações",
+    island: "Santiago",
+    municipality: "Santa Cruz",
+    location: "Porto Acima, Pedra Badejo, Santa Cruz, Santiago, Cabo Verde",
+    phone: "+238 520 32 09",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=3F+Investimentos+Comercio+Nautica+Pedra+Badejo+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone, categoria e localização publicados",
+    notes: "Negócio náutico identificado na zona de Pedra Badejo, com fornecimento de materiais e serviços associados a embarcações. Confirmar diretamente atividade, serviços e contacto comercial."
+  },
+  {
+    id: "CV-NAT-0484",
+    name: "Upranimal, LDA — Posto de venda São Domingos",
+    category: "Comércio agropecuário, pintos e produtos para criação animal",
+    island: "Santiago",
+    municipality: "São Domingos",
+    location: "Várzea da Igreja, São Domingos, Santiago, Cabo Verde",
+    phone: "+238 954 81 12",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Upranimal+Posto+de+Venda+Sao+Domingos+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · contacto e localização publicados",
+    notes: "Posto de venda local associado à Upranimal. A ficha pública divulga contacto para o ponto de São Domingos; confirmar diretamente produtos, atividade e contacto."
+  },
+  {
+    id: "CV-NAT-0485",
+    name: "Pastel de Milho",
+    category: "Restauração, pastelaria tradicional e bar",
+    island: "Santiago",
+    municipality: "São Domingos",
+    location: "Várzea da Igreja, São Domingos, Santiago, Cabo Verde",
+    phone: "+238 974 41 46",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Pastel+De+Milho+Sao+Domingos+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone, categoria e localização publicados",
+    notes: "Estabelecimento associado à venda de pastel de milho, especialidade local. Confirmar diretamente designação comercial, horário, atividade e contacto."
+  }
 ];
 
 export const nationalProspectingResearchMeta = {
   consultedAt: "2026-12-18",
-  scope: "Pesquisa nacional acumulativa: turismo, comércio, engenharia, construção, imobiliária, tecnologia, microfinanças, produtos locais, alojamento, restauração e serviços, com cobertura progressiva de todas as ilhas. Foco reforçado em turismo local e experiências nas ilhas do Sal, Boa Vista, Fogo (Chã das Caldeiras), Santo Antão e Santiago (Tarrafal).",
+  scope: "Pesquisa nacional acumulativa: turismo, comércio, engenharia, construção, imobiliária, tecnologia, microfinanças, produtos locais, alojamento, restauração e serviços, com cobertura progressiva de todas as ilhas. Foco progressivo em todas as ilhas e concelhos; ronda atual reforça São Miguel, Santa Cruz, São Domingos e São Lourenço dos Órgãos, em Santiago.",
   inclusionRule: "Nome + telefone + localização. Email, website e fonte institucional não são requisitos.",
   limitation: "A inclusão regista informação comercial publicamente divulgada; não confirma contacto funcional, atividade atual, licença, parceria ou intenção de anunciar.",
 };
