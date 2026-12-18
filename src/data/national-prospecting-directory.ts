@@ -4960,6 +4960,55 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados · consultada em 18-12-2026",
     notes: "Espaço cultural comunitário identificado em Tarrafal, com atividades associadas a exposições e iniciativas artísticas. A ficha pública apresenta telefone +238 932 91 69 e localização em Tarrafal. Confirmar diretamente entidade responsável, programação, serviços e disponibilidade para divulgação."
   },
+
+  {
+    id: "CV-NAT-0413",
+    name: "Kite Verde",
+    category: "Escola de kitesurf, wingfoil e surf; aluguer de equipamento",
+    island: "Sal",
+    municipality: "Sal",
+    location: "Rua 15 de Agosto 709, Santa Maria, ilha do Sal, Cabo Verde",
+    phone: "+238 976 08 19",
+    sourceUrl: "https://lets-kite.com/en/listing/school/457/kite-verde",
+    sourceLabel: "Let's Kite · ficha de escola, morada e contacto telefónico publicados · consultada em 18-12-2026",
+    notes: "Escola de desportos náuticos em Santa Maria, apresentada como equipa suíça e cabo-verdiana. A ficha pública indica aulas privadas ou semiprivadas de kitesurf, wingfoil e surf, aluguer de equipamento e telefone +238 976 08 19. Confirmar diretamente atividade atual, modalidades disponíveis e contacto antes da abordagem."
+  },
+  {
+    id: "CV-NAT-0414",
+    name: "Kabu Experiences",
+    category: "Operador de experiências turísticas, passeios marítimos e excursões",
+    island: "Sal",
+    municipality: "Sal",
+    location: "Rua de Cidade da Maia, Santa Maria, ilha do Sal, Cabo Verde",
+    phone: "+238 997 77 73",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Kabu+Experiences+Santa+Maria+Sal+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados · consultada em 18-12-2026",
+    notes: "Operador de experiências em Santa Maria, com atividades descritas publicamente como cruzeiros de catamarã, passeios ao pôr do sol e experiências de quadriciclo. A ficha comercial apresenta telefone +238 997 77 73 e morada na Rua de Cidade da Maia. Confirmar diretamente catálogo, ponto de partida e atividade atual."
+  },
+  {
+    id: "CV-NAT-0415",
+    name: "Cuba Libre Sailing Trips",
+    category: "Passeios de vela, charter náutico e excursões marítimas",
+    island: "Sal",
+    municipality: "Sal",
+    location: "Cais de Santa Maria, ilha do Sal, Cabo Verde; ponto de encontro indicado também no Bikini Beach Club ou Colonial Café",
+    phone: "+238 997 93 06",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Cuba+Libre+Sailing+Trips+Santa+Maria+Sal+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · contacto e ponto de operação publicados · consultada em 18-12-2026",
+    notes: "Operador de passeios à vela em Santa Maria, com oferta publicada de saídas de meio dia e dia inteiro, experiências privadas e passeios em veleiros e catamarã. A ficha comercial apresenta telefone +238 997 93 06. Confirmar diretamente embarcações em operação, horários, ponto de encontro e atividade atual."
+  },
+  {
+    id: "CV-NAT-0416",
+    name: "Catamaran Makaira — Sal Island",
+    category: "Passeios de catamarã e experiências náuticas",
+    island: "Sal",
+    municipality: "Sal",
+    location: "Rua Amílcar Cabral, Santa Maria, ilha do Sal, Cabo Verde",
+    phone: "+238 970 08 99",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Catamaran+Makaira+Santa+Maria+Sal+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados · consultada em 18-12-2026",
+    notes: "Operador de passeios de catamarã em Santa Maria, com experiências partilhadas e privadas, navegação costeira e paragens para banho ou snorkeling. A ficha comercial apresenta telefone +238 970 08 99 e localização na Rua Amílcar Cabral. Confirmar diretamente ponto de embarque, modalidades e atividade atual."
+  },
 ];
 
 export const nationalProspectingResearchMeta = {
