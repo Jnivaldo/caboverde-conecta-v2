@@ -15,6 +15,8 @@ export type NationalProspect = {
   municipality: string;
   location: string;
   phone: string;
+  email?: string;
+  website?: string;
   sourceUrl: string;
   sourceLabel: string;
   notes: string;
