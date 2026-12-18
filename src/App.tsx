@@ -9,36 +9,42 @@ type SiteLanguage = "pt" | "en" | "fr" | "es";
 const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   pt: {},
   en: {
-    "Campanha de lançamento: até 50 anúncios gratuitos · 3 meses · Após campanha: 1.500 CVE":"Launch campaign: up to 50 free listings · 3 months · After campaign: CVE 1,500",
+    "Anúncios gratuitos · Página Premium: 2.000 CVE/mês por empresa":"Free listings · Premium Page: CVE 2,000/month per company",
     "Minha Conta":"My Account","Loja Conecta":"Connect Shop","Os Meus Anúncios":"My Listings","Página Profissional":"Professional Page","Início":"Home","Publicar Anúncio":"Post a Listing","Procuro & Ofereço":"Requests & Offers","Encomendas & Rotas":"Deliveries & Routes","Administração":"Administration",
     "A verificar sessão...":"Checking session...","Sessão iniciada":"Signed in","Não autenticado":"Not signed in","A carregar notificações…":"Loading notifications…",
     "O mercado digital de Cabo Verde":"Cabo Verde's digital marketplace","A plataforma de anúncios de Cabo Verde":"Cabo Verde's marketplace for listings",
     "A maior plataforma digital de conexões, negócios e oportunidades de Cabo Verde.":"The largest digital platform for connections, business and opportunities in Cabo Verde.",
     "Alojamentos, restaurantes, transportes, construção e imóveis — tudo num só lugar.":"Accommodation, restaurants, transport, construction and property — all in one place.",
     "Página Profissional Premium":"Premium Business Page",
+    "3. Publicação e Página Premium":"3. Publication et page Premium",
+    "A publicação de anúncios é gratuita. Não existe pagamento por anúncio nem por serviço.":"La publication des annonces est gratuite. Aucun frais par annonce ou service.",
+    "A Página Premium é opcional e custa 2.000 CVE por mês, por empresa. Uma única subscrição cobre todos os anúncios e serviços associados à página dessa empresa.":"La page Premium est facultative et coûte 2 000 CVE par mois et par entreprise. Un seul abonnement couvre toutes les annonces et tous les services liés à cette page.",
     "Dê presença própria à sua empresa no diretório nacional.":"Give your business its own presence in the national directory.",
     "2.000 CVE / mês":"CVE 2,000 / month",
+    "3. Publicação e Página Premium":"3. Publication and Premium Page",
+    "A publicação de anúncios é gratuita. Não existe pagamento por anúncio nem por serviço.":"Listing publication is free. There is no per-listing or per-service fee.",
+    "A Página Premium é opcional e custa 2.000 CVE por mês, por empresa. Uma única subscrição cobre todos os anúncios e serviços associados à página dessa empresa.":"The Premium Page is optional and costs CVE 2,000 per month per company. One subscription covers all listings and services associated with that company page.",
     "Perfil próprio, contactos diretos, serviços, fotografias e localização.":"Dedicated profile, direct contacts, services, photos and location.",
-    "Ativação após confirmação manual da transferência. Renovação mensal com 7 dias de tolerância.":"Activation after manual transfer confirmation. Monthly renewal with a 7-day grace period.",
+    "Ativação Premium após confirmação manual do pagamento. Cada empresa tem uma subscrição própria.":"Premium activation after manual payment confirmation. Each company has its own subscription.",
     "Conhecer a Página Profissional":"Explore the Professional Page",
     "Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.":"Properties, vehicles, products, services and opportunities — all in one place.",
     "BREVEMENTE":"COMING SOON",
     "Uma plataforma premium de alojamento está a chegar a Cabo Verde.":"A premium accommodation platform is coming to Cabo Verde.",
     "Apenas 7% de comissão sobre o faturamento mensal do seu alojamento.":"Just 7% commission on your accommodation’s monthly revenue.",
     "Proprietários de alojamento: preparem-se para conhecer uma nova oportunidade.":"Accommodation owners: get ready to discover a new opportunity.",
-    "Campanha de lançamento":"Launch campaign","50 anúncios gratuitos · 3 meses":"50 free listings · 3 months","vagas gratuitas restantes":"free spots remaining",
-    "Garanta uma das 50 vagas de lançamento e publique o seu anúncio gratuitamente durante 3 meses.":"Claim one of the first 50 launch spots and publish your listing free for 3 months.",
-    "Vagas já utilizadas":"Spots already used","0 vagas":"0 spots","50 vagas":"50 spots","% preenchido":"% filled",
-    "anúncio(s) publicado(s) neste momento":"listing(s) currently published","Após os 3 meses gratuitos:":"After the 3 free months:","por anúncio":"per listing",
+    "Publicação gratuita":"Free publication",
+    "Publique anúncios gratuitamente. A Página Premium é opcional e custa 2.000 CVE por mês, por empresa.":"Publish listings for free. The Premium Page is optional and costs CVE 2,000 per month, per company.",
+    
+    
     "Todas as categorias":"All categories","Todas as subcategorias":"All subcategories","Todas as ilhas":"All islands","Todos os concelhos":"All municipalities",
     "Categoria":"Category","Subcategoria":"Subcategory","Ilha":"Island","Concelho":"Municipality","Preço mínimo":"Minimum price","Preço máximo":"Maximum price","Ordenar anúncios":"Sort listings",
     "Entre na sua conta para consultar os anúncios associados ao seu perfil em qualquer dispositivo.":"Sign in to view listings associated with your profile on any device.",
     "A verificar sessão segura...":"Checking secure session...","Consulte estados, edite publicações e acompanhe os seus destaques.":"Check statuses, edit listings and follow your featured promotions.",
     "SUBMISSÃO DE ANÚNCIO":"LISTING SUBMISSION",
-    "Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios gratuitos são publicados automaticamente; a equipa poderá analisá-los depois e pedir melhorias. O pagamento dos anúncios pagos continua sujeito a confirmação.":"Publish with just four essentials: title, at least one photo, location and contact details. Free listings are published automatically; our team may review them later and request improvements. Paid listings are published after payment confirmation.",
+    "Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios são gratuitos e podem ser analisados pela equipa depois da publicação.":"Publish with four essentials: title, at least one photo, location and contact details. Listings are free and may be reviewed by our team after publication.",
     "Anúncio submetido com sucesso!":"Listing submitted successfully!",
     "O anúncio fica visível imediatamente e recebe a indicação «Novo anúncio» durante 24 horas. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário.":"Your listing is visible immediately and marked “New listing” for 24 hours. Our team may review it later and notify you if improvements are needed.",
-    "O anúncio será publicado depois da confirmação do pagamento e da validação dos quatro elementos essenciais.":"Your listing will be published after payment is confirmed and the four essential details are validated.",
+    
     "Continuar":"Continue",
     "1. Dados Principais e Localização":"1. Main Details and Location",
     "Título do anúncio (ex.: Moradia T2 no Tarrafal)":"Listing title (e.g. 2-bedroom house in Tarrafal)",
@@ -57,15 +63,15 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "2. Fotografias":"2. Photos",
     "É necessária pelo menos uma fotografia. Vídeos são opcionais.":"At least one photo is required. Videos are optional.",
     "A carregar gestor de fotografias…":"Loading photo manager…",
-    "3. Tipo de anúncio e preço":"3. Listing type and price",
-    "Os primeiros 50 anúncios Normais são gratuitos durante 3 meses a partir da publicação. Após esse período, a renovação custa 1.500 CVE por anúncio.":"The first 50 Standard listings are free for 3 months from publication. After that, renewal costs CVE 1,500 per listing.",
-    "Durante a campanha, os destaques Premium são atribuídos gratuitamente pela administração a anúncios selecionados.":"During the campaign, Premium highlights are assigned free of charge by the administration to selected listings.",
-    "Depois de esgotadas as 50 vagas gratuitas, cada anúncio Normal custa 1.500 CVE por 30 dias. O anúncio Premium custa 2.500 CVE por 30 dias.":"Once the 50 free launch spots are filled, Standard listings cost CVE 1,500 per 30 days. Premium listings cost CVE 2,500 per 30 days.",
-    "Anúncio Normal — 1.500 CVE":"Standard Listing — 1,500 CVE",
-    "Publicação durante 30 dias":"Published for 30 days",
-    "Anúncio Premium — 2.500 CVE":"Premium Listing — 2,500 CVE",
-    "Mais visibilidade e destaque durante 30 dias":"More visibility and prominence for 30 days",
-    "Depois de submeter, aceda a Minha Conta para gerar o código CVC e efetuar a transferência. A publicação fica pendente até à confirmação do pagamento e moderação.":"After submitting, go to My Account to generate your CVC code and make the transfer. Publication remains pending until payment confirmation and moderation.",
+    "3. Publicação e Página Premium":"3. Publication and Premium Page",
+    
+    
+    
+    
+    
+    
+    
+    
     "Pré-visualização do anúncio":"Listing preview",
     "Veja como os dados principais ficarão antes de publicar.":"See how the main details will look before publishing.",
     "Ocultar pré-visualização":"Hide preview",
@@ -476,7 +482,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Outras oportunidades": "Other opportunities",
   },
   fr: {
-    "Campanha de lançamento: até 50 anúncios gratuitos · 3 meses · Após campanha: 1.500 CVE":"Campagne de lancement : jusqu’à 50 annonces gratuites · 3 mois · Après les 3 mois gratuits : 1 500 CVE",
+    "Anúncios gratuitos · Página Premium: 2.000 CVE/mês por empresa":"Annonces gratuites · Page Premium : 2 000 CVE/mois par entreprise",
     "Minha Conta":"Mon compte","Os Meus Anúncios":"Mes annonces","Página Profissional":"Page professionnelle","Início":"Accueil","Publicar Anúncio":"Publier une annonce","Procuro & Ofereço":"Demandes et offres","Encomendas & Rotas":"Livraisons et itinéraires","Administração":"Administration",
     "Ver opções anteriores":"Voir les options précédentes","Ver mais opções":"Voir plus d’options","Mais recentes":"Les plus récents","Preço mais baixo":"Prix le plus bas","Preço mais alto":"Prix le plus élevé","✦ DESTAQUE PREMIUM":"✦ À LA UNE PREMIUM","EM DESTAQUE":"À LA UNE","Alternativa relacionada":"Résultat associé","Preço sob consulta":"Prix sur demande",
     "Experimente alterar as palavras, aumentar o intervalo de preço ou retirar alguns filtros. Os resultados de Procuro & Ofereço, quando existirem, aparecem separadamente acima.": "Essayez de modifier vos mots-clés, d’élargir la fourchette de prix ou de supprimer certains filtres. Les résultats de Demandes & Offres, le cas échéant, apparaîtront séparément ci-dessus.",
@@ -894,8 +900,11 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Outras oportunidades": "Autres opportunités",
   },
   es: {
-    "Campanha de lançamento: até 50 anúncios gratuitos · 3 meses · Após campanha: 1.500 CVE":"Campaña de lanzamiento: hasta 50 anuncios gratis · 3 meses · Después de los 3 meses gratis: 1.500 CVE",
-    "Minha Conta":"Mi cuenta","Os Meus Anúncios":"Mis anuncios","Página Profissional":"Página profesional","Início":"Inicio","Publicar Anúncio":"Publicar anuncio","Procuro & Ofereço":"Busco y ofrezco","Encomendas & Rotas":"Envíos y rutas","Administração":"Administración",
+    "Anúncios gratuitos · Página Premium: 2.000 CVE/mês por empresa":"Anuncios gratuitos · Página Premium: 2.000 CVE/mes por empresa",
+    "Minha Conta":"Mi cuenta","Os Meus Anúncios":"Mis anuncios","Página Profissional":"Página profesional",
+    "3. Publicação e Página Premium":"3. Publicación y Página Premium",
+    "A publicação de anúncios é gratuita. Não existe pagamento por anúncio nem por serviço.":"La publicación de anuncios es gratuita. No hay cargos por anuncio ni por servicio.",
+    "A Página Premium é opcional e custa 2.000 CVE por mês, por empresa. Uma única subscrição cobre todos os anúncios e serviços associados à página dessa empresa.":"La Página Premium es opcional y cuesta 2.000 CVE al mes por empresa. Una suscripción cubre todos los anuncios y servicios asociados a esa página.","Início":"Inicio","Publicar Anúncio":"Publicar anuncio","Procuro & Ofereço":"Busco y ofrezco","Encomendas & Rotas":"Envíos y rutas","Administração":"Administración",
     "Ver opções anteriores":"Ver opciones anteriores","Ver mais opções":"Ver más opciones","Mais recentes":"Más recientes","Preço mais baixo":"Precio más bajo","Preço mais alto":"Precio más alto","✦ DESTAQUE PREMIUM":"✦ DESTACADO PREMIUM","EM DESTAQUE":"DESTACADO","Alternativa relacionada":"Resultado relacionado","Preço sob consulta":"Precio a consultar",
     "Experimente alterar as palavras, aumentar o intervalo de preço ou retirar alguns filtros. Os resultados de Procuro & Ofereço, quando existirem, aparecem separadamente acima.": "Pruebe a cambiar las palabras, ampliar el rango de precios o quitar algunos filtros. Los resultados de Busco y Ofrezco, si los hay, aparecerán por separado arriba.",
     "Os anúncios aprovados aparecerão aqui. Entretanto, pode explorar Procuro & Ofereço para encontrar oportunidades.": "Los anuncios aprobados aparecerán aquí. Mientras tanto, explore Busco y Ofrezco para encontrar oportunidades.",
