@@ -5981,6 +5981,126 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://www.google.com/maps/search/?api=1&query=HDCenter+Papelaria+Reprografia+Informatica+Cidade+Velha+Cabo+Verde",
     sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados",
     notes: "Ficha comercial pública em mapas apresenta telefone, designação e localização em São Sebastião. Confirmar diretamente atividade, serviços e contacto antes da abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0497",
+    name: "Livraria Terra Nova",
+    category: "Livraria, papelaria e material escolar",
+    island: "São Vicente",
+    municipality: "São Vicente",
+    location: "Rua Franz Fanon, Mindelo, São Vicente, Cabo Verde",
+    phone: "+238 232 35 61",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Livraria%20Terra%20Nova%20Mindelo%20Sao%20Vicente%20Cabo%20Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone, categoria e localização publicados",
+    notes: "Ficha comercial pública consultada para São Vicente apresenta esta designação, contacto e localização. Confirmar diretamente atividade atual, morada exata, serviços e contacto antes de abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0498",
+    name: "Bricodeló — Comércio, Lda",
+    category: "Materiais de construção, ferramentas e ferragens",
+    island: "São Vicente",
+    municipality: "São Vicente",
+    location: "Rua Franz Fanon, Mindelo, São Vicente, Cabo Verde",
+    phone: "+238 987 00 95",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Bricodel%C3%B3%20%E2%80%94%20Com%C3%A9rcio%2C%20Lda%20Mindelo%20Sao%20Vicente%20Cabo%20Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone, categoria e localização publicados",
+    notes: "Ficha comercial pública consultada para São Vicente apresenta esta designação, contacto e localização. Confirmar diretamente atividade atual, morada exata, serviços e contacto antes de abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0499",
+    name: "Fragata Central",
+    category: "Supermercado e comércio alimentar",
+    island: "São Vicente",
+    municipality: "São Vicente",
+    location: "Avenida 5 de Julho, Mindelo, São Vicente, Cabo Verde",
+    phone: "+238 232 19 92",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Fragata%20Central%20Mindelo%20Sao%20Vicente%20Cabo%20Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone, categoria e localização publicados",
+    notes: "Ficha comercial pública consultada para São Vicente apresenta esta designação, contacto e localização. Confirmar diretamente atividade atual, morada exata, serviços e contacto antes de abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0500",
+    name: "Papelaria Pagi",
+    category: "Papelaria e material escolar e de escritório",
+    island: "São Vicente",
+    municipality: "São Vicente",
+    location: "Rua António Aurélio Gonçalves, n.º 33, Mindelo, São Vicente, Cabo Verde",
+    phone: "+238 985 95 00",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Papelaria%20Pagi%20Mindelo%20Sao%20Vicente%20Cabo%20Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone, categoria e localização publicados",
+    notes: "Ficha comercial pública consultada para São Vicente apresenta esta designação, contacto e localização. Confirmar diretamente atividade atual, morada exata, serviços e contacto antes de abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0501",
+    name: "Pixel, Lda.",
+    category: "Impressão digital, gráfica e serviços de impressão",
+    island: "São Vicente",
+    municipality: "São Vicente",
+    location: "Mindelo, São Vicente, Cabo Verde",
+    phone: "+238 595 20 68",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Pixel%2C%20Lda.%20Mindelo%20Sao%20Vicente%20Cabo%20Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone, categoria e localização publicados",
+    notes: "Ficha comercial pública consultada para São Vicente apresenta esta designação, contacto e localização. Confirmar diretamente atividade atual, morada exata, serviços e contacto antes de abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0502",
+    name: "Zeferino Cid",
+    category: "Ferragens, drogaria e artigos para casa e construção",
+    island: "São Vicente",
+    municipality: "São Vicente",
+    location: "Rua 1, Monte Sossego, Mindelo, São Vicente, Cabo Verde",
+    phone: "+238 231 39 79",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Zeferino%20Cid%20Mindelo%20Sao%20Vicente%20Cabo%20Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone, categoria e localização publicados",
+    notes: "Ficha comercial pública consultada para São Vicente apresenta esta designação, contacto e localização. Confirmar diretamente atividade atual, morada exata, serviços e contacto antes de abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0503",
+    name: "JBC — São Vicente",
+    category: "Materiais de construção, eletrodomésticos e artigos para casa",
+    island: "São Vicente",
+    municipality: "São Vicente",
+    location: "Rua Senador Vera Cruz, Mindelo, São Vicente, Cabo Verde",
+    phone: "+238 232 15 95",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=JBC%20%E2%80%94%20S%C3%A3o%20Vicente%20Mindelo%20Sao%20Vicente%20Cabo%20Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone, categoria e localização publicados",
+    notes: "Ficha comercial pública consultada para São Vicente apresenta esta designação, contacto e localização. Confirmar diretamente atividade atual, morada exata, serviços e contacto antes de abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0504",
+    name: "Bento, S.A. — Loja a Grosso Cidade e Escritório",
+    category: "Comércio grossista, supermercado e fornecimento alimentar",
+    island: "São Vicente",
+    municipality: "São Vicente",
+    location: "Mindelo, São Vicente, Cabo Verde",
+    phone: "+238 232 33 30",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Bento%2C%20S.A.%20%E2%80%94%20Loja%20a%20Grosso%20Cidade%20e%20Escrit%C3%B3rio%20Mindelo%20Sao%20Vicente%20Cabo%20Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone, categoria e localização publicados",
+    notes: "Ficha comercial pública consultada para São Vicente apresenta esta designação, contacto e localização. Confirmar diretamente atividade atual, morada exata, serviços e contacto antes de abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0505",
+    name: "Mini-Mercado Extra",
+    category: "Minimercado e comércio alimentar",
+    island: "São Vicente",
+    municipality: "São Vicente",
+    location: "Avenida Dr. Alberto Leite, Mindelo, São Vicente, Cabo Verde",
+    phone: "+238 231 13 55",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Mini-Mercado%20Extra%20Mindelo%20Sao%20Vicente%20Cabo%20Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone, categoria e localização publicados",
+    notes: "Ficha comercial pública consultada para São Vicente apresenta esta designação, contacto e localização. Confirmar diretamente atividade atual, morada exata, serviços e contacto antes de abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0506",
+    name: "Fragata Monte Sossego",
+    category: "Supermercado e comércio alimentar",
+    island: "São Vicente",
+    municipality: "São Vicente",
+    location: "Rua Academia de Música Jotamont, Monte Sossego, Mindelo, São Vicente, Cabo Verde",
+    phone: "+238 232 20 00",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Fragata%20Monte%20Sossego%20Mindelo%20Sao%20Vicente%20Cabo%20Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone, categoria e localização publicados",
+    notes: "Ficha comercial pública consultada para São Vicente apresenta esta designação, contacto e localização. Confirmar diretamente atividade atual, morada exata, serviços e contacto antes de abordagem comercial."
   }
 ];
 
