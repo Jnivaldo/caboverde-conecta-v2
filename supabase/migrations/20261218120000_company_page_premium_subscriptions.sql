@@ -255,4 +255,140 @@ $function$;
 revoke all on function public.review_professional_page_premium(uuid, text, text, text, text) from public;
 grant execute on function public.review_professional_page_premium(uuid, text, text, text, text) to authenticated;
 
+
+-- Individual listing publication is free and is no longer tied to the launch counter.
+create or replace function public.submit_listing(
+  p_title text,
+  p_category text,
+  p_subcategory text,
+  p_island text,
+  p_municipality text,
+  p_price text,
+  p_description text,
+  p_whatsapp text,
+  p_phone text,
+  p_image_url text
+)
+returns public.listings
+language plpgsql
+security definer
+set search_path to ''
+as $function$
+declare
+  v_user_id uuid := auth.uid();
+  v_email text := auth.jwt() ->> 'email';
+  v_listing public.listings;
+begin
+  if v_user_id is null or v_email is null then
+    raise exception 'AUTHENTICATION_REQUIRED';
+  end if;
+
+  if not exists (
+    select 1 from public.profiles p
+    where p.id = v_user_id and p.account_state = 'active'
+  ) then
+    raise exception 'ACCOUNT_NOT_ACTIVE';
+  end if;
+
+  if char_length(trim(coalesce(p_title, ''))) not between 1 and 100
+     or char_length(trim(coalesce(p_category, ''))) not between 1 and 60
+     or char_length(trim(coalesce(p_subcategory, ''))) > 80
+     or char_length(trim(coalesce(p_island, ''))) < 1
+     or char_length(trim(coalesce(p_municipality, ''))) < 1
+     or char_length(trim(coalesce(p_price, ''))) > 60
+     or char_length(coalesce(p_description, '')) > 3000
+     or char_length(coalesce(p_whatsapp, '')) > 20
+     or char_length(coalesce(p_phone, '')) > 20
+     or char_length(coalesce(p_image_url, '')) > 2048 then
+    raise exception 'INVALID_LISTING_DATA';
+  end if;
+
+  if nullif(trim(coalesce(p_image_url, '')), '') is not null
+     and lower(trim(p_image_url)) not like 'https://%' then
+    raise exception 'INVALID_IMAGE_URL';
+  end if;
+
+  if coalesce(trim(p_whatsapp), '') = '' and coalesce(trim(p_phone), '') = '' then
+    raise exception 'CONTACT_REQUIRED';
+  end if;
+
+  if (nullif(trim(p_whatsapp), '') is not null
+      and char_length(regexp_replace(p_whatsapp, '[^0-9]', '', 'g')) not between 7 and 15)
+     or (nullif(trim(p_phone), '') is not null
+      and char_length(regexp_replace(p_phone, '[^0-9]', '', 'g')) not between 7 and 15) then
+    raise exception 'INVALID_CONTACT';
+  end if;
+
+  if nullif(trim(coalesce(p_image_url, '')), '') is null then
+    raise exception 'LISTING_IMAGE_REQUIRED';
+  end if;
+
+  insert into public.listings (
+    owner_id, owner_email, title, category, subcategory, island,
+    municipality, price, description, whatsapp, phone, image_url,
+    listing_status, payment_status, payment_method, proof_ref, slot_number,
+    expires_at
+  )
+  values (
+    v_user_id, v_email, trim(p_title),
+    trim(coalesce(nullif(p_category, ''), 'Outros')),
+    coalesce(nullif(trim(p_subcategory), ''), 'Geral'),
+    trim(p_island), trim(p_municipality),
+    coalesce(nullif(trim(p_price), ''), 'Preço sob consulta'),
+    coalesce(p_description, ''), coalesce(p_whatsapp, ''), coalesce(p_phone, ''),
+    trim(p_image_url), 'published', 'confirmed', 'other', null, null, null
+  )
+  returning * into v_listing;
+
+  return v_listing;
+end;
+$function$;
+
+revoke all on function public.submit_listing(text, text, text, text, text, text, text, text, text, text) from public;
+grant execute on function public.submit_listing(text, text, text, text, text, text, text, text, text, text) to authenticated;
+
+-- Retire the old per-listing paid submission endpoint without deleting its history.
+create or replace function public.submit_paid_listing(
+  p_title text,
+  p_category text,
+  p_subcategory text,
+  p_island text,
+  p_municipality text,
+  p_price text,
+  p_description text,
+  p_whatsapp text,
+  p_phone text,
+  p_image_url text,
+  p_is_featured boolean default false
+)
+returns public.listings
+language plpgsql
+security definer
+set search_path to ''
+as $function$
+begin
+  raise exception 'INDIVIDUAL_LISTING_FEES_RETIRED_USE_FREE_PUBLICATION';
+end;
+$function$;
+
+revoke all on function public.submit_paid_listing(text, text, text, text, text, text, text, text, text, text, boolean) from public;
+
+-- Retire creation of new standalone paid listing highlights; historical requests remain readable.
+create or replace function public.request_listing_featured_promotion(
+  p_listing_id uuid,
+  p_bank text default 'BCA'
+)
+returns uuid
+language plpgsql
+security definer
+set search_path to ''
+as $function$
+begin
+  raise exception 'INDIVIDUAL_FEATURED_PROMOTIONS_RETIRED_USE_COMPANY_PAGE_PREMIUM';
+end;
+$function$;
+
+revoke all on function public.request_listing_featured_promotion(uuid, text) from public;
+
+
 commit;
