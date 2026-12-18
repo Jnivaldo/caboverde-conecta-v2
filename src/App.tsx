@@ -16,9 +16,6 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "A maior plataforma digital de conexões, negócios e oportunidades de Cabo Verde.":"The largest digital platform for connections, business and opportunities in Cabo Verde.",
     "Alojamentos, restaurantes, transportes, construção e imóveis — tudo num só lugar.":"Accommodation, restaurants, transport, construction and property — all in one place.",
     "Página Profissional Premium":"Premium Business Page",
-    "3. Publicação e Página Premium":"3. Publication et page Premium",
-    "A publicação de anúncios é gratuita. Não existe pagamento por anúncio nem por serviço.":"La publication des annonces est gratuite. Aucun frais par annonce ou service.",
-    "A Página Premium é opcional e custa 2.000 CVE por mês, por empresa. Uma única subscrição cobre todos os anúncios e serviços associados à página dessa empresa.":"La page Premium est facultative et coûte 2 000 CVE par mois et par entreprise. Un seul abonnement couvre toutes les annonces et tous les services liés à cette page.",
     "Dê presença própria à sua empresa no diretório nacional.":"Give your business its own presence in the national directory.",
     "2.000 CVE / mês":"CVE 2,000 / month",
     "3. Publicação e Página Premium":"3. Publication and Premium Page",
@@ -39,7 +36,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Todas as categorias":"All categories","Todas as subcategorias":"All subcategories","Todas as ilhas":"All islands","Todos os concelhos":"All municipalities",
     "Categoria":"Category","Subcategoria":"Subcategory","Ilha":"Island","Concelho":"Municipality","Preço mínimo":"Minimum price","Preço máximo":"Maximum price","Ordenar anúncios":"Sort listings",
     "Entre na sua conta para consultar os anúncios associados ao seu perfil em qualquer dispositivo.":"Sign in to view listings associated with your profile on any device.",
-    "A verificar sessão segura...":"Checking secure session...","Consulte estados, edite publicações e acompanhe os seus destaques.":"Check statuses, edit listings and follow your featured promotions.",
+    "A verificar sessão segura...":"Checking secure session...","Consulte estados, edite publicações e acompanhe as páginas das suas empresas.":"Check statuses, edit listings and follow your featured promotions.",
     "SUBMISSÃO DE ANÚNCIO":"LISTING SUBMISSION",
     "Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios são gratuitos e podem ser analisados pela equipa depois da publicação.":"Publish with four essentials: title, at least one photo, location and contact details. Listings are free and may be reviewed by our team after publication.",
     "Anúncio submetido com sucesso!":"Listing submitted successfully!",
@@ -483,7 +480,12 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   },
   fr: {
     "Anúncios gratuitos · Página Premium: 2.000 CVE/mês por empresa":"Annonces gratuites · Page Premium : 2 000 CVE/mois par entreprise",
-    "Minha Conta":"Mon compte","Os Meus Anúncios":"Mes annonces","Página Profissional":"Page professionnelle","Início":"Accueil","Publicar Anúncio":"Publier une annonce","Procuro & Ofereço":"Demandes et offres","Encomendas & Rotas":"Livraisons et itinéraires","Administração":"Administration",
+    "Minha Conta":"Mon compte","Os Meus Anúncios":"Mes annonces","Página Profissional":"Page professionnelle",
+    "3. Publicação e Página Premium":"3. Publication et page Premium",
+    "Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios são gratuitos e podem ser analisados pela equipa depois da publicação.":"Publiez avec quatre éléments essentiels : titre, photo, localisation et contact. Les annonces sont gratuites et peuvent être examinées par notre équipe après publication.",
+    "A publicação de anúncios é gratuita. Não existe pagamento por anúncio nem por serviço.":"La publication des annonces est gratuite. Aucun frais par annonce ou service.",
+    "A Página Premium é opcional e custa 2.000 CVE por mês, por empresa. Uma única subscrição cobre todos os anúncios e serviços associados à página dessa empresa.":"La page Premium est facultative et coûte 2 000 CVE par mois et par entreprise. Un seul abonnement couvre toutes les annonces et tous les services liés à cette page.",
+"Início":"Accueil","Publicar Anúncio":"Publier une annonce","Procuro & Ofereço":"Demandes et offres","Encomendas & Rotas":"Livraisons et itinéraires","Administração":"Administration",
     "Ver opções anteriores":"Voir les options précédentes","Ver mais opções":"Voir plus d’options","Mais recentes":"Les plus récents","Preço mais baixo":"Prix le plus bas","Preço mais alto":"Prix le plus élevé","✦ DESTAQUE PREMIUM":"✦ À LA UNE PREMIUM","EM DESTAQUE":"À LA UNE","Alternativa relacionada":"Résultat associé","Preço sob consulta":"Prix sur demande",
     "Experimente alterar as palavras, aumentar o intervalo de preço ou retirar alguns filtros. Os resultados de Procuro & Ofereço, quando existirem, aparecem separadamente acima.": "Essayez de modifier vos mots-clés, d’élargir la fourchette de prix ou de supprimer certains filtres. Les résultats de Demandes & Offres, le cas échéant, apparaîtront séparément ci-dessus.",
     "Os anúncios aprovados aparecerão aqui. Entretanto, pode explorar Procuro & Ofereço para encontrar oportunidades.": "Les annonces approuvées apparaîtront ici. En attendant, explorez Demandes & Offres pour trouver des opportunités.",
@@ -491,7 +493,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "publicado no CaboVerde Conecta. Categoria:": "publiée sur CaboVerde Conecta. Catégorie :",
     "Localização:": "Lieu :",
     "Preço anunciado:": "Prix affiché :",
-    "Gostaria de saber se ainda está disponível e obter mais informações. Obrigado(a)!": "Je voudrais savoir si elle est toujours disponible et obtenir plus d’informations. Merci !","Imagem (URL HTTPS)":"Image (URL HTTPS)","Descrição":"Description","Guardar alterações":"Enregistrer les modifications","Cancelar":"Annuler","Pagamento:":"Paiement :","Anúncio:":"Annonce :","Melhorias pedidas pela equipa:":"Modifications demandées par l’équipe :","✦ O seu anúncio foi selecionado para Destaque Premium":"✦ Votre annonce a été sélectionnée pour la mise en avant Premium","Este destaque foi oferecido gratuitamente pela equipa durante a campanha.":"Cette mise en avant a été offerte gratuitement par l’équipe pendant la campagne.","✦ Atualizar para Destaque Premium · +1.000 CVE / 30 dias":"✦ Passer à la mise en avant Premium · +1 000 CVE / 30 jours","Mais visibilidade na página inicial, etiqueta exclusiva e moldura dourada. O destaque só começa após confirmação do pagamento.":"Plus de visibilité sur la page d’accueil, un badge exclusif et un cadre doré. La mise en avant commence après confirmation du paiement.","Destaque ativo até ":"Mise en avant active jusqu’au ","Pedido registado — ":"Demande enregistrée — "," · aguarda pagamento e confirmação":" · en attente du paiement et de sa confirmation","Copiar código":"Copier le code","Banco para transferência":"Banque pour le virement","A registar pedido…":"Enregistrement de la demande…","Atualizar para Premium · 1.000 CVE":"Passer à Premium · 1 000 CVE","A carregar fotografias…":"Chargement des photos…","Sem fotografia":"Aucune photo","A carregar…":"Chargement…","A verificar a sua sessão…":"Vérification de votre session…","A carregar Procuro & Ofereço…":"Chargement de Demandes & Offres…","SELEÇÃO EXCLUSIVA":"SÉLECTION EXCLUSIVE","Destaques Premium":"À la une Premium","Oportunidades selecionadas com visibilidade especial no CaboVerde Conecta":"Des opportunités sélectionnées avec une visibilité spéciale sur CaboVerde Conecta","Conhecer empresa / profissional →":"Découvrir l’entreprise / le professionnel →","VER ANÚNCIOS COMPLETOS":"VOIR L’ANNONCE COMPLÈTE","ENTRAR EM CONTACTO - WHATSAPP":"CONTACTER PAR WHATSAPP","Entrar em contacto com o anunciante pelo WhatsApp":"Contacter l’annonceur par WhatsApp","WhatsApp indisponível":"WhatsApp indisponible","Anunciante sem WhatsApp indicado":"L’annonceur n’a pas indiqué de WhatsApp","A carregar a página profissional…":"Chargement de la page professionnelle…","Navegação principal":"Navigation principale","Partilhar":"Partager",
+    "Gostaria de saber se ainda está disponível e obter mais informações. Obrigado(a)!": "Je voudrais savoir si elle est toujours disponible et obtenir plus d’informations. Merci !","Imagem (URL HTTPS)":"Image (URL HTTPS)","Descrição":"Description","Guardar alterações":"Enregistrer les modifications","Cancelar":"Annuler","Pagamento:":"Paiement :","Anúncio:":"Annonce :","Melhorias pedidas pela equipa:":"Modifications demandées par l’équipe :","✦ O seu anúncio foi selecionado para Destaque Premium":"✦ Votre annonce a été sélectionnée pour la mise en avant Premium","Destaque ativo até ":"Mise en avant active jusqu’au ","Pedido registado — ":"Demande enregistrée — "," · aguarda pagamento e confirmação":" · en attente du paiement et de sa confirmation","Copiar código":"Copier le code","Banco para transferência":"Banque pour le virement","A registar pedido…":"Enregistrement de la demande…","A carregar fotografias…":"Chargement des photos…","Sem fotografia":"Aucune photo","A carregar…":"Chargement…","A verificar a sua sessão…":"Vérification de votre session…","A carregar Procuro & Ofereço…":"Chargement de Demandes & Offres…","SELEÇÃO EXCLUSIVA":"SÉLECTION EXCLUSIVE","Destaques Premium":"À la une Premium","Oportunidades selecionadas com visibilidade especial no CaboVerde Conecta":"Des opportunités sélectionnées avec une visibilité spéciale sur CaboVerde Conecta","Conhecer empresa / profissional →":"Découvrir l’entreprise / le professionnel →","VER ANÚNCIOS COMPLETOS":"VOIR L’ANNONCE COMPLÈTE","ENTRAR EM CONTACTO - WHATSAPP":"CONTACTER PAR WHATSAPP","Entrar em contacto com o anunciante pelo WhatsApp":"Contacter l’annonceur par WhatsApp","WhatsApp indisponível":"WhatsApp indisponible","Anunciante sem WhatsApp indicado":"L’annonceur n’a pas indiqué de WhatsApp","A carregar a página profissional…":"Chargement de la page professionnelle…","Navegação principal":"Navigation principale","Partilhar":"Partager",
     "A verificar sessão...":"Vérification de la session...","Sessão iniciada":"Session ouverte","Não autenticado":"Non connecté","A carregar notificações…":"Chargement des notifications…",
     "O mercado digital de Cabo Verde":"Le marché numérique du Cap-Vert",
     "BREVEMENTE":"BIENTÔT",
@@ -500,15 +502,11 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Proprietários de alojamento: preparem-se para conhecer uma nova oportunidade.":"Propriétaires d’hébergements : préparez-vous à découvrir une nouvelle opportunité.","A plataforma de anúncios de Cabo Verde":"La plateforme d’annonces du Cap-Vert",
     "Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.":"Immobilier, véhicules, produits, services et opportunités — tout au même endroit.",
     
-    "Garanta uma das 50 vagas de lançamento e publique o seu anúncio gratuitamente durante 3 meses.":"Profitez de l’une des 50 places de lancement pour publier votre annonce gratuitement pendant 3 mois.",
-    
-    
     "Todas as categorias":"Toutes les catégories","Todas as subcategorias":"Toutes les sous-catégories","Todas as ilhas":"Toutes les îles","Todos os concelhos":"Toutes les communes",
     "Categoria":"Catégorie","Subcategoria":"Sous-catégorie","Ilha":"Île","Concelho":"Commune","Preço mínimo":"Prix minimum","Preço máximo":"Prix maximum","Ordenar anúncios":"Trier les annonces",
     "Entre na sua conta para consultar os anúncios associados ao seu perfil em qualquer dispositivo.":"Connectez-vous pour consulter les annonces associées à votre profil sur n’importe quel appareil.",
     "A verificar sessão segura...":"Vérification de la session sécurisée...","Consulte estados, edite publicações e acompanhe os seus destaques.":"Consultez les statuts, modifiez vos annonces et suivez vos mises en avant.",
     "SUBMISSÃO DE ANÚNCIO":"PUBLICATION D’ANNONCE",
-    "Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios gratuitos são publicados automaticamente; a equipa poderá analisá-los depois e pedir melhorias. O pagamento dos anúncios pagos continua sujeito a confirmação.":"Anúncios gratuitos, publicados automaticamente e sujeitos a revisão posterior.",
     "Anúncio submetido com sucesso!":"Annonce envoyée avec succès !",
     "O anúncio fica visível imediatamente e recebe a indicação «Novo anúncio» durante 24 horas. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário.":"Votre annonce est immédiatement visible et marquée « Nouvelle annonce » pendant 24 heures. Notre équipe peut l’examiner ensuite et vous avertir si des améliorations sont nécessaires.",
     
@@ -530,15 +528,6 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "2. Fotografias":"2. Photos",
     "É necessária pelo menos uma fotografia. Vídeos são opcionais.":"Au moins une photo est requise. Les vidéos sont facultatives.",
     "A carregar gestor de fotografias…":"Chargement du gestionnaire de photos…",
-    "3. Tipo de anúncio e preço":"3. Type d’annonce et prix",
-    
-    
-    
-    
-    
-    
-    
-    
     "Pré-visualização do anúncio":"Aperçu de l’annonce",
     "Veja como os dados principais ficarão antes de publicar.":"Voyez à quoi ressembleront les informations principales avant publication.",
     "Ocultar pré-visualização":"Masquer l’aperçu",
@@ -912,7 +901,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "publicado no CaboVerde Conecta. Categoria:": "publicado en CaboVerde Conecta. Categoría:",
     "Localização:": "Ubicación:",
     "Preço anunciado:": "Precio anunciado:",
-    "Gostaria de saber se ainda está disponível e obter mais informações. Obrigado(a)!": "Me gustaría saber si todavía está disponible y obtener más información. ¡Gracias!","Imagem (URL HTTPS)":"Imagen (URL HTTPS)","Descrição":"Descripción","Guardar alterações":"Guardar cambios","Cancelar":"Cancelar","Pagamento:":"Pago:","Anúncio:":"Anuncio:","Melhorias pedidas pela equipa:":"Mejoras solicitadas por el equipo:","✦ O seu anúncio foi selecionado para Destaque Premium":"✦ Tu anuncio ha sido seleccionado para Destacado Premium","Este destaque foi oferecido gratuitamente pela equipa durante a campanha.":"El equipo ofreció este destacado gratuitamente durante la campaña.","✦ Atualizar para Destaque Premium · +1.000 CVE / 30 dias":"✦ Mejorar a Destacado Premium · +1.000 CVE / 30 días","Mais visibilidade na página inicial, etiqueta exclusiva e moldura dourada. O destaque só começa após confirmação do pagamento.":"Más visibilidad en la página principal, una etiqueta exclusiva y un marco dorado. El destacado comienza tras confirmar el pago.","Destaque ativo até ":"Destacado activo hasta ","Pedido registado — ":"Solicitud registrada — "," · aguarda pagamento e confirmação":" · pendiente de pago y confirmación","Copiar código":"Copiar código","Banco para transferência":"Banco para transferencia","A registar pedido…":"Registrando solicitud…","Atualizar para Premium · 1.000 CVE":"Mejorar a Premium · 1.000 CVE","A carregar fotografias…":"Cargando fotografías…","Sem fotografia":"Sin fotografía","A carregar…":"Cargando…","A verificar a sua sessão…":"Verificando su sesión…","A carregar Procuro & Ofereço…":"Cargando Busco y Ofrezco…","SELEÇÃO EXCLUSIVA":"SELECCIÓN EXCLUSIVA","Destaques Premium":"Destacados Premium","Oportunidades selecionadas com visibilidade especial no CaboVerde Conecta":"Oportunidades seleccionadas con visibilidad especial en CaboVerde Conecta","Conhecer empresa / profissional →":"Conocer la empresa / el profesional →","VER ANÚNCIOS COMPLETOS":"VER ANUNCIO COMPLETO","ENTRAR EM CONTACTO - WHATSAPP":"CONTACTAR POR WHATSAPP","Entrar em contacto com o anunciante pelo WhatsApp":"Contactar con el anunciante por WhatsApp","WhatsApp indisponível":"WhatsApp no disponible","Anunciante sem WhatsApp indicado":"El anunciante no ha indicado WhatsApp","A carregar a página profissional…":"Cargando la página profesional…","Navegação principal":"Navegación principal","Partilhar":"Compartir",
+    "Gostaria de saber se ainda está disponível e obter mais informações. Obrigado(a)!": "Me gustaría saber si todavía está disponible y obtener más información. ¡Gracias!","Imagem (URL HTTPS)":"Imagen (URL HTTPS)","Descrição":"Descripción","Guardar alterações":"Guardar cambios","Cancelar":"Cancelar","Pagamento:":"Pago:","Anúncio:":"Anuncio:","Melhorias pedidas pela equipa:":"Mejoras solicitadas por el equipo:","✦ O seu anúncio foi selecionado para Destaque Premium":"✦ Tu anuncio ha sido seleccionado para Destacado Premium","Destaque ativo até ":"Destacado activo hasta ","Pedido registado — ":"Solicitud registrada — "," · aguarda pagamento e confirmação":" · pendiente de pago y confirmación","Copiar código":"Copiar código","Banco para transferência":"Banco para transferencia","A registar pedido…":"Registrando solicitud…","A carregar fotografias…":"Cargando fotografías…","Sem fotografia":"Sin fotografía","A carregar…":"Cargando…","A verificar a sua sessão…":"Verificando su sesión…","A carregar Procuro & Ofereço…":"Cargando Busco y Ofrezco…","SELEÇÃO EXCLUSIVA":"SELECCIÓN EXCLUSIVA","Destaques Premium":"Destacados Premium","Oportunidades selecionadas com visibilidade especial no CaboVerde Conecta":"Oportunidades seleccionadas con visibilidad especial en CaboVerde Conecta","Conhecer empresa / profissional →":"Conocer la empresa / el profesional →","VER ANÚNCIOS COMPLETOS":"VER ANUNCIO COMPLETO","ENTRAR EM CONTACTO - WHATSAPP":"CONTACTAR POR WHATSAPP","Entrar em contacto com o anunciante pelo WhatsApp":"Contactar con el anunciante por WhatsApp","WhatsApp indisponível":"WhatsApp no disponible","Anunciante sem WhatsApp indicado":"El anunciante no ha indicado WhatsApp","A carregar a página profissional…":"Cargando la página profesional…","Navegação principal":"Navegación principal","Partilhar":"Compartir",
     "A verificar sessão...":"Verificando sesión...","Sessão iniciada":"Sesión iniciada","Não autenticado":"No has iniciado sesión","A carregar notificações…":"Cargando notificaciones…",
     "O mercado digital de Cabo Verde":"El mercado digital de Cabo Verde",
     "BREVEMENTE":"PRÓXIMAMENTE",
@@ -921,15 +910,11 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Proprietários de alojamento: preparem-se para conhecer uma nova oportunidade.":"Propietarios de alojamientos: prepárense para descubrir una nueva oportunidad.","A plataforma de anúncios de Cabo Verde":"La plataforma de anuncios de Cabo Verde",
     "Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.":"Inmuebles, vehículos, productos, servicios y oportunidades — todo en un solo lugar.",
     
-    "Garanta uma das 50 vagas de lançamento e publique o seu anúncio gratuitamente durante 3 meses.":"Asegura una de las primeras 50 plazas y publica tu anuncio gratis durante 3 meses.",
-    
-    
     "Todas as categorias":"Todas las categorías","Todas as subcategorias":"Todas las subcategorías","Todas as ilhas":"Todas las islas","Todos os concelhos":"Todos los municipios",
     "Categoria":"Categoría","Subcategoria":"Subcategoría","Ilha":"Isla","Concelho":"Municipio","Preço mínimo":"Precio mínimo","Preço máximo":"Precio máximo","Ordenar anúncios":"Ordenar anuncios",
     "Entre na sua conta para consultar os anúncios associados ao seu perfil em qualquer dispositivo.":"Inicia sesión para consultar los anuncios asociados a tu perfil desde cualquier dispositivo.",
     "A verificar sessão segura...":"Verificando sesión segura...","Consulte estados, edite publicações e acompanhe os seus destaques.":"Consulta estados, edita publicaciones y sigue tus anuncios destacados.",
     "SUBMISSÃO DE ANÚNCIO":"PUBLICACIÓN DE ANUNCIOS",
-    "Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios gratuitos são publicados automaticamente; a equipa poderá analisá-los depois e pedir melhorias. O pagamento dos anúncios pagos continua sujeito a confirmação.":"Anúncios gratuitos, publicados automaticamente e sujeitos a revisão posterior.",
     "Anúncio submetido com sucesso!":"¡Anuncio enviado correctamente!",
     "O anúncio fica visível imediatamente e recebe a indicação «Novo anúncio» durante 24 horas. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário.":"Tu anuncio será visible inmediatamente y tendrá la etiqueta «Anuncio nuevo» durante 24 horas. Nuestro equipo podrá revisarlo después y avisarte si necesita mejoras.",
     
@@ -951,15 +936,6 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "2. Fotografias":"2. Fotografías",
     "É necessária pelo menos uma fotografia. Vídeos são opcionais.":"Se requiere al menos una fotografía. Los vídeos son opcionales.",
     "A carregar gestor de fotografias…":"Cargando el gestor de fotografías…",
-    "3. Tipo de anúncio e preço":"3. Tipo de anuncio y precio",
-    
-    
-    
-    
-    
-    
-    
-    
     "Pré-visualização do anúncio":"Vista previa del anuncio",
     "Veja como os dados principais ficarão antes de publicar.":"Mira cómo se verán los datos principales antes de publicar.",
     "Ocultar pré-visualização":"Ocultar vista previa",
@@ -3307,7 +3283,7 @@ export default function App() {
 
         {tab === "account" && (
           <section style={panelStyle}>
-            {authUser && <React.Suspense fallback={<span style={{ color: "#AFC0D6" }}>{t("A carregar pagamentos…")}</span>}><ListingPaymentsPanel language={language} userId={authUser.id} listings={accountListings} canAdmin={false} /></React.Suspense>}
+            
             <span style={eyebrowStyle("#38D6A0")}>{t("ÁREA DO ANUNCIANTE")}</span>
             <h1 style={{ margin: "0.25rem 0 0.4rem", fontSize: "1.65rem" }}>{t("Minha Conta")}</h1>
             <p style={{ margin: "0 0 1.2rem", color: "#B5C3D8", fontSize: "0.92rem" }}>
@@ -3508,8 +3484,8 @@ export default function App() {
 
             <div style={{ display: "grid", gap: "0.9rem", marginBottom: "1.5rem" }}>
               <section style={{ ...subCardStyle, border: "1px solid rgba(212,175,55,.42)" }}>
-                <strong style={{ color: "#FDE68A", fontSize: "1.05rem" }}>Pedidos de Destaque Premium</strong>
-                <span style={{ color: "#B5C3D8", fontSize: ".82rem" }}>Atualização de anúncio Normal para Premium: 1.000 CVE adicionais por 30 dias. Durante a campanha, a administração pode oferecer Premium gratuitamente a anúncios selecionados. Confirme apenas pagamentos efetivamente recebidos e verificados.</span>
+                <strong style={{ color: "#FDE68A", fontSize: "1.05rem" }}>Histórico de pedidos antigos de destaque individual</strong>
+                <span style={{ color: "#B5C3D8", fontSize: ".82rem" }}>Pedidos criados no modelo anterior. Não são aceites novos pedidos de destaque por anúncio; esta área mantém-se apenas para reconciliar registos antigos.</span>
                 {featuredPromotions.filter((promotion) => promotion.status === "pending_payment").length === 0 ? <span style={{ color: "#94A3B8", fontSize: ".85rem" }}>Não existem pedidos pendentes de pagamento.</span> : featuredPromotions.filter((promotion) => promotion.status === "pending_payment").map((promotion) => {
                   const promotedListing = listings.find((entry) => entry.id === promotion.listing_id);
                   return <div key={promotion.id} style={{ ...rowCardStyle, display: "grid", gap: ".55rem" }}>
