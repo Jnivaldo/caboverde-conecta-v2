@@ -5707,6 +5707,67 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceUrl: "https://lojaonline.sita.cv/contactos/",
     sourceLabel: "Website oficial SITA · contacto e localização da loja publicados · consultado em 18-12-2026",
     notes: "Loja de Assomada identificada na página oficial de contactos da SITA. Confirmar diretamente horário, gama de produtos e contacto antes de abordagem comercial."
+  },,
+
+  {
+    id: "CV-NAT-0474",
+    name: "Minimercado Princi",
+    category: "Minimercado e comércio alimentar",
+    island: "Santiago",
+    municipality: "Santa Catarina",
+    location: "Assomada, Santa Catarina, Santiago, Cabo Verde",
+    phone: "+238 580 65 49",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Minimercado+Princi+Assomada+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados · consultada em 18-12-2026",
+    notes: "Minimercado identificado em Assomada. A ficha pública apresenta telefone e categoria; confirmar morada exata, atividade e contacto antes de abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0475",
+    name: "Farmácia H. Camacho",
+    category: "Farmácia",
+    island: "Santiago",
+    municipality: "Santa Catarina",
+    location: "Rua Vila Franca de Xira, Nhagar, Assomada, Santa Catarina, Santiago, Cabo Verde",
+    phone: "+238 265 18 19",
+    sourceUrl: "https://saude.cv/onde-ir?ilha=santiago",
+    sourceLabel: "Diretório de saúde saude.cv e ficha comercial pública · telefone e localização publicados · consultados em 18-12-2026",
+    notes: "Farmácia comunitária identificada em Nhagar, Assomada. O diretório de saúde apresenta o contacto público; confirmar diretamente horário, atividade e contacto."
+  },
+  {
+    id: "CV-NAT-0476",
+    name: "Farmácia Boa Esperança",
+    category: "Farmácia",
+    island: "Santiago",
+    municipality: "Santa Catarina",
+    location: "Rua dos Emigrantes, Chão dos Santos, Assomada, Santa Catarina, Santiago, Cabo Verde",
+    phone: "+238 265 12 50",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Farmacia+Boa+Esperanca+Assomada+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados · consultada em 18-12-2026",
+    notes: "Farmácia identificada em Chão dos Santos, Assomada. Confirmar diretamente atividade, horário e contacto antes de abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0477",
+    name: "Loja Jorge",
+    category: "Mercearia e comércio alimentar",
+    island: "Santiago",
+    municipality: "Santa Catarina",
+    location: "Zona de Nhagar, perto do Polidesportivo de Nhagar, Assomada, Santa Catarina, Santiago, Cabo Verde",
+    phone: "+238 265 11 75",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Loja+Jorge+Nhagar+Assomada+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados · consultada em 18-12-2026",
+    notes: "Pequeno comércio alimentar identificado em Nhagar. Confirmar diretamente morada, atividade e contacto antes de abordagem comercial."
+  },
+  {
+    id: "CV-NAT-0478",
+    name: "António e Carmen",
+    category: "Mercearia e supermercado",
+    island: "Santiago",
+    municipality: "Santa Catarina",
+    location: "485J+5G3, Assomada, Santa Catarina, Santiago, Cabo Verde",
+    phone: "+238 593 06 84",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Antonio+e+Carmen+Assomada+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · telefone e localização publicados · consultada em 18-12-2026",
+    notes: "Pequena mercearia identificada em Assomada por código de localização. Confirmar diretamente morada exata, atividade e contacto antes de abordagem comercial."
   },
 ];
 
