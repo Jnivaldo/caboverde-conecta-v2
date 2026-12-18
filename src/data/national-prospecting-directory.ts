@@ -4324,6 +4324,32 @@ export const nationalProspectingDirectory: NationalProspect[] = [
     sourceLabel: "La Fora Ecolodge · informação pública sobre guias e motoristas independentes · consultado em 18-12-2026",
     notes: "Motorista e guia independente indicado por alojamento local para organizar excursões ao Pico do Fogo e a Chã das Caldeiras. A fonte publica o número de contacto, idiomas de atendimento e modalidade de contratação direta. Nome divulgado apenas como Maiuca; confirmar nome completo, disponibilidade, serviços e condições de segurança."
   }
+,
+  {
+    id: "CV-NAT-0362",
+    name: "Quinta da Vinha",
+    category: "Enoturismo, degustação de vinhos, restauração e alojamento rural",
+    island: "Fogo",
+    municipality: "Santa Catarina do Fogo",
+    location: "Chã das Caldeiras, ilha do Fogo, Cabo Verde",
+    phone: "+238 976 75 89",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Quinta+da+Vinha+Cha+das+Caldeiras+Fogo+Cabo+Verde",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 18-12-2026",
+    notes: "Pequeno projeto de enoturismo em ambiente familiar e de vinha, com experiências de degustação de vinhos locais e oferta associada de restauração/alojamento. Telefone e localização indicados em ficha comercial pública; confirmar diretamente nome do responsável, serviços disponíveis e contacto antes de abordagem."
+  },
+  {
+    id: "CV-NAT-0363",
+    name: "Bar Restaurante Casa Zito",
+    category: "Bar, restaurante e gastronomia local",
+    island: "Fogo",
+    municipality: "Santa Catarina do Fogo",
+    location: "Portela, Chã das Caldeiras, ilha do Fogo, Cabo Verde",
+    phone: "+238 984 68 98",
+    sourceUrl: "https://www.google.com/maps/search/?api=1&query=Bar+Restaurante+Casa+Zito+Portela+Cha+das+Caldeiras+Fogo",
+    sourceLabel: "Ficha comercial pública em mapas · consultada em 18-12-2026",
+    notes: "Pequeno bar/restaurante local em Portela, associado a refeições cabo-verdianas e vinho produzido na ilha. Ficha comercial pública apresenta telefone e localização; confirmar diretamente atividade, contacto e serviços atuais."
+  }
+
 ];
 
 export const nationalProspectingResearchMeta = {
