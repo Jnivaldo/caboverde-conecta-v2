@@ -204,6 +204,7 @@ const sectionTitle: React.CSSProperties = {
 export default function BanksFinanceCenter({ compact = false, onOpen }: { compact?: boolean; onOpen?: () => void }) {
   const [purposeId, setPurposeId] = useState("habitacao");
   const [bankQuery, setBankQuery] = useState("");
+  const [activeBankId, setActiveBankId] = useState<string | null>(null);
   const [selectedBanks, setSelectedBanks] = useState<string[]>(["bca", "caixa", "bai"]);
   const [amount, setAmount] = useState("5000000");
   const [annualRate, setAnnualRate] = useState("");
@@ -309,9 +310,68 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
               {bank.email && <div style={{ color: "#CBD5E1", fontSize: ".78rem", overflowWrap: "anywhere" }}><strong style={{ color: "#F8FAFC" }}>Email:</strong> <a href={`mailto:${bank.email}`} style={{ color: "#CBD5E1" }}>{bank.email}</a></div>}
               {bank.contactSource && <a href={bank.contactSource} target="_blank" rel="noreferrer" style={{ color: "#94A3B8", fontSize: ".7rem" }}>Fonte dos contactos: Banco de Cabo Verde ↗</a>}
               <a href={bank.website} target="_blank" rel="noreferrer" style={{ marginTop: "auto", display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 40, borderRadius: 9, border: "1px solid rgba(56,214,160,.48)", color: "#6EE7B7", textDecoration: "none", fontWeight: 800, fontSize: ".82rem" }}>Visitar site oficial ↗</a>
+              <button type="button" onClick={() => setActiveBankId((current) => current === bank.id ? null : bank.id)} aria-expanded={activeBankId === bank.id} style={{ minHeight: 40, borderRadius: 9, border: "1px solid rgba(148,163,184,.3)", background: activeBankId === bank.id ? "rgba(56,214,160,.13)" : "rgba(255,255,255,.035)", color: "#F8FAFC", fontWeight: 800, fontSize: ".82rem", cursor: "pointer" }}>{activeBankId === bank.id ? "Fechar ficha −" : "Ver ficha completa +"}</button>
             </article>
           ))}
         </div>
+        {activeBankId && (() => {
+          const activeBank = banks.find((item) => item.id === activeBankId);
+          const bankOffers = offers.filter((offer) => offer.bankId === activeBankId);
+          if (!activeBank) return null;
+          return (
+            <section aria-labelledby="active-bank-profile-title" style={{ ...cardStyle, marginTop: "1rem", padding: "clamp(1rem,3vw,1.5rem)", borderColor: "rgba(56,214,160,.42)" }}>
+              <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "1rem", flexWrap: "wrap" }}>
+                <div>
+                  <div style={{ color: "#6EE7B7", fontSize: ".7rem", fontWeight: 850, letterSpacing: ".13em", textTransform: "uppercase" }}>FICHA INSTITUCIONAL</div>
+                  <h3 id="active-bank-profile-title" style={{ margin: ".35rem 0", color: "#F8FAFC", fontSize: "clamp(1.2rem,3vw,1.65rem)", fontWeight: 900 }}>{activeBank.name}</h3>
+                  {activeBank.note && <p style={{ margin: 0, color: "#AFC0D6", fontSize: ".86rem" }}>{activeBank.note}</p>}
+                </div>
+                <a href={activeBank.website} target="_blank" rel="noreferrer" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 42, padding: "0 .9rem", borderRadius: 10, background: "#38D6A0", color: "#08251D", textDecoration: "none", fontWeight: 850, fontSize: ".84rem" }}>Site oficial do banco ↗</a>
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,220px),1fr))", gap: ".75rem", marginTop: "1rem" }}>
+                <div style={{ ...cardStyle, padding: ".85rem", boxShadow: "none" }}>
+                  <strong style={{ color: "#F8FAFC", fontSize: ".8rem" }}>Sede / contacto</strong>
+                  <p style={{ margin: ".4rem 0 0", color: "#C3D0E0", fontSize: ".84rem", lineHeight: 1.55 }}>{activeBank.address || "Morada oficial ainda por confirmar nesta ficha."}</p>
+                  {activeBank.phone && <p style={{ margin: ".35rem 0 0", fontSize: ".84rem" }}><a href={`tel:${activeBank.phone.replace(/[^+0-9]/g, "")}`} style={{ color: "#6EE7B7" }}>{activeBank.phone}</a></p>}
+                  {activeBank.email && <p style={{ margin: ".35rem 0 0", fontSize: ".84rem", overflowWrap: "anywhere" }}><a href={`mailto:${activeBank.email}`} style={{ color: "#6EE7B7" }}>{activeBank.email}</a></p>}
+                  {activeBank.contactSource && <a href={activeBank.contactSource} target="_blank" rel="noreferrer" style={{ display: "inline-block", marginTop: ".45rem", color: "#94A3B8", fontSize: ".72rem" }}>Confirmar contacto no BCV ↗</a>}
+                </div>
+                <div style={{ ...cardStyle, padding: ".85rem", boxShadow: "none" }}>
+                  <strong style={{ color: "#F8FAFC", fontSize: ".8rem" }}>Informação importante</strong>
+                  <p style={{ margin: ".4rem 0 0", color: "#C3D0E0", fontSize: ".84rem", lineHeight: 1.55 }}>As condições dependem da análise do banco e podem ser alteradas. Solicite sempre a Ficha de Informação Normalizada (FIN), o preçário atualizado e a confirmação por escrito antes de tomar uma decisão.</p>
+                </div>
+              </div>
+              <div style={{ marginTop: "1.1rem" }}>
+                <h4 style={{ margin: 0, color: "#F8FAFC", fontSize: "1rem", fontWeight: 850 }}>Produtos e soluções com informação pública identificada</h4>
+                {bankOffers.length ? (
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,270px),1fr))", gap: ".75rem", marginTop: ".75rem" }}>
+                    {bankOffers.map((offer) => (
+                      <article key={offer.title} style={{ ...cardStyle, padding: ".9rem", boxShadow: "none" }}>
+                        <div style={{ color: "#6EE7B7", fontSize: ".7rem", fontWeight: 850, letterSpacing: ".08em", textTransform: "uppercase" }}>{purposes.find((purpose) => purpose.id === offer.purposeId)?.title || "Financiamento"}</div>
+                        <h5 style={{ margin: ".35rem 0", color: "#F8FAFC", fontSize: ".94rem", lineHeight: 1.35 }}>{offer.title}</h5>
+                        <div style={{ display: "grid", gap: ".38rem", color: "#C3D0E0", fontSize: ".8rem", lineHeight: 1.5 }}>
+                          <p style={{ margin: 0 }}><strong style={{ color: "#F8FAFC" }}>Taxa:</strong> {offer.rate}</p>
+                          <p style={{ margin: 0 }}><strong style={{ color: "#F8FAFC" }}>Montante:</strong> {offer.amount}</p>
+                          <p style={{ margin: 0 }}><strong style={{ color: "#F8FAFC" }}>Prazo:</strong> {offer.term}</p>
+                          <p style={{ margin: 0 }}><strong style={{ color: "#F8FAFC" }}>Condições:</strong> {offer.conditions}</p>
+                          <p style={{ margin: 0 }}><strong style={{ color: "#F8FAFC" }}>Custos:</strong> {offer.costs}</p>
+                        </div>
+                        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".5rem", flexWrap: "wrap", marginTop: ".65rem", paddingTop: ".6rem", borderTop: "1px solid rgba(148,163,184,.16)" }}>
+                          <span style={{ color: "#94A3B8", fontSize: ".7rem" }}>Consulta: {offer.checkedAt}</span>
+                          <a href={offer.url} target="_blank" rel="noreferrer" style={{ color: "#6EE7B7", fontWeight: 800, fontSize: ".76rem" }}>Fonte oficial ↗</a>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                ) : (
+                  <div style={{ marginTop: ".65rem", padding: "1rem", borderRadius: 12, border: "1px dashed rgba(148,163,184,.35)", color: "#C3D0E0", fontSize: ".86rem", lineHeight: 1.6 }}>
+                    Ainda não encontrámos uma ficha pública de crédito com condições confirmadas para este banco. Esta indicação não significa que a instituição não disponibilize financiamento. A ficha será enriquecida quando houver informação oficial verificável.
+                  </div>
+                )}
+              </div>
+            </section>
+          );
+        })()}
         {filteredBanks.length === 0 && <p style={{ color: "#AFC0D6" }}>Não encontrámos bancos com esse nome.</p>}
       </section>
 
