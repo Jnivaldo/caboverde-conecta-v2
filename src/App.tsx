@@ -1929,7 +1929,6 @@ export default function App() {
       return true;
     });
     filtered.sort((a, b) => {
-      if (a.isFeatured !== b.isFeatured) return a.isFeatured ? -1 : 1;
       if (query.trim()) {
         const aMatch = getSearchMatch(query, [a.title, a.description, a.category, a.subcategory]);
         const bMatch = getSearchMatch(query, [b.title, b.description, b.category, b.subcategory]);
@@ -2896,53 +2895,6 @@ export default function App() {
               </div>
             ) : (
               <>
-              {publicListings.some((ad) => ad.isFeatured) && (
-                <section className="premium-showcase" aria-label={t("Anúncios em Destaque")}>
-                  <div className="premium-showcase-top">
-                    <div>
-                      <span className="premium-kicker"><span aria-hidden="true">✦</span> {t("SELEÇÃO EXCLUSIVA")}</span>
-                      <h2 className="premium-showcase-title">{t("Destaques Premium")}</h2>
-                      <p className="premium-showcase-subtitle">{t("Oportunidades selecionadas com visibilidade especial no CaboVerde Conecta")}</p>
-                    </div>
-                    <span className="premium-showcase-mark">{t("✦ DESTAQUE PREMIUM")}</span>
-                  </div>
-                  {(() => {
-                    const premiumListings = publicListings.filter((ad) => ad.isFeatured);
-                    const carouselListings = premiumListings.length > 1 ? [...premiumListings, ...premiumListings] : premiumListings;
-                    return (
-                      <div className="premium-carousel" aria-label={t("Carrossel de anúncios Premium")}>
-                        <div className={premiumListings.length > 1 ? "premium-showcase-track is-moving" : "premium-showcase-track"}>
-                          {carouselListings.map((ad, index) => (
-                      <article key={ad.id + "-" + index} className="premium-showcase-card" aria-hidden={index >= premiumListings.length}>
-                        <div className="premium-showcase-media">
-                          <ListingGallery
-                            title={ad.title}
-                            images={(mediaByListing[ad.id] || []).filter((media) => media.type === "image").sort((x, y) => x.sort - y.sort)}
-                            fallbackImage={ad.image}
-                            language={language}
-                            onOpen={(src, images, index) => setLightbox({ src, title: ad.title, images, index })}
-                          />
-                          <span className="premium-image-ribbon">{t("✦ DESTAQUE PREMIUM")}</span>
-                        </div>
-                        <div className="premium-showcase-content">
-                          <span className="premium-category">{t(ad.category)}</span>
-                          {ad.isVerified && <span title="A equipa do CaboVerde Conecta verificou os elementos indicados neste anúncio." style={{ display: "inline-flex", alignItems: "center", gap: ".3rem", marginTop: ".4rem", padding: ".3rem .58rem", borderRadius: 999, background: "rgba(16,185,129,.14)", border: "1px solid rgba(52,211,153,.55)", color: "#6EE7B7", fontSize: ".72rem", fontWeight: 850, width: "fit-content" }}>✓ {t("ANÚNCIO VERIFICADO")}</span>}
-                          <h3><a href={`/anuncio/${encodeURIComponent(ad.id)}`} onClick={(event) => { if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); openListingDetails(ad); }} style={{ color: "inherit", textDecoration: "none" }}>{ad.title}</a></h3>
-                          <span className="premium-location">⌖ {ad.municipality}{ad.island ? ", " + ad.island : ""}</span>
-                          <strong className="premium-price">{ad.price || t("Preço sob consulta")}</strong>
-                          <div className="premium-card-actions">
-                          <button type="button" onClick={() => openListingDetails(ad)} className="premium-details-button">{t("VER ANÚNCIOS COMPLETOS")} <span aria-hidden="true">→</span></button>
-                          {ad.whatsapp ? <a className="premium-whatsapp-button" href={`https://wa.me/${ad.whatsapp.replace(/\\D/g, "")}?text=${encodeURIComponent(t("Olá! Tenho interesse no anúncio ") + ad.title + t(" publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!") + "\n\nConheça também o nosso site: https://www.caboverdeconecta.com")}`} target="_blank" rel="noopener noreferrer" aria-label={t("Entrar em contacto com o anunciante pelo WhatsApp")}>{t("ENTRAR EM CONTACTO - WHATSAPP")}</a> : <span className="premium-whatsapp-disabled" aria-label={t("Anunciante sem WhatsApp indicado")}>{t("WhatsApp indisponível")}</span>}
-                        </div>
-                        </div>
-                      </article>
-                          ))}
-                        </div>
-                      </div>
-                    );
-                  })()}
-                </section>
-              )}
               <div
                 className="listing-card-grid"
                 style={{
@@ -2952,7 +2904,7 @@ export default function App() {
                 }}
               >
               {publicListings.map((ad) => (
-                <article key={ad.id} className={`listing-card${ad.isFeatured ? " listing-card-featured" : ""}`} style={cardStyle}>
+                <article key={ad.id} className="listing-card" style={cardStyle}>
                   <ListingGallery
                     title={ad.title}
                     images={(mediaByListing[ad.id] || []).filter((media) => media.type === "image").sort((a, b) => a.sort - b.sort)}
