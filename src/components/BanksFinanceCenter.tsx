@@ -179,8 +179,7 @@ const offers: BankOffer[] = [
     conditions: "Garantias podem incluir livrança avalizada, penhor de poupança/mercantil ou hipoteca.",
     costs: "Juros de mora indicados: 2%; confirmar FIN e preçário em vigor.",
     url: "https://www.bancobai.cv/empresas/produtos-e-servicos/solucoes-de-credito-1/credito-a-negocios-e-empresas", checkedAt: "19/12/2026",
-  },,
-
+  },
   {
     bankId: "bca", purposeId: "empresarial", title: "BCA Factoring",
     rate: "Taxa de juros não indicada na página do produto; consultar o preçário BCA em vigor.",
