@@ -1511,7 +1511,7 @@ function ListingDescription({ description, language = "pt" }: { description: str
 
 export default function App() {
   useEffect(() => { document.getElementById('homepage-seo-content')?.remove(); }, []);
-  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide" | "stores" | "banks">(() => new URLSearchParams(window.location.search).has("cv") ? "careers" : "home");
+  const [tab, setTab] = useState<"home" | "explore" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide" | "stores" | "banks">(() => new URLSearchParams(window.location.search).has("cv") ? "careers" : "home");
   const [language, setLanguage] = useState<SiteLanguage>(() => {
     try {
       const saved = window.localStorage.getItem("cv-conecta-language");
@@ -2369,6 +2369,7 @@ export default function App() {
                 { key: "account", label: t("Minha Conta") },
                 ...(authUser ? [{ key: "myListings", label: t("Os Meus Anúncios") }] : []),
                 { key: "home", label: t("Início") },
+                { key: "explore", label: t("Explorar") },
                 { key: "banks", label: t("Bancos & Financiamento") },
                 { key: "stores", label: t("Loja Conecta") },
                 { key: "guide", label: t("INFO · Turismo & Guia") },
@@ -2548,9 +2549,10 @@ export default function App() {
                 query={query}
                 setQuery={setQuery}
                 category={category}
-                setCategory={setCategory}
+                setCategory={(value) => { setCategory(value); if (value) setTab("explore"); }}
                 island={island}
-                setIsland={setIsland}
+                setIsland={(value) => { setIsland(value); if (value) setTab("explore"); }}
+                onSearch={() => setTab("explore")}
                 categories={availableCategories}
                 islands={Object.keys(LOCATIONS)}
                 language={language}
@@ -2567,6 +2569,7 @@ export default function App() {
                 onSelectIsland={(nextIsland) => {
                   setIsland(nextIsland);
                   setMunicipality("");
+                  setTab("explore");
                 }}
                 onSelectMunicipality={(nextMunicipality) => {
                   setMunicipality(nextMunicipality);
@@ -2587,7 +2590,7 @@ export default function App() {
                   setMunicipality("");
                   setMinPrice("");
                   setMaxPrice("");
-                  document.getElementById("public-listings-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                  setTab("explore");
                 }}
               />
             </React.Suspense>
@@ -2602,9 +2605,16 @@ export default function App() {
                 <button type="button" onClick={() => setTab("account")} style={{ border: "1px solid #38D6A0", borderRadius: 10, background: "#38D6A0", color: "#08251D", padding: ".7rem .9rem", fontWeight: 850, cursor: "pointer" }}>{t("Conhecer a Página Profissional")}</button>
               </div>
             </section>
+          </>
+        )}
 
-
-            <div
+        {tab === "explore" && (
+          <>
+            <section style={{ marginBottom: "1.1rem" }}>
+              <h1 style={{ margin: "0 0 .35rem", color: "#F8FAFC", fontSize: "clamp(1.65rem,4vw,2.3rem)", fontWeight: 900 }}>{t("Explorar anúncios")}</h1>
+              <p style={{ margin: 0, color: "#B5C3D8", lineHeight: 1.55 }}>{t("Encontre anúncios por categoria, subcategoria e localização.")}</p>
+            </section>
+<div
               className="listing-search-filters"
               style={{
                 backgroundColor: "#10182A",
