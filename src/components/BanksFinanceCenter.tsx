@@ -377,7 +377,7 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
 
       <section aria-labelledby="bank-compare-title" style={{ ...cardStyle, padding: "clamp(1rem,3vw,1.5rem)" }}>
         <h2 style={sectionTitle} id="bank-compare-title">Comparar bancos</h2>
-        <p style={{ margin: ".45rem 0 1rem", color: "#AFC0D6", lineHeight: 1.6 }}>Selecione até quatro instituições para comparar a informação da finalidade escolhida. Os campos só serão preenchidos quando as condições forem confirmadas por cada banco.</p>
+        <p style={{ margin: ".45rem 0 1rem", color: "#AFC0D6", lineHeight: 1.6 }}>Selecione até quatro instituições para comparar todos os produtos identificados na finalidade escolhida. Quando um banco publicar mais de uma solução, apresentaremos cada uma separadamente para não ocultar alternativas.</p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: ".55rem", marginBottom: "1rem" }}>
           {banks.map((bank) => {
             const checked = selectedBanks.includes(bank.id);
@@ -405,9 +405,11 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
               ].map((row) => <tr key={row.key}>
                 <th scope="row" style={{ textAlign: "left", padding: ".75rem .8rem", color: "#CBD5E1", fontWeight: 700, borderBottom: "1px solid rgba(148,163,184,.13)" }}>{row.label}</th>
                 {selectedBankRecords.map((bank) => {
-                  const offer = offers.find((item) => item.bankId === bank.id && item.purposeId === purposeId);
-                  return <td key={bank.id} style={{ minWidth: 170, padding: ".75rem .8rem", color: offer ? "#D5E2EF" : "#94A3B8", lineHeight: 1.5, verticalAlign: "top", borderBottom: "1px solid rgba(148,163,184,.13)" }}>
-                    {offer ? row.key === "title" ? <><a href={offer.url} target="_blank" rel="noreferrer" style={{ color: "#6EE7B7", fontWeight: 800, textDecoration: "underline" }}>{offer.title} ↗</a><div style={{ color: "#94A3B8", fontSize: ".7rem", marginTop: ".25rem" }}>Verificado em {offer.checkedAt}</div></> : offer[row.key as keyof BankOffer] : "Sem ficha de produto confirmada nesta finalidade"}
+                  const bankPurposeOffers = offers.filter((item) => item.bankId === bank.id && item.purposeId === purposeId);
+                  return <td key={bank.id} style={{ minWidth: 190, padding: ".75rem .8rem", color: bankPurposeOffers.length ? "#D5E2EF" : "#94A3B8", lineHeight: 1.5, verticalAlign: "top", borderBottom: "1px solid rgba(148,163,184,.13)" }}>
+                    {bankPurposeOffers.length ? <div style={{ display: "grid", gap: ".8rem" }}>{bankPurposeOffers.map((offer) => <div key={offer.title} style={{ paddingBottom: ".7rem", borderBottom: bankPurposeOffers.length > 1 ? "1px solid rgba(148,163,184,.18)" : "none" }}>
+                      {row.key === "title" ? <><a href={offer.url} target="_blank" rel="noreferrer" style={{ color: "#6EE7B7", fontWeight: 800, textDecoration: "underline" }}>{offer.title} ↗</a><div style={{ color: "#94A3B8", fontSize: ".7rem", marginTop: ".25rem" }}>Verificado em {offer.checkedAt}</div></> : offer[row.key as keyof BankOffer]}
+                    </div>)}</div> : "Sem ficha de produto confirmada nesta finalidade"}
                   </td>;
                 })}
               </tr>)}
