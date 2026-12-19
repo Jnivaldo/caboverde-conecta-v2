@@ -1299,10 +1299,8 @@ const AuthPanel = React.lazy(() => import("./components/AuthPanel"));
 const ListingMediaPicker = React.lazy(() => import("./components/ListingMediaPicker"));
 const ListingMediaManager = React.lazy(() => import("./components/ListingMediaManager"));
 const AdminListingMediaManager = React.lazy(() => import("./components/AdminListingMediaManager"));
-const ProcuroOfereco = React.lazy(() => import("./components/ProcuroOfereco"));
 const CandidateCareerPortal = React.lazy(() => import("./components/CandidateCareerPortal"));
 const EmployerRecruiterPortal = React.lazy(() => import("./components/EmployerRecruiterPortal"));
-const UnifiedProcurementSearch = React.lazy(() => import("./components/UnifiedProcurementSearch"));
 const HomeSearchSpotlight = React.lazy(() => import("./components/HomeSearchSpotlight"));
 const IslandShowcase = React.lazy(() => import("./components/IslandShowcase"));
 const OpportunityShowcase = React.lazy(() => import("./components/OpportunityShowcase"));
@@ -1577,7 +1575,6 @@ export default function App() {
     document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", seo.description);
   }, [language]);
   const mobileNavRef = useRef<HTMLElement | null>(null);
-  const [procurementFocus, setProcurementFocus] = useState<{ requestId: string; offerId?: string } | null>(null);
   const [listings, setListings] = useState<Listing[]>(INITIAL_LISTINGS);
   const [featuredPromotions, setFeaturedPromotions] = useState<Array<{ id: string; listing_id: string; owner_id: string; amount_cve: number; duration_days: number; status: string; bank?: "BCA" | "BCN" | null; payment_code?: string | null; payment_reference: string | null; admin_note: string | null; created_at: string; featured_until: string | null }>>([]);
   const [featuredPromotionBusy, setFeaturedPromotionBusy] = useState<string | null>(null);
@@ -2414,7 +2411,6 @@ export default function App() {
                 { key: "stores", label: t("Loja Conecta") },
                 { key: "guide", label: t("INFO · Turismo & Guia") },
                 { key: "publish", label: t("Publicar Anúncio") },
-                { key: "requests", label: t("Procuro & Ofereço") },
                 { key: "careers", label: t("Talentos & Carreiras") },
                 { key: "employers", label: t("Empresas & Recrutadores") },
                 { key: "travel", label: t("Encomendas & Rotas") },
@@ -2621,10 +2617,6 @@ export default function App() {
               <OpportunityShowcase
                 listings={listings}
                 language={language}
-                onSelectProcurement={(requestId) => {
-                  setProcurementFocus({ requestId });
-                  setTab("requests");
-                }}
                 onSelectOpportunity={(nextSubcategory) => {
                   setCategory("Oportunidades");
                   setSubcategory(nextSubcategory);
@@ -2834,7 +2826,6 @@ export default function App() {
               {publicListings.length} {t("anúncio(s) no Marketplace")}
               {query.trim() && publicListings.some((ad) => getSearchMatch(query, [ad.title, ad.description, ad.category, ad.subcategory, ad.island, ad.municipality]) === "related") && <span style={{ display: "block", marginTop: ".4rem", color: "#FDE68A", lineHeight: 1.5 }}>{t(getRelatedSearchReason(query))} {t("Os resultados exatos aparecem primeiro; as alternativas estão identificadas.")}</span>}
             </div>
-            <React.Suspense fallback={<div style={{ minHeight: 40 }} />}><UnifiedProcurementSearch language={language} query={query} onOpenProcurement={(target) => { setProcurementFocus(target ?? null); setTab("requests"); }} /></React.Suspense>
             {publicListings.length === 0 ? (
               <div style={{ ...panelStyle, textAlign: "center", color: "#B5C3D8", padding: "2rem 1.25rem", border: "1px solid rgba(96,165,250,0.25)" }}>
                 <div style={{ width: 54, height: 54, margin: "0 auto 0.9rem", borderRadius: 16, display: "grid", placeItems: "center", background: "rgba(96,165,250,0.12)", border: "1px solid rgba(96,165,250,0.22)", fontSize: 24 }}>⌕</div>
@@ -2930,10 +2921,6 @@ export default function App() {
           </React.Suspense>
         )}
         {tab === "stores" && <StoreDirectory language={language} />}
-
-        {tab === "requests" && (
-          <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>{t("A carregar Procuro & Ofereço…")}</div>}><ProcuroOfereco language={language} user={authUser} canAdmin={canAdmin} onAuthClick={() => setTab("account")} focusTarget={procurementFocus} /></React.Suspense>
-        )}
 
 
         {tab === "careers" && (
