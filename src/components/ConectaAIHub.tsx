@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from "react";
 import ConectaAIAdvisor from "./ConectaAIAdvisor";
 
-type HubTab = "consultor" | "prompts" | "academia";
+type HubTab = "consultor" | "prompts" | "academia" | "modelos";
 
 const promptIdeas = [
   { id: "marketing", title: "Marketing e redes sociais", description: "Atrair clientes e criar conteúdos", icon: "✦", prompt: "Cria uma estratégia de marketing digital para o meu negócio, com calendário de publicações, ideias de vídeos curtos, textos de anúncios e chamadas para ação. Adapta as propostas ao mercado de Cabo Verde e a um orçamento realista." },
@@ -21,6 +21,17 @@ const lessons = [
   { category: "Produtividade", title: "Usa a IA como assistente, não como decisor", detail: "A IA pode preparar rascunhos, resumos e listas. Confirma sempre números, obrigações legais, preços e informações importantes.", action: "Prompt: Organiza esta lista de tarefas por urgência, impacto e esforço, explicando os critérios." },
 ];
 
+const businessTemplates = [
+  { id: "orcamento", category: "Orçamentos", title: "Proposta de orçamento", description: "Apresenta um serviço com clareza e profissionalismo.", body: "PROPOSTA DE ORÇAMENTO\\n\\nEmpresa: [nome da empresa]\\nCliente: [nome do cliente]\\nData: [data]\\n\\nSERVIÇO / PRODUTO\\n[Descrição clara do que será fornecido]\\n\\nDETALHE DOS CUSTOS\\n- [Item 1]: [valor] CVE\\n- [Item 2]: [valor] CVE\\nTotal: [valor] CVE\\n\\nPrazo estimado: [prazo]\\nCondições de pagamento: [condições]\\nValidade desta proposta: [número] dias\\n\\nObservações: [o que está incluído e excluído]\\n\\nAgradecemos a oportunidade e ficamos disponíveis para esclarecer qualquer questão.\\n[Contacto da empresa]" },
+  { id: "proposta", category: "Vendas", title: "Apresentação comercial", description: "Explica a oferta e o valor para o potencial cliente.", body: "ASSUNTO: Proposta de colaboração — [empresa]\\n\\nExmo.(a) Sr.(a) [nome],\\n\\nSomos [nome da empresa] e ajudamos [tipo de cliente] a [benefício concreto] através de [produto ou serviço].\\n\\nA nossa proposta para si consiste em [descrever a solução], tendo como principais vantagens [vantagem 1] e [vantagem 2].\\n\\nGostaríamos de compreender melhor as suas necessidades e apresentar uma solução adequada, sem compromisso.\\n\\nPodemos combinar uma conversa em [sugestão de dia/período]?\\n\\nCom os melhores cumprimentos,\\n[nome e contacto]" },
+  { id: "whatsapp", category: "WhatsApp", title: "Primeira resposta a um cliente", description: "Responde a um pedido de informação de forma cordial.", body: "Olá, [nome]! Obrigado pelo contacto e pelo interesse nos nossos serviços.\\n\\nSerá um prazer ajudar. Para lhe dar uma informação correta, pode indicar-nos [pergunta essencial sobre o pedido]?\\n\\nAssim conseguimos apresentar-lhe a opção mais adequada. Estamos disponíveis para esclarecer qualquer dúvida.\\n[Nome da empresa]" },
+  { id: "seguimento", category: "WhatsApp", title: "Acompanhamento de orçamento", description: "Faz seguimento sem pressionar o cliente.", body: "Olá, [nome]. Esperamos que esteja tudo bem.\\n\\nEstamos a entrar em contacto para saber se teve oportunidade de analisar a proposta que enviámos sobre [serviço/produto].\\n\\nSe precisar de algum esclarecimento ou de ajustar algum detalhe, teremos todo o gosto em ajudar.\\n\\nObrigado pela atenção.\\n[Nome / Empresa]" },
+  { id: "campanha", category: "Marketing", title: "Campanha promocional", description: "Comunica uma oferta sem promessas enganosas.", body: "✨ [NOME DA CAMPANHA]\\n\\nConheça [produto/serviço] e aproveite [benefício real da oferta].\\n\\n✔ [Vantagem concreta 1]\\n✔ [Vantagem concreta 2]\\n📍 Localização: [local]\\n📅 Válido até: [data, se aplicável]\\n\\nPara informações e condições, contacte-nos: [telefone/WhatsApp].\\n\\n[Nome da empresa]" },
+  { id: "reclamacao", category: "Atendimento", title: "Resposta a uma reclamação", description: "Reconhece a preocupação e encaminha a resolução.", body: "Olá, [nome].\\n\\nLamentamos a situação que nos descreveu e agradecemos por nos ter dado conhecimento. Levamos o seu comentário a sério.\\n\\nPara analisarmos corretamente o sucedido, gostaríamos de confirmar [informação necessária], através de um canal privado.\\n\\nVamos verificar o caso e dar-lhe um retorno até [prazo realista].\\n\\nObrigado pela oportunidade de melhorar o nosso serviço.\\n[Nome / Empresa]" },
+  { id: "parceria", category: "Parcerias", title: "Pedido de parceria", description: "Abre uma conversa profissional com outra empresa.", body: "ASSUNTO: Proposta de parceria — [nome da empresa]\\n\\nExmos. Senhores,\\n\\nO nosso nome é [nome] e representamos [empresa/atividade], com atuação em [localização/mercado].\\n\\nEstamos a contactar-vos porque identificamos uma possível oportunidade de colaboração na área de [área]. Acreditamos que uma parceria poderá [benefício mútuo concreto].\\n\\nGostaríamos de apresentar melhor a ideia e perceber se existe interesse numa conversa inicial.\\n\\nAgradecemos a atenção.\\n[Nome, função e contacto]" },
+  { id: "cobranca", category: "Pagamentos", title: "Lembrete de pagamento", description: "Envia um lembrete educado e objetivo.", body: "Olá, [nome]. Esperamos que esteja bem.\\n\\nEste é um lembrete cordial relativo ao pagamento de [serviço/fatura], no valor de [valor] CVE, com vencimento em [data].\\n\\nSe o pagamento já foi efetuado, agradecemos que desconsidere esta mensagem. Caso necessite de confirmar os dados ou esclarecer alguma questão, estamos disponíveis através de [contacto].\\n\\nMuito obrigado.\\n[Nome / Empresa]" },
+];
+
 const sectors = ["Hotel / Hospedagem", "Restaurante / Bar", "Comércio / Loja", "Construção / Imobiliária", "Transporte / Táxi", "Agricultura / Pesca", "Serviços profissionais", "Outra atividade"];
 const challenges = ["Tenho poucas vendas", "Não consigo atrair novos clientes", "Estou a perder clientes para a concorrência", "Quero melhorar a qualidade dos serviços", "Tenho custos elevados", "Quero expandir o negócio", "Não sei como utilizar IA"];
 const goals = ["Atrair mais clientes e aumentar receitas", "Melhorar a qualidade dos serviços", "Aumentar as vendas", "Reduzir custos e poupar tempo", "Destacar-me da concorrência", "Criar novas fontes de rendimento"];
@@ -34,8 +45,12 @@ export default function ConectaAIHub() {
   const [context, setContext] = useState("");
   const [generated, setGenerated] = useState("");
   const [selectedPrompt, setSelectedPrompt] = useState(promptIdeas[0].id);
+  const [selectedTemplate, setSelectedTemplate] = useState(businessTemplates[0].id);
+  const [templateValues, setTemplateValues] = useState<Record<string, string>>({});
   const [copied, setCopied] = useState(false);
   const selectedIdea = useMemo(() => promptIdeas.find((item) => item.id === selectedPrompt) ?? promptIdeas[0], [selectedPrompt]);
+  const selectedBusinessTemplate = useMemo(() => businessTemplates.find((item) => item.id === selectedTemplate) ?? businessTemplates[0], [selectedTemplate]);
+  const renderedTemplate = useMemo(() => selectedBusinessTemplate.body.replace(/\\[([^\\]]+)\\]/g, (match, key: string) => templateValues[key] || match), [selectedBusinessTemplate, templateValues]);
 
   const buildBusinessPrompt = () => {
     const result = `Assume o papel de consultor sénior especializado em estratégia empresarial, marketing, vendas, experiência do cliente e transformação digital, com atenção à realidade de Cabo Verde.
@@ -158,7 +173,7 @@ H. Próximos três passos concretos`;
       <div className="ai-tabs" role="tablist" aria-label="Ferramentas Conecta AI">
         <button className="ai-tab" type="button" role="tab" aria-selected={activeTab === "consultor"} aria-pressed={activeTab === "consultor"} onClick={() => setActiveTab("consultor")}>✦ Consultor IA</button>
         <button className="ai-tab" type="button" role="tab" aria-selected={activeTab === "prompts"} aria-pressed={activeTab === "prompts"} onClick={() => setActiveTab("prompts")}>⌘ Gerador de Prompts</button>
-        <button className="ai-tab" type="button" role="tab" aria-selected={activeTab === "academia"} aria-pressed={activeTab === "academia"} onClick={() => setActiveTab("academia")}>▤ Academia IA</button>
+        <button className="ai-tab" type="button" role="tab" aria-selected={activeTab === "academia"} aria-pressed={activeTab === "academia"} onClick={() => setActiveTab("academia")}>▤ Academia IA</button>\n        <button className="ai-tab" type="button" role="tab" aria-selected={activeTab === "modelos"} aria-pressed={activeTab === "modelos"} onClick={() => setActiveTab("modelos")}>▧ Modelos comerciais</button>
       </div>
 
       {activeTab === "consultor" && (
@@ -197,6 +212,24 @@ H. Próximos três passos concretos`;
           <div className="ai-section-head"><span className="ai-section-icon">▤</span><div><div className="ai-kicker">MÓDULO 03 • ACADEMIA</div><h2 style={{ color: "#F8FAFC", margin: "4px 0 0" }}>Pequenas ideias. Melhor trabalho.</h2></div></div><div style={{ marginBottom: 15 }}><p className="ai-muted">Dicas curtas para aplicar a IA com critério no dia a dia da empresa.</p></div>
           <div className="ai-grid">
             {lessons.map((item) => <article key={item.title} className="ai-card"><span className="ai-kicker">{item.category}</span><h3 style={{ marginTop: 9 }}>{item.title}</h3><p className="ai-muted">{item.detail}</p><div style={{ borderLeft: "3px solid #38D6A0", padding: "9px 11px", background: "rgba(4,18,31,.45)", borderRadius: "0 9px 9px 0", color: "#D9E6F5", fontSize: 13, lineHeight: 1.5 }}>{item.action}</div></article>)}
+          </div>
+        </section>
+      )}
+
+
+      {activeTab === "modelos" && (
+        <section>
+          <div className="ai-section-head"><span className="ai-section-icon">▧</span><div><div className="ai-kicker">MÓDULO 05 • FERRAMENTAS COMERCIAIS</div><h2 style={{ color: "#F8FAFC", margin: "4px 0 0" }}>Modelos prontos para o teu negócio</h2></div></div>
+          <p className="ai-muted">Escolhe um modelo, preenche os campos e copia uma versão pronta a rever e enviar. Os valores e condições são da tua responsabilidade.</p>
+          <div className="ai-grid">
+            {businessTemplates.map(item => <button key={item.id} type="button" className="ai-card ai-idea" aria-pressed={selectedTemplate === item.id} onClick={() => { setSelectedTemplate(item.id); setTemplateValues({}); setCopied(false); }}><span className="ai-kicker">{item.category}</span><h3>{item.title}</h3><span className="ai-muted">{item.description}</span></button>)}
+          </div>
+          <div className="ai-card" style={{ marginTop: 16 }}>
+            <div className="ai-kicker">{selectedBusinessTemplate.category}</div><h3 style={{ marginTop: 7 }}>{selectedBusinessTemplate.title}</h3>
+            <p className="ai-muted">Substitui os campos entre parênteses retos. Os campos não preenchidos permanecem assinalados no texto.</p>
+            <div className="ai-field"><label htmlFor="ai-template-values">Personalizações (uma por linha, no formato campo = valor)</label><textarea id="ai-template-values" value={Object.entries(templateValues).map(([k,v]) => k + " = " + v).join("\\n")} onChange={e => { const next: Record<string,string> = {}; e.target.value.split("\\n").forEach(line => { const idx = line.indexOf("="); if (idx > -1) next[line.slice(0,idx).trim()] = line.slice(idx+1).trim(); }); setTemplateValues(next); }} placeholder={"nome da empresa = Exemplo Lda\\nnome do cliente = Maria\\nvalor = 5000"} style={{ ...inputStyle, minHeight: 90, resize: "vertical" }} /></div>
+            <div className="ai-prompt" style={{ marginTop: 13 }}>{renderedTemplate}</div>
+            <button type="button" className="ai-primary" style={{ ...primaryButton, marginTop: 12 }} onClick={() => void copyText(renderedTemplate)}>⧉ {copied ? "Copiado" : "Copiar modelo preenchido"}</button>
           </div>
         </section>
       )}
