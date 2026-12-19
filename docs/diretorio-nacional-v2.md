@@ -170,3 +170,13 @@ O painel de gestão inclui agora um link para abrir a página pública. A integr
 ### Limite de testes Supabase
 
 A consulta de branches do projeto encontrou apenas a branch principal; não existe uma branch de desenvolvimento isolada. A criação de uma branch Supabase pode gerar custo horário, pelo que não será criada sem o custo exato ser apresentado e aceite. A migração proposta continua apenas no GitHub.
+
+## Auditoria adicional do esquema Supabase (2026-12-19, somente leitura)
+
+- Confirmado no projeto principal: `professional_page_subscriptions` ainda não existe e a constraint `professional_pages_one_per_owner` continua ativa. A migração não foi aplicada.
+- Confirmadas as assinaturas existentes das RPCs antigas: `submit_listing(text,text,text,text,text,text,text,text,text,text)`, `submit_paid_listing(text,text,text,text,text,text,text,text,text,text,boolean)` e `request_listing_featured_promotion(uuid,text)`. A migração preparada corresponde às assinaturas existentes e revoga o acesso dos utilizadores às duas rotas de cobrança individual antigas.
+- A tabela `listings` aceita `listing_status='pending'`, `payment_status='confirmed'` e `payment_method='other'`; `slot_number` e `expires_at` são anuláveis. O novo RPC grava anúncios gratuitos como pendentes, sem reservar vaga de campanha nem atribuir expiração.
+- O trigger `listings_auto_publish_after_payment` é `AFTER UPDATE OF payment_status`, não `AFTER INSERT`; a inserção inicial com pagamento confirmado não publica automaticamente o anúncio. A moderação manual continua a ser necessária.
+- As políticas atuais de `professional_pages`, `professional_services` e `professional_page_listings` já limitam criação/gestão ao proprietário e mantêm a leitura pública condicionada ao estado ativo/publicado. A migração ainda precisa de teste integrado após aplicar num ambiente isolado.
+- GitHub Actions #157 passou (TypeScript e build) no commit `89f8703e20fc21e712dc92af9c2cf5d1fa3e6073`; Vercel Preview do mesmo commit está READY. A revisão visual manual desktop/mobile continua pendente.
+- Estas consultas foram exclusivamente SELECT/read-only. Nenhum registo, função, política, tabela ou pagamento foi alterado no Supabase.
