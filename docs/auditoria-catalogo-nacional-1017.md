@@ -131,20 +131,57 @@ Não fazer fusão ou eliminação automática. Preservar em particular as refer�
 - O backup Supabase e a cópia independente dos objetos Storage ainda precisam de confirmação verificável antes de qualquer operação de escrita em produção.
 
 
-## Segunda passagem técnica — cruzamento parcial por contactos e nomes semelhantes
+## Reconciliação integral dos 1.017 registos — passagem por nomes e contactos
 
-Data: 19/12/2026. Esta passagem foi executada em modo de leitura sobre os ficheiros históricos acessíveis na branch `feat/national-directory-consolidation` e as 691 linhas da fila do Supabase de desenvolvimento.
+Data: 19/12/2026. Foram novamente extraídos os ficheiros históricos das branches `feat/national-directory-consolidation` e `feat/imobiliarias-directory`, e comparados em modo de leitura com as 691 linhas da fila no Supabase de desenvolvimento.
 
-**Âmbito efetivamente processado:** 736 objetos com campo `name` recuperados de seis ficheiros de origem estruturados. Esta extração não cobriu integralmente os 799 registos estruturados: alguns conjuntos usam arrays/tuplos em vez de objetos, e os 99 registos imobiliários adicionais pertencem a outra branch. Por isso, os números seguintes são um subconjunto técnico e não substituem a comparação global anterior.
+### Cobertura da extração
 
-Resultados no subconjunto processado:
-- 23 registos com nome normalizado exatamente igual a uma linha da fila: 22 em `prospecting` e 1 em `research`.
-- 43 combinações distintas de nome de origem + nome da fila + telefone coincidente encontradas. Um registo pode gerar mais de uma combinação.
-- 12 candidatos de nome semelhante com pontuação igual ou superior a 0,84; são pistas para revisão, não confirmações.
-- Exemplos de semelhança forte: “Casa Beira Mar” / “Casa Beiramar” (0,929); “Palmeira da Cruz Ecolodge” / “Palmeira da Cruz Eco-Lodge” (0,962); “SCI — Spencer Construções e Imobiliária” / versão com “&” (0,946); “CONST-ROL” / “Constrol” (0,882).
+A extração recuperou os **1.017 registos**, com a seguinte composição:
 
-**Colisões de telefone observadas:** alguns números aparecem associados a nomes diferentes, por exemplo Casa Ramiro/Casa David, SS Travel/Residencial Bela Sombra e Bellcantoo Snack Bar Restaurante/U ACONCHEGO. Isto pode resultar de contactos partilhados, erro de origem, reatribuição de número ou dados históricos. Um telefone coincidente, isoladamente, não prova identidade.
+| Conjunto | Extraídos |
+|---|---:|
+| Alojamento | 372 |
+| Restaurantes | 247 |
+| Transportes | 46 |
+| Construção | 79 |
+| Fornecedores de materiais | 17 |
+| Pequenas empresas/líderes de construção | 17 |
+| Empresas do setor da construção | 4 |
+| Pesquisa imobiliária de imóveis | 17 |
+| Diretório imobiliário adicional | 99 |
+| Candidatos adicionais de pesquisa | 119 |
+| **Total extraído** | **1.017** |
 
-**Falsos positivos da similaridade:** nomes genéricos e palavras comuns produziram candidatos pouco fiáveis, incluindo “Bar Restaurante Vanny” / “Bar Restaurante Zeny” e “Restaurante Mar Azul” / “Restaurante Mar & Sol”. A ilha e a categoria ajudam a rejeitar ou baixar a prioridade destes pares, mas também não provam identidade.
+### Correspondências por nome
 
-Conclusão desta passagem: os cruzamentos por telefone e semelhança aumentam a cobertura da investigação, mas não permitem uma fusão automática. A próxima etapa deve completar a extração dos conjuntos em formato de tuplo e da branch imobiliária, acrescentar comparação de email/website/URL e localização, e gerar uma folha de revisão com a evidência de cada par. Nenhuma linha foi escrita ou alterada no Supabase; não houve fusões, eliminações nem publicação.
+Foi aplicada normalização conservadora: remoção de acentos, caixa e pontuação, preservando as palavras e os sufixos empresariais.
+
+- **143 correspondências exatas por registo de origem**, correspondentes a 141 nomes normalizados distintos (há nomes repetidos entre conjuntos de origem).
+- Nos 799 registos estruturados: 22 correspondências nos 782 registos não imobiliários — alojamento 8, restaurantes 4, transportes 1, construção 7, fornecedores 0, pequenas empresas/líderes 0 e empresas do setor 2 — e os 17 imóveis coincidem com os 17 registos `property` da fila.
+- Nos 119 candidatos adicionais de pesquisa: 104 correspondências exatas e 15 sem correspondência exata.
+- Nos 99 registos imobiliários adicionais: 0 correspondências exatas por nome.
+- Restam 874 registos de origem sem correspondência exata por nome. Isto não prova que estejam ausentes da fila: podem existir nomes comerciais diferentes, contactos partilhados, abreviaturas ou variações de identificação.
+
+### Cruzamento por contacto
+
+- Foram encontrados **103 pares distintos de nome de origem + nome da fila + telefone coincidente**. Este número conta pares de evidência, não entidades únicas nem registos novos.
+- Dois pares apresentam conflito claro de ilha e ficam sinalizados para revisão: **JMP** (origem indica São Vicente; fila indica Santiago) e **CERPA** (origem indica Boa Vista; fila indica Santiago).
+- Os restantes pares têm ilha igual ou compatível, mas um telefone partilhado continua a não provar identidade. Há casos de números associados a nomes diferentes e casos de uma mesma referência aparecer em mais de uma categoria.
+- Foram encontrados 8 pares com email exatamente coincidente.
+- Não foi obtida correspondência exata pelo campo website nesta passagem. URLs de páginas de diretório ou listagens oficiais partilhadas por muitas entidades não foram usadas como prova de identidade.
+
+### Nomes semelhantes para revisão humana
+
+Foram destacados três pares com elevada semelhança textual e ilha compatível:
+- Casa Beira Mar / Casa Beiramar — Fogo;
+- Palmeira da Cruz Ecolodge / Palmeira da Cruz Eco-Lodge — Santo Antão;
+- CONST-ROL — Projetos e Fiscalizações / Constrol — Projetos e Fiscalização — Santiago.
+
+Estes pares são candidatos a correspondência, não confirmações. A validação deve consultar também município, morada, categoria, contacto e fonte original.
+
+### Conclusão e limites
+
+A reconciliação integral confirma que a fila de 691 e o catálogo histórico de 1.017 têm sobreposições reais, mas não permite calcular o número final de novos registos apenas por subtração ou por um único campo. A classificação correta deve continuar a ser feita por registo, preservando a origem e assinalando conflitos.
+
+**Nenhuma escrita foi executada no Supabase.** Não houve importação, atualização, fusão, eliminação, publicação, merge ou deploy de produção. A PR continua Draft. A próxima etapa é produzir uma matriz linha a linha com identificador original, candidato da fila, campos coincidentes, campos contraditórios e decisão editorial pendente; só depois se poderá desenhar uma importação incremental para desenvolvimento.
