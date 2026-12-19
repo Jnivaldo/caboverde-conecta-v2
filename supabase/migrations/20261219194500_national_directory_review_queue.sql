@@ -39,7 +39,9 @@ create index if not exists national_directory_review_queue_island_idx
 alter table public.national_directory_review_queue enable row level security;
 
 revoke all on public.national_directory_review_queue from anon, authenticated;
-grant select, update on public.national_directory_review_queue to authenticated;
+grant select on public.national_directory_review_queue to authenticated;
+grant update (review_status, review_note, reviewed_by, reviewed_at, updated_at)
+  on public.national_directory_review_queue to authenticated;
 
 drop policy if exists "Active Conecta admins read national directory review queue"
   on public.national_directory_review_queue;
