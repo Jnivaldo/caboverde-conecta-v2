@@ -243,6 +243,6 @@ Consulta efetuada em 19-12-2026. Foram verificadas páginas de agência, página
 
 ## 5.4 Progresso da quinta ronda
 - 2 perfis adicionais cumprem o critério mínimo com contacto e localização: Nelson Monteiro e Paulo Rocha.
-- 7 referências adicionais foram verificadas, mas 6 permanecem pendentes por falta de contacto completo e/ou localização física/profissional suficientemente confirmada.
+- 7 referências adicionais foram verificadas, mas todas as 7 permanecem pendentes por falta de contacto completo e/ou localização física/profissional suficientemente confirmada.
 - Não se converteu nenhum perfil pendente em válido apenas por ter anúncios ou um perfil numa plataforma de terceiros.
 - Nenhuma fusão, eliminação, importação, publicação ou escrita no Supabase.
