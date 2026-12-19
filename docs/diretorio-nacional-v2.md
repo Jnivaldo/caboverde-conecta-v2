@@ -226,3 +226,40 @@ A revisão do componente confirmou que o ficheiro `national-directory-research-l
 Foi corrigido no commit seguinte: o componente passou a utilizar apenas o metadado numérico de 104 pistas e deixou de importar o ficheiro com os respetivos registos. A lista de pistas continua preservada no repositório, mas já não é necessária para renderizar a homepage.
 
 **Limite ainda existente:** `national-directory-master.ts` continua a ser importado pelo componente público e contém registos que a interface filtra apenas no cliente. Por isso, `suggestedPublicVisibility === false` é atualmente uma regra de apresentação, não uma barreira de confidencialidade. Antes de tratar candidatos ou dados internos como confidenciais, será necessário separar os dados públicos dos dados de revisão e servir estes últimos por uma camada protegida no servidor, com autorização/RLS. Não considerar a atual filtragem visual como controlo de acesso.
+
+
+## Implementação da fila privada de revisão — 19/12/2026
+
+Foi criada a migração proposta `supabase/migrations/20261219194500_national_directory_review_queue.sql` e a interface `NationalDirectoryReviewPanel`, integrada no painel administrativo da V2.
+
+### Inventário carregado na fila privada
+
+A migração prepara 691 referências para revisão, sem as publicar:
+- 570 fichas do inventário de prospeção nacional;
+- 104 pistas de pesquisa histórica sem fonte individual;
+- 17 candidatos imobiliários recuperados do histórico.
+
+As fichas sem URL direta começam em `needs_source`; as restantes começam em `pending`. O identificador de origem é preservado e existe unicidade por conjunto + identificador, permitindo reaplicar a migração sem duplicar registos.
+
+### Funcionalidades da interface
+
+- Pesquisa por nome, filtro por ilha, origem e estado editorial.
+- Paginação de 20 fichas.
+- Abertura da fonte original, website e notas de investigação.
+- Nota interna por ficha.
+- Decisões individuais: pedir confirmação, assinalar falta de fonte, possível duplicado, rejeitar ou marcar como apto para validação editorial.
+- Registo do administrador e data da revisão.
+
+**Apto para validação editorial não significa publicado.** A fila não cria anúncios, não altera o diretório público e não toca em páginas Premium ou pagamentos.
+
+### Segurança e separação do bundle público
+
+- A tabela tem RLS ativo e políticas de leitura/atualização limitadas a utilizadores autenticados que passem `public.is_conecta_admin()` (moderador/master ativo).
+- A role `anon` não recebe privilégios. A role autenticada só recebe SELECT e UPDATE das colunas de revisão.
+- Não existem operações client-side de INSERT ou DELETE.
+- Os 17 candidatos imobiliários deixaram de ser importados pelo master carregado na homepage; ficam apenas na fila privada da base de dados quando a migração for aplicada.
+- O componente público deixou de permitir que `canAdmin` contorne o filtro de visibilidade. Administradores veem a mesma seleção pública na homepage; a revisão dos candidatos acontece no painel administrativo.
+
+### Limites antes da ativação
+
+A migração está apenas versionada na PR. Ainda não foi aplicada nem testada em ambiente isolado. A fila só mostrará os 691 registos depois de a migração ser revista e aplicada num ambiente de desenvolvimento/branch Supabase. Não aplicar diretamente à produção. A área administrativa foi integrada no código, mas a compilação e o Preview do novo HEAD ainda têm de concluir.
