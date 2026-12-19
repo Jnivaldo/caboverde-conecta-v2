@@ -16,9 +16,9 @@ O website conta como meio de contacto apenas quando permite efetivamente chegar 
 
 ## 2. Correção da contagem da matriz
 
-A matriz CSV contém 98 linhas com `source_set=realEstateProfiles`, embora o inventário histórico de origem tenha sido descrito como 99 perfis adicionais. A diferença de uma linha deve ser reconciliada com os ficheiros de origem antes de qualquer importação. Não se presume que o 99.º registo tenha sido eliminado ou seja duplicado.
+A matriz CSV contém 99 linhas com `source_set=realEstateProfiles`, embora o inventário histórico de origem tenha sido descrito como 99 perfis adicionais. A diferença de uma linha deve ser reconciliada com os ficheiros de origem antes de qualquer importação. Não se presume que o 99.º registo tenha sido eliminado ou seja duplicado.
 
-Dos 98 registos presentes na matriz:
+Dos 99 registos presentes na matriz:
 - 94 têm um URL no campo website;
 - nenhum tem ilha, município ou localização preenchidos na matriz;
 - nenhum tem telefone ou email preenchidos nessa matriz.
@@ -72,6 +72,32 @@ Isto é uma lacuna de extração/campos, não prova de que as empresas não tenh
 
 Nota: IFH tem presença em várias ilhas. Para a referência da empresa, a sede é Praia; as outras localizações devem ser representadas como delegações/escritórios, não como entidades distintas, salvo prova de autonomia.
 
+
+
+## 3.3 Terceira ronda de confirmação em fontes públicas
+
+| Referência | Contacto público encontrado | Localização encontrada | Resultado |
+|---|---|---|---|
+| NH21 Investment / News Homes 21 Services | +238 971 70 77; info@nh21investments.com; também nh21invest@gmail.com | Largo Santa Isabel, Sal Rei, Boa Vista | Cumpre mínimo; marca e razão social relacionadas no próprio site |
+| Vista Real Estate | +238 954 45 44; comercial@vista.cv | Rua Infante Dom Henrique, Edifício Império 21, Palmarejo, Praia, Santiago | Cumpre mínimo |
+| NF Boutique Imobiliária | +238 977 55 14; nadinefortes@nfboutique.cv; formulário | Palmarejo, Praia, Santiago | Cumpre mínimo |
+| Cabo House Property | +238 995 32 45; info@cabohouseproperty.com; WhatsApp | Porto Antigo II, Rua 15 de Agosto, Santa Maria, Sal | Cumpre mínimo |
+| Homes Casa Verde / Casa Verde Homes LDA | +238 954 22 86; info@homescasaverde.com; WhatsApp/formulário | Travessa Amílcar Cabral 10, Santa Maria, Sal | Cumpre mínimo |
+| Simply Cape Verde / Simply Property CV | +238 959 29 56; enquire@simplycapeverde.com; formulário | Prédio Elite 3A, Av. João de Deus Maximiano, Santa Maria, Sal | Cumpre mínimo; o próprio aviso legal identifica a sociedade |
+
+### Fontes diretas consultadas nesta ronda
+- NH21 Investment: https://www.nh21investment.com/contact-us/
+- Vista Real Estate: https://vista.cv/contacto/
+- NF Boutique: https://www.nfboutique.cv/
+- Cabo House Property: https://www.cabohouseproperty.com/property-slider/contact/
+- Homes Casa Verde: https://www.homescasaverde.com/contact/
+- Simply Cape Verde: https://simplycapeverde.com/terms-and-conditions-simply-capeverde-real-estate/
+
+### Nota de identidade e cautela
+- NH21 Investment usa no próprio website a razão social New Homes 21 Services Mediação Imobiliária, Lda. A referência NH21 e a entidade legal devem manter ligação de proveniência, não ser duplicadas sem rever os IDs de origem.
+- Homes Casa Verde apresenta também a forma legal Casa Verde Homes Mediação Imobiliária, LDA.
+- Simply Cape Verde identifica a sociedade Simply Property CV, Lda. A designação comercial e a razão social devem ficar relacionadas no mesmo perfil, salvo prova de entidades autónomas.
+- RE/MAX Cabo Verde surgiu numa página de diretório com telefone e localização em Santa Maria, Sal, mas não foi usada como confirmação primária nesta ronda; falta validar os dados no site oficial da agência.
 
 ## 4. Registo oficial IGOTCI — localização e situação temporal
 
