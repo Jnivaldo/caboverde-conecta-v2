@@ -1313,6 +1313,7 @@ const NotificationCenter = React.lazy(() => import("./components/NotificationCen
 const MonetizationPanel = React.lazy(() => import("./components/MonetizationPanel"));
 const ListingPaymentsPanel = React.lazy(() => import("./components/ListingPaymentsPanel"));
 const FinancePanel = React.lazy(() => import("./components/FinancePanel"));
+const BanksFinanceCenter = React.lazy(() => import("./components/BanksFinanceCenter"));
 const ListingReportsPanel = React.lazy(() => import("./components/ListingReportsPanel"));
 const ConectaEncomendasRotas = React.lazy(() => import("./components/ConectaEncomendasRotas"));
 
@@ -1548,7 +1549,7 @@ function ListingDescription({ description, language = "pt" }: { description: str
 
 export default function App() {
   useEffect(() => { document.getElementById('homepage-seo-content')?.remove(); }, []);
-  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide" | "stores">(() => new URLSearchParams(window.location.search).has("cv") ? "careers" : "home");
+  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide" | "stores" | "banks">(() => new URLSearchParams(window.location.search).has("cv") ? "careers" : "home");
   const [language, setLanguage] = useState<SiteLanguage>(() => {
     try {
       const saved = window.localStorage.getItem("cv-conecta-language");
@@ -2484,6 +2485,7 @@ export default function App() {
                 { key: "account", label: t("Minha Conta") },
                 ...(authUser ? [{ key: "myListings", label: t("Os Meus Anúncios") }] : []),
                 { key: "home", label: t("Início") },
+                { key: "banks", label: t("Bancos & Financiamento") },
                 { key: "stores", label: t("Loja Conecta") },
                 { key: "guide", label: t("INFO · Turismo & Guia") },
                 { key: "publish", label: t("Publicar Anúncio") },
@@ -2653,6 +2655,10 @@ export default function App() {
             </section>
 
             <NationalDirectoryCore language={language} canAdmin={canAdmin} />
+
+            <React.Suspense fallback={<div style={{ minHeight: 100 }} />}>
+              <BanksFinanceCenter compact onOpen={() => setTab("banks")} />
+            </React.Suspense>
 
             <React.Suspense fallback={<div style={{ minHeight: 260 }} />}>
               <HomeSearchSpotlight
@@ -3031,6 +3037,11 @@ export default function App() {
           </>
         )}
 
+        {tab === "banks" && (
+          <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1.5rem" }}>A carregar Bancos &amp; Financiamento…</div>}>
+            <BanksFinanceCenter />
+          </React.Suspense>
+        )}
         {tab === "stores" && <StoreDirectory language={language} />}
 
         {tab === "requests" && (

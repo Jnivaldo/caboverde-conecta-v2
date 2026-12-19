@@ -1,0 +1,227 @@
+import React, { useMemo, useState } from "react";
+
+type Purpose = {
+  id: string;
+  title: string;
+  description: string;
+  detail: string;
+};
+
+type Bank = {
+  id: string;
+  name: string;
+  short: string;
+  website: string;
+  note?: string;
+};
+
+const purposes: Purpose[] = [
+  { id: "empresarial", title: "Crédito empresarial", description: "Financiar a atividade e o crescimento de negócios.", detail: "Investimento, equipamentos, tesouraria e expansão." },
+  { id: "habitacao", title: "Crédito habitação", description: "Apoiar a compra, construção ou melhoria de uma casa.", detail: "Aquisição, construção, obras e reabilitação." },
+  { id: "automovel", title: "Crédito automóvel", description: "Conhecer opções de financiamento para viaturas.", detail: "Compra de automóveis e outras viaturas." },
+  { id: "pessoal", title: "Crédito pessoal", description: "Consultar soluções para necessidades e projetos pessoais.", detail: "Despesas pessoais e projetos familiares." },
+  { id: "agricola", title: "Crédito agrícola", description: "Apoiar a produção e o investimento no setor agrícola.", detail: "Equipamentos, rega, produção e exploração agrícola." },
+  { id: "emigrantes", title: "Crédito para emigrantes", description: "Encontrar informação para quem vive fora e quer investir em Cabo Verde.", detail: "Construir, investir ou adquirir bens em Cabo Verde." },
+];
+
+const banks: Bank[] = [
+  { id: "bai", name: "Banco BAI Cabo Verde", short: "BAI", website: "https://www.bancobai.cv/" },
+  { id: "bcn", name: "Banco Caboverdiano de Negócios", short: "BCN", website: "https://www.bcn.cv/" },
+  { id: "bca", name: "Banco Comercial do Atlântico", short: "BCA", website: "https://www.bca.cv/" },
+  { id: "bfi", name: "BFI Bank", short: "BFI", website: "https://www.bfibank.com/" },
+  { id: "caixa", name: "Caixa Económica de Cabo Verde", short: "CAIXA", website: "https://www.caixa.cv/" },
+  { id: "cgd", name: "Caixa Geral de Depósitos Cabo Verde", short: "CGD", website: "https://www.bi.cv/", note: "Anteriormente Banco Interatlântico." },
+  { id: "ecobank", name: "Ecobank Cabo Verde", short: "ECO", website: "https://www.ecobank.com/cv/personal-banking" },
+  { id: "iib", name: "Intercontinental Investment Bank", short: "iib", website: "https://www.iibanks.com/westafrica" },
+];
+
+const money = (value: number) =>
+  new Intl.NumberFormat("pt-PT", { maximumFractionDigits: 0 }).format(value) + " CVE";
+
+const fieldStyle: React.CSSProperties = {
+  width: "100%", minHeight: 44, boxSizing: "border-box", borderRadius: 10,
+  border: "1px solid rgba(148,163,184,.34)", background: "#0D192B",
+  color: "#F8FAFC", padding: ".68rem .78rem", fontSize: ".94rem", outlineOffset: 2,
+};
+
+const cardStyle: React.CSSProperties = {
+  border: "1px solid rgba(148,163,184,.22)", borderRadius: 16,
+  background: "linear-gradient(145deg, rgba(18,32,53,.96), rgba(13,25,43,.96))",
+  boxShadow: "0 12px 28px rgba(0,0,0,.14)",
+};
+
+const sectionTitle: React.CSSProperties = {
+  margin: 0, color: "#F8FAFC", fontSize: "clamp(1.35rem, 3vw, 1.9rem)",
+  lineHeight: 1.15, fontWeight: 850, letterSpacing: "-.035em",
+};
+
+export default function BanksFinanceCenter({ compact = false, onOpen }: { compact?: boolean; onOpen?: () => void }) {
+  const [purposeId, setPurposeId] = useState("habitacao");
+  const [bankQuery, setBankQuery] = useState("");
+  const [selectedBanks, setSelectedBanks] = useState<string[]>(["bca", "caixa", "bai"]);
+  const [amount, setAmount] = useState("5000000");
+  const [annualRate, setAnnualRate] = useState("");
+  const [months, setMonths] = useState("240");
+
+  const filteredBanks = useMemo(() => {
+    const query = bankQuery.trim().toLocaleLowerCase("pt-PT");
+    return banks.filter((bank) => !query || bank.name.toLocaleLowerCase("pt-PT").includes(query) || bank.short.toLocaleLowerCase("pt-PT").includes(query));
+  }, [bankQuery]);
+
+  const selectedBankRecords = banks.filter((bank) => selectedBanks.includes(bank.id));
+  const principal = Number(amount);
+  const rate = Number(annualRate);
+  const term = Number(months);
+  const monthlyRate = rate / 100 / 12;
+  const monthlyPayment = principal > 0 && term > 0 && annualRate.trim() !== "" && rate >= 0
+    ? monthlyRate === 0 ? principal / term : principal * monthlyRate / (1 - Math.pow(1 + monthlyRate, -term))
+    : null;
+  const totalPaid = monthlyPayment === null ? null : monthlyPayment * term;
+
+  const toggleBank = (id: string) => {
+    setSelectedBanks((current) => current.includes(id)
+      ? current.filter((item) => item !== id)
+      : current.length < 4 ? [...current, id] : current);
+  };
+
+  if (compact) {
+    return (
+      <section aria-labelledby="banks-teaser-title" style={{ ...cardStyle, margin: "1.3rem 0 1.8rem", padding: "clamp(1.1rem, 3vw, 1.55rem)", display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", gap: "1rem", alignItems: "center" }}>
+        <div>
+          <div style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".13em", textTransform: "uppercase", marginBottom: ".4rem" }}>NOVA ÁREA</div>
+          <h2 id="banks-teaser-title" style={{ margin: 0, color: "#F8FAFC", fontSize: "clamp(1.15rem, 2.7vw, 1.55rem)", fontWeight: 850 }}>Bancos &amp; Financiamento</h2>
+          <p style={{ margin: ".45rem 0 0", color: "#B5C3D8", lineHeight: 1.55, fontSize: ".9rem" }}>Compare informação de crédito, conheça os bancos de Cabo Verde e simule prestações.</p>
+        </div>
+        <button type="button" onClick={onOpen} style={{ border: "1px solid #38D6A0", borderRadius: 11, background: "#38D6A0", color: "#08251D", padding: ".75rem 1rem", fontWeight: 850, cursor: "pointer", whiteSpace: "nowrap" }}>Explorar área</button>
+      </section>
+    );
+  }
+
+  return (
+    <div style={{ color: "#E2E8F0", display: "grid", gap: "1.8rem" }}>
+      <section style={{ ...cardStyle, padding: "clamp(1.2rem, 3.5vw, 2rem)", background: "radial-gradient(circle at 88% 12%, rgba(56,214,160,.16), transparent 34%), linear-gradient(135deg,#101B2F 0%,#152B43 65%,#102B35 100%)" }}>
+        <div style={{ color: "#6EE7B7", fontSize: ".74rem", fontWeight: 850, letterSpacing: ".16em", textTransform: "uppercase" }}>CABOVERDE CONECTA · SERVIÇOS FINANCEIROS</div>
+        <h1 style={{ margin: ".55rem 0 .7rem", color: "#F8FAFC", fontSize: "clamp(2rem, 5vw, 3.25rem)", lineHeight: 1.02, letterSpacing: "-.055em", fontWeight: 900 }}>Bancos &amp; Financiamento</h1>
+        <p style={{ margin: 0, maxWidth: 780, color: "#C3D0E0", fontSize: "1rem", lineHeight: 1.7 }}>Uma área para conhecer os bancos que operam em Cabo Verde, explorar finalidades de crédito e comparar condições com informação divulgada pelas próprias instituições.</p>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: ".55rem", marginTop: "1.15rem" }}>
+          {["6 finalidades de crédito", "8 bancos comerciais", "Simulador de prestações"].map((label) => <span key={label} style={{ border: "1px solid rgba(110,231,183,.28)", borderRadius: 999, padding: ".38rem .7rem", color: "#D1FAE5", background: "rgba(16,185,129,.09)", fontSize: ".78rem", fontWeight: 750 }}>{label}</span>)}
+        </div>
+      </section>
+
+      <section aria-labelledby="finance-purposes-title">
+        <div style={{ marginBottom: "1rem" }}>
+          <h2 style={sectionTitle} id="finance-purposes-title">Encontre o financiamento certo para o seu objetivo</h2>
+          <p style={{ margin: ".45rem 0 0", color: "#AFC0D6", lineHeight: 1.6 }}>Escolha uma finalidade para orientar a pesquisa e a comparação.</p>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,240px),1fr))", gap: ".85rem" }}>
+          {purposes.map((purpose) => {
+            const active = purpose.id === purposeId;
+            return (
+              <button key={purpose.id} type="button" onClick={() => setPurposeId(purpose.id)} aria-pressed={active} style={{
+                ...cardStyle, padding: "1rem", textAlign: "left", cursor: "pointer",
+                border: active ? "1px solid rgba(56,214,160,.8)" : cardStyle.border,
+                background: active ? "linear-gradient(145deg,rgba(16,65,59,.82),rgba(18,32,53,.98))" : cardStyle.background,
+                minHeight: 128,
+              }}>
+                <span style={{ display: "block", color: active ? "#6EE7B7" : "#FFD43B", fontSize: ".7rem", fontWeight: 850, letterSpacing: ".1em", textTransform: "uppercase", marginBottom: ".55rem" }}>{active ? "SELECIONADO" : "FINALIDADE"}</span>
+                <strong style={{ display: "block", color: "#F8FAFC", fontSize: "1rem", marginBottom: ".35rem" }}>{purpose.title}</strong>
+                <span style={{ display: "block", color: "#B5C3D8", fontSize: ".84rem", lineHeight: 1.5 }}>{purpose.description}</span>
+              </button>
+            );
+          })}
+        </div>
+        <div style={{ ...cardStyle, padding: "1rem 1.1rem", marginTop: ".9rem", borderColor: "rgba(56,214,160,.25)" }}>
+          <strong style={{ color: "#F8FAFC" }}>{purposes.find((item) => item.id === purposeId)?.title}</strong>
+          <p style={{ margin: ".35rem 0 0", color: "#B5C3D8", lineHeight: 1.55, fontSize: ".9rem" }}>{purposes.find((item) => item.id === purposeId)?.detail}</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="bank-directory-title">
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: "1rem", flexWrap: "wrap", marginBottom: "1rem" }}>
+          <div>
+            <h2 style={sectionTitle} id="bank-directory-title">Bancos a operar em Cabo Verde</h2>
+            <p style={{ margin: ".45rem 0 0", color: "#AFC0D6", lineHeight: 1.55 }}>Consulte a página oficial de cada instituição. A lista segue o registo de bancos comerciais do Banco de Cabo Verde.</p>
+          </div>
+          <a href="https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx?catId=1" target="_blank" rel="noreferrer" style={{ color: "#6EE7B7", fontWeight: 800, fontSize: ".82rem" }}>Consultar registo do BCV ↗</a>
+        </div>
+        <label style={{ display: "block", color: "#CBD5E1", fontWeight: 750, fontSize: ".82rem", marginBottom: ".55rem" }} htmlFor="bank-directory-search">Pesquisar banco</label>
+        <input id="bank-directory-search" value={bankQuery} onChange={(event) => setBankQuery(event.target.value)} placeholder="Escreva o nome do banco…" style={{ ...fieldStyle, maxWidth: 460, marginBottom: ".9rem" }} />
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,245px),1fr))", gap: ".85rem" }}>
+          {filteredBanks.map((bank) => (
+            <article key={bank.id} style={{ ...cardStyle, padding: "1rem", display: "flex", flexDirection: "column", gap: ".65rem" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: ".75rem" }}>
+                <div aria-hidden="true" style={{ width: 46, height: 46, flex: "0 0 46px", borderRadius: 12, display: "grid", placeItems: "center", background: "rgba(56,214,160,.1)", border: "1px solid rgba(56,214,160,.26)", color: "#6EE7B7", fontWeight: 900, fontSize: ".76rem" }}>{bank.short}</div>
+                <div>
+                  <h3 style={{ margin: 0, color: "#F8FAFC", fontSize: ".96rem", lineHeight: 1.3 }}>{bank.name}</h3>
+                  {bank.note && <p style={{ margin: ".2rem 0 0", color: "#AFC0D6", fontSize: ".74rem" }}>{bank.note}</p>}
+                </div>
+              </div>
+              <div style={{ color: "#AFC0D6", fontSize: ".8rem", lineHeight: 1.5 }}>Informação de crédito a confirmar diretamente com a instituição.</div>
+              <a href={bank.website} target="_blank" rel="noreferrer" style={{ marginTop: "auto", display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 40, borderRadius: 9, border: "1px solid rgba(56,214,160,.48)", color: "#6EE7B7", textDecoration: "none", fontWeight: 800, fontSize: ".82rem" }}>Visitar site oficial ↗</a>
+            </article>
+          ))}
+        </div>
+        {filteredBanks.length === 0 && <p style={{ color: "#AFC0D6" }}>Não encontrámos bancos com esse nome.</p>}
+      </section>
+
+      <section aria-labelledby="bank-compare-title" style={{ ...cardStyle, padding: "clamp(1rem,3vw,1.5rem)" }}>
+        <h2 style={sectionTitle} id="bank-compare-title">Comparar bancos</h2>
+        <p style={{ margin: ".45rem 0 1rem", color: "#AFC0D6", lineHeight: 1.6 }}>Selecione até quatro instituições para comparar a informação da finalidade escolhida. Os campos só serão preenchidos quando as condições forem confirmadas por cada banco.</p>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: ".55rem", marginBottom: "1rem" }}>
+          {banks.map((bank) => {
+            const checked = selectedBanks.includes(bank.id);
+            return <label key={bank.id} style={{ display: "inline-flex", alignItems: "center", gap: ".45rem", border: checked ? "1px solid rgba(56,214,160,.6)" : "1px solid rgba(148,163,184,.28)", borderRadius: 10, padding: ".5rem .65rem", background: checked ? "rgba(16,185,129,.1)" : "rgba(255,255,255,.025)", color: "#E2E8F0", fontSize: ".82rem", cursor: "pointer" }}>
+              <input type="checkbox" checked={checked} onChange={() => toggleBank(bank.id)} disabled={!checked && selectedBanks.length >= 4} />
+              {bank.short}
+            </label>;
+          })}
+        </div>
+        <div style={{ overflowX: "auto", border: "1px solid rgba(148,163,184,.2)", borderRadius: 12 }}>
+          <table style={{ width: "100%", minWidth: 560, borderCollapse: "collapse", fontSize: ".82rem" }}>
+            <thead><tr style={{ background: "rgba(148,163,184,.1)" }}>
+              <th style={{ textAlign: "left", padding: ".8rem", color: "#F8FAFC", borderBottom: "1px solid rgba(148,163,184,.22)" }}>Condição · {purposes.find((item) => item.id === purposeId)?.title}</th>
+              {selectedBankRecords.map((bank) => <th key={bank.id} style={{ textAlign: "left", padding: ".8rem", color: "#6EE7B7", borderBottom: "1px solid rgba(148,163,184,.22)" }}>{bank.short}</th>)}
+            </tr></thead>
+            <tbody>
+              {["Taxa de juro / TAEG", "Montante mínimo e máximo", "Prazo de financiamento", "Entrada inicial / garantias", "Comissões e seguros", "Documentos exigidos"].map((label) => <tr key={label}>
+                <th scope="row" style={{ textAlign: "left", padding: ".75rem .8rem", color: "#CBD5E1", fontWeight: 700, borderBottom: "1px solid rgba(148,163,184,.13)" }}>{label}</th>
+                {selectedBankRecords.map((bank) => <td key={bank.id} style={{ padding: ".75rem .8rem", color: "#94A3B8", borderBottom: "1px solid rgba(148,163,184,.13)" }}>A confirmar com o banco</td>)}
+              </tr>)}
+            </tbody>
+          </table>
+        </div>
+        <p style={{ margin: ".8rem 0 0", color: "#94A3B8", fontSize: ".76rem", lineHeight: 1.5 }}>A ausência de dados nesta tabela não significa que o banco não disponibilize esse crédito. Significa apenas que ainda não recebemos condições oficiais para publicação.</p>
+      </section>
+
+      <section aria-labelledby="finance-simulator-title" style={{ ...cardStyle, padding: "clamp(1rem,3vw,1.5rem)", borderColor: "rgba(56,214,160,.32)" }}>
+        <div style={{ color: "#6EE7B7", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".13em", textTransform: "uppercase" }}>FERRAMENTA DE PLANEAMENTO</div>
+        <h2 style={{ ...sectionTitle, marginTop: ".35rem" }} id="finance-simulator-title">Simulador de prestação mensal</h2>
+        <p style={{ margin: ".45rem 0 1.1rem", color: "#AFC0D6", lineHeight: 1.6 }}>Introduza a taxa anual indicada pelo banco para obter uma estimativa. Não usamos uma taxa padrão para evitar apresentar uma simulação como se fosse uma oferta bancária.</p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,190px),1fr))", gap: ".85rem" }}>
+          <label style={{ color: "#CBD5E1", fontSize: ".82rem", fontWeight: 750 }}>Montante pretendido (CVE)
+            <input type="number" min="1" step="1000" value={amount} onChange={(event) => setAmount(event.target.value)} style={{ ...fieldStyle, display: "block", marginTop: ".4rem" }} />
+          </label>
+          <label style={{ color: "#CBD5E1", fontSize: ".82rem", fontWeight: 750 }}>Taxa anual (%)
+            <input type="number" min="0" max="100" step="0.01" value={annualRate} onChange={(event) => setAnnualRate(event.target.value)} placeholder="Ex.: taxa indicada pelo banco" style={{ ...fieldStyle, display: "block", marginTop: ".4rem" }} />
+          </label>
+          <label style={{ color: "#CBD5E1", fontSize: ".82rem", fontWeight: 750 }}>Prazo (meses)
+            <input type="number" min="1" max="600" step="1" value={months} onChange={(event) => setMonths(event.target.value)} style={{ ...fieldStyle, display: "block", marginTop: ".4rem" }} />
+          </label>
+        </div>
+        <div aria-live="polite" style={{ marginTop: "1rem", borderRadius: 13, padding: "1rem", background: "rgba(7,18,31,.72)", border: "1px solid rgba(56,214,160,.22)" }}>
+          {monthlyPayment === null || !Number.isFinite(monthlyPayment) || !Number.isFinite(totalPaid) ? <p style={{ margin: 0, color: "#CBD5E1" }}>Introduza uma taxa anual válida, o montante e o prazo para calcular a prestação estimada.</p> : <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,180px),1fr))", gap: ".9rem" }}>
+            <div><span style={{ color: "#94A3B8", fontSize: ".78rem" }}>Prestação mensal estimada</span><strong style={{ display: "block", marginTop: ".3rem", color: "#6EE7B7", fontSize: "clamp(1.45rem,3vw,2rem)" }}>{money(monthlyPayment)}</strong></div>
+            <div><span style={{ color: "#94A3B8", fontSize: ".78rem" }}>Total estimado a pagar</span><strong style={{ display: "block", marginTop: ".3rem", color: "#F8FAFC", fontSize: "1.25rem" }}>{money(totalPaid ?? 0)}</strong></div>
+            <div><span style={{ color: "#94A3B8", fontSize: ".78rem" }}>Juros estimados</span><strong style={{ display: "block", marginTop: ".3rem", color: "#F8FAFC", fontSize: "1.25rem" }}>{money((totalPaid ?? 0) - principal)}</strong></div>
+          </div>}
+        </div>
+        <p style={{ margin: ".75rem 0 0", color: "#94A3B8", fontSize: ".76rem", lineHeight: 1.55 }}>Simulação indicativa pelo método de prestações constantes. Não inclui comissões, seguros, impostos, variações de taxa ou outras despesas. Não constitui proposta, aconselhamento financeiro nem aprovação de crédito; confirme sempre o plano final junto do banco.</p>
+      </section>
+
+      <section style={{ ...cardStyle, padding: "1rem 1.15rem" }}>
+        <h2 style={{ margin: 0, color: "#F8FAFC", fontSize: "1.05rem", fontWeight: 850 }}>Informação clara e responsável</h2>
+        <p style={{ margin: ".45rem 0 0", color: "#AFC0D6", fontSize: ".86rem", lineHeight: 1.6 }}>As taxas, os prazos, os montantes e os requisitos variam conforme o banco e o perfil do cliente. A CaboVerde Conecta só deverá publicar condições depois de receber confirmação oficial e registar a respetiva data de atualização.</p>
+      </section>
+    </div>
+  );
+}
