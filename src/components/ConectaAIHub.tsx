@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from "react";
 import ConectaAIAdvisor from "./ConectaAIAdvisor";
 
-type HubTab = "consultor" | "prompts" | "academia" | "modelos";
+type HubTab = "consultor" | "prompts" | "academia" | "modelos" | "identidade";
 
 const promptIdeas = [
   { id: "marketing", title: "Marketing e redes sociais", description: "Atrair clientes e criar conteúdos", icon: "✦", prompt: "Cria uma estratégia de marketing digital para o meu negócio, com calendário de publicações, ideias de vídeos curtos, textos de anúncios e chamadas para ação. Adapta as propostas ao mercado de Cabo Verde e a um orçamento realista." },
@@ -48,9 +48,28 @@ export default function ConectaAIHub() {
   const [selectedTemplate, setSelectedTemplate] = useState(businessTemplates[0].id);
   const [templateValues, setTemplateValues] = useState<Record<string, string>>({});
   const [copied, setCopied] = useState(false);
+  const [brandName, setBrandName] = useState("");
+  const [brandSector, setBrandSector] = useState(sectors[0]);
+  const [brandLocation, setBrandLocation] = useState("");
+  const [brandServices, setBrandServices] = useState("");
+  const [brandAudience, setBrandAudience] = useState("");
+  const [brandDifference, setBrandDifference] = useState("");
+  const [brandTone, setBrandTone] = useState("Profissional e próximo");
+  const [brandGenerated, setBrandGenerated] = useState("");
   const selectedIdea = useMemo(() => promptIdeas.find((item) => item.id === selectedPrompt) ?? promptIdeas[0], [selectedPrompt]);
   const selectedBusinessTemplate = useMemo(() => businessTemplates.find((item) => item.id === selectedTemplate) ?? businessTemplates[0], [selectedTemplate]);
   const renderedTemplate = useMemo(() => selectedBusinessTemplate.body.replace(/\[([^\]]+)\]/g, (match, key: string) => templateValues[key] || match), [selectedBusinessTemplate, templateValues]);
+
+  const buildBrandIdentity = () => {
+    const name = brandName.trim() || " [Nome da empresa]";
+    const services = brandServices.trim() || "[Descrever os serviços principais]";
+    const location = brandLocation.trim() || "[Localização / ilha]";
+    const audience = brandAudience.trim() || "[Clientes que pretende alcançar]";
+    const difference = brandDifference.trim() || "[Principal diferencial a confirmar]";
+    const result = `IDENTIDADE COMERCIAL — ${name}\n\nAPRESENTAÇÃO DA EMPRESA\n${name} é uma atividade de ${brandSector.toLowerCase()}, localizada em ${location}. Trabalhamos para servir ${audience}, disponibilizando ${services}. A nossa atuação procura distinguir-se por ${difference}.\n\nDESCRIÇÃO DOS SERVIÇOS\nPrestamos os seguintes serviços: ${services}. Cada pedido deve ser avaliado de acordo com as necessidades do cliente, o âmbito do trabalho e as condições acordadas.\n\nSLOGAN — PROPOSTAS\n1. ${name}: qualidade, confiança e compromisso em cada serviço.\n2. A solução certa para as suas necessidades, perto de si.\n3. O seu objetivo é a nossa prioridade.\n\nBIOGRAFIA / DESCRIÇÃO CURTA\n${name} | ${brandSector} em ${location}. Ajudamos ${audience} através de ${services}. Contacte-nos para conhecer melhor a nossa oferta.\n\nTEXTO CURTO PARA REDES SOCIAIS\nConheça ${name}. ${services}. Estamos em ${location} e disponíveis para ajudar ${audience}. Fale connosco para mais informações.\n\nPOSICIONAMENTO E TOM\nTom recomendado: ${brandTone}. Comunicar com clareza, cordialidade e profissionalismo. Destacar apenas características reais e comprováveis.\n\nNOTA DE REVISÃO\nConfirme todos os dados, serviços, diferenciais e contactos antes de publicar. Substitua qualquer informação genérica por factos reais do negócio.`;
+    setBrandGenerated(result);
+    setCopied(false);
+  };
 
   const buildBusinessPrompt = () => {
     const result = `Assume o papel de consultor sénior especializado em estratégia empresarial, marketing, vendas, experiência do cliente e transformação digital, com atenção à realidade de Cabo Verde.
@@ -174,6 +193,7 @@ H. Próximos três passos concretos`;
         <button className="ai-tab" type="button" role="tab" aria-selected={activeTab === "consultor"} aria-pressed={activeTab === "consultor"} onClick={() => setActiveTab("consultor")}>✦ Consultor IA</button>
         <button className="ai-tab" type="button" role="tab" aria-selected={activeTab === "prompts"} aria-pressed={activeTab === "prompts"} onClick={() => setActiveTab("prompts")}>⌘ Gerador de Prompts</button>
         <button className="ai-tab" type="button" role="tab" aria-selected={activeTab === "academia"} aria-pressed={activeTab === "academia"} onClick={() => setActiveTab("academia")}>▤ Academia IA</button>\n        <button className="ai-tab" type="button" role="tab" aria-selected={activeTab === "modelos"} aria-pressed={activeTab === "modelos"} onClick={() => setActiveTab("modelos")}>▧ Modelos comerciais</button>
+        <button className="ai-tab" type="button" role="tab" aria-selected={activeTab === "identidade"} aria-pressed={activeTab === "identidade"} onClick={() => setActiveTab("identidade")}>✧ Identidade comercial</button>
       </div>
 
       {activeTab === "consultor" && (
@@ -231,6 +251,24 @@ H. Próximos três passos concretos`;
             <div className="ai-prompt" style={{ marginTop: 13 }}>{renderedTemplate}</div>
             <button type="button" className="ai-primary" style={{ ...primaryButton, marginTop: 12 }} onClick={() => void copyText(renderedTemplate)}>⧉ {copied ? "Copiado" : "Copiar modelo preenchido"}</button>
           </div>
+        </section>
+      )}
+
+      {activeTab === "identidade" && (
+        <section className="ai-card" aria-labelledby="ai-brand-title">
+          <div className="ai-section-head"><span className="ai-section-icon">✧</span><div><div className="ai-kicker">MÓDULO 06 • MARCA E POSICIONAMENTO</div><h2 id="ai-brand-title" style={{ color: "#F8FAFC", margin: "4px 0 0" }}>Dá uma identidade profissional ao teu negócio</h2></div></div>
+          <p className="ai-muted">Cria uma apresentação da empresa, descrição dos serviços, slogan, biografia curta e texto para redes sociais. Preenche os dados reais para obter uma primeira versão coerente com o teu negócio.</p>
+          <div className="ai-grid">
+            <div className="ai-field"><label htmlFor="ai-brand-name">Nome da empresa / profissional</label><input id="ai-brand-name" style={inputStyle} value={brandName} onChange={e => setBrandName(e.target.value)} placeholder="Ex.: Oficina Santiago" /></div>
+            <div className="ai-field"><label htmlFor="ai-brand-sector">Área de atividade</label><select id="ai-brand-sector" style={inputStyle} value={brandSector} onChange={e => setBrandSector(e.target.value)}>{sectors.map(item => <option key={item}>{item}</option>)}</select></div>
+            <div className="ai-field"><label htmlFor="ai-brand-location">Localização / ilha</label><input id="ai-brand-location" style={inputStyle} value={brandLocation} onChange={e => setBrandLocation(e.target.value)} placeholder="Ex.: Tarrafal, Santiago" /></div>
+            <div className="ai-field"><label htmlFor="ai-brand-audience">Quem são os teus clientes?</label><input id="ai-brand-audience" style={inputStyle} value={brandAudience} onChange={e => setBrandAudience(e.target.value)} placeholder="Ex.: famílias, empresas, turistas..." /></div>
+            <div className="ai-field"><label htmlFor="ai-brand-services">Produtos ou serviços principais</label><textarea id="ai-brand-services" style={{ ...inputStyle, minHeight: 90, resize: "vertical" }} value={brandServices} onChange={e => setBrandServices(e.target.value)} placeholder="Descreve os serviços que realmente prestas." /></div>
+            <div className="ai-field"><label htmlFor="ai-brand-difference">O que distingue o teu negócio?</label><textarea id="ai-brand-difference" style={{ ...inputStyle, minHeight: 90, resize: "vertical" }} value={brandDifference} onChange={e => setBrandDifference(e.target.value)} placeholder="Ex.: rapidez, experiência, atendimento, especialização..." /></div>
+            <div className="ai-field"><label htmlFor="ai-brand-tone">Estilo de comunicação</label><select id="ai-brand-tone" style={inputStyle} value={brandTone} onChange={e => setBrandTone(e.target.value)}><option>Profissional e próximo</option><option>Elegante e premium</option><option>Moderno e dinâmico</option><option>Simples e familiar</option><option>Técnico e especializado</option></select></div>
+          </div>
+          <button type="button" className="ai-primary" style={{ ...primaryButton, marginTop: 17 }} onClick={buildBrandIdentity}>✧ Criar identidade comercial</button>
+          {brandGenerated && <div className="ai-result-enter" aria-live="polite" style={{ marginTop: 20 }}><div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 9 }}><h3 style={{ margin: 0, color: "#F8FAFC" }}>A identidade da tua marca está preparada</h3><button type="button" className="ai-primary" style={{ ...primaryButton, minHeight: 40, padding: "8px 12px" }} onClick={() => void copyText(brandGenerated)}>⧉ {copied ? "Copiado" : "Copiar identidade"}</button></div><div className="ai-prompt">{brandGenerated}</div><p className="ai-muted">Esta é uma primeira versão gerada localmente a partir dos teus campos, não uma análise de IA em tempo real. Revê e confirma tudo antes de publicar.</p></div>}
         </section>
       )}
 
