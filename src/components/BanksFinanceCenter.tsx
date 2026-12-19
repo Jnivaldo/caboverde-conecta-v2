@@ -13,6 +13,10 @@ type Bank = {
   short: string;
   website: string;
   note?: string;
+  address?: string;
+  phone?: string;
+  email?: string;
+  contactSource?: string;
 };
 
 type BankOffer = {
@@ -38,14 +42,14 @@ const purposes: Purpose[] = [
 ];
 
 const banks: Bank[] = [
-  { id: "bai", name: "Banco BAI Cabo Verde", short: "BAI", website: "https://www.bancobai.cv/" },
-  { id: "bcn", name: "Banco Caboverdiano de Negócios", short: "BCN", website: "https://www.bcn.cv/" },
+  { id: "bai", name: "Banco BAI Cabo Verde", short: "BAI", website: "https://www.bancobai.cv/", address: "Edifício BAICENTER, Chã de Areia, Praia", phone: "+238 260 23 00", email: "bai@bancobai.cv", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
+  { id: "bcn", name: "Banco Caboverdiano de Negócios", short: "BCN", website: "https://www.bcn.cv/", address: "Avenida Amílcar Cabral n.º 97, Praia", phone: "+238 260 49 20 / 73", email: "bcn@bcn.cv", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
   { id: "bca", name: "Banco Comercial do Atlântico", short: "BCA", website: "https://www.bca.cv/" },
-  { id: "bfi", name: "BFI Bank", short: "BFI", website: "https://www.bfibank.com/" },
-  { id: "caixa", name: "Caixa Económica de Cabo Verde", short: "CAIXA", website: "https://www.caixa.cv/" },
-  { id: "cgd", name: "Caixa Geral de Depósitos Cabo Verde", short: "CGD", website: "https://www.bi.cv/", note: "Anteriormente Banco Interatlântico." },
-  { id: "ecobank", name: "Ecobank Cabo Verde", short: "ECO", website: "https://www.ecobank.com/cv/personal-banking" },
-  { id: "iib", name: "Intercontinental Investment Bank", short: "iib", website: "https://www.iibanks.com/westafrica" },
+  { id: "bfi", name: "BFI Bank", short: "BFI", website: "https://www.bfibank.com/", address: "Avenida São Vicente n.º 3, Palmarejo, Praia", phone: "+238 260 40 90", email: "info@bfibank.com", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
+  { id: "caixa", name: "Caixa Económica de Cabo Verde", short: "CAIXA", website: "https://www.caixa.cv/", address: "Avenida Cidade de Lisboa, Praia", phone: "+238 260 36 00 / 261 55 61 / 261 46 39", email: "caixa@caixa.cv", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
+  { id: "cgd", name: "Caixa Geral de Depósitos Cabo Verde", short: "CGD", website: "https://www.bi.cv/", note: "Anteriormente Banco Interatlântico.", address: "Rotunda Homem de Pedra, Chã d’Areia, Praia", phone: "+238 261 40 08 / 38 29 / 44 25", email: "bi@bi.cv", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
+  { id: "ecobank", name: "Ecobank Cabo Verde", short: "ECO", website: "https://www.ecobank.com/cv/personal-banking", address: "Avenida Cidade de Lisboa, Várzea, Praia", phone: "+238 260 36 60", email: "ecobankcv@ecobank.com", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
+  { id: "iib", name: "Intercontinental Investment Bank", short: "iib", website: "https://www.iibanks.com/westafrica", address: "Avenida Cidade de Lisboa, Fazenda, Praia", phone: "+238 260 26 26", email: "geral@iibanks.com", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
 ];
 
 const offers: BankOffer[] = [
@@ -300,6 +304,10 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
                 </div>
               </div>
               <div style={{ color: "#AFC0D6", fontSize: ".8rem", lineHeight: 1.5 }}>{offers.filter((offer) => offer.bankId === bank.id).length ? `${offers.filter((offer) => offer.bankId === bank.id).length} ficha(s) de crédito consultada(s); condições completas no comparador.` : "Ainda sem ficha de crédito publicada nesta área."}</div>
+              {bank.address && <div style={{ color: "#CBD5E1", fontSize: ".78rem", lineHeight: 1.5 }}><strong style={{ color: "#F8FAFC" }}>Sede:</strong> {bank.address}</div>}
+              {bank.phone && <div style={{ color: "#CBD5E1", fontSize: ".78rem" }}><strong style={{ color: "#F8FAFC" }}>Telefone:</strong> <a href={`tel:${bank.phone.replace(/[^+0-9]/g, "")}`} style={{ color: "#CBD5E1" }}>{bank.phone}</a></div>}
+              {bank.email && <div style={{ color: "#CBD5E1", fontSize: ".78rem", overflowWrap: "anywhere" }}><strong style={{ color: "#F8FAFC" }}>Email:</strong> <a href={`mailto:${bank.email}`} style={{ color: "#CBD5E1" }}>{bank.email}</a></div>}
+              {bank.contactSource && <a href={bank.contactSource} target="_blank" rel="noreferrer" style={{ color: "#94A3B8", fontSize: ".7rem" }}>Fonte dos contactos: Banco de Cabo Verde ↗</a>}
               <a href={bank.website} target="_blank" rel="noreferrer" style={{ marginTop: "auto", display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 40, borderRadius: 9, border: "1px solid rgba(56,214,160,.48)", color: "#6EE7B7", textDecoration: "none", fontWeight: 800, fontSize: ".82rem" }}>Visitar site oficial ↗</a>
             </article>
           ))}
