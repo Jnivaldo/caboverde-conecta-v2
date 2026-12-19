@@ -10,6 +10,7 @@ type HomeSearchSpotlightProps = {
   categories: string[];
   islands: string[];
   language?: "pt" | "en" | "fr" | "es";
+  onSearch?: () => void;
 };
 
 const QUICK_CATEGORIES = ["Imóveis", "Viaturas", "Profissionais", "Serviços", "Produtos", "Hospedagem"];
@@ -36,7 +37,7 @@ export default function HomeSearchSpotlight({
 
   function submitSearch(event: React.FormEvent) {
     event.preventDefault();
-    document.getElementById("public-listings-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    onSearch?.();
   }
 
   return (
