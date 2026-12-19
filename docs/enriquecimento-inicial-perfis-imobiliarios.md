@@ -185,3 +185,22 @@ Consulta efetuada em 2026-12-19, privilegiando páginas oficiais. Esta ronda acr
 - 2 perfis profissionais da Overseas Cape Verde com canal de contacto publicado (Idilza Santos e Giovani Bridler).
 - 2 referências mantidas pendentes: NhaKaza (identidade/localização da entidade operadora) e Maria De Pina (contacto individual).
 - Nenhuma fusão, eliminação, importação, publicação ou escrita no Supabase.
+
+
+## 5.2 Verificação regulatória — atualização de 19-12-2026
+
+Foi feita uma nova pesquisa no portal institucional. A página oficial de licenciamento continua a indicar que o exercício da mediação imobiliária depende de licença emitida pela comissão competente e que as licenças/cartões têm validade de cinco anos, sem prejuízo de caducidade, suspensão ou cancelamento. A página também esclarece que empresas estrangeiras só podem requerer se tiverem sucursal legalmente constituída em Cabo Verde.
+
+Fonte oficial consultada:
+- https://igotci.gov.cv/servicos/licenca-de-mediacao-imobiliaria
+
+A pesquisa pública não encontrou uma relação de empresas licenciadas mais recente do que o PDF identificado como versão de **27-02-2026**. Portanto, esse PDF continua a ser a última lista nominal recuperada nesta ronda, mas não pode ser tratado como confirmação atual de validade em 19-12-2026. Várias licenças listadas têm datas de validade já ultrapassadas; outras continuam com datas futuras no documento, mas é necessário confirmar se houve suspensão/cancelamento ou atualização posterior.
+
+Também foi encontrada informação institucional de que o organismo foi reestruturado pelo Decreto-Lei n.º 47/2026, publicado em 12-10-2026, passando a designar-se Inspeção-Geral da Construção e da Imobiliária (IGCI), com transição de competências. Isto reforça a necessidade de pedir/consultar a lista atual junto do organismo sucessor, em vez de assumir que o PDF de fevereiro permanece completo.
+
+Fontes:
+- Portal institucional IGOTCI/IGCI: https://igotci.gov.cv/
+- Boletim Oficial, Decreto-Lei n.º 47/2026, 12-10-2026: https://boe.incv.cv/Bulletins/View/114033
+- Lista nominal mais recente localizada nesta pesquisa (27-02-2026): https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf
+
+**Regra de tratamento:** o cumprimento editorial (nome + contacto + localização) e a licença regulatória são dois estados distintos. Um perfil pode ser editorialmente completo e continuar com o estado de licença por confirmar. Não apresentar qualquer empresa como “licenciada atualmente” com base apenas no PDF de fevereiro de 2026. A verificação regulatória deve ser registada com data, fonte e validade individual, sem converter o município administrativo em morada de escritório.
