@@ -2549,9 +2549,12 @@ export default function App() {
                 query={query}
                 setQuery={setQuery}
                 category={category}
-                setCategory={(value) => { setCategory(value); if (value) setTab("explore"); }}
+                setCategory={(value) => { setCategory(value); setSubcategory(""); }}
+                subcategory={subcategory}
+                setSubcategory={setSubcategory}
+                subcategories={category ? getCategorySubcategories(category) : []}
                 island={island}
-                setIsland={(value) => { setIsland(value); if (value) setTab("explore"); }}
+                setIsland={setIsland}
                 onSearch={() => setTab("explore")}
                 categories={availableCategories}
                 islands={Object.keys(LOCATIONS)}
