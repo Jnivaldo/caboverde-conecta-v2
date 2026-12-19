@@ -60,7 +60,8 @@ const routes: FundingRoute[] = [
     audience: "Pequenos empreendedores, incluindo atividades formais ou informais, de acordo com as regras de cada instituição.",
     summary: "O Banco de Cabo Verde indica sete instituições de microcrédito registadas. Esta via pode ser relevante para negócios de pequena dimensão que não se enquadram facilmente no crédito bancário tradicional.",
     conditions: [
-      "A lista oficial de instituições e contactos deve ser consultada no registo do BCV.",
+      "Instituições identificadas pelo BCV: ASDIS, CITI.COOP, OM Crédito, SOLMI-COOP, SOLDIFOGO COOP, MORABI e FAMI-PICOS.",
+      "Contactos e endereços constam do registo oficial do BCV; confirme sempre a inscrição e os dados antes de iniciar um pedido.",
       "Montantes, taxas, prazos, garantias e método de cálculo variam por instituição.",
       "Não comparar taxas mensais em método flat diretamente com TAN/TAEG bancárias sem calcular o custo total."
     ],
@@ -102,6 +103,24 @@ const routes: FundingRoute[] = [
     statusTone: "check",
     sourceLabel: "Pró-Capital — informação institucional",
     sourceUrl: "https://procapital.cv/",
+    verifiedAt: "Pesquisa: 19/12/2026"
+  },
+  {
+    id: "afreximbank-iib",
+    title: "Linha de financiamento PME — Afreximbank / iib West Africa",
+    kind: "Linha de crédito institucional",
+    audience: "PME elegíveis que obtenham financiamento através do iib West Africa, de acordo com os critérios acordados entre o banco e o Afreximbank.",
+    summary: "Em 14/12/2026, o Afreximbank anunciou o desembolso de uma facilidade de EUR 5 milhões ao iib West Africa, que deverá canalizar os fundos para PME elegíveis em Cabo Verde.",
+    conditions: [
+      "Finalidades divulgadas: reforço da capacidade produtiva, competitividade empresarial e participação no comércio regional e internacional.",
+      "A facilidade integra o Export SME Development Programme (ESDP) do Afreximbank.",
+      "O montante por empresa, taxa, prazo, garantias, documentos e critérios detalhados não foram publicados no comunicado consultado.",
+      "A empresa deve contactar o iib West Africa para confirmar se já recebe pedidos e quais as condições de subfinanciamento."
+    ],
+    status: "Desembolso institucional anunciado em 14/12/2026. Não significa que candidaturas estejam abertas nem que os fundos estejam disponíveis sem restrições; confirmar diretamente com o iib.",
+    statusTone: "check",
+    sourceLabel: "Comunicado Afreximbank — 14/12/2026",
+    sourceUrl: "https://www.financialinsight.africa/fiz/articles/465/banking-finance/afreximbank-disburses-eur-5-million-small-and-medium-sized-enterprises-smes-finance-facility-to-intercontinental-investment-bank-iib-west-africa-expanding-its-footprint-in-the-country",
     verifiedAt: "Pesquisa: 19/12/2026"
   },
   {
