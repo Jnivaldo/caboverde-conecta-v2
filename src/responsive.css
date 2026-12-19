@@ -1659,3 +1659,70 @@ main .marketplace-category-rail > button:hover {
     padding-bottom: .7rem;
   }
 }
+
+
+/* Professional Premium page promotion: stable layout and readable CTA on every screen. */
+main .professional-page-promo {
+  grid-template-columns: minmax(0, 1fr) minmax(190px, auto) !important;
+  align-items: center !important;
+  gap: 1.25rem !important;
+}
+main .professional-page-promo > div:first-child {
+  min-width: 0;
+}
+main .professional-page-promo h2 {
+  max-width: 34ch;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+main .professional-page-promo > div:last-child {
+  min-width: 190px;
+  justify-items: stretch !important;
+  align-content: center;
+}
+main .professional-page-promo > div:last-child strong {
+  text-align: right;
+}
+main .professional-page-promo > div:last-child button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  padding: .72rem 1rem !important;
+  border-radius: 11px !important;
+  line-height: 1.2 !important;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: normal;
+  word-break: normal;
+  box-shadow: 0 5px 14px rgba(56,214,160,.18);
+}
+@media (max-width: 700px) {
+  main .professional-page-promo {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: .9rem !important;
+    padding: 1.05rem !important;
+  }
+  main .professional-page-promo h2 {
+    max-width: none;
+    font-size: 1.2rem !important;
+    line-height: 1.3 !important;
+  }
+  main .professional-page-promo > div:last-child {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) !important;
+    justify-items: stretch !important;
+    gap: .65rem !important;
+  }
+  main .professional-page-promo > div:last-child strong {
+    text-align: left;
+    font-size: 1.45rem !important;
+  }
+  main .professional-page-promo > div:last-child button {
+    width: 100%;
+    min-height: 48px;
+    font-size: .92rem !important;
+  }
+}
