@@ -1295,6 +1295,7 @@ const MonetizationPanel = React.lazy(() => import("./components/MonetizationPane
 const ListingPaymentsPanel = React.lazy(() => import("./components/ListingPaymentsPanel"));
 const FinancePanel = React.lazy(() => import("./components/FinancePanel"));
 const BanksFinanceCenter = React.lazy(() => import("./components/BanksFinanceCenter"));
+const ConectaAIHub = React.lazy(() => import("./components/ConectaAIHub"));
 const ListingReportsPanel = React.lazy(() => import("./components/ListingReportsPanel"));
 const ConectaEncomendasRotas = React.lazy(() => import("./components/ConectaEncomendasRotas"));
 
@@ -1511,7 +1512,7 @@ function ListingDescription({ description, language = "pt" }: { description: str
 
 export default function App() {
   useEffect(() => { document.getElementById('homepage-seo-content')?.remove(); }, []);
-  const [tab, setTab] = useState<"home" | "explore" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide" | "stores" | "banks">(() => new URLSearchParams(window.location.search).has("cv") ? "careers" : "home");
+  const [tab, setTab] = useState<"home" | "explore" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide" | "stores" | "banks" | "ai">(() => new URLSearchParams(window.location.search).has("cv") ? "careers" : "home");
   const [language, setLanguage] = useState<SiteLanguage>(() => {
     try {
       const saved = window.localStorage.getItem("cv-conecta-language");
@@ -2371,6 +2372,7 @@ export default function App() {
                 { key: "home", label: t("Início") },
                 { key: "explore", label: t("Explorar") },
                 { key: "banks", label: t("Bancos & Financiamento") },
+                { key: "ai", label: t("Conecta AI ✦") },
                 { key: "stores", label: t("Loja Conecta") },
                 { key: "guide", label: t("INFO · Turismo & Guia") },
                 { key: "publish", label: t("Publicar Anúncio") },
@@ -2543,6 +2545,15 @@ export default function App() {
             <React.Suspense fallback={<div style={{ minHeight: 100 }} />}>
               <BanksFinanceCenter compact onOpen={() => setTab("banks")} />
             </React.Suspense>
+
+            <section aria-label="Conecta AI" style={{ margin: "1.2rem 0 1.6rem", padding: "clamp(18px,3vw,26px)", borderRadius: 19, border: "1px solid rgba(110,231,183,.38)", background: "radial-gradient(circle at 92% 12%,rgba(20,184,166,.2),transparent 30%),linear-gradient(125deg,#102238 0%,#12384A 100%)", boxShadow: "0 12px 30px rgba(0,0,0,.2)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 18, flexWrap: "wrap" }}>
+              <div style={{ flex: "1 1 300px" }}>
+                <span style={{ color: "#6EE7B7", fontSize: ".72rem", fontWeight: 900, letterSpacing: ".15em", textTransform: "uppercase" }}>✦ Inteligência artificial para negócios</span>
+                <h2 style={{ color: "#F8FAFC", fontSize: "clamp(1.25rem,3vw,1.8rem)", lineHeight: 1.2, margin: ".45rem 0" }}>Descobre como a IA pode ajudar a tua empresa a crescer.</h2>
+                <p style={{ color: "#D4E2F1", margin: 0, lineHeight: 1.55 }}>Estratégias, prompts e dicas práticas para atrair clientes, melhorar serviços e trabalhar melhor.</p>
+              </div>
+              <button type="button" onClick={() => setTab("ai")} style={{ minHeight: 46, padding: "11px 18px", borderRadius: 11, border: "1px solid #6EE7B7", background: "#087F70", color: "#FFFFFF", fontWeight: 850, cursor: "pointer" }}>Explorar Conecta AI →</button>
+            </section>
 
             <React.Suspense fallback={<div style={{ minHeight: 260 }} />}>
               <HomeSearchSpotlight
@@ -2868,6 +2879,11 @@ export default function App() {
         {tab === "banks" && (
           <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1.5rem" }}>A carregar Bancos &amp; Financiamento…</div>}>
             <BanksFinanceCenter />
+          </React.Suspense>
+        )}
+        {tab === "ai" && (
+          <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1.5rem" }}>A carregar Conecta AI…</div>}>
+            <ConectaAIHub />
           </React.Suspense>
         )}
         {tab === "stores" && <StoreDirectory language={language} />}
