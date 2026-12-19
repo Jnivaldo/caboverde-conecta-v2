@@ -333,7 +333,7 @@ begin
     coalesce(nullif(trim(p_price), ''), 'Preço sob consulta'),
     coalesce(p_description, ''), coalesce(p_whatsapp, ''), coalesce(p_phone, ''),
     coalesce(p_image_url, ''),
-    case when nullif(trim(coalesce(p_image_url, '')), '') is not null then 'published' else 'pending' end,
+    'pending', -- manual moderation is required for every new listing
     'confirmed', 'other', null, null, null
   )
   returning * into v_listing;
