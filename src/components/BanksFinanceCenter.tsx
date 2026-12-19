@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import AlternativeFundingDirectory from "./AlternativeFundingDirectory";
 
 type Purpose = {
   id: string;
@@ -47,7 +48,7 @@ const banks: Bank[] = [
   { id: "bca", name: "Banco Comercial do Atlântico", short: "BCA", website: "https://www.bca.cv/" },
   { id: "bfi", name: "BFI Bank", short: "BFI", website: "https://www.bfibank.com/", address: "Avenida São Vicente n.º 3, Palmarejo, Praia", phone: "+238 260 40 90", email: "info@bfibank.com", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
   { id: "caixa", name: "Caixa Económica de Cabo Verde", short: "CAIXA", website: "https://www.caixa.cv/", address: "Avenida Cidade de Lisboa, Praia", phone: "+238 260 36 00 / 261 55 61 / 261 46 39", email: "caixa@caixa.cv", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
-  { id: "cgd", name: "Caixa Geral de Depósitos Cabo Verde", short: "CGD", website: "https://www.bi.cv/", note: "Anteriormente Banco Interatlântico.", address: "Rotunda Homem de Pedra, Chã d’Areia, Praia", phone: "+238 261 40 08 / 38 29 / 44 25", email: "bi@bi.cv", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
+  { id: "bi", name: "Banco Interatlântico", short: "BI", website: "https://www.bi.cv/", address: "Rotunda Homem de Pedra, Chã d’Areia, Praia", phone: "+238 261 40 08 / 38 29 / 44 25", email: "bi@bi.cv", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
   { id: "ecobank", name: "Ecobank Cabo Verde", short: "ECO", website: "https://www.ecobank.com/cv/personal-banking", address: "Avenida Cidade de Lisboa, Várzea, Praia", phone: "+238 260 36 60", email: "ecobankcv@ecobank.com", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
   { id: "iib", name: "Intercontinental Investment Bank", short: "iib", website: "https://www.iibanks.com/westafrica", address: "Avenida Cidade de Lisboa, Fazenda, Praia", phone: "+238 260 26 26", email: "geral@iibanks.com", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
 ];
@@ -90,7 +91,7 @@ const offers: BankOffer[] = [
     url: "https://ecobank.com/cv/personal-banking/products-services/loans", checkedAt: "19/12/2026",
   },
   {
-    bankId: "cgd", purposeId: "pessoal", title: "Crédito ao Consumo CGD Cabo Verde",
+    bankId: "bi", purposeId: "pessoal", title: "Crédito ao Consumo Banco Interatlântico",
     rate: "TAN máxima até 12%; TAEG publicada de 14,455% no exemplo do banco",
     amount: "50.000 a 5.000.000 CVE",
     term: "Até 120 meses",
@@ -418,6 +419,8 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
         </div>
         <p style={{ margin: ".8rem 0 0", color: "#94A3B8", fontSize: ".76rem", lineHeight: 1.5 }}>A ausência de uma ficha nesta tabela não significa que o banco não conceda esse crédito. Significa apenas que ainda não encontrámos uma página oficial com condições publicadas para esta finalidade. Não compare taxas sem verificar se os montantes, prazos e encargos dos exemplos são equivalentes.</p>
       </section>
+
+      <AlternativeFundingDirectory />
 
       <section aria-labelledby="finance-simulator-title" style={{ ...cardStyle, padding: "clamp(1rem,3vw,1.5rem)", borderColor: "rgba(56,214,160,.32)" }}>
         <div style={{ color: "#6EE7B7", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".13em", textTransform: "uppercase" }}>FERRAMENTA DE PLANEAMENTO</div>
