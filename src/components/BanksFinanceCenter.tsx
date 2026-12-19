@@ -179,6 +179,43 @@ const offers: BankOffer[] = [
     conditions: "Garantias podem incluir livrança avalizada, penhor de poupança/mercantil ou hipoteca.",
     costs: "Juros de mora indicados: 2%; confirmar FIN e preçário em vigor.",
     url: "https://www.bancobai.cv/empresas/produtos-e-servicos/solucoes-de-credito-1/credito-a-negocios-e-empresas", checkedAt: "19/12/2026",
+  },,
+
+  {
+    bankId: "bca", purposeId: "empresarial", title: "BCA Factoring",
+    rate: "Taxa de juros não indicada na página do produto; consultar o preçário BCA em vigor.",
+    amount: "Até 80% do valor das faturas, dentro do limite semestral aprovado ao aderente.",
+    term: "6 meses, renováveis por períodos iguais e sucessivos.",
+    conditions: "Financiamento sobre créditos comerciais cedidos. A empresa e os devedores devem ter conta no BCA; é exigida confirmação formal dos devedores e autorização de débito. O banco solicita contas dos últimos 3 anos, balancetes e informação financeira dos devedores.",
+    costs: "Taxas e comissões devem ser confirmadas no preçário e na proposta individual.",
+    url: "https://www.bca.cv/empresas/credito/35-bca-factoring", checkedAt: "19/12/2026",
+  },
+  {
+    bankId: "ecobank", purposeId: "empresarial", title: "Ecobank — Financiamento de fornecedor, recebíveis e contratos",
+    rate: "Não publicada na página consultada; solicitar proposta ao Ecobank.",
+    amount: "Até 70%–80% do valor do contrato, custo de execução, ordem de compra local ou faturas aceites, conforme a solução.",
+    term: "A confirmar conforme contrato, operação e análise do banco.",
+    conditions: "Solução de fundo de maneio para fornecedores e empresas com contratos, ordens de compra ou faturas aceites. Elegibilidade e documentação dependem do comprador/devedor e da operação.",
+    costs: "Taxa, comissões, garantias e prazo não publicados na página consultada; confirmar diretamente com o Ecobank.",
+    url: "https://www.ecobank.com/cv/commercial-banking/small-medium-enterprise/trade-solutions", checkedAt: "19/12/2026",
+  },
+  {
+    bankId: "ecobank", purposeId: "empresarial", title: "Ecobank — Financiamento de inventário e distribuidores",
+    rate: "Não publicada na página consultada; solicitar proposta ao Ecobank.",
+    amount: "Definido conforme inventário, mercadorias, fornecedor e avaliação de risco.",
+    term: "A confirmar com o banco.",
+    conditions: "Facilidade de fundo de maneio para financiar bens de consumo acabados de rápida rotação e operações de distribuidores. Pode envolver financiamento contra mercadorias sob gestão de garantias.",
+    costs: "Taxa, comissões, garantias e documentos devem ser confirmados diretamente com o Ecobank.",
+    url: "https://www.ecobank.com/cv/commercial-banking/small-medium-enterprise/trade-solutions", checkedAt: "19/12/2026",
+  },
+  {
+    bankId: "ecobank", purposeId: "empresarial", title: "Ecobank — Financiamento do comércio internacional",
+    rate: "Não publicada na página consultada; depende do instrumento e da operação.",
+    amount: "A definir conforme importação, exportação, faturas, mercadorias ou contrato.",
+    term: "A confirmar com o banco.",
+    conditions: "A página comercial identifica cartas de crédito, cartas de crédito standby, cobranças documentárias, garantias, financiamento pré-exportação e pós-embarque. Alguns instrumentos são garantias ou meios de pagamento, não empréstimos em dinheiro.",
+    costs: "Comissões, juros, garantias e documentos variam por instrumento; solicitar tarifário e proposta ao Ecobank.",
+    url: "https://www.ecobank.com/cv/commercial-banking/small-medium-enterprise/trade-solutions", checkedAt: "19/12/2026",
   },
 ];
 
