@@ -185,3 +185,18 @@ Estes pares são candidatos a correspondência, não confirmações. A validaç�
 A reconciliação integral confirma que a fila de 691 e o catálogo histórico de 1.017 têm sobreposições reais, mas não permite calcular o número final de novos registos apenas por subtração ou por um único campo. A classificação correta deve continuar a ser feita por registo, preservando a origem e assinalando conflitos.
 
 **Nenhuma escrita foi executada no Supabase.** Não houve importação, atualização, fusão, eliminação, publicação, merge ou deploy de produção. A PR continua Draft. A próxima etapa é produzir uma matriz linha a linha com identificador original, candidato da fila, campos coincidentes, campos contraditórios e decisão editorial pendente; só depois se poderá desenhar uma importação incremental para desenvolvimento.
+
+
+## Matriz linha a linha — 1.017 referências
+
+Foi criada a matriz `docs/reconciliacao-catalogo-1017-vs-fila-691.csv`, com uma linha por referência de origem e colunas para identificador, conjunto, nome, categoria, localização, contactos, fonte, classificação preliminar e IDs/nomes candidatos na fila.
+
+Classificação automática preliminar da matriz:
+- 143 `exact_name` — correspondência exata por nome normalizado;
+- 23 `phone_match_review` — sem nome exato, mas com telefone coincidente;
+- 2 `similar_name_review` — sem nome exato ou telefone identificado, mas com elevada semelhança de nome e ilha compatível;
+- 849 `no_exact_match_review` — sem correspondência forte encontrada pelos critérios desta passagem.
+
+A classificação `no_exact_match_review` **não significa que o registo seja novo ou esteja ausente**. Significa apenas que esta comparação não encontrou evidência suficiente. Os 103 pares de telefone reportados na secção anterior incluem sobreposições com correspondências exatas; apenas 23 referências ficaram classificadas como correspondência por telefone sem nome exato. Os cruzamentos por email observados já coincidem com pares encontrados por nome/telefone, não acrescentando uma classe separada nesta versão da matriz.
+
+A matriz é um instrumento de revisão, não um ficheiro de importação. Não deve ser carregada diretamente para a fila nem usada para criar anúncios. A validação humana continua necessária, em especial nos conflitos de ilha, contactos partilhados, categorias repetidas e fontes sem URL individual.
