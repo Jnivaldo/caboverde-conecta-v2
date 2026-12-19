@@ -1303,7 +1303,6 @@ const ProcuroOfereco = React.lazy(() => import("./components/ProcuroOfereco"));
 const CandidateCareerPortal = React.lazy(() => import("./components/CandidateCareerPortal"));
 const EmployerRecruiterPortal = React.lazy(() => import("./components/EmployerRecruiterPortal"));
 const UnifiedProcurementSearch = React.lazy(() => import("./components/UnifiedProcurementSearch"));
-const ProcuroHomeHighlights = React.lazy(() => import("./components/ProcuroHomeHighlights"));
 const HomeSearchSpotlight = React.lazy(() => import("./components/HomeSearchSpotlight"));
 const IslandShowcase = React.lazy(() => import("./components/IslandShowcase"));
 const OpportunityShowcase = React.lazy(() => import("./components/OpportunityShowcase"));
@@ -2650,7 +2649,6 @@ export default function App() {
               </div>
             </section>
 
-            <React.Suspense fallback={<div style={{ minHeight: 80 }} />}><ProcuroHomeHighlights language={language} onOpen={(requestId) => { setProcurementFocus(requestId ? { requestId } : null); setTab("requests"); }} /></React.Suspense>
 
             <div
               className="listing-search-filters"
