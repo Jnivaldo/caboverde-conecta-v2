@@ -204,3 +204,45 @@ Fontes:
 - Lista nominal mais recente localizada nesta pesquisa (27-02-2026): https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Mediac_Imobiliaria_Valida_Fev2026_410c633410.pdf
 
 **Regra de tratamento:** o cumprimento editorial (nome + contacto + localização) e a licença regulatória são dois estados distintos. Um perfil pode ser editorialmente completo e continuar com o estado de licença por confirmar. Não apresentar qualquer empresa como “licenciada atualmente” com base apenas no PDF de fevereiro de 2026. A verificação regulatória deve ser registada com data, fonte e validade individual, sem converter o município administrativo em morada de escritório.
+
+
+## 5.3 Quinta ronda — consultores e perfis profissionais adicionais
+
+Consulta efetuada em 19-12-2026. Foram verificadas páginas de agência, páginas de equipa e perfis profissionais publicados em plataformas imobiliárias. A existência de anúncios ativos demonstra presença de carteira na plataforma consultada, mas não substitui confirmação de licença nem prova, isoladamente, que o profissional mantém atividade hoje.
+
+| Referência de origem | Contacto publicado | Localização | Avaliação |
+|---|---|---|---|
+| Heider Spencer — Morali Property | spencer@moraliproperty.com; +34 602 595 014 | Perfil profissional anuncia atividade em Cabo Verde, Portugal e Espanha; não foi confirmada morada física cabo-verdiana | Contacto e atividade no mercado cabo-verdiano encontrados, mas falta localização física identificável em Cabo Verde. Manter pendente segundo a regra mínima |
+| Marco Braga — RE/MAX Tropical Assets | +238 589 84… (número parcialmente oculto na página pública consultada); formulário de contacto da agência | Santa Maria, Sal | Identidade e associação à agência confirmadas, mas telefone incompleto e contacto individual não reproduzível. Usar apenas canal geral oficial da agência após confirmação de que encaminha para o consultor |
+| Telma Felix — Pegadarápida - Unipessoal Lda. | Perfil de agente na Properstar; sem telefone/email completo extraído nesta consulta | Cabo Verde; município/morada não confirmados | Perfil e agência identificados, mas falta contacto utilizável e localização concreta. Pendente |
+| Helmut Tschapeller — RE/MAX Tropical Assets | Equipa ProMAX da RE/MAX; telefone e email individuais aparecem truncados/ocultos na página pública | Santa Maria, Sal | Associação à equipa e localização da agência confirmadas; contacto individual não confirmado. Não atribuir automaticamente telefone geral |
+| Olavo Figueiredo — RE/MAX Tropical Assets | Perfil de agente na Properstar e anúncios; telefone oculto até ação de mostrar número | Santa Maria, Sal, associado à agência RE/MAX Tropical Assets | Identidade e agência identificadas; contacto utilizável não exposto na extração. Pendente de contacto público completo |
+| Luana Barros — MUDDA Mass | Perfil de agente e contacto parcialmente oculto na plataforma de imóveis | Santa Maria, ilha do Sal, Rua Amílcar Cabral 508 (morada indicada em anúncio da agência) | Associação à MUDDA Mass e localização de atendimento identificadas; falta contacto completo exposto na fonte. Pendente |
+| Rui Vasconcelos | Página de agência/perfil Properstar com carteira de imóveis; sem telefone/email ou localização cabo-verdiana confirmados | Um anúncio em Santa Maria, Sal, mas a carteira inclui também imóveis em Portugal | Não inferir que a morada do anúncio é escritório do consultor. Pendente de contacto e localização profissional |
+| Nelson Monteiro — Vista Real Estate | +238 954 45 44; comercial@vista.cv | Rua Infante Dom Henrique, Edifício Império 21, Palmarejo, Praia, Santiago | Cumpre mínimo; contacto e localização publicados pela própria empresa |
+| Paulo Rocha — Ayodele Imobiliária | +238 587 84 44; info@ayodele.cv; formulário | Mindelo, São Vicente | Cumpre mínimo; contacto e localização publicados pela própria empresa |
+
+### Fontes consultadas
+- Heider Spencer / Morali Property: https://www.properstar.pt/corretor-de-imoveis/heider-spencer1
+- Marco Braga — anúncio com contacto WhatsApp parcialmente mascarado e formulário: https://www.realtor.com/international/cv/santa-maria-sal-310109688442/
+- Lista de agentes em Cabo Verde (inclui Telma Felix, Marco Braga, Helmut Tschapeller, Olavo Figueiredo e Luana Barros): https://www.properstar.co.uk/cape-verde/real-estate-agents
+- RE/MAX ProMAX / Tropical Assets, Santa Maria, Sal: https://www.remax.cv/team/73/1703
+- Olavo Figueiredo — anúncio Properstar em Santa Maria: https://www.properstar.pt/anuncio/119668810
+- Luana Barros / MUDDA Mass — anúncio com localização e contactos mascarados: https://www.centralimo.pt/Empreendimento/EDIFICIO-DOMA-HOLIDAY/2196
+- Rui Vasconcelos — página Properstar: https://www.properstar.pt/ag%C3%AAncia/rui-vasconcelos/5754678
+- Nelson Monteiro — Vista Real Estate: https://vista.cv/quem-somos/
+- Paulo Rocha — contacto oficial: https://ayodele.cv/imobiliaria/contact/ e https://ayodele.cv/imobiliaria/about/
+
+### Notas de integridade
+- A página de equipa RE/MAX identifica o escritório ProMAX em Santa Maria e expõe os contactos de equipa de forma parcialmente truncada. Não inventar dígitos nem atribuir os mesmos contactos a cada agente.
+- A lista Properstar é uma plataforma de terceiros; serve para confirmar a associação profissional/perfil e a carteira apresentada, não para validar licença, endereço comercial ou estado operacional.
+- A localização de Luana Barros vem de anúncio comercial da MUDDA Mass; não é uma morada residencial nem necessariamente sede legal.
+- Rui Vasconcelos tem imóveis anunciados em Cabo Verde e Portugal; não atribuir localização profissional em Cabo Verde sem confirmação independente.
+- Nelson Monteiro já aparece como contacto da empresa Vista Real Estate. Esta ronda reforça o perfil individual, mas não representa uma nova entidade empresarial.
+- Paulo Rocha é o fundador/consultor identificado pela Ayodele; manter entidade empresarial e pessoa como registos relacionados, sem fundir nem duplicar a mesma entidade.
+
+## 5.4 Progresso da quinta ronda
+- 2 perfis adicionais cumprem o critério mínimo com contacto e localização: Nelson Monteiro e Paulo Rocha.
+- 7 referências adicionais foram verificadas, mas 6 permanecem pendentes por falta de contacto completo e/ou localização física/profissional suficientemente confirmada.
+- Não se converteu nenhum perfil pendente em válido apenas por ter anúncios ou um perfil numa plataforma de terceiros.
+- Nenhuma fusão, eliminação, importação, publicação ou escrita no Supabase.
