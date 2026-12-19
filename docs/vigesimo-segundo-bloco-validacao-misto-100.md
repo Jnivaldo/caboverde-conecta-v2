@@ -2,7 +2,7 @@
 
 Data: 19/12/2026  
 Fonte de trabalho: `docs/reconciliacao-catalogo-1017-vs-fila-691.csv`  
-Lote: 100 registos consecutivos, posições 0540–0639 da matriz (research-leads:0113–0119 e realEstateProfiles).
+Lote: 100 registos consecutivos, linhas de dados 912–1011 da matriz (research-leads:0113–0119 e primeiros 93 perfis realEstateProfiles).
 
 ## Resultado editorial
 
