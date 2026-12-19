@@ -1,5 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
-import { supabase } from "../lib/supabase";
+import React, { useMemo } from "react";
 
 type OpportunityListing = {
   category: string;
@@ -7,12 +6,10 @@ type OpportunityListing = {
   listingStatus: string;
 };
 
-type ProcurementOpportunity = { id: string; title: string; island: string | null; municipality: string | null; description: string | null; expires_at: string | null };
 
 type OpportunityShowcaseProps = {
   listings: OpportunityListing[];
   onSelectOpportunity: (subcategory: string) => void;
-  onSelectProcurement: (requestId: string) => void;
   language?: "pt" | "en" | "fr" | "es";
 };
 
@@ -26,8 +23,7 @@ const OPPORTUNITY_TYPES = [
   { label: "Voluntariado", subcategory: "Voluntariado", icon: "♡", description: "Projetos e iniciativas para participar" },
 ];
 
-export default function OpportunityShowcase({ listings, onSelectOpportunity, onSelectProcurement, language = "pt" }: OpportunityShowcaseProps) {
-  const [procurementOpportunities, setProcurementOpportunities] = useState<ProcurementOpportunity[]>([]);
+export default function OpportunityShowcase({ listings, onSelectOpportunity, language = "pt" }: OpportunityShowcaseProps) {
 
   const translations: Record<string, Record<string, string>> = {
     en: {"Oportunidades em Cabo Verde":"Opportunities in Cabo Verde","Emprego & Oportunidades":"Jobs & Opportunities","Encontre trabalho, divulgue vagas, descubra estágios e invista no seu futuro.":"Find work, publish vacancies, discover internships and invest in your future.","Ver todas as oportunidades →":"View all opportunities →","Emprego":"Jobs","Vagas e oportunidades profissionais":"Job openings and career opportunities","Ofertas de trabalho":"Job offers","Empresas à procura de colaboradores":"Companies looking for staff","Procura de emprego":"Looking for work","Pessoas disponíveis para trabalhar":"People available for work","Trabalho temporário":"Temporary work","Serviços pontuais e contratos temporários":"Short-term services and temporary contracts","Estágios":"Internships","Primeiras experiências profissionais":"First professional experiences","Formação e bolsas":"Training and scholarships","Cursos, capacitação e bolsas":"Courses, training and scholarships","Voluntariado":"Volunteering","Projetos e iniciativas para participar":"Projects and initiatives to join","oportunidade publicada":"opportunity published","oportunidades publicadas":"opportunities published","anúncio publicado":"listing published","anúncios publicados":"listings published","oportunidade ativa":"active opportunity","oportunidades ativas":"active opportunities","Vagas e pedidos publicados em Procuro & Ofereço":"Jobs and requests published in Requests & Offers","ALERTA":"ALERT","Alerta: existem oportunidades ativas":"Alert: active opportunities are available","Cabo Verde":"Cabo Verde","Ver oportunidade e contacto":"View opportunity and contact"},
@@ -36,28 +32,6 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
   };
   const t = (value: string) => language === "pt" ? value : translations[language]?.[value] ?? value;
 
-
-  useEffect(() => {
-    let active = true;
-    async function loadProcurementOpportunities() {
-      const { data, error } = await supabase
-        .from("public_procurement_requests")
-        .select("id,title,island,municipality,description,expires_at")
-        .eq("category", "Oportunidades")
-        .eq("status", "active")
-        .gt("expires_at", new Date().toISOString())
-        .order("created_at", { ascending: false })
-        .limit(6);
-      if (!active) return;
-      if (error) {
-        console.error("Não foi possível carregar oportunidades de Procuro & Ofereço:", error.message);
-        return;
-      }
-      setProcurementOpportunities((data ?? []) as ProcurementOpportunity[]);
-    }
-    void loadProcurementOpportunities();
-    return () => { active = false; };
-  }, []);
 
   const normalizeOpportunityText = (value: string) =>
     value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").trim().toLocaleLowerCase("pt-PT");
@@ -76,13 +50,7 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
 
   const countFor = (subcategory: string) => {
     const listingCount = published.filter((item) => normalizeOpportunityText(item.subcategory) === normalizeOpportunityText(subcategory)).length;
-    // Procuro & Ofereço stores active job requests separately from ordinary listings.
-    // These two records have no subcategory column, so count them under job offers,
-    // the category their titles/descriptions represent, without fabricating other types.
-    const requestCount = normalizeOpportunityText(subcategory) === normalizeOpportunityText("Ofertas de trabalho")
-      ? procurementOpportunities.length
-      : 0;
-    return listingCount + requestCount;
+    return listingCount;
   };
 
   return (
@@ -186,99 +154,6 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
           );
         })}
       </div>
-
-      {procurementOpportunities.length > 0 && (
-        <div id="opportunity-procurement-list" style={{ marginTop: "1rem", paddingTop: "1rem", borderTop: "1px solid rgba(181,195,216,.18)" }}>
-          <style>{`
-            @property --opportunity-border-angle {
-              syntax: "<angle>";
-              inherits: false;
-              initial-value: 0deg;
-            }
-            @keyframes opportunity-border-flow {
-              to { --opportunity-border-angle: 360deg; }
-            }
-            .opportunity-request-card {
-              --request-border-a: #27D7C5;
-              --request-border-b: #3B82F6;
-              display: grid; gap: .3rem; width: 100%; padding: .85rem .95rem;
-              border: 2px solid transparent; border-radius: 12px;
-              background:
-                linear-gradient(#0B1729, #0B1729) padding-box,
-                conic-gradient(from var(--opportunity-border-angle), var(--request-border-a), var(--request-border-b), var(--request-border-a)) border-box;
-              color: #F8FAFC; text-align: left; cursor: pointer;
-              animation: opportunity-border-flow 7s linear infinite;
-              box-shadow: 0 4px 16px rgba(0,0,0,.14);
-              transition: box-shadow .2s ease, transform .2s ease;
-            }
-            .opportunity-request-card:nth-child(2) {
-              --request-border-a: #C084FC;
-              --request-border-b: #EC4899;
-              animation-delay: -2.3s;
-            }
-            .opportunity-request-card:nth-child(3) {
-              --request-border-a: #FBBF24;
-              --request-border-b: #F97316;
-              animation-delay: -4.6s;
-            }
-            .opportunity-request-card:nth-child(4) {
-              --request-border-a: #38BDF8;
-              --request-border-b: #818CF8;
-              animation-delay: -1.4s;
-            }
-            .opportunity-request-card:hover,
-            .opportunity-request-card:focus-visible {
-              box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 0 18px color-mix(in srgb, var(--request-border-a) 24%, transparent);
-              transform: translateY(-1px);
-              outline: none;
-            }
-            .opportunity-request-card:focus-visible {
-              outline: 2px solid #F8FAFC;
-              outline-offset: 3px;
-            }
-            @media (prefers-reduced-motion: reduce) {
-              .opportunity-request-card { animation: none; }
-            }
-            @keyframes opportunity-alert-pulse {
-              0%, 100% { opacity: 1; box-shadow: 0 0 0 1px rgba(245, 190, 35, .22), 0 0 9px 2px rgba(245, 190, 35, .34); filter: brightness(1.03); }
-              50% { opacity: .97; box-shadow: 0 0 0 2px rgba(245, 190, 35, .16), 0 0 13px 3px rgba(245, 190, 35, .44); filter: brightness(1.1); }
-            }
-            .opportunity-alert-badge {
-              display: inline-flex; align-items: center; gap: .35rem;
-              padding: .28rem .58rem; border-radius: 999px;
-              border: 1px solid #E8B936;
-              background: linear-gradient(135deg,#F9E28A 0%,#F2C94C 55%,#E8B936 100%);
-              color: #382A08; font-size: .68rem; font-weight: 900;
-              letter-spacing: .1em; line-height: 1;
-              animation: opportunity-alert-pulse 2.4s ease-in-out infinite;
-            }
-            .opportunity-alert-dot {
-              width: 6px; height: 6px; border-radius: 50%;
-              background: #805B12;
-            }
-            @media (prefers-reduced-motion: reduce) {
-              .opportunity-alert-badge { animation: none; }
-            }
-          `}</style>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".6rem", flexWrap: "wrap", marginBottom: ".65rem" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: ".6rem", flexWrap: "wrap" }}>
-              <strong style={{ color: "#F8FAFC", fontSize: ".9rem" }}>{t("Vagas e pedidos publicados em Procuro & Ofereço")}</strong>
-              <span className="opportunity-alert-badge" role="status" aria-label={t("Alerta: existem oportunidades ativas")}>
-                <span className="opportunity-alert-dot" aria-hidden="true" /> {t("ALERTA")}
-              </span>
-            </div>
-            <span style={{ color: "#6EE7B7", fontSize: ".72rem", fontWeight: 800 }}>{procurementOpportunities.length} {t(procurementOpportunities.length === 1 ? "oportunidade ativa" : "oportunidades ativas")}</span>
-          </div>
-          <div style={{ display: "grid", gap: ".55rem" }}>
-            {procurementOpportunities.map((request) => (
-              <button key={request.id} type="button" className="opportunity-request-card" onClick={() => onSelectProcurement(request.id)}>
-                <span style={{ fontWeight: 850, fontSize: ".86rem" }}>{request.title}</span>
-                <span style={{ color: "#AFC0D6", fontSize: ".74rem" }}>{[request.municipality, request.island].filter(Boolean).join(", ") || t("Cabo Verde")} · {t("Ver oportunidade e contacto")}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
     </section>
   );
 }
