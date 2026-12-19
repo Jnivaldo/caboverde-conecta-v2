@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 type HubTab = "consultor" | "prompts" | "academia";
 
@@ -34,6 +34,54 @@ export default function ConectaAIHub() {
   const [generated, setGenerated] = useState("");
   const [selectedPrompt, setSelectedPrompt] = useState(promptIdeas[0].id);
   const [copied, setCopied] = useState(false);
+  const [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [selectedVoiceURI, setSelectedVoiceURI] = useState("");
+  const [isSpeaking, setIsSpeaking] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    const synthesis = window.speechSynthesis;
+    const refreshVoices = () => {
+      const voices = synthesis.getVoices();
+      setAvailableVoices(voices);
+      setSelectedVoiceURI((current) => current || voices.find((voice) => /^pt(-|_)/i.test(voice.lang))?.voiceURI || voices[0]?.voiceURI || "");
+    };
+    refreshVoices();
+    synthesis.addEventListener?.("voiceschanged", refreshVoices);
+    synthesis.onvoiceschanged = refreshVoices;
+    return () => {
+      synthesis.cancel();
+      synthesis.removeEventListener?.("voiceschanged", refreshVoices);
+      synthesis.onvoiceschanged = null;
+    };
+  }, []);
+
+  const stopSpeaking = () => {
+    if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    setIsSpeaking(false);
+  };
+
+  const speakText = (value: string) => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    const textToRead = value.trim();
+    if (!textToRead) return;
+    const synthesis = window.speechSynthesis;
+    synthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(textToRead);
+    const voice = availableVoices.find((item) => item.voiceURI === selectedVoiceURI);
+    if (voice) {
+      utterance.voice = voice;
+      utterance.lang = voice.lang;
+    } else {
+      utterance.lang = "pt-PT";
+    }
+    utterance.rate = 0.96;
+    utterance.pitch = 1;
+    utterance.onstart = () => setIsSpeaking(true);
+    utterance.onend = () => setIsSpeaking(false);
+    utterance.onerror = () => setIsSpeaking(false);
+    synthesis.speak(utterance);
+  };
 
   const selectedIdea = useMemo(() => promptIdeas.find((item) => item.id === selectedPrompt) ?? promptIdeas[0], [selectedPrompt]);
 
@@ -129,6 +177,10 @@ H. Próximos três passos concretos`;
         .conecta-ai-hub .ai-primary:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 13px 25px rgba(0,0,0,.3),0 0 0 2px rgba(110,231,183,.15)}
         .conecta-ai-hub .ai-primary:active{transform:translateY(0);filter:brightness(.98)}
         .conecta-ai-hub .ai-card:focus-within{border-color:rgba(110,231,183,.48)}
+        .conecta-ai-hub .ai-voice-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border:1px solid rgba(110,231,183,.22);border-radius:13px;background:rgba(5,19,32,.5)}
+        .conecta-ai-hub .ai-voice-tools select{max-width:100%;min-height:40px;border:1px solid rgba(148,177,211,.35);border-radius:9px;background:#0D1B2D;color:#F8FAFC;padding:8px 10px;font:inherit}
+        .conecta-ai-hub .ai-voice-button{min-height:40px;border:1px solid rgba(110,231,183,.55);border-radius:10px;background:#123B45;color:#E8FFF5;padding:8px 13px;font-weight:800;cursor:pointer}
+        .conecta-ai-hub .ai-voice-button:disabled{opacity:.45;cursor:not-allowed}
         .conecta-ai-hub .ai-muted{color:#B9C9DB;line-height:1.55;font-size:.9rem}
         .conecta-ai-hub .ai-prompt{white-space:pre-wrap;overflow-wrap:anywhere;max-height:560px;overflow:auto;background:#091522;border:1px solid rgba(110,231,183,.28);border-radius:13px;padding:16px;color:#E6F2FF;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}
         .conecta-ai-hub .ai-idea{display:flex;flex-direction:column;gap:8px;min-height:160px;text-align:left;width:100%;color:#EAF2FC;cursor:pointer}
@@ -145,6 +197,15 @@ H. Próximos três passos concretos`;
         <div className="ai-live" aria-label="Interface Conecta AI com animação visual ativa"><span className="ai-live-dot" /><span>Conecta AI Live</span><span className="ai-wave" aria-hidden="true"><i/><i/><i/><i/><i/></span><span style={{ color: "#A9C4D7", fontWeight: 600 }}>Experiência inteligente</span></div>
         <h1 className="ai-title">Transforma ideias em crescimento.</h1>
         <p className="ai-subtitle">Ferramentas práticas para empresários e profissionais que querem atrair clientes, melhorar serviços, poupar tempo e descobrir novas oportunidades — com a realidade de Cabo Verde em mente.</p>
+        <div className="ai-voice-tools" aria-label="Controlos de leitura em voz alta">
+          <span style={{ color: "#D9FBEA", fontSize: 13, fontWeight: 800 }}>🔊 Leitura em voz alta</span>
+          <select aria-label="Escolher voz" value={selectedVoiceURI} onChange={(event) => setSelectedVoiceURI(event.target.value)} disabled={!availableVoices.length}>
+            {availableVoices.length ? availableVoices.map((voice) => <option key={voice.voiceURI} value={voice.voiceURI}>{voice.name} ({voice.lang})</option>) : <option value="">Vozes do dispositivo</option>}
+          </select>
+          <button type="button" className="ai-voice-button" onClick={() => speakText("Bem-vindo ao Conecta AI. Aqui encontras ferramentas práticas para melhorar o teu negócio, atrair clientes e descobrir oportunidades em Cabo Verde.")} disabled={!availableVoices.length && typeof window !== "undefined" && !("speechSynthesis" in window)}>▶ Ouvir demonstração</button>
+          <button type="button" className="ai-voice-button" onClick={stopSpeaking} disabled={!isSpeaking}>■ Parar</button>
+          <span className="ai-muted" aria-live="polite">{isSpeaking ? "A leitura está em curso." : "Utiliza as vozes disponíveis no teu telemóvel ou computador."}</span>
+        </div>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 20 }}>
           <span style={{ border: "1px solid rgba(110,231,183,.35)", background: "rgba(4,18,31,.35)", borderRadius: 999, padding: "7px 11px", color: "#D1FAE5", fontSize: 12, fontWeight: 800 }}>✦ Estratégia</span>
           <span style={{ border: "1px solid rgba(110,231,183,.35)", background: "rgba(4,18,31,.35)", borderRadius: 999, padding: "7px 11px", color: "#D1FAE5", fontSize: 12, fontWeight: 800 }}>↗ Marketing e vendas</span>
@@ -174,7 +235,7 @@ H. Próximos três passos concretos`;
             <button type="button" className="ai-primary" style={primaryButton} onClick={buildBusinessPrompt}>✦ Preparar a minha estratégia</button>
             <span className="ai-muted">Gera um prompt profissional, sem enviar os teus dados para um serviço externo.</span>
           </div>
-          {generated && <div className="ai-result-enter" aria-live="polite" style={{ marginTop: 22 }}><div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 9 }}><h3 style={{ margin: 0, color: "#F8FAFC" }}>O teu prompt estratégico está pronto</h3><button type="button" className="ai-primary" style={{ ...primaryButton, minHeight: 40, padding: "8px 12px" }} onClick={() => void copyText(generated)}>⧉ {copied ? "Copiado" : "Copiar prompt"}</button></div><div className="ai-prompt">{generated}</div><p className="ai-muted">Cola este texto no ChatGPT, Gemini, Claude ou noutra ferramenta de IA. A primeira versão do Conecta AI prepara prompts; a ligação direta a um modelo de IA será uma etapa posterior.</p></div>}
+          {generated && <div className="ai-result-enter" aria-live="polite" style={{ marginTop: 22 }}><div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 9 }}><h3 style={{ margin: 0, color: "#F8FAFC" }}>O teu prompt estratégico está pronto</h3><button type="button" className="ai-primary" style={{ ...primaryButton, minHeight: 40, padding: "8px 12px" }} onClick={() => void copyText(generated)}>⧉ {copied ? "Copiado" : "Copiar prompt"}</button></div><div className="ai-prompt">{generated}</div><div className="ai-voice-tools"><button type="button" className="ai-voice-button" onClick={() => speakText(generated)}>▶ Ouvir estratégia</button><button type="button" className="ai-voice-button" onClick={stopSpeaking} disabled={!isSpeaking}>■ Parar leitura</button></div><p className="ai-muted">Cola este texto no ChatGPT, Gemini, Claude ou noutra ferramenta de IA. A primeira versão do Conecta AI prepara prompts; a ligação direta a um modelo de IA será uma etapa posterior.</p></div>}
         </section>
       )}
 
@@ -184,7 +245,7 @@ H. Próximos três passos concretos`;
           <div className="ai-grid">
             {promptIdeas.map((item) => <button key={item.id} type="button" className="ai-card ai-idea" onClick={() => { setSelectedPrompt(item.id); setCopied(false); }} aria-pressed={selectedPrompt === item.id} style={{ borderColor: selectedPrompt === item.id ? "#6EE7B7" : undefined }}><span style={{ color: "#6EE7B7", fontSize: 24 }}>{item.icon}</span><h3>{item.title}</h3><span className="ai-muted">{item.description}</span></button>)}
           </div>
-          <div className="ai-card" style={{ marginTop: 16 }}><h3>{selectedIdea.title}</h3><p className="ai-muted">Prompt base — personaliza os campos entre parênteses antes de utilizar.</p><div className="ai-prompt">{selectedIdea.prompt + "\n\nInformações do meu negócio: [descreve a atividade, os clientes, a localização, o orçamento e o objetivo].\nAdapta a resposta à realidade de Cabo Verde. Não inventes dados; pergunta quando faltar informação."}</div><button type="button" className="ai-primary" style={{ ...primaryButton, marginTop: 12 }} onClick={() => void copyText(selectedIdea.prompt + "\n\nInformações do meu negócio: [descreve a atividade, os clientes, a localização, o orçamento e o objetivo].\nAdapta a resposta à realidade de Cabo Verde. Não inventes dados; pergunta quando faltar informação.")}>⧉ {copied ? "Copiado" : "Copiar este prompt"}</button></div>
+          <div className="ai-card" style={{ marginTop: 16 }}><h3>{selectedIdea.title}</h3><p className="ai-muted">Prompt base — personaliza os campos entre parênteses antes de utilizar.</p><div className="ai-prompt">{selectedIdea.prompt + "\n\nInformações do meu negócio: [descreve a atividade, os clientes, a localização, o orçamento e o objetivo].\nAdapta a resposta à realidade de Cabo Verde. Não inventes dados; pergunta quando faltar informação."}</div><div className="ai-voice-tools"><button type="button" className="ai-voice-button" onClick={() => speakText(selectedIdea.prompt)}>▶ Ouvir prompt</button><button type="button" className="ai-voice-button" onClick={stopSpeaking} disabled={!isSpeaking}>■ Parar leitura</button></div><button type="button" className="ai-primary" style={{ ...primaryButton, marginTop: 12 }} onClick={() => void copyText(selectedIdea.prompt + "\n\nInformações do meu negócio: [descreve a atividade, os clientes, a localização, o orçamento e o objetivo].\nAdapta a resposta à realidade de Cabo Verde. Não inventes dados; pergunta quando faltar informação.")}>⧉ {copied ? "Copiado" : "Copiar este prompt"}</button></div>
         </section>
       )}
 
@@ -192,7 +253,7 @@ H. Próximos três passos concretos`;
         <section>
           <div style={{ marginBottom: 15 }}><div className="ai-kicker">Aprender fazendo</div><h2 style={{ color: "#F8FAFC", margin: "7px 0" }}>Pequenas ideias. Melhor trabalho.</h2><p className="ai-muted">Dicas curtas para aplicar a IA com critério no dia a dia da empresa.</p></div>
           <div className="ai-grid">
-            {lessons.map((item) => <article key={item.title} className="ai-card"><span className="ai-kicker">{item.category}</span><h3 style={{ marginTop: 9 }}>{item.title}</h3><p className="ai-muted">{item.detail}</p><div style={{ borderLeft: "3px solid #38D6A0", padding: "9px 11px", background: "rgba(4,18,31,.45)", borderRadius: "0 9px 9px 0", color: "#D9E6F5", fontSize: 13, lineHeight: 1.5 }}>{item.action}</div></article>)}
+            {lessons.map((item) => <article key={item.title} className="ai-card"><span className="ai-kicker">{item.category}</span><h3 style={{ marginTop: 9 }}>{item.title}</h3><p className="ai-muted">{item.detail}</p><div style={{ borderLeft: "3px solid #38D6A0", padding: "9px 11px", background: "rgba(4,18,31,.45)", borderRadius: "0 9px 9px 0", color: "#D9E6F5", fontSize: 13, lineHeight: 1.5 }}>{item.action}</div><div className="ai-voice-tools"><button type="button" className="ai-voice-button" onClick={() => speakText(`${item.title}. ${item.detail}. ${item.action}`)}>▶ Ouvir dica</button><button type="button" className="ai-voice-button" onClick={stopSpeaking} disabled={!isSpeaking}>■ Parar</button></div></article>)}
           </div>
         </section>
       )}
