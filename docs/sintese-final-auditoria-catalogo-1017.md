@@ -131,3 +131,19 @@ A fila é distinta das listagens comerciais criadas pelos utilizadores. A aprova
 ## 10. Decisão recomendada
 
 Prosseguir com a **reconciliação técnica dos 1.017 contra os 691 registos existentes na fila de desenvolvimento**, em modo somente leitura. Não iniciar importação até existir lista verificável de registos novos, chaves estáveis, relatório de conflitos e aprovação explícita.
+
+
+## 11. Fotografia de leitura da fila V2 de desenvolvimento
+
+Foi consultada em modo somente leitura a tabela `public.national_directory_review_queue` no projeto Supabase de desenvolvimento (`lpbpziplgnlpburevtyx`). A tabela existe, tem RLS ativo e contém 691 linhas. Distribuição por origem e estado observada nesta consulta:
+
+| Origem | Por rever (pending) | Sem fonte confirmada (needs_source) | Total |
+|---|---:|---:|---:|
+| prospecting | 553 | 17 | 570 |
+| research | 0 | 104 | 104 |
+| property | 3 | 14 | 17 |
+| **Total** | **556** | **135** | **691** |
+
+Não foram observadas linhas com os estados `needs_info`, `approved_for_editorial`, `rejected` ou `duplicate` nesta fotografia. Isto descreve o estado atual da fila de desenvolvimento, não a qualidade final dos registos. A tabela não contém, nesta estrutura, os 1.017 registos completos como um conjunto equivalente: antes de inserir qualquer coisa é preciso reconciliar as chaves `source_dataset + source_record_id` com a matriz e identificar exatamente quais referências já estão representadas.
+
+A consulta foi apenas SELECT. Não foram feitas atualizações de estado nem escritas.
