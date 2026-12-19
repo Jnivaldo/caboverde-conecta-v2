@@ -193,10 +193,10 @@ Contagem refeita diretamente sobre os arrays versionados nesta branch, sem somar
 | Restaurantes | 247 | Catálogo estruturado; divergência histórica de 248 continua por reconciliar |
 | Transportes | 46 | 43 com `publicVisible: true`; 3 mantidos fora da publicação |
 | Construção | 117 | 79 diretório-base + 17 fornecedores + 17 referências em líderes/pequenos operadores + 4 empresas setoriais |
-| Imóveis no master atual | 17 | Candidatos internos em `property-directory-data.ts`; ocultos até revisão |
-| **Master estruturado atual** | **799** | Soma das cinco fontes acima; não equivale a 799 entidades com atividade atual confirmada |
+| Imóveis no inventário antes da separação | 17 | Candidatos transferidos para a fila privada; já não entram no master enviado ao navegador |
+| **Inventário estruturado identificado antes da separação** | **799** | 782 continuam no master de categorias e 17 candidatos imobiliários passaram para a fila privada |
 
-A soma 372 + 247 + 46 + 117 + 17 = 799 confirma a dimensão do catálogo estruturado integrado no master desta branch. Os 799 registos não devem ser apresentados como 799 empresas ativas ou verificadas: a maior parte conserva estado de fonte pública e exige confirmação de atualidade.
+A soma 372 + 247 + 46 + 117 + 17 = 799 confirma a dimensão do inventário identificado antes da separação dos candidatos imobiliários. Após a alteração de segurança, o master carregado no navegador contém 782 registos; os 17 candidatos imobiliários estão destinados à fila privada da migração. Os 799 registos não devem ser apresentados como 799 empresas ativas ou verificadas: a maior parte conserva estado de fonte pública e exige confirmação de atualidade.
 
 ### Inventários separados — não somar ao master
 
