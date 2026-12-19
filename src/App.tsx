@@ -1452,7 +1452,8 @@ function mapDatabaseListing(row: Record<string, unknown>): Listing {
     ownerEmail: String(row.owner_email ?? ""),
     ownerAccountId: String(row.owner_id ?? ""),
     listingStatus: row.listing_status as ListingStatus,
-    isFeatured: row.is_featured === true && (!row.featured_until || new Date(String(row.featured_until)).getTime() > Date.now()),
+    // O modelo atual não promove anúncios individuais; todos são apresentados como anúncios normais.
+    isFeatured: false,
     isVerified: row.is_verified === true,
     paymentStatus: (row.payment_status ?? "pending") as PaymentStatus,
     paymentMethod: (row.payment_method ?? "free_launch") as PaymentMethod,
