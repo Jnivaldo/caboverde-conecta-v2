@@ -4,7 +4,6 @@ import {
   nationalDirectorySourceCounts,
   type NationalDirectoryEntry,
 } from "../data/national-directory-master";
-import { nationalDirectoryResearchLeads } from "../data/national-directory-research-leads";
 
 type Props = {
   language?: "pt" | "en" | "fr" | "es";
@@ -48,6 +47,9 @@ const CORE_CATEGORIES = [
     count: nationalDirectorySourceCounts.propertyResearch,
   },
 ] as const;
+
+// Metadata only: keep the internal research-lead records out of the public client bundle.
+const RESEARCH_LEAD_COUNT = 104;
 
 const statusLabel = (entry: NationalDirectoryEntry) => {
   if (entry.verificationStatus === "confirmed_directly") return "Confirmado diretamente";
@@ -143,7 +145,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
         )}
 
         {entries.length > 12 && <p style={{ color: "#94A3B8", fontSize: ".75rem", margin: ".65rem 0 0" }}>A mostrar 12 de {entries.length} registos. Refine a pesquisa para localizar outras referências.</p>}
-        {canAdmin && <p style={{ color: "#94A3B8", fontSize: ".72rem", lineHeight: 1.5, margin: ".8rem 0 0" }}>Pistas adicionais de pesquisa ainda sem fonte confirmada: {nationalDirectoryResearchLeads.length}. Não são apresentadas como empresas confirmadas nem entram nos resultados públicos.</p>}
+        {canAdmin && <p style={{ color: "#94A3B8", fontSize: ".72rem", lineHeight: 1.5, margin: ".8rem 0 0" }}>Pistas adicionais de pesquisa ainda sem fonte confirmada: {RESEARCH_LEAD_COUNT}. Não são apresentadas como empresas confirmadas nem entram nos resultados públicos.</p>}
       </div>
     </section>
   );
