@@ -1299,6 +1299,7 @@ const AuthPanel = React.lazy(() => import("./components/AuthPanel"));
 const ListingMediaPicker = React.lazy(() => import("./components/ListingMediaPicker"));
 const ListingMediaManager = React.lazy(() => import("./components/ListingMediaManager"));
 const AdminListingMediaManager = React.lazy(() => import("./components/AdminListingMediaManager"));
+const NationalDirectoryReviewPanel = React.lazy(() => import("./components/NationalDirectoryReviewPanel"));
 const ProcuroOfereco = React.lazy(() => import("./components/ProcuroOfereco"));
 const CandidateCareerPortal = React.lazy(() => import("./components/CandidateCareerPortal"));
 const EmployerRecruiterPortal = React.lazy(() => import("./components/EmployerRecruiterPortal"));
@@ -3419,6 +3420,9 @@ export default function App() {
             <p style={{ margin: "0 0 1.2rem", color: "#B5C3D8", fontSize: "0.92rem" }}>
               Painel ligado à base de dados partilhada. As ações de moderação são validadas pelo servidor e registadas na auditoria.
             </p>
+            <React.Suspense fallback={<div style={{ minHeight: 120, color: "#B5C3D8" }}>A carregar fila de revisão nacional…</div>}>
+              <NationalDirectoryReviewPanel canAdmin={canAdmin} userId={authUser?.id ?? null} />
+            </React.Suspense>
             {feedback && <div role="status" aria-live="polite" style={{ ...feedbackBoxStyle, marginBottom: "1rem" }}>{feedback}</div>}
 
             <div style={{ display: "grid", gap: "0.9rem", marginBottom: "1.5rem" }}>
