@@ -6,8 +6,8 @@ Lote: 100 registos consecutivos, posições 0440–0539 da matriz (research-lead
 
 ## Resultado editorial
 
-- **39 referências** cumprem provisoriamente o mínimo de nome identificável, contacto utilizável e localização por ilha indicada na matriz.
-- **61 referências** ficam pendentes por falta de contacto utilizável na matriz ou por se tratar de uma designação genérica sem identificação suficiente do prestador.
+- **38 referências** cumprem provisoriamente o mínimo de nome identificável, contacto utilizável e localização por ilha indicada na matriz.
+- **62 referências** ficam pendentes por falta de contacto utilizável na matriz ou por se tratar de uma designação genérica sem identificação suficiente do prestador.
 - Esta contagem avalia os registos de origem individualmente. Não representa 39 entidades únicas nem validação jurídica, operacional ou de titularidade.
 
 ## Referências com contacto indicado
