@@ -135,13 +135,7 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, lan
               key={item.subcategory}
               type="button"
               className="opportunity-showcase-card"
-              onClick={() => {
-                if (normalizeOpportunityText(item.subcategory) === normalizeOpportunityText("Ofertas de trabalho") && procurementOpportunities.length > 0) {
-                  document.getElementById("opportunity-procurement-list")?.scrollIntoView({ behavior: "smooth", block: "center" });
-                  return;
-                }
-                onSelectOpportunity(item.subcategory);
-              }}
+              onClick={() => onSelectOpportunity(item.subcategory)}
               aria-label={t(item.label) + ": " + count + " " + t(count === 1 ? "anúncio publicado" : "anúncios publicados")}
             >
               <span className="opportunity-showcase-icon" aria-hidden="true">{item.icon}</span>
