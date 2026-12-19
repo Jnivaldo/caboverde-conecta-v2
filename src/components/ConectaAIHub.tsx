@@ -152,11 +152,6 @@ H. Próximos três passos concretos`;
         <div className="ai-core" aria-hidden="true"><div className="ai-core-center">✳</div><span className="ai-core-label">AI • HUB</span></div>
         <p className="ai-subtitle">Ferramentas práticas para empresários e profissionais que querem atrair clientes, melhorar serviços, poupar tempo e descobrir novas oportunidades — com a realidade de Cabo Verde em mente.</p>
         <div className="ai-hero-metrics"><span className="ai-metric">✦ Estratégia empresarial</span><span className="ai-metric">↗ Marketing & vendas</span><span className="ai-metric">⌘ Produtividade</span></div>
-        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 20 }}>
-          <span style={{ border: "1px solid rgba(110,231,183,.35)", background: "rgba(4,18,31,.35)", borderRadius: 999, padding: "7px 11px", color: "#D1FAE5", fontSize: 12, fontWeight: 800 }}>✦ Estratégia</span>
-          <span style={{ border: "1px solid rgba(110,231,183,.35)", background: "rgba(4,18,31,.35)", borderRadius: 999, padding: "7px 11px", color: "#D1FAE5", fontSize: 12, fontWeight: 800 }}>↗ Marketing e vendas</span>
-          <span style={{ border: "1px solid rgba(110,231,183,.35)", background: "rgba(4,18,31,.35)", borderRadius: 999, padding: "7px 11px", color: "#D1FAE5", fontSize: 12, fontWeight: 800 }}>◎ Produtividade</span>
-        </div>
       </section>
 
       <div className="ai-tabs" role="tablist" aria-label="Ferramentas Conecta AI">
