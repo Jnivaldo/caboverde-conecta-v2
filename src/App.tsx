@@ -1487,21 +1487,9 @@ function ListingGallery({ title, images, fallbackImage, onOpen, language = "pt" 
     setActiveIndex(0);
   }, [title, slides.length]);
 
-  useEffect(() => {
-    if (slides.length < 2) return;
-    const timer = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % slides.length);
-    }, 4500);
-    return () => window.clearInterval(timer);
-  }, [slides.length]);
-
   if (!slides.length) {
     return <div style={{ ...imageFrameStyle, display: "grid", placeItems: "center", color: "#8FA2BD" }}>{(language === "en" ? "No photo" : language === "fr" ? "Aucune photo" : language === "es" ? "Sin fotografía" : "Sem fotografia")}</div>;
   }
-
-  const move = (direction: number) => {
-    setActiveIndex((current) => (current + direction + slides.length) % slides.length);
-  };
 
   return (
     <div style={{ ...imageFrameStyle, position: "relative" }}>
@@ -1510,21 +1498,13 @@ function ListingGallery({ title, images, fallbackImage, onOpen, language = "pt" 
         src={slides[activeIndex].url}
         alt={title + " — " + t("Fotografia") + " " + (activeIndex + 1)}
         onClick={() => onOpen(slides[activeIndex].url, slides, activeIndex)}
-        style={{ ...cardImageStyle, animation: "conecta-gallery-fade .55s ease both" }}
+        style={cardImageStyle}
       />
       {slides.length > 1 && (
-        <>
-          <button type="button" aria-label={t("Fotografia anterior")} onClick={() => move(-1)} style={{ position: "absolute", left: 6, top: "50%", transform: "translateY(-50%)", width: 20, height: 20, minHeight: 0, padding: 0, borderRadius: "50%", border: "1px solid rgba(255,255,255,.3)", background: "rgba(7,11,24,.48)", color: "#fff", fontSize: 14, lineHeight: 1, cursor: "pointer", display: "grid", placeItems: "center" }}>‹</button>
-          <button type="button" aria-label={t("Fotografia seguinte")} onClick={() => move(1)} style={{ position: "absolute", right: 6, top: "50%", transform: "translateY(-50%)", width: 20, height: 20, minHeight: 0, padding: 0, borderRadius: "50%", border: "1px solid rgba(255,255,255,.3)", background: "rgba(7,11,24,.48)", color: "#fff", fontSize: 14, lineHeight: 1, cursor: "pointer", display: "grid", placeItems: "center" }}>›</button>
-          <div style={{ position: "absolute", left: 0, right: 0, bottom: 6, display: "flex", justifyContent: "center", alignItems: "center", gap: 4 }}>
-            {slides.map((slide, index) => (
-              <button key={slide.id} type="button" aria-label={t("Ver fotografia ") + (index + 1)} onClick={() => setActiveIndex(index)} style={{ width: index === activeIndex ? 10 : 3, height: 3, minHeight: 0, padding: 0, border: 0, borderRadius: 99, background: index === activeIndex ? "#fff" : "rgba(255,255,255,.58)", cursor: "pointer", transition: "all .2s ease" }} />
-            ))}
-          </div>
-          <span style={{ position: "absolute", top: 6, right: 6, padding: "2px 5px", borderRadius: 99, background: "rgba(7,11,24,.72)", color: "#fff", fontSize: 11, fontWeight: 650 }}>{activeIndex + 1}/{slides.length}</span>
-        </>
+        <span style={{ position: "absolute", top: 8, right: 8, padding: "3px 7px", borderRadius: 99, background: "rgba(7,11,24,.72)", color: "#fff", fontSize: 11, fontWeight: 650 }}>
+          {slides.length} {t("fotografias")}
+        </span>
       )}
-      <style>{`@keyframes conecta-gallery-fade { from { opacity: .55; transform: scale(1.015); } to { opacity: 1; transform: scale(1); } }`}</style>
     </div>
   );
 }
