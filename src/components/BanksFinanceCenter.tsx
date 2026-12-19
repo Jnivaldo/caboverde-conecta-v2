@@ -15,6 +15,19 @@ type Bank = {
   note?: string;
 };
 
+type BankOffer = {
+  bankId: string;
+  purposeId: string;
+  title: string;
+  rate: string;
+  amount: string;
+  term: string;
+  conditions: string;
+  costs: string;
+  url: string;
+  checkedAt: string;
+};
+
 const purposes: Purpose[] = [
   { id: "empresarial", title: "Crédito empresarial", description: "Financiar a atividade e o crescimento de negócios.", detail: "Investimento, equipamentos, tesouraria e expansão." },
   { id: "habitacao", title: "Crédito habitação", description: "Apoiar a compra, construção ou melhoria de uma casa.", detail: "Aquisição, construção, obras e reabilitação." },
@@ -33,6 +46,81 @@ const banks: Bank[] = [
   { id: "cgd", name: "Caixa Geral de Depósitos Cabo Verde", short: "CGD", website: "https://www.bi.cv/", note: "Anteriormente Banco Interatlântico." },
   { id: "ecobank", name: "Ecobank Cabo Verde", short: "ECO", website: "https://www.ecobank.com/cv/personal-banking" },
   { id: "iib", name: "Intercontinental Investment Bank", short: "iib", website: "https://www.iibanks.com/westafrica" },
+];
+
+const offers: BankOffer[] = [
+  {
+    bankId: "bca", purposeId: "habitacao", title: "BCA Imóveis",
+    rate: "TAN variável 4,9%; TAEG 5,63% (exemplo publicado pelo banco)",
+    amount: "Até 100%, sujeito à análise de risco",
+    term: "Até 30 anos para habitação própria permanente; até 15 anos para arrendamento",
+    conditions: "Hipoteca do imóvel; outras garantias podem ser exigidas.",
+    costs: "Confirmar comissões, seguros e FIN em vigor junto do BCA.",
+    url: "https://www.bca.cv/particulares/creditos/40-bca-imoveis", checkedAt: "19/12/2026",
+  },
+  {
+    bankId: "bai", purposeId: "habitacao", title: "Crédito Habitação BAI",
+    rate: "TAN fixa 9%; TAEG publicada 9,87%. Também existe modalidade variável.",
+    amount: "Financiamento até 90% do valor do imóvel",
+    term: "Até 360 meses (30 anos)",
+    conditions: "Taxa variável: indexante + spread desde 2,5%; aprovação sujeita à análise do pedido.",
+    costs: "Consultar preçário e Ficha de Informação Normalizada em vigor.",
+    url: "https://www.bancobai.cv/Produtos/credito-habitacao", checkedAt: "19/12/2026",
+  },
+  {
+    bankId: "caixa", purposeId: "habitacao", title: "Crédito Habitação Caixa",
+    rate: "Taxa e comissões: consultar preçário da Caixa",
+    amount: "Até 100% para aquisição ou construção de habitação própria permanente, se a taxa de esforço permitir",
+    term: "Não indicado na página consultada",
+    conditions: "Exige análise do rendimento e da situação laboral; pode exigir documentação do imóvel ou terreno.",
+    costs: "Consultar preçário e lista documental diretamente com a Caixa.",
+    url: "https://www.caixa.cv/private/credits?l=cv", checkedAt: "19/12/2026",
+  },
+  {
+    bankId: "ecobank", purposeId: "habitacao", title: "Crédito à Habitação Ecobank",
+    rate: "Não indicada na página pública consultada",
+    amount: "A confirmar com o Ecobank",
+    term: "Até 10 anos",
+    conditions: "Destinado à compra ou renovação de casa; a página indica disponibilidade apenas para edifícios concluídos.",
+    costs: "Contactar uma agência para obter taxas, comissões e requisitos atuais.",
+    url: "https://ecobank.com/cv/personal-banking/products-services/loans", checkedAt: "19/12/2026",
+  },
+  {
+    bankId: "cgd", purposeId: "pessoal", title: "Crédito ao Consumo CGD Cabo Verde",
+    rate: "TAN máxima até 12%; TAEG publicada de 14,455% no exemplo do banco",
+    amount: "50.000 a 5.000.000 CVE",
+    term: "Até 120 meses",
+    conditions: "Garantia por aval, penhor de aplicação financeira/Obrigação do Tesouro ou outra garantia aceite.",
+    costs: "Abertura: 2% (mín. 1.500 CVE + imposto); reembolso antecipado: 2% taxa fixa ou 0,5% taxa variável.",
+    url: "https://bi.cv/particulares/credito-pessoal/8-credito-ao-consumo", checkedAt: "19/12/2026",
+  },
+  {
+    bankId: "ecobank", purposeId: "pessoal", title: "Crédito Pessoal Ecobank",
+    rate: "Não indicada na página pública consultada",
+    amount: "A confirmar com o Ecobank",
+    term: "Planos de reembolso flexíveis; prazo a confirmar",
+    conditions: "Crédito para fins gerais; a página indica que não é exigida garantia tangível.",
+    costs: "Contactar uma agência para obter a ficha e o preçário em vigor.",
+    url: "https://ecobank.com/cv/personal-banking/products-services/loans", checkedAt: "19/12/2026",
+  },
+  {
+    bankId: "ecobank", purposeId: "automovel", title: "Crédito Automóvel / Aquisição de Ativos Ecobank",
+    rate: "Não indicada na página pública consultada",
+    amount: "Até 90% do custo do ativo",
+    term: "A confirmar com o Ecobank",
+    conditions: "A página refere viaturas ou geradores adquiridos a fornecedores aprovados pelo Ecobank.",
+    costs: "Contactar uma agência para obter taxas, comissões e requisitos atuais.",
+    url: "https://ecobank.com/cv/personal-banking/products-services/loans", checkedAt: "19/12/2026",
+  },
+  {
+    bankId: "bai", purposeId: "empresarial", title: "Crédito a Negócios e Empresas BAI",
+    rate: "TAN fixa 10,75%; TAEG 11,8%. Variável: indexante + spread desde 5,25%, com mínimo de 10,5%.",
+    amount: "Montante negociado com o cliente",
+    term: "Até 96 meses (8 anos)",
+    conditions: "Garantias podem incluir livrança avalizada, penhor de poupança/mercantil ou hipoteca.",
+    costs: "Juros de mora indicados: 2%; confirmar FIN e preçário em vigor.",
+    url: "https://www.bancobai.cv/empresas/produtos-e-servicos/solucoes-de-credito-1/credito-a-negocios-e-empresas", checkedAt: "19/12/2026",
+  },
 ];
 
 const money = (value: number) =>
@@ -156,7 +244,7 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
                   {bank.note && <p style={{ margin: ".2rem 0 0", color: "#AFC0D6", fontSize: ".74rem" }}>{bank.note}</p>}
                 </div>
               </div>
-              <div style={{ color: "#AFC0D6", fontSize: ".8rem", lineHeight: 1.5 }}>Informação de crédito a confirmar diretamente com a instituição.</div>
+              <div style={{ color: "#AFC0D6", fontSize: ".8rem", lineHeight: 1.5 }}>{offers.filter((offer) => offer.bankId === bank.id).length ? `${offers.filter((offer) => offer.bankId === bank.id).length} ficha(s) de crédito consultada(s); condições completas no comparador.` : "Ainda sem ficha de crédito publicada nesta área."}</div>
               <a href={bank.website} target="_blank" rel="noreferrer" style={{ marginTop: "auto", display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 40, borderRadius: 9, border: "1px solid rgba(56,214,160,.48)", color: "#6EE7B7", textDecoration: "none", fontWeight: 800, fontSize: ".82rem" }}>Visitar site oficial ↗</a>
             </article>
           ))}
@@ -176,21 +264,34 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
             </label>;
           })}
         </div>
+        <div style={{ marginBottom: ".75rem", color: "#94A3B8", fontSize: ".76rem" }}>Fontes oficiais consultadas em 19/12/2026. As condições podem mudar; confirme sempre a ficha e o preçário em vigor.</div>
         <div style={{ overflowX: "auto", border: "1px solid rgba(148,163,184,.2)", borderRadius: 12 }}>
-          <table style={{ width: "100%", minWidth: 560, borderCollapse: "collapse", fontSize: ".82rem" }}>
+          <table style={{ width: "100%", minWidth: 680, borderCollapse: "collapse", fontSize: ".82rem" }}>
             <thead><tr style={{ background: "rgba(148,163,184,.1)" }}>
               <th style={{ textAlign: "left", padding: ".8rem", color: "#F8FAFC", borderBottom: "1px solid rgba(148,163,184,.22)" }}>Condição · {purposes.find((item) => item.id === purposeId)?.title}</th>
               {selectedBankRecords.map((bank) => <th key={bank.id} style={{ textAlign: "left", padding: ".8rem", color: "#6EE7B7", borderBottom: "1px solid rgba(148,163,184,.22)" }}>{bank.short}</th>)}
             </tr></thead>
             <tbody>
-              {["Taxa de juro / TAEG", "Montante mínimo e máximo", "Prazo de financiamento", "Entrada inicial / garantias", "Comissões e seguros", "Documentos exigidos"].map((label) => <tr key={label}>
-                <th scope="row" style={{ textAlign: "left", padding: ".75rem .8rem", color: "#CBD5E1", fontWeight: 700, borderBottom: "1px solid rgba(148,163,184,.13)" }}>{label}</th>
-                {selectedBankRecords.map((bank) => <td key={bank.id} style={{ padding: ".75rem .8rem", color: "#94A3B8", borderBottom: "1px solid rgba(148,163,184,.13)" }}>A confirmar com o banco</td>)}
+              {[
+                { label: "Produto e fonte oficial", key: "title" },
+                { label: "TAN / TAEG", key: "rate" },
+                { label: "Montante", key: "amount" },
+                { label: "Prazo", key: "term" },
+                { label: "Condições e garantias", key: "conditions" },
+                { label: "Comissões e custos", key: "costs" },
+              ].map((row) => <tr key={row.key}>
+                <th scope="row" style={{ textAlign: "left", padding: ".75rem .8rem", color: "#CBD5E1", fontWeight: 700, borderBottom: "1px solid rgba(148,163,184,.13)" }}>{row.label}</th>
+                {selectedBankRecords.map((bank) => {
+                  const offer = offers.find((item) => item.bankId === bank.id && item.purposeId === purposeId);
+                  return <td key={bank.id} style={{ minWidth: 170, padding: ".75rem .8rem", color: offer ? "#D5E2EF" : "#94A3B8", lineHeight: 1.5, verticalAlign: "top", borderBottom: "1px solid rgba(148,163,184,.13)" }}>
+                    {offer ? row.key === "title" ? <><a href={offer.url} target="_blank" rel="noreferrer" style={{ color: "#6EE7B7", fontWeight: 800, textDecoration: "underline" }}>{offer.title} ↗</a><div style={{ color: "#94A3B8", fontSize: ".7rem", marginTop: ".25rem" }}>Verificado em {offer.checkedAt}</div></> : offer[row.key as keyof BankOffer] : "Sem ficha de produto confirmada nesta finalidade"}
+                  </td>;
+                })}
               </tr>)}
             </tbody>
           </table>
         </div>
-        <p style={{ margin: ".8rem 0 0", color: "#94A3B8", fontSize: ".76rem", lineHeight: 1.5 }}>A ausência de dados nesta tabela não significa que o banco não disponibilize esse crédito. Significa apenas que ainda não recebemos condições oficiais para publicação.</p>
+        <p style={{ margin: ".8rem 0 0", color: "#94A3B8", fontSize: ".76rem", lineHeight: 1.5 }}>A ausência de uma ficha nesta tabela não significa que o banco não conceda esse crédito. Significa apenas que ainda não encontrámos uma página oficial com condições publicadas para esta finalidade. Não compare taxas sem verificar se os montantes, prazos e encargos dos exemplos são equivalentes.</p>
       </section>
 
       <section aria-labelledby="finance-simulator-title" style={{ ...cardStyle, padding: "clamp(1rem,3vw,1.5rem)", borderColor: "rgba(56,214,160,.32)" }}>
