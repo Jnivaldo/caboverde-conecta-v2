@@ -135,7 +135,8 @@ H. Próximos três passos concretos`;
         .conecta-ai-hub .ai-idea:hover{border-color:rgba(110,231,183,.7);transform:translateY(-2px)}
         .conecta-ai-hub button:focus-visible,.conecta-ai-hub select:focus-visible,.conecta-ai-hub textarea:focus-visible{outline:3px solid #38D6A0;outline-offset:3px}
         @media(max-width:680px){.conecta-ai-hub .ai-grid{grid-template-columns:minmax(0,1fr)}.conecta-ai-hub .ai-hero{border-radius:18px}.conecta-ai-hub .ai-card{padding:15px}.conecta-ai-hub .ai-tabs{display:grid;grid-template-columns:1fr}.conecta-ai-hub .ai-tab{width:100%;text-align:left}}
-        @media(max-width:680px){.conecta-ai-hub .ai-live-orb{right:-22px;top:12%;width:86px;height:86px;opacity:.65}}\n        @media(prefers-reduced-motion:reduce){.conecta-ai-hub *, .conecta-ai-hub *:before,.conecta-ai-hub *:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.conecta-ai-hub .ai-result-enter{opacity:1;transform:none}}
+        @media(max-width:680px){.conecta-ai-hub .ai-live-orb{right:-22px;top:12%;width:86px;height:86px;opacity:.65}}
+        @media(prefers-reduced-motion:reduce){.conecta-ai-hub *, .conecta-ai-hub *:before,.conecta-ai-hub *:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.conecta-ai-hub .ai-result-enter{opacity:1;transform:none}}
       `}</style>
 
       <section className="ai-hero">
