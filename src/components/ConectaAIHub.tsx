@@ -1,0 +1,199 @@
+import React, { useEffect, useMemo, useRef, useState } from "react";
+
+type HubTab = "consultor" | "prompts" | "academia";
+
+const promptIdeas = [
+  { id: "marketing", title: "Marketing e redes sociais", description: "Atrair clientes e criar conteúdos", icon: "✦", prompt: "Cria uma estratégia de marketing digital para o meu negócio, com calendário de publicações, ideias de vídeos curtos, textos de anúncios e chamadas para ação. Adapta as propostas ao mercado de Cabo Verde e a um orçamento realista." },
+  { id: "vendas", title: "Aumentar vendas", description: "Converter mais contactos em clientes", icon: "↗", prompt: "Analisa o meu processo comercial e propõe melhorias para atrair potenciais clientes, responder a objeções, aumentar a conversão e fidelizar compradores. Inclui exemplos de mensagens comerciais." },
+  { id: "atendimento", title: "Atendimento ao cliente", description: "Melhorar respostas e experiência", icon: "◎", prompt: "Desenha um padrão de atendimento ao cliente para o meu negócio. Cria respostas para perguntas frequentes, reclamações e pedidos de informação, com linguagem profissional, humana e clara." },
+  { id: "gestao", title: "Gestão e produtividade", description: "Organizar tarefas e poupar tempo", icon: "▦", prompt: "Identifica tarefas repetitivas no meu negócio que podem ser simplificadas com ferramentas digitais e IA. Propõe um fluxo de trabalho prático, económico e seguro, por etapas." },
+  { id: "concorrencia", title: "Diferenciar da concorrência", description: "Encontrar vantagens competitivas", icon: "◇", prompt: "Ajuda-me a analisar o posicionamento do meu negócio face à concorrência. Faz perguntas para recolher dados, identifica possíveis diferenciais e propõe experiências e serviços que valorizem a minha oferta. Não inventes dados sobre concorrentes." },
+  { id: "negocio", title: "Criar ou expandir negócio", description: "Avaliar ideias e oportunidades", icon: "＋", prompt: "Avalia a minha ideia de negócio ou expansão. Identifica clientes-alvo, proposta de valor, custos a investigar, riscos, fontes de receita e um plano de validação de baixo custo antes de investir." },
+];
+
+const lessons = [
+  { category: "Marketing", title: "Transforma uma ideia numa semana de conteúdos", detail: "Pede à IA sete publicações com objetivos diferentes: apresentar a empresa, mostrar o serviço, responder a dúvidas, partilhar prova social autorizada e convidar à compra.", action: "Prompt: Cria um calendário de 7 dias para as minhas redes sociais, com texto, formato, objetivo e chamada para ação." },
+  { category: "Vendas", title: "Responde melhor e mais depressa", detail: "Cria modelos de resposta para perguntas frequentes, pedidos de preço e clientes indecisos. Revê sempre os textos antes de os enviar.", action: "Prompt: Cria 5 respostas curtas e humanas para clientes que perguntam pelo preço do meu serviço." },
+  { category: "Gestão", title: "Descobre onde perdes tempo", detail: "Lista tarefas repetidas, frequência e tempo gasto. A IA pode ajudar a organizar prioridades e sugerir automatizações simples.", action: "Prompt: Ajuda-me a mapear as tarefas semanais da minha empresa e a encontrar 3 formas de poupar tempo." },
+  { category: "Qualidade", title: "Transforma reclamações em melhorias", detail: "Agrupa reclamações por tema, procura causas recorrentes e define uma ação corretiva. Nunca partilhes dados pessoais de clientes.", action: "Prompt: Cria um processo para registar, classificar e resolver reclamações de clientes." },
+  { category: "Estratégia", title: "Testa uma ideia antes de gastar", detail: "Pede hipóteses, perguntas para clientes e um pequeno teste. Não confundas previsões da IA com resultados comprovados.", action: "Prompt: Cria um teste de mercado de baixo custo para validar esta ideia de negócio." },
+  { category: "Produtividade", title: "Usa a IA como assistente, não como decisor", detail: "A IA pode preparar rascunhos, resumos e listas. Confirma sempre números, obrigações legais, preços e informações importantes.", action: "Prompt: Organiza esta lista de tarefas por urgência, impacto e esforço, explicando os critérios." },
+];
+
+const sectors = ["Hotel / Hospedagem", "Restaurante / Bar", "Comércio / Loja", "Construção / Imobiliária", "Transporte / Táxi", "Agricultura / Pesca", "Serviços profissionais", "Outra atividade"];
+const challenges = ["Tenho poucas vendas", "Não consigo atrair novos clientes", "Estou a perder clientes para a concorrência", "Quero melhorar a qualidade dos serviços", "Tenho custos elevados", "Quero expandir o negócio", "Não sei como utilizar IA"];
+const goals = ["Atrair mais clientes e aumentar receitas", "Melhorar a qualidade dos serviços", "Aumentar as vendas", "Reduzir custos e poupar tempo", "Destacar-me da concorrência", "Criar novas fontes de rendimento"];
+
+export default function ConectaAIHub() {
+  const [activeTab, setActiveTab] = useState<HubTab>("consultor");
+  const [sector, setSector] = useState(sectors[0]);
+  const [years, setYears] = useState("3 anos");
+  const [challenge, setChallenge] = useState(challenges[0]);
+  const [goal, setGoal] = useState(goals[0]);
+  const [context, setContext] = useState("");
+  const [generated, setGenerated] = useState("");
+  const [selectedPrompt, setSelectedPrompt] = useState(promptIdeas[0].id);
+  const [copied, setCopied] = useState(false);
+  const activePanelRef = useRef<HTMLElement | null>(null);
+  const promptResultRef = useRef<HTMLDivElement | null>(null);
+  const generatedResultRef = useRef<HTMLDivElement | null>(null);
+  const initialTabRender = useRef(true);
+
+  useEffect(() => {
+    if (initialTabRender.current) { initialTabRender.current = false; return; }
+    activePanelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [activeTab]);
+
+  useEffect(() => {
+    if (activeTab === "prompts") promptResultRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [selectedPrompt, activeTab]);
+
+  useEffect(() => {
+    if (generated && activeTab === "consultor") generatedResultRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [generated, activeTab]);
+
+  const selectedIdea = useMemo(() => promptIdeas.find((item) => item.id === selectedPrompt) ?? promptIdeas[0], [selectedPrompt]);
+
+  const buildBusinessPrompt = () => {
+    const result = `Assume o papel de consultor sénior especializado em estratégia empresarial, marketing, vendas, experiência do cliente e transformação digital, com atenção à realidade de Cabo Verde.
+
+CONTEXTO DO NEGÓCIO
+- Atividade: ${sector}
+- Antiguidade: ${years}
+- Principal desafio: ${challenge}
+- Objetivo prioritário: ${goal}
+- Informação adicional: ${context.trim() || "Ainda não fornecida."}
+
+A TUA MISSÃO
+1. Começa por identificar o que ainda precisas de saber. Faz até 5 perguntas essenciais antes de apresentar conclusões quando os dados forem insuficientes.
+2. Elabora um diagnóstico, separando factos fornecidos, hipóteses e informação em falta.
+3. Identifica oportunidades concretas de crescimento e melhoria da qualidade.
+4. Propõe ações prioritárias de baixo custo e ações de médio prazo.
+5. Cria um plano de execução de 30 dias, dividido por semanas, com tarefas e responsáveis sugeridos.
+6. Define indicadores mensuráveis para acompanhar vendas, clientes, satisfação, custos e produtividade, conforme aplicável.
+7. Sugere como utilizar ferramentas de IA de forma prática, segura e económica.
+8. Dá exemplos de mensagens, campanhas ou processos que possam ser aplicados imediatamente.
+
+REGRAS
+- Adapta as recomendações ao mercado cabo-verdiano, sem presumir dados que não foram fornecidos.
+- Não inventes estatísticas, preços, concorrentes ou resultados garantidos.
+- Explica os custos e riscos que precisam de ser confirmados.
+- Prioriza ações realistas para uma pequena ou média empresa.
+- Usa português claro, profissional e orientado para a execução.
+
+FORMATO DA RESPOSTA
+A. Resumo executivo
+B. Diagnóstico e perguntas em falta
+C. Cinco oportunidades prioritárias
+D. Plano de ação de 30 dias
+E. Estratégia de marketing e aquisição de clientes
+F. Melhorias de qualidade e atendimento
+G. Indicadores de sucesso
+H. Próximos três passos concretos`;
+    setGenerated(result);
+    setCopied(false);
+    setActiveTab("consultor");
+  };
+
+  const copyText = async (value: string) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  const pageStyle: React.CSSProperties = { color: "#EAF2FC" };
+  const inputStyle: React.CSSProperties = { width: "100%", minHeight: 46, borderRadius: 11, border: "1px solid rgba(148,177,211,.35)", background: "#0D1B2D", color: "#F8FAFC", padding: "11px 13px", font: "inherit", fontSize: 14, outlineColor: "#38D6A0" };
+  const cardStyle: React.CSSProperties = { border: "1px solid rgba(148,177,211,.22)", borderRadius: 17, background: "linear-gradient(150deg,rgba(31,54,82,.92),rgba(15,30,49,.98))", boxShadow: "0 12px 28px rgba(0,0,0,.18)" };
+  const primaryButton: React.CSSProperties = { border: "1px solid #6EE7B7", borderRadius: 11, background: "linear-gradient(135deg,#0F9B78,#087F70)", color: "#FFFFFF", fontWeight: 850, padding: "12px 17px", cursor: "pointer", minHeight: 46 };
+
+  return (
+    <div className="conecta-ai-hub" style={pageStyle}>
+      <style>{`
+        .conecta-ai-hub *{box-sizing:border-box}
+        .conecta-ai-hub .ai-hero{position:relative;overflow:hidden;border:1px solid rgba(110,231,183,.3);border-radius:24px;padding:clamp(22px,4vw,42px);background:radial-gradient(circle at 85% 15%,rgba(20,184,166,.24),transparent 32%),linear-gradient(120deg,#0A1728 0%,#102A42 55%,#0D3B42 100%);box-shadow:0 20px 48px rgba(0,0,0,.26)}
+        .conecta-ai-hub .ai-kicker{color:#6EE7B7;font-size:.72rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+        .conecta-ai-hub .ai-title{margin:10px 0 12px;color:#F8FAFC;font-size:clamp(2rem,5vw,3.45rem);line-height:1.02;letter-spacing:-.055em;font-weight:950;max-width:780px}
+        .conecta-ai-hub .ai-subtitle{color:#D4E2F1;line-height:1.65;max-width:740px;font-size:1rem}
+        .conecta-ai-hub .ai-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+        .conecta-ai-hub .ai-tab{border:1px solid rgba(148,177,211,.28);border-radius:999px;background:#142840;color:#D9E6F5;padding:10px 15px;font-weight:800;cursor:pointer}
+        .conecta-ai-hub .ai-tab[aria-pressed=true]{background:#0E665D;border-color:#6EE7B7;color:#FFFFFF;box-shadow:0 0 0 2px rgba(110,231,183,.12)}
+        .conecta-ai-hub .ai-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+        .conecta-ai-hub .ai-field{display:grid;gap:7px;min-width:0}
+        .conecta-ai-hub .ai-field label{color:#EAF2FC;font-size:.84rem;font-weight:800}
+        .conecta-ai-hub .ai-active-panel,.conecta-ai-hub .ai-result-panel{scroll-margin-top:24px}\n        .conecta-ai-hub .ai-card{border:1px solid rgba(148,177,211,.22);border-radius:17px;background:linear-gradient(150deg,rgba(31,54,82,.92),rgba(15,30,49,.98));padding:19px;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+        .conecta-ai-hub .ai-card h3{color:#F8FAFC;margin:0 0 7px;font-size:1.08rem}
+        .conecta-ai-hub .ai-muted{color:#B9C9DB;line-height:1.55;font-size:.9rem}
+        .conecta-ai-hub .ai-prompt{white-space:pre-wrap;overflow-wrap:anywhere;max-height:560px;overflow:auto;background:#091522;border:1px solid rgba(110,231,183,.28);border-radius:13px;padding:16px;color:#E6F2FF;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}
+        .conecta-ai-hub .ai-idea{display:flex;flex-direction:column;gap:8px;min-height:160px;text-align:left;width:100%;color:#EAF2FC;cursor:pointer}
+        .conecta-ai-hub .ai-idea:hover{border-color:rgba(110,231,183,.7);transform:translateY(-2px)}
+        .conecta-ai-hub button:focus-visible,.conecta-ai-hub select:focus-visible,.conecta-ai-hub textarea:focus-visible{outline:3px solid #38D6A0;outline-offset:3px}
+        @media(max-width:680px){.conecta-ai-hub .ai-grid{grid-template-columns:minmax(0,1fr)}.conecta-ai-hub .ai-hero{border-radius:18px}.conecta-ai-hub .ai-card{padding:15px}.conecta-ai-hub .ai-tabs{display:grid;grid-template-columns:1fr}.conecta-ai-hub .ai-tab{width:100%;text-align:left}}
+        @media(prefers-reduced-motion:reduce){.conecta-ai-hub *{scroll-behavior:auto!important;transition:none!important}}
+      `}</style>
+
+      <section className="ai-hero">
+        <div className="ai-kicker">Inteligência artificial para negócios</div>
+        <h1 className="ai-title">Transforma ideias em crescimento.</h1>
+        <p className="ai-subtitle">Ferramentas práticas para empresários e profissionais que querem atrair clientes, melhorar serviços, poupar tempo e descobrir novas oportunidades — com a realidade de Cabo Verde em mente.</p>
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 20 }}>
+          <span style={{ border: "1px solid rgba(110,231,183,.35)", background: "rgba(4,18,31,.35)", borderRadius: 999, padding: "7px 11px", color: "#D1FAE5", fontSize: 12, fontWeight: 800 }}>✦ Estratégia</span>
+          <span style={{ border: "1px solid rgba(110,231,183,.35)", background: "rgba(4,18,31,.35)", borderRadius: 999, padding: "7px 11px", color: "#D1FAE5", fontSize: 12, fontWeight: 800 }}>↗ Marketing e vendas</span>
+          <span style={{ border: "1px solid rgba(110,231,183,.35)", background: "rgba(4,18,31,.35)", borderRadius: 999, padding: "7px 11px", color: "#D1FAE5", fontSize: 12, fontWeight: 800 }}>◎ Produtividade</span>
+        </div>
+      </section>
+
+      <div className="ai-tabs" role="tablist" aria-label="Ferramentas Conecta AI">
+        <button className="ai-tab" type="button" role="tab" aria-selected={activeTab === "consultor"} aria-pressed={activeTab === "consultor"} onClick={() => setActiveTab("consultor")}>✦ Consultor IA</button>
+        <button className="ai-tab" type="button" role="tab" aria-selected={activeTab === "prompts"} aria-pressed={activeTab === "prompts"} onClick={() => setActiveTab("prompts")}>⌘ Gerador de Prompts</button>
+        <button className="ai-tab" type="button" role="tab" aria-selected={activeTab === "academia"} aria-pressed={activeTab === "academia"} onClick={() => setActiveTab("academia")}>▤ Academia IA</button>
+      </div>
+
+      {activeTab === "consultor" && (
+        <section ref={activePanelRef} className="ai-card ai-active-panel" aria-labelledby="ai-consult-title">
+          <div className="ai-kicker">Diagnóstico orientado</div>
+          <h2 id="ai-consult-title" style={{ color: "#F8FAFC", fontSize: "1.55rem", margin: "7px 0" }}>Conta-nos sobre o teu negócio</h2>
+          <p className="ai-muted" style={{ marginTop: 0 }}>Preenche os campos essenciais. Vamos construir um prompt completo para obter uma análise empresarial mais útil numa ferramenta de IA.</p>
+          <div className="ai-grid">
+            <div className="ai-field"><label htmlFor="ai-sector">Atividade</label><select id="ai-sector" style={inputStyle} value={sector} onChange={(e) => setSector(e.target.value)}>{sectors.map((item) => <option key={item}>{item}</option>)}</select></div>
+            <div className="ai-field"><label htmlFor="ai-years">Antiguidade do negócio</label><select id="ai-years" style={inputStyle} value={years} onChange={(e) => setYears(e.target.value)}>{["Menos de 1 ano","1–2 anos","3 anos","4–5 anos","Mais de 5 anos"].map((item) => <option key={item}>{item}</option>)}</select></div>
+            <div className="ai-field"><label htmlFor="ai-challenge">Principal desafio</label><select id="ai-challenge" style={inputStyle} value={challenge} onChange={(e) => setChallenge(e.target.value)}>{challenges.map((item) => <option key={item}>{item}</option>)}</select></div>
+            <div className="ai-field"><label htmlFor="ai-goal">Objetivo prioritário</label><select id="ai-goal" style={inputStyle} value={goal} onChange={(e) => setGoal(e.target.value)}>{goals.map((item) => <option key={item}>{item}</option>)}</select></div>
+          </div>
+          <div className="ai-field" style={{ marginTop: 15 }}><label htmlFor="ai-context">Descreve melhor a situação (opcional)</label><textarea id="ai-context" style={{ ...inputStyle, minHeight: 112, resize: "vertical" }} value={context} onChange={(e) => setContext(e.target.value)} placeholder="Ex.: Tenho um restaurante, quero melhorar a presença nas redes sociais e aumentar as reservas..."/></div>
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center", marginTop: 17 }}>
+            <button type="button" style={primaryButton} onClick={buildBusinessPrompt}>✦ Preparar a minha estratégia</button>
+            <span className="ai-muted">Gera um prompt profissional, sem enviar os teus dados para um serviço externo.</span>
+          </div>
+          {generated && <div ref={generatedResultRef} className="ai-result-panel" style={{ marginTop: 22, scrollMarginTop: 24 }}><div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 9 }}><h3 style={{ margin: 0, color: "#F8FAFC" }}>O teu prompt estratégico está pronto</h3><button type="button" style={{ ...primaryButton, minHeight: 40, padding: "8px 12px" }} onClick={() => void copyText(generated)}>⧉ {copied ? "Copiado" : "Copiar prompt"}</button></div><div className="ai-prompt">{generated}</div><p className="ai-muted">Cola este texto no ChatGPT, Gemini, Claude ou noutra ferramenta de IA. A primeira versão do Conecta AI prepara prompts; a ligação direta a um modelo de IA será uma etapa posterior.</p></div>}
+        </section>
+      )}
+
+      {activeTab === "prompts" && (
+        <section ref={activePanelRef} className="ai-active-panel">
+          <div style={{ marginBottom: 15 }}><div className="ai-kicker">Biblioteca prática</div><h2 style={{ color: "#F8FAFC", margin: "7px 0" }}>O que queres melhorar hoje?</h2><p className="ai-muted">Escolhe uma necessidade e recebe uma instrução profissional que podes adaptar ao teu negócio.</p></div>
+          <div className="ai-grid">
+            {promptIdeas.map((item) => <button key={item.id} type="button" className="ai-card ai-idea" onClick={() => { setSelectedPrompt(item.id); setCopied(false); }} aria-pressed={selectedPrompt === item.id} style={{ borderColor: selectedPrompt === item.id ? "#6EE7B7" : undefined }}><span style={{ color: "#6EE7B7", fontSize: 24 }}>{item.icon}</span><h3>{item.title}</h3><span className="ai-muted">{item.description}</span></button>)}
+          </div>
+          <div ref={promptResultRef} className="ai-card ai-result-panel" style={{ marginTop: 16, scrollMarginTop: 24 }}><h3>{selectedIdea.title}</h3><p className="ai-muted">Prompt base — personaliza os campos entre parênteses antes de utilizar.</p><div className="ai-prompt">{selectedIdea.prompt + "\n\nInformações do meu negócio: [descreve a atividade, os clientes, a localização, o orçamento e o objetivo].\nAdapta a resposta à realidade de Cabo Verde. Não inventes dados; pergunta quando faltar informação."}</div><button type="button" style={{ ...primaryButton, marginTop: 12 }} onClick={() => void copyText(selectedIdea.prompt + "\n\nInformações do meu negócio: [descreve a atividade, os clientes, a localização, o orçamento e o objetivo].\nAdapta a resposta à realidade de Cabo Verde. Não inventes dados; pergunta quando faltar informação.")}>⧉ {copied ? "Copiado" : "Copiar este prompt"}</button></div>
+        </section>
+      )}
+
+      {activeTab === "academia" && (
+        <section ref={activePanelRef} className="ai-active-panel">
+          <div style={{ marginBottom: 15 }}><div className="ai-kicker">Aprender fazendo</div><h2 style={{ color: "#F8FAFC", margin: "7px 0" }}>Pequenas ideias. Melhor trabalho.</h2><p className="ai-muted">Dicas curtas para aplicar a IA com critério no dia a dia da empresa.</p></div>
+          <div className="ai-grid">
+            {lessons.map((item) => <article key={item.title} className="ai-card"><span className="ai-kicker">{item.category}</span><h3 style={{ marginTop: 9 }}>{item.title}</h3><p className="ai-muted">{item.detail}</p><div style={{ borderLeft: "3px solid #38D6A0", padding: "9px 11px", background: "rgba(4,18,31,.45)", borderRadius: "0 9px 9px 0", color: "#D9E6F5", fontSize: 13, lineHeight: 1.5 }}>{item.action}</div></article>)}
+          </div>
+        </section>
+      )}
+
+      <section style={{ ...cardStyle, padding: 18, marginTop: 24, display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 14 }}>
+        <div><div className="ai-kicker">Utiliza com responsabilidade</div><h3 style={{ color: "#F8FAFC", margin: "7px 0" }}>A IA ajuda. A decisão continua a ser tua.</h3><p className="ai-muted" style={{ margin: 0 }}>Confirma informações importantes, protege dados de clientes e funcionários e não introduzas palavras-passe, dados bancários ou informação confidencial.</p></div>
+        <div style={{ borderLeft: "1px solid rgba(148,177,211,.2)", paddingLeft: 15 }}><h3 style={{ color: "#F8FAFC", margin: "4px 0 7px" }}>Feito para negócios em Cabo Verde</h3><p className="ai-muted" style={{ margin: 0 }}>As sugestões devem considerar a dimensão da empresa, os clientes, a ilha, o orçamento e os recursos disponíveis. Quando faltarem dados, a ferramenta deve perguntar em vez de inventar.</p></div>
+      </section>
+    </div>
+  );
+}
