@@ -97,6 +97,20 @@ H. Próximos três passos concretos`;
       <style>{`
         .conecta-ai-hub *{box-sizing:border-box}
         .conecta-ai-hub .ai-hero{position:relative;overflow:hidden;border:1px solid rgba(110,231,183,.3);border-radius:24px;padding:clamp(22px,4vw,42px);background:radial-gradient(circle at 85% 15%,rgba(20,184,166,.24),transparent 32%),linear-gradient(120deg,#0A1728 0%,#102A42 55%,#0D3B42 100%);box-shadow:0 20px 48px rgba(0,0,0,.26)}
+        .conecta-ai-hub .ai-live{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:9px 13px;border:1px solid rgba(110,231,183,.3);border-radius:999px;background:rgba(3,18,30,.48);color:#D9FBEA;font-size:12px;font-weight:800;letter-spacing:.02em;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+        .conecta-ai-hub .ai-live-dot{width:8px;height:8px;border-radius:50%;background:#6EE7B7;box-shadow:0 0 0 0 rgba(110,231,183,.55);animation:ai-live-pulse 2s infinite}
+        .conecta-ai-hub .ai-wave{display:inline-flex;align-items:center;gap:3px;height:19px;margin-left:2px}
+        .conecta-ai-hub .ai-wave i{display:block;width:3px;height:6px;border-radius:4px;background:#6EE7B7;transform-origin:center;animation:ai-wave 1.05s ease-in-out infinite}
+        .conecta-ai-hub .ai-wave i:nth-child(2){animation-delay:.12s}.conecta-ai-hub .ai-wave i:nth-child(3){animation-delay:.24s}.conecta-ai-hub .ai-wave i:nth-child(4){animation-delay:.36s}.conecta-ai-hub .ai-wave i:nth-child(5){animation-delay:.48s}
+        .conecta-ai-hub .ai-live-orb{position:absolute;right:7%;top:22%;width:112px;height:112px;border-radius:50%;border:1px solid rgba(110,231,183,.25);background:radial-gradient(circle,rgba(110,231,183,.16),rgba(20,184,166,.035) 58%,transparent 70%);box-shadow:0 0 55px rgba(20,184,166,.12);animation:ai-orb 5s ease-in-out infinite;pointer-events:none}
+        .conecta-ai-hub .ai-live-orb:before,.conecta-ai-hub .ai-live-orb:after{content:"";position:absolute;inset:13px;border:1px solid rgba(110,231,183,.2);border-radius:50%;animation:ai-orbit 8s linear infinite}
+        .conecta-ai-hub .ai-live-orb:after{inset:27px;border-color:rgba(110,231,183,.32);animation-direction:reverse;animation-duration:6s}
+        .conecta-ai-hub .ai-result-enter{animation:ai-result-enter .48s cubic-bezier(.2,.75,.25,1) both}
+        @keyframes ai-live-pulse{0%{box-shadow:0 0 0 0 rgba(110,231,183,.5)}70%{box-shadow:0 0 0 8px rgba(110,231,183,0)}100%{box-shadow:0 0 0 0 rgba(110,231,183,0)}}
+        @keyframes ai-wave{0%,100%{height:5px;opacity:.65}50%{height:18px;opacity:1}}
+        @keyframes ai-orb{0%,100%{transform:translateY(0) scale(.96);opacity:.72}50%{transform:translateY(-8px) scale(1.04);opacity:1}}
+        @keyframes ai-orbit{to{transform:rotate(360deg)}}
+        @keyframes ai-result-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
         .conecta-ai-hub .ai-kicker{color:#6EE7B7;font-size:.72rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
         .conecta-ai-hub .ai-title{margin:10px 0 12px;color:#F8FAFC;font-size:clamp(2rem,5vw,3.45rem);line-height:1.02;letter-spacing:-.055em;font-weight:950;max-width:780px}
         .conecta-ai-hub .ai-subtitle{color:#D4E2F1;line-height:1.65;max-width:740px;font-size:1rem}
@@ -121,11 +135,13 @@ H. Próximos três passos concretos`;
         .conecta-ai-hub .ai-idea:hover{border-color:rgba(110,231,183,.7);transform:translateY(-2px)}
         .conecta-ai-hub button:focus-visible,.conecta-ai-hub select:focus-visible,.conecta-ai-hub textarea:focus-visible{outline:3px solid #38D6A0;outline-offset:3px}
         @media(max-width:680px){.conecta-ai-hub .ai-grid{grid-template-columns:minmax(0,1fr)}.conecta-ai-hub .ai-hero{border-radius:18px}.conecta-ai-hub .ai-card{padding:15px}.conecta-ai-hub .ai-tabs{display:grid;grid-template-columns:1fr}.conecta-ai-hub .ai-tab{width:100%;text-align:left}}
-        @media(prefers-reduced-motion:reduce){.conecta-ai-hub *{scroll-behavior:auto!important;transition:none!important}}
+        @media(max-width:680px){.conecta-ai-hub .ai-live-orb{right:-22px;top:12%;width:86px;height:86px;opacity:.65}}\n        @media(prefers-reduced-motion:reduce){.conecta-ai-hub *, .conecta-ai-hub *:before,.conecta-ai-hub *:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.conecta-ai-hub .ai-result-enter{opacity:1;transform:none}}
       `}</style>
 
       <section className="ai-hero">
+        <div className="ai-live-orb" aria-hidden="true" />
         <div className="ai-kicker">Inteligência artificial para negócios</div>
+        <div className="ai-live" aria-label="Interface Conecta AI com animação visual ativa"><span className="ai-live-dot" /><span>Conecta AI Live</span><span className="ai-wave" aria-hidden="true"><i/><i/><i/><i/><i/></span><span style={{ color: "#A9C4D7", fontWeight: 600 }}>Experiência inteligente</span></div>
         <h1 className="ai-title">Transforma ideias em crescimento.</h1>
         <p className="ai-subtitle">Ferramentas práticas para empresários e profissionais que querem atrair clientes, melhorar serviços, poupar tempo e descobrir novas oportunidades — com a realidade de Cabo Verde em mente.</p>
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 20 }}>
@@ -157,7 +173,7 @@ H. Próximos três passos concretos`;
             <button type="button" className="ai-primary" style={primaryButton} onClick={buildBusinessPrompt}>✦ Preparar a minha estratégia</button>
             <span className="ai-muted">Gera um prompt profissional, sem enviar os teus dados para um serviço externo.</span>
           </div>
-          {generated && <div style={{ marginTop: 22 }}><div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 9 }}><h3 style={{ margin: 0, color: "#F8FAFC" }}>O teu prompt estratégico está pronto</h3><button type="button" className="ai-primary" style={{ ...primaryButton, minHeight: 40, padding: "8px 12px" }} onClick={() => void copyText(generated)}>⧉ {copied ? "Copiado" : "Copiar prompt"}</button></div><div className="ai-prompt">{generated}</div><p className="ai-muted">Cola este texto no ChatGPT, Gemini, Claude ou noutra ferramenta de IA. A primeira versão do Conecta AI prepara prompts; a ligação direta a um modelo de IA será uma etapa posterior.</p></div>}
+          {generated && <div className="ai-result-enter" aria-live="polite" style={{ marginTop: 22 }}><div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 9 }}><h3 style={{ margin: 0, color: "#F8FAFC" }}>O teu prompt estratégico está pronto</h3><button type="button" className="ai-primary" style={{ ...primaryButton, minHeight: 40, padding: "8px 12px" }} onClick={() => void copyText(generated)}>⧉ {copied ? "Copiado" : "Copiar prompt"}</button></div><div className="ai-prompt">{generated}</div><p className="ai-muted">Cola este texto no ChatGPT, Gemini, Claude ou noutra ferramenta de IA. A primeira versão do Conecta AI prepara prompts; a ligação direta a um modelo de IA será uma etapa posterior.</p></div>}
         </section>
       )}
 
