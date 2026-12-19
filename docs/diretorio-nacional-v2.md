@@ -181,3 +181,39 @@ A consulta de branches do projeto encontrou apenas a branch principal; não exis
 - GitHub Actions #157 passou (TypeScript e build) no commit `89f8703e20fc21e712dc92af9c2cf5d1fa3e6073`; Vercel Preview do mesmo commit está READY. A revisão visual manual desktop/mobile continua pendente.
 - Estas consultas foram exclusivamente SELECT/read-only. Nenhum registo, função, política, tabela ou pagamento foi alterado no Supabase.
 - A auditoria da função `get_admin_revenue_summary()` encontrou que o painel de receitas atual soma apenas pagamentos de anúncios e destaques antigos. A migração foi complementada para incluir cada subscrição Premium confirmada, pela data de revisão, sem contar pedidos pendentes ou rejeitados. Continua por testar em ambiente isolado.
+
+
+## Auditoria quantitativa de reconciliação — 19/12/2026
+
+Contagem refeita diretamente sobre os arrays versionados nesta branch, sem somar inventários independentes:
+
+| Conjunto | Registos | Tratamento |
+|---|---:|---|
+| Alojamentos | 372 | Catálogo estruturado; fonte original preservada |
+| Restaurantes | 247 | Catálogo estruturado; divergência histórica de 248 continua por reconciliar |
+| Transportes | 46 | 43 com `publicVisible: true`; 3 mantidos fora da publicação |
+| Construção | 117 | 79 diretório-base + 17 fornecedores + 17 referências em líderes/pequenos operadores + 4 empresas setoriais |
+| Imóveis no master atual | 17 | Candidatos internos em `property-directory-data.ts`; ocultos até revisão |
+| **Master estruturado atual** | **799** | Soma das cinco fontes acima; não equivale a 799 entidades com atividade atual confirmada |
+
+A soma 372 + 247 + 46 + 117 + 17 = 799 confirma a dimensão do catálogo estruturado integrado no master desta branch. Os 799 registos não devem ser apresentados como 799 empresas ativas ou verificadas: a maior parte conserva estado de fonte pública e exige confirmação de atualidade.
+
+### Inventários separados — não somar ao master
+
+- `national-directory-research-leads.ts`: 104 pistas sem URL/fonte individual e sem visibilidade pública. A versão histórica da PR #19 documentava 119 candidatos; faltam identificar e reconciliar 15 referências dessa versão.
+- `national-prospecting-directory.ts`: foram encontrados 570 IDs `CV-NAT-####` no ficheiro atual. A documentação/histórico anterior referia 571; a diferença de uma referência precisa de reconciliação. Estas fichas têm fontes públicas registadas, mas não estão integradas no master nem ligadas ao componente público.
+- PR #24 do repositório anterior: 82 referências de empresas/fontes imobiliárias + 17 perfis profissionais. A PR #25 descreveu a incorporação destas 99 referências no catálogo de trabalho antigo, antes de deduplicação. Não adicionar automaticamente 99 aos 799 atuais.
+- O levantamento turístico separado de 321 referências, referido na documentação histórica da PR #25, ainda não foi localizado como conjunto identificável nesta branch ou nos ficheiros consultados. Não foi recuperado nem contabilizado nesta auditoria.
+- A base imobiliária histórica de 299 referências e os 71 candidatos internos associados à investigação da PR #100 continuam conjuntos distintos e não reconciliados. O ficheiro imobiliário atualmente ligado ao master contém 17 fichas; não assumir que representa os 299 ou os 71.
+
+### Lacunas de produto identificadas
+
+1. O componente `NationalDirectoryCore` apresenta até 12 resultados por categoria e permite pesquisa/filtro por ilha. Não oferece paginação nem uma fila operacional para decidir individualmente sobre todas as pistas.
+2. O modo `canAdmin` permite consultar o master completo, mas as 104 pistas adicionais são apenas contabilizadas no ecrã; não existe ali uma revisão individual dessas pistas.
+3. O conjunto de 570 registos de prospeção está num ficheiro separado e não é importado nem apresentado por uma interface de revisão.
+4. A reconciliação de duplicados continua a ser uma tarefa editorial manual. Não eliminar, fundir ou publicar automaticamente registos com base apenas em semelhança de nome/contacto.
+5. A validação de fontes, contactos, licenças, atividade atual e autorização editorial deve preceder a promoção pública de cada registo.
+
+### Estado desta auditoria
+
+Esta atualização é documental e baseada nos ficheiros da branch `feat/v2-national-directory-consolidation`. Não altera o catálogo, não cria nem elimina registos, não executa migrações, não altera Supabase e não publica em produção. A PR #102 deve continuar Draft até à criação/teste da fila de revisão, reconciliação dos inventários pendentes e validação visual e funcional.
