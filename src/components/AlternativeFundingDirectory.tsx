@@ -31,7 +31,7 @@ const routes: FundingRoute[] = [
     status: "Protocolo publicado em 03/12/2026. Elegibilidade, instituição aderente e disponibilidade da linha devem ser confirmadas antes de qualquer candidatura.",
     statusTone: "check",
     sourceLabel: "Pró-Garante — protocolo oficial",
-    sourceUrl: "https://progarante.cv/",
+    sourceUrl: "https://progarante.cv/produtos/protocolo-garantias-empresariais/",
     verifiedAt: "Pesquisa: 19/12/2026"
   },
   {
@@ -50,7 +50,7 @@ const routes: FundingRoute[] = [
     status: "Condições publicadas, mas a página consultada não confirma se a linha continua aberta ou com fundos disponíveis. Confirmar diretamente com o BI.",
     statusTone: "check",
     sourceLabel: "Pró-Garante — linha especial",
-    sourceUrl: "https://progarante.cv/",
+    sourceUrl: "https://progarante.cv/produtos/linha-especial-de-microcredito/",
     verifiedAt: "Pesquisa: 19/12/2026"
   },
   {
