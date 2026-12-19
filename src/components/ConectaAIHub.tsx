@@ -54,6 +54,10 @@ export default function ConectaAIHub() {
   const [brandServices, setBrandServices] = useState("");
   const [brandAudience, setBrandAudience] = useState("");
   const [brandDifference, setBrandDifference] = useState("");
+  const [brandPromise, setBrandPromise] = useState("");
+  const [brandExperience, setBrandExperience] = useState("");
+  const [brandServiceArea, setBrandServiceArea] = useState("");
+  const [brandContact, setBrandContact] = useState("");
   const [brandTone, setBrandTone] = useState("Profissional e próximo");
   const [brandGenerated, setBrandGenerated] = useState("");
   const selectedIdea = useMemo(() => promptIdeas.find((item) => item.id === selectedPrompt) ?? promptIdeas[0], [selectedPrompt]);
@@ -61,12 +65,54 @@ export default function ConectaAIHub() {
   const renderedTemplate = useMemo(() => selectedBusinessTemplate.body.replace(/\[([^\]]+)\]/g, (match, key: string) => templateValues[key] || match), [selectedBusinessTemplate, templateValues]);
 
   const buildBrandIdentity = () => {
-    const name = brandName.trim() || " [Nome da empresa]";
+    const name = brandName.trim() || "[Nome da empresa / profissional]";
     const services = brandServices.trim() || "[Descrever os serviços principais]";
     const location = brandLocation.trim() || "[Localização / ilha]";
     const audience = brandAudience.trim() || "[Clientes que pretende alcançar]";
-    const difference = brandDifference.trim() || "[Principal diferencial a confirmar]";
-    const result = `IDENTIDADE COMERCIAL — ${name}\n\nAPRESENTAÇÃO DA EMPRESA\n${name} é uma atividade de ${brandSector.toLowerCase()}, localizada em ${location}. Trabalhamos para servir ${audience}, disponibilizando ${services}. A nossa atuação procura distinguir-se por ${difference}.\n\nDESCRIÇÃO DOS SERVIÇOS\nPrestamos os seguintes serviços: ${services}. Cada pedido deve ser avaliado de acordo com as necessidades do cliente, o âmbito do trabalho e as condições acordadas.\n\nSLOGAN — PROPOSTAS\n1. ${name}: qualidade, confiança e compromisso em cada serviço.\n2. A solução certa para as suas necessidades, perto de si.\n3. O seu objetivo é a nossa prioridade.\n\nBIOGRAFIA / DESCRIÇÃO CURTA\n${name} | ${brandSector} em ${location}. Ajudamos ${audience} através de ${services}. Contacte-nos para conhecer melhor a nossa oferta.\n\nTEXTO CURTO PARA REDES SOCIAIS\nConheça ${name}. ${services}. Estamos em ${location} e disponíveis para ajudar ${audience}. Fale connosco para mais informações.\n\nPOSICIONAMENTO E TOM\nTom recomendado: ${brandTone}. Comunicar com clareza, cordialidade e profissionalismo. Destacar apenas características reais e comprováveis.\n\nNOTA DE REVISÃO\nConfirme todos os dados, serviços, diferenciais e contactos antes de publicar. Substitua qualquer informação genérica por factos reais do negócio.`;
+    const difference = brandDifference.trim() || "[Diferencial a confirmar]";
+    const promise = brandPromise.trim() || "[Benefício principal para o cliente]";
+    const experience = brandExperience.trim() || "[Experiência, qualificações ou especialização — se aplicável]";
+    const serviceArea = brandServiceArea.trim() || location;
+    const contact = brandContact.trim() || "[Telefone, WhatsApp, email ou forma de contacto]";
+    const result = `IDENTIDADE COMERCIAL — ${name}
+
+1. APRESENTAÇÃO DA EMPRESA
+${name} atua na área de ${brandSector.toLowerCase()}, com presença em ${location}. Trabalhamos com ${audience}, disponibilizando ${services}. Procuramos oferecer ${promise}, com atenção às necessidades de cada cliente.
+
+2. O QUE FAZEMOS
+Os nossos principais serviços incluem:
+${services}
+Zona de atuação: ${serviceArea}.
+Experiência e qualificações: ${experience}.
+
+3. PROPOSTA DE VALOR
+O benefício que queremos proporcionar: ${promise}.
+O que distingue o negócio: ${difference}.
+Estas afirmações devem ser confirmadas e sustentadas pela experiência real da empresa.
+
+4. SLOGANS — TRÊS DIREÇÕES
+• Foco no benefício: ${promise}.
+• Foco na confiança: ${name} — compromisso com as necessidades de cada cliente.
+• Foco na diferenciação: ${name} — ${difference}.
+
+5. BIOGRAFIA PROFISSIONAL / PERFIL CURTO
+${name} | ${brandSector} em ${location}. Apoiamos ${audience} com ${services}. Conheça a nossa oferta e fale connosco.
+
+6. TEXTO PARA REDES SOCIAIS
+Procura ${services}? A ${name} está em ${location} e trabalha para servir ${audience}. O nosso compromisso é ${promise}. Entre em contacto para saber mais: ${contact}.
+
+7. CHAMADA PARA AÇÃO
+Para informações, disponibilidade ou pedido de orçamento, contacte-nos através de ${contact}.
+
+8. ORIENTAÇÃO DE COMUNICAÇÃO
+Estilo: ${brandTone}.
+• Utilizar frases claras e concretas.
+• Mostrar benefícios reais e explicar os serviços sem exageros.
+• Manter o mesmo tom nos anúncios, redes sociais, propostas e atendimento.
+• Não afirmar certificações, anos de experiência, garantias ou resultados que não tenham sido confirmados.
+
+REVISÃO ANTES DE PUBLICAR
+Confirme o nome, localização, serviços, zona de atuação, contactos, qualificações e diferenciais. Substitua todos os campos entre parênteses retos que ainda estejam por preencher.`;
     setBrandGenerated(result);
     setCopied(false);
   };
@@ -265,6 +311,10 @@ H. Próximos três passos concretos`;
             <div className="ai-field"><label htmlFor="ai-brand-audience">Quem são os teus clientes?</label><input id="ai-brand-audience" style={inputStyle} value={brandAudience} onChange={e => setBrandAudience(e.target.value)} placeholder="Ex.: famílias, empresas, turistas..." /></div>
             <div className="ai-field"><label htmlFor="ai-brand-services">Produtos ou serviços principais</label><textarea id="ai-brand-services" style={{ ...inputStyle, minHeight: 90, resize: "vertical" }} value={brandServices} onChange={e => setBrandServices(e.target.value)} placeholder="Descreve os serviços que realmente prestas." /></div>
             <div className="ai-field"><label htmlFor="ai-brand-difference">O que distingue o teu negócio?</label><textarea id="ai-brand-difference" style={{ ...inputStyle, minHeight: 90, resize: "vertical" }} value={brandDifference} onChange={e => setBrandDifference(e.target.value)} placeholder="Ex.: rapidez, experiência, atendimento, especialização..." /></div>
+            <div className="ai-field"><label htmlFor="ai-brand-promise">Que benefício ofereces ao cliente?</label><textarea id="ai-brand-promise" style={{ ...inputStyle, minHeight: 90, resize: "vertical" }} value={brandPromise} onChange={e => setBrandPromise(e.target.value)} placeholder="Ex.: facilitar o transporte, refeições caseiras, reparações cuidadas..." /></div>
+            <div className="ai-field"><label htmlFor="ai-brand-experience">Experiência, qualificações ou especialização (opcional)</label><input id="ai-brand-experience" style={inputStyle} value={brandExperience} onChange={e => setBrandExperience(e.target.value)} placeholder="Indica apenas informação que possas comprovar." /></div>
+            <div className="ai-field"><label htmlFor="ai-brand-area">Zona onde prestas serviços</label><input id="ai-brand-area" style={inputStyle} value={brandServiceArea} onChange={e => setBrandServiceArea(e.target.value)} placeholder="Ex.: Tarrafal e Santa Catarina" /></div>
+            <div className="ai-field"><label htmlFor="ai-brand-contact">Contacto para clientes</label><input id="ai-brand-contact" style={inputStyle} value={brandContact} onChange={e => setBrandContact(e.target.value)} placeholder="Telefone, WhatsApp ou email" /></div>
             <div className="ai-field"><label htmlFor="ai-brand-tone">Estilo de comunicação</label><select id="ai-brand-tone" style={inputStyle} value={brandTone} onChange={e => setBrandTone(e.target.value)}><option>Profissional e próximo</option><option>Elegante e premium</option><option>Moderno e dinâmico</option><option>Simples e familiar</option><option>Técnico e especializado</option></select></div>
           </div>
           <button type="button" className="ai-primary" style={{ ...primaryButton, marginTop: 17 }} onClick={buildBrandIdentity}>✧ Criar identidade comercial</button>
