@@ -129,3 +129,22 @@ Não fazer fusão ou eliminação automática. Preservar em particular as refer�
 - Nenhuma migração foi aplicada em produção.
 - Nenhum registo foi fundido ou apagado.
 - O backup Supabase e a cópia independente dos objetos Storage ainda precisam de confirmação verificável antes de qualquer operação de escrita em produção.
+
+
+## Segunda passagem técnica — cruzamento parcial por contactos e nomes semelhantes
+
+Data: 19/12/2026. Esta passagem foi executada em modo de leitura sobre os ficheiros históricos acessíveis na branch `feat/national-directory-consolidation` e as 691 linhas da fila do Supabase de desenvolvimento.
+
+**Âmbito efetivamente processado:** 736 objetos com campo `name` recuperados de seis ficheiros de origem estruturados. Esta extração não cobriu integralmente os 799 registos estruturados: alguns conjuntos usam arrays/tuplos em vez de objetos, e os 99 registos imobiliários adicionais pertencem a outra branch. Por isso, os números seguintes são um subconjunto técnico e não substituem a comparação global anterior.
+
+Resultados no subconjunto processado:
+- 23 registos com nome normalizado exatamente igual a uma linha da fila: 22 em `prospecting` e 1 em `research`.
+- 43 combinações distintas de nome de origem + nome da fila + telefone coincidente encontradas. Um registo pode gerar mais de uma combinação.
+- 12 candidatos de nome semelhante com pontuação igual ou superior a 0,84; são pistas para revisão, não confirmações.
+- Exemplos de semelhança forte: “Casa Beira Mar” / “Casa Beiramar” (0,929); “Palmeira da Cruz Ecolodge” / “Palmeira da Cruz Eco-Lodge” (0,962); “SCI — Spencer Construções e Imobiliária” / versão com “&” (0,946); “CONST-ROL” / “Constrol” (0,882).
+
+**Colisões de telefone observadas:** alguns números aparecem associados a nomes diferentes, por exemplo Casa Ramiro/Casa David, SS Travel/Residencial Bela Sombra e Bellcantoo Snack Bar Restaurante/U ACONCHEGO. Isto pode resultar de contactos partilhados, erro de origem, reatribuição de número ou dados históricos. Um telefone coincidente, isoladamente, não prova identidade.
+
+**Falsos positivos da similaridade:** nomes genéricos e palavras comuns produziram candidatos pouco fiáveis, incluindo “Bar Restaurante Vanny” / “Bar Restaurante Zeny” e “Restaurante Mar Azul” / “Restaurante Mar & Sol”. A ilha e a categoria ajudam a rejeitar ou baixar a prioridade destes pares, mas também não provam identidade.
+
+Conclusão desta passagem: os cruzamentos por telefone e semelhança aumentam a cobertura da investigação, mas não permitem uma fusão automática. A próxima etapa deve completar a extração dos conjuntos em formato de tuplo e da branch imobiliária, acrescentar comparação de email/website/URL e localização, e gerar uma folha de revisão com a evidência de cada par. Nenhuma linha foi escrita ou alterada no Supabase; não houve fusões, eliminações nem publicação.
