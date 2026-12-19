@@ -46,6 +46,33 @@ Isto é uma lacuna de extração/campos, não prova de que as empresas não tenh
 - Terra Cabo Verde: https://www.terracaboverde.com/contacts/
 - Porta Aberta: https://imobiliariaportaaberta.cv/contactos
 
+
+## 3.2 Segunda ronda de confirmação em fontes públicas
+
+| Referência | Contacto público encontrado | Localização encontrada | Resultado |
+|---|---|---|---|
+| IFH — Imobiliária, Fundiária e Habitat | +238 262 64 30; +238 333 79 00; info.ifh@gov.cv; formulário institucional | Sede em Achada Santo António, Praia; delegação em Mindelo e escritórios no Sal e Boa Vista | Cumpre mínimo; registar sede e filiais separadamente |
+| Imoflex | +238 958 22 63; +238 996 97 21; imoflex.cv@gmail.com; WhatsApp | Palmarejo, Av. São Vicente, Praia, Santiago | Cumpre mínimo |
+| Urban Property | +238 598 44 52; info@urbanproperty.cv; formulário/WhatsApp | Mindelo, São Vicente | Cumpre mínimo |
+| Sal Property Services | +238 597 59 23; info@salpropertyservices.com; formulário | c/o Atlantis, Avenida dos Hotéis, Santa Maria, Sal | Cumpre mínimo |
+| AMICV | +238 231 48 67; +238 971 68 20; info@amicv.cv; formulário | Avenida 5 de Julho, Mindelo, São Vicente | Cumpre mínimo |
+| CCore Investments | +238 998 95 59; +351 918 090 801; geral@ccoreinvestments.com; formulário | Santa Maria, ilha do Sal | Cumpre mínimo |
+| Ocean Property 24 | +238 954 47 00; info@oceanproperty24.com; WhatsApp | Rua 1 de Junho, Santa Maria, Sal | Cumpre mínimo |
+| Cape Verde Property24 | +238 996 75 81; WhatsApp/formulário | Sal Rei, Boa Vista | Cumpre mínimo |
+
+### Fontes diretas consultadas nesta ronda
+- IFH: https://www.ifh.cv/?page_id=2799
+- Imoflex: https://imoflexcv.com/contacto.html
+- Urban Property: https://urbanproperty.cv/contactos
+- Sal Property Services: https://www.salpropertyservices.com/pt-pt/contatos/
+- AMICV: https://amicv.cv/agency/
+- CCore Investments: https://www.ccoreinvestments.com/pt/contacte-nos
+- Ocean Property 24: https://www.oceanproperty24.com/agents/ocean-property-24-2/
+- Cape Verde Property24: https://www.capeverdeproperty24.com/en/contacts
+
+Nota: IFH tem presença em várias ilhas. Para a referência da empresa, a sede é Praia; as outras localizações devem ser representadas como delegações/escritórios, não como entidades distintas, salvo prova de autonomia.
+
+
 ## 4. Registo oficial IGOTCI — localização e situação temporal
 
 Foi consultada a relação oficial intitulada “Relação de Empresas Detentoras da Licença para o Exercício da Atividade de Mediação Imobiliária”, com versão indicada no documento de 27-02-2026. A lista inclui município e validade da licença. Exemplos de correspondência de município:
