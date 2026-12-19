@@ -72,6 +72,17 @@ A migração `supabase/migrations/20261219194500_national_directory_review_queue
 
 A migração foi aplicada apenas no projeto Supabase de desenvolvimento, segundo o registo de validação da PR #102. Não foi aplicada em produção. A fila tem RLS e é privada a administradores Conecta ativos. A aprovação editorial não publica automaticamente fichas.
 
+## Comparação preliminar por nome normalizado
+
+Foi feita uma comparação de nomes entre os 1.017 registos de origem e as 691 linhas existentes na fila do Supabase de desenvolvimento. A normalização remove acentos, diferenças entre maiúsculas/minúsculas e pontuação, mas preserva as palavras.
+
+- Correspondências exatas encontradas: 143 nomes.
+- Pesquisa estruturada (799): 22 correspondências exatas em 782 registos não imobiliários; os 17 candidatos imobiliários correspondem aos 17 registos da origem já presentes na fila.
+- Candidatos adicionais de pesquisa (119): 104 correspondências exatas; 15 nomes não tiveram correspondência exata.
+- Diretório imobiliário adicional (99): não foram encontradas correspondências exatas por nome nesta comparação.
+
+Este resultado é apenas um primeiro filtro. Variações de nome, abreviaturas, nomes comerciais/legais diferentes e entidades com contactos partilhados podem esconder correspondências adicionais. Por isso, os 874 nomes sem correspondência exata **não devem ser importados automaticamente** nem considerados automaticamente ausentes. A próxima comparação deve cruzar telefone, URL, ilha/município e similaridade de nome, e gerar uma lista de candidatos para revisão humana.
+
 ## Diferença a reconciliar — não assumir ausência sem comparar
 
 A diferença aritmética entre 1.017 e 691 é 326 referências. Isto **não prova** que existam exatamente 326 registos ausentes: os conjuntos podem conter sobreposições, fontes repetidas, registos com identificadores diferentes ou entidades representadas em mais de uma investigação.
