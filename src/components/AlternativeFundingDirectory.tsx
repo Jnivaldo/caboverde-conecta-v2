@@ -168,6 +168,31 @@ const toneStyles = {
 export default function AlternativeFundingDirectory() {
   return (
     <section aria-labelledby="alternative-funding-title" style={{ display: "grid", gap: "1rem" }}>
+      <style>{`
+        section[aria-labelledby="alternative-funding-title"] article {
+          border:1px solid rgba(148,163,184,.28) !important; border-radius:18px !important;
+          padding:1.15rem !important; background:linear-gradient(155deg,rgba(25,43,67,.98),rgba(12,26,44,.98)) !important;
+          box-shadow:0 14px 32px rgba(2,8,23,.18),inset 0 1px 0 rgba(255,255,255,.035);
+          transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+        }
+        section[aria-labelledby="alternative-funding-title"] article:hover {
+          transform:translateY(-2px); border-color:rgba(94,234,212,.5) !important;
+          box-shadow:0 20px 38px rgba(2,8,23,.25);
+        }
+        section[aria-labelledby="alternative-funding-title"] article ul {
+          padding:.9rem .9rem .9rem 1.9rem !important; border-radius:12px; background:rgba(4,15,29,.32);
+        }
+        section[aria-labelledby="alternative-funding-title"] article a { text-underline-offset:3px; }
+        section[aria-labelledby="alternative-funding-title"] article a:focus-visible { outline:3px solid #67E8F9; outline-offset:3px; }
+        @media(max-width:640px) {
+          section[aria-labelledby="alternative-funding-title"] article { padding:1rem !important; border-radius:15px !important; }
+          section[aria-labelledby="alternative-funding-title"] article ul { padding:.75rem .7rem .75rem 1.65rem !important; }
+        }
+        @media(prefers-reduced-motion:reduce) {
+          section[aria-labelledby="alternative-funding-title"] article { transition:none !important; }
+          section[aria-labelledby="alternative-funding-title"] article:hover { transform:none; }
+        }
+      `}</style>
       <div>
         <div style={{ color: "#6EE7B7", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".13em", textTransform: "uppercase" }}>PARA ALÉM DOS BANCOS</div>
         <h2 id="alternative-funding-title" style={{ margin: ".35rem 0 0", color: "#F8FAFC", fontSize: "clamp(1.35rem,3vw,1.9rem)", lineHeight: 1.15, fontWeight: 850, letterSpacing: "-.035em" }}>Outras fontes de financiamento e apoio</h2>
