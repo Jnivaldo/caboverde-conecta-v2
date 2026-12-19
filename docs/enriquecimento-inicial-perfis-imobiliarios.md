@@ -141,3 +141,47 @@ Fonte oficial: https://igotci-backend.gov.cv/uploads/4_Rel_Empresas_Licenc_Media
 - Não foram alterados anúncios, contactos ou registos existentes.
 - Nenhum registo foi fundido, eliminado ou publicado.
 - PR #105 permanece Draft e não integrada.
+
+
+## 3.4 Quarta ronda — referências empresariais e profissionais adicionais
+
+Consulta efetuada em 2026-12-19, privilegiando páginas oficiais. Esta ronda acrescenta referências que não constavam das três rondas anteriores; não altera a classificação de licenciamento nem confirma a situação operacional para além do que as páginas consultadas demonstram.
+
+| Referência de origem | Contacto público | Localização pública | Avaliação editorial |
+|---|---|---|---|
+| RE/MAX Cabo Verde / RE/MAX Tropical Assets | Formulário de contacto na página oficial da agência; a página oficial também convida a contactar pelo formulário ou visitar o escritório | Santa Maria, ilha do Sal | Cumpre mínimo através do formulário e localização oficial; o telefone completo não ficou visível na extração da página |
+| Estate CV / Cape Verde Real Estate | +420 736 446 317; info@estatecv.com; formulário | Cidadela, Rua Ilha da Brava, Praia, Santiago | Cumpre mínimo; sede legal indicada na República Checa e escritório em Cabo Verde |
+| Checkka | +238 950 03 00; info@checkka.com; WhatsApp e formulário | Mindelo, São Vicente | Cumpre mínimo |
+| Real Estate Boa Vista — Marina Valenzi | +238 971 70 77; marinavalenziinvest@gmail.com | Sal Rei, Boa Vista | Cumpre mínimo para perfil profissional; a página apresenta Marina Valenzi como responsável/consultora e identifica a localização |
+| António Monteiro — Island Homes | +238 591 11 62; acmonteiro48@gmail.com | Escritório da Island Homes: Av. Capitão Ambrósio, n.º 19, 1.º andar esquerdo, Mindelo, São Vicente | Cumpre mínimo; localização associada ao escritório da entidade empregadora, não morada residencial |
+| Janice Alves — Island Homes | +238 970 00 08; janicejardim.97@gmail.com | Escritório da Island Homes, Mindelo, São Vicente | Cumpre mínimo |
+| Marlene Monteiro — Island Homes | +238 953 78 72 | Escritório da Island Homes, Mindelo, São Vicente | Cumpre mínimo |
+| Onésimo Silveira — Island Homes | +238 974 50 29; onesime_melicio2@yahoo.fr | Escritório da Island Homes, Mindelo, São Vicente | Cumpre mínimo |
+| Idilza Santos — Overseas Cape Verde | +41 78 751 26 44 (WhatsApp); santos@overseascapeverde.com | Escritório da empresa: Rua 1 de Junho, Unidade 50, Edifício Bazamore, Santa Maria, Sal | Cumpre mínimo; a página identifica-a como fundadora/CEO e Broker |
+| Giovani Bridler — Overseas Cape Verde | bridler@overseascapeverde.com | Escritório da empresa: Rua 1 de Junho, Unidade 50, Edifício Bazamore, Santa Maria, Sal | Cumpre mínimo; a página de equipa identifica-o como angariador e a ficha profissional apresenta carteira de imóveis |
+
+### Fontes diretas consultadas nesta ronda
+- RE/MAX Cabo Verde: https://www.remax.cv/blog/remax-chega-a-cabo-verde e página da equipa/agência: https://www.remax.cv/team/73/1703
+- Estate CV: https://estatecv.com/pt-pt/kontakt/
+- Checkka: https://checkka.com/contact/ e https://checkka.com/pt-pt/sobre-nos/
+- Real Estate Boa Vista: https://www.real-estate-boavista.com/
+- Island Homes — equipa: https://www.islandhomes.cv/pt/quem-somos
+- Overseas Cape Verde — equipa: https://www.overseascapeverde.com/equipe
+- Overseas Cape Verde — contactos: https://www.overseascapeverde.com/contattaci
+
+### Casos que permanecem pendentes ou exigem cuidado
+- A matriz contém ainda a referência NhaKaza como empresa. A pesquisa confirmou que NhaKaza é uma plataforma online de anúncios e diretório, não uma agência imobiliária identificada como mediadora. O site tem FAQ e formulário/ticket de suporte, mas nesta passagem não foi confirmada uma localização física da entidade operadora. Não a classificar como agência imobiliária nem como perfil empresarial válido segundo a regra nome-contacto-localização até obter identificação e localização da entidade responsável. Preservar a referência e a fonte para revisão.
+- Maria De Pina aparece na equipa da Overseas Cape Verde como angariadora, mas a página consultada não expõe contacto individual nem ficha com canal direto. O contacto geral da empresa não foi atribuído a ela como se fosse pessoal. Mantém-se pendente de contacto individual ou confirmação explícita de que o canal geral é o meio indicado para a contactar.
+- Os contactos e localização de António Monteiro, Janice Alves, Marlene Monteiro e Onésimo Silveira são publicados pela Island Homes na página da equipa. A morada física vem da página de contactos da agência, não da página individual de cada consultor.
+- RE/MAX: a localização de Santa Maria está documentada pela própria marca. Um diretório externo apresenta números de telefone, mas estes não foram promovidos a contacto confirmado nesta tabela porque a página oficial consultada expõe formulário e não os números completos.
+- Estate CV apresenta sede na República Checa e escritório em Praia; para a localização cabo-verdiana foi usada a morada do escritório, não a sede legal.
+- Real Estate Boa Vista publica contacto de Marina Valenzi no próprio site; a referência original é profissional individual, não deve ser convertida automaticamente numa empresa.
+
+## 5.1 Progresso da quarta ronda
+- 2 perfis empresariais adicionais com contacto e localização: RE/MAX Cabo Verde e Checkka.
+- 1 empresa adicional com escritório em Praia e sede legal estrangeira: Estate CV.
+- 1 perfil profissional individual adicional: Marina Valenzi / Real Estate Boa Vista.
+- 4 perfis profissionais individuais com contactos diretos publicados pela Island Homes.
+- 2 perfis profissionais da Overseas Cape Verde com canal de contacto publicado (Idilza Santos e Giovani Bridler).
+- 2 referências mantidas pendentes: NhaKaza (identidade/localização da entidade operadora) e Maria De Pina (contacto individual).
+- Nenhuma fusão, eliminação, importação, publicação ou escrita no Supabase.
