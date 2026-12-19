@@ -1,80 +1,54 @@
-# Décimo nono bloco de validação — lote misto (100 referências)
+# Décimo nono bloco de validação — referências 0340–0439
 
-**Âmbito:** posições 0240–0339 da matriz nacional de 1.017 registos. Este intervalo não é composto apenas por restaurantes: inclui 8 restaurantes, 46 registos de transporte e 46 registos de construção/engenharia/fornecedores.
+Data da revisão: 19/12/2026  
+Matriz: `docs/reconciliacao-catalogo-1017-vs-fila-691.csv`  
+Intervalo: 100 registos consecutivos da matriz (posições 0340–0439).
 
 ## Resultado
 
-- **12 referências** têm evidência pública suficiente para revisão provisória com entidade, contacto utilizável e localização corroborados.
-- **88 referências** permanecem pendentes de confirmação individual, enriquecimento ou atribuição segura dos contactos.
-- A classificação “provisória” não certifica atividade atual, titularidade, licença válida, exclusividade do contacto ou autorização de publicação.
-- Não foram alteradas as linhas da matriz, nem fundidos ou eliminados registos.
+- **50 referências** cumprem provisoriamente o critério mínimo documental (nome, contacto utilizável e localização identificável).
+- **50 referências** permanecem pendentes de confirmação/enriquecimento.
+- A classificação é por registo de origem, não por entidade única. Existem entidades repetidas em conjuntos de origem diferentes; não foram fundidas.
 
-## Referências com contacto e localização corroborados
+## Composição do lote
 
-| Ref. matriz | Entidade | Fonte e observação |
-|---|---|---|
-| 025? / transporte 0044 | CV Interilhas — serviço de carga | Site oficial confirma call center +238 350 03 30, sede na Avenida Cidade de Lisboa/Várzea, Praia e centros/agências em várias ilhas. O contacto e sede correspondem à referência nacional; confirmar se a linha deve ser classificada como transporte de carga ou operador marítimo. |
-| 0295 | Placa Construções, Sociedade Unipessoal, Lda. | Site oficial confirma endereço em Achada Santo António, Praia, telefone +238 534 78 22/23 e email info@placaconstrucoes.cv. |
-| 0296 | GAMA — Engenharia e Construção | Site oficial confirma escritório em Terra Branca, Praia, telefone +238 989 20 20 e geral@gama.cv. |
-| 0294 | SGL — Sociedade de Construções, S.A. | Site oficial confirma atividade de construção e presença nacional; registo oficial IGOTCI identifica contacto +238 262 63 83 e município da Praia. A referência ao alvará consultado é histórica e não comprova validade atual. |
-| 0308 | Secil Cabo Verde | Site oficial confirma endereço em Achada Grande Frente, Praia, telefone comercial +238 939 41 68 e email diamantino.tavares@secil.pt; também publica contactos da unidade de João Varela. |
-| 0309 | Cimpor Cabo Verde — Armazém de Santiago | Página oficial de contactos confirma sede/armazém em Praia, telefone +238 260 31 10 e email rececaocv@cimpor.com. |
-| 0310 | Cimpor Cabo Verde — Armazém do Sal | Página oficial confirma Espargos, telefone +238 241 36 10 e email ivarela@cimpor.com. |
-| 0311 | Cimpor Cabo Verde — Armazém da Boa Vista | Página oficial confirma Zona Industrial de Sal Rei, telefone +238 251 14 70 e email afortes@cimpor.com. |
-| 0312 | Cimpor Cabo Verde — Armazém de São Nicolau | Página oficial confirma Chã de Poça, telefone +238 236 18 10 e email jconceicao@cimpor.com. |
-| 0304 | JP Construções, Lda. | Câmara de Comércio confirma telefone 2421844, email jpconstrucoes@cvtelecom.cv, ilha do Sal e situação de associado regular. |
-| 0303 | CFS — Construções Figueiredo e Soares, S.A. | Site oficial confirma sede em Sal Rei, Boa Vista e email celsosoares@cfs.cv; publica telefone +238 991 22 14, diferente do telefone existente na matriz (+238 251 11 81). Contacto divergente assinalado para reconciliação. |
-| 0320 | GRINER CVC — Construções, S.A. | Site oficial confirma sede em Achada Grande Frente, Praia e contacto +238 263 53 80, diferente do número da matriz (+238 263 38 79). Não substituir o contacto original sem confirmação. |
+- 33 empresas do conjunto `constructionDirectory` (refs 0047–0079).
+- 17 fornecedores, empresas do setor, pequenas empresas/líderes, imóveis e candidatos adicionais, incluindo 12 `research-leads`.
 
-**Nota sobre contagem:** as referências 0303 e 0320 têm divergência entre os telefones da matriz e os publicados pelas fontes oficiais. Foram incluídas como evidência suficiente de entidade/localização/contacto, mas a divergência exige revisão antes de qualquer publicação. A CV Interilhas aparece na posição de transporte 0044 dentro deste intervalo, equivalente à linha 0291 da matriz global.
+## Referências com evidência suficiente
 
-## Pendências por segmento
+### 33 empresas de construção/engenharia — refs 0047–0079
 
-### Restaurantes — 8 referências (0240–0247)
-- 0240 Restaurante Harmonia
-- 0241 Restaurante Raio d'Sol
-- 0242 Lanchonete Cantinho da Djalita
-- 0243 Restaurante Buena Vida
-- 0244 Kintalinh
-- 0245 Cafe Rotxa Scribida
-- 0246 Cha-Le
-- 0247 Bar Restaurante Fortes
+As 33 entradas da faixa `constructionDirectory` encontram correspondência nominal, contacto telefónico e município no documento oficial do IGOTCI **“Relação de Empresas Detentoras de Alvará”**, com validade indicada até 31/01/2027. Entre elas: TECNOVIA CV, GUICAV, A3 Engenharia e Construções, Varela & Engenharia, APEX Construction, Serralharia Vidal CV, CONSTRUFER, ALA Construções, ARTCONSTRÓI, EMOBEL, CONST-ROL, EPF, CARPILUX, DJAMEN, BSILVA, JS-CV, Robalos Engineering, PD Engenharia, C-TE, Solar Impact, VIDRAL CV, AIE, NETCHA, PLANALTO, Batente, André Construções, Elevo, Idélcio Neves, Martinho Fernandes, JR Soluções, Construcan, Capsony e SM CONSTRÓI.
 
-Foram encontradas páginas de diretórios e referências históricas para alguns nomes, mas não se confirmou nesta ronda, de forma individual e suficientemente segura, a combinação de contacto atual e localização. Em Cha-Le existem telefones publicados em diretório, ainda por confirmar. Buena Vida tem email e telefone histórico na matriz, mas o telefone é explicitamente assinalado como histórico. Manter os oito pendentes até confirmação individual.
+Fonte: IGOTCI, Relação de Empresas Detentoras de Alvará: https://igotci-backend.gov.cv/uploads/1_Rel_Empres_Alvara_Valido_Fev2026_5bc4d0b927.pdf
 
-### Transporte — 46 referências (0001–0046)
-Apenas a referência CV Interilhas foi corroborada por fonte oficial nesta ronda. Os restantes 45 registos mantêm-se pendentes, mesmo quando a matriz já contém telefone e município, por falta de confirmação independente de atribuição e atualidade. Casos a rever:
-- Placa Construções aparece também na categoria de construção com o mesmo telefone; não fundir automaticamente nem assumir que a atividade principal é transporte.
-- Frank Imobiliária e Transportes tem candidato de nome semelhante na fila privada; preservar os dois registos até confirmação.
-- G.M.C. — Escavações e Transporte tem candidato “G.M.C.” na fila; contacto coincidente não prova identidade.
-- Transporte local — contacto Ribeira Grande tem correspondência por telefone com Transpinto & Conceição; requer confirmação.
-- Transporte e Construção Edy Mendes tem correspondência exata na fila privada, mas isso não equivale a validação externa atual.
-- CV Cargo, Praia Express/UPS, ATI Transportes, Transmak, Trans-Sal, Transport Dongo, Transmelo e restantes operadores carecem de fontes individuais confirmatórias nesta ronda.
+### Fornecedores e empresas do setor
 
-### Construção, engenharia e materiais — 46 referências (0001–0046)
-As 11 referências corroboradas neste lote são as listadas acima (Placa, GAMA, SGL, Secil, quatro instalações Cimpor, JP, CFS e GRINER). As restantes 35 ficam pendentes, incluindo:
-- HBC, MF Group, SENUN, Daltre, Mota Construções, Luminosa, AFR, Teixeira Engenharia, HVL Adrião;
-- Drogaria Nacional, Prolar, ALS e AG Prestação de Serviços;
-- CONSTUR, Semedo & Brito, SÓ-CONSTRÓI, Construtora São José, SISIL, MCV/Marpe, CONSFER, CAD, Armando Cunha, SEFI, Elevolution, Pérgula, SINA, Qualitécnica, Construções Metálicas, BRANCO e DUO.
-A matriz inclui telefones e, em alguns casos, links institucionais ou um relatório IGOTCI de alvarás. A presença num relatório antigo de alvarás não prova validade atual. Não declarar licença válida sem documento vigente consultado.
+- **PROLAR — Materiais, Soluções e Serviços**: Câmara de Comércio indica situação ativa, telefone 232 35 50, email e endereço em Mindelo. https://www.camara.cv/associados/vitrina-de-associados/prolar-materiais-solucoes-e-servicos/
+- **VIAC — Comércio, Importação e Exportação**: Câmara de Comércio confirma atividade, email e localização em Ribeira da Craquinha, São Vicente. O telefone da matriz não aparece na página consultada; fica provisório com ressalva de atribuição. https://www.camara.cv/associados/vitrina-de-associados/viac-comercio-importacao-e-exportacao-lda/
+- **ITOM Distribuidora**: site oficial confirma telefone, email e instalações em Praia, Mindelo, Sal e Porto Novo. https://www.itom.cv/contato/
+- **Gesso & Perfil**: site oficial confirma telefone, email e morada em Tira-Chapéu, Praia, e loja em Achada Pato, São Filipe. https://www.gessoeperfil.cv/contactos
+- **Cimertex — Sucursal Cabo Verde**: página oficial confirma telefone +238 262 01 02 e endereço em Achada Grande Trás, Praia. https://cimertex.pt/contactos/
 
-## Fontes consultadas
+Prolar e VIAC são duas referências de fornecedores; ITOM, Gesso & Perfil e Cimertex são três referências do conjunto de empresas do setor.
 
-- CV Interilhas — contactos e centros logísticos: https://cvinterilhas.cv/contactos
-- Placa Construções — contacto: https://placaconstrucoes.cv/contacto/
-- Placa Construções — site oficial: https://placaconstrucoes.cv/
-- GAMA Engenharia e Construção: https://gama.cv/
-- Secil Cabo Verde — contactos: https://www.secil.cv/pt/contactos
-- Cimpor — contactos Cabo Verde: https://cimpor.com/web/cimpor/contactos
-- JP Construções — Câmara de Comércio: https://www.camara.cv/associados/vitrina-de-associados/jp-construcoes-lda/
-- CFS — site oficial: https://cfs.cv/
-- GRINER — contactos Cabo Verde: https://www.griner.co.com/contactos/
-- SGL — site oficial: https://sgl.cv/
-- IGOTCI — relação de empresas detentoras de alvará (documento consultado, com validade reportada até 31/01/2026): https://igotci-backend.gov.cv/uploads/1_Relac_Alvara_Validos_Fev2025_276a9b463e.pdf
+### 12 candidatos adicionais de construção
+
+As 12 referências `research-leads:0001–0012` (GRINER CVC, CONSTUR, JP Construções, Construções OÁSIS, QUALITÉCNICA, APEX, DUO Construção, Circuitos Energy Solutions, CONSTRUPLAN, DJAMEN, Gesso & Perfil e Solar Impact) encontram correspondência de nome, telefone e município no mesmo documento oficial do IGOTCI. Foram contadas como referências de origem individuais, não como 12 entidades novas.
+
+## Pendências e cautelas
+
+- As 14 pequenas empresas de construção e 3 líderes nacionais não apresentam contacto suficiente na matriz; permanecem pendentes.
+- As 17 referências imobiliárias são imóveis/anúncios de origem, não empresas. Não foi possível corroborar publicamente um contacto utilizável e atual para cada imóvel; permanecem pendentes. Não transferir automaticamente contactos das imobiliárias para os proprietários.
+- Entre os fornecedores restantes, URLs genéricos de diretórios não bastam para atribuir contacto à entidade individual.
+- **Construções Metálicas de Cabo Verde (CMCV)** tem divergência entre a localização indicada na matriz (Santiago/Praia) e a entrada nominal semelhante no documento do IGOTCI (São Vicente). Não foi contada como confirmada.
+- Correspondências de nome ou telefone com a fila privada não autorizam fusão. Registos duplicados em conjuntos de origem diferentes permanecem separados.
+
+## Significado do resultado
+
+“Cumpre provisoriamente” significa apenas que a evidência pública consultada permite avançar para revisão editorial com os campos mínimos. Não constitui validação de identidade do interlocutor, garantia de operação atual, confirmação jurídica adicional, nem autorização de publicação automática.
 
 ## Salvaguardas
 
-- Apenas relatório documental no branch feat/audit-national-catalogue-1017.
-- Sem escrita no Supabase, importação, alteração de dados, publicação, fusão, eliminação, merge ou deploy de produção.
-- A matriz CSV continua a ser instrumento de revisão, não ficheiro de importação.
-- PR #105 permanece Draft e aberto.
+Nenhuma escrita no Supabase, importação, publicação, fusão, eliminação, merge ou deployment de produção foi realizada. Este relatório é documentação de auditoria no PR Draft.
