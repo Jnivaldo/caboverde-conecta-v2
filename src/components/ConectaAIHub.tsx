@@ -101,13 +101,20 @@ H. Próximos três passos concretos`;
         .conecta-ai-hub .ai-title{margin:10px 0 12px;color:#F8FAFC;font-size:clamp(2rem,5vw,3.45rem);line-height:1.02;letter-spacing:-.055em;font-weight:950;max-width:780px}
         .conecta-ai-hub .ai-subtitle{color:#D4E2F1;line-height:1.65;max-width:740px;font-size:1rem}
         .conecta-ai-hub .ai-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
-        .conecta-ai-hub .ai-tab{border:1px solid rgba(148,177,211,.28);border-radius:999px;background:#142840;color:#D9E6F5;padding:10px 15px;font-weight:800;cursor:pointer}
-        .conecta-ai-hub .ai-tab[aria-pressed=true]{background:#0E665D;border-color:#6EE7B7;color:#FFFFFF;box-shadow:0 0 0 2px rgba(110,231,183,.12)}
-        .conecta-ai-hub .ai-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+        .conecta-ai-hub .ai-tab{border:1px solid rgba(148,177,211,.32);border-radius:999px;background:linear-gradient(180deg,#1B3552,#12263D);color:#E5EFFB;padding:11px 17px;font-weight:850;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 5px 14px rgba(0,0,0,.16);transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease}
+        .conecta-ai-hub .ai-tab:hover{transform:translateY(-2px);border-color:rgba(110,231,183,.65);box-shadow:0 9px 20px rgba(0,0,0,.22)}
+        .conecta-ai-hub .ai-tab[aria-pressed=true]{background:linear-gradient(135deg,#147D70,#0D5F59);border-color:#8AF0C6;color:#FFFFFF;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 2px rgba(110,231,183,.13),0 9px 22px rgba(0,0,0,.24)}
+        .conecta-ai-hub .ai-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
         .conecta-ai-hub .ai-field{display:grid;gap:7px;min-width:0}
         .conecta-ai-hub .ai-field label{color:#EAF2FC;font-size:.84rem;font-weight:800}
-        .conecta-ai-hub .ai-card{border:1px solid rgba(148,177,211,.22);border-radius:17px;background:linear-gradient(150deg,rgba(31,54,82,.92),rgba(15,30,49,.98));padding:19px;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+        .conecta-ai-hub .ai-card{border:1px solid rgba(148,177,211,.28);border-radius:19px;background:linear-gradient(145deg,rgba(35,62,92,.96),rgba(13,29,48,.99));padding:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 13px 30px rgba(0,0,0,.22);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease}
         .conecta-ai-hub .ai-card h3{color:#F8FAFC;margin:0 0 7px;font-size:1.08rem}
+        .conecta-ai-hub .ai-idea:hover{border-color:rgba(110,231,183,.82);background:linear-gradient(145deg,rgba(40,79,105,.99),rgba(13,39,53,.99));box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 18px 36px rgba(0,0,0,.3),0 0 0 1px rgba(110,231,183,.12)}
+        .conecta-ai-hub .ai-idea[aria-pressed=true]{border-color:#8AF0C6!important;background:linear-gradient(145deg,rgba(21,103,91,.52),rgba(13,35,52,.99));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 2px rgba(110,231,183,.18),0 15px 32px rgba(0,0,0,.28)}
+        .conecta-ai-hub .ai-primary{position:relative;overflow:hidden;border:1px solid #8AF0C6!important;border-radius:12px!important;background:linear-gradient(135deg,#13A889 0%,#087B70 55%,#075B60 100%)!important;color:#FFFFFF!important;font-weight:900!important;letter-spacing:.01em;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 20px rgba(0,0,0,.24),0 0 0 1px rgba(110,231,183,.08);transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+        .conecta-ai-hub .ai-primary:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 13px 25px rgba(0,0,0,.3),0 0 0 2px rgba(110,231,183,.15)}
+        .conecta-ai-hub .ai-primary:active{transform:translateY(0);filter:brightness(.98)}
+        .conecta-ai-hub .ai-card:focus-within{border-color:rgba(110,231,183,.48)}
         .conecta-ai-hub .ai-muted{color:#B9C9DB;line-height:1.55;font-size:.9rem}
         .conecta-ai-hub .ai-prompt{white-space:pre-wrap;overflow-wrap:anywhere;max-height:560px;overflow:auto;background:#091522;border:1px solid rgba(110,231,183,.28);border-radius:13px;padding:16px;color:#E6F2FF;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}
         .conecta-ai-hub .ai-idea{display:flex;flex-direction:column;gap:8px;min-height:160px;text-align:left;width:100%;color:#EAF2FC;cursor:pointer}
@@ -147,10 +154,10 @@ H. Próximos três passos concretos`;
           </div>
           <div className="ai-field" style={{ marginTop: 15 }}><label htmlFor="ai-context">Descreve melhor a situação (opcional)</label><textarea id="ai-context" style={{ ...inputStyle, minHeight: 112, resize: "vertical" }} value={context} onChange={(e) => setContext(e.target.value)} placeholder="Ex.: Tenho um restaurante, quero melhorar a presença nas redes sociais e aumentar as reservas..."/></div>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center", marginTop: 17 }}>
-            <button type="button" style={primaryButton} onClick={buildBusinessPrompt}>✦ Preparar a minha estratégia</button>
+            <button type="button" className="ai-primary" style={primaryButton} onClick={buildBusinessPrompt}>✦ Preparar a minha estratégia</button>
             <span className="ai-muted">Gera um prompt profissional, sem enviar os teus dados para um serviço externo.</span>
           </div>
-          {generated && <div style={{ marginTop: 22 }}><div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 9 }}><h3 style={{ margin: 0, color: "#F8FAFC" }}>O teu prompt estratégico está pronto</h3><button type="button" style={{ ...primaryButton, minHeight: 40, padding: "8px 12px" }} onClick={() => void copyText(generated)}>⧉ {copied ? "Copiado" : "Copiar prompt"}</button></div><div className="ai-prompt">{generated}</div><p className="ai-muted">Cola este texto no ChatGPT, Gemini, Claude ou noutra ferramenta de IA. A primeira versão do Conecta AI prepara prompts; a ligação direta a um modelo de IA será uma etapa posterior.</p></div>}
+          {generated && <div style={{ marginTop: 22 }}><div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 9 }}><h3 style={{ margin: 0, color: "#F8FAFC" }}>O teu prompt estratégico está pronto</h3><button type="button" className="ai-primary" style={{ ...primaryButton, minHeight: 40, padding: "8px 12px" }} onClick={() => void copyText(generated)}>⧉ {copied ? "Copiado" : "Copiar prompt"}</button></div><div className="ai-prompt">{generated}</div><p className="ai-muted">Cola este texto no ChatGPT, Gemini, Claude ou noutra ferramenta de IA. A primeira versão do Conecta AI prepara prompts; a ligação direta a um modelo de IA será uma etapa posterior.</p></div>}
         </section>
       )}
 
@@ -160,7 +167,7 @@ H. Próximos três passos concretos`;
           <div className="ai-grid">
             {promptIdeas.map((item) => <button key={item.id} type="button" className="ai-card ai-idea" onClick={() => { setSelectedPrompt(item.id); setCopied(false); }} aria-pressed={selectedPrompt === item.id} style={{ borderColor: selectedPrompt === item.id ? "#6EE7B7" : undefined }}><span style={{ color: "#6EE7B7", fontSize: 24 }}>{item.icon}</span><h3>{item.title}</h3><span className="ai-muted">{item.description}</span></button>)}
           </div>
-          <div className="ai-card" style={{ marginTop: 16 }}><h3>{selectedIdea.title}</h3><p className="ai-muted">Prompt base — personaliza os campos entre parênteses antes de utilizar.</p><div className="ai-prompt">{selectedIdea.prompt + "\n\nInformações do meu negócio: [descreve a atividade, os clientes, a localização, o orçamento e o objetivo].\nAdapta a resposta à realidade de Cabo Verde. Não inventes dados; pergunta quando faltar informação."}</div><button type="button" style={{ ...primaryButton, marginTop: 12 }} onClick={() => void copyText(selectedIdea.prompt + "\n\nInformações do meu negócio: [descreve a atividade, os clientes, a localização, o orçamento e o objetivo].\nAdapta a resposta à realidade de Cabo Verde. Não inventes dados; pergunta quando faltar informação.")}>⧉ {copied ? "Copiado" : "Copiar este prompt"}</button></div>
+          <div className="ai-card" style={{ marginTop: 16 }}><h3>{selectedIdea.title}</h3><p className="ai-muted">Prompt base — personaliza os campos entre parênteses antes de utilizar.</p><div className="ai-prompt">{selectedIdea.prompt + "\n\nInformações do meu negócio: [descreve a atividade, os clientes, a localização, o orçamento e o objetivo].\nAdapta a resposta à realidade de Cabo Verde. Não inventes dados; pergunta quando faltar informação."}</div><button type="button" className="ai-primary" style={{ ...primaryButton, marginTop: 12 }} onClick={() => void copyText(selectedIdea.prompt + "\n\nInformações do meu negócio: [descreve a atividade, os clientes, a localização, o orçamento e o objetivo].\nAdapta a resposta à realidade de Cabo Verde. Não inventes dados; pergunta quando faltar informação.")}>⧉ {copied ? "Copiado" : "Copiar este prompt"}</button></div>
         </section>
       )}
 
