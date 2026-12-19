@@ -36,9 +36,9 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Entre na sua conta para consultar os anúncios associados ao seu perfil em qualquer dispositivo.":"Sign in to view listings associated with your profile on any device.",
     "A verificar sessão segura...":"Checking secure session...","Consulte estados, edite publicações e acompanhe as páginas das suas empresas.":"Check statuses, edit listings and follow your featured promotions.",
     "SUBMISSÃO DE ANÚNCIO":"LISTING SUBMISSION",
-    "Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios são gratuitos e podem ser analisados pela equipa depois da publicação.":"Publish with four essentials: title, at least one photo, location and contact details. Listings are free and may be reviewed by our team after publication.",
+    "Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios são gratuitos e ficam pendentes até à aprovação da equipa.":"Publish with four essentials: title, at least one photo, location and contact details. Listings are free and remain pending until team approval.",
     "Anúncio submetido com sucesso!":"Listing submitted successfully!",
-    "O anúncio fica visível imediatamente e recebe a indicação «Novo anúncio» durante 24 horas. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário.":"Your listing is visible immediately and marked “New listing” for 24 hours. Our team may review it later and notify you if improvements are needed.",
+    "O anúncio fica pendente até à aprovação da equipa. Depois de aprovado, ficará visível no diretório.":"Your listing remains pending until approved by our team. Once approved, it will be visible in the directory.",
     
     "Continuar":"Continue",
     "1. Dados Principais e Localização":"1. Main Details and Location",
@@ -2161,7 +2161,7 @@ export default function App() {
     setUseCustomCategory(false);
     setUseCustomSubcategory(false);
     setMediaFiles([]);
-    setFeedback(finalAd.listingStatus === "published" ? "Anúncio publicado automaticamente! A equipa poderá analisá-lo e pedir melhorias, se necessário." : "Anúncio recebido. A equipa poderá analisá-lo e pedir melhorias, se necessário.");
+    setFeedback("Anúncio recebido e pendente de aprovação da equipa.");
     setIsSubmitting(false);
     setSubmissionSuccess(true);
   }
