@@ -2624,6 +2624,37 @@ export default function App() {
               </label>
               {query.trim() && <button type="button" onClick={() => setQuery("")} style={{ ...secondaryBtnStyle, alignSelf: "end", minHeight: 48, whiteSpace: "nowrap" }}>{t("Limpar pesquisa")}</button>}
             </section>
+            <section aria-label={t("Categorias do Marketplace")} style={{ margin: "0 0 1rem", padding: "1rem", border: "1px solid rgba(96,165,250,.28)", borderRadius: 16, background: "linear-gradient(135deg,rgba(17,29,52,.96),rgba(16,45,53,.78))" }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap", marginBottom: ".8rem" }}>
+                <div>
+                  <div style={{ color: "#75E8C0", fontSize: ".7rem", fontWeight: 850, letterSpacing: ".12em", textTransform: "uppercase" }}>{t("Categorias do Marketplace")}</div>
+                  <div style={{ color: "#F8FAFC", fontSize: "1.05rem", fontWeight: 850, marginTop: ".2rem" }}>{t("Escolha uma categoria para explorar")}</div>
+                </div>
+                {category && <button type="button" onClick={() => { setCategory(""); setSubcategory(""); }} style={{ border: "1px solid rgba(191,219,254,.25)", borderRadius: 999, padding: ".42rem .7rem", background: "rgba(7,15,30,.55)", color: "#DCE8F7", fontSize: ".76rem", fontWeight: 750, cursor: "pointer" }}>{t("Ver todas")}</button>}
+              </div>
+              <div className="explore-category-grid" role="group" aria-label={t("Categorias do Marketplace")}>
+                {Array.from(new Set([...availableCategories, ...listings.map((item) => item.category).filter(Boolean)])).map((cat) => {
+                  const selected = category === cat;
+                  const icons: Record<string, string> = { "Imóveis": "⌂", "Viaturas": "🚗", "Hospedagem": "🛏", "Profissionais": "🧰", "Empresas": "🏢", "Serviços": "⚙", "Produtos": "🛍", "Agricultura e Pecuária": "🌱", "Turismo e Experiências": "🧭", "Máquinas e Equipamentos": "🛠", "Desporto e Lazer": "⚽", "Oportunidades": "💼" };
+                  return <button key={cat} type="button" aria-pressed={selected} onClick={() => { setCategory(selected ? "" : cat); setSubcategory(""); }} className="explore-category-card">
+                    <span className="explore-category-icon" aria-hidden="true">{icons[cat] ?? "▦"}</span>
+                    <span className="explore-category-name">{t(cat)}</span>
+                    <span className="explore-category-count">{listings.filter((item) => item.category === cat && item.listingStatus === "published").length} {t("anúncio(s)")}</span>
+                  </button>;
+                })}
+              </div>
+              {category && (() => {
+                const subcategories = Array.from(new Set([...getCategorySubcategories(category), ...listings.filter((item) => item.category === category).map((item) => item.subcategory).filter(Boolean)]));
+                return subcategories.length > 0 ? <div className="explore-subcategory-panel">
+                  <div className="explore-subcategory-heading">{t("Subcategorias de")} {t(category)}</div>
+                  <div className="explore-subcategory-list">
+                    <button type="button" aria-pressed={!subcategory} onClick={() => setSubcategory("")} className={"explore-subcategory-chip" + (!subcategory ? " is-active" : "")}>{t("Todas as subcategorias")}</button>
+                    {subcategories.map((sub) => <button key={sub} type="button" aria-pressed={subcategory === sub} onClick={() => setSubcategory(sub)} className={"explore-subcategory-chip" + (subcategory === sub ? " is-active" : "")}>{t(sub)}</button>)}
+                  </div>
+                </div> : null;
+              })()}
+            </section>
+
             <div
               className="listing-search-filters"
               style={{
@@ -2637,38 +2668,6 @@ export default function App() {
                 gap: "0.65rem",
               }}
             >
-              <select
-                className="filter-wide"
-                aria-label={t("Categoria")}
-                value={category}
-                onChange={(e) => {
-                  setCategory(e.target.value);
-                  setSubcategory("");
-                }}
-                style={inputStyle}
-              >
-                <option value="">{t("Todas as categorias")}</option>
-                {Array.from(new Set([...availableCategories, ...listings.map((item) => item.category).filter(Boolean)])).map((c) => (
-                  <option key={c} value={c}>
-                    {t(c)}
-                  </option>
-                ))}
-              </select>
-              <select
-                className="filter-wide"
-                aria-label={t("Subcategoria")}
-                value={subcategory}
-                onChange={(e) => setSubcategory(e.target.value)}
-                disabled={!category}
-                style={inputStyle}
-              >
-                <option value="">{t("Todas as subcategorias")}</option>
-                {(category ? Array.from(new Set([...getCategorySubcategories(category), ...listings.filter((item) => item.category === category).map((item) => item.subcategory).filter(Boolean)])) : []).map((sub) => (
-                  <option key={sub} value={sub}>
-                    {t(sub)}
-                  </option>
-                ))}
-              </select>
               <select
                 className="filter-half"
                 aria-label={t("Ilha")}
@@ -2773,37 +2772,6 @@ export default function App() {
                 </button>
               </div>
             )}
-
-            <div className="marketplace-category-rail" role="group" aria-label={t("Categorias do Marketplace")}>
-              {availableCategories.map((cat) => {
-                const selected = category === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    aria-pressed={selected}
-                    onClick={() => {
-                      setCategory(selected ? "" : cat);
-                      setSubcategory("");
-                    }}
-                    style={{
-                      padding: "0.46rem 0.9rem",
-                      borderRadius: 999,
-                      border: selected
-                        ? "1px solid #3478F6"
-                        : "1px solid rgba(181,195,216,0.18)",
-                      backgroundColor: selected ? "#2563EB" : "#151F33",
-                      color: "#F8FAFC",
-                      cursor: "pointer",
-                      fontSize: "0.85rem",
-                      fontWeight: 500,
-                    }}
-                  >
-                    {t(cat)}
-                  </button>
-                );
-              })}
-            </div>
 
             <div id="public-listings-results" style={{ margin: "-0.85rem 0 1rem", color: "#9FB0C8", fontSize: "0.84rem", scrollMarginTop: 24 }} aria-live="polite">
               {publicListings.length} {t("anúncio(s) no Marketplace")}
