@@ -1313,6 +1313,7 @@ const NotificationCenter = React.lazy(() => import("./components/NotificationCen
 const MonetizationPanel = React.lazy(() => import("./components/MonetizationPanel"));
 const ListingPaymentsPanel = React.lazy(() => import("./components/ListingPaymentsPanel"));
 const FinancePanel = React.lazy(() => import("./components/FinancePanel"));
+const BanksFinanceCenter = React.lazy(() => import("./components/BanksFinanceCenter"));
 const ListingReportsPanel = React.lazy(() => import("./components/ListingReportsPanel"));
 const ConectaEncomendasRotas = React.lazy(() => import("./components/ConectaEncomendasRotas"));
 
@@ -1486,21 +1487,9 @@ function ListingGallery({ title, images, fallbackImage, onOpen, language = "pt" 
     setActiveIndex(0);
   }, [title, slides.length]);
 
-  useEffect(() => {
-    if (slides.length < 2) return;
-    const timer = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % slides.length);
-    }, 4500);
-    return () => window.clearInterval(timer);
-  }, [slides.length]);
-
   if (!slides.length) {
     return <div style={{ ...imageFrameStyle, display: "grid", placeItems: "center", color: "#8FA2BD" }}>{(language === "en" ? "No photo" : language === "fr" ? "Aucune photo" : language === "es" ? "Sin fotografía" : "Sem fotografia")}</div>;
   }
-
-  const move = (direction: number) => {
-    setActiveIndex((current) => (current + direction + slides.length) % slides.length);
-  };
 
   return (
     <div style={{ ...imageFrameStyle, position: "relative" }}>
@@ -1509,21 +1498,13 @@ function ListingGallery({ title, images, fallbackImage, onOpen, language = "pt" 
         src={slides[activeIndex].url}
         alt={title + " — " + t("Fotografia") + " " + (activeIndex + 1)}
         onClick={() => onOpen(slides[activeIndex].url, slides, activeIndex)}
-        style={{ ...cardImageStyle, animation: "conecta-gallery-fade .55s ease both" }}
+        style={cardImageStyle}
       />
       {slides.length > 1 && (
-        <>
-          <button type="button" aria-label={t("Fotografia anterior")} onClick={() => move(-1)} style={{ position: "absolute", left: 6, top: "50%", transform: "translateY(-50%)", width: 20, height: 20, minHeight: 0, padding: 0, borderRadius: "50%", border: "1px solid rgba(255,255,255,.3)", background: "rgba(7,11,24,.48)", color: "#fff", fontSize: 14, lineHeight: 1, cursor: "pointer", display: "grid", placeItems: "center" }}>‹</button>
-          <button type="button" aria-label={t("Fotografia seguinte")} onClick={() => move(1)} style={{ position: "absolute", right: 6, top: "50%", transform: "translateY(-50%)", width: 20, height: 20, minHeight: 0, padding: 0, borderRadius: "50%", border: "1px solid rgba(255,255,255,.3)", background: "rgba(7,11,24,.48)", color: "#fff", fontSize: 14, lineHeight: 1, cursor: "pointer", display: "grid", placeItems: "center" }}>›</button>
-          <div style={{ position: "absolute", left: 0, right: 0, bottom: 6, display: "flex", justifyContent: "center", alignItems: "center", gap: 4 }}>
-            {slides.map((slide, index) => (
-              <button key={slide.id} type="button" aria-label={t("Ver fotografia ") + (index + 1)} onClick={() => setActiveIndex(index)} style={{ width: index === activeIndex ? 10 : 3, height: 3, minHeight: 0, padding: 0, border: 0, borderRadius: 99, background: index === activeIndex ? "#fff" : "rgba(255,255,255,.58)", cursor: "pointer", transition: "all .2s ease" }} />
-            ))}
-          </div>
-          <span style={{ position: "absolute", top: 6, right: 6, padding: "2px 5px", borderRadius: 99, background: "rgba(7,11,24,.72)", color: "#fff", fontSize: 11, fontWeight: 650 }}>{activeIndex + 1}/{slides.length}</span>
-        </>
+        <span style={{ position: "absolute", top: 8, right: 8, padding: "3px 7px", borderRadius: 99, background: "rgba(7,11,24,.72)", color: "#fff", fontSize: 11, fontWeight: 650 }}>
+          {slides.length} {t("fotografias")}
+        </span>
       )}
-      <style>{`@keyframes conecta-gallery-fade { from { opacity: .55; transform: scale(1.015); } to { opacity: 1; transform: scale(1); } }`}</style>
     </div>
   );
 }
@@ -1548,7 +1529,7 @@ function ListingDescription({ description, language = "pt" }: { description: str
 
 export default function App() {
   useEffect(() => { document.getElementById('homepage-seo-content')?.remove(); }, []);
-  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide" | "stores">(() => new URLSearchParams(window.location.search).has("cv") ? "careers" : "home");
+  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide" | "stores" | "banks">(() => new URLSearchParams(window.location.search).has("cv") ? "careers" : "home");
   const [language, setLanguage] = useState<SiteLanguage>(() => {
     try {
       const saved = window.localStorage.getItem("cv-conecta-language");
@@ -1600,10 +1581,8 @@ export default function App() {
   const [listings, setListings] = useState<Listing[]>(INITIAL_LISTINGS);
   const [featuredPromotions, setFeaturedPromotions] = useState<Array<{ id: string; listing_id: string; owner_id: string; amount_cve: number; duration_days: number; status: string; bank?: "BCA" | "BCN" | null; payment_code?: string | null; payment_reference: string | null; admin_note: string | null; created_at: string; featured_until: string | null }>>([]);
   const [featuredPromotionBusy, setFeaturedPromotionBusy] = useState<string | null>(null);
-  const [featuredActionFeedback, setFeaturedActionFeedback] = useState<{ listingId: string; message: string } | null>(null);
   const [verificationBusy, setVerificationBusy] = useState<string | null>(null);
   const [verificationFeedback, setVerificationFeedback] = useState<{ listingId: string; message: string } | null>(null);
-  const [featuredSchemaAvailable, setFeaturedSchemaAvailable] = useState(false);
   const [auditLogs, setAuditLogs] = useState<string[]>([]);
   const [authUser, setAuthUser] = useState<User | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
@@ -1682,10 +1661,6 @@ export default function App() {
         try { routeId = decodeURIComponent(routeMatch[1]); } catch { routeId = routeMatch[1]; }
         const routeListing = loadedListings.find((item) => item.id === routeId && item.listingStatus === "published");
         if (routeListing) setSelectedListing(routeListing);
-      }
-      if (authUser) {
-        const { error: featuredColumnError } = await supabase.from("listings").select("is_featured").limit(1);
-        if (active) setFeaturedSchemaAvailable(!featuredColumnError);
       }
       if (loadedListings.length) {
         const { data: mediaRows } = await supabase.from("listing_media").select("id, listing_id, media_url, media_type, sort_order").in("listing_id", loadedListings.map((item) => item.id));
@@ -1949,7 +1924,6 @@ export default function App() {
       return true;
     });
     filtered.sort((a, b) => {
-      if (a.isFeatured !== b.isFeatured) return a.isFeatured ? -1 : 1;
       if (query.trim()) {
         const aMatch = getSearchMatch(query, [a.title, a.description, a.category, a.subcategory]);
         const bMatch = getSearchMatch(query, [b.title, b.description, b.category, b.subcategory]);
@@ -2288,54 +2262,6 @@ export default function App() {
     setEditFeedback("O anúncio voltou a estar publicado.");
   }
 
-  async function toggleListingFeatured(item: Listing) {
-    if (!authUser) {
-      setFeaturedActionFeedback({ listingId: item.id, message: "A sua sessão expirou. Entre novamente para destacar anúncios." });
-      return;
-    }
-    if (!canAdmin) {
-      setFeaturedActionFeedback({ listingId: item.id, message: "A sua conta não está a ser reconhecida como administradora. Atualize a página e entre novamente." });
-      return;
-    }
-    if (!featuredSchemaAvailable) {
-      setFeaturedActionFeedback({ listingId: item.id, message: "As colunas de destaque não foram reconhecidas. Atualize a página; se o problema continuar, contacte o suporte." });
-      return;
-    }
-    if (item.listingStatus !== "published") {
-      setFeaturedActionFeedback({ listingId: item.id, message: "Só é possível destacar anúncios publicados." });
-      return;
-    }
-
-    const nextFeatured = !item.isFeatured;
-    const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
-    setFeaturedPromotionBusy(item.id);
-    setFeaturedActionFeedback({ listingId: item.id, message: nextFeatured ? "Pedido recebido: a ativar o destaque premium…" : "Pedido recebido: a remover o destaque premium…" });
-    try {
-      const { data, error } = await supabase
-        .from("listings")
-        .update({ is_featured: nextFeatured, featured_until: nextFeatured ? expiresAt : null, ...(nextFeatured ? { expires_at: expiresAt } : {}) })
-        .eq("id", item.id)
-        .select("id, is_featured")
-        .maybeSingle();
-
-      if (error || !data) {
-        setFeaturedActionFeedback({ listingId: item.id, message: "Não foi possível atualizar o destaque: " + (error?.message || "nenhum registo foi atualizado. Verifique as permissões e a sessão.") });
-        return;
-      }
-
-      setListings((previous) => previous.map((current) =>
-        current.id === item.id ? { ...current, isFeatured: data.is_featured === true } : current
-      ));
-      const action = nextFeatured ? "recebeu destaque premium" : "perdeu o destaque premium";
-      addAudit(`Anúncio ${item.id} ${action} por ${authUser.email || "administrador"}.`);
-      setFeaturedActionFeedback({ listingId: item.id, message: nextFeatured ? "Destaque premium ativado durante 30 dias." : "Destaque premium removido." });
-    } catch (error) {
-      setFeaturedActionFeedback({ listingId: item.id, message: "Ocorreu um erro inesperado ao atualizar o destaque: " + (error instanceof Error ? error.message : String(error)) });
-    } finally {
-      setFeaturedPromotionBusy(null);
-    }
-  }
-
   async function toggleListingVerification(item: Listing) {
     if (!authUser || !canAdmin || item.listingStatus !== "published") return;
     const nextVerified = !item.isVerified;
@@ -2484,6 +2410,7 @@ export default function App() {
                 { key: "account", label: t("Minha Conta") },
                 ...(authUser ? [{ key: "myListings", label: t("Os Meus Anúncios") }] : []),
                 { key: "home", label: t("Início") },
+                { key: "banks", label: t("Bancos & Financiamento") },
                 { key: "stores", label: t("Loja Conecta") },
                 { key: "guide", label: t("INFO · Turismo & Guia") },
                 { key: "publish", label: t("Publicar Anúncio") },
@@ -2653,6 +2580,10 @@ export default function App() {
             </section>
 
             <NationalDirectoryCore language={language} canAdmin={canAdmin} />
+
+            <React.Suspense fallback={<div style={{ minHeight: 100 }} />}>
+              <BanksFinanceCenter compact onOpen={() => setTab("banks")} />
+            </React.Suspense>
 
             <React.Suspense fallback={<div style={{ minHeight: 260 }} />}>
               <HomeSearchSpotlight
@@ -2916,63 +2847,24 @@ export default function App() {
               </div>
             ) : (
               <>
-              {publicListings.some((ad) => ad.isFeatured) && (
-                <section className="premium-showcase" aria-label={t("Anúncios em Destaque")}>
-                  <div className="premium-showcase-top">
-                    <div>
-                      <span className="premium-kicker"><span aria-hidden="true">✦</span> {t("SELEÇÃO EXCLUSIVA")}</span>
-                      <h2 className="premium-showcase-title">{t("Destaques Premium")}</h2>
-                      <p className="premium-showcase-subtitle">{t("Oportunidades selecionadas com visibilidade especial no CaboVerde Conecta")}</p>
+              {Array.from(new Set(publicListings.map((ad) => ad.category).filter(Boolean))).sort((a, b) => a.localeCompare(b, "pt")).map((categoryName) => {
+                const categoryListings = publicListings.filter((ad) => ad.category === categoryName);
+                return (
+                  <section key={categoryName} aria-labelledby={"category-listings-" + categoryName} style={{ marginBottom: "2rem" }}>
+                    <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: ".75rem", flexWrap: "wrap", marginBottom: ".85rem", paddingBottom: ".65rem", borderBottom: "1px solid rgba(148,163,184,.22)" }}>
+                      <h2 id={"category-listings-" + categoryName} style={{ margin: 0, color: "#F8FAFC", fontSize: "1.2rem", fontWeight: 850, letterSpacing: "-.02em" }}>{t(categoryName)}</h2>
+                      <span style={{ color: "#AFC0D6", fontSize: ".8rem", fontWeight: 700 }}>{categoryListings.length} {t("anúncio(s)")}</span>
                     </div>
-                    <span className="premium-showcase-mark">{t("✦ DESTAQUE PREMIUM")}</span>
-                  </div>
-                  {(() => {
-                    const premiumListings = publicListings.filter((ad) => ad.isFeatured);
-                    const carouselListings = premiumListings.length > 1 ? [...premiumListings, ...premiumListings] : premiumListings;
-                    return (
-                      <div className="premium-carousel" aria-label={t("Carrossel de anúncios Premium")}>
-                        <div className={premiumListings.length > 1 ? "premium-showcase-track is-moving" : "premium-showcase-track"}>
-                          {carouselListings.map((ad, index) => (
-                      <article key={ad.id + "-" + index} className="premium-showcase-card" aria-hidden={index >= premiumListings.length}>
-                        <div className="premium-showcase-media">
-                          <ListingGallery
-                            title={ad.title}
-                            images={(mediaByListing[ad.id] || []).filter((media) => media.type === "image").sort((x, y) => x.sort - y.sort)}
-                            fallbackImage={ad.image}
-                            language={language}
-                            onOpen={(src, images, index) => setLightbox({ src, title: ad.title, images, index })}
-                          />
-                          <span className="premium-image-ribbon">{t("✦ DESTAQUE PREMIUM")}</span>
-                        </div>
-                        <div className="premium-showcase-content">
-                          <span className="premium-category">{t(ad.category)}</span>
-                          {ad.isVerified && <span title="A equipa do CaboVerde Conecta verificou os elementos indicados neste anúncio." style={{ display: "inline-flex", alignItems: "center", gap: ".3rem", marginTop: ".4rem", padding: ".3rem .58rem", borderRadius: 999, background: "rgba(16,185,129,.14)", border: "1px solid rgba(52,211,153,.55)", color: "#6EE7B7", fontSize: ".72rem", fontWeight: 850, width: "fit-content" }}>✓ {t("ANÚNCIO VERIFICADO")}</span>}
-                          <h3><a href={`/anuncio/${encodeURIComponent(ad.id)}`} onClick={(event) => { if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); openListingDetails(ad); }} style={{ color: "inherit", textDecoration: "none" }}>{ad.title}</a></h3>
-                          <span className="premium-location">⌖ {ad.municipality}{ad.island ? ", " + ad.island : ""}</span>
-                          <strong className="premium-price">{ad.price || t("Preço sob consulta")}</strong>
-                          <div className="premium-card-actions">
-                          <button type="button" onClick={() => openListingDetails(ad)} className="premium-details-button">{t("VER ANÚNCIOS COMPLETOS")} <span aria-hidden="true">→</span></button>
-                          {ad.whatsapp ? <a className="premium-whatsapp-button" href={`https://wa.me/${ad.whatsapp.replace(/\\D/g, "")}?text=${encodeURIComponent(t("Olá! Tenho interesse no anúncio ") + ad.title + t(" publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!") + "\n\nConheça também o nosso site: https://www.caboverdeconecta.com")}`} target="_blank" rel="noopener noreferrer" aria-label={t("Entrar em contacto com o anunciante pelo WhatsApp")}>{t("ENTRAR EM CONTACTO - WHATSAPP")}</a> : <span className="premium-whatsapp-disabled" aria-label={t("Anunciante sem WhatsApp indicado")}>{t("WhatsApp indisponível")}</span>}
-                        </div>
-                        </div>
-                      </article>
-                          ))}
-                        </div>
-                      </div>
-                    );
-                  })()}
-                </section>
-              )}
-              <div
-                className="listing-card-grid"
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fill, minmax(275px, 1fr))",
-                  gap: "1.2rem",
-                }}
-              >
-              {publicListings.map((ad) => (
-                <article key={ad.id} className={`listing-card${ad.isFeatured ? " listing-card-featured" : ""}`} style={cardStyle}>
+                    <div
+                      className="listing-card-grid"
+                      style={{
+                        display: "grid",
+                        gridTemplateColumns: "repeat(auto-fill, minmax(275px, 1fr))",
+                        gap: "1.2rem",
+                      }}
+                    >
+              {categoryListings.map((ad) => (
+                <article key={ad.id} className="listing-card" style={cardStyle}>
                   <ListingGallery
                     title={ad.title}
                     images={(mediaByListing[ad.id] || []).filter((media) => media.type === "image").sort((a, b) => a.sort - b.sort)}
@@ -2983,7 +2875,6 @@ export default function App() {
                   <div className="listing-card-content" style={{ padding: "1.1rem", display: "flex", flexDirection: "column", gap: "0.65rem", flex: 1 }}>
                     <div className="listing-card-categories" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                       <span style={{ padding: "0.32rem 0.65rem", borderRadius: 999, background: "rgba(96,165,250,0.14)", border: "1px solid rgba(96,165,250,0.28)", color: "#BFDBFE", fontSize: "0.76rem", fontWeight: 750 }}>{t(ad.category)}</span>
-                      {ad.isFeatured && <span className="listing-featured-badge"><span aria-hidden="true">✦</span> {t("EM DESTAQUE")}</span>}
                       {ad.isVerified && <span title="A equipa do CaboVerde Conecta verificou os elementos indicados neste anúncio." style={{ display: "inline-flex", alignItems: "center", gap: ".3rem", padding: ".3rem .58rem", borderRadius: 999, background: "rgba(16,185,129,.14)", border: "1px solid rgba(52,211,153,.55)", color: "#6EE7B7", fontSize: ".72rem", fontWeight: 850, whiteSpace: "nowrap" }}><span aria-hidden="true">✓</span> {t("ANÚNCIO VERIFICADO")}</span>}
                       {query.trim() && getSearchMatch(query, [ad.title, ad.description, ad.category, ad.subcategory, ad.island, ad.municipality]) === "related" && <span title={t(getRelatedSearchReason(query))} style={{ padding: ".3rem .58rem", borderRadius: 999, background: "rgba(251,191,36,.12)", border: "1px solid rgba(251,191,36,.38)", color: "#FDE68A", fontSize: ".7rem", fontWeight: 800 }}>{t("Alternativa relacionada")}</span>}
                       {clockNow - new Date(ad.createdAt).getTime() < 86_400_000 && clockNow >= new Date(ad.createdAt).getTime() && <span style={{ padding: ".28rem .6rem", borderRadius: 999, background: "#FACC15", color: "#172033", fontSize: ".7rem", fontWeight: 900 }} >{t("Novo anúncio")}</span>}
@@ -3025,12 +2916,20 @@ export default function App() {
                   </div>
                 </article>
               ))}
-              </div>
+                    </div>
+                  </section>
+                );
+              })}
               </>
             )}
           </>
         )}
 
+        {tab === "banks" && (
+          <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1.5rem" }}>A carregar Bancos &amp; Financiamento…</div>}>
+            <BanksFinanceCenter />
+          </React.Suspense>
+        )}
         {tab === "stores" && <StoreDirectory language={language} />}
 
         {tab === "requests" && (
@@ -3545,18 +3444,6 @@ export default function App() {
                       {verificationBusy === item.id ? "A processar…" : item.isVerified ? "Retirar selo de verificado" : "Marcar como verificado"}
                     </button>
                     {verificationFeedback?.listingId === item.id && <div role="status" aria-live="polite" style={{ flexBasis: "100%", padding: ".65rem .8rem", borderRadius: 8, border: "1px solid rgba(45,212,191,.35)", background: "rgba(13,148,136,.12)", color: "#99F6E4", fontSize: ".84rem" }}>{verificationFeedback.message}</div>}
-                    <button
-                      type="button"
-                      disabled={!featuredSchemaAvailable || item.listingStatus !== "published" || featuredPromotionBusy === item.id}
-                      title={!featuredSchemaAvailable ? "As colunas de destaque não foram reconhecidas." : item.listingStatus !== "published" ? "Só anúncios publicados podem ser destacados." : undefined}
-                      onClick={() => void toggleListingFeatured(item)}
-                      style={{ ...actionBtnStyle("#B8860B"), opacity: !featuredSchemaAvailable || item.listingStatus !== "published" || featuredPromotionBusy === item.id ? 0.55 : 1, cursor: !featuredSchemaAvailable || item.listingStatus !== "published" || featuredPromotionBusy === item.id ? "not-allowed" : "pointer" }}
-                    >
-                      {featuredPromotionBusy === item.id ? "A processar…" : item.isFeatured ? "Retirar destaque premium" : "Destacar anúncio"}
-                    </button>
-                    {featuredActionFeedback?.listingId === item.id && <div role="status" aria-live="polite" style={{ flexBasis: "100%", padding: "0.65rem 0.8rem", borderRadius: 8, border: "1px solid rgba(253,230,138,.45)", background: "rgba(120,85,10,.18)", color: "#FDE68A", fontSize: ".84rem", lineHeight: 1.45 }}>{featuredActionFeedback.message}</div>}
-                    {!featuredSchemaAvailable && <span style={{ flexBasis: "100%", color: "#FCA5A5", fontSize: ".8rem" }}>Destaque indisponível: as colunas de destaque não foram reconhecidas.</span>}
-                    {item.listingStatus !== "published" && <span style={{ flexBasis: "100%", color: "#FCA5A5", fontSize: ".8rem" }}>Este anúncio não está publicado; só anúncios publicados podem receber destaque.</span>}
                     <button
                       type="button"
                       onClick={() => updatePaymentAndListing(item.id, "confirmed", "published")}
