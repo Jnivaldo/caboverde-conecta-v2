@@ -2,8 +2,8 @@
 
 Data: 19/12/2026  
 Fonte de origem: `docs/reconciliacao-catalogo-1017-vs-fila-691.csv` (1.017 linhas)  
-Destino comparado: Supabase de desenvolvimento `lpbpziplgnlpburevtyx`, tabela `public.national_directory_review_queue` (691 linhas).  
-Modo: leitura apenas (SELECT); nenhum registo foi alterado.
+Destino: Supabase de desenvolvimento `lpbpziplgnlpburevtyx`, tabela `public.national_directory_review_queue`. Fotografia inicial: 691 linhas. Após implementação do staging: 1.565 linhas, incluindo 874 novas referências do catálogo.  
+Modo: comparação inicial read-only, seguida de importação controlada apenas no ambiente de desenvolvimento; produção não foi alterada.
 
 ## 1. Resultado global
 
@@ -38,9 +38,9 @@ Há 168 linhas de origem com pelo menos um candidato de correspondência (143 + 
 | Perfis imobiliários adicionais | 99 | 0 | 0 | 0 | 99 |
 | **Total** | **1.017** | **143** | **23** | **2** | **849** |
 
-## 3. Fotografia da fila V2
+## 3. Fotografia inicial da fila V2
 
-A consulta integral à fila de desenvolvimento encontrou 691 linhas:
+A consulta integral inicial encontrou 691 linhas:
 
 | Dataset na fila | Total | `pending` | `needs_source` |
 |---|---:|---:|---:|
@@ -49,9 +49,7 @@ A consulta integral à fila de desenvolvimento encontrou 691 linhas:
 | `property` | 17 | 3 | 14 |
 | **Total** | **691** | **556** | **135** |
 
-Nesta fotografia não foram encontrados registos nos estados `needs_info`, `approved_for_editorial`, `rejected` ou `duplicate`.
-
-Os 691 registos não são todos aprovados: 135 estão explicitamente em `needs_source`. A existência de um registo na fila não valida a fonte, o contacto ou a publicação.
+Nesta fotografia não foram encontrados registos nos estados `needs_info`, `approved_for_editorial`, `rejected` ou `duplicate`. Os 691 registos não eram todos aprovados: 135 estavam em `needs_source`.
 
 ## 4. Qualidade e limites da correspondência
 
@@ -78,7 +76,24 @@ A matriz detalhada contém 1.017 linhas, com:
 
 Ficheiro: `docs/reconciliacao-completa-1017-vs-691-detalhada.csv`.
 
-## 6. Próxima etapa segura — preparação de importação incremental
+## 6. Implementação no ambiente de desenvolvimento
+
+Foram carregadas **874 referências** na fila privada, com chave estável e idempotente `CAT1017:<source_id>`. A seleção incluiu os 849 sem correspondência forte e os 25 casos ambíguos (23 por telefone e 2 por nome semelhante). As 143 correspondências por nome exato não foram reinseridas como novos registos; permanecem associadas aos candidatos existentes através da matriz de reconciliação.
+
+| Estado atribuído às 874 novas referências | Total | Regra aplicada |
+|---|---:|---|
+| `pending` | 535 | Referências com telefone ou email e sem correspondência forte/ambiguidade |
+| `needs_source` | 97 | Website como único contacto; validar se é funcional e pertence à entidade |
+| `needs_info` | 242 | 217 sem contacto na matriz + 25 casos ambíguos |
+| **Total importado** | **874** | |
+
+Distribuição dos novos registos: `prospecting` 760, `research` 15, `property` 99. O campo `source_label` preserva o conjunto original e as notas guardam a classe de reconciliação e os IDs candidatos, sem modificar as notas dos 691 registos anteriores.
+
+**Verificação posterior:** 1.565 linhas no total; 874 com prefixo `CAT1017:`; 1.565 chaves de origem distintas; zero linhas malformadas. Estados globais: 1.091 `pending`, 232 `needs_source`, 242 `needs_info`. RLS continua ativa na tabela. A importação foi feita em lotes de até 100 linhas com `ON CONFLICT DO NOTHING`.
+
+Seed reproduzível guardado em `supabase/seeds/national-directory-candidates-1017.sql`.
+
+## 7. Próxima etapa segura — revisão e integração editorial
 
 Antes de qualquer escrita, é necessário produzir um plano de decisão por registo:
 1. **Já representado**: correspondência nominal confirmada com identidade, atividade e localização compatíveis.
@@ -91,13 +106,13 @@ A lista de 849 sem correspondência forte deve ser examinada por grupos e por ev
 
 A integração deverá usar uma chave idempotente própria e estável, por exemplo `source_dataset + source_record_id`, depois de reconciliar e fixar os IDs canónicos. A matriz de origem usa atualmente IDs compostos diferentes dos IDs da fila; não se deve improvisar uma migração baseada apenas no nome.
 
-## 7. Salvaguardas
+## 8. Salvaguardas
 
-- Consulta somente leitura no Supabase de desenvolvimento.
-- Nenhuma alteração à fila dos 691 registos.
-- Nenhuma importação das 1.017 referências.
+- A fila original de 691 registos foi preservada; os novos registos foram adicionados com prefixo próprio.
+- Nenhuma das 874 referências importadas foi publicada automaticamente.
 - Nenhuma escrita no Supabase de produção.
-- Nenhuma publicação pública, fusão, eliminação, alteração de anúncios, pagamentos ou reservas.
-- PR #105 continua Draft e não merged.
+- Nenhuma fusão, eliminação, alteração de anúncios, pagamentos ou reservas.
+- RLS permanece ativa; o acesso continua condicionado pelas políticas de administração Conecta.
+- PR #105 e PR #102 continuam Draft; nenhum merge nem deployment de produção foi executado.
 
-**Conclusão:** a comparação integral está agora documentada linha a linha. O próximo passo não é importar os 849 sem par; é aprovar as decisões de identidade e gerar um plano idempotente apenas para candidatos realmente novos e suficientemente documentados.
+**Conclusão:** a reconciliação integral está documentada e os 874 casos sem correspondência forte ou ambíguos estão agora disponíveis para revisão privada no Supabase de desenvolvimento. As 143 correspondências nominais não foram duplicadas. O passo seguinte é validar a experiência do painel administrativo e rever os casos em lote, sem publicar automaticamente.
