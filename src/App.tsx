@@ -1601,10 +1601,8 @@ export default function App() {
   const [listings, setListings] = useState<Listing[]>(INITIAL_LISTINGS);
   const [featuredPromotions, setFeaturedPromotions] = useState<Array<{ id: string; listing_id: string; owner_id: string; amount_cve: number; duration_days: number; status: string; bank?: "BCA" | "BCN" | null; payment_code?: string | null; payment_reference: string | null; admin_note: string | null; created_at: string; featured_until: string | null }>>([]);
   const [featuredPromotionBusy, setFeaturedPromotionBusy] = useState<string | null>(null);
-  const [featuredActionFeedback, setFeaturedActionFeedback] = useState<{ listingId: string; message: string } | null>(null);
   const [verificationBusy, setVerificationBusy] = useState<string | null>(null);
   const [verificationFeedback, setVerificationFeedback] = useState<{ listingId: string; message: string } | null>(null);
-  const [featuredSchemaAvailable, setFeaturedSchemaAvailable] = useState(false);
   const [auditLogs, setAuditLogs] = useState<string[]>([]);
   const [authUser, setAuthUser] = useState<User | null>(null);
   const [authLoading, setAuthLoading] = useState(true);
@@ -1683,10 +1681,6 @@ export default function App() {
         try { routeId = decodeURIComponent(routeMatch[1]); } catch { routeId = routeMatch[1]; }
         const routeListing = loadedListings.find((item) => item.id === routeId && item.listingStatus === "published");
         if (routeListing) setSelectedListing(routeListing);
-      }
-      if (authUser) {
-        const { error: featuredColumnError } = await supabase.from("listings").select("is_featured").limit(1);
-        if (active) setFeaturedSchemaAvailable(!featuredColumnError);
       }
       if (loadedListings.length) {
         const { data: mediaRows } = await supabase.from("listing_media").select("id, listing_id, media_url, media_type, sort_order").in("listing_id", loadedListings.map((item) => item.id));
@@ -1950,7 +1944,6 @@ export default function App() {
       return true;
     });
     filtered.sort((a, b) => {
-      if (a.isFeatured !== b.isFeatured) return a.isFeatured ? -1 : 1;
       if (query.trim()) {
         const aMatch = getSearchMatch(query, [a.title, a.description, a.category, a.subcategory]);
         const bMatch = getSearchMatch(query, [b.title, b.description, b.category, b.subcategory]);
@@ -2287,54 +2280,6 @@ export default function App() {
     if (error) { setEditFeedback("Não foi possível voltar a publicar. Confirme fotografia, localização e contacto: " + error.message); return; }
     setListings((previous) => previous.map((current) => current.id === item.id ? { ...current, listingStatus: "published" } : current));
     setEditFeedback("O anúncio voltou a estar publicado.");
-  }
-
-  async function toggleListingFeatured(item: Listing) {
-    if (!authUser) {
-      setFeaturedActionFeedback({ listingId: item.id, message: "A sua sessão expirou. Entre novamente para destacar anúncios." });
-      return;
-    }
-    if (!canAdmin) {
-      setFeaturedActionFeedback({ listingId: item.id, message: "A sua conta não está a ser reconhecida como administradora. Atualize a página e entre novamente." });
-      return;
-    }
-    if (!featuredSchemaAvailable) {
-      setFeaturedActionFeedback({ listingId: item.id, message: "As colunas de destaque não foram reconhecidas. Atualize a página; se o problema continuar, contacte o suporte." });
-      return;
-    }
-    if (item.listingStatus !== "published") {
-      setFeaturedActionFeedback({ listingId: item.id, message: "Só é possível destacar anúncios publicados." });
-      return;
-    }
-
-    const nextFeatured = !item.isFeatured;
-    const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
-    setFeaturedPromotionBusy(item.id);
-    setFeaturedActionFeedback({ listingId: item.id, message: nextFeatured ? "Pedido recebido: a ativar o destaque premium…" : "Pedido recebido: a remover o destaque premium…" });
-    try {
-      const { data, error } = await supabase
-        .from("listings")
-        .update({ is_featured: nextFeatured, featured_until: nextFeatured ? expiresAt : null, ...(nextFeatured ? { expires_at: expiresAt } : {}) })
-        .eq("id", item.id)
-        .select("id, is_featured")
-        .maybeSingle();
-
-      if (error || !data) {
-        setFeaturedActionFeedback({ listingId: item.id, message: "Não foi possível atualizar o destaque: " + (error?.message || "nenhum registo foi atualizado. Verifique as permissões e a sessão.") });
-        return;
-      }
-
-      setListings((previous) => previous.map((current) =>
-        current.id === item.id ? { ...current, isFeatured: data.is_featured === true } : current
-      ));
-      const action = nextFeatured ? "recebeu destaque premium" : "perdeu o destaque premium";
-      addAudit(`Anúncio ${item.id} ${action} por ${authUser.email || "administrador"}.`);
-      setFeaturedActionFeedback({ listingId: item.id, message: nextFeatured ? "Destaque premium ativado durante 30 dias." : "Destaque premium removido." });
-    } catch (error) {
-      setFeaturedActionFeedback({ listingId: item.id, message: "Ocorreu um erro inesperado ao atualizar o destaque: " + (error instanceof Error ? error.message : String(error)) });
-    } finally {
-      setFeaturedPromotionBusy(null);
-    }
   }
 
   async function toggleListingVerification(item: Listing) {
@@ -2939,7 +2884,7 @@ export default function App() {
                       }}
                     >
               {categoryListings.map((ad) => (
-                <article key={ad.id} className={`listing-card${ad.isFeatured ? " listing-card-featured" : ""}`} style={cardStyle}>
+                <article key={ad.id} className="listing-card" style={cardStyle}>
                   <ListingGallery
                     title={ad.title}
                     images={(mediaByListing[ad.id] || []).filter((media) => media.type === "image").sort((a, b) => a.sort - b.sort)}
@@ -2950,7 +2895,6 @@ export default function App() {
                   <div className="listing-card-content" style={{ padding: "1.1rem", display: "flex", flexDirection: "column", gap: "0.65rem", flex: 1 }}>
                     <div className="listing-card-categories" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                       <span style={{ padding: "0.32rem 0.65rem", borderRadius: 999, background: "rgba(96,165,250,0.14)", border: "1px solid rgba(96,165,250,0.28)", color: "#BFDBFE", fontSize: "0.76rem", fontWeight: 750 }}>{t(ad.category)}</span>
-                      {ad.isFeatured && <span className="listing-featured-badge"><span aria-hidden="true">✦</span> {t("EM DESTAQUE")}</span>}
                       {ad.isVerified && <span title="A equipa do CaboVerde Conecta verificou os elementos indicados neste anúncio." style={{ display: "inline-flex", alignItems: "center", gap: ".3rem", padding: ".3rem .58rem", borderRadius: 999, background: "rgba(16,185,129,.14)", border: "1px solid rgba(52,211,153,.55)", color: "#6EE7B7", fontSize: ".72rem", fontWeight: 850, whiteSpace: "nowrap" }}><span aria-hidden="true">✓</span> {t("ANÚNCIO VERIFICADO")}</span>}
                       {query.trim() && getSearchMatch(query, [ad.title, ad.description, ad.category, ad.subcategory, ad.island, ad.municipality]) === "related" && <span title={t(getRelatedSearchReason(query))} style={{ padding: ".3rem .58rem", borderRadius: 999, background: "rgba(251,191,36,.12)", border: "1px solid rgba(251,191,36,.38)", color: "#FDE68A", fontSize: ".7rem", fontWeight: 800 }}>{t("Alternativa relacionada")}</span>}
                       {clockNow - new Date(ad.createdAt).getTime() < 86_400_000 && clockNow >= new Date(ad.createdAt).getTime() && <span style={{ padding: ".28rem .6rem", borderRadius: 999, background: "#FACC15", color: "#172033", fontSize: ".7rem", fontWeight: 900 }} >{t("Novo anúncio")}</span>}
@@ -3520,18 +3464,6 @@ export default function App() {
                       {verificationBusy === item.id ? "A processar…" : item.isVerified ? "Retirar selo de verificado" : "Marcar como verificado"}
                     </button>
                     {verificationFeedback?.listingId === item.id && <div role="status" aria-live="polite" style={{ flexBasis: "100%", padding: ".65rem .8rem", borderRadius: 8, border: "1px solid rgba(45,212,191,.35)", background: "rgba(13,148,136,.12)", color: "#99F6E4", fontSize: ".84rem" }}>{verificationFeedback.message}</div>}
-                    <button
-                      type="button"
-                      disabled={!featuredSchemaAvailable || item.listingStatus !== "published" || featuredPromotionBusy === item.id}
-                      title={!featuredSchemaAvailable ? "As colunas de destaque não foram reconhecidas." : item.listingStatus !== "published" ? "Só anúncios publicados podem ser destacados." : undefined}
-                      onClick={() => void toggleListingFeatured(item)}
-                      style={{ ...actionBtnStyle("#B8860B"), opacity: !featuredSchemaAvailable || item.listingStatus !== "published" || featuredPromotionBusy === item.id ? 0.55 : 1, cursor: !featuredSchemaAvailable || item.listingStatus !== "published" || featuredPromotionBusy === item.id ? "not-allowed" : "pointer" }}
-                    >
-                      {featuredPromotionBusy === item.id ? "A processar…" : item.isFeatured ? "Retirar destaque premium" : "Destacar anúncio"}
-                    </button>
-                    {featuredActionFeedback?.listingId === item.id && <div role="status" aria-live="polite" style={{ flexBasis: "100%", padding: "0.65rem 0.8rem", borderRadius: 8, border: "1px solid rgba(253,230,138,.45)", background: "rgba(120,85,10,.18)", color: "#FDE68A", fontSize: ".84rem", lineHeight: 1.45 }}>{featuredActionFeedback.message}</div>}
-                    {!featuredSchemaAvailable && <span style={{ flexBasis: "100%", color: "#FCA5A5", fontSize: ".8rem" }}>Destaque indisponível: as colunas de destaque não foram reconhecidas.</span>}
-                    {item.listingStatus !== "published" && <span style={{ flexBasis: "100%", color: "#FCA5A5", fontSize: ".8rem" }}>Este anúncio não está publicado; só anúncios publicados podem receber destaque.</span>}
                     <button
                       type="button"
                       onClick={() => updatePaymentAndListing(item.id, "confirmed", "published")}
