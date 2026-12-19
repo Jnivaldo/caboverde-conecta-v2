@@ -1,0 +1,120 @@
+# Auditoria e reconciliação do catálogo nacional — 1.017 referências
+
+Data da auditoria: 19/12/2026
+
+## Objetivo
+
+Preservar o catálogo nacional consolidado na investigação anterior e preparar a sua integração na V2 através da fila privada de revisão. Este documento é uma auditoria de proveniência e contagens; não é uma ordem de importação nem uma autorização para publicar referências.
+
+## Composição confirmada do catálogo de trabalho
+
+A PR #25 do repositório histórico `Jnivaldo/CaboVerdeConecta` documenta 1.017 referências brutas, antes da deduplicação:
+
+| Conjunto | Registos |
+|---|---:|
+| Alojamento | 372 |
+| Restaurantes | 247 |
+| Transportes | 46 |
+| Construção, fornecedores e empresas do setor | 117 |
+| Pesquisa imobiliária de imóveis | 17 |
+| **Subtotal estruturado** | **799** |
+| Candidatos adicionais de pesquisa nacional | 119 |
+| Empresas/agências imobiliárias | 82 |
+| Perfis/candidatos profissionais imobiliários | 17 |
+| **Total bruto de trabalho** | **1.017** |
+
+Os 117 registos de construção e cadeia de fornecimento são compostos por:
+- constructionDirectory: 79
+- constructionMaterialSuppliers: 17
+- constructionSmallBusinesses: 14
+- constructionNationalLeaders: 3
+- constructionSectorCompanies: 4
+
+Os 99 registos imobiliários adicionais provêm da PR #24:
+- 82 empresas e fontes imobiliárias;
+- 17 perfis/candidatos profissionais.
+
+## Ficheiros e proveniência histórica
+
+Repositório histórico: `Jnivaldo/CaboVerdeConecta`
+
+- PR #25: `https://github.com/Jnivaldo/CaboVerdeConecta/pull/25`
+- PR #24: `https://github.com/Jnivaldo/CaboVerdeConecta/pull/24`
+- Branch de consolidação: `feat/national-directory-consolidation`
+- Branch do diretório imobiliário: `feat/imobiliarias-directory`
+
+Ficheiros de origem identificados:
+- `lib/public-directory-data.ts`
+- `lib/construction-directory-data.ts`
+- `lib/construction-material-suppliers.ts`
+- `lib/construction-national-leaders.ts`
+- `lib/construction-sector-companies.ts`
+- `lib/property-directory-data.ts`
+- `lib/national-directory-research-leads.ts`
+- `lib/national-directory-master.ts`
+- `lib/national-directory-catalogue.ts`
+- `lib/real-estate-agencies.ts` (branch `feat/imobiliarias-directory`)
+
+A coleção unificada histórica preserva IDs e fontes. A documentação da PR #25 declara expressamente que os 1.017 são contagem bruta anterior à deduplicação e que nenhum candidato deve ser publicado automaticamente.
+
+## Estado da fila privada já preparada na V2
+
+Repositório V2: `Jnivaldo/caboverde-conecta-v2`
+
+A migração `supabase/migrations/20261219194500_national_directory_review_queue.sql`, na branch `feat/v2-national-directory-consolidation`, contém um seed de 691 referências:
+
+| Origem na fila V2 | Registos |
+|---|---:|
+| prospecting | 570 |
+| research | 104 |
+| property | 17 |
+| **Total** | **691** |
+
+A migração foi aplicada apenas no projeto Supabase de desenvolvimento, segundo o registo de validação da PR #102. Não foi aplicada em produção. A fila tem RLS e é privada a administradores Conecta ativos. A aprovação editorial não publica automaticamente fichas.
+
+## Diferença a reconciliar — não assumir ausência sem comparar
+
+A diferença aritmética entre 1.017 e 691 é 326 referências. Isto **não prova** que existam exatamente 326 registos ausentes: os conjuntos podem conter sobreposições, fontes repetidas, registos com identificadores diferentes ou entidades representadas em mais de uma investigação.
+
+A reconciliação deve comparar cada registo por:
+1. identificador de origem e conjunto original;
+2. nome normalizado, sem eliminar o nome original;
+3. ilha e município;
+4. telefone e email;
+5. URL da fonte;
+6. categoria e natureza do registo.
+
+O resultado deve classificar cada correspondência como:
+- já representado na fila V2;
+- novo registo para a fila;
+- possível duplicado para decisão humana;
+- dados contraditórios que exigem confirmação;
+- referência sem fonte suficiente.
+
+Não fazer fusão ou eliminação automática. Preservar em particular as referências com conflito de ilha/contacto, incluindo os casos conhecidos de entidades com nomes semelhantes.
+
+## Regras editoriais e de publicação
+
+- Alojamento, restaurantes, transportes, empresas, fornecedores e profissionais são referências de diretório, não anúncios colocados por utilizadores.
+- Os 119 candidatos adicionais de pesquisa mantêm estado não verificado e visibilidade pública falsa.
+- Os 17 candidatos imobiliários históricos permanecem na fila privada até revisão.
+- As 82 empresas/agências e 17 perfis profissionais do diretório imobiliário não devem ser apresentados como licenciados/ativos apenas por constarem de uma fonte pública histórica. Para mediação imobiliária, validar a situação e o enquadramento legal junto da fonte competente.
+- Não copiar fotografias, descrições ou anúncios de terceiros sem autorização.
+- Não converter referências externas em anúncios, reservas, pagamentos ou contas.
+- A publicação pública exige validação editorial explícita e revisão de cada registo.
+
+## Próximos passos técnicos
+
+1. Extrair a lista de identificadores e nomes já existentes nos 691 registos da fila V2.
+2. Reconciliar os 1.017 registos históricos contra essa lista e produzir um relatório de correspondências/duplicados.
+3. Preparar uma migração incremental idempotente apenas com os registos comprovadamente novos, mantendo `(source_dataset, source_record_id)` estável.
+4. Testar a migração e RLS exclusivamente no Supabase de desenvolvimento.
+5. Verificar contagens e amostras por categoria/ilha antes de solicitar aprovação para qualquer passo posterior.
+
+## Limites desta etapa
+
+- Nenhuma escrita foi feita na base de dados de produção.
+- Nenhum anúncio ou referência foi publicado.
+- Nenhuma migração foi aplicada em produção.
+- Nenhum registo foi fundido ou apagado.
+- O backup Supabase e a cópia independente dos objetos Storage ainda precisam de confirmação verificável antes de qualquer operação de escrita em produção.
