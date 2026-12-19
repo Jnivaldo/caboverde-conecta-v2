@@ -82,14 +82,16 @@ Foram carregadas **874 referências** na fila privada, com chave estável e idem
 
 | Estado atribuído às 874 novas referências | Total | Regra aplicada |
 |---|---:|---|
-| `pending` | 535 | Referências com telefone ou email e sem correspondência forte/ambiguidade |
-| `needs_source` | 97 | Website como único contacto; validar se é funcional e pertence à entidade |
-| `needs_info` | 242 | 217 sem contacto na matriz + 25 casos ambíguos |
+| `pending` | 535 | Referências com telefone/email e localização registada, sem correspondência forte/ambiguidade |
+| `needs_source` | 2 | Website como único contacto, mas localização disponível; validar funcionamento e atribuição |
+| `needs_info` | 337 | 217 sem contacto + 25 ambiguidades + 95 perfis website-only sem localização + 4 perfis sem contacto/localização |
 | **Total importado** | **874** | |
 
-Distribuição dos novos registos: `prospecting` 760, `research` 15, `property` 99. O campo `source_label` preserva o conjunto original e as notas guardam a classe de reconciliação e os IDs candidatos, sem modificar as notas dos 691 registos anteriores.
+Distribuição dos novos registos: `prospecting` 760 (521 pending, 2 needs_source, 237 needs_info), `research` 15 (14 pending, 1 needs_info), `property` 99 (todos needs_info). O campo `source_label` preserva o conjunto original e as notas guardam a classe de reconciliação e os IDs candidatos, sem modificar as notas dos 691 registos anteriores.
 
-**Verificação posterior:** 1.565 linhas no total; 874 com prefixo `CAT1017:`; 1.565 chaves de origem distintas; zero linhas malformadas. Estados globais: 1.091 `pending`, 232 `needs_source`, 242 `needs_info`. RLS continua ativa na tabela. A importação foi feita em lotes de até 100 linhas com `ON CONFLICT DO NOTHING`.
+**Correção de qualidade geográfica:** a verificação direta das 1.017 linhas encontrou 99 referências sem ilha, município e localização preenchidos — todas no conjunto `realEstateProfiles`. A informação anterior de que todos os 1.017 tinham localização estava incorreta. Por isso, os 99 perfis foram colocados em `needs_info`, mesmo quando têm website, até ser recolhida uma localização identificável. Apenas 2 outros registos com website como único contacto e localização presente ficaram em `needs_source`.
+
+**Verificação posterior:** 1.565 linhas no total; 874 com prefixo `CAT1017:`; 1.565 chaves de origem distintas; zero linhas malformadas. Estados globais após correção geográfica: 1.091 `pending`, 137 `needs_source`, 337 `needs_info`. RLS continua ativa na tabela. A importação foi feita em lotes de até 100 linhas com `ON CONFLICT DO NOTHING`.
 
 Seed reproduzível guardado em `supabase/seeds/national-directory-candidates-1017.sql`.
 
