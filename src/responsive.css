@@ -1600,3 +1600,21 @@ main .premium-showcase-card .premium-showcase-content .premium-price {
   line-height: 1.3 !important;
   font-weight: 800 !important;
 }
+
+/* V2 commercial model: no individual Premium listing showcase or featured carousel. */
+main .premium-showcase,
+main .premium-carousel,
+main .premium-showcase-track,
+main .premium-showcase-card {
+  display: none !important;
+}
+main article.listing-card-featured {
+  border: 1px solid rgba(181,195,216,0.16) !important;
+  animation: none !important;
+  box-shadow: none !important;
+}
+main article.listing-card .listing-featured-badge,
+main article.listing-card [class*="featured-ribbon"],
+main article.listing-card [class*="premium-ribbon"] {
+  display: none !important;
+}
