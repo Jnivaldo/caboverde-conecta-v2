@@ -2595,14 +2595,14 @@ export default function App() {
               />
             </React.Suspense>
 
-            <section aria-label={t("Página Profissional Premium")} style={{ margin: "0 auto 1.5rem", padding: "clamp(1.05rem, 3vw, 1.5rem)", borderRadius: 18, border: "1px solid rgba(56,214,160,.28)", background: "linear-gradient(125deg,#10182A 0%,#14233D 62%,#102A35 100%)", boxShadow: "0 16px 36px rgba(0,0,0,.2)", display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", alignItems: "center", gap: "1rem" }}>
+            <section className="professional-page-promo" aria-label={t("Página Profissional Premium")} style={{ margin: "0 auto 1.5rem", padding: "clamp(1.05rem, 3vw, 1.5rem)", borderRadius: 18, border: "1px solid rgba(56,214,160,.28)", background: "linear-gradient(125deg,#10182A 0%,#14233D 62%,#102A35 100%)", boxShadow: "0 16px 36px rgba(0,0,0,.2)", display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", alignItems: "center", gap: "1rem" }}>
               <div>
                 <div style={{ color: "#6EE7B7", fontSize: ".73rem", fontWeight: 850, letterSpacing: ".13em", textTransform: "uppercase", marginBottom: ".4rem" }}>{t("Página Profissional Premium")}</div>
                 <h2 style={{ color: "#F8FAFC", fontSize: "clamp(1.2rem,2.8vw,1.65rem)", lineHeight: 1.2, margin: "0 0 .4rem", fontWeight: 850 }}>{t("Página Premium para empresas e profissionais.")}</h2>
               </div>
               <div style={{ display: "grid", justifyItems: "end", gap: ".55rem" }}>
                 <strong style={{ color: "#6EE7B7", fontSize: "clamp(1.35rem,3vw,1.9rem)", whiteSpace: "nowrap", letterSpacing: "-.04em" }}>{t("2.000 CVE / mês")}</strong>
-                <button type="button" onClick={() => setTab("account")} style={{ border: "1px solid #38D6A0", borderRadius: 10, background: "#38D6A0", color: "#08251D", padding: ".7rem .9rem", fontWeight: 850, cursor: "pointer" }}>{t("Conhecer a Página Profissional")}</button>
+                <button type="button" onClick={() => setTab("account")} style={{ border: "1px solid #38D6A0", borderRadius: 10, background: "#38D6A0", color: "#08251D", padding: ".7rem .9rem", fontWeight: 850, cursor: "pointer" }}>{t("Ver Página Profissional")}</button>
               </div>
             </section>
           </>
