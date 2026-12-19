@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from "react";
+import ConectaAIAdvisor from "./ConectaAIAdvisor";
 
 type HubTab = "consultor" | "prompts" | "academia";
 
@@ -178,6 +179,7 @@ H. Próximos três passos concretos`;
           </div>
           {generated && <div className="ai-result-enter" aria-live="polite" style={{ marginTop: 22 }}><div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 9 }}><h3 style={{ margin: 0, color: "#F8FAFC" }}>O teu prompt estratégico está pronto</h3><button type="button" className="ai-primary" style={{ ...primaryButton, minHeight: 40, padding: "8px 12px" }} onClick={() => void copyText(generated)}>⧉ {copied ? "Copiado" : "Copiar prompt"}</button></div><div className="ai-prompt">{generated}</div><p className="ai-muted">Cola este texto no ChatGPT, Gemini, Claude ou noutra ferramenta de IA. A primeira versão do Conecta AI prepara prompts; a ligação direta a um modelo de IA será uma etapa posterior.</p></div>}
         </section>
+        <ConectaAIAdvisor sector={sector} challenge={challenge} goal={goal} context={context} />
       )}
 
       {activeTab === "prompts" && (
