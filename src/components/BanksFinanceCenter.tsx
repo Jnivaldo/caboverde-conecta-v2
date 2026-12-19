@@ -283,7 +283,52 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
   }
 
   return (
-    <div style={{ color: "#E2E8F0", display: "grid", gap: "1.8rem" }}>
+    <div className="finance-premium" style={{ color: "#E2E8F0", display: "grid", gap: "1.8rem" }}>
+      <style>{`
+        .finance-premium { --finance-ink:#F8FAFC; --finance-muted:#C7D4E5; --finance-line:rgba(148,163,184,.28); }
+        .finance-premium > section { border-radius:22px !important; }
+        .finance-premium > section:first-of-type {
+          position:relative; overflow:hidden; border:1px solid rgba(125,211,252,.28) !important;
+          background:radial-gradient(ellipse at 88% 8%,rgba(45,212,191,.22),transparent 34%),linear-gradient(125deg,#071629 0%,#102B49 58%,#123B45 100%) !important;
+          box-shadow:0 24px 60px rgba(2,8,23,.28),inset 0 1px 0 rgba(255,255,255,.08) !important;
+        }
+        .finance-premium > section:first-of-type h1 { max-width:850px; text-wrap:balance; }
+        .finance-premium > section:first-of-type p { max-width:760px; font-size:clamp(1rem,1.7vw,1.12rem) !important; color:#D8E6F5 !important; }
+        .finance-premium article {
+          border:1px solid rgba(148,163,184,.26) !important; border-radius:18px !important;
+          background:linear-gradient(155deg,rgba(25,43,67,.98),rgba(13,27,46,.98)) !important;
+          box-shadow:0 12px 30px rgba(2,8,23,.16),inset 0 1px 0 rgba(255,255,255,.035) !important;
+          transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+        }
+        .finance-premium article:hover { transform:translateY(-2px); border-color:rgba(94,234,212,.48) !important; box-shadow:0 18px 36px rgba(2,8,23,.24) !important; }
+        .finance-premium button { transition:transform .18s ease,filter .18s ease,box-shadow .18s ease; }
+        .finance-premium button:hover { filter:brightness(1.08); }
+        .finance-premium button:focus-visible,.finance-premium a:focus-visible,.finance-premium input:focus-visible {
+          outline:3px solid #67E8F9; outline-offset:3px;
+        }
+        .finance-premium input:not([type="checkbox"]) { border:1px solid rgba(148,190,220,.42) !important; background:#09182B !important; box-shadow:inset 0 1px 2px rgba(0,0,0,.2); }
+        .finance-premium input::placeholder { color:#91A7C0 !important; }
+        .finance-premium table { border-collapse:separate !important; border-spacing:0; }
+        .finance-premium th,.finance-premium td { border-color:rgba(148,163,184,.22) !important; }
+        .finance-premium tbody tr:nth-child(even) { background:rgba(148,163,184,.045); }
+        .finance-premium tbody tr:hover { background:rgba(45,212,191,.055); }
+        .finance-premium a { text-underline-offset:3px; }
+        .finance-premium section[aria-labelledby="finance-simulator-title"] {
+          background:radial-gradient(ellipse at 100% 0%,rgba(45,212,191,.13),transparent 38%),linear-gradient(145deg,#10263D,#0B1A2D) !important;
+          border:1px solid rgba(94,234,212,.42) !important; box-shadow:0 20px 48px rgba(2,8,23,.22) !important;
+        }
+        @media (max-width:640px) {
+          .finance-premium { gap:1.15rem !important; }
+          .finance-premium > section:first-of-type { padding:1.15rem !important; }
+          .finance-premium > section:first-of-type h1 { font-size:2.15rem !important; line-height:1.04 !important; }
+          .finance-premium article { border-radius:15px !important; }
+          .finance-premium table { min-width:640px !important; }
+        }
+        @media (prefers-reduced-motion:reduce) {
+          .finance-premium article,.finance-premium button { transition:none !important; }
+          .finance-premium article:hover { transform:none; }
+        }
+      `}</style>
       <section style={{ ...cardStyle, padding: "clamp(1.2rem, 3.5vw, 2rem)", background: "radial-gradient(circle at 88% 12%, rgba(56,214,160,.16), transparent 34%), linear-gradient(135deg,#101B2F 0%,#152B43 65%,#102B35 100%)" }}>
         <div style={{ color: "#6EE7B7", fontSize: ".74rem", fontWeight: 850, letterSpacing: ".16em", textTransform: "uppercase" }}>CABOVERDE CONECTA · SERVIÇOS FINANCEIROS</div>
         <h1 style={{ margin: ".55rem 0 .7rem", color: "#F8FAFC", fontSize: "clamp(2rem, 5vw, 3.25rem)", lineHeight: 1.02, letterSpacing: "-.055em", fontWeight: 900 }}>Bancos &amp; Financiamento</h1>
