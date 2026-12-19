@@ -11,7 +11,7 @@ Cumpre o mínimo quando há nome identificável, pelo menos um meio de contacto 
 
 ## Resultado consolidado desta ronda
 
-Foram pesquisadas dez referências do catálogo. Uma cumpre o mínimo com a evidência pública encontrada; as restantes ficam pendentes por não ter sido possível atribuir, com segurança, contacto e localização à entidade exata.
+Foram pesquisadas dez referências do catálogo. Uma cumpre o mínimo com a evidência pública encontrada; as outras nove ficam pendentes por não ter sido possível atribuir, com segurança, contacto e localização à entidade exata.
 
 | Referência | Evidência pública encontrada | Resultado |
 |---|---|---|
@@ -22,7 +22,6 @@ Foram pesquisadas dez referências do catálogo. Uma cumpre o mínimo com a evid
 | CV Accommodation — Mediação Imobiliária e Administração de Condomínios | IGOTCI fevereiro de 2026 identifica a entidade, NIF 285088002 e município Sal; Boletim Oficial de 2021 documenta a denominação e sede em Santa Maria, Sal. Não foi confirmado contacto operacional atual nesta passagem | Pendente de contacto; divergência histórica de NIF/identificador deve ser preservada para reconciliação |
 | IM MOBILIARIA — Mediação Imobiliária e Representações, Lda | IGOTCI fevereiro de 2026 identifica NIF 285856509 e município Praia; não foi confirmada nesta passagem uma fonte de contacto atribuível com segurança à mesma entidade | Pendente de contacto e reconciliação do NIF |
 | FAROL — Mediação Imobiliária, Lda | IGOTCI fevereiro de 2026 identifica NIF 286094807 e município São Vicente; sem contacto operacional confirmado nesta passagem | Pendente |
-| YPCV — Mediação Imobiliária, Sociedade Unipessoal, Lda | Ver entrada YPCV acima; não criar segundo registo para a mesma referência | Contabilizada como uma única referência |
 | C.S.I SOLUTION E MEDIAÇÃO IMOBILIÁRIA, S.A. | IGOTCI fevereiro de 2026 identifica NIF 287336999 e município Praia; sem contacto operacional confirmado nesta passagem | Pendente |
 | Mediação e Imobiliária Global, Lda | IGOTCI fevereiro de 2026 identifica NIF 285094106 e município Praia; sem contacto operacional confirmado nesta passagem | Pendente |
 | LM Serviços de Mediações Imobiliária | Não foi encontrada nesta passagem uma fonte primária que associe contacto operacional e localização à entidade exata | Pendente |
