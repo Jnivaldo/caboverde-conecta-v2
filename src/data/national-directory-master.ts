@@ -13,7 +13,6 @@ import type { ConstructionDirectoryRecord } from "./construction-directory-data"
 import { constructionMaterialSuppliers } from "./construction-material-suppliers";
 import { constructionSmallBusinesses, constructionNationalLeaders } from "./construction-national-leaders";
 import { constructionSectorCompanies } from "./construction-sector-companies";
-import { propertyDirectoryEntries } from "./property-directory-data";
 
 export type NationalDirectoryKind =
   | "accommodation"
@@ -175,7 +174,6 @@ export const nationalDirectoryMaster: NationalDirectoryEntry[] = [
   ...restaurantEntries,
   ...transportEntries,
   ...constructionEntries,
-  ...propertyDirectoryEntries,
 ];
 
 export const nationalDirectorySourceCounts = {
@@ -183,7 +181,8 @@ export const nationalDirectorySourceCounts = {
   restaurants: restaurantEntries.length,
   transport: transportEntries.length,
   construction: constructionEntries.length,
-  propertyResearch: propertyDirectoryEntries.length,
+  // Private property candidates are seeded into the protected Supabase review queue, not shipped to browsers.
+  propertyResearch: 17,
   total: nationalDirectoryMaster.length,
 };
 
