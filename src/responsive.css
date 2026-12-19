@@ -1604,3 +1604,58 @@ main article.listing-card [class*="featured-ribbon"],
 main article.listing-card [class*="premium-ribbon"] {
   display: none !important;
 }
+
+
+/* Explore marketplace: consistent search, category and filter controls. */
+main .explore-search-panel {
+  box-shadow: 0 10px 26px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.035);
+}
+main .explore-search-panel input[type="search"] {
+  background: #F8FAFC !important;
+  color: #0F172A !important;
+  border: 1px solid #CBD5E1 !important;
+  font-weight: 650 !important;
+}
+main .explore-search-panel input[type="search"]::placeholder {
+  color: #64748B !important;
+  opacity: 1;
+}
+main .explore-search-panel input[type="search"]:focus-visible,
+main .listing-search-filters select:focus-visible,
+main .listing-search-filters input:focus-visible,
+main .marketplace-category-rail > button:focus-visible {
+  outline: 3px solid #38D6A0 !important;
+  outline-offset: 3px;
+}
+main .listing-search-filters select,
+main .listing-search-filters input {
+  min-height: 46px;
+}
+main .marketplace-category-rail > button {
+  min-height: 42px;
+  font-weight: 750 !important;
+  transition: background-color .16s ease, border-color .16s ease, transform .16s ease;
+}
+main .marketplace-category-rail > button:hover {
+  border-color: rgba(110,231,183,.72) !important;
+  transform: translateY(-1px);
+}
+@media (max-width: 700px) {
+  main .explore-search-panel {
+    grid-template-columns: minmax(0,1fr) !important;
+    padding: .8rem !important;
+    gap: .55rem !important;
+  }
+  main .explore-search-panel > button {
+    width: 100%;
+    min-height: 44px;
+  }
+  main .listing-search-filters select,
+  main .listing-search-filters input {
+    font-size: 16px !important;
+  }
+  main .marketplace-category-rail {
+    margin-bottom: 1.15rem;
+    padding-bottom: .7rem;
+  }
+}
