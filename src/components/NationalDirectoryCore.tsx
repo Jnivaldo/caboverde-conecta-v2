@@ -67,7 +67,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
     const normalized = search.trim().toLocaleLowerCase("pt-PT");
     return nationalDirectoryMaster
       .filter((entry) => entry.kind === selectedKind)
-      .filter((entry) => canAdmin || entry.suggestedPublicVisibility || entry.verificationStatus === "confirmed_directly")
+      .filter((entry) => entry.suggestedPublicVisibility || entry.verificationStatus === "confirmed_directly")
       .filter((entry) => !island || entry.island === island)
       .filter((entry) => !normalized || [entry.name, entry.category, entry.island, entry.municipality, entry.location, entry.description].join(" ").toLocaleLowerCase("pt-PT").includes(normalized))
       .sort((a, b) => a.name.localeCompare(b.name, "pt"));
@@ -106,7 +106,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".7rem", flexWrap: "wrap", marginBottom: ".75rem" }}>
           <div>
             <h3 style={{ color: "#F8FAFC", fontSize: "1.12rem", margin: 0, fontWeight: 800 }}>{selectedCategory.title}</h3>
-            <p style={{ color: "#94A3B8", fontSize: ".78rem", margin: ".2rem 0 0" }}>{canAdmin ? "Catálogo de pesquisa para revisão editorial" : "Referências públicas aprovadas para consulta"}</p>
+            <p style={{ color: "#94A3B8", fontSize: ".78rem", margin: ".2rem 0 0" }}>"Referências públicas aprovadas para consulta"</p>
           </div>
           <span style={{ color: "#DCE7F5", fontSize: ".78rem", fontWeight: 750 }}>{entries.length} {canAdmin ? "registos na lista" : "fichas disponíveis"}</span>
         </div>
@@ -139,8 +139,8 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
           </div>
         ) : (
           <div style={{ border: "1px dashed rgba(148,163,184,.28)", borderRadius: 12, padding: "1rem", background: "rgba(255,255,255,.025)" }}>
-            <strong style={{ display: "block", color: "#F8FAFC", fontSize: ".9rem" }}>{canAdmin ? "Não há registos que correspondam aos filtros." : "Esta categoria está em preparação editorial."}</strong>
-            <p style={{ color: "#B5C3D8", fontSize: ".8rem", lineHeight: 1.55, margin: ".35rem 0 0" }}>{canAdmin ? "Experimente outra pesquisa ou ilha." : `${hiddenCount} referências já foram pesquisadas. Estamos a confirmar a informação antes de as disponibilizar publicamente.`}</p>
+            <strong style={{ display: "block", color: "#F8FAFC", fontSize: ".9rem" }}>{selectedKind === "property" ? "Os candidatos imobiliários estão na fila privada de revisão." : canAdmin ? "Não há registos públicos que correspondam aos filtros." : "Esta categoria está em preparação editorial."}</strong>
+            <p style={{ color: "#B5C3D8", fontSize: ".8rem", lineHeight: 1.55, margin: ".35rem 0 0" }}>{selectedKind === "property" ? `${nationalDirectorySourceCounts.propertyResearch} referências imobiliárias foram transferidas para revisão administrativa privada. Nenhuma será publicada sem confirmação e decisão editorial.` : canAdmin ? "Experimente outra pesquisa ou ilha." : `${hiddenCount} referências já foram pesquisadas. Estamos a confirmar a informação antes de as disponibilizar publicamente.`}</p>
           </div>
         )}
 
