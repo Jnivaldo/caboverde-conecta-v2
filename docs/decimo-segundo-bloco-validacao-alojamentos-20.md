@@ -31,7 +31,7 @@ Uma referência cumpre provisoriamente o critério editorial mínimo quando há 
 20. **Residencial Maravilha** — São Vicente. A referência de origem aponta para página geral de residenciais de Turismo.cv, sem ficha individual/contacto recuperado nesta ronda. **Pendente de enriquecimento.**
 
 ## Síntese do bloco
-- 10 referências cumprem provisoriamente o critério mínimo documental.
+- 9 referências cumprem provisoriamente o critério mínimo documental.
 - 2 registos são repetições de casos anteriormente analisados (Residencial Amarante e Residencial Che Guevara); não devem aumentar a contagem de entidades únicas.
 - 8 referências ficam pendentes de contacto, identidade ou confirmação documental (Hotel Miramar Fogo, Guest House Maio, Casa Sousa, Atlantic Maio Hotel, Arla Residencial Hespérides, Moreno's Residencial, Residencial Goa, Residencial Jenny e Residencial Maravilha). Nota: esta lista inclui nove nomes porque Amarante e Che Guevara são as duas repetições; o total das 20 linhas é 10 provisórios + 2 repetidos + 8 pendentes.
 - Não se fundiram Moreno's Residencial e Moreno's Boutique Hotel, nem se transferiram contactos de fichas semelhantes.
