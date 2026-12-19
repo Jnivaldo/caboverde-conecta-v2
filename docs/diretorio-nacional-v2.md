@@ -217,3 +217,12 @@ A soma 372 + 247 + 46 + 117 + 17 = 799 confirma a dimensão do catálogo estrutu
 ### Estado desta auditoria
 
 Esta atualização é documental e baseada nos ficheiros da branch `feat/v2-national-directory-consolidation`. Não altera o catálogo, não cria nem elimina registos, não executa migrações, não altera Supabase e não publica em produção. A PR #102 deve continuar Draft até à criação/teste da fila de revisão, reconciliação dos inventários pendentes e validação visual e funcional.
+
+
+### Salvaguarda adicional do bundle público — 19/12/2026
+
+A revisão do componente confirmou que o ficheiro `national-directory-research-leads.ts` estava importado diretamente em `NationalDirectoryCore`, embora a interface só utilizasse a contagem das pistas. Como o componente é executado no cliente, importar o módulo completo podia incluir os 104 registos internos (incluindo contactos) no bundle enviado ao navegador, mesmo sem os mostrar nos cartões.
+
+Foi corrigido no commit seguinte: o componente passou a utilizar apenas o metadado numérico de 104 pistas e deixou de importar o ficheiro com os respetivos registos. A lista de pistas continua preservada no repositório, mas já não é necessária para renderizar a homepage.
+
+**Limite ainda existente:** `national-directory-master.ts` continua a ser importado pelo componente público e contém registos que a interface filtra apenas no cliente. Por isso, `suggestedPublicVisibility === false` é atualmente uma regra de apresentação, não uma barreira de confidencialidade. Antes de tratar candidatos ou dados internos como confidenciais, será necessário separar os dados públicos dos dados de revisão e servir estes últimos por uma camada protegida no servidor, com autorização/RLS. Não considerar a atual filtragem visual como controlo de acesso.
