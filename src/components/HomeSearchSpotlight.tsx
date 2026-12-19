@@ -25,6 +25,7 @@ export default function HomeSearchSpotlight({
   categories,
   islands,
   language = "pt",
+  onSearch,
 }: HomeSearchSpotlightProps) {
 
   const translations: Record<string, Record<string, string>> = {
