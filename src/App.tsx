@@ -2573,7 +2573,7 @@ export default function App() {
                 }}
                 onSelectMunicipality={(nextMunicipality) => {
                   setMunicipality(nextMunicipality);
-                  document.getElementById("public-listings-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                  setTab("explore");
                 }}
               />
             </React.Suspense>
