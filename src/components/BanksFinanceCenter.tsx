@@ -113,6 +113,33 @@ const offers: BankOffer[] = [
     url: "https://ecobank.com/cv/personal-banking/products-services/loans", checkedAt: "19/12/2026",
   },
   {
+    bankId: "bai", purposeId: "emigrantes", title: "Soluções BAI Nha Terra para Emigrantes",
+    rate: "Taxas específicas do crédito habitação emigrante: confirmar com o BAI; a página pública não apresenta TAN/TAEG.",
+    amount: "A confirmar com o banco",
+    term: "A confirmar com o banco",
+    conditions: "A Conta BAI Nha Terra dá acesso a Crédito Habitação Emigrante. Para adesão à conta, o banco pede prova de vínculo laboral e residência no estrangeiro (ou declaração consular), passaporte e contactos atualizados.",
+    costs: "Consultar FIN e preçário em vigor; não confundir os benefícios da conta com condições aprovadas de crédito.",
+    url: "https://www.bancobai.cv/Produtos/conta-bai-nha-terra", checkedAt: "19/12/2026",
+  },
+  {
+    bankId: "caixa", purposeId: "emigrantes", title: "Empréstimo Poupança Emigrante Caixa",
+    rate: "Taxa e comissões dependem do preçário em vigor; confirmar com a Caixa.",
+    amount: "Até ao saldo da Conta Poupança Emigrante, segundo as condições publicadas para este produto.",
+    term: "Até 15 anos para construção/aquisição de habitação; até 10 anos para projetos de investimento.",
+    conditions: "Destina-se a titulares de Conta Poupança Emigrante há pelo menos 6 meses. Finalidades publicadas incluem habitação, terrenos e desenvolvimento de atividades industriais, transporte e turismo.",
+    costs: "Confirmar taxas, comissões, garantias e documentação na FIN e no preçário atual.",
+    url: "https://www.caixa.cv/emigrants/credits?l=cv", checkedAt: "19/12/2026",
+  },
+  {
+    bankId: "caixa", purposeId: "agricola", title: "Crédito Investimento Caixa — setor primário",
+    rate: "Não indicada na página pública consultada.",
+    amount: "Em regra, até 70% do investimento global do projeto.",
+    term: "Definido conforme as características do projeto e o período de recuperação do investimento.",
+    conditions: "A Caixa declara financiar projetos dos setores primário, secundário e terciário. É uma linha de investimento empresarial que pode abranger projetos agrícolas; não é apresentada como produto agrícola exclusivo.",
+    costs: "Consultar preçário, garantias aceites e documentação diretamente com a Caixa.",
+    url: "https://www.caixa.cv/companies/credits?l=cv", checkedAt: "19/12/2026",
+  },
+  {
     bankId: "bai", purposeId: "empresarial", title: "Crédito a Negócios e Empresas BAI",
     rate: "TAN fixa 10,75%; TAEG 11,8%. Variável: indexante + spread desde 5,25%, com mínimo de 10,5%.",
     amount: "Montante negociado com o cliente",
@@ -161,7 +188,8 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
   const rate = Number(annualRate);
   const term = Number(months);
   const monthlyRate = rate / 100 / 12;
-  const monthlyPayment = principal > 0 && term > 0 && annualRate.trim() !== "" && rate >= 0
+  const validSimulation = Number.isFinite(principal) && principal > 0 && Number.isFinite(rate) && rate >= 0 && rate <= 100 && Number.isInteger(term) && term >= 1 && term <= 600 && annualRate.trim() !== "";
+  const monthlyPayment = validSimulation
     ? monthlyRate === 0 ? principal / term : principal * monthlyRate / (1 - Math.pow(1 + monthlyRate, -term))
     : null;
   const totalPaid = monthlyPayment === null ? null : monthlyPayment * term;
