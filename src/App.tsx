@@ -12,7 +12,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   pt: {},
   en: {
     "Anúncios gratuitos · Página Premium: 2.000 CVE/mês por empresa":"Free listings · Premium Page: CVE 2,000/month per company",
-    "Minha Conta":"My Account","Loja Conecta":"Connect Shop","Os Meus Anúncios":"My Listings","Página Profissional":"Professional Page","Início":"Home","Publicar Anúncio":"Post a Listing","Procuro & Ofereço":"Requests & Offers","Encomendas & Rotas":"Deliveries & Routes","Administração":"Administration",
+    "Minha Conta":"My Account","Loja Conecta":"Connect Shop","Os Meus Anúncios":"My Listings","Página Profissional":"Professional Page","Início":"Home","Publicar Anúncio":"Post a Listing","Encomendas & Rotas":"Deliveries & Routes","Administração":"Administration",
     "A verificar sessão...":"Checking session...","Sessão iniciada":"Signed in","Não autenticado":"Not signed in","A carregar notificações…":"Loading notifications…",
     "O mercado digital de Cabo Verde":"Cabo Verde's digital marketplace","A plataforma de anúncios de Cabo Verde":"Cabo Verde's marketplace for listings",
     "A maior plataforma digital de conexões, negócios e oportunidades de Cabo Verde.":"The largest digital platform for connections, business and opportunities in Cabo Verde.",
@@ -96,7 +96,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Localização:": "Location:",
     "Preço anunciado:": "Listed price:",
     "Gostaria de saber se ainda está disponível e obter mais informações. Obrigado(a)!": "I would like to know whether it is still available and get more information. Thank you!",
-    "EM DESTAQUE":"FEATURED",
+    
     "Alternativa relacionada":"Related alternative",
     "Novo anúncio":"New listing",
     "ÁREA DO ANUNCIANTE": "ADVERTISER AREA",
@@ -482,15 +482,15 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios são gratuitos e podem ser analisados pela equipa depois da publicação.":"Publiez avec quatre éléments essentiels : titre, photo, localisation et contact. Les annonces sont gratuites et peuvent être examinées par notre équipe après publication.",
     "A publicação de anúncios é gratuita. Não existe pagamento por anúncio nem por serviço.":"La publication des annonces est gratuite. Aucun frais par annonce ou service.",
     "A Página Premium é opcional e custa 2.000 CVE por mês, por empresa. Uma única subscrição cobre todos os anúncios e serviços associados à página dessa empresa.":"La page Premium est facultative et coûte 2 000 CVE par mois et par entreprise. Un seul abonnement couvre toutes les annonces et tous les services liés à cette page.",
-"Início":"Accueil","Publicar Anúncio":"Publier une annonce","Procuro & Ofereço":"Demandes et offres","Encomendas & Rotas":"Livraisons et itinéraires","Administração":"Administration",
-    "Ver opções anteriores":"Voir les options précédentes","Ver mais opções":"Voir plus d’options","Mais recentes":"Les plus récents","Preço mais baixo":"Prix le plus bas","Preço mais alto":"Prix le plus élevé","✦ DESTAQUE PREMIUM":"✦ À LA UNE PREMIUM","EM DESTAQUE":"À LA UNE","Alternativa relacionada":"Résultat associé","Preço sob consulta":"Prix sur demande",
+"Início":"Accueil","Publicar Anúncio":"Publier une annonce","Encomendas & Rotas":"Livraisons et itinéraires","Administração":"Administration",
+    "Ver opções anteriores":"Voir les options précédentes","Ver mais opções":"Voir plus d’options","Mais recentes":"Les plus récents","Preço mais baixo":"Prix le plus bas","Preço mais alto":"Prix le plus élevé","Alternativa relacionada":"Résultat associé","Preço sob consulta":"Prix sur demande",
     "Experimente alterar as palavras, aumentar o intervalo de preço ou retirar alguns filtros. Os resultados de Procuro & Ofereço, quando existirem, aparecem separadamente acima.": "Essayez de modifier vos mots-clés, d’élargir la fourchette de prix ou de supprimer certains filtres. Les résultats de Demandes & Offres, le cas échéant, apparaîtront séparément ci-dessus.",
     "Os anúncios aprovados aparecerão aqui. Entretanto, pode explorar Procuro & Ofereço para encontrar oportunidades.": "Les annonces approuvées apparaîtront ici. En attendant, explorez Demandes & Offres pour trouver des opportunités.",
     "Olá! Tenho interesse no anúncio ": "Bonjour ! Je suis intéressé(e) par l’annonce ",
     "publicado no CaboVerde Conecta. Categoria:": "publiée sur CaboVerde Conecta. Catégorie :",
     "Localização:": "Lieu :",
     "Preço anunciado:": "Prix affiché :",
-    "Gostaria de saber se ainda está disponível e obter mais informações. Obrigado(a)!": "Je voudrais savoir si elle est toujours disponible et obtenir plus d’informations. Merci !","Imagem (URL HTTPS)":"Image (URL HTTPS)","Descrição":"Description","Guardar alterações":"Enregistrer les modifications","Cancelar":"Annuler","Pagamento:":"Paiement :","Anúncio:":"Annonce :","Melhorias pedidas pela equipa:":"Modifications demandées par l’équipe :","Copiar código":"Copier le code","Banco para transferência":"Banque pour le virement","A registar pedido…":"Enregistrement de la demande…","A carregar fotografias…":"Chargement des photos…","Sem fotografia":"Aucune photo","A carregar…":"Chargement…","A verificar a sua sessão…":"Vérification de votre session…","A carregar Procuro & Ofereço…":"Chargement de Demandes & Offres…","SELEÇÃO EXCLUSIVA":"SÉLECTION EXCLUSIVE","Destaques Premium":"À la une Premium","Oportunidades selecionadas com visibilidade especial no CaboVerde Conecta":"Des opportunités sélectionnées avec une visibilité spéciale sur CaboVerde Conecta","Conhecer empresa / profissional →":"Découvrir l’entreprise / le professionnel →","VER ANÚNCIOS COMPLETOS":"VOIR L’ANNONCE COMPLÈTE","ENTRAR EM CONTACTO - WHATSAPP":"CONTACTER PAR WHATSAPP","Entrar em contacto com o anunciante pelo WhatsApp":"Contacter l’annonceur par WhatsApp","WhatsApp indisponível":"WhatsApp indisponible","Anunciante sem WhatsApp indicado":"L’annonceur n’a pas indiqué de WhatsApp","A carregar a página profissional…":"Chargement de la page professionnelle…","Navegação principal":"Navigation principale","Partilhar":"Partager",
+    "Gostaria de saber se ainda está disponível e obter mais informações. Obrigado(a)!": "Je voudrais savoir si elle est toujours disponible et obtenir plus d’informations. Merci !","Imagem (URL HTTPS)":"Image (URL HTTPS)","Descrição":"Description","Guardar alterações":"Enregistrer les modifications","Cancelar":"Annuler","Pagamento:":"Paiement :","Anúncio:":"Annonce :","Melhorias pedidas pela equipa:":"Modifications demandées par l’équipe :","Copiar código":"Copier le code","Banco para transferência":"Banque pour le virement","A registar pedido…":"Enregistrement de la demande…","A carregar fotografias…":"Chargement des photos…","Sem fotografia":"Aucune photo","A carregar…":"Chargement…","A verificar a sua sessão…":"Vérification de votre session…","SELEÇÃO EXCLUSIVA":"SÉLECTION EXCLUSIVE","Oportunidades selecionadas com visibilidade especial no CaboVerde Conecta":"Des opportunités sélectionnées avec une visibilité spéciale sur CaboVerde Conecta","Conhecer empresa / profissional →":"Découvrir l’entreprise / le professionnel →","VER ANÚNCIOS COMPLETOS":"VOIR L’ANNONCE COMPLÈTE","ENTRAR EM CONTACTO - WHATSAPP":"CONTACTER PAR WHATSAPP","Entrar em contacto com o anunciante pelo WhatsApp":"Contacter l’annonceur par WhatsApp","WhatsApp indisponível":"WhatsApp indisponible","Anunciante sem WhatsApp indicado":"L’annonceur n’a pas indiqué de WhatsApp","A carregar a página profissional…":"Chargement de la page professionnelle…","Navegação principal":"Navigation principale","Partilhar":"Partager",
     "A verificar sessão...":"Vérification de la session...","Sessão iniciada":"Session ouverte","Não autenticado":"Non connecté","A carregar notificações…":"Chargement des notifications…",
     "O mercado digital de Cabo Verde":"Le marché numérique du Cap-Vert",
     "BREVEMENTE":"BIENTÔT",
@@ -891,15 +891,15 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Minha Conta":"Mi cuenta","Os Meus Anúncios":"Mis anuncios","Página Profissional":"Página profesional",
     "3. Publicação e Página Premium":"3. Publicación y Página Premium",
     "A publicação de anúncios é gratuita. Não existe pagamento por anúncio nem por serviço.":"La publicación de anuncios es gratuita. No hay cargos por anuncio ni por servicio.",
-    "A Página Premium é opcional e custa 2.000 CVE por mês, por empresa. Uma única subscrição cobre todos os anúncios e serviços associados à página dessa empresa.":"La Página Premium es opcional y cuesta 2.000 CVE al mes por empresa. Una suscripción cubre todos los anuncios y servicios asociados a esa página.","Início":"Inicio","Publicar Anúncio":"Publicar anuncio","Procuro & Ofereço":"Busco y ofrezco","Encomendas & Rotas":"Envíos y rutas","Administração":"Administración",
-    "Ver opções anteriores":"Ver opciones anteriores","Ver mais opções":"Ver más opciones","Mais recentes":"Más recientes","Preço mais baixo":"Precio más bajo","Preço mais alto":"Precio más alto","✦ DESTAQUE PREMIUM":"✦ DESTACADO PREMIUM","EM DESTAQUE":"DESTACADO","Alternativa relacionada":"Resultado relacionado","Preço sob consulta":"Precio a consultar",
+    "A Página Premium é opcional e custa 2.000 CVE por mês, por empresa. Uma única subscrição cobre todos os anúncios e serviços associados à página dessa empresa.":"La Página Premium es opcional y cuesta 2.000 CVE al mes por empresa. Una suscripción cubre todos los anuncios y servicios asociados a esa página.","Início":"Inicio","Publicar Anúncio":"Publicar anuncio","Encomendas & Rotas":"Envíos y rutas","Administração":"Administración",
+    "Ver opções anteriores":"Ver opciones anteriores","Ver mais opções":"Ver más opciones","Mais recentes":"Más recientes","Preço mais baixo":"Precio más bajo","Preço mais alto":"Precio más alto","Alternativa relacionada":"Resultado relacionado","Preço sob consulta":"Precio a consultar",
     "Experimente alterar as palavras, aumentar o intervalo de preço ou retirar alguns filtros. Os resultados de Procuro & Ofereço, quando existirem, aparecem separadamente acima.": "Pruebe a cambiar las palabras, ampliar el rango de precios o quitar algunos filtros. Los resultados de Busco y Ofrezco, si los hay, aparecerán por separado arriba.",
     "Os anúncios aprovados aparecerão aqui. Entretanto, pode explorar Procuro & Ofereço para encontrar oportunidades.": "Los anuncios aprobados aparecerán aquí. Mientras tanto, explore Busco y Ofrezco para encontrar oportunidades.",
     "Olá! Tenho interesse no anúncio ": "¡Hola! Estoy interesado/a en el anuncio ",
     "publicado no CaboVerde Conecta. Categoria:": "publicado en CaboVerde Conecta. Categoría:",
     "Localização:": "Ubicación:",
     "Preço anunciado:": "Precio anunciado:",
-    "Gostaria de saber se ainda está disponível e obter mais informações. Obrigado(a)!": "Me gustaría saber si todavía está disponible y obtener más información. ¡Gracias!","Imagem (URL HTTPS)":"Imagen (URL HTTPS)","Descrição":"Descripción","Guardar alterações":"Guardar cambios","Cancelar":"Cancelar","Pagamento:":"Pago:","Anúncio:":"Anuncio:","Melhorias pedidas pela equipa:":"Mejoras solicitadas por el equipo:","Copiar código":"Copiar código","Banco para transferência":"Banco para transferencia","A registar pedido…":"Registrando solicitud…","A carregar fotografias…":"Cargando fotografías…","Sem fotografia":"Sin fotografía","A carregar…":"Cargando…","A verificar a sua sessão…":"Verificando su sesión…","A carregar Procuro & Ofereço…":"Cargando Busco y Ofrezco…","SELEÇÃO EXCLUSIVA":"SELECCIÓN EXCLUSIVA","Destaques Premium":"Destacados Premium","Oportunidades selecionadas com visibilidade especial no CaboVerde Conecta":"Oportunidades seleccionadas con visibilidad especial en CaboVerde Conecta","Conhecer empresa / profissional →":"Conocer la empresa / el profesional →","VER ANÚNCIOS COMPLETOS":"VER ANUNCIO COMPLETO","ENTRAR EM CONTACTO - WHATSAPP":"CONTACTAR POR WHATSAPP","Entrar em contacto com o anunciante pelo WhatsApp":"Contactar con el anunciante por WhatsApp","WhatsApp indisponível":"WhatsApp no disponible","Anunciante sem WhatsApp indicado":"El anunciante no ha indicado WhatsApp","A carregar a página profissional…":"Cargando la página profesional…","Navegação principal":"Navegación principal","Partilhar":"Compartir",
+    "Gostaria de saber se ainda está disponível e obter mais informações. Obrigado(a)!": "Me gustaría saber si todavía está disponible y obtener más información. ¡Gracias!","Imagem (URL HTTPS)":"Imagen (URL HTTPS)","Descrição":"Descripción","Guardar alterações":"Guardar cambios","Cancelar":"Cancelar","Pagamento:":"Pago:","Anúncio:":"Anuncio:","Melhorias pedidas pela equipa:":"Mejoras solicitadas por el equipo:","Copiar código":"Copiar código","Banco para transferência":"Banco para transferencia","A registar pedido…":"Registrando solicitud…","A carregar fotografias…":"Cargando fotografías…","Sem fotografia":"Sin fotografía","A carregar…":"Cargando…","A verificar a sua sessão…":"Verificando su sesión…","SELEÇÃO EXCLUSIVA":"SELECCIÓN EXCLUSIVA","Oportunidades selecionadas com visibilidade especial no CaboVerde Conecta":"Oportunidades seleccionadas con visibilidad especial en CaboVerde Conecta","Conhecer empresa / profissional →":"Conocer la empresa / el profesional →","VER ANÚNCIOS COMPLETOS":"VER ANUNCIO COMPLETO","ENTRAR EM CONTACTO - WHATSAPP":"CONTACTAR POR WHATSAPP","Entrar em contacto com o anunciante pelo WhatsApp":"Contactar con el anunciante por WhatsApp","WhatsApp indisponível":"WhatsApp no disponible","Anunciante sem WhatsApp indicado":"El anunciante no ha indicado WhatsApp","A carregar a página profissional…":"Cargando la página profesional…","Navegação principal":"Navegación principal","Partilhar":"Compartir",
     "A verificar sessão...":"Verificando sesión...","Sessão iniciada":"Sesión iniciada","Não autenticado":"No has iniciado sesión","A carregar notificações…":"Cargando notificaciones…",
     "O mercado digital de Cabo Verde":"El mercado digital de Cabo Verde",
     "BREVEMENTE":"PRÓXIMAMENTE",
@@ -1304,7 +1304,6 @@ const EmployerRecruiterPortal = React.lazy(() => import("./components/EmployerRe
 const HomeSearchSpotlight = React.lazy(() => import("./components/HomeSearchSpotlight"));
 const IslandShowcase = React.lazy(() => import("./components/IslandShowcase"));
 const OpportunityShowcase = React.lazy(() => import("./components/OpportunityShowcase"));
-const ProcuroAdminPanel = React.lazy(() => import("./components/ProcuroAdminPanel"));
 const StoreModerationPanel = React.lazy(() => import("./components/StoreModerationPanel"));
 const NotificationCenter = React.lazy(() => import("./components/NotificationCenter"));
 const MonetizationPanel = React.lazy(() => import("./components/MonetizationPanel"));
@@ -1577,7 +1576,6 @@ export default function App() {
   const mobileNavRef = useRef<HTMLElement | null>(null);
   const [listings, setListings] = useState<Listing[]>(INITIAL_LISTINGS);
   const [featuredPromotions, setFeaturedPromotions] = useState<Array<{ id: string; listing_id: string; owner_id: string; amount_cve: number; duration_days: number; status: string; bank?: "BCA" | "BCN" | null; payment_code?: string | null; payment_reference: string | null; admin_note: string | null; created_at: string; featured_until: string | null }>>([]);
-  const [featuredPromotionBusy, setFeaturedPromotionBusy] = useState<string | null>(null);
   const [verificationBusy, setVerificationBusy] = useState<string | null>(null);
   const [verificationFeedback, setVerificationFeedback] = useState<{ listingId: string; message: string } | null>(null);
   const [auditLogs, setAuditLogs] = useState<string[]>([]);
@@ -1746,7 +1744,7 @@ export default function App() {
   useEffect(() => {
     let active = true;
     async function loadFeaturedPromotions() {
-      if (!authUser) { setFeaturedPromotions([]); return; }
+      if (!authUser || !canAdmin) { setFeaturedPromotions([]); return; }
       const { data, error } = await supabase.from("listing_featured_promotions").select("id, listing_id, owner_id, amount_cve, duration_days, status, bank, payment_code, payment_reference, admin_note, created_at, featured_until").order("created_at", { ascending: false });
       if (!active) return;
       if (error) { console.error("Falha ao carregar pedidos de destaque:", error.message); return; }
@@ -1937,27 +1935,6 @@ export default function App() {
     });
     return filtered;
   }, [listings, category, subcategory, island, municipality, query, minPrice, maxPrice, sortOrder]);
-
-  async function reviewFeaturedPromotion(promotionId: string, decision: "confirm" | "reject") {
-    if (!authUser || !canAdmin) return;
-    let paymentReference: string | null = null;
-    if (decision === "confirm") {
-      if (!window.confirm("Confirma que recebeu e verificou o pagamento deste pedido de " + (featuredPromotions.find((entry) => entry.id === promotionId)?.amount_cve ?? 0).toLocaleString("pt-PT") + " CVE?")) return;
-      paymentReference = window.prompt("Referência do pagamento/comprovativo (opcional):")?.trim().slice(0, 200) || null;
-    } else if (!window.confirm("Tem a certeza de que pretende rejeitar este pedido de destaque?")) return;
-    const promotion = featuredPromotions.find((entry) => entry.id === promotionId);
-    setFeaturedPromotionBusy(promotionId);
-    const { error } = await supabase.rpc("review_listing_featured_promotion", { p_promotion_id: promotionId, p_decision: decision, p_payment_reference: paymentReference, p_admin_note: null, p_bank: featuredPromotions.find((entry) => entry.id === promotionId)?.bank ?? null });
-    setFeaturedPromotionBusy(null);
-    if (error) { setFeedback("Não foi possível rever o pedido: " + error.message); return; }
-    const { data, error: reloadError } = await supabase.from("listing_featured_promotions").select("id, listing_id, owner_id, amount_cve, duration_days, status, bank, payment_code, payment_reference, admin_note, created_at, featured_until").order("created_at", { ascending: false });
-    if (!reloadError) setFeaturedPromotions((data ?? []) as typeof featuredPromotions);
-    if (decision === "confirm" && promotion) {
-      const { data: listingData } = await supabase.from("listings").select("*").eq("id", promotion.listing_id).maybeSingle();
-      if (listingData) setListings((previous) => previous.map((item) => item.id === promotion.listing_id ? mapDatabaseListing(listingData as Record<string, unknown>) : item));
-    }
-    setFeedback(decision === "confirm" ? "Pagamento confirmado. O destaque foi ativado por 30 dias." : "Pedido de destaque rejeitado.");
-  }
 
   function addAudit(entry: string) {
     setAuditLogs((prev) => [`[${new Date().toLocaleTimeString()}] ${entry}`, ...prev]);
@@ -2831,7 +2808,7 @@ export default function App() {
                 <div style={{ width: 54, height: 54, margin: "0 auto 0.9rem", borderRadius: 16, display: "grid", placeItems: "center", background: "rgba(96,165,250,0.12)", border: "1px solid rgba(96,165,250,0.22)", fontSize: 24 }}>⌕</div>
                 <strong style={{ color: "#F8FAFC", fontSize: "1.05rem" }}>{t(query || category || subcategory || island || municipality || minPrice || maxPrice ? "Nenhum anúncio do Marketplace corresponde aos filtros" : "Ainda não existem anúncios publicados")}</strong>
                 <p style={{ margin: "0.55rem auto 1rem", fontSize: "0.9rem", lineHeight: 1.6, maxWidth: 480 }}>
-                  {query || category || subcategory || island || municipality || minPrice || maxPrice ? t("Experimente alterar as palavras, aumentar o intervalo de preço ou retirar alguns filtros. Os resultados de Procuro & Ofereço, quando existirem, aparecem separadamente acima.") : t("Os anúncios aprovados aparecerão aqui. Entretanto, pode explorar Procuro & Ofereço para encontrar oportunidades.")}
+                  {query || category || subcategory || island || municipality || minPrice || maxPrice ? t("Experimente alterar as palavras, aumentar o intervalo de preço ou retirar alguns filtros.") : t("Os anúncios aprovados aparecerão aqui. Entretanto, pode explorar as categorias do Marketplace.")}
                 </p>
                 {(query || category || subcategory || island || municipality || minPrice || maxPrice) && <button type="button" onClick={() => { setQuery(""); setCategory(""); setSubcategory(""); setIsland(""); setMunicipality(""); setMinPrice(""); setMaxPrice(""); setSortOrder("newest"); }} style={secondaryBtnStyle}>{t("Ver todos os anúncios")}</button>}
               </div>
@@ -3363,7 +3340,6 @@ export default function App() {
               });
             }} /></React.Suspense>
             <React.Suspense fallback={<div style={{ minHeight: 40 }} />}><ListingReportsPanel canAdmin={canAdmin} /></React.Suspense>
-            <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><ProcuroAdminPanel canAdmin={canAdmin} /></React.Suspense>
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><StoreModerationPanel canAdmin={canAdmin} adminId={authUser?.id ?? null} /></React.Suspense>
             <span style={eyebrowStyle("#EC4899")}>GOVERNANÇA E MODERAÇÃO</span>
             <h1 style={{ margin: "0.25rem 0 0.4rem", fontSize: "1.65rem" }}>
@@ -3375,18 +3351,15 @@ export default function App() {
             {feedback && <div role="status" aria-live="polite" style={{ ...feedbackBoxStyle, marginBottom: "1rem" }}>{feedback}</div>}
 
             <div style={{ display: "grid", gap: "0.9rem", marginBottom: "1.5rem" }}>
-              <section style={{ ...subCardStyle, border: "1px solid rgba(212,175,55,.42)" }}>
-                <strong style={{ color: "#FDE68A", fontSize: "1.05rem" }}>Histórico de pedidos antigos de destaque individual</strong>
-                <span style={{ color: "#B5C3D8", fontSize: ".82rem" }}>Pedidos criados no modelo anterior. Não são aceites novos pedidos de destaque por anúncio; esta área mantém-se apenas para reconciliar registos antigos.</span>
-                {featuredPromotions.filter((promotion) => promotion.status === "pending_payment").length === 0 ? <span style={{ color: "#94A3B8", fontSize: ".85rem" }}>Não existem pedidos pendentes de pagamento.</span> : featuredPromotions.filter((promotion) => promotion.status === "pending_payment").map((promotion) => {
+              <section style={{ ...subCardStyle, border: "1px solid rgba(148,163,184,.3)" }}>
+                <strong style={{ color: "#E2E8F0", fontSize: "1.05rem" }}>Arquivo histórico — promoções individuais antigas</strong>
+                <span style={{ color: "#B5C3D8", fontSize: ".82rem" }}>Consulta apenas de registos do modelo anterior. Não é possível criar, confirmar, rejeitar ou reativar promoções individuais. Os dados históricos permanecem preservados.</span>
+                {featuredPromotions.length === 0 ? <span style={{ color: "#94A3B8", fontSize: ".85rem" }}>Não existem registos históricos.</span> : featuredPromotions.map((promotion) => {
                   const promotedListing = listings.find((entry) => entry.id === promotion.listing_id);
-                  return <div key={promotion.id} style={{ ...rowCardStyle, display: "grid", gap: ".55rem" }}>
+                  return <div key={promotion.id} style={{ ...rowCardStyle, display: "grid", gap: ".4rem" }}>
                     <strong>{promotedListing?.title || "Anúncio " + promotion.listing_id}</strong>
-                    <span style={{ color: "#B5C3D8", fontSize: ".82rem" }}>Anunciante: {promotedListing?.ownerEmail || promotion.owner_id} · {promotion.amount_cve.toLocaleString("pt-PT")} CVE · {promotion.duration_days} dias · {promotion.bank || "Banco por selecionar"} · Pedido em {new Date(promotion.created_at).toLocaleString("pt-PT")}</span><strong style={{ color: "#FDE68A", letterSpacing: ".08em" }}>Referência CVC: {promotion.payment_code || "Não disponível"}</strong>
-                    <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap" }}>
-                      <button type="button" disabled={featuredPromotionBusy === promotion.id} onClick={() => void reviewFeaturedPromotion(promotion.id, "confirm")} style={actionBtnStyle("#15803D")}>{featuredPromotionBusy === promotion.id ? "A processar…" : "Confirmar pagamento e ativar"}</button>
-                      <button type="button" disabled={featuredPromotionBusy === promotion.id} onClick={() => void reviewFeaturedPromotion(promotion.id, "reject")} style={actionBtnStyle("#991B1B")}>Rejeitar pedido</button>
-                    </div>
+                    <span style={{ color: "#B5C3D8", fontSize: ".82rem" }}>Anunciante: {promotedListing?.ownerEmail || promotion.owner_id} · {promotion.amount_cve.toLocaleString("pt-PT")} CVE · {promotion.duration_days} dias · {promotion.bank || "Banco não indicado"} · Registado em {new Date(promotion.created_at).toLocaleString("pt-PT")}</span>
+                    <span style={{ color: "#CBD5E1", fontSize: ".8rem" }}>Estado histórico: {promotion.status} · Referência: {promotion.payment_code || "Não disponível"} · Pagamento: {promotion.payment_reference || "Sem referência"}</span>
                   </div>;
                 })}
               </section>
