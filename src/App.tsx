@@ -494,7 +494,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "A verificar sessão segura...":"Vérification de la session sécurisée...","Consulte estados, edite publicações e acompanhe as páginas das suas empresas.":"Consultez les statuts, modifiez vos annonces et suivez vos mises en avant.",
     "SUBMISSÃO DE ANÚNCIO":"PUBLICATION D’ANNONCE",
     "Anúncio submetido com sucesso!":"Annonce envoyée avec succès !",
-    "O anúncio fica visível imediatamente e recebe a indicação «Novo anúncio» durante 24 horas. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário.":"Votre annonce est immédiatement visible et marquée « Nouvelle annonce » pendant 24 heures. Notre équipe peut l’examiner ensuite et vous avertir si des améliorations sont nécessaires.",
+    "O anúncio fica visível imediatamente. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário.":"Votre annonce est immédiatement visible. Notre équipe peut l’examiner ensuite et vous avertir si des améliorations sont nécessaires.",
     
     "Continuar":"Continuer",
     "1. Dados Principais e Localização":"1. Informations principales et localisation",
@@ -901,7 +901,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "A verificar sessão segura...":"Verificando sesión segura...","Consulte estados, edite publicações e acompanhe os seus destaques.":"Consulta estados, edita publicaciones y sigue tus anuncios destacados.",
     "SUBMISSÃO DE ANÚNCIO":"PUBLICACIÓN DE ANUNCIOS",
     "Anúncio submetido com sucesso!":"¡Anuncio enviado correctamente!",
-    "O anúncio fica visível imediatamente e recebe a indicação «Novo anúncio» durante 24 horas. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário.":"Tu anuncio será visible inmediatamente y tendrá la etiqueta «Anuncio nuevo» durante 24 horas. Nuestro equipo podrá revisarlo después y avisarte si necesita mejoras.",
+    "O anúncio fica visível imediatamente e recebe a indicação «Novo anúncio» durante 24 horas. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário.":"Tu anuncio será visible inmediatamente. Nuestro equipo podrá revisarlo después y avisarte si necesita mejoras.",
     
     "Continuar":"Continuar",
     "1. Dados Principais e Localização":"1. Datos principales y ubicación",
@@ -1418,11 +1418,16 @@ const LOCATIONS: Record<string, string[]> = {
 const INITIAL_LISTINGS: Listing[] = [];
 
 function mapDatabaseListing(row: Record<string, unknown>): Listing {
+  const storedCategory = String(row.category ?? "");
+  const storedSubcategory = String(row.subcategory ?? "");
+  // Categorias antigas são apresentadas na estrutura oficial do Marketplace.
+  const category = storedCategory === "Restaurante" ? "Empresas" : storedCategory;
+  const subcategory = storedCategory === "Restaurante" ? "Restaurantes" : storedSubcategory;
   return {
     id: String(row.id),
     title: String(row.title ?? ""),
-    category: String(row.category ?? ""),
-    subcategory: String(row.subcategory ?? ""),
+    category,
+    subcategory,
     island: String(row.island ?? ""),
     municipality: String(row.municipality ?? ""),
     price: String(row.price ?? ""),
@@ -1561,6 +1566,8 @@ export default function App() {
   const mobileNavRef = useRef<HTMLElement | null>(null);
   const [listings, setListings] = useState<Listing[]>(INITIAL_LISTINGS);
   const [featuredPromotions, setFeaturedPromotions] = useState<Array<{ id: string; listing_id: string; owner_id: string; amount_cve: number; duration_days: number; status: string; bank?: "BCA" | "BCN" | null; payment_code?: string | null; payment_reference: string | null; admin_note: string | null; created_at: string; featured_until: string | null }>>([]);
+  const [legacyFeaturedCleanupBusy, setLegacyFeaturedCleanupBusy] = useState(false);
+  const [legacyFeaturedCleanupFeedback, setLegacyFeaturedCleanupFeedback] = useState("");
   const [verificationBusy, setVerificationBusy] = useState<string | null>(null);
   const [verificationFeedback, setVerificationFeedback] = useState<{ listingId: string; message: string } | null>(null);
   const [auditLogs, setAuditLogs] = useState<string[]>([]);
@@ -1568,6 +1575,24 @@ export default function App() {
   const [authLoading, setAuthLoading] = useState(true);
   const [canAdmin, setCanAdmin] = useState(false);
   const [accountEmail, setAccountEmail] = useState("");
+  const clearLegacyFeaturedListings = async () => {
+    if (!canAdmin || legacyFeaturedCleanupBusy) return;
+    setLegacyFeaturedCleanupBusy(true);
+    setLegacyFeaturedCleanupFeedback("");
+    const { data, error } = await supabase
+      .from("listings")
+      .update({ is_featured: false, featured_until: null })
+      .eq("listing_status", "published")
+      .eq("is_featured", true)
+      .select("id");
+    if (error) {
+      setLegacyFeaturedCleanupFeedback("Não foi possível remover os destaques antigos: " + error.message);
+    } else {
+      setListings((current) => current.map((listing) => ({ ...listing, isFeatured: false })));
+      setLegacyFeaturedCleanupFeedback((data?.length ?? 0) + " anúncio(s) atualizado(s). Todos permanecem publicados como anúncios normais.");
+    }
+    setLegacyFeaturedCleanupBusy(false);
+  };
   const [editingListingId, setEditingListingId] = useState<string | null>(null);
   const [editDraft, setEditDraft] = useState<EditableListingFields | null>(null);
   const [editFeedback, setEditFeedback] = useState("");
@@ -1819,9 +1844,6 @@ export default function App() {
   const [reportDetails, setReportDetails] = useState("");
   const [reportFeedback, setReportFeedback] = useState("");
   const [reportBusy, setReportBusy] = useState(false);
-  const [clockNow, setClockNow] = useState(Date.now());
-  useEffect(() => { const timer = window.setInterval(() => setClockNow(Date.now()), 60_000); return () => window.clearInterval(timer); }, []);
-
   useEffect(() => {
     if (!lightbox) return;
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -2817,7 +2839,7 @@ export default function App() {
                     <div className="listing-card-categories" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                       <span style={{ padding: "0.32rem 0.65rem", borderRadius: 999, background: "rgba(96,165,250,0.14)", border: "1px solid rgba(96,165,250,0.28)", color: "#BFDBFE", fontSize: "0.76rem", fontWeight: 750 }}>{t(ad.category)}</span>
                       {query.trim() && getSearchMatch(query, [ad.title, ad.description, ad.category, ad.subcategory, ad.island, ad.municipality]) === "related" && <span title={t(getRelatedSearchReason(query))} style={{ padding: ".3rem .58rem", borderRadius: 999, background: "rgba(251,191,36,.12)", border: "1px solid rgba(251,191,36,.38)", color: "#FDE68A", fontSize: ".7rem", fontWeight: 800 }}>{t("Alternativa relacionada")}</span>}
-                      {clockNow - new Date(ad.createdAt).getTime() < 86_400_000 && clockNow >= new Date(ad.createdAt).getTime() && <span style={{ padding: ".28rem .6rem", borderRadius: 999, background: "#FACC15", color: "#172033", fontSize: ".7rem", fontWeight: 900 }} >{t("Novo anúncio")}</span>}
+                      
                       {ad.subcategory && <span style={{ color: "#9FB0C8", fontSize: "0.76rem" }}>{t(ad.subcategory)}</span>}
                     </div>
                     <TranslatedListingContent listingId={ad.id} title={ad.title} description={ad.description} language={language} compact onOpen={() => openListingDetails(ad)} />
@@ -3324,6 +3346,13 @@ export default function App() {
               <section style={{ ...subCardStyle, border: "1px solid rgba(148,163,184,.3)" }}>
                 <strong style={{ color: "#E2E8F0", fontSize: "1.05rem" }}>Arquivo histórico — promoções individuais antigas</strong>
                 <span style={{ color: "#B5C3D8", fontSize: ".82rem" }}>Consulta apenas de registos do modelo anterior. Não é possível criar, confirmar, rejeitar ou reativar promoções individuais. Os dados históricos permanecem preservados.</span>
+                <div style={{ display: "flex", gap: ".65rem", alignItems: "center", flexWrap: "wrap" }}>
+                  <button type="button" disabled={!canAdmin || legacyFeaturedCleanupBusy} onClick={() => void clearLegacyFeaturedListings()} style={{ ...secondaryBtnStyle, borderColor: "rgba(248,113,113,.55)", color: "#FCA5A5", opacity: legacyFeaturedCleanupBusy ? .65 : 1 }}>
+                    {legacyFeaturedCleanupBusy ? "A remover destaques antigos…" : "Remover destaques dos anúncios publicados"}
+                  </button>
+                  <span style={{ color: "#94A3B8", fontSize: ".78rem" }}>Ação administrativa: mantém os anúncios e os seus dados; remove apenas o estado Premium individual antigo.</span>
+                </div>
+                {legacyFeaturedCleanupFeedback && <div role="status" aria-live="polite" style={{ ...feedbackBoxStyle, margin: ".25rem 0" }}>{legacyFeaturedCleanupFeedback}</div>}
                 {featuredPromotions.length === 0 ? <span style={{ color: "#94A3B8", fontSize: ".85rem" }}>Não existem registos históricos.</span> : featuredPromotions.map((promotion) => {
                   const promotedListing = listings.find((entry) => entry.id === promotion.listing_id);
                   return <div key={promotion.id} style={{ ...rowCardStyle, display: "grid", gap: ".4rem" }}>
@@ -3532,7 +3561,7 @@ export default function App() {
           <section onClick={(e) => e.stopPropagation()} style={{ width: "min(920px,100%)", margin: "2rem auto", background: "#10182A", border: "1px solid rgba(181,195,216,.22)", borderRadius: 20, overflow: "hidden", boxShadow: "0 30px 80px rgba(0,0,0,.5)" }}>
             <div style={{ padding: "1rem 1.2rem", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, borderBottom: "1px solid rgba(181,195,216,.14)" }}><span style={{ color: "#93C5FD", fontWeight: 750, fontSize: ".8rem" }} >{t("DETALHES DO ANÚNCIO")}</span><button type="button" onClick={closeListingDetails} style={secondaryBtnStyle}>Fechar ×</button></div>
             <div style={{ padding: "1.1rem", display: "grid", gap: "1rem" }}>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}><span style={{ ...badgeStyle("#1D4ED8"), fontSize: ".8rem" }}>{t(selectedListing.category)}</span>{selectedListing.subcategory && <span style={{ ...badgeStyle("#334155"), fontSize: ".8rem" }}>{t(selectedListing.subcategory)}</span>}{clockNow - new Date(selectedListing.createdAt).getTime() < 86_400_000 && clockNow >= new Date(selectedListing.createdAt).getTime() && <span style={{ ...badgeStyle("#FACC15"), color: "#172033", fontSize: ".8rem" }}>{t("Novo anúncio")}</span>}</div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}><span style={{ ...badgeStyle("#1D4ED8"), fontSize: ".8rem" }}>{t(selectedListing.category)}</span>{selectedListing.subcategory && <span style={{ ...badgeStyle("#334155"), fontSize: ".8rem" }}>{t(selectedListing.subcategory)}</span>}</div>
               
               <div style={{ color: "#B5C3D8" }}>📍 {selectedListing.municipality}{selectedListing.island ? ", " + selectedListing.island : ""}</div>
               <div style={{ padding: "1rem", borderRadius: 14, background: "linear-gradient(135deg,rgba(56,214,160,.13),rgba(96,165,250,.1))", border: "1px solid rgba(56,214,160,.25)" }}><strong style={{ color: "#5EEAD4", fontSize: "1.5rem" }}>{selectedListing.price || t("Preço sob consulta")}</strong></div>
