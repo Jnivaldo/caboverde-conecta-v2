@@ -1600,3 +1600,53 @@ main .premium-showcase-card .premium-showcase-content .premium-price {
   line-height: 1.3 !important;
   font-weight: 800 !important;
 }
+
+
+/* National five-sector hub — visual language inherited from the approved V2 dark interface. */
+.national-sector-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.national-sector-card{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;gap:9px;min-width:0;min-height:148px;padding:14px 12px;border:1px solid rgba(181,195,216,.22);border-radius:13px;background:#111b2e;color:#f8fafc;text-align:left;cursor:pointer;transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.national-sector-card:hover,.national-sector-card.is-active{border-color:rgba(56,214,160,.82);transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.national-sector-image{position:absolute;z-index:-2;inset:0;background-size:cover;background-position:center;transform:scale(1.01);transition:transform .35s ease}
+.national-sector-card[data-sector="Alojamentos"] .national-sector-image{background-image:url("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=82")}
+.national-sector-card[data-sector="Restaurantes"] .national-sector-image{background-image:url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=82")}
+.national-sector-card[data-sector="Transportes"] .national-sector-image{background-image:url("https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=900&q=82")}
+.national-sector-card[data-sector="Construção"] .national-sector-image{background-image:url("https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=82")}
+.national-sector-card[data-sector="Imóveis"] .national-sector-image{background-image:url("https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=82")}
+.national-sector-card:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(9,17,31,.96) 0%,rgba(9,17,31,.82) 56%,rgba(9,17,31,.28) 100%),linear-gradient(0deg,rgba(9,17,31,.55),transparent 70%)}
+.national-sector-card:hover .national-sector-image,.national-sector-card.is-active .national-sector-image{transform:scale(1.07)}
+.national-sector-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid rgba(56,214,160,.35);border-radius:10px;background:rgba(7,20,31,.72);color:#5eead4;font-size:19px;font-weight:800}
+.national-sector-copy{display:grid;gap:4px;min-width:0;max-width:82%}
+.national-sector-copy strong{color:#fff;font-size:.95rem;line-height:1.2;font-weight:900;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.national-sector-copy small{color:#e2e8f0;font-size:.68rem;line-height:1.35;text-shadow:0 1px 7px rgba(0,0,0,.65)}
+.national-sector-count{position:absolute;right:9px;top:8px;max-width:68%;padding:4px 7px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(8,16,29,.78);color:#a7f3d0;font-size:.62rem;font-weight:850;text-align:right}
+.national-sector-arrow{position:absolute;right:10px;bottom:10px;color:#fff;font-size:.85rem;text-shadow:0 1px 7px #000}
+.national-sector-directory{padding:18px;border:1px solid rgba(181,195,216,.2);border-radius:15px;background:#10182a;box-shadow:0 12px 34px rgba(0,0,0,.18)}
+.national-sector-directory-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:14px}
+.national-sector-kicker{color:#38d6a0;font-size:.65rem;font-weight:850;letter-spacing:.14em}
+.national-sector-directory-head h3{margin:4px 0;color:#f8fafc;font-size:1.35rem;font-weight:850;letter-spacing:-.025em}
+.national-sector-directory-head p{margin:0;color:#b5c3d8;font-size:.82rem;line-height:1.5}
+.national-sector-directory-head>button,.national-sector-more{flex:0 0 auto;border:1px solid rgba(181,195,216,.25);border-radius:9px;background:#17243a;color:#f8fafc;padding:8px 12px;font-size:.75rem;font-weight:750;cursor:pointer}
+.national-sector-filters{display:grid;grid-template-columns:minmax(180px,2fr) repeat(2,minmax(140px,1fr));gap:9px;margin:14px 0}
+.national-sector-filters input,.national-sector-filters select{width:100%;min-width:0;min-height:42px;padding:0 11px;border:1px solid rgba(181,195,216,.24);border-radius:9px;background:#151f33;color:#f8fafc;font-size:.78rem;outline:none}
+.national-sector-filters input:focus,.national-sector-filters select:focus{border-color:#38d6a0;box-shadow:0 0 0 3px rgba(56,214,160,.12)}
+.national-sector-result-count{margin:8px 0 11px;color:#9fb0c8;font-size:.73rem}
+.national-sector-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.national-sector-result{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;padding:13px;border:1px solid rgba(181,195,216,.17);border-radius:11px;background:#151f33}
+.national-sector-result-top{display:flex;justify-content:space-between;gap:8px;width:100%;color:#6ee7b7;font-size:.66rem;font-weight:800}
+.national-sector-result-top small{color:#94a3b8;font-size:.65rem}
+.national-sector-result>strong{color:#f8fafc;font-size:.86rem;line-height:1.3;font-weight:800}
+.national-sector-result>p{margin:0;color:#b5c3d8;font-size:.72rem;line-height:1.45;overflow-wrap:anywhere}
+.national-sector-status{color:#fcd34d;font-size:.65rem;line-height:1.4}
+.national-sector-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:7px}
+.national-sector-links a{padding:5px 7px;border:1px solid rgba(181,195,216,.2);border-radius:7px;color:#bfdbfe;font-size:.65rem;font-weight:750;text-decoration:none}
+.national-sector-links a:hover{border-color:#38d6a0;color:#6ee7b7}
+.national-sector-empty{grid-column:1/-1;padding:25px;text-align:center;color:#b5c3d8;font-size:.82rem}
+.national-sector-more{display:block;margin:14px auto 0;border-color:rgba(56,214,160,.35);color:#6ee7b7}
+.national-sector-note{margin:13px 0 0;color:#8494ab;font-size:.66rem;line-height:1.55}
+@media(max-width:900px){.national-sector-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.national-sector-results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.national-sector-grid{grid-template-columns:1fr}.national-sector-card{min-height:112px;padding:11px 12px}.national-sector-copy strong{font-size:.9rem}.national-sector-copy small{font-size:.7rem}.national-sector-directory{padding:13px}.national-sector-filters{grid-template-columns:1fr}.national-sector-results{grid-template-columns:1fr}.national-sector-directory-head h3{font-size:1.18rem}}
+
+.national-sector-research-note{padding:17px;border:1px solid rgba(56,214,160,.22);border-radius:12px;background:linear-gradient(145deg,rgba(56,214,160,.07),rgba(21,31,51,.85));color:#dbe7f4}
+.national-sector-research-note strong{display:block;color:#f8fafc;font-size:.9rem;line-height:1.45}
+.national-sector-research-note p{max-width:820px;margin:9px 0 0;color:#b5c3d8;font-size:.78rem;line-height:1.65}
+.national-sector-research-note .national-sector-more{margin:14px 0 0}
