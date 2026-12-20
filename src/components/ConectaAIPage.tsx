@@ -24,7 +24,7 @@ export default function ConectaAIPage() {
       const response = await fetch("/api/assistant", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: next.slice(-10) }),
+        body: JSON.stringify({ messages: next.slice(-8) }),
         signal: AbortSignal.timeout(30000),
       });
       const result = await response.json().catch(() => ({})) as { reply?: string; error?: string };
