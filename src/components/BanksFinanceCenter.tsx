@@ -506,15 +506,15 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
           })}
         </div>
         <div style={{ marginBottom: ".75rem", color: "#94A3B8", fontSize: ".76rem" }}>Fontes oficiais consultadas em 19/12/2026. As condições podem mudar; confirme sempre a ficha e o preçário em vigor.</div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,260px),1fr))", gap: ".85rem", alignItems: "stretch" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: ".55rem", alignItems: "stretch" }}>
           {selectedBankRecords.map((bank) => {
             const bankPurposeOffers = offers.filter((item) => item.bankId === bank.id && item.purposeId === purposeId);
             return (
-              <article key={bank.id} style={{ ...cardStyle, padding: "1rem", boxShadow: "none", borderColor: bankPurposeOffers.length ? "rgba(56,214,160,.28)" : "rgba(148,163,184,.2)", display: "flex", flexDirection: "column", gap: ".75rem" }}>
+              <article key={bank.id} style={{ ...cardStyle, padding: "clamp(.55rem,2vw,.9rem)", boxShadow: "none", borderColor: bankPurposeOffers.length ? "rgba(56,214,160,.28)" : "rgba(148,163,184,.2)", display: "flex", flexDirection: "column", gap: ".75rem" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: ".65rem", paddingBottom: ".65rem", borderBottom: "1px solid rgba(148,163,184,.16)" }}>
                   <span aria-hidden="true" style={{ width: 38, height: 38, flex: "0 0 38px", display: "grid", placeItems: "center", borderRadius: 10, background: "rgba(56,214,160,.1)", border: "1px solid rgba(56,214,160,.24)", color: "#6EE7B7", fontWeight: 900, fontSize: ".75rem" }}>{bank.short}</span>
                   <div>
-                    <h3 style={{ margin: 0, color: "#F8FAFC", fontSize: ".98rem", fontWeight: 850 }}>{bank.name}</h3>
+                    <h3 style={{ margin: 0, color: "#F8FAFC", fontSize: "clamp(.72rem,2.5vw,.92rem)", fontWeight: 850, overflowWrap: "anywhere" }}>{bank.name}</h3>
                     <span style={{ color: bankPurposeOffers.length ? "#6EE7B7" : "#AFC0D6", fontSize: ".72rem", fontWeight: 750 }}>{bankPurposeOffers.length ? "Produto identificado" : "Informação por confirmar"}</span>
                   </div>
                 </div>
