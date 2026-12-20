@@ -2384,7 +2384,7 @@ export default function App() {
                   <button
                     key={item.key}
                     type="button"
-                    className="main-nav-button"
+                    className={`main-nav-button${item.key === "banks" ? " banks-nav-button" : ""}`}
                     aria-current={active ? "page" : undefined}
                     onClick={() => {
                       if (item.key === "travel") {
