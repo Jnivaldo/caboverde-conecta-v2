@@ -53,6 +53,32 @@ const banks: Bank[] = [
   { id: "iib", name: "Intercontinental Investment Bank", short: "iib", website: "https://www.iibanks.com/westafrica", address: "Avenida Cidade de Lisboa, Fazenda, Praia", phone: "+238 260 26 26", email: "geral@iibanks.com", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
 ];
 
+const bankLogoUrls: Record<string, string> = {
+  bca: "https://cms.bca.cv/assets/4cd15f48-0c33-404b-b93b-9e8c7cf52891?quality=70",
+  bai: "https://www.google.com/s2/favicons?domain=bancobai.cv&sz=128",
+  bcn: "https://www.google.com/s2/favicons?domain=bcn.cv&sz=128",
+  bfi: "https://www.google.com/s2/favicons?domain=bfibank.com&sz=128",
+  caixa: "https://www.google.com/s2/favicons?domain=caixa.cv&sz=128",
+  bi: "https://www.google.com/s2/favicons?domain=bi.cv&sz=128",
+  ecobank: "https://www.google.com/s2/favicons?domain=ecobank.com&sz=128",
+  iib: "https://www.google.com/s2/favicons?domain=iibanks.com&sz=128",
+};
+
+function BankLogo({ bank, size = 44 }: { bank: Bank; size?: number }) {
+  return (
+    <span aria-label={bank.name} role="img" style={{ position: "relative", width: size, height: size, flex: `0 0 ${size}px`, display: "grid", placeItems: "center", overflow: "hidden", borderRadius: 11, background: "#FFFFFF", border: "1px solid rgba(148,163,184,.3)", color: "#0F172A", fontWeight: 900, fontSize: ".72rem" }}>
+      <span aria-hidden="true">{bank.short}</span>
+      <img
+        src={bankLogoUrls[bank.id]}
+        alt=""
+        loading="lazy"
+        onError={(event) => { event.currentTarget.style.display = "none"; }}
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain", padding: "12%", boxSizing: "border-box", background: "#FFFFFF" }}
+      />
+    </span>
+  );
+}
+
 const offers: BankOffer[] = [
   {
     bankId: "bca", purposeId: "habitacao", title: "BCA Imóveis",
@@ -416,7 +442,7 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
           {filteredBanks.map((bank) => (
             <article key={bank.id} style={{ ...cardStyle, padding: "1rem", display: "flex", flexDirection: "column", gap: ".65rem" }}>
               <div style={{ display: "flex", alignItems: "center", gap: ".75rem" }}>
-                <div aria-hidden="true" style={{ width: 46, height: 46, flex: "0 0 46px", borderRadius: 12, display: "grid", placeItems: "center", background: "rgba(56,214,160,.1)", border: "1px solid rgba(56,214,160,.26)", color: "#6EE7B7", fontWeight: 900, fontSize: ".76rem" }}>{bank.short}</div>
+                <BankLogo bank={bank} size={48} />
                 <div>
                   <h3 style={{ margin: 0, color: "#F8FAFC", fontSize: ".96rem", lineHeight: 1.3 }}>{bank.name}</h3>
                   {bank.note && <p style={{ margin: ".2rem 0 0", color: "#AFC0D6", fontSize: ".74rem" }}>{bank.note}</p>}
@@ -441,7 +467,7 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
               <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "1rem", flexWrap: "wrap" }}>
                 <div>
                   <div style={{ color: "#6EE7B7", fontSize: ".7rem", fontWeight: 850, letterSpacing: ".13em", textTransform: "uppercase" }}>FICHA INSTITUCIONAL</div>
-                  <h3 id="active-bank-profile-title" style={{ margin: ".35rem 0", color: "#F8FAFC", fontSize: "clamp(1.2rem,3vw,1.65rem)", fontWeight: 900 }}>{activeBank.name}</h3>
+                  <div style={{ display: "flex", alignItems: "center", gap: ".8rem", marginTop: ".35rem" }}><BankLogo bank={activeBank} size={58} /><h3 id="active-bank-profile-title" style={{ margin: 0, color: "#F8FAFC", fontSize: "clamp(1.2rem,3vw,1.65rem)", fontWeight: 900 }}>{activeBank.name}</h3></div>
                   {activeBank.note && <p style={{ margin: 0, color: "#AFC0D6", fontSize: ".86rem" }}>{activeBank.note}</p>}
                 </div>
                 <a href={activeBank.website} target="_blank" rel="noreferrer" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 42, padding: "0 .9rem", borderRadius: 10, background: "#38D6A0", color: "#08251D", textDecoration: "none", fontWeight: 850, fontSize: ".84rem" }}>Site oficial do banco ↗</a>
@@ -501,7 +527,7 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
             const checked = selectedBanks.includes(bank.id);
             return <label key={bank.id} className={`finance-bank-option${checked ? " is-selected" : ""}`}>
               <input type="checkbox" checked={checked} onChange={() => toggleBank(bank.id)} disabled={!checked && selectedBanks.length >= 4} />
-              <span>{bank.short}</span>
+              <BankLogo bank={bank} size={25} /><span>{bank.short}</span>
             </label>;
           })}
         </div>
@@ -512,7 +538,7 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
             return (
               <article key={bank.id} style={{ ...cardStyle, padding: "clamp(.55rem,2vw,.9rem)", boxShadow: "none", borderColor: bankPurposeOffers.length ? "rgba(56,214,160,.28)" : "rgba(148,163,184,.2)", display: "flex", flexDirection: "column", gap: ".75rem" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: ".65rem", paddingBottom: ".65rem", borderBottom: "1px solid rgba(148,163,184,.16)" }}>
-                  <span aria-hidden="true" style={{ width: 38, height: 38, flex: "0 0 38px", display: "grid", placeItems: "center", borderRadius: 10, background: "rgba(56,214,160,.1)", border: "1px solid rgba(56,214,160,.24)", color: "#6EE7B7", fontWeight: 900, fontSize: ".75rem" }}>{bank.short}</span>
+                  <BankLogo bank={bank} size={38} />
                   <div>
                     <h3 style={{ margin: 0, color: "#F8FAFC", fontSize: "clamp(.72rem,2.5vw,.92rem)", fontWeight: 850, overflowWrap: "anywhere" }}>{bank.name}</h3>
                     <span style={{ color: bankPurposeOffers.length ? "#6EE7B7" : "#AFC0D6", fontSize: ".72rem", fontWeight: 750 }}>{bankPurposeOffers.length ? "Produto identificado" : "Informação por confirmar"}</span>
