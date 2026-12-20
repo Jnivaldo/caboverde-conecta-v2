@@ -1857,3 +1857,52 @@ main .explore-subcategory-chip:focus-visible {
     background: #17243A;
   }
 }
+
+
+/* High-contrast mobile listing cards: unmistakable boundaries and readable hierarchy. */
+@media (max-width: 700px) {
+  main .listing-card-grid {
+    gap: 1.25rem !important;
+    padding: .2rem .08rem .5rem !important;
+  }
+  main .listing-card-grid > article.listing-card {
+    background: #203752 !important;
+    border: 2px solid #8DB8E6 !important;
+    border-left: 6px solid #38BDF8 !important;
+    border-radius: 18px !important;
+    box-shadow:
+      0 0 0 1px rgba(226, 242, 255, .18),
+      0 12px 28px rgba(0, 0, 0, .42),
+      inset 0 1px 0 rgba(255, 255, 255, .10) !important;
+  }
+  main .listing-card-grid > article.listing-card:nth-child(3n + 2) {
+    border-left-color: #34D399 !important;
+  }
+  main .listing-card-grid > article.listing-card:nth-child(3n + 3) {
+    border-left-color: #A5B4FC !important;
+  }
+  main .listing-card-grid > article.listing-card .listing-card-content {
+    background: #203752 !important;
+    padding: 1rem !important;
+  }
+  main .listing-card-grid > article.listing-card .listing-card-title,
+  main .listing-card-grid > article.listing-card .listing-card-content h3 {
+    color: #FFFFFF !important;
+    font-size: 1.16rem !important;
+    font-weight: 900 !important;
+    text-shadow: 0 1px 1px rgba(0,0,0,.22);
+  }
+  main .listing-card-grid > article.listing-card .listing-card-location,
+  main .listing-card-grid > article.listing-card .listing-card-content p {
+    color: #E7F0FA !important;
+  }
+  main .listing-card-grid > article.listing-card .listing-card-price {
+    background: #10243A !important;
+    border: 1px solid #78A9D8 !important;
+    color: #FFFFFF !important;
+  }
+  main .listing-card-grid > article.listing-card .listing-card-price strong {
+    color: #A7F3D0 !important;
+    font-weight: 950 !important;
+  }
+}
