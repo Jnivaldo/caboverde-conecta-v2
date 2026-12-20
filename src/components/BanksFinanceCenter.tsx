@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import AlternativeFundingDirectory from "./AlternativeFundingDirectory";
 
 type Purpose = {
@@ -263,11 +263,19 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
     : null;
   const totalPaid = monthlyPayment === null ? null : monthlyPayment * term;
 
+  useEffect(() => {
+    if (!activeBankId) return;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById("active-bank-profile")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [activeBankId]);
+
   const openBankProfile = (id: string) => {
     setActiveBankId(id);
-    window.setTimeout(() => {
-      document.getElementById("active-bank-profile")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 80);
   };
 
   const toggleBank = (id: string) => {
