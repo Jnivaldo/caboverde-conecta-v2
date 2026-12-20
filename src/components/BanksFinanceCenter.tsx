@@ -380,7 +380,7 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
           {filteredBanks.map((bank) => (
             <article key={bank.id} style={{ ...cardStyle, padding: "1rem", display: "flex", flexDirection: "column", gap: ".65rem" }}>
               <div style={{ display: "flex", alignItems: "center", gap: ".75rem" }}>
-                <div aria-hidden="true" style={{ width: 46, height: 46, flex: "0 0 46px", borderRadius: 12, display: "grid", placeItems: "center", background: "rgba(56,214,160,.1)", border: "1px solid rgba(56,214,160,.26)", color: "#6EE7B7", fontWeight: 900, fontSize: ".76rem" }}>{bank.short}</div>
+                {bank.id === "caixa" ? <img src="/caixa-economica-cabo-verde.svg" alt="Logótipo da Caixa Económica de Cabo Verde" style={{ width: 58, height: 58, flex: "0 0 58px", objectFit: "contain", borderRadius: 10, border: "1px solid rgba(255,255,255,.18)" }} /> : <div aria-hidden="true" style={{ width: 46, height: 46, flex: "0 0 46px", borderRadius: 12, display: "grid", placeItems: "center", background: "rgba(56,214,160,.1)", border: "1px solid rgba(56,214,160,.26)", color: "#6EE7B7", fontWeight: 900, fontSize: ".76rem" }}>{bank.short}</div>}
                 <div>
                   <h3 style={{ margin: 0, color: "#F8FAFC", fontSize: ".96rem", lineHeight: 1.3 }}>{bank.name}</h3>
                   {bank.note && <p style={{ margin: ".2rem 0 0", color: "#AFC0D6", fontSize: ".74rem" }}>{bank.note}</p>}
