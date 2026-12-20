@@ -17,14 +17,15 @@ As contagens da homepage são calculadas diretamente a partir de `nationalDirect
 - `confirmed_directly`: confirmado diretamente.
 - `source_published`: informação encontrada numa fonte pública; a atualidade deve ser confirmada.
 - `unverified`: ainda por confirmar.
-- A página pública só apresenta entradas com `suggestedPublicVisibility === true` ou confirmação direta.
+- A página pública apresenta entradas confirmadas diretamente e referências com fonte pública identificada nas categorias Alojamentos, Restaurantes e Construção, sempre com o estado editorial visível e aviso para confirmar a atualidade.
+- Em Transportes, respeita estritamente `suggestedPublicVisibility`: as três referências não autorizadas para visibilidade pública continuam ocultas.
 - O painel de consulta administrativa pode ver o catálogo completo para revisão.
 - As 104 pistas sem fonte confirmada permanecem separadas e não são apresentadas como empresas confirmadas.
-- Os candidatos imobiliários continuam ocultos do diretório público até revisão.
+- Os candidatos imobiliários continuam ocultos do diretório público até revisão individual.
 - Não são inventados contactos, endereços, preços ou URLs.
 
 ## Homepage
-A secção `NationalDirectoryCore` apresenta as cinco áreas principais, pesquisa por nome e filtro por ilha. A seleção de uma categoria mostra apenas as referências elegíveis para o público; os registos em revisão são contabilizados e explicados, sem serem promovidos como entidades confirmadas.
+A secção `NationalDirectoryCore` apresenta as cinco áreas principais, pesquisa por nome/categoria/localidade e filtro por ilha, com pesquisa sem sensibilidade a acentos e carregamento progressivo de todos os resultados. As referências com fonte pública são consultáveis com o respetivo aviso editorial; as fichas sem fonte, as três referências de transporte não autorizadas e os candidatos imobiliários em revisão continuam fora da listagem pública.
 
 ## Limites desta entrega
 - Os dados estão em ficheiros TypeScript versionados; não foram importados para Supabase.
