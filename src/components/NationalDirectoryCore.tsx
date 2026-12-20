@@ -1,0 +1,158 @@
+import React, { useMemo, useState } from "react";
+import {
+  nationalDirectoryMaster,
+  nationalDirectorySourceCounts,
+  type NationalDirectoryEntry,
+} from "../data/national-directory-master";
+
+type Props = {
+  language?: "pt" | "en" | "fr" | "es";
+  canAdmin?: boolean;
+};
+
+const CORE_CATEGORIES = [
+  {
+    kind: "accommodation",
+    title: "Alojamentos",
+    subtitle: "Hotéis, pensões, residenciais, pousadas e alojamento local.",
+    icon: "⌂",
+    count: nationalDirectorySourceCounts.accommodation,
+  },
+  {
+    kind: "restaurant",
+    title: "Restaurantes",
+    subtitle: "Restaurantes e espaços de restauração em Cabo Verde.",
+    icon: "♨",
+    count: nationalDirectorySourceCounts.restaurants,
+  },
+  {
+    kind: "transport",
+    title: "Transportes",
+    subtitle: "Táxis, transfers, transporte de passageiros e serviços especializados.",
+    icon: "↗",
+    count: nationalDirectorySourceCounts.transport,
+  },
+  {
+    kind: "construction",
+    title: "Construção",
+    subtitle: "Empreiteiros, empresas, materiais, fornecedores e equipamentos.",
+    icon: "⌂",
+    count: nationalDirectorySourceCounts.construction,
+  },
+  {
+    kind: "property",
+    title: "Imóveis",
+    subtitle: "Moradias, apartamentos, terrenos, edifícios e oportunidades imobiliárias.",
+    icon: "▦",
+    count: nationalDirectorySourceCounts.propertyResearch,
+  },
+] as const;
+
+// Metadata only: keep the internal research-lead records out of the public client bundle.
+const RESEARCH_LEAD_COUNT = 104;
+
+const statusLabel = (entry: NationalDirectoryEntry) => {
+  if (entry.verificationStatus === "confirmed_directly") return "Confirmado diretamente";
+  if (entry.verificationStatus === "source_published") return "Fonte pública · confirmar atualidade";
+  return "Por confirmar";
+};
+
+export default function NationalDirectoryCore({ language = "pt", canAdmin = false }: Props) {
+  const [selectedKind, setSelectedKind] = useState<string>("accommodation");
+  const [search, setSearch] = useState("");
+  const [island, setIsland] = useState("");
+  const [visibleCount, setVisibleCount] = useState(12);
+
+  const isPublicCatalogueEntry = (entry: NationalDirectoryEntry) =>
+    entry.verificationStatus === "confirmed_directly" ||
+    (entry.verificationStatus === "source_published" && (entry.kind !== "transport" || entry.suggestedPublicVisibility));
+
+  const selectedCategory = CORE_CATEGORIES.find((item) => item.kind === selectedKind) ?? CORE_CATEGORIES[0];
+  const entries = useMemo(() => {
+    const normalized = search.trim().toLocaleLowerCase("pt-PT");
+    return nationalDirectoryMaster
+      .filter((entry) => entry.kind === selectedKind)
+      .filter(isPublicCatalogueEntry)
+      .filter((entry) => !island || entry.island === island)
+      .filter((entry) => !normalized || [entry.name, entry.category, entry.island, entry.municipality, entry.location, entry.description].join(" ").toLocaleLowerCase("pt-PT").includes(normalized))
+      .sort((a, b) => a.name.localeCompare(b.name, "pt"));
+  }, [selectedKind, search, island, canAdmin]);
+
+  const allForKind = nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind);
+  const hiddenCount = allForKind.length - allForKind.filter(isPublicCatalogueEntry).length;
+  const islands = Array.from(new Set(allForKind.map((entry) => entry.island).filter(Boolean))).sort((a, b) => a.localeCompare(b, "pt"));
+
+  return (
+    <section id="national-directory" aria-labelledby="national-directory-title" style={{ margin: "0 auto 1.6rem", padding: "clamp(1rem, 2.5vw, 1.45rem)", borderRadius: 18, border: "1px solid rgba(148,163,184,.2)", background: "linear-gradient(145deg,#111D31 0%,#0D1728 100%)", boxShadow: "0 16px 36px rgba(0,0,0,.18)" }}>
+      <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: ".8rem", flexWrap: "wrap", marginBottom: "1rem" }}>
+        <div>
+          <div style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".14em", textTransform: "uppercase", marginBottom: ".35rem" }}>Diretório nacional</div>
+          <h2 id="national-directory-title" style={{ color: "#F8FAFC", fontSize: "clamp(1.35rem,3vw,1.9rem)", lineHeight: 1.15, margin: 0, fontWeight: 850, letterSpacing: "-.035em" }}>Explore as cinco áreas principais</h2>
+          <p style={{ color: "#B5C3D8", fontSize: ".88rem", lineHeight: 1.5, margin: ".45rem 0 0" }}>Uma estrutura nacional para encontrar alojamentos, restaurantes, transportes, construção e imóveis por ilha.</p>
+        </div>
+        <span style={{ color: "#CBD5E1", fontSize: ".78rem", fontWeight: 700, border: "1px solid rgba(148,163,184,.25)", background: "rgba(255,255,255,.04)", padding: ".45rem .7rem", borderRadius: 999 }}>5 categorias centrais</span>
+      </div>
+
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,190px),1fr))", gap: ".7rem" }}>
+        {CORE_CATEGORIES.map((item) => {
+          const active = selectedKind === item.kind;
+          return (
+            <button key={item.kind} type="button" aria-pressed={active} onClick={() => { setSelectedKind(item.kind); setSearch(""); setIsland(""); setVisibleCount(12); }} style={{ textAlign: "left", minHeight: 142, display: "flex", flexDirection: "column", alignItems: "flex-start", justifyContent: "space-between", gap: ".55rem", padding: ".9rem", borderRadius: 14, border: active ? "1px solid #38D6A0" : "1px solid rgba(148,163,184,.22)", background: active ? "linear-gradient(145deg,rgba(56,214,160,.14),rgba(37,99,235,.12))" : "rgba(255,255,255,.035)", color: "#F8FAFC", cursor: "pointer", boxShadow: active ? "0 0 0 1px rgba(56,214,160,.12),0 8px 22px rgba(0,0,0,.16)" : "none", transition: "border-color .18s ease,background .18s ease" }}>
+              <span style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 38, height: 38, borderRadius: 11, background: active ? "rgba(56,214,160,.18)" : "rgba(148,163,184,.12)", color: active ? "#6EE7B7" : "#DCE7F5", fontSize: "1.45rem", fontWeight: 800 }}>{item.icon}</span>
+              <span style={{ display: "block", fontSize: "1rem", fontWeight: 850, letterSpacing: "-.015em" }}>{item.title}</span>
+              <span style={{ display: "block", color: "#B5C3D8", fontSize: ".76rem", lineHeight: 1.4 }}>{item.subtitle}</span>
+              <span style={{ color: active ? "#6EE7B7" : "#93C5FD", fontSize: ".74rem", fontWeight: 800 }}>{item.count} referências pesquisadas</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div style={{ borderTop: "1px solid rgba(148,163,184,.17)", marginTop: "1.1rem", paddingTop: "1rem" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".7rem", flexWrap: "wrap", marginBottom: ".75rem" }}>
+          <div>
+            <h3 style={{ color: "#F8FAFC", fontSize: "1.12rem", margin: 0, fontWeight: 800 }}>{selectedCategory.title}</h3>
+            <p style={{ color: "#94A3B8", fontSize: ".78rem", margin: ".2rem 0 0" }}>"Referências públicas aprovadas para consulta"</p>
+          </div>
+          <span style={{ color: "#DCE7F5", fontSize: ".78rem", fontWeight: 750 }}>{entries.length} {canAdmin ? "registos na lista" : "fichas disponíveis"}</span>
+        </div>
+
+        <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(150px,.45fr)", gap: ".6rem", marginBottom: ".85rem" }}>
+          <input aria-label="Pesquisar no diretório" value={search} onChange={(event) => { setSearch(event.target.value); setVisibleCount(12); }} placeholder={`Pesquisar em ${selectedCategory.title.toLocaleLowerCase("pt-PT")}...`} style={{ width: "100%", minWidth: 0, border: "1px solid rgba(148,163,184,.28)", borderRadius: 10, background: "#0B1424", color: "#F8FAFC", padding: ".72rem .8rem", outlineColor: "#38D6A0" }} />
+          <select aria-label="Filtrar por ilha" value={island} onChange={(event) => { setIsland(event.target.value); setVisibleCount(12); }} style={{ width: "100%", minWidth: 0, border: "1px solid rgba(148,163,184,.28)", borderRadius: 10, background: "#0B1424", color: "#F8FAFC", padding: ".72rem .65rem" }}>
+            <option value="">Todas as ilhas</option>
+            {islands.map((item) => <option key={item} value={item}>{item}</option>)}
+          </select>
+        </div>
+
+        {entries.length > 0 ? (
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,250px),1fr))", gap: ".65rem" }}>
+            {entries.slice(0, visibleCount).map((entry) => (
+              <article key={entry.sourceRecordId} style={{ border: "1px solid rgba(148,163,184,.2)", borderRadius: 12, padding: ".85rem", background: "rgba(5,12,24,.5)" }}>
+                <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: ".5rem" }}>
+                  <h4 style={{ color: "#F8FAFC", fontSize: ".94rem", lineHeight: 1.35, margin: 0, fontWeight: 800 }}>{entry.name}</h4>
+                  <span style={{ flex: "0 0 auto", color: entry.verificationStatus === "confirmed_directly" ? "#6EE7B7" : "#FCD34D", fontSize: ".64rem", fontWeight: 800, border: "1px solid currentColor", borderRadius: 999, padding: ".22rem .4rem" }}>{entry.verificationStatus === "confirmed_directly" ? "Confirmado" : entry.verificationStatus === "source_published" ? "Fonte pública" : "Por confirmar"}</span>
+                </div>
+                <p style={{ color: "#94A3B8", fontSize: ".76rem", margin: ".35rem 0", lineHeight: 1.45 }}>{[entry.category, entry.municipality, entry.island].filter(Boolean).join(" · ")}</p>
+                {entry.description && <p style={{ color: "#CBD5E1", fontSize: ".78rem", lineHeight: 1.5, margin: ".35rem 0" }}>{entry.description}</p>}
+                {entry.phone && <p style={{ color: "#DCE7F5", fontSize: ".76rem", margin: ".4rem 0" }}>Contacto publicado: {entry.phone}</p>}
+                <div style={{ display: "flex", gap: ".6rem", flexWrap: "wrap", marginTop: ".55rem" }}>
+                  {entry.website && <a href={entry.website} target="_blank" rel="noopener noreferrer" style={{ color: "#7DD3FC", fontSize: ".75rem", fontWeight: 750 }}>Website</a>}
+                  {entry.sourceUrl && <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer" style={{ color: "#93C5FD", fontSize: ".75rem", fontWeight: 750 }}>Fonte da referência</a>}
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div style={{ border: "1px dashed rgba(148,163,184,.28)", borderRadius: 12, padding: "1rem", background: "rgba(255,255,255,.025)" }}>
+            <strong style={{ display: "block", color: "#F8FAFC", fontSize: ".9rem" }}>{selectedKind === "property" ? "Os candidatos imobiliários estão na fila privada de revisão." : canAdmin ? "Não há registos públicos que correspondam aos filtros." : "Esta categoria está em preparação editorial."}</strong>
+            <p style={{ color: "#B5C3D8", fontSize: ".8rem", lineHeight: 1.55, margin: ".35rem 0 0" }}>{selectedKind === "property" ? `${nationalDirectorySourceCounts.propertyResearch} referências imobiliárias foram transferidas para revisão administrativa privada. Nenhuma será publicada sem confirmação e decisão editorial.` : canAdmin ? "Experimente outra pesquisa ou ilha." : `${hiddenCount} referências já foram pesquisadas. Estamos a confirmar a informação antes de as disponibilizar publicamente.`}</p>
+          </div>
+        )}
+
+        {entries.length > visibleCount && <button type="button" onClick={() => setVisibleCount((current) => Math.min(current + 12, entries.length))} style={{ display: "block", width: "100%", marginTop: ".85rem", padding: ".75rem 1rem", borderRadius: 10, border: "1px solid rgba(56,214,160,.45)", background: "rgba(56,214,160,.09)", color: "#A7F3D0", fontWeight: 800, cursor: "pointer" }}>Mostrar mais 12 referências ({visibleCount} de {entries.length})</button>}
+        {entries.length > 0 && <p style={{ color: "#94A3B8", fontSize: ".72rem", margin: ".55rem 0 0" }}>Catálogo nacional · {entries.length} referências nesta categoria. As fichas com fonte pública estão identificadas para confirmação de atualidade.</p>}
+        {canAdmin && <p style={{ color: "#94A3B8", fontSize: ".72rem", lineHeight: 1.5, margin: ".8rem 0 0" }}>Pistas adicionais de pesquisa ainda sem fonte confirmada: {RESEARCH_LEAD_COUNT}. Não são apresentadas como empresas confirmadas nem entram nos resultados públicos.</p>}
+      </div>
+    </section>
+  );
+}
