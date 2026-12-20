@@ -21,6 +21,7 @@ export default function ConectaAIMyBusiness() {
   const [movementKind, setMovementKind] = useState<"income" | "expense">("income");
   const [movementAmount, setMovementAmount] = useState("");
   const [movementDate, setMovementDate] = useState(today());
+  const [reportMonth, setReportMonth] = useState(today().slice(0, 7));
 
   useEffect(() => {
     try {
@@ -57,6 +58,10 @@ export default function ConectaAIMyBusiness() {
       { title: "Concluídas", hint: "Tarefas já terminadas", tasks: data.tasks.filter(task => task.done), tone: "#9CA3AF" }
     ];
   }, [data.tasks]);
+  const reportMovements = useMemo(() => data.movements.filter(item => item.date.startsWith(reportMonth)), [data.movements, reportMonth]);
+  const reportIncome = reportMovements.filter(item => item.kind === "income").reduce((sum, item) => sum + item.amount, 0);
+  const reportExpenses = reportMovements.filter(item => item.kind === "expense").reduce((sum, item) => sum + item.amount, 0);
+  const reportTasks = data.tasks.filter(task => task.due && task.due.startsWith(reportMonth));
   const overdueCount = taskGroups[0].tasks.length;
   const todayCount = taskGroups[1].tasks.length;
   const updateProfile = (field: "company" | "activity" | "island", value: string) => setData(current => ({ ...current, [field]: value }));
@@ -78,6 +83,45 @@ export default function ConectaAIMyBusiness() {
     setData(current => ({ ...current, movements: [{ id: crypto.randomUUID(), description: movementDescription.trim(), kind: movementKind, amount, date: movementDate }, ...current.movements] }));
     setMovementDescription("");
     setMovementAmount("");
+  };
+
+  const exportMonthlyReport = () => {
+    const csvCell = (value: string | number) => '"' + String(value ?? "").replace(/"/g, '""') + '"';
+    const rows: (string | number)[][] = [
+      ["Relatório mensal — Conecta AI"],
+      ["Empresa", data.company || "Não indicada"],
+      ["Atividade", data.activity || "Não indicada"],
+      ["Localidade", data.island || "Não indicada"],
+      ["Mês", reportMonth],
+      [],
+      ["RESUMO"],
+      ["Receitas (CVE)", reportIncome],
+      ["Despesas (CVE)", reportExpenses],
+      ["Saldo do mês (CVE)", reportIncome - reportExpenses],
+      ["Movimentos registados", reportMovements.length],
+      ["Tarefas com data neste mês", reportTasks.length],
+      ["Tarefas concluídas (estado atual)", reportTasks.filter(task => task.done).length],
+      ["Tarefas por concluir (estado atual)", reportTasks.filter(task => !task.done).length],
+      ["Clientes registados atualmente", data.clients.length],
+      [],
+      ["MOVIMENTOS"],
+      ["Data", "Tipo", "Descrição", "Valor (CVE)"],
+      ...reportMovements.map(item => [item.date, item.kind === "income" ? "Receita" : "Despesa", item.description, item.amount]),
+      [],
+      ["TAREFAS COM DATA NO MÊS"],
+      ["Data", "Tarefa", "Estado atual"],
+      ...reportTasks.map(task => [task.due, task.title, task.done ? "Concluída" : "Por concluir"])
+    ];
+    const csv = "\uFEFF" + rows.map(row => row.map(csvCell).join(";")).join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "relatorio-conecta-ai-" + reportMonth + ".csv";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
   };
 
   const fieldStyle: React.CSSProperties = { width: "100%", minHeight: 42, border: "1px solid #34475C", borderRadius: 9, background: "#0B1928", color: "#F1F5F9", padding: "9px 11px", font: "inherit" };
@@ -110,6 +154,23 @@ export default function ConectaAIMyBusiness() {
         <div style={cardStyle}><div style={mutedStyle}>Receitas registadas</div><strong style={{ display: "block", fontSize: 21, marginTop: 7 }}>{money(income)}</strong></div>
         <div style={cardStyle}><div style={mutedStyle}>Despesas registadas</div><strong style={{ display: "block", fontSize: 21, marginTop: 7 }}>{money(expenses)}</strong></div>
       </div>
+
+      <section style={cardStyle}>
+        <h3 style={headingStyle}>Relatório mensal</h3>
+        <p style={{ ...mutedStyle, marginTop: -5 }}>Escolhe o mês para resumir receitas, despesas e tarefas. Podes guardar o ficheiro CSV e abrir no Excel ou partilhá-lo.</p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 10, alignItems: "end" }}>
+          <div><label style={labelStyle} htmlFor="my-report-month">Mês do relatório</label><input id="my-report-month" type="month" style={fieldStyle} value={reportMonth} onChange={e => setReportMonth(e.target.value)} /></div>
+          <button type="button" style={buttonStyle} onClick={exportMonthlyReport}>Exportar relatório CSV</button>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(145px,1fr))", gap: 9, marginTop: 13 }}>
+          <div><span style={mutedStyle}>Receitas</span><strong style={{ display: "block", color: "#7EE4B8" }}>{money(reportIncome)}</strong></div>
+          <div><span style={mutedStyle}>Despesas</span><strong style={{ display: "block", color: "#FDBA9B" }}>{money(reportExpenses)}</strong></div>
+          <div><span style={mutedStyle}>Saldo</span><strong style={{ display: "block" }}>{money(reportIncome - reportExpenses)}</strong></div>
+          <div><span style={mutedStyle}>Movimentos</span><strong style={{ display: "block" }}>{reportMovements.length}</strong></div>
+          <div><span style={mutedStyle}>Tarefas do mês</span><strong style={{ display: "block" }}>{reportTasks.length}</strong></div>
+        </div>
+        <p style={{ ...mutedStyle, marginBottom: 0 }}>As tarefas são incluídas pela data prevista e o estado apresentado é o estado atual. O total de clientes corresponde ao registo atual, não apenas a novos clientes deste mês. O relatório é gerado no teu dispositivo; não envia dados para serviços externos.</p>
+      </section>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 14 }}>
         <section style={cardStyle}>
