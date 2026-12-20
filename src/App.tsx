@@ -1418,11 +1418,16 @@ const LOCATIONS: Record<string, string[]> = {
 const INITIAL_LISTINGS: Listing[] = [];
 
 function mapDatabaseListing(row: Record<string, unknown>): Listing {
+  const storedCategory = String(row.category ?? "");
+  const storedSubcategory = String(row.subcategory ?? "");
+  // Categorias antigas são apresentadas na estrutura oficial do Marketplace.
+  const category = storedCategory === "Restaurante" ? "Empresas" : storedCategory;
+  const subcategory = storedCategory === "Restaurante" ? "Restaurantes" : storedSubcategory;
   return {
     id: String(row.id),
     title: String(row.title ?? ""),
-    category: String(row.category ?? ""),
-    subcategory: String(row.subcategory ?? ""),
+    category,
+    subcategory,
     island: String(row.island ?? ""),
     municipality: String(row.municipality ?? ""),
     price: String(row.price ?? ""),
