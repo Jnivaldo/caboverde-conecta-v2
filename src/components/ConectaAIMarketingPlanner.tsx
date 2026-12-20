@@ -49,9 +49,9 @@ export default function ConectaAIMarketingPlanner() {
     for (let i = 0; i < count; i += 1) {
       const item = themes[i % themes.length];
       const message = item.text
-        .replaceAll("{local}", fill(location, "localização"))
-        .replaceAll("{oferta}", fill(offer, "produto ou serviço"))
-        .replaceAll("{contacto}", fill(contact, "contacto"));
+        .replace(/\{local\}/g, fill(location, "localização"))
+        .replace(/\{oferta\}/g, fill(offer, "produto ou serviço"))
+        .replace(/\{contacto\}/g, fill(contact, "contacto"));
       lines.push("DIA " + (i + 1) + " — " + item.title);
       lines.push("Formato sugerido: " + item.format);
       lines.push("Canal: " + channels);
