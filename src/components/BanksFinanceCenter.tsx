@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import AlternativeFundingDirectory from "./AlternativeFundingDirectory";
 
 type Purpose = {
@@ -240,6 +240,7 @@ const sectionTitle: React.CSSProperties = {
 
 export default function BanksFinanceCenter({ compact = false, onOpen }: { compact?: boolean; onOpen?: () => void }) {
   const [purposeId, setPurposeId] = useState("habitacao");
+  const purposeSelectionMade = useRef(false);
   const [bankQuery, setBankQuery] = useState("");
   const [activeBankId, setActiveBankId] = useState<string | null>(null);
   const [selectedBanks, setSelectedBanks] = useState<string[]>(["bca", "caixa", "bai"]);
@@ -273,6 +274,18 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
     });
     return () => window.cancelAnimationFrame(frame);
   }, [activeBankId]);
+
+  useEffect(() => {
+    if (!purposeSelectionMade.current) return;
+    purposeSelectionMade.current = false;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById("bank-compare-results")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [purposeId]);
 
   const openBankProfile = (id: string) => {
     setActiveBankId(id);
@@ -362,7 +375,7 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
           {purposes.map((purpose) => {
             const active = purpose.id === purposeId;
             return (
-              <button key={purpose.id} type="button" onClick={() => setPurposeId(purpose.id)} aria-pressed={active} style={{
+              <button key={purpose.id} type="button" onClick={() => { purposeSelectionMade.current = true; setPurposeId(purpose.id); }} aria-pressed={active} style={{
                 ...cardStyle, padding: "1rem", textAlign: "left", cursor: "pointer",
                 border: active ? "1px solid rgba(56,214,160,.8)" : cardStyle.border,
                 background: active ? "linear-gradient(145deg,rgba(16,65,59,.82),rgba(18,32,53,.98))" : cardStyle.background,
@@ -472,8 +485,8 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
         {filteredBanks.length === 0 && <p style={{ color: "#AFC0D6" }}>Não encontrámos bancos com esse nome.</p>}
       </section>
 
-      <section aria-labelledby="bank-compare-title" style={{ ...cardStyle, padding: "clamp(1rem,3vw,1.5rem)" }}>
-        <h2 style={sectionTitle} id="bank-compare-title">Comparar bancos</h2>
+      <section id="bank-compare-results" aria-labelledby="bank-compare-title" style={{ ...cardStyle, padding: "clamp(1rem,3vw,1.5rem)", scrollMarginTop: "1rem" }}>
+        <h2 style={sectionTitle} id="bank-compare-title">Resultados para {purposes.find((item) => item.id === purposeId)?.title}</h2>
         <p style={{ margin: ".45rem 0 1rem", color: "#AFC0D6", lineHeight: 1.6 }}>Selecione até quatro instituições para comparar todos os produtos identificados na finalidade escolhida. Quando um banco publicar mais de uma solução, apresentaremos cada uma separadamente para não ocultar alternativas.</p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: ".55rem", marginBottom: "1rem" }}>
           {banks.map((bank) => {
