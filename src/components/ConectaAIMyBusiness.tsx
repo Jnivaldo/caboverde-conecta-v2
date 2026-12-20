@@ -85,6 +85,48 @@ export default function ConectaAIMyBusiness() {
     setMovementAmount("");
   };
 
+  const openPrintableReport = () => {
+    const escapeHtml = (value: string) => value.replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char] || char));
+    const company = escapeHtml(data.company || "Empresa não identificada");
+    const activity = escapeHtml(data.activity || "Atividade não indicada");
+    const island = escapeHtml(data.island || "Localidade não indicada");
+    const monthLabel = new Intl.DateTimeFormat("pt-PT", { month: "long", year: "numeric" }).format(new Date(reportMonth + "-15T12:00:00"));
+    const movementRows = reportMovements.length
+      ? reportMovements.map(item => `<tr><td>${escapeHtml(item.date)}</td><td>${item.kind === "income" ? "Receita" : "Despesa"}</td><td>${escapeHtml(item.description)}</td><td class="number">${money(item.amount)}</td></tr>`).join("")
+      : '<tr><td colspan="4" class="empty">Sem movimentos registados neste mês.</td></tr>';
+    const taskRows = reportTasks.length
+      ? reportTasks.map(task => `<tr><td>${escapeHtml(task.due)}</td><td>${escapeHtml(task.title)}</td><td>${task.done ? "Concluída" : "Por concluir"}</td></tr>`).join("")
+      : '<tr><td colspan="3" class="empty">Sem tarefas com data neste mês.</td></tr>';
+    const reportWindow = window.open("", "_blank");
+    if (!reportWindow) {
+      window.alert("O navegador bloqueou a abertura do relatório. Permite janelas pop-up para este site e tenta novamente.");
+      return;
+    }
+    reportWindow.document.write(`<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relatório ${escapeHtml(reportMonth)} — ${company}</title><style>
+      *{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;color:#172B3A;margin:0;background:#eef3f7;padding:28px}
+      .sheet{max-width:900px;margin:0 auto;background:#fff;padding:38px;border:1px solid #d7e0e8;border-radius:14px}
+      .top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;border-bottom:3px solid #0f3448;padding-bottom:22px}
+      .brand{font-size:12px;font-weight:800;letter-spacing:2px;color:#12866b}.month{color:#587083;font-size:14px;text-align:right}
+      h1{font-size:28px;margin:8px 0;color:#102b40}.profile{color:#587083;line-height:1.6;font-size:13px}
+      h2{font-size:16px;margin:28px 0 12px;color:#102b40}
+      .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{border:1px solid #d8e2e9;border-radius:10px;padding:15px}.stat span{display:block;color:#587083;font-size:12px}.stat strong{display:block;font-size:19px;margin-top:7px}
+      .positive{color:#087b59}.negative{color:#b45335}table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;background:#edf3f6;color:#28465a;padding:10px}td{padding:10px;border-bottom:1px solid #e1e8ed;vertical-align:top}.number{text-align:right;white-space:nowrap}.empty{text-align:center;color:#718096;padding:18px}
+      .note{font-size:11px;color:#6b7d8b;line-height:1.5;margin-top:24px;border-top:1px solid #dce5eb;padding-top:14px}.actions{max-width:900px;margin:0 auto 14px;display:flex;justify-content:flex-end;gap:8px}
+      .actions button{border:0;border-radius:8px;padding:11px 16px;background:#0f3448;color:#fff;font-weight:700;cursor:pointer}
+      @media(max-width:600px){body{padding:10px}.sheet{padding:20px}.top{display:block}.month{text-align:left;margin-top:10px}.stats{grid-template-columns:1fr}.number{text-align:left}}
+      @media print{body{background:#fff;padding:0}.sheet{border:0;border-radius:0;padding:0;max-width:none}.actions{display:none}@page{size:A4;margin:16mm}}
+    </style></head><body><div class="actions"><button onclick="window.print()">Imprimir / Guardar em PDF</button></div><main class="sheet">
+      <header class="top"><div><div class="brand">CONECTA AI · GESTÃO</div><h1>Relatório mensal</h1><div class="profile"><strong>${company}</strong><br>${activity}<br>${island}</div></div><div class="month">Período<br><strong>${escapeHtml(monthLabel)}</strong><br>Emitido em ${escapeHtml(today())}</div></header>
+      <h2>Resumo financeiro</h2><section class="stats"><div class="stat"><span>Receitas</span><strong class="positive">${money(reportIncome)}</strong></div><div class="stat"><span>Despesas</span><strong class="negative">${money(reportExpenses)}</strong></div><div class="stat"><span>Saldo do mês</span><strong>${money(reportIncome - reportExpenses)}</strong></div></section>
+      <h2>Atividade do mês</h2><section class="stats"><div class="stat"><span>Movimentos financeiros</span><strong>${reportMovements.length}</strong></div><div class="stat"><span>Tarefas previstas</span><strong>${reportTasks.length}</strong></div><div class="stat"><span>Clientes registados atualmente</span><strong>${data.clients.length}</strong></div></section>
+      <h2>Movimentos financeiros</h2><table><thead><tr><th>Data</th><th>Tipo</th><th>Descrição</th><th class="number">Valor</th></tr></thead><tbody>${movementRows}</tbody></table>
+      <h2>Tarefas previstas para o mês</h2><table><thead><tr><th>Data</th><th>Tarefa</th><th>Estado atual</th></tr></thead><tbody>${taskRows}</tbody></table>
+      <p class="note">Documento de acompanhamento interno, gerado no dispositivo a partir dos registos existentes. As tarefas são agrupadas pela data prevista e mostram o estado atual. O total de clientes corresponde ao registo atual, não apenas a novos clientes deste mês. Este documento não substitui contabilidade, faturação ou documentos fiscais.</p>
+    </main></body></html>`);
+    reportWindow.document.close();
+    reportWindow.focus();
+  };
+
   const exportMonthlyReport = () => {
     const csvCell = (value: string | number) => '"' + String(value ?? "").replace(/"/g, '""') + '"';
     const rows: (string | number)[][] = [
@@ -157,10 +199,10 @@ export default function ConectaAIMyBusiness() {
 
       <section style={cardStyle}>
         <h3 style={headingStyle}>Relatório mensal</h3>
-        <p style={{ ...mutedStyle, marginTop: -5 }}>Escolhe o mês para resumir receitas, despesas e tarefas. Podes guardar o ficheiro CSV e abrir no Excel ou partilhá-lo.</p>
+        <p style={{ ...mutedStyle, marginTop: -5 }}>Escolhe o mês e prepara um relatório com cabeçalho da empresa. Podes imprimir ou guardar em PDF, ou exportar os dados para Excel em CSV.</p>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 10, alignItems: "end" }}>
           <div><label style={labelStyle} htmlFor="my-report-month">Mês do relatório</label><input id="my-report-month" type="month" style={fieldStyle} value={reportMonth} onChange={e => setReportMonth(e.target.value)} /></div>
-          <button type="button" style={buttonStyle} onClick={exportMonthlyReport}>Exportar relatório CSV</button>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}><button type="button" style={buttonStyle} onClick={openPrintableReport}>Ver relatório / Guardar PDF</button><button type="button" style={{ ...buttonStyle, background: "#B9D5F2", color: "#102B40" }} onClick={exportMonthlyReport}>Exportar CSV</button></div>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(145px,1fr))", gap: 9, marginTop: 13 }}>
           <div><span style={mutedStyle}>Receitas</span><strong style={{ display: "block", color: "#7EE4B8" }}>{money(reportIncome)}</strong></div>
@@ -169,7 +211,7 @@ export default function ConectaAIMyBusiness() {
           <div><span style={mutedStyle}>Movimentos</span><strong style={{ display: "block" }}>{reportMovements.length}</strong></div>
           <div><span style={mutedStyle}>Tarefas do mês</span><strong style={{ display: "block" }}>{reportTasks.length}</strong></div>
         </div>
-        <p style={{ ...mutedStyle, marginBottom: 0 }}>As tarefas são incluídas pela data prevista e o estado apresentado é o estado atual. O total de clientes corresponde ao registo atual, não apenas a novos clientes deste mês. O relatório é gerado no teu dispositivo; não envia dados para serviços externos.</p>
+        <p style={{ ...mutedStyle, marginBottom: 0 }}>As tarefas são incluídas pela data prevista e o estado apresentado é o estado atual. O total de clientes corresponde ao registo atual, não apenas a novos clientes deste mês. O relatório é preparado no teu dispositivo; não envia dados para serviços externos.</p>
       </section>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 14 }}>
