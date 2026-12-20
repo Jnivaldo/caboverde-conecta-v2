@@ -1844,9 +1844,6 @@ export default function App() {
   const [reportDetails, setReportDetails] = useState("");
   const [reportFeedback, setReportFeedback] = useState("");
   const [reportBusy, setReportBusy] = useState(false);
-  const [clockNow, setClockNow] = useState(Date.now());
-  useEffect(() => { const timer = window.setInterval(() => setClockNow(Date.now()), 60_000); return () => window.clearInterval(timer); }, []);
-
   useEffect(() => {
     if (!lightbox) return;
     const handleKeyDown = (event: KeyboardEvent) => {
