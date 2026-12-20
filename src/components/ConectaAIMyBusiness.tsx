@@ -192,7 +192,9 @@ export default function ConectaAIMyBusiness() {
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))", gap: 10 }}>
         <div style={cardStyle}><div style={mutedStyle}>Clientes registados</div><strong style={{ display: "block", fontSize: 26, marginTop: 5 }}>{data.clients.length}</strong></div>
-        <div style={cardStyle}><div style={mutedStyle}>Tarefas por concluir</div><strong style={{ display: "block", fontSize: 26, marginTop: 5 }}>{data.tasks.filter(task => !task.done).length}</strong></div>\n        <div style={cardStyle}><div style={mutedStyle}>Tarefas em atraso</div><strong style={{ display: "block", fontSize: 26, marginTop: 5, color: overdueCount ? "#FDBA9B" : "#F8FAFC" }}>{overdueCount}</strong></div>\n        <div style={cardStyle}><div style={mutedStyle}>Tarefas para hoje</div><strong style={{ display: "block", fontSize: 26, marginTop: 5, color: todayCount ? "#8FE9C5" : "#F8FAFC" }}>{todayCount}</strong></div>
+        <div style={cardStyle}><div style={mutedStyle}>Tarefas por concluir</div><strong style={{ display: "block", fontSize: 26, marginTop: 5 }}>{data.tasks.filter(task => !task.done).length}</strong></div>
+        <div style={cardStyle}><div style={mutedStyle}>Tarefas em atraso</div><strong style={{ display: "block", fontSize: 26, marginTop: 5, color: overdueCount ? "#FDBA9B" : "#F8FAFC" }}>{overdueCount}</strong></div>
+        <div style={cardStyle}><div style={mutedStyle}>Tarefas para hoje</div><strong style={{ display: "block", fontSize: 26, marginTop: 5, color: todayCount ? "#8FE9C5" : "#F8FAFC" }}>{todayCount}</strong></div>
         <div style={cardStyle}><div style={mutedStyle}>Receitas registadas</div><strong style={{ display: "block", fontSize: 21, marginTop: 7 }}>{money(income)}</strong></div>
         <div style={cardStyle}><div style={mutedStyle}>Despesas registadas</div><strong style={{ display: "block", fontSize: 21, marginTop: 7 }}>{money(expenses)}</strong></div>
       </div>
