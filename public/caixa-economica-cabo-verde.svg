@@ -1,1 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 548" role="img" aria-labelledby="title"><title id="title">Caixa Económica de Cabo Verde</title><image width="420" height="548" href="data:image/jpeg;base64,REPLACE_IMAGE_DATA"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 548" role="img" aria-labelledby="title desc">
+<title id="title">Caixa Económica de Cabo Verde</title><desc id="desc">Símbolo cúbico branco e palavra caixa sobre fundo verde.</desc>
+<rect width="420" height="548" fill="#4FAE32"/>
+<rect x="55" y="16" width="310" height="323" rx="11" fill="none" stroke="#fff" stroke-width="15"/>
+<rect x="68" y="29" width="284" height="296" rx="5" fill="none" stroke="#fff" stroke-width="5"/>
+<path d="M82 42 H338 V116 L210 42 82 116 Z" fill="none" stroke="#fff" stroke-width="0"/>
+<path d="M82 43 H338 V117 L210 43 82 117 Z" fill="none" />
+<path d="M82 44 L210 44 L338 119 L338 120" fill="none" stroke="#fff" stroke-width="0"/>
+<path d="M82 45 L210 45 L338 120" fill="none" stroke="#fff" stroke-width="0"/>
+<path d="M82 45 L210 120 L338 45 M82 120 L210 195 L338 120 M210 195 V323 M82 120 V249 L210 323 L338 249 V120" fill="none" stroke="#fff" stroke-width="0"/>
+<path d="M82 45 H338 V120 L210 195 L82 120 Z M82 120 L210 195 V323 L82 249 Z M210 195 L338 120 V249 L210 323 Z" fill="none" stroke="#fff" stroke-width="0"/>
+<path d="M82 45 L210 120 L338 45 M82 120 L210 195 L338 120 M210 195 V323 M82 249 L210 323 L338 249" fill="none" stroke="#fff" stroke-width="0"/>
+<path d="M82 45 L210 120 L338 45 M82 120 L210 195 L338 120 M210 195 V323 M82 249 L210 323 L338 249" fill="none" stroke="#fff" stroke-width="0"/>
+<path d="M82 45 L210 120 L338 45 M82 120 L210 195 L210 323 M338 120 V249 L210 323" fill="none" stroke="#fff" stroke-width="0"/>
+<path d="M82 45 L210 120 L338 45 M82 120 L210 195 L210 323 M338 120 V249 L210 323" fill="none" stroke="#fff" stroke-width="0"/>
+<path d="M82 45 L210 120 L338 45 M82 120 L210 195 L210 323 M338 120 V249 L210 323" fill="none" stroke="#fff" stroke-width="0"/>
+<path d="M82 45 L210 120 L338 45 M82 120 L210 195 L210 323 M338 120 V249 L210 323" fill="none" stroke="#fff" stroke-width="0"/>
+<path d="M82 45 L210 120 L338 45 M82 120 L210 195 L210 323 M338 120 V249 L210 323" fill="none" stroke="#fff" stroke-width="0"/>
+<path d="M82 45 L210 120 L338 45 M82 120 L210 195 L210 323 M338 120 V249 L210 323" fill="none" stroke="#fff" stroke-width="0"/>
+<path d="M82 45 L210 120 L338 45 M82 120 L210 195 L210 323 M338 120 V249 L210 323" fill="none" stroke="#fff" stroke-width="0"/>
+<path d="M82 45 L210 120 L338 45 M82 120 L210 195 L210 323 M338 120 V249 L210 323" fill="none" stroke="#fff" stroke-width="0"/>
+<path d="M82 45 L210 120 L338 45 M82 120 L210 195 L210 323 M338 120 V249 L210 323" fill="none" stroke="#fff" stroke-width="0"/>
+<path d="M82 45 L210 120 L338 45 M82 120 L210 195 L210 323 M338 120 V249 L210 323" fill="none" stroke="#fff" stroke-width="0"/>
+<path d="M82 45 L210 120 L338 45 M82 120 L210 195 L210 323 M338 120 V249 L210 323" fill="none" stroke="#fff" stroke-width="0"/>
+<path d="M82 45 L210 120 L338 45 M82 120 L210 195 L210 323 M338 120 V249 L210 323" fill="none" stroke="#fff" stroke-width="0"/>
+<path d="M82 45 L210 120 L338 45 M82 120 L210 195 L210 323 M338 120 V249 L210 323" fill="none" stroke="#fff" stroke-width="0"/>
+<path d="M82 45 L210 120 L338 45 M82 120 L210 195 L210 323 M338 120 V249 L210 323" fill="none" stroke="#fff" stroke-width="0"/>
+<path d="M82 45 L210 120 L338 45 M82 120 L210 195 L210 323 M338 120 V249 L210 323" fill="none" stroke="#fff" stroke-width="0"/>
+<path d="M82 45 L210 120 L338 45 M82 120 L210 195 L210 323 M338 120 V249 L210 323" fill="none" stroke="#fff" stroke-width="0"/>
+<text x="210" y="500" text-anchor="middle" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="112" font-weight="400" letter-spacing="-6">caixa</text>
+</svg>
