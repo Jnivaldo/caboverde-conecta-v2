@@ -293,6 +293,9 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
     <div className="finance-premium" style={{ color: "#E2E8F0", display: "grid", gap: "1.8rem" }}>
       <style>{`
         .finance-premium { --finance-ink:#F8FAFC; --finance-muted:#C7D4E5; --finance-line:rgba(148,163,184,.28); }
+        .finance-premium h1,.finance-premium h2,.finance-premium h3,.finance-premium h4,.finance-premium h5,.finance-premium h6 { color:#FCD34D !important; }
+        .finance-premium .bank-compare-picker label { transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease; }
+        .finance-premium .bank-compare-picker label:hover { transform:translateY(-2px); }
         .finance-premium > section { border-radius:22px !important; }
         .finance-premium > section:first-of-type {
           position:relative; overflow:hidden; border:1px solid rgba(125,211,252,.28) !important;
@@ -471,15 +474,15 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
           {banks.map((bank) => {
             const checked = selectedBanks.includes(bank.id);
             const disabled = !checked && selectedBanks.length >= 4;
-            return <label key={bank.id} style={{ position: "relative", minWidth: 132, minHeight: 112, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: ".55rem", border: checked ? "2px solid #38D6A0" : "1px solid rgba(148,163,184,.28)", borderRadius: 15, padding: ".85rem .7rem", background: checked ? "linear-gradient(145deg,rgba(16,185,129,.16),rgba(15,35,52,.95))" : "linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018))", color: "#F1F5F9", fontSize: ".82rem", fontWeight: 800, cursor: disabled ? "not-allowed" : "pointer", opacity: disabled ? .48 : 1, boxShadow: checked ? "0 0 0 3px rgba(56,214,160,.08),0 10px 24px rgba(0,0,0,.16)" : "0 8px 18px rgba(0,0,0,.12)" }}>
+            return <label key={bank.id} style={{ position: "relative", minWidth: 0, minHeight: 82, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: ".28rem", border: checked ? "2px solid #38D6A0" : "1px solid rgba(148,163,184,.28)", borderRadius: 12, padding: ".45rem .35rem", background: checked ? "linear-gradient(145deg,rgba(16,185,129,.16),rgba(15,35,52,.95))" : "linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018))", color: "#F1F5F9", fontSize: ".74rem", fontWeight: 800, cursor: disabled ? "not-allowed" : "pointer", opacity: disabled ? .48 : 1, boxShadow: checked ? "0 0 0 2px rgba(56,214,160,.07),0 6px 14px rgba(0,0,0,.13)" : "0 4px 10px rgba(0,0,0,.1)" }}>
               <input type="checkbox" checked={checked} onChange={() => toggleBank(bank.id)} disabled={disabled} style={{ position: "absolute", top: 9, right: 9, width: 17, height: 17, accentColor: "#10B981" }} />
-              <BankMark bank={bank} size={48} />
+              <BankMark bank={bank} size={32} />
               <span>{bank.short.toUpperCase()}</span>
-              <span style={{ color: checked ? "#6EE7B7" : "#AFC0D6", fontSize: ".68rem", fontWeight: 650 }}>{checked ? "Selecionado" : "Selecionar"}</span>
+              <span style={{ color: checked ? "#6EE7B7" : "#AFC0D6", fontSize: ".62rem", fontWeight: 650 }}>{checked ? "Selecionado" : "Selecionar"}</span>
             </label>;
           })}
         </div>
-        <style>{'.bank-compare-picker{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin:0 0 1.1rem}@media(max-width:900px){.bank-compare-picker{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:640px){.bank-compare-picker{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.bank-compare-picker label{min-width:0!important;min-height:104px!important;padding:.65rem .35rem!important}}'}</style>
+        <style>{'.bank-compare-picker{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:9px;margin:0 0 1.1rem;max-width:980px}.finance-premium .bank-compare-picker label{min-height:82px!important}@media(max-width:1100px){.bank-compare-picker{grid-template-columns:repeat(4,minmax(0,1fr));max-width:680px}}@media(max-width:640px){.bank-compare-picker{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.bank-compare-picker label{min-width:0!important;min-height:78px!important;padding:.4rem .25rem!important}}'}</style>
         <div style={{ marginBottom: ".75rem", color: "#94A3B8", fontSize: ".76rem" }}>Fontes oficiais consultadas em 19/12/2026. As condições podem mudar; confirme sempre a ficha e o preçário em vigor.</div>
         <div style={{ overflowX: "auto", border: "1px solid rgba(148,163,184,.2)", borderRadius: 12 }}>
           <table style={{ width: "100%", minWidth: 680, borderCollapse: "collapse", fontSize: ".82rem" }}>
