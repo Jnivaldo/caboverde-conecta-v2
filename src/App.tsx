@@ -2617,6 +2617,7 @@ export default function App() {
               <h1 style={{ margin: "0 0 .35rem", color: "#F8FAFC", fontSize: "clamp(1.65rem,4vw,2.3rem)", fontWeight: 900 }}>{t("Explorar anúncios")}</h1>
               <p style={{ margin: 0, color: "#B5C3D8", lineHeight: 1.55 }}>{t("Encontre anúncios por categoria, subcategoria e localização.")}</p>
             </section>
+            <NationalDirectoryCore language={language} canAdmin={canAdmin} />
             <section className="explore-search-panel" aria-label={t("Pesquisa de anúncios")} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", gap: ".65rem", alignItems: "center", marginBottom: ".85rem", padding: ".7rem", borderRadius: 14, border: "1px solid rgba(96,165,250,.28)", background: "linear-gradient(120deg,rgba(37,99,235,.12),rgba(16,185,129,.06))" }}>
               <label style={{ display: "grid", gap: ".3rem", minWidth: 0 }}>
                 <span style={{ color: "#DCE8F7", fontSize: ".76rem", fontWeight: 800 }}>{t("Pesquisar anúncios")}</span>
