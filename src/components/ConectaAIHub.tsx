@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from "react";
 import ConectaAIAdvisor from "./ConectaAIAdvisor";
+import ConectaAIMarketingPlanner from "./ConectaAIMarketingPlanner";
 
-type HubTab = "consultor" | "prompts" | "academia" | "modelos" | "identidade";
+type HubTab = "consultor" | "prompts" | "academia" | "modelos" | "identidade" | "marketing";
 
 const promptIdeas = [
   { id: "marketing", title: "Marketing e redes sociais", description: "Atrair clientes e criar conteúdos", icon: "✦", prompt: "Cria uma estratégia de marketing digital para o meu negócio, com calendário de publicações, ideias de vídeos curtos, textos de anúncios e chamadas para ação. Adapta as propostas ao mercado de Cabo Verde e a um orçamento realista." },
@@ -221,6 +222,7 @@ H. Próximos três passos concretos`;
         <button className="ai-tab" type="button" role="tab" aria-selected={activeTab === "academia"} aria-pressed={activeTab === "academia"} onClick={() => setActiveTab("academia")}>▤ Academia IA</button>
         <button className="ai-tab" type="button" role="tab" aria-selected={activeTab === "modelos"} aria-pressed={activeTab === "modelos"} onClick={() => setActiveTab("modelos")}>▧ Modelos comerciais</button>
         <button className="ai-tab" type="button" role="tab" aria-selected={activeTab === "identidade"} aria-pressed={activeTab === "identidade"} onClick={() => setActiveTab("identidade")}>✧ Identidade comercial</button>
+        <button className="ai-tab" type="button" role="tab" aria-selected={activeTab === "marketing"} aria-pressed={activeTab === "marketing"} onClick={() => setActiveTab("marketing")}>▦ Planeador de marketing</button>
       </div>
 
       {activeTab === "consultor" && (
@@ -286,6 +288,8 @@ H. Próximos três passos concretos`;
           </div>
         </section>
       )}
+
+      {activeTab === "marketing" && <ConectaAIMarketingPlanner />}
 
       {activeTab === "identidade" && (
         <section className="ai-card" aria-labelledby="ai-brand-title">
