@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import AlternativeFundingDirectory from "./AlternativeFundingDirectory";
 
 type Purpose = {
@@ -52,6 +52,32 @@ const banks: Bank[] = [
   { id: "ecobank", name: "Ecobank Cabo Verde", short: "ECO", website: "https://www.ecobank.com/cv/personal-banking", address: "Avenida Cidade de Lisboa, Várzea, Praia", phone: "+238 260 36 60", email: "ecobankcv@ecobank.com", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
   { id: "iib", name: "Intercontinental Investment Bank", short: "iib", website: "https://www.iibanks.com/westafrica", address: "Avenida Cidade de Lisboa, Fazenda, Praia", phone: "+238 260 26 26", email: "geral@iibanks.com", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
 ];
+
+const bankLogoUrls: Record<string, string> = {
+  bca: "https://cms.bca.cv/assets/4cd15f48-0c33-404b-b93b-9e8c7cf52891?quality=70",
+  bai: "https://www.google.com/s2/favicons?domain=bancobai.cv&sz=128",
+  bcn: "https://www.google.com/s2/favicons?domain=bcn.cv&sz=128",
+  bfi: "https://www.google.com/s2/favicons?domain=bfibank.com&sz=128",
+  caixa: "https://images.seeklogo.com/logo-png/22/1/caixa-economica-de-cabo-verde-logo-png_seeklogo-226360.png",
+  bi: "https://www.google.com/s2/favicons?domain=bi.cv&sz=128",
+  ecobank: "https://www.google.com/s2/favicons?domain=ecobank.com&sz=128",
+  iib: "https://www.google.com/s2/favicons?domain=iibanks.com&sz=128",
+};
+
+function BankLogo({ bank, size = 44 }: { bank: Bank; size?: number }) {
+  return (
+    <span aria-label={bank.name} role="img" style={{ position: "relative", width: size, height: size, flex: `0 0 ${size}px`, display: "grid", placeItems: "center", overflow: "hidden", borderRadius: 11, background: "#FFFFFF", border: "1px solid rgba(148,163,184,.3)", color: "#0F172A", fontWeight: 900, fontSize: ".72rem" }}>
+      <span aria-hidden="true">{bank.short}</span>
+      <img
+        src={bankLogoUrls[bank.id]}
+        alt=""
+        loading="lazy"
+        onError={(event) => { event.currentTarget.style.display = "none"; }}
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain", padding: "12%", boxSizing: "border-box", background: "#FFFFFF" }}
+      />
+    </span>
+  );
+}
 
 const offers: BankOffer[] = [
   {
@@ -240,6 +266,7 @@ const sectionTitle: React.CSSProperties = {
 
 export default function BanksFinanceCenter({ compact = false, onOpen }: { compact?: boolean; onOpen?: () => void }) {
   const [purposeId, setPurposeId] = useState("habitacao");
+  const purposeSelectionMade = useRef(false);
   const [bankQuery, setBankQuery] = useState("");
   const [activeBankId, setActiveBankId] = useState<string | null>(null);
   const [selectedBanks, setSelectedBanks] = useState<string[]>(["bca", "caixa", "bai"]);
@@ -262,6 +289,33 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
     ? monthlyRate === 0 ? principal / term : principal * monthlyRate / (1 - Math.pow(1 + monthlyRate, -term))
     : null;
   const totalPaid = monthlyPayment === null ? null : monthlyPayment * term;
+
+  useEffect(() => {
+    if (!activeBankId) return;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById("active-bank-profile")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [activeBankId]);
+
+  useEffect(() => {
+    if (!purposeSelectionMade.current) return;
+    purposeSelectionMade.current = false;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById("bank-compare-results")?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [purposeId]);
+
+  const openBankProfile = (id: string) => {
+    setActiveBankId(id);
+  };
 
   const toggleBank = (id: string) => {
     setSelectedBanks((current) => current.includes(id)
@@ -313,6 +367,18 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
         .finance-premium tbody tr:nth-child(even) { background:rgba(148,163,184,.045); }
         .finance-premium tbody tr:hover { background:rgba(45,212,191,.055); }
         .finance-premium a { text-underline-offset:3px; }
+        .finance-bank-picker { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.45rem; margin-bottom:.8rem; max-width:620px; }
+        .finance-bank-option { position:relative; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.3rem .38rem; min-height:58px; padding:.48rem .38rem; border:1px solid #64748B; border-radius:10px; background:#17263B; color:#F1F5F9; font-size:.76rem; font-weight:800; letter-spacing:.01em; cursor:pointer; transition:background .16s ease,border-color .16s ease,box-shadow .16s ease; }
+        .finance-bank-option-name { font-size:.78rem; font-weight:900; }
+        .finance-bank-option-status { flex-basis:100%; text-align:center; color:#CBD5E1; font-size:.68rem; font-weight:850; line-height:1.2; }
+        .finance-bank-option.is-selected { border:2px solid #34D399; background:#075B46; color:#FFFFFF; box-shadow:0 0 0 2px rgba(52,211,153,.22),0 5px 14px rgba(0,0,0,.22); }
+        .finance-bank-option.is-selected .finance-bank-option-status { color:#FFFFFF; }
+        .finance-bank-option:focus-within { outline:2px solid #67E8F9; outline-offset:2px; }
+        .finance-bank-option:has(input:disabled) { cursor:not-allowed; opacity:.48; }
+        .finance-bank-option input { appearance:none !important; -webkit-appearance:none !important; display:inline-grid; place-content:center; width:10px !important; height:10px !important; min-width:10px !important; min-height:10px !important; flex:0 0 10px; margin:0 !important; padding:0 !important; border:1px solid #71869C; border-radius:3px; background:#09182B; cursor:pointer; }
+        .finance-bank-option input:checked { border-color:#38D6A0; background:#38D6A0; box-shadow:inset 0 0 0 2px #102B32; }
+        .finance-bank-option input:focus-visible { outline:2px solid #67E8F9; outline-offset:2px; }
+        @media (max-width:420px) { .finance-bank-picker { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem; } .finance-bank-option { min-height:56px; padding:.4rem .3rem; font-size:.72rem; border-radius:9px; } .finance-bank-option-status { font-size:.67rem; } .finance-bank-option input { width:9px !important; height:9px !important; min-width:9px !important; min-height:9px !important; flex-basis:9px; } }
         .finance-premium section[aria-labelledby="finance-simulator-title"] {
           background:radial-gradient(ellipse at 100% 0%,rgba(45,212,191,.13),transparent 38%),linear-gradient(145deg,#10263D,#0B1A2D) !important;
           border:1px solid rgba(94,234,212,.42) !important; box-shadow:0 20px 48px rgba(2,8,23,.22) !important;
@@ -347,21 +413,21 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
           {purposes.map((purpose) => {
             const active = purpose.id === purposeId;
             return (
-              <button key={purpose.id} type="button" onClick={() => setPurposeId(purpose.id)} aria-pressed={active} style={{
+              <button key={purpose.id} type="button" onClick={() => { purposeSelectionMade.current = true; setPurposeId(purpose.id); }} aria-pressed={active} style={{
                 ...cardStyle, padding: "1rem", textAlign: "left", cursor: "pointer",
                 border: active ? "1px solid rgba(56,214,160,.8)" : cardStyle.border,
                 background: active ? "linear-gradient(145deg,rgba(16,65,59,.82),rgba(18,32,53,.98))" : cardStyle.background,
                 minHeight: 128,
               }}>
                 <span style={{ display: "block", color: active ? "#6EE7B7" : "#FFD43B", fontSize: ".7rem", fontWeight: 850, letterSpacing: ".1em", textTransform: "uppercase", marginBottom: ".55rem" }}>{active ? "SELECIONADO" : "FINALIDADE"}</span>
-                <strong style={{ display: "block", color: "#F8FAFC", fontSize: "1rem", marginBottom: ".35rem" }}>{purpose.title}</strong>
+                <strong style={{ display: "block", color: "#FFD43B", fontSize: "1rem", fontWeight: 900, marginBottom: ".35rem", lineHeight: 1.25 }}>{purpose.title}</strong>
                 <span style={{ display: "block", color: "#B5C3D8", fontSize: ".84rem", lineHeight: 1.5 }}>{purpose.description}</span>
               </button>
             );
           })}
         </div>
         <div style={{ ...cardStyle, padding: "1rem 1.1rem", marginTop: ".9rem", borderColor: "rgba(56,214,160,.25)" }}>
-          <strong style={{ color: "#F8FAFC" }}>{purposes.find((item) => item.id === purposeId)?.title}</strong>
+          <strong style={{ color: "#FFD43B", fontWeight: 900 }}>{purposes.find((item) => item.id === purposeId)?.title}</strong>
           <p style={{ margin: ".35rem 0 0", color: "#B5C3D8", lineHeight: 1.55, fontSize: ".9rem" }}>{purposes.find((item) => item.id === purposeId)?.detail}</p>
         </div>
       </section>
@@ -380,7 +446,7 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
           {filteredBanks.map((bank) => (
             <article key={bank.id} style={{ ...cardStyle, padding: "1rem", display: "flex", flexDirection: "column", gap: ".65rem" }}>
               <div style={{ display: "flex", alignItems: "center", gap: ".75rem" }}>
-                <div aria-hidden="true" style={{ width: 46, height: 46, flex: "0 0 46px", borderRadius: 12, display: "grid", placeItems: "center", background: "rgba(56,214,160,.1)", border: "1px solid rgba(56,214,160,.26)", color: "#6EE7B7", fontWeight: 900, fontSize: ".76rem" }}>{bank.short}</div>
+                <BankLogo bank={bank} size={48} />
                 <div>
                   <h3 style={{ margin: 0, color: "#F8FAFC", fontSize: ".96rem", lineHeight: 1.3 }}>{bank.name}</h3>
                   {bank.note && <p style={{ margin: ".2rem 0 0", color: "#AFC0D6", fontSize: ".74rem" }}>{bank.note}</p>}
@@ -392,7 +458,7 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
               {bank.email && <div style={{ color: "#CBD5E1", fontSize: ".78rem", overflowWrap: "anywhere" }}><strong style={{ color: "#F8FAFC" }}>Email:</strong> <a href={`mailto:${bank.email}`} style={{ color: "#CBD5E1" }}>{bank.email}</a></div>}
               {bank.contactSource && <a href={bank.contactSource} target="_blank" rel="noreferrer" style={{ color: "#94A3B8", fontSize: ".7rem" }}>Fonte dos contactos: Banco de Cabo Verde ↗</a>}
               <a href={bank.website} target="_blank" rel="noreferrer" style={{ marginTop: "auto", display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 40, borderRadius: 9, border: "1px solid rgba(56,214,160,.48)", color: "#6EE7B7", textDecoration: "none", fontWeight: 800, fontSize: ".82rem" }}>Visitar site oficial ↗</a>
-              <button type="button" onClick={() => setActiveBankId((current) => current === bank.id ? null : bank.id)} aria-expanded={activeBankId === bank.id} style={{ minHeight: 40, borderRadius: 9, border: "1px solid rgba(148,163,184,.3)", background: activeBankId === bank.id ? "rgba(56,214,160,.13)" : "rgba(255,255,255,.035)", color: "#F8FAFC", fontWeight: 800, fontSize: ".82rem", cursor: "pointer" }}>{activeBankId === bank.id ? "Fechar ficha −" : "Ver ficha completa +"}</button>
+              <button type="button" onClick={() => activeBankId === bank.id ? setActiveBankId(null) : openBankProfile(bank.id)} aria-expanded={activeBankId === bank.id} style={{ minHeight: 40, borderRadius: 9, border: "1px solid rgba(148,163,184,.3)", background: activeBankId === bank.id ? "rgba(56,214,160,.13)" : "rgba(255,255,255,.035)", color: "#F8FAFC", fontWeight: 800, fontSize: ".82rem", cursor: "pointer" }}>{activeBankId === bank.id ? "Fechar ficha −" : "Ver ficha completa +"}</button>
             </article>
           ))}
         </div>
@@ -401,11 +467,11 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
           const bankOffers = offers.filter((offer) => offer.bankId === activeBankId);
           if (!activeBank) return null;
           return (
-            <section aria-labelledby="active-bank-profile-title" style={{ ...cardStyle, marginTop: "1rem", padding: "clamp(1rem,3vw,1.5rem)", borderColor: "rgba(56,214,160,.42)" }}>
+            <section id="active-bank-profile" aria-labelledby="active-bank-profile-title" style={{ ...cardStyle, marginTop: "1rem", padding: "clamp(1rem,3vw,1.5rem)", borderColor: "rgba(56,214,160,.42)", scrollMarginTop: "1.25rem" }}>
               <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "1rem", flexWrap: "wrap" }}>
                 <div>
                   <div style={{ color: "#6EE7B7", fontSize: ".7rem", fontWeight: 850, letterSpacing: ".13em", textTransform: "uppercase" }}>FICHA INSTITUCIONAL</div>
-                  <h3 id="active-bank-profile-title" style={{ margin: ".35rem 0", color: "#F8FAFC", fontSize: "clamp(1.2rem,3vw,1.65rem)", fontWeight: 900 }}>{activeBank.name}</h3>
+                  <div style={{ display: "flex", alignItems: "center", gap: ".8rem", marginTop: ".35rem" }}><BankLogo bank={activeBank} size={58} /><h3 id="active-bank-profile-title" style={{ margin: 0, color: "#F8FAFC", fontSize: "clamp(1.2rem,3vw,1.65rem)", fontWeight: 900 }}>{activeBank.name}</h3></div>
                   {activeBank.note && <p style={{ margin: 0, color: "#AFC0D6", fontSize: ".86rem" }}>{activeBank.note}</p>}
                 </div>
                 <a href={activeBank.website} target="_blank" rel="noreferrer" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 42, padding: "0 .9rem", borderRadius: 10, background: "#38D6A0", color: "#08251D", textDecoration: "none", fontWeight: 850, fontSize: ".84rem" }}>Site oficial do banco ↗</a>
@@ -457,48 +523,66 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
         {filteredBanks.length === 0 && <p style={{ color: "#AFC0D6" }}>Não encontrámos bancos com esse nome.</p>}
       </section>
 
-      <section aria-labelledby="bank-compare-title" style={{ ...cardStyle, padding: "clamp(1rem,3vw,1.5rem)" }}>
-        <h2 style={sectionTitle} id="bank-compare-title">Comparar bancos</h2>
+      <section id="bank-compare-results" aria-labelledby="bank-compare-title" style={{ ...cardStyle, padding: "clamp(1rem,3vw,1.5rem)", scrollMarginTop: "1rem" }}>
+        <h2 style={{ ...sectionTitle, color: "#FFD43B" }} id="bank-compare-title">Resultados para {purposes.find((item) => item.id === purposeId)?.title}</h2>
         <p style={{ margin: ".45rem 0 1rem", color: "#AFC0D6", lineHeight: 1.6 }}>Selecione até quatro instituições para comparar todos os produtos identificados na finalidade escolhida. Quando um banco publicar mais de uma solução, apresentaremos cada uma separadamente para não ocultar alternativas.</p>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: ".55rem", marginBottom: "1rem" }}>
+        <div className="finance-bank-picker" role="group" aria-label="Instituições a comparar">
           {banks.map((bank) => {
             const checked = selectedBanks.includes(bank.id);
-            return <label key={bank.id} style={{ display: "inline-flex", alignItems: "center", gap: ".45rem", border: checked ? "1px solid rgba(56,214,160,.6)" : "1px solid rgba(148,163,184,.28)", borderRadius: 10, padding: ".5rem .65rem", background: checked ? "rgba(16,185,129,.1)" : "rgba(255,255,255,.025)", color: "#E2E8F0", fontSize: ".82rem", cursor: "pointer" }}>
+            return <label key={bank.id} className={`finance-bank-option${checked ? " is-selected" : ""}`}>
               <input type="checkbox" checked={checked} onChange={() => toggleBank(bank.id)} disabled={!checked && selectedBanks.length >= 4} />
-              {bank.short}
+              <BankLogo bank={bank} size={25} /><span className="finance-bank-option-name">{bank.short}</span><span className="finance-bank-option-status" aria-hidden="true">{checked ? "✓ Selecionado" : "＋ Selecionar"}</span>
             </label>;
           })}
         </div>
         <div style={{ marginBottom: ".75rem", color: "#94A3B8", fontSize: ".76rem" }}>Fontes oficiais consultadas em 19/12/2026. As condições podem mudar; confirme sempre a ficha e o preçário em vigor.</div>
-        <div style={{ overflowX: "auto", border: "1px solid rgba(148,163,184,.2)", borderRadius: 12 }}>
-          <table style={{ width: "100%", minWidth: 680, borderCollapse: "collapse", fontSize: ".82rem" }}>
-            <thead><tr style={{ background: "rgba(148,163,184,.1)" }}>
-              <th style={{ textAlign: "left", padding: ".8rem", color: "#F8FAFC", borderBottom: "1px solid rgba(148,163,184,.22)" }}>Condição · {purposes.find((item) => item.id === purposeId)?.title}</th>
-              {selectedBankRecords.map((bank) => <th key={bank.id} style={{ textAlign: "left", padding: ".8rem", color: "#6EE7B7", borderBottom: "1px solid rgba(148,163,184,.22)" }}>{bank.short}</th>)}
-            </tr></thead>
-            <tbody>
-              {[
-                { label: "Produto e fonte oficial", key: "title" },
-                { label: "TAN / TAEG", key: "rate" },
-                { label: "Montante", key: "amount" },
-                { label: "Prazo", key: "term" },
-                { label: "Condições e garantias", key: "conditions" },
-                { label: "Comissões e custos", key: "costs" },
-              ].map((row) => <tr key={row.key}>
-                <th scope="row" style={{ textAlign: "left", padding: ".75rem .8rem", color: "#CBD5E1", fontWeight: 700, borderBottom: "1px solid rgba(148,163,184,.13)" }}>{row.label}</th>
-                {selectedBankRecords.map((bank) => {
-                  const bankPurposeOffers = offers.filter((item) => item.bankId === bank.id && item.purposeId === purposeId);
-                  return <td key={bank.id} style={{ minWidth: 190, padding: ".75rem .8rem", color: bankPurposeOffers.length ? "#D5E2EF" : "#94A3B8", lineHeight: 1.5, verticalAlign: "top", borderBottom: "1px solid rgba(148,163,184,.13)" }}>
-                    {bankPurposeOffers.length ? <div style={{ display: "grid", gap: ".8rem" }}>{bankPurposeOffers.map((offer) => <div key={offer.title} style={{ paddingBottom: ".7rem", borderBottom: bankPurposeOffers.length > 1 ? "1px solid rgba(148,163,184,.18)" : "none" }}>
-                      {row.key === "title" ? <><a href={offer.url} target="_blank" rel="noreferrer" style={{ color: "#6EE7B7", fontWeight: 800, textDecoration: "underline" }}>{offer.title} ↗</a><div style={{ color: "#94A3B8", fontSize: ".7rem", marginTop: ".25rem" }}>Verificado em {offer.checkedAt}</div></> : offer[row.key as keyof BankOffer]}
-                    </div>)}</div> : "Sem ficha de produto confirmada nesta finalidade"}
-                  </td>;
-                })}
-              </tr>)}
-            </tbody>
-          </table>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: ".55rem", alignItems: "stretch" }}>
+          {selectedBankRecords.map((bank) => {
+            const bankPurposeOffers = offers.filter((item) => item.bankId === bank.id && item.purposeId === purposeId);
+            return (
+              <article key={bank.id} style={{ ...cardStyle, padding: "clamp(.55rem,2vw,.9rem)", boxShadow: "none", borderColor: bankPurposeOffers.length ? "rgba(56,214,160,.28)" : "rgba(148,163,184,.2)", display: "flex", flexDirection: "column", gap: ".75rem" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: ".65rem", paddingBottom: ".65rem", borderBottom: "1px solid rgba(148,163,184,.16)" }}>
+                  <BankLogo bank={bank} size={38} />
+                  <div>
+                    <h3 style={{ margin: 0, color: "#F8FAFC", fontSize: "clamp(.72rem,2.5vw,.92rem)", fontWeight: 850, overflowWrap: "anywhere" }}>{bank.name}</h3>
+                    <span style={{ color: bankPurposeOffers.length ? "#6EE7B7" : "#AFC0D6", fontSize: ".72rem", fontWeight: 750 }}>{bankPurposeOffers.length ? "Produto identificado" : "Informação por confirmar"}</span>
+                  </div>
+                </div>
+                {bankPurposeOffers.length ? bankPurposeOffers.map((offer) => (
+                  <div key={offer.title} style={{ display: "grid", gap: ".65rem" }}>
+                    <div>
+                      <span style={{ color: "#94A3B8", fontSize: ".68rem", fontWeight: 800, letterSpacing: ".07em", textTransform: "uppercase" }}>Produto</span>
+                      <a href={offer.url} target="_blank" rel="noreferrer" style={{ display: "block", marginTop: ".2rem", color: "#6EE7B7", fontSize: ".92rem", fontWeight: 850, lineHeight: 1.4, textDecoration: "none" }}>{offer.title} ↗</a>
+                      <span style={{ display: "block", marginTop: ".25rem", color: "#94A3B8", fontSize: ".7rem" }}>Fonte oficial · Consultado em {offer.checkedAt}</span>
+                    </div>
+                    <div style={{ padding: ".75rem", borderRadius: 11, background: "rgba(56,214,160,.07)", border: "1px solid rgba(56,214,160,.18)" }}>
+                      <span style={{ display: "block", color: "#AFC0D6", fontSize: ".72rem", fontWeight: 750 }}>Taxa de juro (TAN / TAEG)</span>
+                      <strong style={{ display: "block", marginTop: ".25rem", color: "#F8FAFC", fontSize: ".88rem", lineHeight: 1.5, fontWeight: 800 }}>{offer.rate}</strong>
+                    </div>
+                    {[
+                      ["Montante", offer.amount],
+                      ["Prazo", offer.term],
+                      ["Condições e garantias", offer.conditions],
+                      ["Comissões e outros custos", offer.costs],
+                    ].map(([label, value]) => (
+                      <div key={label}>
+                        <span style={{ display: "block", color: "#AFC0D6", fontSize: ".72rem", fontWeight: 800 }}>{label}</span>
+                        <span style={{ display: "block", marginTop: ".15rem", color: "#D5E2EF", fontSize: ".79rem", lineHeight: 1.5 }}>{value}</span>
+                      </div>
+                    ))}
+                  </div>
+                )) : (
+                  <div style={{ padding: ".8rem", borderRadius: 11, background: "rgba(148,163,184,.06)", border: "1px dashed rgba(148,163,184,.28)" }}>
+                    <strong style={{ display: "block", color: "#E2E8F0", fontSize: ".82rem" }}>Sem ficha confirmada</strong>
+                    <p style={{ margin: ".35rem 0 0", color: "#AFC0D6", fontSize: ".78rem", lineHeight: 1.55 }}>Ainda não encontrámos condições oficiais publicadas para {purposes.find((item) => item.id === purposeId)?.title?.toLocaleLowerCase("pt-PT")} neste banco. Isto não significa que o banco não conceda este crédito.</p>
+                    <a href={bank.website} target="_blank" rel="noreferrer" style={{ display: "inline-block", marginTop: ".55rem", color: "#6EE7B7", fontSize: ".78rem", fontWeight: 800, textDecoration: "none" }}>Consultar site do banco ↗</a>
+                  </div>
+                )}
+              </article>
+            );
+          })}
         </div>
-        <p style={{ margin: ".8rem 0 0", color: "#94A3B8", fontSize: ".76rem", lineHeight: 1.5 }}>A ausência de uma ficha nesta tabela não significa que o banco não conceda esse crédito. Significa apenas que ainda não encontrámos uma página oficial com condições publicadas para esta finalidade. Não compare taxas sem verificar se os montantes, prazos e encargos dos exemplos são equivalentes.</p>
+        <p style={{ margin: ".8rem 0 0", color: "#94A3B8", fontSize: ".76rem", lineHeight: 1.5 }}>Nota: TAN é a taxa anual nominal; TAEG inclui os encargos considerados no custo total do crédito. As ofertas podem ter exemplos, montantes e prazos diferentes. Peça sempre a Ficha de Informação Normalizada (FIN) e o preçário atualizado ao banco antes de comparar ou decidir.</p>
       </section>
 
       <AlternativeFundingDirectory />

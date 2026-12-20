@@ -1830,3 +1830,180 @@ main .explore-subcategory-chip:focus-visible {
 @media (prefers-reduced-motion:reduce) {
   main .explore-category-card { transition:none; }
 }
+
+
+/* Stronger visual separation for each search result on mobile. */
+@media (max-width: 700px) {
+  main .listing-card-grid {
+    gap: 1.15rem !important;
+    padding: .12rem .04rem .35rem !important;
+  }
+
+  main article.listing-card {
+    background: #17243A !important;
+    border: 1.5px solid rgba(148, 174, 207, .58) !important;
+    border-radius: 17px !important;
+    box-shadow:
+      0 0 0 1px rgba(96, 165, 250, .10),
+      0 10px 26px rgba(0, 0, 0, .28) !important;
+    overflow: hidden;
+  }
+
+  main article.listing-card + article.listing-card {
+    margin-top: .04rem;
+  }
+
+  main article.listing-card .listing-card-content {
+    background: #17243A;
+  }
+}
+
+
+/* High-contrast mobile listing cards: unmistakable boundaries and readable hierarchy. */
+@media (max-width: 700px) {
+  main .listing-card-grid {
+    gap: 1.25rem !important;
+    padding: .2rem .08rem .5rem !important;
+  }
+  main .listing-card-grid > article.listing-card {
+    background: #203752 !important;
+    border: 2px solid #8DB8E6 !important;
+    border-left: 6px solid #38BDF8 !important;
+    border-radius: 18px !important;
+    box-shadow:
+      0 0 0 1px rgba(226, 242, 255, .18),
+      0 12px 28px rgba(0, 0, 0, .42),
+      inset 0 1px 0 rgba(255, 255, 255, .10) !important;
+  }
+  main .listing-card-grid > article.listing-card:nth-child(3n + 2) {
+    border-left-color: #34D399 !important;
+  }
+  main .listing-card-grid > article.listing-card:nth-child(3n + 3) {
+    border-left-color: #A5B4FC !important;
+  }
+  main .listing-card-grid > article.listing-card .listing-card-content {
+    background: #203752 !important;
+    padding: 1rem !important;
+  }
+  main .listing-card-grid > article.listing-card .listing-card-title,
+  main .listing-card-grid > article.listing-card .listing-card-content h3 {
+    color: #FFFFFF !important;
+    font-size: 1.16rem !important;
+    font-weight: 900 !important;
+    text-shadow: 0 1px 1px rgba(0,0,0,.22);
+  }
+  main .listing-card-grid > article.listing-card .listing-card-location,
+  main .listing-card-grid > article.listing-card .listing-card-content p {
+    color: #E7F0FA !important;
+  }
+  main .listing-card-grid > article.listing-card .listing-card-price {
+    background: #10243A !important;
+    border: 1px solid #78A9D8 !important;
+    color: #FFFFFF !important;
+  }
+  main .listing-card-grid > article.listing-card .listing-card-price strong {
+    color: #A7F3D0 !important;
+    font-weight: 950 !important;
+  }
+}
+
+
+/* National catalogue: improve distinction for every directory record, not only customer listings. */
+#national-directory > div:last-child > div[style*="repeat(auto-fit"] > article {
+  background: linear-gradient(145deg, #203752 0%, #172B43 100%) !important;
+  border: 1.5px solid #789FC8 !important;
+  border-left: 5px solid #38BDF8 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 20px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.08) !important;
+  padding: 1rem !important;
+}
+#national-directory > div:last-child > div[style*="repeat(auto-fit"] > article:nth-child(3n + 2) {
+  border-left-color: #34D399 !important;
+}
+#national-directory > div:last-child > div[style*="repeat(auto-fit"] > article:nth-child(3n + 3) {
+  border-left-color: #A5B4FC !important;
+}
+#national-directory > div:last-child > div[style*="repeat(auto-fit"] > article h4 {
+  color: #FFFFFF !important;
+  font-size: .98rem !important;
+  font-weight: 900 !important;
+}
+#national-directory > div:last-child > div[style*="repeat(auto-fit"] > article p {
+  color: #E3EDF8 !important;
+}
+#national-directory > div:last-child > div[style*="repeat(auto-fit"] > article a {
+  color: #7DD3FC !important;
+  font-weight: 850 !important;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+#national-directory > div:last-child > div[style*="repeat(auto-fit"] > article span {
+  background: rgba(5, 15, 29, .62) !important;
+  padding: .28rem .48rem !important;
+  border-radius: 999px !important;
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  #national-directory > div:last-child > div[style*="repeat(auto-fit"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1rem !important;
+  }
+  #national-directory > div:last-child > div[style*="repeat(auto-fit"] > article {
+    border-width: 1.5px !important;
+    border-left-width: 6px !important;
+    border-radius: 16px !important;
+    padding: 1rem !important;
+    box-shadow: 0 10px 24px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.1) !important;
+  }
+  #national-directory > div:last-child > div[style*="repeat(auto-fit"] > article h4 {
+    font-size: 1.02rem !important;
+    line-height: 1.35 !important;
+  }
+}
+
+
+/* Featured Banks & Financing navigation action on mobile. */
+@media (max-width: 700px) {
+  header .mobile-nav-shell nav.mobile-nav-marquee button.banks-nav-button {
+    position: relative !important;
+    min-height: 48px !important;
+    padding: .68rem 1rem .68rem 2.15rem !important;
+    border: 1.5px solid #6EE7B7 !important;
+    border-radius: 13px !important;
+    background: linear-gradient(135deg, #0F766E 0%, #087F8C 48%, #155E75 100%) !important;
+    color: #FFFFFF !important;
+    font-size: .88rem !important;
+    font-weight: 900 !important;
+    letter-spacing: .005em !important;
+    text-shadow: 0 1px 1px rgba(0,0,0,.22) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 3px 7px rgba(0,0,0,.24), 0 7px 17px rgba(13,148,136,.24) !important;
+  }
+  header .mobile-nav-shell nav.mobile-nav-marquee button.banks-nav-button::before {
+    content: "▤";
+    position: absolute;
+    left: .78rem;
+    top: 50%;
+    transform: translateY(-52%);
+    color: #CCFBF1;
+    font-size: 1.05rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+  header .mobile-nav-shell nav.mobile-nav-marquee button.banks-nav-button[aria-current="page"] {
+    border: 2px solid #D1FAE5 !important;
+    background: linear-gradient(135deg, #34D399 0%, #0F9F83 52%, #0E7490 100%) !important;
+    color: #042F2E !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.42), 0 0 0 2px rgba(45,212,191,.2), 0 7px 18px rgba(13,148,136,.32) !important;
+  }
+  header .mobile-nav-shell nav.mobile-nav-marquee button.banks-nav-button[aria-current="page"]::before {
+    color: #064E3B !important;
+  }
+  header .mobile-nav-shell nav.mobile-nav-marquee button.banks-nav-button:active {
+    transform: scale(.98) !important;
+    filter: brightness(1.08) !important;
+  }
+  header .mobile-nav-shell nav.mobile-nav-marquee button.banks-nav-button:focus-visible {
+    outline: 3px solid #FDE68A !important;
+    outline-offset: 3px !important;
+  }
+}
