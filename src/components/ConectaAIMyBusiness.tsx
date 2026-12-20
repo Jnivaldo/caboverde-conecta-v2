@@ -7,7 +7,7 @@ type Workspace = { company: string; activity: string; island: string; tasks: Tas
 
 const STORAGE_KEY = "conecta-ai-business-workspace-v1";
 const emptyWorkspace: Workspace = { company: "", activity: "", island: "", tasks: [], clients: [], movements: [] };
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => { const date = new Date(); const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000); return local.toISOString().slice(0, 10); };
 const money = (value: number) => new Intl.NumberFormat("pt-CV", { style: "currency", currency: "CVE", maximumFractionDigits: 0 }).format(value);
 
 export default function ConectaAIMyBusiness() {
@@ -43,6 +43,22 @@ export default function ConectaAIMyBusiness() {
 
   const income = useMemo(() => data.movements.filter(item => item.kind === "income").reduce((sum, item) => sum + item.amount, 0), [data.movements]);
   const expenses = useMemo(() => data.movements.filter(item => item.kind === "expense").reduce((sum, item) => sum + item.amount, 0), [data.movements]);
+  const taskGroups = useMemo(() => {
+    const date = today();
+    const nextWeek = new Date(date + "T12:00:00");
+    nextWeek.setDate(nextWeek.getDate() + 7);
+    const limit = nextWeek.toISOString().slice(0, 10);
+    const pending = data.tasks.filter(task => !task.done).sort((a, b) => (a.due || "9999-12-31").localeCompare(b.due || "9999-12-31"));
+    return [
+      { title: "Em atraso", hint: "Precisam de atenção", tasks: pending.filter(task => task.due && task.due < date), tone: "#FDBA9B" },
+      { title: "Para hoje", hint: "Prioridades do dia", tasks: pending.filter(task => task.due === date), tone: "#8FE9C5" },
+      { title: "Próximos 7 dias", hint: "O que vem a seguir", tasks: pending.filter(task => task.due > date && task.due <= limit), tone: "#B7D5FF" },
+      { title: "Sem data definida", hint: "Organiza quando for possível", tasks: pending.filter(task => !task.due), tone: "#D9E6F5" },
+      { title: "Concluídas", hint: "Tarefas já terminadas", tasks: data.tasks.filter(task => task.done), tone: "#9CA3AF" }
+    ];
+  }, [data.tasks]);
+  const overdueCount = taskGroups[0].tasks.length;
+  const todayCount = taskGroups[1].tasks.length;
   const updateProfile = (field: "company" | "activity" | "island", value: string) => setData(current => ({ ...current, [field]: value }));
 
   const addTask = () => {
@@ -90,7 +106,7 @@ export default function ConectaAIMyBusiness() {
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))", gap: 10 }}>
         <div style={cardStyle}><div style={mutedStyle}>Clientes registados</div><strong style={{ display: "block", fontSize: 26, marginTop: 5 }}>{data.clients.length}</strong></div>
-        <div style={cardStyle}><div style={mutedStyle}>Tarefas por concluir</div><strong style={{ display: "block", fontSize: 26, marginTop: 5 }}>{data.tasks.filter(task => !task.done).length}</strong></div>
+        <div style={cardStyle}><div style={mutedStyle}>Tarefas por concluir</div><strong style={{ display: "block", fontSize: 26, marginTop: 5 }}>{data.tasks.filter(task => !task.done).length}</strong></div>\n        <div style={cardStyle}><div style={mutedStyle}>Tarefas em atraso</div><strong style={{ display: "block", fontSize: 26, marginTop: 5, color: overdueCount ? "#FDBA9B" : "#F8FAFC" }}>{overdueCount}</strong></div>\n        <div style={cardStyle}><div style={mutedStyle}>Tarefas para hoje</div><strong style={{ display: "block", fontSize: 26, marginTop: 5, color: todayCount ? "#8FE9C5" : "#F8FAFC" }}>{todayCount}</strong></div>
         <div style={cardStyle}><div style={mutedStyle}>Receitas registadas</div><strong style={{ display: "block", fontSize: 21, marginTop: 7 }}>{money(income)}</strong></div>
         <div style={cardStyle}><div style={mutedStyle}>Despesas registadas</div><strong style={{ display: "block", fontSize: 21, marginTop: 7 }}>{money(expenses)}</strong></div>
       </div>
@@ -104,14 +120,23 @@ export default function ConectaAIMyBusiness() {
             <div style={{ flex: 1 }}><label style={labelStyle} htmlFor="my-task-date">Data</label><input id="my-task-date" type="date" style={fieldStyle} value={taskDate} onChange={e => setTaskDate(e.target.value)} /></div>
             <button type="button" style={buttonStyle} onClick={addTask}>Adicionar</button>
           </div>
-          <div style={{ display: "grid", gap: 8, marginTop: 14 }}>
+          <div style={{ display: "grid", gap: 13, marginTop: 14 }}>
             {data.tasks.length === 0 && <p style={mutedStyle}>Ainda não tens tarefas. Adiciona a primeira acima.</p>}
-            {data.tasks.map(task => <div key={task.id} style={{ display: "flex", gap: 9, alignItems: "center", borderTop: "1px solid #30465D", paddingTop: 9 }}>
-              <input aria-label={"Concluir " + task.title} type="checkbox" checked={task.done} onChange={() => setData(current => ({ ...current, tasks: current.tasks.map(item => item.id === task.id ? { ...item, done: !item.done } : item) }))} />
-              <div style={{ flex: 1, minWidth: 0 }}><div style={{ textDecoration: task.done ? "line-through" : "none", overflowWrap: "anywhere" }}>{task.title}</div><div style={mutedStyle}>{task.due || "Sem data"}</div></div>
-              <button type="button" aria-label={"Apagar tarefa " + task.title} onClick={() => setData(current => ({ ...current, tasks: current.tasks.filter(item => item.id !== task.id) }))} style={{ background: "transparent", color: "#D5E3F1", border: "1px solid #50657B", borderRadius: 7, padding: "6px 9px", cursor: "pointer" }}>Apagar</button>
-            </div>)}
+            {taskGroups.map(group => group.tasks.length > 0 && <section key={group.title} style={{ borderTop: "1px solid #30465D", paddingTop: 10 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, marginBottom: 7 }}>
+                <strong style={{ color: group.tone }}>{group.title}</strong>
+                <span style={mutedStyle}>{group.tasks.length} · {group.hint}</span>
+              </div>
+              <div style={{ display: "grid", gap: 8 }}>
+                {group.tasks.map(task => <div key={task.id} style={{ display: "flex", gap: 9, alignItems: "center" }}>
+                  <input aria-label={"Concluir " + task.title} type="checkbox" checked={task.done} onChange={() => setData(current => ({ ...current, tasks: current.tasks.map(item => item.id === task.id ? { ...item, done: !item.done } : item) }))} />
+                  <div style={{ flex: 1, minWidth: 0 }}><div style={{ textDecoration: task.done ? "line-through" : "none", overflowWrap: "anywhere" }}>{task.title}</div><div style={mutedStyle}>{task.due || "Sem data definida"}</div></div>
+                  <button type="button" aria-label={"Apagar tarefa " + task.title} onClick={() => setData(current => ({ ...current, tasks: current.tasks.filter(item => item.id !== task.id) }))} style={{ background: "transparent", color: "#D5E3F1", border: "1px solid #50657B", borderRadius: 7, padding: "6px 9px", cursor: "pointer" }}>Apagar</button>
+                </div>)}
+              </div>
+            </section>)}
           </div>
+          <p style={{ ...mutedStyle, marginBottom: 0 }}>Os lembretes aparecem aqui quando abres o Conecta AI. Nesta versão ainda não enviamos notificações para o telemóvel.</p>
         </section>
 
         <section style={cardStyle}>
