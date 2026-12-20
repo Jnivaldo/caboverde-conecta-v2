@@ -263,6 +263,13 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
     : null;
   const totalPaid = monthlyPayment === null ? null : monthlyPayment * term;
 
+  const openBankProfile = (id: string) => {
+    setActiveBankId(id);
+    window.setTimeout(() => {
+      document.getElementById("active-bank-profile")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 80);
+  };
+
   const toggleBank = (id: string) => {
     setSelectedBanks((current) => current.includes(id)
       ? current.filter((item) => item !== id)
@@ -392,7 +399,7 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
               {bank.email && <div style={{ color: "#CBD5E1", fontSize: ".78rem", overflowWrap: "anywhere" }}><strong style={{ color: "#F8FAFC" }}>Email:</strong> <a href={`mailto:${bank.email}`} style={{ color: "#CBD5E1" }}>{bank.email}</a></div>}
               {bank.contactSource && <a href={bank.contactSource} target="_blank" rel="noreferrer" style={{ color: "#94A3B8", fontSize: ".7rem" }}>Fonte dos contactos: Banco de Cabo Verde ↗</a>}
               <a href={bank.website} target="_blank" rel="noreferrer" style={{ marginTop: "auto", display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 40, borderRadius: 9, border: "1px solid rgba(56,214,160,.48)", color: "#6EE7B7", textDecoration: "none", fontWeight: 800, fontSize: ".82rem" }}>Visitar site oficial ↗</a>
-              <button type="button" onClick={() => setActiveBankId((current) => current === bank.id ? null : bank.id)} aria-expanded={activeBankId === bank.id} style={{ minHeight: 40, borderRadius: 9, border: "1px solid rgba(148,163,184,.3)", background: activeBankId === bank.id ? "rgba(56,214,160,.13)" : "rgba(255,255,255,.035)", color: "#F8FAFC", fontWeight: 800, fontSize: ".82rem", cursor: "pointer" }}>{activeBankId === bank.id ? "Fechar ficha −" : "Ver ficha completa +"}</button>
+              <button type="button" onClick={() => activeBankId === bank.id ? setActiveBankId(null) : openBankProfile(bank.id)} aria-expanded={activeBankId === bank.id} style={{ minHeight: 40, borderRadius: 9, border: "1px solid rgba(148,163,184,.3)", background: activeBankId === bank.id ? "rgba(56,214,160,.13)" : "rgba(255,255,255,.035)", color: "#F8FAFC", fontWeight: 800, fontSize: ".82rem", cursor: "pointer" }}>{activeBankId === bank.id ? "Fechar ficha −" : "Ver ficha completa +"}</button>
             </article>
           ))}
         </div>
@@ -401,7 +408,7 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
           const bankOffers = offers.filter((offer) => offer.bankId === activeBankId);
           if (!activeBank) return null;
           return (
-            <section aria-labelledby="active-bank-profile-title" style={{ ...cardStyle, marginTop: "1rem", padding: "clamp(1rem,3vw,1.5rem)", borderColor: "rgba(56,214,160,.42)" }}>
+            <section id="active-bank-profile" aria-labelledby="active-bank-profile-title" style={{ ...cardStyle, marginTop: "1rem", padding: "clamp(1rem,3vw,1.5rem)", borderColor: "rgba(56,214,160,.42)", scrollMarginTop: "1.25rem" }}>
               <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "1rem", flexWrap: "wrap" }}>
                 <div>
                   <div style={{ color: "#6EE7B7", fontSize: ".7rem", fontWeight: 850, letterSpacing: ".13em", textTransform: "uppercase" }}>FICHA INSTITUCIONAL</div>
