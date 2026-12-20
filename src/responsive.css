@@ -1830,3 +1830,30 @@ main .explore-subcategory-chip:focus-visible {
 @media (prefers-reduced-motion:reduce) {
   main .explore-category-card { transition:none; }
 }
+
+
+/* Stronger visual separation for each search result on mobile. */
+@media (max-width: 700px) {
+  main .listing-card-grid {
+    gap: 1.15rem !important;
+    padding: .12rem .04rem .35rem !important;
+  }
+
+  main article.listing-card {
+    background: #17243A !important;
+    border: 1.5px solid rgba(148, 174, 207, .58) !important;
+    border-radius: 17px !important;
+    box-shadow:
+      0 0 0 1px rgba(96, 165, 250, .10),
+      0 10px 26px rgba(0, 0, 0, .28) !important;
+    overflow: hidden;
+  }
+
+  main article.listing-card + article.listing-card {
+    margin-top: .04rem;
+  }
+
+  main article.listing-card .listing-card-content {
+    background: #17243A;
+  }
+}
