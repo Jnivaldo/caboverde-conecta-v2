@@ -1523,7 +1523,7 @@ export default function App() {
       const label = (control.getAttribute("aria-label") || control.getAttribute("title") || control.innerText || control.textContent || "").replace(/\s+/g, " ").trim();
       const href = control instanceof HTMLAnchorElement ? control.getAttribute("href") : null;
       const explicitDestination = control.dataset.destination || control.getAttribute("data-destination");
-      const destination = explicitDestination || (href && href !== "#" ? href : label);
+      const destination = explicitDestination || (href && href !== "#" ? (label ? label + " — " + href : href) : "");
       if (!destination) return;
       const isExternal = /^https?:\/\//i.test(destination);
       const message = isExternal
@@ -2443,6 +2443,7 @@ export default function App() {
                     key={item.key}
                     type="button"
                     className="main-nav-button"
+                    data-destination={item.label}
                     aria-current={active ? "page" : undefined}
                     onClick={() => {
                       if (item.key === "travel") {
