@@ -65,7 +65,9 @@ const statusLabel = (entry: NationalDirectoryEntry) => {
 const isPublicDirectoryEntry = (entry: NationalDirectoryEntry) =>
   entry.suggestedPublicVisibility ||
   entry.verificationStatus === "confirmed_directly" ||
-  (entry.kind !== "property" && entry.verificationStatus === "source_published" && Boolean(entry.sourceUrl));
+  (["accommodation", "restaurant", "construction"].includes(entry.kind) &&
+    entry.verificationStatus === "source_published" &&
+    Boolean(entry.sourceUrl));
 
 const normalizeSearchText = (value: string) =>
   value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-PT");
