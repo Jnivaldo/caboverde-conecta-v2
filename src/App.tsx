@@ -1520,12 +1520,12 @@ export default function App() {
       const control = target.closest("a, button, [role='button']");
       if (!(control instanceof HTMLElement)) return;
       if (control.hasAttribute("disabled") || control.getAttribute("aria-disabled") === "true") return;
-      const label = (control.getAttribute("aria-label") || control.getAttribute("title") || control.innerText || control.textContent || "").replace(/\\s+/g, " ").trim();
+      const label = (control.getAttribute("aria-label") || control.getAttribute("title") || control.innerText || control.textContent || "").replace(/\s+/g, " ").trim();
       const href = control instanceof HTMLAnchorElement ? control.getAttribute("href") : null;
       const explicitDestination = control.dataset.destination || control.getAttribute("data-destination");
       const destination = explicitDestination || (href && href !== "#" ? href : label);
       if (!destination) return;
-      const isExternal = /^https?:\\/\\//i.test(destination);
+      const isExternal = /^https?:\/\//i.test(destination);
       const message = isExternal
         ? "A abrir destino externo: " + destination
         : (href && href !== "#" ? "A abrir: " + destination : "Destino do botão: " + destination);
