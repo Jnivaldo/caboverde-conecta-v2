@@ -1,8 +1,9 @@
 import React, { useMemo, useState } from "react";
 import ConectaAIAdvisor from "./ConectaAIAdvisor";
 import ConectaAIMarketingPlanner from "./ConectaAIMarketingPlanner";
+import ConectaAIMyBusiness from "./ConectaAIMyBusiness";
 
-type HubTab = "consultor" | "prompts" | "academia" | "modelos" | "identidade" | "marketing";
+type HubTab = "negocio" | "consultor" | "prompts" | "academia" | "modelos" | "identidade" | "marketing";
 
 const promptIdeas = [
   { id: "marketing", title: "Marketing e redes sociais", description: "Atrair clientes e criar conteúdos", icon: "✦", prompt: "Cria uma estratégia de marketing digital para o meu negócio, com calendário de publicações, ideias de vídeos curtos, textos de anúncios e chamadas para ação. Adapta as propostas ao mercado de Cabo Verde e a um orçamento realista." },
@@ -38,7 +39,7 @@ const challenges = ["Tenho poucas vendas", "Não consigo atrair novos clientes",
 const goals = ["Atrair mais clientes e aumentar receitas", "Melhorar a qualidade dos serviços", "Aumentar as vendas", "Reduzir custos e poupar tempo", "Destacar-me da concorrência", "Criar novas fontes de rendimento"];
 
 export default function ConectaAIHub() {
-  const [activeTab, setActiveTab] = useState<HubTab>("consultor");
+  const [activeTab, setActiveTab] = useState<HubTab>("negocio");
   const [sector, setSector] = useState(sectors[0]);
   const [years, setYears] = useState("3 anos");
   const [challenge, setChallenge] = useState(challenges[0]);
@@ -217,6 +218,7 @@ H. Próximos três passos concretos`;
       </section>
 
       <div className="ai-tabs" role="tablist" aria-label="Ferramentas Conecta AI">
+        <button className="ai-tab" type="button" role="tab" aria-selected={activeTab === "negocio"} aria-pressed={activeTab === "negocio"} onClick={() => setActiveTab("negocio")}>▣ Meu negócio</button>
         <button className="ai-tab" type="button" role="tab" aria-selected={activeTab === "consultor"} aria-pressed={activeTab === "consultor"} onClick={() => setActiveTab("consultor")}>✦ Consultor IA</button>
         <button className="ai-tab" type="button" role="tab" aria-selected={activeTab === "prompts"} aria-pressed={activeTab === "prompts"} onClick={() => setActiveTab("prompts")}>⌘ Gerador de Prompts</button>
         <button className="ai-tab" type="button" role="tab" aria-selected={activeTab === "academia"} aria-pressed={activeTab === "academia"} onClick={() => setActiveTab("academia")}>▤ Academia IA</button>
@@ -224,6 +226,8 @@ H. Próximos três passos concretos`;
         <button className="ai-tab" type="button" role="tab" aria-selected={activeTab === "identidade"} aria-pressed={activeTab === "identidade"} onClick={() => setActiveTab("identidade")}>✧ Identidade comercial</button>
         <button className="ai-tab" type="button" role="tab" aria-selected={activeTab === "marketing"} aria-pressed={activeTab === "marketing"} onClick={() => setActiveTab("marketing")}>▦ Planeador de marketing</button>
       </div>
+
+      {activeTab === "negocio" && <ConectaAIMyBusiness />}
 
       {activeTab === "consultor" && (
         <>
