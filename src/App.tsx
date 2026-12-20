@@ -4,32 +4,42 @@ import { supabase } from "./lib/supabase";
 import TranslatedListingContent from "./components/TranslatedListingContent";
 import TourismGuide from "./components/TourismGuide";
 import StoreDirectory from "./components/StoreDirectory";
+import NationalDirectoryCore from "./components/NationalDirectoryCore";
+import ProfessionalPagePremiumPanel from "./components/ProfessionalPagePremiumPanel";
+import PublicProfessionalPage from "./components/PublicProfessionalPage";
 type SiteLanguage = "pt" | "en" | "fr" | "es";
 const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   pt: {},
   en: {
-    "Campanha de lançamento: até 50 anúncios gratuitos · 3 meses · Após campanha: 1.500 CVE":"Launch campaign: up to 50 free listings · 3 months · After campaign: CVE 1,500",
+    "Anúncios gratuitos · Página Premium: 2.000 CVE/mês por empresa":"Free listings · Premium Page: CVE 2,000/month per company",
     "Minha Conta":"My Account","Loja Conecta":"Connect Shop","Os Meus Anúncios":"My Listings","Página Profissional":"Professional Page","Início":"Home","Publicar Anúncio":"Post a Listing","Procuro & Ofereço":"Requests & Offers","Encomendas & Rotas":"Deliveries & Routes","Administração":"Administration",
     "A verificar sessão...":"Checking session...","Sessão iniciada":"Signed in","Não autenticado":"Not signed in","A carregar notificações…":"Loading notifications…",
     "O mercado digital de Cabo Verde":"Cabo Verde's digital marketplace","A plataforma de anúncios de Cabo Verde":"Cabo Verde's marketplace for listings",
+    "A maior plataforma digital de conexões, negócios e oportunidades de Cabo Verde.":"The largest digital platform for connections, business and opportunities in Cabo Verde.",
+    "Alojamentos, restaurantes, transportes, construção e imóveis — tudo num só lugar.":"Accommodation, restaurants, transport, construction and property — all in one place.",
+    "Página Profissional Premium":"Premium Business Page",
+    "Dê presença própria à sua empresa no diretório nacional.":"Give your business its own presence in the national directory.",
+    "2.000 CVE / mês":"CVE 2,000 / month",
+    "Perfil próprio, contactos diretos, serviços, fotografias e localização.":"Dedicated profile, direct contacts, services, photos and location.",
+    "Ativação Premium após confirmação manual do pagamento. Cada empresa tem uma subscrição própria.":"Premium activation after manual payment confirmation. Each company has its own subscription.",
+    "Conhecer a Página Profissional":"Explore the Professional Page",
     "Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.":"Properties, vehicles, products, services and opportunities — all in one place.",
     "BREVEMENTE":"COMING SOON",
     "Uma plataforma premium de alojamento está a chegar a Cabo Verde.":"A premium accommodation platform is coming to Cabo Verde.",
     "Apenas 7% de comissão sobre o faturamento mensal do seu alojamento.":"Just 7% commission on your accommodation’s monthly revenue.",
     "Proprietários de alojamento: preparem-se para conhecer uma nova oportunidade.":"Accommodation owners: get ready to discover a new opportunity.",
-    "Campanha de lançamento":"Launch campaign","50 anúncios gratuitos · 3 meses":"50 free listings · 3 months","vagas gratuitas restantes":"free spots remaining",
-    "Garanta uma das 50 vagas de lançamento e publique o seu anúncio gratuitamente durante 3 meses.":"Claim one of the first 50 launch spots and publish your listing free for 3 months.",
-    "Vagas já utilizadas":"Spots already used","0 vagas":"0 spots","50 vagas":"50 spots","% preenchido":"% filled",
-    "anúncio(s) publicado(s) neste momento":"listing(s) currently published","Após os 3 meses gratuitos:":"After the 3 free months:","por anúncio":"per listing",
+    "Publicação gratuita":"Free publication",
+    
+    
     "Todas as categorias":"All categories","Todas as subcategorias":"All subcategories","Todas as ilhas":"All islands","Todos os concelhos":"All municipalities",
     "Categoria":"Category","Subcategoria":"Subcategory","Ilha":"Island","Concelho":"Municipality","Preço mínimo":"Minimum price","Preço máximo":"Maximum price","Ordenar anúncios":"Sort listings",
     "Entre na sua conta para consultar os anúncios associados ao seu perfil em qualquer dispositivo.":"Sign in to view listings associated with your profile on any device.",
-    "A verificar sessão segura...":"Checking secure session...","Consulte estados, edite publicações e acompanhe os seus destaques.":"Check statuses, edit listings and follow your featured promotions.",
+    "A verificar sessão segura...":"Checking secure session...","Consulte estados, edite publicações e acompanhe as páginas das suas empresas.":"Check statuses, edit listings and follow your featured promotions.",
     "SUBMISSÃO DE ANÚNCIO":"LISTING SUBMISSION",
-    "Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios gratuitos são publicados automaticamente; a equipa poderá analisá-los depois e pedir melhorias. O pagamento dos anúncios pagos continua sujeito a confirmação.":"Publish with just four essentials: title, at least one photo, location and contact details. Free listings are published automatically; our team may review them later and request improvements. Paid listings are published after payment confirmation.",
+    "Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios são gratuitos e ficam pendentes até à aprovação da equipa.":"Publish with four essentials: title, at least one photo, location and contact details. Listings are free and remain pending until team approval.",
     "Anúncio submetido com sucesso!":"Listing submitted successfully!",
-    "O anúncio fica visível imediatamente e recebe a indicação «Novo anúncio» durante 24 horas. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário.":"Your listing is visible immediately and marked “New listing” for 24 hours. Our team may review it later and notify you if improvements are needed.",
-    "O anúncio será publicado depois da confirmação do pagamento e da validação dos quatro elementos essenciais.":"Your listing will be published after payment is confirmed and the four essential details are validated.",
+    "O anúncio fica pendente até à aprovação da equipa. Depois de aprovado, ficará visível no diretório.":"Your listing remains pending until approved by our team. Once approved, it will be visible in the directory.",
+    
     "Continuar":"Continue",
     "1. Dados Principais e Localização":"1. Main Details and Location",
     "Título do anúncio (ex.: Moradia T2 no Tarrafal)":"Listing title (e.g. 2-bedroom house in Tarrafal)",
@@ -48,15 +58,15 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "2. Fotografias":"2. Photos",
     "É necessária pelo menos uma fotografia. Vídeos são opcionais.":"At least one photo is required. Videos are optional.",
     "A carregar gestor de fotografias…":"Loading photo manager…",
-    "3. Tipo de anúncio e preço":"3. Listing type and price",
-    "Os primeiros 50 anúncios Normais são gratuitos durante 3 meses a partir da publicação. Após esse período, a renovação custa 1.500 CVE por anúncio.":"The first 50 Standard listings are free for 3 months from publication. After that, renewal costs CVE 1,500 per listing.",
-    "Durante a campanha, os destaques Premium são atribuídos gratuitamente pela administração a anúncios selecionados.":"During the campaign, Premium highlights are assigned free of charge by the administration to selected listings.",
-    "Depois de esgotadas as 50 vagas gratuitas, cada anúncio Normal custa 1.500 CVE por 30 dias. O anúncio Premium custa 2.500 CVE por 30 dias.":"Once the 50 free launch spots are filled, Standard listings cost CVE 1,500 per 30 days. Premium listings cost CVE 2,500 per 30 days.",
-    "Anúncio Normal — 1.500 CVE":"Standard Listing — 1,500 CVE",
-    "Publicação durante 30 dias":"Published for 30 days",
-    "Anúncio Premium — 2.500 CVE":"Premium Listing — 2,500 CVE",
-    "Mais visibilidade e destaque durante 30 dias":"More visibility and prominence for 30 days",
-    "Depois de submeter, aceda a Minha Conta para gerar o código CVC e efetuar a transferência. A publicação fica pendente até à confirmação do pagamento e moderação.":"After submitting, go to My Account to generate your CVC code and make the transfer. Publication remains pending until payment confirmation and moderation.",
+    "3. Publicação e Página Premium":"3. Publication and Premium Page",
+    
+    
+    
+    
+    
+    
+    
+    
     "Pré-visualização do anúncio":"Listing preview",
     "Veja como os dados principais ficarão antes de publicar.":"See how the main details will look before publishing.",
     "Ocultar pré-visualização":"Hide preview",
@@ -115,7 +125,6 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Copiar código": "Copy code",
     "Banco para transferência": "Bank for transfer",
     "A registar pedido…": "Registering request…",
-    "Atualizar para Premium · 1.000 CVE": "Upgrade to Premium · 1,000 CVE",
     "Voltar a publicar": "Republish",
     "Cancelar edição": "Cancel editing",
     "Editar anúncio": "Edit listing",
@@ -467,8 +476,13 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Outras oportunidades": "Other opportunities",
   },
   fr: {
-    "Campanha de lançamento: até 50 anúncios gratuitos · 3 meses · Após campanha: 1.500 CVE":"Campagne de lancement : jusqu’à 50 annonces gratuites · 3 mois · Après les 3 mois gratuits : 1 500 CVE",
-    "Minha Conta":"Mon compte","Os Meus Anúncios":"Mes annonces","Página Profissional":"Page professionnelle","Início":"Accueil","Publicar Anúncio":"Publier une annonce","Procuro & Ofereço":"Demandes et offres","Encomendas & Rotas":"Livraisons et itinéraires","Administração":"Administration",
+    "Anúncios gratuitos · Página Premium: 2.000 CVE/mês por empresa":"Annonces gratuites · Page Premium : 2 000 CVE/mois par entreprise",
+    "Minha Conta":"Mon compte","Os Meus Anúncios":"Mes annonces","Página Profissional":"Page professionnelle",
+    "3. Publicação e Página Premium":"3. Publication et page Premium",
+    "Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios são gratuitos e podem ser analisados pela equipa depois da publicação.":"Publiez avec quatre éléments essentiels : titre, photo, localisation et contact. Les annonces sont gratuites et peuvent être examinées par notre équipe après publication.",
+    "A publicação de anúncios é gratuita. Não existe pagamento por anúncio nem por serviço.":"La publication des annonces est gratuite. Aucun frais par annonce ou service.",
+    "A Página Premium é opcional e custa 2.000 CVE por mês, por empresa. Uma única subscrição cobre todos os anúncios e serviços associados à página dessa empresa.":"La page Premium est facultative et coûte 2 000 CVE par mois et par entreprise. Un seul abonnement couvre toutes les annonces et tous les services liés à cette page.",
+"Início":"Accueil","Publicar Anúncio":"Publier une annonce","Procuro & Ofereço":"Demandes et offres","Encomendas & Rotas":"Livraisons et itinéraires","Administração":"Administration",
     "Ver opções anteriores":"Voir les options précédentes","Ver mais opções":"Voir plus d’options","Mais recentes":"Les plus récents","Preço mais baixo":"Prix le plus bas","Preço mais alto":"Prix le plus élevé","✦ DESTAQUE PREMIUM":"✦ À LA UNE PREMIUM","EM DESTAQUE":"À LA UNE","Alternativa relacionada":"Résultat associé","Preço sob consulta":"Prix sur demande",
     "Experimente alterar as palavras, aumentar o intervalo de preço ou retirar alguns filtros. Os resultados de Procuro & Ofereço, quando existirem, aparecem separadamente acima.": "Essayez de modifier vos mots-clés, d’élargir la fourchette de prix ou de supprimer certains filtres. Les résultats de Demandes & Offres, le cas échéant, apparaîtront séparément ci-dessus.",
     "Os anúncios aprovados aparecerão aqui. Entretanto, pode explorar Procuro & Ofereço para encontrar oportunidades.": "Les annonces approuvées apparaîtront ici. En attendant, explorez Demandes & Offres pour trouver des opportunités.",
@@ -476,7 +490,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "publicado no CaboVerde Conecta. Categoria:": "publiée sur CaboVerde Conecta. Catégorie :",
     "Localização:": "Lieu :",
     "Preço anunciado:": "Prix affiché :",
-    "Gostaria de saber se ainda está disponível e obter mais informações. Obrigado(a)!": "Je voudrais savoir si elle est toujours disponible et obtenir plus d’informations. Merci !","Imagem (URL HTTPS)":"Image (URL HTTPS)","Descrição":"Description","Guardar alterações":"Enregistrer les modifications","Cancelar":"Annuler","Pagamento:":"Paiement :","Anúncio:":"Annonce :","Melhorias pedidas pela equipa:":"Modifications demandées par l’équipe :","✦ O seu anúncio foi selecionado para Destaque Premium":"✦ Votre annonce a été sélectionnée pour la mise en avant Premium","Este destaque foi oferecido gratuitamente pela equipa durante a campanha.":"Cette mise en avant a été offerte gratuitement par l’équipe pendant la campagne.","✦ Atualizar para Destaque Premium · +1.000 CVE / 30 dias":"✦ Passer à la mise en avant Premium · +1 000 CVE / 30 jours","Mais visibilidade na página inicial, etiqueta exclusiva e moldura dourada. O destaque só começa após confirmação do pagamento.":"Plus de visibilité sur la page d’accueil, un badge exclusif et un cadre doré. La mise en avant commence après confirmation du paiement.","Destaque ativo até ":"Mise en avant active jusqu’au ","Pedido registado — ":"Demande enregistrée — "," · aguarda pagamento e confirmação":" · en attente du paiement et de sa confirmation","Copiar código":"Copier le code","Banco para transferência":"Banque pour le virement","A registar pedido…":"Enregistrement de la demande…","Atualizar para Premium · 1.000 CVE":"Passer à Premium · 1 000 CVE","A carregar fotografias…":"Chargement des photos…","Sem fotografia":"Aucune photo","A carregar…":"Chargement…","A verificar a sua sessão…":"Vérification de votre session…","A carregar Procuro & Ofereço…":"Chargement de Demandes & Offres…","SELEÇÃO EXCLUSIVA":"SÉLECTION EXCLUSIVE","Destaques Premium":"À la une Premium","Oportunidades selecionadas com visibilidade especial no CaboVerde Conecta":"Des opportunités sélectionnées avec une visibilité spéciale sur CaboVerde Conecta","Conhecer empresa / profissional →":"Découvrir l’entreprise / le professionnel →","VER ANÚNCIOS COMPLETOS":"VOIR L’ANNONCE COMPLÈTE","ENTRAR EM CONTACTO - WHATSAPP":"CONTACTER PAR WHATSAPP","Entrar em contacto com o anunciante pelo WhatsApp":"Contacter l’annonceur par WhatsApp","WhatsApp indisponível":"WhatsApp indisponible","Anunciante sem WhatsApp indicado":"L’annonceur n’a pas indiqué de WhatsApp","A carregar a página profissional…":"Chargement de la page professionnelle…","Navegação principal":"Navigation principale","Partilhar":"Partager",
+    "Gostaria de saber se ainda está disponível e obter mais informações. Obrigado(a)!": "Je voudrais savoir si elle est toujours disponible et obtenir plus d’informations. Merci !","Imagem (URL HTTPS)":"Image (URL HTTPS)","Descrição":"Description","Guardar alterações":"Enregistrer les modifications","Cancelar":"Annuler","Pagamento:":"Paiement :","Anúncio:":"Annonce :","Melhorias pedidas pela equipa:":"Modifications demandées par l’équipe :","Copiar código":"Copier le code","Banco para transferência":"Banque pour le virement","A registar pedido…":"Enregistrement de la demande…","A carregar fotografias…":"Chargement des photos…","Sem fotografia":"Aucune photo","A carregar…":"Chargement…","A verificar a sua sessão…":"Vérification de votre session…","A carregar Procuro & Ofereço…":"Chargement de Demandes & Offres…","SELEÇÃO EXCLUSIVA":"SÉLECTION EXCLUSIVE","Destaques Premium":"À la une Premium","Oportunidades selecionadas com visibilidade especial no CaboVerde Conecta":"Des opportunités sélectionnées avec une visibilité spéciale sur CaboVerde Conecta","Conhecer empresa / profissional →":"Découvrir l’entreprise / le professionnel →","VER ANÚNCIOS COMPLETOS":"VOIR L’ANNONCE COMPLÈTE","ENTRAR EM CONTACTO - WHATSAPP":"CONTACTER PAR WHATSAPP","Entrar em contacto com o anunciante pelo WhatsApp":"Contacter l’annonceur par WhatsApp","WhatsApp indisponível":"WhatsApp indisponible","Anunciante sem WhatsApp indicado":"L’annonceur n’a pas indiqué de WhatsApp","A carregar a página profissional…":"Chargement de la page professionnelle…","Navegação principal":"Navigation principale","Partilhar":"Partager",
     "A verificar sessão...":"Vérification de la session...","Sessão iniciada":"Session ouverte","Não autenticado":"Non connecté","A carregar notificações…":"Chargement des notifications…",
     "O mercado digital de Cabo Verde":"Le marché numérique du Cap-Vert",
     "BREVEMENTE":"BIENTÔT",
@@ -484,19 +498,15 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Apenas 7% de comissão sobre o faturamento mensal do seu alojamento.":"Seulement 7 % de commission sur le chiffre d’affaires mensuel de votre hébergement.",
     "Proprietários de alojamento: preparem-se para conhecer uma nova oportunidade.":"Propriétaires d’hébergements : préparez-vous à découvrir une nouvelle opportunité.","A plataforma de anúncios de Cabo Verde":"La plateforme d’annonces du Cap-Vert",
     "Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.":"Immobilier, véhicules, produits, services et opportunités — tout au même endroit.",
-    "Campanha de lançamento":"Campagne de lancement","50 anúncios gratuitos · 3 meses":"50 annonces gratuites · 3 mois","vagas gratuitas restantes":"places gratuites restantes",
-    "Garanta uma das 50 vagas de lançamento e publique o seu anúncio gratuitamente durante 3 meses.":"Profitez de l’une des 50 places de lancement pour publier votre annonce gratuitement pendant 3 mois.",
-    "Vagas já utilizadas":"Places déjà utilisées","0 vagas":"0 place","50 vagas":"50 places","% preenchido":"% rempli",
-    "anúncio(s) publicado(s) neste momento":"annonce(s) actuellement publiée(s)","Após os 3 meses gratuitos:":"Après les 3 mois gratuits :","por anúncio":"par annonce",
+    
     "Todas as categorias":"Toutes les catégories","Todas as subcategorias":"Toutes les sous-catégories","Todas as ilhas":"Toutes les îles","Todos os concelhos":"Toutes les communes",
     "Categoria":"Catégorie","Subcategoria":"Sous-catégorie","Ilha":"Île","Concelho":"Commune","Preço mínimo":"Prix minimum","Preço máximo":"Prix maximum","Ordenar anúncios":"Trier les annonces",
     "Entre na sua conta para consultar os anúncios associados ao seu perfil em qualquer dispositivo.":"Connectez-vous pour consulter les annonces associées à votre profil sur n’importe quel appareil.",
-    "A verificar sessão segura...":"Vérification de la session sécurisée...","Consulte estados, edite publicações e acompanhe os seus destaques.":"Consultez les statuts, modifiez vos annonces et suivez vos mises en avant.",
+    "A verificar sessão segura...":"Vérification de la session sécurisée...","Consulte estados, edite publicações e acompanhe as páginas das suas empresas.":"Consultez les statuts, modifiez vos annonces et suivez vos mises en avant.",
     "SUBMISSÃO DE ANÚNCIO":"PUBLICATION D’ANNONCE",
-    "Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios gratuitos são publicados automaticamente; a equipa poderá analisá-los depois e pedir melhorias. O pagamento dos anúncios pagos continua sujeito a confirmação.":"Publiez avec seulement quatre éléments essentiels : titre, au moins une photo, localisation et contact. Les annonces gratuites sont publiées automatiquement ; notre équipe peut les examiner ensuite et demander des améliorations. Les annonces payantes sont publiées après confirmation du paiement.",
     "Anúncio submetido com sucesso!":"Annonce envoyée avec succès !",
     "O anúncio fica visível imediatamente e recebe a indicação «Novo anúncio» durante 24 horas. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário.":"Votre annonce est immédiatement visible et marquée « Nouvelle annonce » pendant 24 heures. Notre équipe peut l’examiner ensuite et vous avertir si des améliorations sont nécessaires.",
-    "O anúncio será publicado depois da confirmação do pagamento e da validação dos quatro elementos essenciais.":"Votre annonce sera publiée après confirmation du paiement et validation des quatre informations essentielles.",
+    
     "Continuar":"Continuer",
     "1. Dados Principais e Localização":"1. Informations principales et localisation",
     "Título do anúncio (ex.: Moradia T2 no Tarrafal)":"Titre de l’annonce (ex. : maison T2 à Tarrafal)",
@@ -515,15 +525,6 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "2. Fotografias":"2. Photos",
     "É necessária pelo menos uma fotografia. Vídeos são opcionais.":"Au moins une photo est requise. Les vidéos sont facultatives.",
     "A carregar gestor de fotografias…":"Chargement du gestionnaire de photos…",
-    "3. Tipo de anúncio e preço":"3. Type d’annonce et prix",
-    "Os primeiros 50 anúncios Normais são gratuitos durante 3 meses a partir da publicação. Após esse período, a renovação custa 1.500 CVE por anúncio.":"Les 50 premières annonces Standard sont gratuites pendant 3 mois à compter de leur publication. Ensuite, le renouvellement coûte 1 500 CVE par annonce.",
-    "Durante a campanha, os destaques Premium são atribuídos gratuitamente pela administração a anúncios selecionados.":"Pendant la campagne, les mises en avant Premium sont offertes par l’administration à certaines annonces.",
-    "Depois de esgotadas as 50 vagas gratuitas, cada anúncio Normal custa 1.500 CVE por 30 dias. O anúncio Premium custa 2.500 CVE por 30 dias.":"Une fois les 50 places gratuites épuisées, l’annonce Standard coûte 1 500 CVE pour 30 jours. L’annonce Premium coûte 2 500 CVE pour 30 jours.",
-    "Anúncio Normal — 1.500 CVE":"Annonce Standard — 1 500 CVE",
-    "Publicação durante 30 dias":"Publication pendant 30 jours",
-    "Anúncio Premium — 2.500 CVE":"Annonce Premium — 2 500 CVE",
-    "Mais visibilidade e destaque durante 30 dias":"Plus de visibilité et de mise en avant pendant 30 jours",
-    "Depois de submeter, aceda a Minha Conta para gerar o código CVC e efetuar a transferência. A publicação fica pendente até à confirmação do pagamento e moderação.":"Après l’envoi, accédez à Mon compte pour générer le code CVC et effectuer le virement. La publication reste en attente jusqu’à la confirmation du paiement et à la modération.",
     "Pré-visualização do anúncio":"Aperçu de l’annonce",
     "Veja como os dados principais ficarão antes de publicar.":"Voyez à quoi ressembleront les informations principales avant publication.",
     "Ocultar pré-visualização":"Masquer l’aperçu",
@@ -885,8 +886,12 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Outras oportunidades": "Autres opportunités",
   },
   es: {
-    "Campanha de lançamento: até 50 anúncios gratuitos · 3 meses · Após campanha: 1.500 CVE":"Campaña de lanzamiento: hasta 50 anuncios gratis · 3 meses · Después de los 3 meses gratis: 1.500 CVE",
-    "Minha Conta":"Mi cuenta","Os Meus Anúncios":"Mis anuncios","Página Profissional":"Página profesional","Início":"Inicio","Publicar Anúncio":"Publicar anuncio","Procuro & Ofereço":"Busco y ofrezco","Encomendas & Rotas":"Envíos y rutas","Administração":"Administración",
+    "Anúncios gratuitos · Página Premium: 2.000 CVE/mês por empresa":"Anuncios gratuitos · Página Premium: 2.000 CVE/mes por empresa",
+    "Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios são gratuitos e podem ser analisados pela equipa depois da publicação.":"Publica con cuatro elementos esenciales: título, foto, ubicación y contacto. Los anuncios son gratuitos y nuestro equipo puede revisarlos después de su publicación.",
+    "Minha Conta":"Mi cuenta","Os Meus Anúncios":"Mis anuncios","Página Profissional":"Página profesional",
+    "3. Publicação e Página Premium":"3. Publicación y Página Premium",
+    "A publicação de anúncios é gratuita. Não existe pagamento por anúncio nem por serviço.":"La publicación de anuncios es gratuita. No hay cargos por anuncio ni por servicio.",
+    "A Página Premium é opcional e custa 2.000 CVE por mês, por empresa. Uma única subscrição cobre todos os anúncios e serviços associados à página dessa empresa.":"La Página Premium es opcional y cuesta 2.000 CVE al mes por empresa. Una suscripción cubre todos los anuncios y servicios asociados a esa página.","Início":"Inicio","Publicar Anúncio":"Publicar anuncio","Procuro & Ofereço":"Busco y ofrezco","Encomendas & Rotas":"Envíos y rutas","Administração":"Administración",
     "Ver opções anteriores":"Ver opciones anteriores","Ver mais opções":"Ver más opciones","Mais recentes":"Más recientes","Preço mais baixo":"Precio más bajo","Preço mais alto":"Precio más alto","✦ DESTAQUE PREMIUM":"✦ DESTACADO PREMIUM","EM DESTAQUE":"DESTACADO","Alternativa relacionada":"Resultado relacionado","Preço sob consulta":"Precio a consultar",
     "Experimente alterar as palavras, aumentar o intervalo de preço ou retirar alguns filtros. Os resultados de Procuro & Ofereço, quando existirem, aparecem separadamente acima.": "Pruebe a cambiar las palabras, ampliar el rango de precios o quitar algunos filtros. Los resultados de Busco y Ofrezco, si los hay, aparecerán por separado arriba.",
     "Os anúncios aprovados aparecerão aqui. Entretanto, pode explorar Procuro & Ofereço para encontrar oportunidades.": "Los anuncios aprobados aparecerán aquí. Mientras tanto, explore Busco y Ofrezco para encontrar oportunidades.",
@@ -894,7 +899,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "publicado no CaboVerde Conecta. Categoria:": "publicado en CaboVerde Conecta. Categoría:",
     "Localização:": "Ubicación:",
     "Preço anunciado:": "Precio anunciado:",
-    "Gostaria de saber se ainda está disponível e obter mais informações. Obrigado(a)!": "Me gustaría saber si todavía está disponible y obtener más información. ¡Gracias!","Imagem (URL HTTPS)":"Imagen (URL HTTPS)","Descrição":"Descripción","Guardar alterações":"Guardar cambios","Cancelar":"Cancelar","Pagamento:":"Pago:","Anúncio:":"Anuncio:","Melhorias pedidas pela equipa:":"Mejoras solicitadas por el equipo:","✦ O seu anúncio foi selecionado para Destaque Premium":"✦ Tu anuncio ha sido seleccionado para Destacado Premium","Este destaque foi oferecido gratuitamente pela equipa durante a campanha.":"El equipo ofreció este destacado gratuitamente durante la campaña.","✦ Atualizar para Destaque Premium · +1.000 CVE / 30 dias":"✦ Mejorar a Destacado Premium · +1.000 CVE / 30 días","Mais visibilidade na página inicial, etiqueta exclusiva e moldura dourada. O destaque só começa após confirmação do pagamento.":"Más visibilidad en la página principal, una etiqueta exclusiva y un marco dorado. El destacado comienza tras confirmar el pago.","Destaque ativo até ":"Destacado activo hasta ","Pedido registado — ":"Solicitud registrada — "," · aguarda pagamento e confirmação":" · pendiente de pago y confirmación","Copiar código":"Copiar código","Banco para transferência":"Banco para transferencia","A registar pedido…":"Registrando solicitud…","Atualizar para Premium · 1.000 CVE":"Mejorar a Premium · 1.000 CVE","A carregar fotografias…":"Cargando fotografías…","Sem fotografia":"Sin fotografía","A carregar…":"Cargando…","A verificar a sua sessão…":"Verificando su sesión…","A carregar Procuro & Ofereço…":"Cargando Busco y Ofrezco…","SELEÇÃO EXCLUSIVA":"SELECCIÓN EXCLUSIVA","Destaques Premium":"Destacados Premium","Oportunidades selecionadas com visibilidade especial no CaboVerde Conecta":"Oportunidades seleccionadas con visibilidad especial en CaboVerde Conecta","Conhecer empresa / profissional →":"Conocer la empresa / el profesional →","VER ANÚNCIOS COMPLETOS":"VER ANUNCIO COMPLETO","ENTRAR EM CONTACTO - WHATSAPP":"CONTACTAR POR WHATSAPP","Entrar em contacto com o anunciante pelo WhatsApp":"Contactar con el anunciante por WhatsApp","WhatsApp indisponível":"WhatsApp no disponible","Anunciante sem WhatsApp indicado":"El anunciante no ha indicado WhatsApp","A carregar a página profissional…":"Cargando la página profesional…","Navegação principal":"Navegación principal","Partilhar":"Compartir",
+    "Gostaria de saber se ainda está disponível e obter mais informações. Obrigado(a)!": "Me gustaría saber si todavía está disponible y obtener más información. ¡Gracias!","Imagem (URL HTTPS)":"Imagen (URL HTTPS)","Descrição":"Descripción","Guardar alterações":"Guardar cambios","Cancelar":"Cancelar","Pagamento:":"Pago:","Anúncio:":"Anuncio:","Melhorias pedidas pela equipa:":"Mejoras solicitadas por el equipo:","Copiar código":"Copiar código","Banco para transferência":"Banco para transferencia","A registar pedido…":"Registrando solicitud…","A carregar fotografias…":"Cargando fotografías…","Sem fotografia":"Sin fotografía","A carregar…":"Cargando…","A verificar a sua sessão…":"Verificando su sesión…","A carregar Procuro & Ofereço…":"Cargando Busco y Ofrezco…","SELEÇÃO EXCLUSIVA":"SELECCIÓN EXCLUSIVA","Destaques Premium":"Destacados Premium","Oportunidades selecionadas com visibilidade especial no CaboVerde Conecta":"Oportunidades seleccionadas con visibilidad especial en CaboVerde Conecta","Conhecer empresa / profissional →":"Conocer la empresa / el profesional →","VER ANÚNCIOS COMPLETOS":"VER ANUNCIO COMPLETO","ENTRAR EM CONTACTO - WHATSAPP":"CONTACTAR POR WHATSAPP","Entrar em contacto com o anunciante pelo WhatsApp":"Contactar con el anunciante por WhatsApp","WhatsApp indisponível":"WhatsApp no disponible","Anunciante sem WhatsApp indicado":"El anunciante no ha indicado WhatsApp","A carregar a página profissional…":"Cargando la página profesional…","Navegação principal":"Navegación principal","Partilhar":"Compartir",
     "A verificar sessão...":"Verificando sesión...","Sessão iniciada":"Sesión iniciada","Não autenticado":"No has iniciado sesión","A carregar notificações…":"Cargando notificaciones…",
     "O mercado digital de Cabo Verde":"El mercado digital de Cabo Verde",
     "BREVEMENTE":"PRÓXIMAMENTE",
@@ -902,19 +907,15 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Apenas 7% de comissão sobre o faturamento mensal do seu alojamento.":"Solo un 7 % de comisión sobre la facturación mensual de su alojamiento.",
     "Proprietários de alojamento: preparem-se para conhecer uma nova oportunidade.":"Propietarios de alojamientos: prepárense para descubrir una nueva oportunidad.","A plataforma de anúncios de Cabo Verde":"La plataforma de anuncios de Cabo Verde",
     "Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.":"Inmuebles, vehículos, productos, servicios y oportunidades — todo en un solo lugar.",
-    "Campanha de lançamento":"Campaña de lanzamiento","50 anúncios gratuitos · 3 meses":"50 anuncios gratis · 3 meses","vagas gratuitas restantes":"plazas gratuitas restantes",
-    "Garanta uma das 50 vagas de lançamento e publique o seu anúncio gratuitamente durante 3 meses.":"Asegura una de las primeras 50 plazas y publica tu anuncio gratis durante 3 meses.",
-    "Vagas já utilizadas":"Plazas utilizadas","0 vagas":"0 plazas","50 vagas":"50 plazas","% preenchido":"% completado",
-    "anúncio(s) publicado(s) neste momento":"anuncio(s) publicado(s) actualmente","Após os 3 meses gratuitos:":"Después de los 3 meses gratis:","por anúncio":"por anuncio",
+    
     "Todas as categorias":"Todas las categorías","Todas as subcategorias":"Todas las subcategorías","Todas as ilhas":"Todas las islas","Todos os concelhos":"Todos los municipios",
     "Categoria":"Categoría","Subcategoria":"Subcategoría","Ilha":"Isla","Concelho":"Municipio","Preço mínimo":"Precio mínimo","Preço máximo":"Precio máximo","Ordenar anúncios":"Ordenar anuncios",
     "Entre na sua conta para consultar os anúncios associados ao seu perfil em qualquer dispositivo.":"Inicia sesión para consultar los anuncios asociados a tu perfil desde cualquier dispositivo.",
     "A verificar sessão segura...":"Verificando sesión segura...","Consulte estados, edite publicações e acompanhe os seus destaques.":"Consulta estados, edita publicaciones y sigue tus anuncios destacados.",
     "SUBMISSÃO DE ANÚNCIO":"PUBLICACIÓN DE ANUNCIOS",
-    "Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios gratuitos são publicados automaticamente; a equipa poderá analisá-los depois e pedir melhorias. O pagamento dos anúncios pagos continua sujeito a confirmação.":"Publica con solo cuatro elementos esenciales: título, al menos una foto, ubicación y contacto. Los anuncios gratuitos se publican automáticamente; nuestro equipo puede revisarlos después y solicitar mejoras. Los anuncios de pago se publican tras confirmar el pago.",
     "Anúncio submetido com sucesso!":"¡Anuncio enviado correctamente!",
     "O anúncio fica visível imediatamente e recebe a indicação «Novo anúncio» durante 24 horas. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário.":"Tu anuncio será visible inmediatamente y tendrá la etiqueta «Anuncio nuevo» durante 24 horas. Nuestro equipo podrá revisarlo después y avisarte si necesita mejoras.",
-    "O anúncio será publicado depois da confirmação do pagamento e da validação dos quatro elementos essenciais.":"El anuncio se publicará después de confirmar el pago y validar los cuatro datos esenciales.",
+    
     "Continuar":"Continuar",
     "1. Dados Principais e Localização":"1. Datos principales y ubicación",
     "Título do anúncio (ex.: Moradia T2 no Tarrafal)":"Título del anuncio (p. ej., casa de 2 dormitorios en Tarrafal)",
@@ -933,15 +934,6 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "2. Fotografias":"2. Fotografías",
     "É necessária pelo menos uma fotografia. Vídeos são opcionais.":"Se requiere al menos una fotografía. Los vídeos son opcionales.",
     "A carregar gestor de fotografias…":"Cargando el gestor de fotografías…",
-    "3. Tipo de anúncio e preço":"3. Tipo de anuncio y precio",
-    "Os primeiros 50 anúncios Normais são gratuitos durante 3 meses a partir da publicação. Após esse período, a renovação custa 1.500 CVE por anúncio.":"Los primeros 50 anuncios Estándar son gratis durante 3 meses desde su publicación. Después, la renovación cuesta 1.500 CVE por anuncio.",
-    "Durante a campanha, os destaques Premium são atribuídos gratuitamente pela administração a anúncios selecionados.":"Durante la campaña, la administración ofrece destacados Premium gratuitos a anuncios seleccionados.",
-    "Depois de esgotadas as 50 vagas gratuitas, cada anúncio Normal custa 1.500 CVE por 30 dias. O anúncio Premium custa 2.500 CVE por 30 dias.":"Cuando se agoten las 50 plazas gratuitas, el anuncio Estándar costará 1.500 CVE por 30 días y el Premium 2.500 CVE por 30 días.",
-    "Anúncio Normal — 1.500 CVE":"Anuncio Estándar — 1.500 CVE",
-    "Publicação durante 30 dias":"Publicado durante 30 días",
-    "Anúncio Premium — 2.500 CVE":"Anuncio Premium — 2.500 CVE",
-    "Mais visibilidade e destaque durante 30 dias":"Más visibilidad y protagonismo durante 30 días",
-    "Depois de submeter, aceda a Minha Conta para gerar o código CVC e efetuar a transferência. A publicação fica pendente até à confirmação do pagamento e moderação.":"Después de enviar, ve a Mi cuenta para generar el código CVC y realizar la transferencia. La publicación queda pendiente hasta confirmar el pago y la moderación.",
     "Pré-visualização do anúncio":"Vista previa del anuncio",
     "Veja como os dados principais ficarão antes de publicar.":"Mira cómo se verán los datos principales antes de publicar.",
     "Ocultar pré-visualização":"Ocultar vista previa",
@@ -1307,6 +1299,7 @@ const AuthPanel = React.lazy(() => import("./components/AuthPanel"));
 const ListingMediaPicker = React.lazy(() => import("./components/ListingMediaPicker"));
 const ListingMediaManager = React.lazy(() => import("./components/ListingMediaManager"));
 const AdminListingMediaManager = React.lazy(() => import("./components/AdminListingMediaManager"));
+const NationalDirectoryReviewPanel = React.lazy(() => import("./components/NationalDirectoryReviewPanel"));
 const ProcuroOfereco = React.lazy(() => import("./components/ProcuroOfereco"));
 const CandidateCareerPortal = React.lazy(() => import("./components/CandidateCareerPortal"));
 const EmployerRecruiterPortal = React.lazy(() => import("./components/EmployerRecruiterPortal"));
@@ -1494,21 +1487,9 @@ function ListingGallery({ title, images, fallbackImage, onOpen, language = "pt" 
     setActiveIndex(0);
   }, [title, slides.length]);
 
-  useEffect(() => {
-    if (slides.length < 2) return;
-    const timer = window.setInterval(() => {
-      setActiveIndex((current) => (current + 1) % slides.length);
-    }, 4500);
-    return () => window.clearInterval(timer);
-  }, [slides.length]);
-
   if (!slides.length) {
     return <div style={{ ...imageFrameStyle, display: "grid", placeItems: "center", color: "#8FA2BD" }}>{(language === "en" ? "No photo" : language === "fr" ? "Aucune photo" : language === "es" ? "Sin fotografía" : "Sem fotografia")}</div>;
   }
-
-  const move = (direction: number) => {
-    setActiveIndex((current) => (current + direction + slides.length) % slides.length);
-  };
 
   return (
     <div style={{ ...imageFrameStyle, position: "relative" }}>
@@ -1517,21 +1498,13 @@ function ListingGallery({ title, images, fallbackImage, onOpen, language = "pt" 
         src={slides[activeIndex].url}
         alt={title + " — " + t("Fotografia") + " " + (activeIndex + 1)}
         onClick={() => onOpen(slides[activeIndex].url, slides, activeIndex)}
-        style={{ ...cardImageStyle, animation: "conecta-gallery-fade .55s ease both" }}
+        style={cardImageStyle}
       />
       {slides.length > 1 && (
-        <>
-          <button type="button" aria-label={t("Fotografia anterior")} onClick={() => move(-1)} style={{ position: "absolute", left: 6, top: "50%", transform: "translateY(-50%)", width: 20, height: 20, minHeight: 0, padding: 0, borderRadius: "50%", border: "1px solid rgba(255,255,255,.3)", background: "rgba(7,11,24,.48)", color: "#fff", fontSize: 14, lineHeight: 1, cursor: "pointer", display: "grid", placeItems: "center" }}>‹</button>
-          <button type="button" aria-label={t("Fotografia seguinte")} onClick={() => move(1)} style={{ position: "absolute", right: 6, top: "50%", transform: "translateY(-50%)", width: 20, height: 20, minHeight: 0, padding: 0, borderRadius: "50%", border: "1px solid rgba(255,255,255,.3)", background: "rgba(7,11,24,.48)", color: "#fff", fontSize: 14, lineHeight: 1, cursor: "pointer", display: "grid", placeItems: "center" }}>›</button>
-          <div style={{ position: "absolute", left: 0, right: 0, bottom: 6, display: "flex", justifyContent: "center", alignItems: "center", gap: 4 }}>
-            {slides.map((slide, index) => (
-              <button key={slide.id} type="button" aria-label={t("Ver fotografia ") + (index + 1)} onClick={() => setActiveIndex(index)} style={{ width: index === activeIndex ? 10 : 3, height: 3, minHeight: 0, padding: 0, border: 0, borderRadius: 99, background: index === activeIndex ? "#fff" : "rgba(255,255,255,.58)", cursor: "pointer", transition: "all .2s ease" }} />
-            ))}
-          </div>
-          <span style={{ position: "absolute", top: 6, right: 6, padding: "2px 5px", borderRadius: 99, background: "rgba(7,11,24,.72)", color: "#fff", fontSize: 11, fontWeight: 650 }}>{activeIndex + 1}/{slides.length}</span>
-        </>
+        <span style={{ position: "absolute", top: 8, right: 8, padding: "3px 7px", borderRadius: 99, background: "rgba(7,11,24,.72)", color: "#fff", fontSize: 11, fontWeight: 650 }}>
+          {slides.length} {t("fotografias")}
+        </span>
       )}
-      <style>{`@keyframes conecta-gallery-fade { from { opacity: .55; transform: scale(1.015); } to { opacity: 1; transform: scale(1); } }`}</style>
     </div>
   );
 }
@@ -1611,7 +1584,6 @@ export default function App() {
   const [featuredActionFeedback, setFeaturedActionFeedback] = useState<{ listingId: string; message: string } | null>(null);
   const [verificationBusy, setVerificationBusy] = useState<string | null>(null);
   const [verificationFeedback, setVerificationFeedback] = useState<{ listingId: string; message: string } | null>(null);
-  const [featuredBank, setFeaturedBank] = useState<"BCA" | "BCN">("BCA");
   const [featuredSchemaAvailable, setFeaturedSchemaAvailable] = useState(false);
   const [auditLogs, setAuditLogs] = useState<string[]>([]);
   const [authUser, setAuthUser] = useState<User | null>(null);
@@ -1623,8 +1595,6 @@ export default function App() {
   const [editFeedback, setEditFeedback] = useState("");
   const [mediaFiles, setMediaFiles] = useState<File[]>([]);
   const [mediaByListing, setMediaByListing] = useState<Record<string, { id: string; url: string; type: "image" | "video"; sort: number }[]>>({});
-  const [professionalPageSlugs, setProfessionalPageSlugs] = useState<Record<string, string>>({});
-
   useEffect(() => {
     let active = true;
     let receivedAuthEvent = false;
@@ -1771,17 +1741,6 @@ export default function App() {
     };
   }, [authUser]);
 
-  useEffect(() => {
-    let active = true;
-    async function loadProfessionalPageLinks() {
-      const { data, error } = await supabase.from("professional_pages").select("owner_id, slug").eq("status", "active");
-      if (!active || error || !data) return;
-      setProfessionalPageSlugs(Object.fromEntries(data.map((page) => [String(page.owner_id), String(page.slug)])));
-    }
-    void loadProfessionalPageLinks();
-    return () => { active = false; };
-  }, []);
-
   const [marketplaceCategoryOptions, setMarketplaceCategoryOptions] = useState<{ category_name: string; subcategory_name: string | null }[]>([]);
 
   const accountListings = useMemo(
@@ -1920,9 +1879,6 @@ export default function App() {
   const [whatsapp, setWhatsapp] = useState("");
   const [phone, setPhone] = useState("");
   const [imageUrl, setImageUrl] = useState("");
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("free_launch");
-  const [publicationPlan, setPublicationPlan] = useState<"normal" | "premium">("normal");
-  const [proofRef, setProofRef] = useState("");
   const [feedback, setFeedback] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionSuccess, setSubmissionSuccess] = useState(false);
@@ -1944,34 +1900,6 @@ export default function App() {
   useEffect(() => {
     if (chatOpen) chatMessagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, chatLoading, chatOpen]);
-
-  const totalFreeSlots = 50;
-  // Ativar apenas depois de validar e publicar o fluxo de cobrança.
-  const paidListingsEnabled = true;
-  const [usedFreeSlots, setUsedFreeSlots] = useState(0);
-  const [campaignStatusLoaded, setCampaignStatusLoaded] = useState(false);
-  const freeSlotsRemaining = Math.max(0, totalFreeSlots - usedFreeSlots);
-  const canClaimFreeSlot = campaignStatusLoaded && freeSlotsRemaining > 0;
-
-  useEffect(() => {
-    setPaymentMethod(canClaimFreeSlot ? "free_launch" : "bank_transfer");
-  }, [canClaimFreeSlot]);
-
-  useEffect(() => {
-    let active = true;
-    async function loadCampaignStatus() {
-      const { data, error } = await supabase.rpc("get_launch_campaign_status");
-      if (!active) return;
-      if (error) {
-        console.error("Falha ao consultar as vagas da campanha:", error.message);
-        return;
-      }
-      setUsedFreeSlots(Number(data?.used ?? 0));
-      setCampaignStatusLoaded(true);
-    }
-    loadCampaignStatus();
-    return () => { active = false; };
-  }, [listings]);
 
   const publicListings = useMemo(() => {
     const parsePrice = (value: string) => {
@@ -2002,7 +1930,6 @@ export default function App() {
       return true;
     });
     filtered.sort((a, b) => {
-      if (a.isFeatured !== b.isFeatured) return a.isFeatured ? -1 : 1;
       if (query.trim()) {
         const aMatch = getSearchMatch(query, [a.title, a.description, a.category, a.subcategory]);
         const bMatch = getSearchMatch(query, [b.title, b.description, b.category, b.subcategory]);
@@ -2019,22 +1946,6 @@ export default function App() {
     });
     return filtered;
   }, [listings, category, subcategory, island, municipality, query, minPrice, maxPrice, sortOrder]);
-
-  async function requestFeaturedPromotion(item: Listing) {
-    if (!authUser || item.ownerAccountId !== authUser.id || item.listingStatus !== "published") {
-      setEditFeedback("Entre na sua conta e escolha um anúncio seu que esteja publicado.");
-      return;
-    }
-    const alreadyOpen = featuredPromotions.some((promotion) => promotion.listing_id === item.id && ["pending_payment", "active"].includes(promotion.status));
-    if (alreadyOpen || item.isFeatured) { setEditFeedback("Este anúncio já tem um pedido pendente ou um destaque ativo."); return; }
-    setFeaturedPromotionBusy(item.id);
-    const { error } = await supabase.rpc("request_listing_featured_promotion", { p_listing_id: item.id, p_bank: featuredBank });
-    setFeaturedPromotionBusy(null);
-    if (error) { setEditFeedback("Não foi possível solicitar o destaque: " + error.message); return; }
-    const { data, error: reloadError } = await supabase.from("listing_featured_promotions").select("id, listing_id, owner_id, amount_cve, duration_days, status, bank, payment_code, payment_reference, admin_note, created_at, featured_until").order("created_at", { ascending: false });
-    if (!reloadError) setFeaturedPromotions((data ?? []) as typeof featuredPromotions);
-    setEditFeedback("Pedido registado. Valor: 1.000 CVE para atualizar o anúncio para Premium durante 30 dias. O destaque só será ativado após confirmação manual do pagamento pela equipa.");
-  }
 
   async function reviewFeaturedPromotion(promotionId: string, decision: "confirm" | "reject") {
     if (!authUser || !canAdmin) return;
@@ -2165,19 +2076,6 @@ export default function App() {
       return;
     }
 
-    if (paymentMethod === "bank_transfer" && !paidListingsEnabled) {
-      setFeedback("As 50 vagas gratuitas já foram preenchidas. Os pagamentos ainda não estão ativos; não faça transferências. Neste momento não é possível submeter novos anúncios pagos.");
-      return;
-    }
-    if (paymentMethod === "free_launch" && !canClaimFreeSlot) {
-      setFeedback("As 50 vagas gratuitas já foram preenchidas. Atualize a página para consultar a modalidade de pagamento.");
-      return;
-    }
-    if (paymentMethod === "bank_transfer" && canClaimFreeSlot) {
-      setFeedback("Ainda existem vagas gratuitas disponíveis. A publicação deve utilizar a campanha gratuita.");
-      return;
-    }
-
     setIsSubmitting(true);
     const submitArgs = {
       p_title: title.trim(),
@@ -2191,16 +2089,10 @@ export default function App() {
       p_phone: cleanPhone,
       p_image_url: imageUrl.trim(),
     };
-    const { data, error } = paymentMethod === "free_launch"
-      ? await supabase.rpc("submit_listing", submitArgs)
-      : await supabase.rpc("submit_paid_listing", { ...submitArgs, p_is_featured: publicationPlan === "premium" });
+    const { data, error } = await supabase.rpc("submit_listing", submitArgs);
 
     if (error) {
-      const message = error.message.includes("CAMPAIGN_FULL_PAYMENT_NOT_AVAILABLE")
-        ? "As 50 vagas gratuitas já foram preenchidas. Atualize a página para continuar com o pagamento."
-        : error.message.includes("FREE_CAMPAIGN_STILL_AVAILABLE")
-          ? "Ainda existem vagas gratuitas. A campanha deve ser aplicada automaticamente."
-          : "Não foi possível enviar o anúncio ao servidor: " + error.message;
+      const message = "Não foi possível enviar o anúncio ao servidor: " + error.message;
       setFeedback(message);
       setIsSubmitting(false);
       return;
@@ -2240,23 +2132,16 @@ export default function App() {
     const { data: refreshedListing } = await supabase.from("listings").select("*").eq("id", newAd.id).maybeSingle();
     const finalAd = refreshedListing ? mapDatabaseListing(refreshedListing as Record<string, unknown>) : newAd;
     setListings((prev) => [finalAd, ...prev]);
-    if (paymentMethod === "free_launch") {
-      setUsedFreeSlots((current) => Math.max(current, newAd.slotNumber ?? current));
-      addAudit(`Anúncio ${newAd.id} enviado ao servidor e recebeu a vaga gratuita #${newAd.slotNumber}.`);
-    } else {
-      addAudit(`Anúncio ${newAd.id} submetido com pagamento por transferência pendente de validação.`);
-    }
+    addAudit(`Anúncio ${newAd.id} publicado sem cobrança individual.`);
     setTitle("");
-    setPublicationPlan("normal");
     setPrice("");
     setDescription("");
-    setProofRef("");
     setCustomCategory("");
     setCustomSubcategory("");
     setUseCustomCategory(false);
     setUseCustomSubcategory(false);
     setMediaFiles([]);
-    setFeedback(finalAd.listingStatus === "published" ? "Anúncio publicado automaticamente! A equipa poderá analisá-lo e pedir melhorias, se necessário." : "Anúncio recebido. Será publicado assim que a fotografia estiver carregada e o pagamento confirmado.");
+    setFeedback("Anúncio recebido e pendente de aprovação da equipa.");
     setIsSubmitting(false);
     setSubmissionSuccess(true);
   }
@@ -2508,6 +2393,13 @@ export default function App() {
     if (auditError) console.error("Não foi possível gravar a auditoria da eliminação:", auditError.message);
   }
 
+  const companyPageMatch = window.location.pathname.match(/^\/empresa\/([^/]+)\/?$/);
+  if (companyPageMatch) {
+    let companySlug = "";
+    try { companySlug = decodeURIComponent(companyPageMatch[1]); } catch { companySlug = companyPageMatch[1]; }
+    return <PublicProfessionalPage slug={companySlug} />;
+  }
+
   if (window.location.pathname === "/encomendas-rotas") return <React.Suspense fallback={<div style={{padding:40}}>{t("A carregar…")}</div>}>{authLoading ? <div role="status" style={{padding:40,color:"#B5C3D8"}}>{t("A verificar a sua sessão…")}</div> : <ConectaEncomendasRotas language={language} user={authUser} isAdmin={canAdmin} onAuthClick={() => { window.history.pushState({}, "", "/"); setTab("account"); }} />}</React.Suspense>;
 
   const previewCategory = useCustomCategory ? customCategory.trim() : pubCategory;
@@ -2559,7 +2451,7 @@ export default function App() {
                 <span>CABO</span><span style={{ color: "#38D6A0" }}>VERDE</span> <span style={{ color: "#FFD43B" }}>CONECTA</span>
               </strong>
               <div className="site-brand-campaign" style={{ fontSize: "0.82rem", color: "#38D6A0", fontWeight: 600 }}>
-                {t("Campanha de lançamento: até 50 anúncios gratuitos · 3 meses · Após campanha: 1.500 CVE")}
+                {t("A maior plataforma digital de conexões, negócios e oportunidades de Cabo Verde.")}
               </div>
             </div>
           </div>
@@ -2733,45 +2625,14 @@ export default function App() {
               </h1>
               <div style={{ width: 76, height: 4, margin: "1.05rem auto 0.95rem", borderRadius: 99, background: "#38D6A0" }} />
               <h2 style={{ margin: "0 auto 0.65rem", maxWidth: 850, color: "#F8FAFC", fontSize: "clamp(1.05rem, 2.5vw, 1.65rem)", lineHeight: 1.25, letterSpacing: "0.035em", fontWeight: 800, textTransform: "uppercase" }}>
-                {t("A plataforma de anúncios de Cabo Verde")}
+                {t("A maior plataforma digital de conexões, negócios e oportunidades de Cabo Verde.")}
               </h2>
               <p style={{ margin: "0 auto", maxWidth: 760, color: "#B5C3D8", fontSize: "clamp(0.9rem, 1.6vw, 1.02rem)", lineHeight: 1.65 }}>
-                {t("Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.")}
+                {t("Alojamentos, restaurantes, transportes, construção e imóveis — tudo num só lugar.")}
               </p>
             </section>
 
-            <section
-              aria-label={t("BREVEMENTE")}
-              style={{
-                maxWidth: 1040,
-                margin: "0 auto 1.45rem",
-                padding: "clamp(1rem, 2.5vw, 1.35rem)",
-                borderRadius: 16,
-                border: "2px solid #FACC15",
-                background: "linear-gradient(115deg, #17243A 0%, #202B3D 58%, #263247 100%)",
-                boxShadow: "0 12px 30px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.06)",
-                display: "grid",
-                gridTemplateColumns: "auto minmax(0, 1fr)",
-                alignItems: "center",
-                gap: ".85rem 1rem",
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 48, height: 48, borderRadius: 13, background: "#FACC15", color: "#172033", fontSize: "1.55rem", fontWeight: 950, boxShadow: "0 4px 14px rgba(250,204,21,.22)" }} aria-hidden="true">!</div>
-              <div style={{ minWidth: 0 }}>
-                <div style={{ display: "inline-flex", alignItems: "center", gap: ".45rem", marginBottom: ".35rem", color: "#FDE047", fontSize: ".76rem", fontWeight: 950, letterSpacing: ".11em", textTransform: "uppercase" }}>
-                  {t("BREVEMENTE")}
-                </div>
-                <p style={{ margin: "0 0 .28rem", color: "#F8FAFC", fontSize: "clamp(.92rem, 1.8vw, 1.08rem)", lineHeight: 1.45, fontWeight: 650 }}>
-                  {t("Uma plataforma premium de alojamento está a chegar a Cabo Verde.")}
-                </p>
-                <p style={{ margin: "0 0 .3rem", color: "#FDE047", fontSize: "clamp(1.12rem, 2.5vw, 1.55rem)", lineHeight: 1.2, fontWeight: 950, letterSpacing: "-.025em" }}>
-                  {t("Apenas 7% de comissão sobre o faturamento mensal do seu alojamento.")}
-                </p>
-                <p style={{ margin: 0, color: "#CBD5E1", fontSize: ".86rem", lineHeight: 1.5 }}>
-                  {t("Proprietários de alojamento: preparem-se para conhecer uma nova oportunidade.")}
-                </p>
-              </div>
-            </section>
+            <NationalDirectoryCore language={language} canAdmin={canAdmin} />
 
             <React.Suspense fallback={<div style={{ minHeight: 260 }} />}>
               <HomeSearchSpotlight
@@ -2826,69 +2687,14 @@ export default function App() {
               />
             </React.Suspense>
 
-            <section
-              aria-label={t("Progresso da campanha de lançamento")}
-              style={{
-                margin: "0 auto 1.5rem",
-                padding: "clamp(1.05rem, 3vw, 1.55rem)",
-                borderRadius: 18,
-                border: "1px solid rgba(96,165,250,0.28)",
-                background: "linear-gradient(125deg, #10182A 0%, #14233D 58%, #102A35 100%)",
-                boxShadow: "0 18px 42px rgba(0,0,0,0.22)",
-                overflow: "hidden",
-              }}
-            >
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.7rem", flexWrap: "wrap", marginBottom: "1.15rem" }}>
-                <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", color: "#38D6A0", fontSize: "0.75rem", fontWeight: 850, letterSpacing: "0.13em", textTransform: "uppercase" }}>
-                  <span style={{ width: 8, height: 8, borderRadius: 99, background: "#38D6A0", boxShadow: "0 0 12px rgba(56,214,160,.65)" }} />
-                  {t("Campanha de lançamento")}
-                </div>
-                <span style={{ padding: "0.38rem 0.72rem", borderRadius: 999, border: "1px solid rgba(56,214,160,.3)", background: "rgba(56,214,160,.09)", color: "#8EF0C8", fontSize: "0.76rem", fontWeight: 750 }}>
-                  {t("50 anúncios gratuitos · 3 meses")}
-                </span>
+            <section aria-label={t("Página Profissional Premium")} style={{ margin: "0 auto 1.5rem", padding: "clamp(1.05rem, 3vw, 1.5rem)", borderRadius: 18, border: "1px solid rgba(56,214,160,.28)", background: "linear-gradient(125deg,#10182A 0%,#14233D 62%,#102A35 100%)", boxShadow: "0 16px 36px rgba(0,0,0,.2)", display: "grid", gridTemplateColumns: "minmax(0,1fr) auto", alignItems: "center", gap: "1rem" }}>
+              <div>
+                <div style={{ color: "#6EE7B7", fontSize: ".73rem", fontWeight: 850, letterSpacing: ".13em", textTransform: "uppercase", marginBottom: ".4rem" }}>{t("Página Profissional Premium")}</div>
+                <h2 style={{ color: "#F8FAFC", fontSize: "clamp(1.2rem,2.8vw,1.65rem)", lineHeight: 1.2, margin: "0 0 .4rem", fontWeight: 850 }}>{t("Página Premium para empresas e profissionais.")}</h2>
               </div>
-
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "1.25rem", flexWrap: "wrap" }}>
-                <div style={{ flex: "1 1 220px", minWidth: 0 }}>
-                  <div style={{ display: "flex", alignItems: "baseline", gap: "0.65rem", flexWrap: "wrap" }}>
-                    <strong style={{ color: "#F8FAFC", fontSize: "clamp(3rem, 8vw, 4.5rem)", lineHeight: 0.95, letterSpacing: "-0.07em", fontWeight: 900, fontVariantNumeric: "tabular-nums" }}>
-                      {campaignStatusLoaded ? freeSlotsRemaining : "…"}
-                    </strong>
-                    <span style={{ color: "#8EF0C8", fontSize: "clamp(1rem, 2.4vw, 1.25rem)", fontWeight: 800 }}>{t("vagas gratuitas restantes")}</span>
-                  </div>
-                  <p style={{ margin: "0.55rem 0 0", color: "#B5C3D8", fontSize: "0.86rem", lineHeight: 1.55 }}>
-                    {t("Garanta uma das 50 vagas de lançamento e publique o seu anúncio gratuitamente durante 3 meses.")}
-                  </p>
-                </div>
-
-                <div style={{ flex: "1 1 270px", minWidth: 0, maxWidth: 440, width: "100%", padding: "1rem", borderRadius: 14, border: "1px solid rgba(181,195,216,0.14)", background: "rgba(7,11,24,.34)" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.7rem" }}>
-                    <span style={{ color: "#DCE7F5", fontSize: "0.84rem", fontWeight: 700 }}>{t("Vagas já utilizadas")}</span>
-                    <strong style={{ color: "#F8FAFC", fontSize: "1.05rem", fontWeight: 850, fontVariantNumeric: "tabular-nums" }}>{campaignStatusLoaded ? usedFreeSlots : "…"} <span style={{ color: "#8FA2BD", fontSize: "0.82rem", fontWeight: 600 }}>/ {totalFreeSlots}</span></strong>
-                  </div>
-                  <div
-                    role="progressbar"
-                    aria-label={t("Progresso das vagas gratuitas utilizadas")}
-                    aria-valuemin={0}
-                    aria-valuemax={totalFreeSlots}
-                    aria-valuenow={Math.min(totalFreeSlots, usedFreeSlots)}
-                    style={{ height: 11, borderRadius: 99, overflow: "hidden", background: "rgba(181,195,216,.15)", boxShadow: "inset 0 1px 3px rgba(0,0,0,.25)" }}
-                  >
-                    <div style={{ width: Math.min(100, (campaignStatusLoaded ? usedFreeSlots : 0) / totalFreeSlots * 100) + "%", height: "100%", borderRadius: 99, background: "linear-gradient(90deg, #38D6A0 0%, #60A5FA 100%)", transition: "width .55s ease" }} />
-                  </div>
-                  <div style={{ display: "flex", justifyContent: "space-between", gap: "0.5rem", marginTop: "0.55rem", color: "#8FA2BD", fontSize: "0.72rem" }}>
-                    <span>{t("0 vagas")}</span>
-                    <span>{campaignStatusLoaded ? Math.round(Math.min(100, (usedFreeSlots / totalFreeSlots) * 100)) + t("% preenchido") : "A verificar…"}</span>
-                    <span>{t("50 vagas")}</span>
-                  </div>
-                </div>
-              </div>
-
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.65rem", flexWrap: "wrap", borderTop: "1px solid rgba(181,195,216,0.13)", marginTop: "1.05rem", paddingTop: "0.85rem" }}>
-                <span style={{ color: "#B5C3D8", fontSize: "0.78rem" }}>
-                  <strong style={{ color: "#F8FAFC" }}>{listings.filter((item) => item.listingStatus === "published").length}</strong> {t("anúncio(s) publicado(s) neste momento")}
-                </span>
-                <span style={{ color: "#9FB0C8", fontSize: "0.78rem" }}>{t("Após os 3 meses gratuitos:")} <strong style={{ color: "#F8FAFC" }}>1.500 CVE</strong> por anúncio</span>
+              <div style={{ display: "grid", justifyItems: "end", gap: ".55rem" }}>
+                <strong style={{ color: "#6EE7B7", fontSize: "clamp(1.35rem,3vw,1.9rem)", whiteSpace: "nowrap", letterSpacing: "-.04em" }}>{t("2.000 CVE / mês")}</strong>
+                <button type="button" onClick={() => setTab("account")} style={{ border: "1px solid #38D6A0", borderRadius: 10, background: "#38D6A0", color: "#08251D", padding: ".7rem .9rem", fontWeight: 850, cursor: "pointer" }}>{t("Conhecer a Página Profissional")}</button>
               </div>
             </section>
 
@@ -3090,53 +2896,6 @@ export default function App() {
               </div>
             ) : (
               <>
-              {publicListings.some((ad) => ad.isFeatured) && (
-                <section className="premium-showcase" aria-label={t("Anúncios em Destaque")}>
-                  <div className="premium-showcase-top">
-                    <div>
-                      <span className="premium-kicker"><span aria-hidden="true">✦</span> {t("SELEÇÃO EXCLUSIVA")}</span>
-                      <h2 className="premium-showcase-title">{t("Destaques Premium")}</h2>
-                      <p className="premium-showcase-subtitle">{t("Oportunidades selecionadas com visibilidade especial no CaboVerde Conecta")}</p>
-                    </div>
-                    <span className="premium-showcase-mark">{t("✦ DESTAQUE PREMIUM")}</span>
-                  </div>
-                  {(() => {
-                    const premiumListings = publicListings.filter((ad) => ad.isFeatured);
-                    const carouselListings = premiumListings.length > 1 ? [...premiumListings, ...premiumListings] : premiumListings;
-                    return (
-                      <div className="premium-carousel" aria-label={t("Carrossel de anúncios Premium")}>
-                        <div className={premiumListings.length > 1 ? "premium-showcase-track is-moving" : "premium-showcase-track"}>
-                          {carouselListings.map((ad, index) => (
-                      <article key={ad.id + "-" + index} className="premium-showcase-card" aria-hidden={index >= premiumListings.length}>
-                        <div className="premium-showcase-media">
-                          <ListingGallery
-                            title={ad.title}
-                            images={(mediaByListing[ad.id] || []).filter((media) => media.type === "image").sort((x, y) => x.sort - y.sort)}
-                            fallbackImage={ad.image}
-                            language={language}
-                            onOpen={(src, images, index) => setLightbox({ src, title: ad.title, images, index })}
-                          />
-                          <span className="premium-image-ribbon">{t("✦ DESTAQUE PREMIUM")}</span>
-                        </div>
-                        <div className="premium-showcase-content">
-                          <span className="premium-category">{t(ad.category)}</span>
-                          {ad.isVerified && <span title="A equipa do CaboVerde Conecta verificou os elementos indicados neste anúncio." style={{ display: "inline-flex", alignItems: "center", gap: ".3rem", marginTop: ".4rem", padding: ".3rem .58rem", borderRadius: 999, background: "rgba(16,185,129,.14)", border: "1px solid rgba(52,211,153,.55)", color: "#6EE7B7", fontSize: ".72rem", fontWeight: 850, width: "fit-content" }}>✓ {t("ANÚNCIO VERIFICADO")}</span>}
-                          <h3><a href={`/anuncio/${encodeURIComponent(ad.id)}`} onClick={(event) => { if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); openListingDetails(ad); }} style={{ color: "inherit", textDecoration: "none" }}>{ad.title}</a></h3>
-                          <span className="premium-location">⌖ {ad.municipality}{ad.island ? ", " + ad.island : ""}</span>
-                          <strong className="premium-price">{ad.price || t("Preço sob consulta")}</strong>
-                          <div className="premium-card-actions">
-                          <button type="button" onClick={() => openListingDetails(ad)} className="premium-details-button">{t("VER ANÚNCIOS COMPLETOS")} <span aria-hidden="true">→</span></button>
-                          {ad.whatsapp ? <a className="premium-whatsapp-button" href={`https://wa.me/${ad.whatsapp.replace(/\\D/g, "")}?text=${encodeURIComponent(t("Olá! Tenho interesse no anúncio ") + ad.title + t(" publicado no CaboVerde Conecta. Gostaria de obter mais informações. Obrigado(a)!") + "\n\nConheça também o nosso site: https://www.caboverdeconecta.com")}`} target="_blank" rel="noopener noreferrer" aria-label={t("Entrar em contacto com o anunciante pelo WhatsApp")}>{t("ENTRAR EM CONTACTO - WHATSAPP")}</a> : <span className="premium-whatsapp-disabled" aria-label={t("Anunciante sem WhatsApp indicado")}>{t("WhatsApp indisponível")}</span>}
-                        </div>
-                        </div>
-                      </article>
-                          ))}
-                        </div>
-                      </div>
-                    );
-                  })()}
-                </section>
-              )}
               <div
                 className="listing-card-grid"
                 style={{
@@ -3146,7 +2905,7 @@ export default function App() {
                 }}
               >
               {publicListings.map((ad) => (
-                <article key={ad.id} className={`listing-card${ad.isFeatured ? " listing-card-featured" : ""}`} style={cardStyle}>
+                <article key={ad.id} className="listing-card" style={cardStyle}>
                   <ListingGallery
                     title={ad.title}
                     images={(mediaByListing[ad.id] || []).filter((media) => media.type === "image").sort((a, b) => a.sort - b.sort)}
@@ -3239,7 +2998,7 @@ export default function App() {
               setMaxPrice("");
               setTab("home");
               window.setTimeout(() => {
-                document.getElementById("public-listings-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                document.getElementById("national-directory")?.scrollIntoView({ behavior: "smooth", block: "start" });
               }, 180);
             }}
             onPublish={() => setTab("publish")}
@@ -3252,7 +3011,7 @@ export default function App() {
               <span style={eyebrowStyle("#8B5CF6")}>{t("SUBMISSÃO DE ANÚNCIO")}</span>
               <h1 style={{ margin: "0.25rem 0 0.4rem", fontSize: "1.65rem" }}>{t("Publicar Anúncio")}</h1>
               <p style={{ margin: 0, color: "#B5C3D8", fontSize: "0.92rem", lineHeight: 1.5 }}>
-                {t("Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios gratuitos são publicados automaticamente; a equipa poderá analisá-los depois e pedir melhorias. O pagamento dos anúncios pagos continua sujeito a confirmação.")}
+                {t("Publique com apenas quatro elementos: nome, pelo menos uma fotografia, localização e contacto. Os anúncios são gratuitos e podem ser analisados pela equipa depois da publicação.")}
               </p>
             </div>
 
@@ -3266,7 +3025,7 @@ export default function App() {
                 <div style={{ position: "relative", zIndex: 1, animation: "conecta-success-pop .45s ease-out both" }}>
                   <div style={{ fontSize: "2.5rem", marginBottom: 5 }}>🎉</div>
                   <strong style={{ display: "block", color: "#F8FAFC", fontSize: "1.18rem", marginBottom: 7 }}>{t("Anúncio submetido com sucesso!")}</strong>
-                  <p style={{ margin: "0 auto 0.9rem", maxWidth: 520, color: "#D7E6F4", lineHeight: 1.55, fontSize: "0.92rem" }}>{paymentMethod === "free_launch" ? t("O anúncio fica visível imediatamente e recebe a indicação «Novo anúncio» durante 24 horas. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário.") : t("O anúncio será publicado depois da confirmação do pagamento e da validação dos quatro elementos essenciais.")}</p>
+                  <p style={{ margin: "0 auto 0.9rem", maxWidth: 520, color: "#D7E6F4", lineHeight: 1.55, fontSize: "0.92rem" }}>{t("O anúncio fica visível imediatamente e recebe a indicação «Novo anúncio» durante 24 horas. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário.")}</p>
                   <button type="button" onClick={() => setSubmissionSuccess(false)} style={{ ...secondaryBtnStyle, borderColor: "rgba(56,214,160,0.55)" }}>{t("Continuar")}</button>
                 </div>
               </div>
@@ -3419,26 +3178,9 @@ export default function App() {
 
 
               <div style={subCardStyle}>
-                <strong style={{ fontSize: "0.92rem", color: "#F8FAFC" }}>{t("3. Tipo de anúncio e preço")}</strong>
-                {canClaimFreeSlot ? (
-                  <>
-                    <div style={{ color: "#86EFAC", fontSize: ".9rem", fontWeight: 750 }}>{t("Os primeiros 50 anúncios Normais são gratuitos durante 3 meses a partir da publicação. Após esse período, a renovação custa 1.500 CVE por anúncio.")}</div>
-                    <p style={{ margin: 0, color: "#B5C3D8", fontSize: ".82rem", lineHeight: 1.5 }}>{t("Durante a campanha, os destaques Premium são atribuídos gratuitamente pela administração a anúncios selecionados.")}</p>
-                  </>
-                ) : (
-                  <>
-                    <p style={{ margin: 0, color: "#B5C3D8", fontSize: ".82rem" }}>{t("Depois de esgotadas as 50 vagas gratuitas, cada anúncio Normal custa 1.500 CVE por 30 dias. O anúncio Premium custa 2.500 CVE por 30 dias.")}</p>
-                    <label style={{ display: "flex", alignItems: "center", gap: ".7rem", border: publicationPlan === "normal" ? "2px solid #60A5FA" : "1px solid rgba(148,163,184,.3)", borderRadius: 11, padding: ".85rem", cursor: "pointer" }}>
-                      <input type="radio" name="publicationPlan" value="normal" checked={publicationPlan === "normal"} onChange={() => setPublicationPlan("normal")} />
-                      <span style={{ display: "grid", gap: ".15rem" }}><strong style={{ color: "#F8FAFC" }}>{t("Anúncio Normal — 1.500 CVE")}</strong><span style={{ color: "#AFC0D6", fontSize: ".78rem" }}>{t("Publicação durante 30 dias")}</span></span>
-                    </label>
-                    <label style={{ display: "flex", alignItems: "center", gap: ".7rem", border: publicationPlan === "premium" ? "2px solid #D6B45A" : "1px solid rgba(148,163,184,.3)", borderRadius: 11, padding: ".85rem", cursor: "pointer" }}>
-                      <input type="radio" name="publicationPlan" value="premium" checked={publicationPlan === "premium"} onChange={() => setPublicationPlan("premium")} />
-                      <span style={{ display: "grid", gap: ".15rem" }}><strong style={{ color: "#FDE68A" }}>{t("Anúncio Premium — 2.500 CVE")}</strong><span style={{ color: "#AFC0D6", fontSize: ".78rem" }}>{t("Mais visibilidade e destaque durante 30 dias")}</span></span>
-                    </label>
-                    <p style={{ margin: 0, color: "#FDE68A", fontSize: ".78rem" }}>{t("Depois de submeter, aceda a Minha Conta para gerar o código CVC e efetuar a transferência. A publicação fica pendente até à confirmação do pagamento e moderação.")}</p>
-                  </>
-                )}
+                <strong style={{ fontSize: "0.92rem", color: "#F8FAFC" }}>{t("3. Publicação e Página Premium")}</strong>
+                <p style={{ margin: 0, color: "#86EFAC", fontSize: ".9rem", fontWeight: 750, lineHeight: 1.5 }}>{t("A publicação de anúncios é gratuita. Não existe pagamento por anúncio nem por serviço.")}</p>
+                <p style={{ margin: 0, color: "#B5C3D8", fontSize: ".82rem", lineHeight: 1.5 }}>{t("A Página Premium é opcional e custa 2.000 CVE por mês, por empresa. Uma única subscrição cobre todos os anúncios e serviços associados à página dessa empresa.")}</p>
               </div>
 
               <div style={{ ...subCardStyle, border: "1px solid rgba(96,165,250,.38)" }}>
@@ -3470,7 +3212,7 @@ export default function App() {
                 )}
               </div>
 
-              <button type="submit" disabled={isSubmitting || !campaignStatusLoaded} style={{ ...primaryBtnStyle, opacity: isSubmitting || !campaignStatusLoaded ? 0.72 : 1, cursor: isSubmitting || !campaignStatusLoaded ? "wait" : "pointer", minHeight: 48 }}>
+              <button type="submit" disabled={isSubmitting} style={{ ...primaryBtnStyle, opacity: isSubmitting ? 0.72 : 1, cursor: isSubmitting ? "wait" : "pointer", minHeight: 48 }}>
                 {t(isSubmitting ? "A publicar anúncio… Não feche esta página" : "Publicar Anúncio")}
               </button>
             </form>
@@ -3479,7 +3221,7 @@ export default function App() {
 
         {tab === "account" && (
           <section style={panelStyle}>
-            {authUser && <React.Suspense fallback={<span style={{ color: "#AFC0D6" }}>{t("A carregar pagamentos…")}</span>}><ListingPaymentsPanel language={language} userId={authUser.id} listings={accountListings} canAdmin={false} /></React.Suspense>}
+            
             <span style={eyebrowStyle("#38D6A0")}>{t("ÁREA DO ANUNCIANTE")}</span>
             <h1 style={{ margin: "0.25rem 0 0.4rem", fontSize: "1.65rem" }}>{t("Minha Conta")}</h1>
             <p style={{ margin: "0 0 1.2rem", color: "#B5C3D8", fontSize: "0.92rem" }}>
@@ -3493,6 +3235,8 @@ export default function App() {
                 <React.Suspense fallback={<span style={{ color: "#AFC0D6" }}>{t("A carregar autenticação segura…")}</span>}><AuthPanel language={language} user={authUser} onSignedIn={(user) => { setAuthUser(user); setAccountEmail(user.email ?? ""); }} onSignedOut={() => { setAuthUser(null); setAccountEmail(""); setListings([]); }} /></React.Suspense>
               )}
             </div>
+
+            {authUser && <ProfessionalPagePremiumPanel userId={authUser.id} canAdmin={false} />}
 
             {authUser && accountEmail.trim() && (
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(125px, 1fr))", gap: "0.65rem", marginBottom: "1rem" }}>
@@ -3516,7 +3260,7 @@ export default function App() {
                   <div>
                     <span style={eyebrowStyle("#60A5FA")}>{t("GESTÃO DO ANUNCIANTE")}</span>
                     <h2 style={{ margin: "0.2rem 0 0", fontSize: "1.35rem", color: "#F8FAFC" }}>{t("Os Meus Anúncios")}</h2>
-                    <p style={{ margin: "0.25rem 0 0", color: "#B5C3D8", fontSize: ".86rem" }}>{t("Consulte estados, edite publicações e acompanhe os seus destaques.")}</p>
+                    <p style={{ margin: "0.25rem 0 0", color: "#B5C3D8", fontSize: ".86rem" }}>{t("Consulte estados, edite publicações e acompanhe as páginas das suas empresas.")}</p>
                   </div>
                   <span style={{ ...badgeStyle("#1D4ED8"), fontSize: ".82rem", padding: ".45rem .7rem" }}>{accountListings.length} anúncio(s)</span>
                 </div>
@@ -3566,25 +3310,10 @@ export default function App() {
                     </div>
 
                     <div style={{ display: "flex", gap: "0.45rem", flexWrap: "wrap", fontSize: "0.8rem" }}>
-                      <span style={badgeStyle("#1D4ED8")}>{t("Pagamento:")} {t(item.paymentStatus)}</span>
                       <span style={badgeStyle("#6D28D9")}>{t("Anúncio:")} {t(item.listingStatus)}</span>
                     </div>
 
                     {item.listingStatus === "suspended" && item.moderationNote && <div style={{ color: "#FDE68A", fontSize: ".82rem" }}>{t("Melhorias pedidas pela equipa:")} {item.moderationNote}</div>}
-                    {canClaimFreeSlot && item.isFeatured && item.listingStatus === "published" && authUser && item.ownerAccountId === authUser.id && (
-                      <div style={{ ...subCardStyle, border: "1px solid rgba(212,175,55,.5)", gap: ".35rem" }}>
-                        <strong style={{ color: "#FDE68A" }}>{t("✦ O seu anúncio foi selecionado para Destaque Premium")}</strong>
-                        <span style={{ color: "#B5C3D8", fontSize: ".82rem" }}>{t("Este destaque foi oferecido gratuitamente pela equipa durante a campanha.")}</span>
-                      </div>
-                    )}
-                    {!canClaimFreeSlot && item.listingStatus === "published" && authUser && item.ownerAccountId === authUser.id && (() => {
-                      const promotion = featuredPromotions.find((entry) => entry.listing_id === item.id && (entry.status === "pending_payment" || (entry.status === "active" && Boolean(entry.featured_until) && new Date(entry.featured_until as string).getTime() > Date.now())));
-                      return <div style={{ ...subCardStyle, border: "1px solid rgba(212,175,55,.45)", gap: ".45rem" }}>
-                        <strong style={{ color: "#FDE68A" }}>{t("✦ Atualizar para Destaque Premium · +1.000 CVE / 30 dias")}</strong>
-                        <span style={{ color: "#B5C3D8", fontSize: ".82rem" }}>{t("Mais visibilidade na página inicial, etiqueta exclusiva e moldura dourada. O destaque só começa após confirmação do pagamento.")}</span>
-                        {promotion ? <><span style={{ color: promotion.status === "active" ? "#86EFAC" : "#FCD34D", fontWeight: 750, fontSize: ".82rem" }}>{promotion.status === "active" ? t("Destaque ativo até ") + new Date(promotion.featured_until || "").toLocaleDateString("pt-PT") : t("Pedido registado — ") + promotion.amount_cve.toLocaleString("pt-PT") + " CVE · " + (promotion.bank || "BCA") + t(" · aguarda pagamento e confirmação")}</span>{promotion.status === "pending_payment" && promotion.payment_code && <div style={{ display: "flex", alignItems: "center", gap: ".55rem", flexWrap: "wrap" }}><strong style={{ color: "#FDE68A", letterSpacing: ".08em", fontSize: "1.15rem" }}>{promotion.payment_code}</strong><button type="button" onClick={() => void navigator.clipboard?.writeText(promotion.payment_code || "")} style={secondaryBtnStyle}>{t("Copiar código")}</button></div>}</> : <><label style={{ color: "#CBD5E1", fontSize: ".8rem" }}>{t("Banco para transferência")} <select value={featuredBank} onChange={(event) => setFeaturedBank(event.target.value as "BCA" | "BCN")} style={inputStyle}><option value="BCA">BCA</option><option value="BCN">BCN</option></select></label><button type="button" disabled={featuredPromotionBusy === item.id || item.isFeatured} onClick={() => void requestFeaturedPromotion(item)} style={{ ...actionBtnStyle("#9A7416"), color: "#FFF7D6", border: "1px solid rgba(253,230,138,.55)" }}>{featuredPromotionBusy === item.id ? t("A registar pedido…") : t("Atualizar para Premium · 1.000 CVE")}</button></>}
-                      </div>;
-                    })()}
                     {item.listingStatus === "suspended" && <button type="button" onClick={() => void republishListing(item)} style={actionBtnStyle("#15803D")} >{t("Voltar a publicar")}</button>}
                     {item.listingStatus !== "rejected" && (
                       <div>
@@ -3672,6 +3401,7 @@ export default function App() {
         {tab === "admin" && (
           <section style={panelStyle}>
             <AdminErrorBoundary title="O painel administrativo encontrou um erro ao carregar.">
+            <ProfessionalPagePremiumPanel userId={authUser?.id ?? null} canAdmin={canAdmin} />
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><FinancePanel canAdmin={canAdmin} /></React.Suspense>
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><MonetizationPanel canAdmin={canAdmin} /></React.Suspense>
             <React.Suspense fallback={<div style={{ minHeight: 60 }} />}><ListingPaymentsPanel userId={authUser?.id ?? null} listings={accountListings} canAdmin={canAdmin} onPaymentReviewed={(listingId) => {
@@ -3690,12 +3420,15 @@ export default function App() {
             <p style={{ margin: "0 0 1.2rem", color: "#B5C3D8", fontSize: "0.92rem" }}>
               Painel ligado à base de dados partilhada. As ações de moderação são validadas pelo servidor e registadas na auditoria.
             </p>
+            <React.Suspense fallback={<div style={{ minHeight: 120, color: "#B5C3D8" }}>A carregar fila de revisão nacional…</div>}>
+              <NationalDirectoryReviewPanel canAdmin={canAdmin} userId={authUser?.id ?? null} />
+            </React.Suspense>
             {feedback && <div role="status" aria-live="polite" style={{ ...feedbackBoxStyle, marginBottom: "1rem" }}>{feedback}</div>}
 
             <div style={{ display: "grid", gap: "0.9rem", marginBottom: "1.5rem" }}>
               <section style={{ ...subCardStyle, border: "1px solid rgba(212,175,55,.42)" }}>
-                <strong style={{ color: "#FDE68A", fontSize: "1.05rem" }}>Pedidos de Destaque Premium</strong>
-                <span style={{ color: "#B5C3D8", fontSize: ".82rem" }}>Atualização de anúncio Normal para Premium: 1.000 CVE adicionais por 30 dias. Durante a campanha, a administração pode oferecer Premium gratuitamente a anúncios selecionados. Confirme apenas pagamentos efetivamente recebidos e verificados.</span>
+                <strong style={{ color: "#FDE68A", fontSize: "1.05rem" }}>Histórico de pedidos antigos de destaque individual</strong>
+                <span style={{ color: "#B5C3D8", fontSize: ".82rem" }}>Pedidos criados no modelo anterior. Não são aceites novos pedidos de destaque por anúncio; esta área mantém-se apenas para reconciliar registos antigos.</span>
                 {featuredPromotions.filter((promotion) => promotion.status === "pending_payment").length === 0 ? <span style={{ color: "#94A3B8", fontSize: ".85rem" }}>Não existem pedidos pendentes de pagamento.</span> : featuredPromotions.filter((promotion) => promotion.status === "pending_payment").map((promotion) => {
                   const promotedListing = listings.find((entry) => entry.id === promotion.listing_id);
                   return <div key={promotion.id} style={{ ...rowCardStyle, display: "grid", gap: ".55rem" }}>
