@@ -2745,6 +2745,18 @@ export default function App() {
               </p>
             </section>
 
+            <React.Suspense fallback={<div style={{ minHeight: 24 }} />}>
+              <BanksFinanceCenter compact onOpen={() => setTab("banks")} />
+            </React.Suspense>
+            <section style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "1rem", flexWrap: "wrap", margin: "0 auto 1.4rem", padding: "1rem 1.15rem", borderRadius: 16, border: "1px solid rgba(56,214,160,.28)", background: "linear-gradient(110deg,rgba(15,45,57,.95),rgba(16,28,47,.98))" }}>
+              <div>
+                <span style={{ color: "#6EE7B7", fontSize: ".7rem", fontWeight: 850, letterSpacing: ".12em" }}>✦ INTELIGÊNCIA ARTIFICIAL</span>
+                <h2 style={{ margin: ".2rem 0", color: "#F8FAFC", fontSize: "1.15rem" }}>Conecta IA</h2>
+                <p style={{ margin: 0, color: "#B5C3D8", fontSize: ".86rem" }}>Assistente digital, ideias para negócios e ferramentas práticas para Cabo Verde.</p>
+              </div>
+              <button type="button" onClick={() => setTab("ai")} style={{ border: "1px solid #38D6A0", borderRadius: 10, background: "#38D6A0", color: "#08251D", padding: ".7rem 1rem", fontWeight: 850, cursor: "pointer" }}>Explorar Conecta IA →</button>
+            </section>
+
             <section
               aria-label={t("BREVEMENTE")}
               style={{
