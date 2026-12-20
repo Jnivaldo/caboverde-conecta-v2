@@ -1321,6 +1321,7 @@ const NotificationCenter = React.lazy(() => import("./components/NotificationCen
 const MonetizationPanel = React.lazy(() => import("./components/MonetizationPanel"));
 const ListingPaymentsPanel = React.lazy(() => import("./components/ListingPaymentsPanel"));
 const FinancePanel = React.lazy(() => import("./components/FinancePanel"));
+const BanksFinanceCenter = React.lazy(() => import("./components/BanksFinanceCenter"));
 const ConectaAIPage = React.lazy(() => import("./components/ConectaAIPage"));
 const ListingReportsPanel = React.lazy(() => import("./components/ListingReportsPanel"));
 const ConectaEncomendasRotas = React.lazy(() => import("./components/ConectaEncomendasRotas"));
@@ -1557,7 +1558,7 @@ function ListingDescription({ description, language = "pt" }: { description: str
 
 export default function App() {
   useEffect(() => { document.getElementById('homepage-seo-content')?.remove(); }, []);
-  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide" | "stores" | "ai">(() => new URLSearchParams(window.location.search).has("cv") ? "careers" : "home");
+  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide" | "stores" | "ai" | "banks">(() => new URLSearchParams(window.location.search).has("cv") ? "careers" : "home");
   const [language, setLanguage] = useState<SiteLanguage>(() => {
     try {
       const saved = window.localStorage.getItem("cv-conecta-language");
@@ -2574,6 +2575,8 @@ export default function App() {
                 ...(authUser ? [{ key: "myListings", label: t("Os Meus Anúncios") }] : []),
                 { key: "home", label: t("Início") },
                 { key: "stores", label: t("Loja Conecta") },
+                { key: "banks", label: t("Bancos & Financiamento") },
+                { key: "ai", label: "✦ Conecta IA" },
                 { key: "ai", label: "✦ Conecta IA" },
                 { key: "guide", label: t("INFO · Turismo & Guia") },
                 { key: "publish", label: t("Publicar Anúncio") },
@@ -3208,6 +3211,7 @@ export default function App() {
         )}
 
         {tab === "stores" && <StoreDirectory language={language} />}
+        {tab === "banks" && <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>A carregar Bancos & Financiamento…</div>}><BanksFinanceCenter /></React.Suspense>}
         {tab === "ai" && <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>A carregar o Conecta IA…</div>}><ConectaAIPage /></React.Suspense>}
 
         {tab === "requests" && (
