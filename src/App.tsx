@@ -2637,7 +2637,7 @@ export default function App() {
                 {Array.from(new Set([...availableCategories, ...listings.map((item) => item.category).filter(Boolean)])).map((cat) => {
                   const selected = category === cat;
                   const icons: Record<string, string> = { "Imóveis": "⌂", "Viaturas": "🚗", "Hospedagem": "🛏", "Profissionais": "🧰", "Empresas": "🏢", "Serviços": "⚙", "Produtos": "🛍", "Agricultura e Pecuária": "🌱", "Turismo e Experiências": "🧭", "Máquinas e Equipamentos": "🛠", "Desporto e Lazer": "⚽", "Oportunidades": "💼" };
-                  return <button key={cat} type="button" aria-pressed={selected} onClick={() => { setCategory(selected ? "" : cat); setSubcategory(""); }} className="explore-category-card">
+                  return <button key={cat} type="button" aria-pressed={selected} onClick={() => { setCategory(selected ? "" : cat); setSubcategory(""); window.setTimeout(() => document.getElementById("public-listings-results")?.scrollIntoView({ behavior: "smooth", block: "start" }), 100); }} className="explore-category-card">
                     <span className="explore-category-icon" aria-hidden="true">{icons[cat] ?? "▦"}</span>
                     <span className="explore-category-name">{t(cat)}</span>
                     <span className="explore-category-count">{listings.filter((item) => item.category === cat && item.listingStatus === "published").length} {t("anúncio(s)")}</span>
@@ -2650,7 +2650,7 @@ export default function App() {
                   <div className="explore-subcategory-heading">{t("Subcategorias de")} {t(category)}</div>
                   <div className="explore-subcategory-list">
                     <button type="button" aria-pressed={!subcategory} onClick={() => setSubcategory("")} className={"explore-subcategory-chip" + (!subcategory ? " is-active" : "")}>{t("Todas as subcategorias")}</button>
-                    {subcategories.map((sub) => <button key={sub} type="button" aria-pressed={subcategory === sub} onClick={() => setSubcategory(sub)} className={"explore-subcategory-chip" + (subcategory === sub ? " is-active" : "")}>{t(sub)}</button>)}
+                    {subcategories.map((sub) => <button key={sub} type="button" aria-pressed={subcategory === sub} onClick={() => { setSubcategory(sub); window.setTimeout(() => document.getElementById("public-listings-results")?.scrollIntoView({ behavior: "smooth", block: "start" }), 100); }} className={"explore-subcategory-chip" + (subcategory === sub ? " is-active" : "")}>{t(sub)}</button>)}
                   </div>
                 </div> : null;
               })()}
