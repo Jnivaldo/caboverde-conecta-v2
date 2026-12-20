@@ -2661,7 +2661,7 @@ export default function App() {
                 }}
                 onSelectMunicipality={(nextMunicipality) => {
                   setMunicipality(nextMunicipality);
-                  document.getElementById("public-listings-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                  document.getElementById("national-directory")?.scrollIntoView({ behavior: "smooth", block: "start" });
                 }}
               />
             </React.Suspense>
