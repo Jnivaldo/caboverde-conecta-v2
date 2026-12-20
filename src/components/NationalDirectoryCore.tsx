@@ -60,24 +60,35 @@ const statusLabel = (entry: NationalDirectoryEntry) => {
   return "Por confirmar";
 };
 
+// Public directory references require a source or direct confirmation.
+// Property candidates remain private until their individual editorial review.
+const isPublicDirectoryEntry = (entry: NationalDirectoryEntry) =>
+  entry.suggestedPublicVisibility ||
+  entry.verificationStatus === "confirmed_directly" ||
+  (entry.kind !== "property" && entry.verificationStatus === "source_published" && Boolean(entry.sourceUrl));
+
+const normalizeSearchText = (value: string) =>
+  value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-PT");
+
 export default function NationalDirectoryCore({ language = "pt", canAdmin = false }: Props) {
   const [selectedKind, setSelectedKind] = useState<string>("accommodation");
   const [search, setSearch] = useState("");
   const [island, setIsland] = useState("");
+  const [visibleCount, setVisibleCount] = useState(12);
 
   const selectedCategory = CORE_CATEGORIES.find((item) => item.kind === selectedKind) ?? CORE_CATEGORIES[0];
   const entries = useMemo(() => {
-    const normalized = search.trim().toLocaleLowerCase("pt-PT");
+    const normalized = normalizeSearchText(search.trim());
     return nationalDirectoryMaster
       .filter((entry) => entry.kind === selectedKind)
-      .filter((entry) => canAdmin || entry.suggestedPublicVisibility || entry.verificationStatus === "confirmed_directly")
+      .filter((entry) => canAdmin || isPublicDirectoryEntry(entry))
       .filter((entry) => !island || entry.island === island)
-      .filter((entry) => !normalized || [entry.name, entry.category, entry.island, entry.municipality, entry.location, entry.description].join(" ").toLocaleLowerCase("pt-PT").includes(normalized))
+      .filter((entry) => !normalized || normalizeSearchText([entry.name, entry.category, entry.island, entry.municipality, entry.location, entry.description].join(" ")).includes(normalized))
       .sort((a, b) => a.name.localeCompare(b.name, "pt"));
   }, [selectedKind, search, island, canAdmin]);
 
   const allForKind = nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind);
-  const hiddenCount = allForKind.length - allForKind.filter((entry) => entry.suggestedPublicVisibility || entry.verificationStatus === "confirmed_directly").length;
+  const hiddenCount = allForKind.filter((entry) => !isPublicDirectoryEntry(entry)).length;
   const islands = Array.from(new Set(allForKind.map((entry) => entry.island).filter(Boolean))).sort((a, b) => a.localeCompare(b, "pt"));
 
   return (
@@ -95,11 +106,11 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
         {CORE_CATEGORIES.map((item) => {
           const active = selectedKind === item.kind;
           return (
-            <button key={item.kind} type="button" aria-label={item.title + ". " + item.subtitle} aria-pressed={active} onClick={() => { setSelectedKind(item.kind); setSearch(""); setIsland(""); }} style={{ position: "relative", isolation: "isolate", overflow: "hidden", textAlign: "left", minHeight: 198, display: "flex", flexDirection: "column", alignItems: "flex-start", justifyContent: "flex-end", gap: ".48rem", padding: "1rem", borderRadius: 15, border: active ? "2px solid #38D6A0" : "1px solid rgba(226,232,240,.28)", backgroundImage: "linear-gradient(180deg,rgba(5,14,27,.08) 0%,rgba(5,14,27,.62) 100%),url(" + item.image + ")", backgroundPosition: "center", backgroundSize: "cover", color: "#F8FAFC", cursor: "pointer", boxShadow: active ? "0 0 0 2px rgba(56,214,160,.16),0 12px 28px rgba(0,0,0,.24)" : "0 8px 20px rgba(0,0,0,.18)", transition: "border-color .18s ease,box-shadow .18s ease,transform .18s ease" }}>
+            <button key={item.kind} type="button" aria-label={item.title + ". " + item.subtitle} aria-pressed={active} onClick={() => { setSelectedKind(item.kind); setSearch(""); setIsland(""); setVisibleCount(12); }} style={{ position: "relative", isolation: "isolate", overflow: "hidden", textAlign: "left", minHeight: 198, display: "flex", flexDirection: "column", alignItems: "flex-start", justifyContent: "flex-end", gap: ".48rem", padding: "1rem", borderRadius: 15, border: active ? "2px solid #38D6A0" : "1px solid rgba(226,232,240,.28)", backgroundImage: "linear-gradient(180deg,rgba(5,14,27,.08) 0%,rgba(5,14,27,.62) 100%),url(" + item.image + ")", backgroundPosition: "center", backgroundSize: "cover", color: "#F8FAFC", cursor: "pointer", boxShadow: active ? "0 0 0 2px rgba(56,214,160,.16),0 12px 28px rgba(0,0,0,.24)" : "0 8px 20px rgba(0,0,0,.18)", transition: "border-color .18s ease,box-shadow .18s ease,transform .18s ease" }}>
               <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 34, height: 34, borderRadius: 10, background: "rgba(5,14,27,.68)", border: "1px solid rgba(255,255,255,.24)", color: "#6EE7B7", fontSize: "1.25rem", fontWeight: 850, backdropFilter: "blur(6px)" }}>{item.icon}</span>
               <span style={{ display: "block", fontSize: "1.08rem", fontWeight: 900, letterSpacing: "-.02em", textShadow: "0 2px 10px rgba(0,0,0,.65)" }}>{item.title}</span>
               <span style={{ display: "block", color: "#F1F5F9", fontSize: ".78rem", lineHeight: 1.42, maxWidth: 280, textShadow: "0 1px 7px rgba(0,0,0,.72)" }}>{item.subtitle}</span>
-              <span style={{ color: "#A7F3D0", fontSize: ".74rem", fontWeight: 850, textShadow: "0 1px 7px rgba(0,0,0,.72)" }}>{item.count} referências pesquisadas</span>
+              <span style={{ color: "#A7F3D0", fontSize: ".74rem", fontWeight: 850, textShadow: "0 1px 7px rgba(0,0,0,.72)" }}>{nationalDirectoryMaster.filter((entry) => entry.kind === item.kind && isPublicDirectoryEntry(entry)).length > 0 ? nationalDirectoryMaster.filter((entry) => entry.kind === item.kind && isPublicDirectoryEntry(entry)).length + " fichas consultáveis" : item.count + " referências em revisão"}</span>
             </button>
           );
         })}
@@ -109,14 +120,14 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".7rem", flexWrap: "wrap", marginBottom: ".75rem" }}>
           <div>
             <h3 style={{ color: "#F8FAFC", fontSize: "1.12rem", margin: 0, fontWeight: 800 }}>{selectedCategory.title}</h3>
-            <p style={{ color: "#94A3B8", fontSize: ".78rem", margin: ".2rem 0 0" }}>{canAdmin ? "Catálogo de pesquisa para revisão editorial" : "Referências públicas aprovadas para consulta"}</p>
+            <p style={{ color: "#94A3B8", fontSize: ".78rem", margin: ".2rem 0 0" }}>{canAdmin ? "Catálogo completo de pesquisa para revisão editorial" : "Diretório de referências com fontes públicas identificadas"}</p>
           </div>
-          <span style={{ color: "#DCE7F5", fontSize: ".78rem", fontWeight: 750 }}>{entries.length} {canAdmin ? "registos na lista" : "fichas disponíveis"}</span>
+          <span style={{ color: "#DCE7F5", fontSize: ".78rem", fontWeight: 750 }}>{entries.length} {canAdmin ? "registos na lista" : "fichas consultáveis"}</span>
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(150px,.45fr)", gap: ".6rem", marginBottom: ".85rem" }}>
-          <input aria-label="Pesquisar no diretório" value={search} onChange={(event) => setSearch(event.target.value)} placeholder={`Pesquisar em ${selectedCategory.title.toLocaleLowerCase("pt-PT")}...`} style={{ width: "100%", minWidth: 0, border: "1px solid rgba(148,163,184,.28)", borderRadius: 10, background: "#0B1424", color: "#F8FAFC", padding: ".72rem .8rem", outlineColor: "#38D6A0" }} />
-          <select aria-label="Filtrar por ilha" value={island} onChange={(event) => setIsland(event.target.value)} style={{ width: "100%", minWidth: 0, border: "1px solid rgba(148,163,184,.28)", borderRadius: 10, background: "#0B1424", color: "#F8FAFC", padding: ".72rem .65rem" }}>
+          <input aria-label="Pesquisar no diretório" value={search} onChange={(event) => { setSearch(event.target.value); setVisibleCount(12); }} placeholder={`Pesquisar em ${selectedCategory.title.toLocaleLowerCase("pt-PT")}...`} style={{ width: "100%", minWidth: 0, border: "1px solid rgba(148,163,184,.28)", borderRadius: 10, background: "#0B1424", color: "#F8FAFC", padding: ".72rem .8rem", outlineColor: "#38D6A0" }} />
+          <select aria-label="Filtrar por ilha" value={island} onChange={(event) => { setIsland(event.target.value); setVisibleCount(12); }} style={{ width: "100%", minWidth: 0, border: "1px solid rgba(148,163,184,.28)", borderRadius: 10, background: "#0B1424", color: "#F8FAFC", padding: ".72rem .65rem" }}>
             <option value="">Todas as ilhas</option>
             {islands.map((item) => <option key={item} value={item}>{item}</option>)}
           </select>
@@ -124,11 +135,11 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
 
         {entries.length > 0 ? (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,250px),1fr))", gap: ".65rem" }}>
-            {entries.slice(0, 12).map((entry) => (
+            {entries.slice(0, visibleCount).map((entry) => (
               <article key={entry.sourceRecordId} style={{ border: "1px solid rgba(148,163,184,.2)", borderRadius: 12, padding: ".85rem", background: "rgba(5,12,24,.5)" }}>
                 <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: ".5rem" }}>
                   <h4 style={{ color: "#F8FAFC", fontSize: ".94rem", lineHeight: 1.35, margin: 0, fontWeight: 800 }}>{entry.name}</h4>
-                  <span style={{ flex: "0 0 auto", color: entry.verificationStatus === "confirmed_directly" ? "#6EE7B7" : "#FCD34D", fontSize: ".64rem", fontWeight: 800, border: "1px solid currentColor", borderRadius: 999, padding: ".22rem .4rem" }}>{entry.verificationStatus === "confirmed_directly" ? "Confirmado" : entry.verificationStatus === "source_published" ? "Fonte pública" : "Por confirmar"}</span>
+                  <span style={{ flex: "0 0 auto", color: entry.verificationStatus === "confirmed_directly" ? "#6EE7B7" : entry.verificationStatus === "source_published" ? "#FCD34D" : "#FDA4AF", fontSize: ".64rem", fontWeight: 800, border: "1px solid currentColor", borderRadius: 999, padding: ".22rem .4rem" }}>{statusLabel(entry)}</span>
                 </div>
                 <p style={{ color: "#94A3B8", fontSize: ".76rem", margin: ".35rem 0", lineHeight: 1.45 }}>{[entry.category, entry.municipality, entry.island].filter(Boolean).join(" · ")}</p>
                 {entry.description && <p style={{ color: "#CBD5E1", fontSize: ".78rem", lineHeight: 1.5, margin: ".35rem 0" }}>{entry.description}</p>}
@@ -147,7 +158,15 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
           </div>
         )}
 
-        {entries.length > 12 && <p style={{ color: "#94A3B8", fontSize: ".75rem", margin: ".65rem 0 0" }}>A mostrar 12 de {entries.length} registos. Refine a pesquisa para localizar outras referências.</p>}
+        {entries.length > visibleCount && (
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: ".75rem", flexWrap: "wrap", marginTop: ".9rem" }}>
+            <button type="button" onClick={() => setVisibleCount((current) => Math.min(current + 12, entries.length))} style={{ border: "1px solid rgba(56,214,160,.55)", borderRadius: 10, background: "rgba(56,214,160,.12)", color: "#A7F3D0", padding: ".7rem 1.05rem", fontWeight: 800, cursor: "pointer" }}>Mostrar mais 12</button>
+            <span style={{ color: "#94A3B8", fontSize: ".75rem" }}>A mostrar {Math.min(visibleCount, entries.length)} de {entries.length} fichas</span>
+          </div>
+        )}
+        {!canAdmin && entries.some((entry) => entry.verificationStatus === "source_published") && (
+          <p style={{ color: "#94A3B8", fontSize: ".72rem", lineHeight: 1.5, margin: ".75rem 0 0" }}>As fichas identificadas como “Fonte pública” foram recolhidas em fontes abertas. Confirme diretamente a atividade, os contactos e a disponibilidade antes de se deslocar ou contratar.</p>
+        )}
         {canAdmin && <p style={{ color: "#94A3B8", fontSize: ".72rem", lineHeight: 1.5, margin: ".8rem 0 0" }}>Pistas adicionais de pesquisa ainda sem fonte confirmada: {nationalDirectoryResearchLeads.length}. Não são apresentadas como empresas confirmadas nem entram nos resultados públicos.</p>}
       </div>
     </section>
