@@ -58,7 +58,7 @@ const bankLogoUrls: Record<string, string> = {
   bai: "https://www.google.com/s2/favicons?domain=bancobai.cv&sz=128",
   bcn: "https://www.google.com/s2/favicons?domain=bcn.cv&sz=128",
   bfi: "https://www.google.com/s2/favicons?domain=bfibank.com&sz=128",
-  caixa: "https://www.google.com/s2/favicons?domain=caixa.cv&sz=128",
+  caixa: "https://images.seeklogo.com/logo-png/22/1/caixa-economica-de-cabo-verde-logo-png_seeklogo-226360.png",
   bi: "https://www.google.com/s2/favicons?domain=bi.cv&sz=128",
   ecobank: "https://www.google.com/s2/favicons?domain=ecobank.com&sz=128",
   iib: "https://www.google.com/s2/favicons?domain=iibanks.com&sz=128",
