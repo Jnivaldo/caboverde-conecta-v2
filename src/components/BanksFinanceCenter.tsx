@@ -506,35 +506,53 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
           })}
         </div>
         <div style={{ marginBottom: ".75rem", color: "#94A3B8", fontSize: ".76rem" }}>Fontes oficiais consultadas em 19/12/2026. As condições podem mudar; confirme sempre a ficha e o preçário em vigor.</div>
-        <div style={{ overflowX: "auto", border: "1px solid rgba(148,163,184,.2)", borderRadius: 12 }}>
-          <table style={{ width: "100%", minWidth: 680, borderCollapse: "collapse", fontSize: ".82rem" }}>
-            <thead><tr style={{ background: "rgba(148,163,184,.1)" }}>
-              <th style={{ textAlign: "left", padding: ".8rem", color: "#F8FAFC", borderBottom: "1px solid rgba(148,163,184,.22)" }}>Condição · {purposes.find((item) => item.id === purposeId)?.title}</th>
-              {selectedBankRecords.map((bank) => <th key={bank.id} style={{ textAlign: "left", padding: ".8rem", color: "#6EE7B7", borderBottom: "1px solid rgba(148,163,184,.22)" }}>{bank.short}</th>)}
-            </tr></thead>
-            <tbody>
-              {[
-                { label: "Produto e fonte oficial", key: "title" },
-                { label: "TAN / TAEG", key: "rate" },
-                { label: "Montante", key: "amount" },
-                { label: "Prazo", key: "term" },
-                { label: "Condições e garantias", key: "conditions" },
-                { label: "Comissões e custos", key: "costs" },
-              ].map((row) => <tr key={row.key}>
-                <th scope="row" style={{ textAlign: "left", padding: ".75rem .8rem", color: "#CBD5E1", fontWeight: 700, borderBottom: "1px solid rgba(148,163,184,.13)" }}>{row.label}</th>
-                {selectedBankRecords.map((bank) => {
-                  const bankPurposeOffers = offers.filter((item) => item.bankId === bank.id && item.purposeId === purposeId);
-                  return <td key={bank.id} style={{ minWidth: 190, padding: ".75rem .8rem", color: bankPurposeOffers.length ? "#D5E2EF" : "#94A3B8", lineHeight: 1.5, verticalAlign: "top", borderBottom: "1px solid rgba(148,163,184,.13)" }}>
-                    {bankPurposeOffers.length ? <div style={{ display: "grid", gap: ".8rem" }}>{bankPurposeOffers.map((offer) => <div key={offer.title} style={{ paddingBottom: ".7rem", borderBottom: bankPurposeOffers.length > 1 ? "1px solid rgba(148,163,184,.18)" : "none" }}>
-                      {row.key === "title" ? <><a href={offer.url} target="_blank" rel="noreferrer" style={{ color: "#6EE7B7", fontWeight: 800, textDecoration: "underline" }}>{offer.title} ↗</a><div style={{ color: "#94A3B8", fontSize: ".7rem", marginTop: ".25rem" }}>Verificado em {offer.checkedAt}</div></> : offer[row.key as keyof BankOffer]}
-                    </div>)}</div> : "Sem ficha de produto confirmada nesta finalidade"}
-                  </td>;
-                })}
-              </tr>)}
-            </tbody>
-          </table>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,260px),1fr))", gap: ".85rem", alignItems: "stretch" }}>
+          {selectedBankRecords.map((bank) => {
+            const bankPurposeOffers = offers.filter((item) => item.bankId === bank.id && item.purposeId === purposeId);
+            return (
+              <article key={bank.id} style={{ ...cardStyle, padding: "1rem", boxShadow: "none", borderColor: bankPurposeOffers.length ? "rgba(56,214,160,.28)" : "rgba(148,163,184,.2)", display: "flex", flexDirection: "column", gap: ".75rem" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: ".65rem", paddingBottom: ".65rem", borderBottom: "1px solid rgba(148,163,184,.16)" }}>
+                  <span aria-hidden="true" style={{ width: 38, height: 38, flex: "0 0 38px", display: "grid", placeItems: "center", borderRadius: 10, background: "rgba(56,214,160,.1)", border: "1px solid rgba(56,214,160,.24)", color: "#6EE7B7", fontWeight: 900, fontSize: ".75rem" }}>{bank.short}</span>
+                  <div>
+                    <h3 style={{ margin: 0, color: "#F8FAFC", fontSize: ".98rem", fontWeight: 850 }}>{bank.name}</h3>
+                    <span style={{ color: bankPurposeOffers.length ? "#6EE7B7" : "#AFC0D6", fontSize: ".72rem", fontWeight: 750 }}>{bankPurposeOffers.length ? "Produto identificado" : "Informação por confirmar"}</span>
+                  </div>
+                </div>
+                {bankPurposeOffers.length ? bankPurposeOffers.map((offer) => (
+                  <div key={offer.title} style={{ display: "grid", gap: ".65rem" }}>
+                    <div>
+                      <span style={{ color: "#94A3B8", fontSize: ".68rem", fontWeight: 800, letterSpacing: ".07em", textTransform: "uppercase" }}>Produto</span>
+                      <a href={offer.url} target="_blank" rel="noreferrer" style={{ display: "block", marginTop: ".2rem", color: "#6EE7B7", fontSize: ".92rem", fontWeight: 850, lineHeight: 1.4, textDecoration: "none" }}>{offer.title} ↗</a>
+                      <span style={{ display: "block", marginTop: ".25rem", color: "#94A3B8", fontSize: ".7rem" }}>Fonte oficial · Consultado em {offer.checkedAt}</span>
+                    </div>
+                    <div style={{ padding: ".75rem", borderRadius: 11, background: "rgba(56,214,160,.07)", border: "1px solid rgba(56,214,160,.18)" }}>
+                      <span style={{ display: "block", color: "#AFC0D6", fontSize: ".72rem", fontWeight: 750 }}>Taxa de juro (TAN / TAEG)</span>
+                      <strong style={{ display: "block", marginTop: ".25rem", color: "#F8FAFC", fontSize: ".88rem", lineHeight: 1.5, fontWeight: 800 }}>{offer.rate}</strong>
+                    </div>
+                    {[
+                      ["Montante", offer.amount],
+                      ["Prazo", offer.term],
+                      ["Condições e garantias", offer.conditions],
+                      ["Comissões e outros custos", offer.costs],
+                    ].map(([label, value]) => (
+                      <div key={label}>
+                        <span style={{ display: "block", color: "#AFC0D6", fontSize: ".72rem", fontWeight: 800 }}>{label}</span>
+                        <span style={{ display: "block", marginTop: ".15rem", color: "#D5E2EF", fontSize: ".79rem", lineHeight: 1.5 }}>{value}</span>
+                      </div>
+                    ))}
+                  </div>
+                )) : (
+                  <div style={{ padding: ".8rem", borderRadius: 11, background: "rgba(148,163,184,.06)", border: "1px dashed rgba(148,163,184,.28)" }}>
+                    <strong style={{ display: "block", color: "#E2E8F0", fontSize: ".82rem" }}>Sem ficha confirmada</strong>
+                    <p style={{ margin: ".35rem 0 0", color: "#AFC0D6", fontSize: ".78rem", lineHeight: 1.55 }}>Ainda não encontrámos condições oficiais publicadas para {purposes.find((item) => item.id === purposeId)?.title?.toLocaleLowerCase("pt-PT")} neste banco. Isto não significa que o banco não conceda este crédito.</p>
+                    <a href={bank.website} target="_blank" rel="noreferrer" style={{ display: "inline-block", marginTop: ".55rem", color: "#6EE7B7", fontSize: ".78rem", fontWeight: 800, textDecoration: "none" }}>Consultar site do banco ↗</a>
+                  </div>
+                )}
+              </article>
+            );
+          })}
         </div>
-        <p style={{ margin: ".8rem 0 0", color: "#94A3B8", fontSize: ".76rem", lineHeight: 1.5 }}>A ausência de uma ficha nesta tabela não significa que o banco não conceda esse crédito. Significa apenas que ainda não encontrámos uma página oficial com condições publicadas para esta finalidade. Não compare taxas sem verificar se os montantes, prazos e encargos dos exemplos são equivalentes.</p>
+        <p style={{ margin: ".8rem 0 0", color: "#94A3B8", fontSize: ".76rem", lineHeight: 1.5 }}>Nota: TAN é a taxa anual nominal; TAEG inclui os encargos considerados no custo total do crédito. As ofertas podem ter exemplos, montantes e prazos diferentes. Peça sempre a Ficha de Informação Normalizada (FIN) e o preçário atualizado ao banco antes de comparar ou decidir.</p>
       </section>
 
       <AlternativeFundingDirectory />
