@@ -1511,6 +1511,34 @@ function ListingDescription({ description, language = "pt" }: { description: str
 }
 
 export default function App() {
+  const [destinationNotice, setDestinationNotice] = useState("");
+  useEffect(() => {
+    let hideTimer: number | undefined;
+    const announceDestination = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const control = target.closest("a, button, [role='button']");
+      if (!(control instanceof HTMLElement)) return;
+      if (control.hasAttribute("disabled") || control.getAttribute("aria-disabled") === "true") return;
+      const label = (control.getAttribute("aria-label") || control.getAttribute("title") || control.innerText || control.textContent || "").replace(/\\s+/g, " ").trim();
+      const href = control instanceof HTMLAnchorElement ? control.getAttribute("href") : null;
+      const explicitDestination = control.dataset.destination || control.getAttribute("data-destination");
+      const destination = explicitDestination || (href && href !== "#" ? href : label);
+      if (!destination) return;
+      const isExternal = /^https?:\\/\\//i.test(destination);
+      const message = isExternal
+        ? "A abrir destino externo: " + destination
+        : (href && href !== "#" ? "A abrir: " + destination : "Destino do botão: " + destination);
+      setDestinationNotice(message);
+      if (hideTimer !== undefined) window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(() => setDestinationNotice(""), 2600);
+    };
+    document.addEventListener("click", announceDestination, true);
+    return () => {
+      document.removeEventListener("click", announceDestination, true);
+      if (hideTimer !== undefined) window.clearTimeout(hideTimer);
+    };
+  }, []);
   useEffect(() => { document.getElementById('homepage-seo-content')?.remove(); }, []);
   const [tab, setTab] = useState<"home" | "explore" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide" | "stores" | "banks" | "ai">(() => new URLSearchParams(window.location.search).has("cv") ? "careers" : "home");
   const [language, setLanguage] = useState<SiteLanguage>(() => {
@@ -2323,6 +2351,34 @@ export default function App() {
         fontFamily: "system-ui, -apple-system, sans-serif",
       }}
     >
+      {destinationNotice && (
+        <div
+          role="status"
+          aria-live="polite"
+          style={{
+            position: "fixed",
+            top: "max(12px, env(safe-area-inset-top))",
+            left: "50%",
+            transform: "translateX(-50%)",
+            zIndex: 10000,
+            width: "min(92vw, 560px)",
+            padding: "0.85rem 1.1rem",
+            borderRadius: 14,
+            border: "1px solid rgba(125,180,255,.55)",
+            background: "rgba(11,25,48,.97)",
+            color: "#FFFFFF",
+            boxShadow: "0 12px 36px rgba(0,0,0,.38)",
+            fontSize: "0.92rem",
+            fontWeight: 750,
+            lineHeight: 1.4,
+            textAlign: "center",
+            pointerEvents: "none",
+          }}
+        >
+          <span style={{ color: "#7DB4FF" }}>DESTINO</span>
+          <div style={{ marginTop: 3, overflowWrap: "anywhere" }}>{destinationNotice}</div>
+        </div>
+      )}
       <header
         style={{
           backgroundColor: "#10182A",
