@@ -1321,6 +1321,7 @@ const NotificationCenter = React.lazy(() => import("./components/NotificationCen
 const MonetizationPanel = React.lazy(() => import("./components/MonetizationPanel"));
 const ListingPaymentsPanel = React.lazy(() => import("./components/ListingPaymentsPanel"));
 const FinancePanel = React.lazy(() => import("./components/FinancePanel"));
+const ConectaAIPage = React.lazy(() => import("./components/ConectaAIPage"));
 const ListingReportsPanel = React.lazy(() => import("./components/ListingReportsPanel"));
 const ConectaEncomendasRotas = React.lazy(() => import("./components/ConectaEncomendasRotas"));
 
@@ -1556,7 +1557,7 @@ function ListingDescription({ description, language = "pt" }: { description: str
 
 export default function App() {
   useEffect(() => { document.getElementById('homepage-seo-content')?.remove(); }, []);
-  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide" | "stores">(() => new URLSearchParams(window.location.search).has("cv") ? "careers" : "home");
+  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide" | "stores" | "ai">(() => new URLSearchParams(window.location.search).has("cv") ? "careers" : "home");
   const [language, setLanguage] = useState<SiteLanguage>(() => {
     try {
       const saved = window.localStorage.getItem("cv-conecta-language");
@@ -2573,6 +2574,7 @@ export default function App() {
                 ...(authUser ? [{ key: "myListings", label: t("Os Meus Anúncios") }] : []),
                 { key: "home", label: t("Início") },
                 { key: "stores", label: t("Loja Conecta") },
+                { key: "ai", label: "✦ Conecta IA" },
                 { key: "guide", label: t("INFO · Turismo & Guia") },
                 { key: "publish", label: t("Publicar Anúncio") },
                 { key: "requests", label: t("Procuro & Ofereço") },
@@ -3206,6 +3208,7 @@ export default function App() {
         )}
 
         {tab === "stores" && <StoreDirectory language={language} />}
+        {tab === "ai" && <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>A carregar o Conecta IA…</div>}><ConectaAIPage /></React.Suspense>}
 
         {tab === "requests" && (
           <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>{t("A carregar Procuro & Ofereço…")}</div>}><ProcuroOfereco language={language} user={authUser} canAdmin={canAdmin} onAuthClick={() => setTab("account")} focusTarget={procurementFocus} /></React.Suspense>
