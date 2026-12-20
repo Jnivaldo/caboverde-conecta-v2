@@ -218,6 +218,13 @@ const offers: BankOffer[] = [
   },
 ];
 
+const bankLogoDomains: Record<string, string> = { bai: "bancobai.cv", bcn: "bcn.cv", bca: "bca.cv", bfi: "bfibank.com", bi: "bi.cv", ecobank: "ecobank.com", iib: "iibanks.com" };
+function BankMark({ bank, size = 46 }: { bank: Bank; size?: number }) {
+  if (bank.id === "caixa") return <img src="/caixa-economica-cabo-verde.svg" alt="Caixa Económica" style={{ width: size, height: size, flex: "0 0 " + size + "px", objectFit: "contain", borderRadius: 10, background: "#4FAE32", padding: 3, boxSizing: "border-box" }} />;
+  const domain = bankLogoDomains[bank.id] || new URL(bank.website).hostname;
+  return <img src={"https://www.google.com/s2/favicons?domain=" + domain + "&sz=128"} alt={"Logótipo " + bank.name} loading="lazy" onError={(event) => { event.currentTarget.style.display = "none"; }} style={{ width: size, height: size, flex: "0 0 " + size + "px", objectFit: "contain", borderRadius: 12, background: "#fff", padding: 5, boxSizing: "border-box", border: "1px solid rgba(148,190,220,.28)" }} />;
+}
+
 const money = (value: number) =>
   new Intl.NumberFormat("pt-PT", { maximumFractionDigits: 0 }).format(value) + " CVE";
 
@@ -380,7 +387,7 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
           {filteredBanks.map((bank) => (
             <article key={bank.id} style={{ ...cardStyle, padding: "1rem", display: "flex", flexDirection: "column", gap: ".65rem" }}>
               <div style={{ display: "flex", alignItems: "center", gap: ".75rem" }}>
-                {bank.id === "caixa" ? <img src="/caixa-economica-cabo-verde.svg" alt="Logótipo da Caixa Económica de Cabo Verde" style={{ width: 58, height: 58, flex: "0 0 58px", objectFit: "contain", borderRadius: 10, border: "1px solid rgba(255,255,255,.18)" }} /> : <div aria-hidden="true" style={{ width: 46, height: 46, flex: "0 0 46px", borderRadius: 12, display: "grid", placeItems: "center", background: "rgba(56,214,160,.1)", border: "1px solid rgba(56,214,160,.26)", color: "#6EE7B7", fontWeight: 900, fontSize: ".76rem" }}>{bank.short}</div>}
+                <BankMark bank={bank} size={54} />
                 <div>
                   <h3 style={{ margin: 0, color: "#F8FAFC", fontSize: ".96rem", lineHeight: 1.3 }}>{bank.name}</h3>
                   {bank.note && <p style={{ margin: ".2rem 0 0", color: "#AFC0D6", fontSize: ".74rem" }}>{bank.note}</p>}
@@ -460,21 +467,25 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
       <section aria-labelledby="bank-compare-title" style={{ ...cardStyle, padding: "clamp(1rem,3vw,1.5rem)" }}>
         <h2 style={sectionTitle} id="bank-compare-title">Comparar bancos</h2>
         <p style={{ margin: ".45rem 0 1rem", color: "#AFC0D6", lineHeight: 1.6 }}>Selecione até quatro instituições para comparar todos os produtos identificados na finalidade escolhida. Quando um banco publicar mais de uma solução, apresentaremos cada uma separadamente para não ocultar alternativas.</p>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: ".55rem", marginBottom: "1rem" }}>
+        <div className="bank-compare-picker" role="group" aria-label="Escolher bancos para comparar">
           {banks.map((bank) => {
             const checked = selectedBanks.includes(bank.id);
-            return <label key={bank.id} style={{ display: "inline-flex", alignItems: "center", gap: ".45rem", border: checked ? "1px solid rgba(56,214,160,.6)" : "1px solid rgba(148,163,184,.28)", borderRadius: 10, padding: ".5rem .65rem", background: checked ? "rgba(16,185,129,.1)" : "rgba(255,255,255,.025)", color: "#E2E8F0", fontSize: ".82rem", cursor: "pointer" }}>
-              <input type="checkbox" checked={checked} onChange={() => toggleBank(bank.id)} disabled={!checked && selectedBanks.length >= 4} />
-              {bank.short}
+            const disabled = !checked && selectedBanks.length >= 4;
+            return <label key={bank.id} style={{ position: "relative", minWidth: 132, minHeight: 112, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: ".55rem", border: checked ? "2px solid #38D6A0" : "1px solid rgba(148,163,184,.28)", borderRadius: 15, padding: ".85rem .7rem", background: checked ? "linear-gradient(145deg,rgba(16,185,129,.16),rgba(15,35,52,.95))" : "linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018))", color: "#F1F5F9", fontSize: ".82rem", fontWeight: 800, cursor: disabled ? "not-allowed" : "pointer", opacity: disabled ? .48 : 1, boxShadow: checked ? "0 0 0 3px rgba(56,214,160,.08),0 10px 24px rgba(0,0,0,.16)" : "0 8px 18px rgba(0,0,0,.12)" }}>
+              <input type="checkbox" checked={checked} onChange={() => toggleBank(bank.id)} disabled={disabled} style={{ position: "absolute", top: 9, right: 9, width: 17, height: 17, accentColor: "#10B981" }} />
+              <BankMark bank={bank} size={48} />
+              <span>{bank.short.toUpperCase()}</span>
+              <span style={{ color: checked ? "#6EE7B7" : "#AFC0D6", fontSize: ".68rem", fontWeight: 650 }}>{checked ? "Selecionado" : "Selecionar"}</span>
             </label>;
           })}
         </div>
+        <style>{'.bank-compare-picker{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin:0 0 1.1rem}@media(max-width:900px){.bank-compare-picker{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:640px){.bank-compare-picker{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.bank-compare-picker label{min-width:0!important;min-height:104px!important;padding:.65rem .35rem!important}}'}</style>
         <div style={{ marginBottom: ".75rem", color: "#94A3B8", fontSize: ".76rem" }}>Fontes oficiais consultadas em 19/12/2026. As condições podem mudar; confirme sempre a ficha e o preçário em vigor.</div>
         <div style={{ overflowX: "auto", border: "1px solid rgba(148,163,184,.2)", borderRadius: 12 }}>
           <table style={{ width: "100%", minWidth: 680, borderCollapse: "collapse", fontSize: ".82rem" }}>
             <thead><tr style={{ background: "rgba(148,163,184,.1)" }}>
               <th style={{ textAlign: "left", padding: ".8rem", color: "#F8FAFC", borderBottom: "1px solid rgba(148,163,184,.22)" }}>Condição · {purposes.find((item) => item.id === purposeId)?.title}</th>
-              {selectedBankRecords.map((bank) => <th key={bank.id} style={{ textAlign: "left", padding: ".8rem", color: "#6EE7B7", borderBottom: "1px solid rgba(148,163,184,.22)" }}>{bank.short}</th>)}
+              {selectedBankRecords.map((bank) => <th key={bank.id} style={{ textAlign: "left", verticalAlign: "top", padding: ".8rem", color: "#6EE7B7", borderBottom: "1px solid rgba(148,163,184,.22)" }}><div style={{ display: "grid", justifyItems: "start", gap: ".45rem" }}><BankMark bank={bank} size={40} /><span>{bank.short.toUpperCase()}</span></div></th>)}
             </tr></thead>
             <tbody>
               {[
