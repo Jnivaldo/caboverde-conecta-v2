@@ -4,6 +4,7 @@ import { supabase } from "./lib/supabase";
 import TranslatedListingContent from "./components/TranslatedListingContent";
 import TourismGuide from "./components/TourismGuide";
 import StoreDirectory from "./components/StoreDirectory";
+import NationalDirectoryCore from "./components/NationalDirectoryCore";
 type SiteLanguage = "pt" | "en" | "fr" | "es";
 const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   pt: {},
@@ -2787,6 +2788,8 @@ export default function App() {
                 </p>
               </div>
             </section>
+
+            <NationalDirectoryCore language={language} canAdmin={canAdmin} />
 
             <React.Suspense fallback={<div style={{ minHeight: 260 }} />}>
               <HomeSearchSpotlight
