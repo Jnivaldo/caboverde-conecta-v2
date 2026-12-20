@@ -3,6 +3,7 @@ import "./responsive.css";import type { User } from "@supabase/supabase-js";
 import { supabase } from "./lib/supabase";
 import TranslatedListingContent from "./components/TranslatedListingContent";
 import TourismGuide from "./components/TourismGuide";
+import InstallAppBanner from "./components/InstallAppBanner";
 import StoreDirectory from "./components/StoreDirectory";
 type SiteLanguage = "pt" | "en" | "fr" | "es";
 const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
@@ -2739,6 +2740,8 @@ export default function App() {
                 {t("Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.")}
               </p>
             </section>
+
+            <InstallAppBanner language={language} />
 
             <section
               aria-label={t("BREVEMENTE")}
