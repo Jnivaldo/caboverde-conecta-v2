@@ -2577,7 +2577,6 @@ export default function App() {
                 { key: "stores", label: t("Loja Conecta") },
                 { key: "banks", label: t("Bancos & Financiamento") },
                 { key: "ai", label: "✦ Conecta IA" },
-                { key: "ai", label: "✦ Conecta IA" },
                 { key: "guide", label: t("INFO · Turismo & Guia") },
                 { key: "publish", label: t("Publicar Anúncio") },
                 { key: "requests", label: t("Procuro & Ofereço") },
