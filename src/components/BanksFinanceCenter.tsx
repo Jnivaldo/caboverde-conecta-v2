@@ -390,14 +390,14 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
                 minHeight: 128,
               }}>
                 <span style={{ display: "block", color: active ? "#6EE7B7" : "#FFD43B", fontSize: ".7rem", fontWeight: 850, letterSpacing: ".1em", textTransform: "uppercase", marginBottom: ".55rem" }}>{active ? "SELECIONADO" : "FINALIDADE"}</span>
-                <strong style={{ display: "block", color: "#F8FAFC", fontSize: "1rem", marginBottom: ".35rem" }}>{purpose.title}</strong>
+                <strong style={{ display: "block", color: "#FFD43B", fontSize: "1rem", fontWeight: 900, marginBottom: ".35rem", lineHeight: 1.25 }}>{purpose.title}</strong>
                 <span style={{ display: "block", color: "#B5C3D8", fontSize: ".84rem", lineHeight: 1.5 }}>{purpose.description}</span>
               </button>
             );
           })}
         </div>
         <div style={{ ...cardStyle, padding: "1rem 1.1rem", marginTop: ".9rem", borderColor: "rgba(56,214,160,.25)" }}>
-          <strong style={{ color: "#F8FAFC" }}>{purposes.find((item) => item.id === purposeId)?.title}</strong>
+          <strong style={{ color: "#FFD43B", fontWeight: 900 }}>{purposes.find((item) => item.id === purposeId)?.title}</strong>
           <p style={{ margin: ".35rem 0 0", color: "#B5C3D8", lineHeight: 1.55, fontSize: ".9rem" }}>{purposes.find((item) => item.id === purposeId)?.detail}</p>
         </div>
       </section>
@@ -494,7 +494,7 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
       </section>
 
       <section id="bank-compare-results" aria-labelledby="bank-compare-title" style={{ ...cardStyle, padding: "clamp(1rem,3vw,1.5rem)", scrollMarginTop: "1rem" }}>
-        <h2 style={sectionTitle} id="bank-compare-title">Resultados para {purposes.find((item) => item.id === purposeId)?.title}</h2>
+        <h2 style={{ ...sectionTitle, color: "#FFD43B" }} id="bank-compare-title">Resultados para {purposes.find((item) => item.id === purposeId)?.title}</h2>
         <p style={{ margin: ".45rem 0 1rem", color: "#AFC0D6", lineHeight: 1.6 }}>Selecione até quatro instituições para comparar todos os produtos identificados na finalidade escolhida. Quando um banco publicar mais de uma solução, apresentaremos cada uma separadamente para não ocultar alternativas.</p>
         <div className="finance-bank-picker" role="group" aria-label="Instituições a comparar">
           {banks.map((bank) => {
