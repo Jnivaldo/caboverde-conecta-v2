@@ -64,24 +64,25 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
   const [selectedKind, setSelectedKind] = useState<string>("accommodation");
   const [search, setSearch] = useState("");
   const [island, setIsland] = useState("");
+  const [visibleCount, setVisibleCount] = useState(12);
 
   const selectedCategory = CORE_CATEGORIES.find((item) => item.kind === selectedKind) ?? CORE_CATEGORIES[0];
   const entries = useMemo(() => {
     const normalized = search.trim().toLocaleLowerCase("pt-PT");
     return nationalDirectoryMaster
       .filter((entry) => entry.kind === selectedKind)
-      .filter((entry) => canAdmin || entry.suggestedPublicVisibility || entry.verificationStatus === "confirmed_directly")
+      .filter((entry) => canAdmin || entry.verificationStatus === "confirmed_directly" || (entry.verificationStatus === "source_published" && (entry.kind !== "transport" || entry.suggestedPublicVisibility)))
       .filter((entry) => !island || entry.island === island)
       .filter((entry) => !normalized || [entry.name, entry.category, entry.island, entry.municipality, entry.location, entry.description].join(" ").toLocaleLowerCase("pt-PT").includes(normalized))
       .sort((a, b) => a.name.localeCompare(b.name, "pt"));
   }, [selectedKind, search, island, canAdmin]);
 
   const allForKind = nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind);
-  const hiddenCount = allForKind.length - allForKind.filter((entry) => entry.suggestedPublicVisibility || entry.verificationStatus === "confirmed_directly").length;
+  const hiddenCount = allForKind.length - allForKind.filter((entry) => entry.verificationStatus === "confirmed_directly" || (entry.verificationStatus === "source_published" && (entry.kind !== "transport" || entry.suggestedPublicVisibility))).length;
   const islands = Array.from(new Set(allForKind.map((entry) => entry.island).filter(Boolean))).sort((a, b) => a.localeCompare(b, "pt"));
 
   return (
-    <section aria-labelledby="national-directory-title" style={{ margin: "0 auto 1.6rem", padding: "clamp(1rem, 2.5vw, 1.45rem)", borderRadius: 18, border: "1px solid rgba(148,163,184,.2)", background: "linear-gradient(145deg,#111D31 0%,#0D1728 100%)", boxShadow: "0 16px 36px rgba(0,0,0,.18)" }}>
+    <section id="national-directory" aria-labelledby="national-directory-title" style={{ margin: "0 auto 1.6rem", padding: "clamp(1rem, 2.5vw, 1.45rem)", borderRadius: 18, border: "1px solid rgba(148,163,184,.2)", background: "linear-gradient(145deg,#111D31 0%,#0D1728 100%)", boxShadow: "0 16px 36px rgba(0,0,0,.18)" }}>
       <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: ".8rem", flexWrap: "wrap", marginBottom: "1rem" }}>
         <div>
           <div style={{ color: "#38D6A0", fontSize: ".72rem", fontWeight: 850, letterSpacing: ".14em", textTransform: "uppercase", marginBottom: ".35rem" }}>Diretório nacional</div>
@@ -95,7 +96,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
         {CORE_CATEGORIES.map((item) => {
           const active = selectedKind === item.kind;
           return (
-            <button key={item.kind} type="button" aria-label={item.title + ". " + item.subtitle} aria-pressed={active} onClick={() => { setSelectedKind(item.kind); setSearch(""); setIsland(""); }} style={{ position: "relative", isolation: "isolate", overflow: "hidden", textAlign: "left", minHeight: 198, display: "flex", flexDirection: "column", alignItems: "flex-start", justifyContent: "flex-end", gap: ".48rem", padding: "1rem", borderRadius: 15, border: active ? "2px solid #38D6A0" : "1px solid rgba(226,232,240,.28)", backgroundImage: "linear-gradient(180deg,rgba(5,14,27,.08) 0%,rgba(5,14,27,.62) 100%),url(" + item.image + ")", backgroundPosition: "center", backgroundSize: "cover", color: "#F8FAFC", cursor: "pointer", boxShadow: active ? "0 0 0 2px rgba(56,214,160,.16),0 12px 28px rgba(0,0,0,.24)" : "0 8px 20px rgba(0,0,0,.18)", transition: "border-color .18s ease,box-shadow .18s ease,transform .18s ease" }}>
+            <button key={item.kind} type="button" aria-label={item.title + ". " + item.subtitle} aria-pressed={active} onClick={() => { setSelectedKind(item.kind); setSearch(""); setIsland(""); setVisibleCount(12); }} style={{ position: "relative", isolation: "isolate", overflow: "hidden", textAlign: "left", minHeight: 198, display: "flex", flexDirection: "column", alignItems: "flex-start", justifyContent: "flex-end", gap: ".48rem", padding: "1rem", borderRadius: 15, border: active ? "2px solid #38D6A0" : "1px solid rgba(226,232,240,.28)", backgroundImage: "linear-gradient(180deg,rgba(5,14,27,.08) 0%,rgba(5,14,27,.62) 100%),url(" + item.image + ")", backgroundPosition: "center", backgroundSize: "cover", color: "#F8FAFC", cursor: "pointer", boxShadow: active ? "0 0 0 2px rgba(56,214,160,.16),0 12px 28px rgba(0,0,0,.24)" : "0 8px 20px rgba(0,0,0,.18)", transition: "border-color .18s ease,box-shadow .18s ease,transform .18s ease" }}>
               <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 34, height: 34, borderRadius: 10, background: "rgba(5,14,27,.68)", border: "1px solid rgba(255,255,255,.24)", color: "#6EE7B7", fontSize: "1.25rem", fontWeight: 850, backdropFilter: "blur(6px)" }}>{item.icon}</span>
               <span style={{ display: "block", fontSize: "1.08rem", fontWeight: 900, letterSpacing: "-.02em", textShadow: "0 2px 10px rgba(0,0,0,.65)" }}>{item.title}</span>
               <span style={{ display: "block", color: "#F1F5F9", fontSize: ".78rem", lineHeight: 1.42, maxWidth: 280, textShadow: "0 1px 7px rgba(0,0,0,.72)" }}>{item.subtitle}</span>
@@ -115,8 +116,8 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(150px,.45fr)", gap: ".6rem", marginBottom: ".85rem" }}>
-          <input aria-label="Pesquisar no diretório" value={search} onChange={(event) => setSearch(event.target.value)} placeholder={`Pesquisar em ${selectedCategory.title.toLocaleLowerCase("pt-PT")}...`} style={{ width: "100%", minWidth: 0, border: "1px solid rgba(148,163,184,.28)", borderRadius: 10, background: "#0B1424", color: "#F8FAFC", padding: ".72rem .8rem", outlineColor: "#38D6A0" }} />
-          <select aria-label="Filtrar por ilha" value={island} onChange={(event) => setIsland(event.target.value)} style={{ width: "100%", minWidth: 0, border: "1px solid rgba(148,163,184,.28)", borderRadius: 10, background: "#0B1424", color: "#F8FAFC", padding: ".72rem .65rem" }}>
+          <input aria-label="Pesquisar no diretório" value={search} onChange={(event) => { setSearch(event.target.value); setVisibleCount(12); }} placeholder={`Pesquisar em ${selectedCategory.title.toLocaleLowerCase("pt-PT")}...`} style={{ width: "100%", minWidth: 0, border: "1px solid rgba(148,163,184,.28)", borderRadius: 10, background: "#0B1424", color: "#F8FAFC", padding: ".72rem .8rem", outlineColor: "#38D6A0" }} />
+          <select aria-label="Filtrar por ilha" value={island} onChange={(event) => { setIsland(event.target.value); setVisibleCount(12); }} style={{ width: "100%", minWidth: 0, border: "1px solid rgba(148,163,184,.28)", borderRadius: 10, background: "#0B1424", color: "#F8FAFC", padding: ".72rem .65rem" }}>
             <option value="">Todas as ilhas</option>
             {islands.map((item) => <option key={item} value={item}>{item}</option>)}
           </select>
@@ -124,7 +125,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
 
         {entries.length > 0 ? (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,250px),1fr))", gap: ".65rem" }}>
-            {entries.slice(0, 12).map((entry) => (
+            {entries.slice(0, visibleCount).map((entry) => (
               <article key={entry.sourceRecordId} style={{ border: "1px solid rgba(148,163,184,.2)", borderRadius: 12, padding: ".85rem", background: "rgba(5,12,24,.5)" }}>
                 <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: ".5rem" }}>
                   <h4 style={{ color: "#F8FAFC", fontSize: ".94rem", lineHeight: 1.35, margin: 0, fontWeight: 800 }}>{entry.name}</h4>
@@ -147,7 +148,8 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
           </div>
         )}
 
-        {entries.length > 12 && <p style={{ color: "#94A3B8", fontSize: ".75rem", margin: ".65rem 0 0" }}>A mostrar 12 de {entries.length} registos. Refine a pesquisa para localizar outras referências.</p>}
+        {entries.length > visibleCount && <button type="button" onClick={() => setVisibleCount((current) => Math.min(current + 12, entries.length))} style={{ display: "block", width: "100%", marginTop: ".85rem", padding: ".75rem 1rem", borderRadius: 10, border: "1px solid rgba(56,214,160,.45)", background: "rgba(56,214,160,.09)", color: "#A7F3D0", fontWeight: 800, cursor: "pointer" }}>Mostrar mais 12 referências ({visibleCount} de {entries.length})</button>}
+        {entries.length > 0 && <p style={{ color: "#94A3B8", fontSize: ".72rem", margin: ".55rem 0 0" }}>Catálogo nacional · {entries.length} referências nesta categoria. As fichas com fonte pública estão identificadas para confirmação de atualidade.</p>}
         {canAdmin && <p style={{ color: "#94A3B8", fontSize: ".72rem", lineHeight: 1.5, margin: ".8rem 0 0" }}>Pistas adicionais de pesquisa ainda sem fonte confirmada: {nationalDirectoryResearchLeads.length}. Não são apresentadas como empresas confirmadas nem entram nos resultados públicos.</p>}
       </div>
     </section>
