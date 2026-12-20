@@ -367,14 +367,18 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
         .finance-premium tbody tr:nth-child(even) { background:rgba(148,163,184,.045); }
         .finance-premium tbody tr:hover { background:rgba(45,212,191,.055); }
         .finance-premium a { text-underline-offset:3px; }
-        .finance-bank-picker { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.35rem; margin-bottom:.8rem; max-width:520px; }
-        .finance-bank-option { position:relative; display:flex; align-items:center; justify-content:center; gap:.28rem; min-height:30px; padding:.22rem .3rem; border:1px solid rgba(148,163,184,.24); border-radius:7px; background:rgba(255,255,255,.018); color:#B9C8D9; font-size:.68rem; font-weight:750; letter-spacing:.01em; cursor:pointer; transition:background .16s ease,border-color .16s ease; }
-        .finance-bank-option.is-selected { border-color:rgba(56,214,160,.55); background:rgba(16,185,129,.09); color:#A7F3D0; box-shadow:inset 0 1px 0 rgba(255,255,255,.035); }
+        .finance-bank-picker { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.45rem; margin-bottom:.8rem; max-width:620px; }
+        .finance-bank-option { position:relative; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.3rem .38rem; min-height:58px; padding:.48rem .38rem; border:1px solid #64748B; border-radius:10px; background:#17263B; color:#F1F5F9; font-size:.76rem; font-weight:800; letter-spacing:.01em; cursor:pointer; transition:background .16s ease,border-color .16s ease,box-shadow .16s ease; }
+        .finance-bank-option-name { font-size:.78rem; font-weight:900; }
+        .finance-bank-option-status { flex-basis:100%; text-align:center; color:#CBD5E1; font-size:.68rem; font-weight:850; line-height:1.2; }
+        .finance-bank-option.is-selected { border:2px solid #34D399; background:#075B46; color:#FFFFFF; box-shadow:0 0 0 2px rgba(52,211,153,.22),0 5px 14px rgba(0,0,0,.22); }
+        .finance-bank-option.is-selected .finance-bank-option-status { color:#FFFFFF; }
+        .finance-bank-option:focus-within { outline:2px solid #67E8F9; outline-offset:2px; }
         .finance-bank-option:has(input:disabled) { cursor:not-allowed; opacity:.48; }
         .finance-bank-option input { appearance:none !important; -webkit-appearance:none !important; display:inline-grid; place-content:center; width:10px !important; height:10px !important; min-width:10px !important; min-height:10px !important; flex:0 0 10px; margin:0 !important; padding:0 !important; border:1px solid #71869C; border-radius:3px; background:#09182B; cursor:pointer; }
         .finance-bank-option input:checked { border-color:#38D6A0; background:#38D6A0; box-shadow:inset 0 0 0 2px #102B32; }
         .finance-bank-option input:focus-visible { outline:2px solid #67E8F9; outline-offset:2px; }
-        @media (max-width:420px) { .finance-bank-picker { grid-template-columns:repeat(4,minmax(0,1fr)); gap:.28rem; } .finance-bank-option { min-height:28px; padding:.18rem .2rem; font-size:.64rem; border-radius:6px; } .finance-bank-option input { width:9px !important; height:9px !important; min-width:9px !important; min-height:9px !important; flex-basis:9px; } }
+        @media (max-width:420px) { .finance-bank-picker { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem; } .finance-bank-option { min-height:56px; padding:.4rem .3rem; font-size:.72rem; border-radius:9px; } .finance-bank-option-status { font-size:.67rem; } .finance-bank-option input { width:9px !important; height:9px !important; min-width:9px !important; min-height:9px !important; flex-basis:9px; } }
         .finance-premium section[aria-labelledby="finance-simulator-title"] {
           background:radial-gradient(ellipse at 100% 0%,rgba(45,212,191,.13),transparent 38%),linear-gradient(145deg,#10263D,#0B1A2D) !important;
           border:1px solid rgba(94,234,212,.42) !important; box-shadow:0 20px 48px rgba(2,8,23,.22) !important;
@@ -527,7 +531,7 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
             const checked = selectedBanks.includes(bank.id);
             return <label key={bank.id} className={`finance-bank-option${checked ? " is-selected" : ""}`}>
               <input type="checkbox" checked={checked} onChange={() => toggleBank(bank.id)} disabled={!checked && selectedBanks.length >= 4} />
-              <BankLogo bank={bank} size={25} /><span>{bank.short}</span>
+              <BankLogo bank={bank} size={25} /><span className="finance-bank-option-name">{bank.short}</span><span className="finance-bank-option-status" aria-hidden="true">{checked ? "✓ Selecionado" : "＋ Selecionar"}</span>
             </label>;
           })}
         </div>
