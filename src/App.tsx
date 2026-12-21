@@ -12,7 +12,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Campanha de lançamento: até 50 anúncios gratuitos · 3 meses · Após campanha: 1.500 CVE":"Launch campaign: up to 50 free listings · 3 months · After campaign: CVE 1,500",
     "Minha Conta":"My Account","Loja Conecta":"Connect Shop","Os Meus Anúncios":"My Listings","Página Profissional":"Professional Page","Início":"Home","Publicar Anúncio":"Post a Listing","Procuro & Ofereço":"Requests & Offers","Encomendas & Rotas":"Deliveries & Routes","Administração":"Administration",
     "A verificar sessão...":"Checking session...","Sessão iniciada":"Signed in","Não autenticado":"Not signed in","A carregar notificações…":"Loading notifications…",
-    "O mercado digital de Cabo Verde":"Cabo Verde's digital marketplace","A plataforma de anúncios de Cabo Verde":"Cabo Verde's marketplace for listings",
+    "O mercado digital de Cabo Verde":"Cabo Verde's digital marketplace","A MAIOR PLATAFORMA DE ANÚNCIOS DE CABO VERDE":"Cabo Verde's largest advertising platform",
     "Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.":"Properties, vehicles, products, services and opportunities — all in one place.",
     "BREVEMENTE":"COMING SOON",
     "Uma plataforma premium de alojamento está a chegar a Cabo Verde.":"A premium accommodation platform is coming to Cabo Verde.",
@@ -483,7 +483,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "BREVEMENTE":"BIENTÔT",
     "Uma plataforma premium de alojamento está a chegar a Cabo Verde.":"Une plateforme premium d’hébergement arrive bientôt au Cap-Vert.",
     "Apenas 7% de comissão sobre o faturamento mensal do seu alojamento.":"Seulement 7 % de commission sur le chiffre d’affaires mensuel de votre hébergement.",
-    "Proprietários de alojamento: preparem-se para conhecer uma nova oportunidade.":"Propriétaires d’hébergements : préparez-vous à découvrir une nouvelle opportunité.","A plataforma de anúncios de Cabo Verde":"La plateforme d’annonces du Cap-Vert",
+    "Proprietários de alojamento: preparem-se para conhecer uma nova oportunidade.":"Propriétaires d’hébergements : préparez-vous à découvrir une nouvelle opportunité.","A MAIOR PLATAFORMA DE ANÚNCIOS DE CABO VERDE":"La plus grande plateforme d’annonces du Cap-Vert",
     "Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.":"Immobilier, véhicules, produits, services et opportunités — tout au même endroit.",
     "Campanha de lançamento":"Campagne de lancement","50 anúncios gratuitos · 3 meses":"50 annonces gratuites · 3 mois","vagas gratuitas restantes":"places gratuites restantes",
     "Garanta uma das 50 vagas de lançamento e publique o seu anúncio gratuitamente durante 3 meses.":"Profitez de l’une des 50 places de lancement pour publier votre annonce gratuitement pendant 3 mois.",
@@ -901,7 +901,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "BREVEMENTE":"PRÓXIMAMENTE",
     "Uma plataforma premium de alojamento está a chegar a Cabo Verde.":"Una plataforma premium de alojamiento llega pronto a Cabo Verde.",
     "Apenas 7% de comissão sobre o faturamento mensal do seu alojamento.":"Solo un 7 % de comisión sobre la facturación mensual de su alojamiento.",
-    "Proprietários de alojamento: preparem-se para conhecer uma nova oportunidade.":"Propietarios de alojamientos: prepárense para descubrir una nueva oportunidad.","A plataforma de anúncios de Cabo Verde":"La plataforma de anuncios de Cabo Verde",
+    "Proprietários de alojamento: preparem-se para conhecer uma nova oportunidade.":"Propietarios de alojamientos: prepárense para descubrir una nueva oportunidad.","A MAIOR PLATAFORMA DE ANÚNCIOS DE CABO VERDE":"La mayor plataforma de anuncios de Cabo Verde",
     "Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.":"Inmuebles, vehículos, productos, servicios y oportunidades — todo en un solo lugar.",
     "Campanha de lançamento":"Campaña de lanzamiento","50 anúncios gratuitos · 3 meses":"50 anuncios gratis · 3 meses","vagas gratuitas restantes":"plazas gratuitas restantes",
     "Garanta uma das 50 vagas de lançamento e publique o seu anúncio gratuitamente durante 3 meses.":"Asegura una de las primeras 50 plazas y publica tu anuncio gratis durante 3 meses.",
@@ -2734,7 +2734,7 @@ export default function App() {
               </h1>
               <div style={{ width: 76, height: 4, margin: "1.05rem auto 0.95rem", borderRadius: 99, background: "#38D6A0" }} />
               <h2 style={{ margin: "0 auto 0.65rem", maxWidth: 850, color: "#FF3030", fontSize: "clamp(1.05rem, 2.5vw, 1.65rem)", lineHeight: 1.25, letterSpacing: "0.035em", fontWeight: 900, textTransform: "uppercase", textShadow: "0 0 16px rgba(255,48,48,.18)" }}>
-                {t("A plataforma de anúncios de Cabo Verde")}
+                {t("A MAIOR PLATAFORMA DE ANÚNCIOS DE CABO VERDE")}
               </h2>
               <p style={{ margin: "0 auto", maxWidth: 760, color: "#B5C3D8", fontSize: "clamp(0.9rem, 1.6vw, 1.02rem)", lineHeight: 1.65 }}>
                 {t("Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.")}
