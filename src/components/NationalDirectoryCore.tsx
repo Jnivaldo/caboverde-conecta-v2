@@ -141,6 +141,14 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
                 <p style={{ color: "#94A3B8", fontSize: ".76rem", margin: ".35rem 0", lineHeight: 1.45 }}>{[entry.category, entry.municipality, entry.island].filter(Boolean).join(" · ")}</p>
                 {entry.description && <p style={{ color: "#CBD5E1", fontSize: ".78rem", lineHeight: 1.5, margin: ".35rem 0" }}>{entry.description}</p>}
                 {entry.phone && <p style={{ color: "#DCE7F5", fontSize: ".76rem", margin: ".4rem 0" }}>Contacto publicado: {entry.phone}</p>}
+                <div style={{ marginTop: ".8rem", padding: ".7rem", borderRadius: 10, border: "1px solid rgba(56,214,160,.28)", background: "linear-gradient(135deg,rgba(56,214,160,.09),rgba(96,165,250,.08))" }}>
+                  <strong style={{ display: "block", color: "#E2E8F0", fontSize: ".78rem", lineHeight: 1.4 }}>É o proprietário ou responsável por este negócio?</strong>
+                  <p style={{ color: "#B5C3D8", fontSize: ".73rem", lineHeight: 1.45, margin: ".25rem 0 .55rem" }}>Dê mais visibilidade à sua empresa: destaque Premium ou tenha um site profissional.</p>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: ".45rem" }}>
+                    <a href={`https://wa.me/2389823835?text=${encodeURIComponent("Olá! Sou responsável por " + entry.name + " (Diretório Nacional do CaboVerde Conecta) e quero saber como aderir ao anúncio Premium.")}`} target="_blank" rel="noopener noreferrer" style={{ flex: "1 1 125px", textAlign: "center", textDecoration: "none", borderRadius: 8, padding: ".55rem .6rem", background: "linear-gradient(135deg,#D6A84B,#F3D58A)", color: "#172033", fontSize: ".72rem", fontWeight: 850 }}>✦ Quero Premium</a>
+                    <a href={`https://wa.me/2389823835?text=${encodeURIComponent("Olá! Sou responsável por " + entry.name + " (Diretório Nacional do CaboVerde Conecta) e quero informações para criar um site profissional.")}`} target="_blank" rel="noopener noreferrer" style={{ flex: "1 1 125px", textAlign: "center", textDecoration: "none", borderRadius: 8, padding: ".55rem .6rem", border: "1px solid rgba(125,211,252,.55)", background: "rgba(14,116,144,.16)", color: "#BAE6FD", fontSize: ".72rem", fontWeight: 800 }}>Criar o meu site</a>
+                  </div>
+                </div>
                 <div style={{ display: "flex", gap: ".6rem", flexWrap: "wrap", marginTop: ".55rem" }}>
                   {entry.website && <a href={entry.website} target="_blank" rel="noopener noreferrer" style={{ color: "#7DD3FC", fontSize: ".75rem", fontWeight: 750 }}>Website</a>}
                   {entry.sourceUrl && <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer" style={{ color: "#93C5FD", fontSize: ".75rem", fontWeight: 750 }}>Fonte da referência</a>}
