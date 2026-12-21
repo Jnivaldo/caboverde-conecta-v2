@@ -61,6 +61,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
   const [selectedKind, setSelectedKind] = useState<string>("accommodation");
   const [search, setSearch] = useState("");
   const [island, setIsland] = useState("");
+  const [municipality, setMunicipality] = useState("");
   const [visibleCount, setVisibleCount] = useState(12);
 
   const isPublicCatalogueEntry = (entry: NationalDirectoryEntry) =>
@@ -74,9 +75,10 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
       .filter((entry) => entry.kind === selectedKind)
       .filter(isPublicCatalogueEntry)
       .filter((entry) => !island || entry.island === island)
+      .filter((entry) => !municipality || entry.municipality === municipality)
       .filter((entry) => !normalized || [entry.name, entry.category, entry.island, entry.municipality, entry.location, entry.description].join(" ").toLocaleLowerCase("pt-PT").includes(normalized))
       .sort((a, b) => a.name.localeCompare(b.name, "pt"));
-  }, [selectedKind, search, island, canAdmin]);
+  }, [selectedKind, search, island, municipality, canAdmin]);
 
   const allForKind = nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind);
   const hiddenCount = allForKind.length - allForKind.filter(isPublicCatalogueEntry).length;
@@ -86,6 +88,10 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
         .map((entry): string => entry.island)
         .filter((value): value is string => value.length > 0),
     ),
+  ).sort((a, b) => a.localeCompare(b, "pt"));
+
+  const municipalities: string[] = Array.from(
+    new Set<string>(allForKind.filter((entry) => !island || entry.island === island).map((entry) => entry.municipality).filter((value) => value.length > 0)),
   ).sort((a, b) => a.localeCompare(b, "pt"));
 
   return (
@@ -103,7 +109,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
         {CORE_CATEGORIES.map((item) => {
           const active = selectedKind === item.kind;
           return (
-            <button key={item.kind} type="button" aria-pressed={active} onClick={() => { setSelectedKind(item.kind); setSearch(""); setIsland(""); setVisibleCount(12); }} style={{ textAlign: "left", minHeight: 142, display: "flex", flexDirection: "column", alignItems: "flex-start", justifyContent: "space-between", gap: ".55rem", padding: ".9rem", borderRadius: 14, border: active ? "1px solid #38D6A0" : "1px solid rgba(148,163,184,.22)", background: active ? "linear-gradient(145deg,rgba(56,214,160,.14),rgba(37,99,235,.12))" : "rgba(255,255,255,.035)", color: "#F8FAFC", cursor: "pointer", boxShadow: active ? "0 0 0 1px rgba(56,214,160,.12),0 8px 22px rgba(0,0,0,.16)" : "none", transition: "border-color .18s ease,background .18s ease" }}>
+            <button key={item.kind} type="button" aria-pressed={active} onClick={() => { setSelectedKind(item.kind); setSearch(""); setIsland(""); setMunicipality(""); setVisibleCount(12); }} style={{ textAlign: "left", minHeight: 142, display: "flex", flexDirection: "column", alignItems: "flex-start", justifyContent: "space-between", gap: ".55rem", padding: ".9rem", borderRadius: 14, border: active ? "1px solid #38D6A0" : "1px solid rgba(148,163,184,.22)", background: active ? "linear-gradient(145deg,rgba(56,214,160,.14),rgba(37,99,235,.12))" : "rgba(255,255,255,.035)", color: "#F8FAFC", cursor: "pointer", boxShadow: active ? "0 0 0 1px rgba(56,214,160,.12),0 8px 22px rgba(0,0,0,.16)" : "none", transition: "border-color .18s ease,background .18s ease" }}>
               <span style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 38, height: 38, borderRadius: 11, background: active ? "rgba(56,214,160,.18)" : "rgba(148,163,184,.12)", color: active ? "#6EE7B7" : "#DCE7F5", fontSize: "1.45rem", fontWeight: 800 }}>{item.icon}</span>
               <span style={{ display: "block", fontSize: "1rem", fontWeight: 850, letterSpacing: "-.015em" }}>{item.title}</span>
               <span style={{ display: "block", color: "#B5C3D8", fontSize: ".76rem", lineHeight: 1.4 }}>{item.subtitle}</span>
@@ -122,11 +128,15 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
           <span style={{ color: "#DCE7F5", fontSize: ".78rem", fontWeight: 750 }}>{entries.length} {canAdmin ? "registos na lista" : "fichas disponíveis"}</span>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(150px,.45fr)", gap: ".6rem", marginBottom: ".85rem" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,190px),1fr))", gap: ".6rem", marginBottom: ".85rem" }}>
           <input aria-label="Pesquisar no diretório" value={search} onChange={(event) => { setSearch(event.target.value); setVisibleCount(12); }} placeholder={`Pesquisar em ${selectedCategory.title.toLocaleLowerCase("pt-PT")}...`} style={{ width: "100%", minWidth: 0, border: "1px solid rgba(148,163,184,.28)", borderRadius: 10, background: "#0B1424", color: "#F8FAFC", padding: ".72rem .8rem", outlineColor: "#38D6A0" }} />
-          <select aria-label="Filtrar por ilha" value={island} onChange={(event) => { setIsland(event.target.value); setVisibleCount(12); }} style={{ width: "100%", minWidth: 0, border: "1px solid rgba(148,163,184,.28)", borderRadius: 10, background: "#0B1424", color: "#F8FAFC", padding: ".72rem .65rem" }}>
+          <select aria-label="Filtrar por ilha" value={island} onChange={(event) => { setIsland(event.target.value); setMunicipality(""); setVisibleCount(12); }} style={{ width: "100%", minWidth: 0, border: "1px solid rgba(148,163,184,.28)", borderRadius: 10, background: "#0B1424", color: "#F8FAFC", padding: ".72rem .65rem" }}>
             <option value="">Todas as ilhas</option>
             {islands.map((item) => <option key={item} value={item}>{item}</option>)}
+          </select>
+          <select aria-label="Filtrar por concelho" value={municipality} onChange={(event) => { setMunicipality(event.target.value); setVisibleCount(12); }} style={{ width: "100%", minWidth: 0, border: "1px solid rgba(148,163,184,.28)", borderRadius: 10, background: "#0B1424", color: "#F8FAFC", padding: ".72rem .65rem" }}>
+            <option value="">Todos os concelhos</option>
+            {municipalities.map((item) => <option key={item} value={item}>{item}</option>)}
           </select>
         </div>
 
