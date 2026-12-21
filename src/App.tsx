@@ -2560,9 +2560,6 @@ export default function App() {
               <strong className="site-brand-title">
                 <span>CABO</span><span style={{ color: "#38D6A0" }}>VERDE</span> <span style={{ color: "#FFD43B" }}>CONECTA</span>
               </strong>
-              <div className="site-brand-campaign" style={{ fontSize: "0.82rem", color: "#38D6A0", fontWeight: 600 }}>
-                {t("Campanha de lançamento: até 50 anúncios gratuitos · 3 meses · Após campanha: 1.500 CVE")}
-              </div>
             </div>
           </div>
 
@@ -2844,44 +2841,6 @@ export default function App() {
               />
             </React.Suspense>
 
-            <section
-              aria-label={t("Progresso da campanha de lançamento")}
-              style={{
-                margin: "0 auto 1.5rem",
-                padding: "clamp(1.05rem, 3vw, 1.55rem)",
-                borderRadius: 18,
-                border: "1px solid rgba(96,165,250,0.28)",
-                background: "linear-gradient(125deg, #10182A 0%, #14233D 58%, #102A35 100%)",
-                boxShadow: "0 18px 42px rgba(0,0,0,0.22)",
-                overflow: "hidden",
-              }}
-            >
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.7rem", flexWrap: "wrap", marginBottom: "1.15rem" }}>
-                <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", color: "#38D6A0", fontSize: "0.75rem", fontWeight: 850, letterSpacing: "0.13em", textTransform: "uppercase" }}>
-                  <span style={{ width: 8, height: 8, borderRadius: 99, background: "#38D6A0", boxShadow: "0 0 12px rgba(56,214,160,.65)" }} />
-                  {t("Campanha de lançamento")}
-                </div>
-                <span style={{ padding: "0.38rem 0.72rem", borderRadius: 999, border: "1px solid rgba(56,214,160,.3)", background: "rgba(56,214,160,.09)", color: "#8EF0C8", fontSize: "0.76rem", fontWeight: 750 }}>
-                  {t("50 anúncios gratuitos · 3 meses")}
-                </span>
-              </div>
-
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "1.25rem", flexWrap: "wrap" }}>
-                <div style={{ flex: "1 1 220px", minWidth: 0 }}>
-                  <p style={{ margin: 0, color: "#B5C3D8", fontSize: "0.92rem", lineHeight: 1.65 }}>
-                    {t("Garanta uma das 50 vagas de lançamento e publique o seu anúncio gratuitamente durante 3 meses.")}
-                  </p>
-                </div>
-
-              </div>
-
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.65rem", flexWrap: "wrap", borderTop: "1px solid rgba(181,195,216,0.13)", marginTop: "1.05rem", paddingTop: "0.85rem" }}>
-                <span style={{ color: "#B5C3D8", fontSize: "0.78rem" }}>
-                  <strong style={{ color: "#F8FAFC" }}>{listings.filter((item) => item.listingStatus === "published").length}</strong> {t("anúncio(s) publicado(s) neste momento")}
-                </span>
-                <span style={{ color: "#9FB0C8", fontSize: "0.78rem" }}>{t("Após os 3 meses gratuitos:")} <strong style={{ color: "#F8FAFC" }}>1.500 CVE</strong> por anúncio</span>
-              </div>
-            </section>
 
             <React.Suspense fallback={<div style={{ minHeight: 80 }} />}><ProcuroHomeHighlights language={language} onOpen={(requestId) => { setProcurementFocus(requestId ? { requestId } : null); setTab("requests"); }} /></React.Suspense>
 
@@ -3372,7 +3331,8 @@ export default function App() {
 
 
               <div style={subCardStyle}>
-                <strong style={{ fontSize: "0.92rem", color: "#F8FAFC" }}>{t("3. Tipo de anúncio e preço")}</strong>
+                <strong style={{ fontSize: "0.92rem", color: "#F8FAFC" }}>{t("3. Tipo de anúncio e preço")}
+                <p style={{ margin: 0, color: "#38D6A0", fontSize: ".86rem", fontWeight: 750 }}>Campanha de lançamento: até 50 anúncios gratuitos · 3 meses · Após campanha: 1.500 CVE</p></strong>
                 {canClaimFreeSlot ? (
                   <>
                     <div style={{ color: "#86EFAC", fontSize: ".9rem", fontWeight: 750 }}>{t("Os primeiros 50 anúncios Normais são gratuitos durante 3 meses a partir da publicação. Após esse período, a renovação custa 1.500 CVE por anúncio.")}</div>
