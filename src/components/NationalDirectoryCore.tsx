@@ -143,9 +143,9 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
         {entries.length > 0 ? (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,250px),1fr))", gap: ".65rem" }}>
             {entries.slice(0, visibleCount).map((entry, index) => (
-              <article key={entry.sourceRecordId} style={{ border: "1px solid rgba(148,163,184,.2)", borderRadius: 12, padding: ".85rem", background: "rgba(5,12,24,.5)" }}>
+              <article key={entry.sourceRecordId} style={{ border: "1px solid rgba(148,163,184,.42)", borderRadius: 12, padding: ".9rem", background: "rgba(5,12,24,.58)", boxShadow: "0 4px 14px rgba(0,0,0,.14), inset 0 0 0 1px rgba(255,255,255,.025)" }}>
                 <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: ".5rem" }}>
-                  <h4 style={{ color: "#F87171", fontSize: ".94rem", lineHeight: 1.35, margin: 0, fontWeight: 800 }}>{entry.name}</h4>
+                  <h4 style={{ color: "#F87171", fontSize: "clamp(1.02rem, 3.8vw, 1.12rem)", lineHeight: 1.35, margin: 0, fontWeight: 850, letterSpacing: "-.012em" }}>{entry.name}</h4>
                   <span style={{ flex: "0 0 auto", color: entry.verificationStatus === "confirmed_directly" ? "#6EE7B7" : "#FCD34D", fontSize: ".64rem", fontWeight: 800, border: "1px solid currentColor", borderRadius: 999, padding: ".22rem .4rem" }}>{entry.verificationStatus === "confirmed_directly" ? "Confirmado" : entry.verificationStatus === "source_published" ? "Fonte pública" : "Por confirmar"}</span>
                 </div>
                 <p style={{ color: "#94A3B8", fontSize: ".76rem", margin: ".35rem 0", lineHeight: 1.45 }}>{[entry.category, entry.municipality, entry.island].filter(Boolean).join(" · ")}</p>
