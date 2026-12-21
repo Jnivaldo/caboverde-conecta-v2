@@ -2733,7 +2733,7 @@ export default function App() {
                 <span style={{ display: "inline-block", color: "#FFD43B" }}>CONECTA</span>
               </h1>
               <div style={{ width: 76, height: 4, margin: "1.05rem auto 0.95rem", borderRadius: 99, background: "#38D6A0" }} />
-              <h2 className="homepage-main-tagline" style={{ margin: "0 auto 0.65rem", maxWidth: 850, color: "#EF4444", fontSize: "clamp(1.05rem, 2.5vw, 1.65rem)", lineHeight: 1.25, letterSpacing: "0.035em", fontWeight: 900, textTransform: "uppercase", textShadow: "0 0 8px rgba(239,68,68,.10)" }}>
+              <h2 className="homepage-main-tagline" style={{ margin: "0 auto 0.65rem", maxWidth: 850, color: "#D16A70", fontSize: "clamp(1.05rem, 2.5vw, 1.65rem)", lineHeight: 1.25, letterSpacing: "0.035em", fontWeight: 800, textTransform: "uppercase", textShadow: "none" }}>
                 {t("A MAIOR PLATAFORMA DE ANÚNCIOS DE CABO VERDE")}
               </h2>
               <p style={{ margin: "0 auto", maxWidth: 760, color: "#B5C3D8", fontSize: "clamp(0.9rem, 1.6vw, 1.02rem)", lineHeight: 1.65 }}>

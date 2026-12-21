@@ -1644,10 +1644,10 @@ main .premium-showcase-card .premium-showcase-content .premium-price {
 }
 
 
-/* Force the main homepage tagline to render in vivid red across desktop and mobile. */
+/* Softer muted red for the homepage tagline; no glow or vivid-red override. */
 .homepage-main-tagline,
 main .homepage-main-tagline {
-  color: #EF4444 !important;
-  -webkit-text-fill-color: #EF4444 !important;
-  text-shadow: 0 0 8px rgba(239, 68, 68, .10) !important;
+  color: #D16A70 !important;
+  -webkit-text-fill-color: #D16A70 !important;
+  text-shadow: none !important;
 }
