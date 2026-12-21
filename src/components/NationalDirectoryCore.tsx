@@ -80,7 +80,13 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
 
   const allForKind = nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind);
   const hiddenCount = allForKind.length - allForKind.filter(isPublicCatalogueEntry).length;
-  const islands = Array.from(new Set(allForKind.map((entry) => entry.island).filter(Boolean))).sort((a, b) => a.localeCompare(b, "pt"));
+  const islands: string[] = Array.from(
+    new Set<string>(
+      allForKind
+        .map((entry): string => entry.island)
+        .filter((value): value is string => value.length > 0),
+    ),
+  ).sort((a, b) => a.localeCompare(b, "pt"));
 
   return (
     <section id="national-directory" aria-labelledby="national-directory-title" style={{ margin: "0 auto 1.6rem", padding: "clamp(1rem, 2.5vw, 1.45rem)", borderRadius: 18, border: "1px solid rgba(148,163,184,.2)", background: "linear-gradient(145deg,#111D31 0%,#0D1728 100%)", boxShadow: "0 16px 36px rgba(0,0,0,.18)" }}>
