@@ -2728,7 +2728,7 @@ export default function App() {
                 {t("O mercado digital de Cabo Verde")}
                 <span style={{ width: 28, height: 2, background: "#38D6A0", borderRadius: 99 }} />
               </div>
-              <h1 className="site-brand-title" style={{ margin: "0", color: "#F8FAFC", fontSize: "clamp(2.7rem, 8vw, 5.65rem)", lineHeight: 0.98, letterSpacing: "-0.065em", fontWeight: 900, textTransform: "uppercase" }}>
+              <h1 className="site-brand-title" style={{ margin: "0", color: "#F8FAFC", fontSize: "clamp(3rem, 10.5vw, 7.2rem)", lineHeight: 0.94, letterSpacing: "-0.07em", fontWeight: 900, textTransform: "uppercase" }}>
                 <span style={{ display: "inline-block", color: "#EF4444" }}>CABO</span><span style={{ display: "inline-block", color: "#38D6A0" }}>VERDE</span>{" "}
                 <span style={{ display: "inline-block", color: "#FFD43B" }}>CONECTA</span>
               </h1>
@@ -2751,39 +2751,6 @@ export default function App() {
                 <p style={{ margin: 0, color: "#B5C3D8", fontSize: ".86rem" }}>Assistente digital, ideias para negócios e ferramentas práticas para Cabo Verde.</p>
               </div>
               <button type="button" onClick={() => setTab("ai")} style={{ border: "1px solid #38D6A0", borderRadius: 10, background: "#38D6A0", color: "#08251D", padding: ".7rem 1rem", fontWeight: 850, cursor: "pointer" }}>Explorar Conecta IA →</button>
-            </section>
-
-            <section
-              aria-label={t("BREVEMENTE")}
-              style={{
-                maxWidth: 1040,
-                margin: "0 auto 1.45rem",
-                padding: "clamp(1rem, 2.5vw, 1.35rem)",
-                borderRadius: 16,
-                border: "2px solid #FACC15",
-                background: "linear-gradient(115deg, #17243A 0%, #202B3D 58%, #263247 100%)",
-                boxShadow: "0 12px 30px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.06)",
-                display: "grid",
-                gridTemplateColumns: "auto minmax(0, 1fr)",
-                alignItems: "center",
-                gap: ".85rem 1rem",
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 48, height: 48, borderRadius: 13, background: "#FACC15", color: "#172033", fontSize: "1.55rem", fontWeight: 950, boxShadow: "0 4px 14px rgba(250,204,21,.22)" }} aria-hidden="true">!</div>
-              <div style={{ minWidth: 0 }}>
-                <div style={{ display: "inline-flex", alignItems: "center", gap: ".45rem", marginBottom: ".35rem", color: "#FDE047", fontSize: ".76rem", fontWeight: 950, letterSpacing: ".11em", textTransform: "uppercase" }}>
-                  {t("BREVEMENTE")}
-                </div>
-                <p style={{ margin: "0 0 .28rem", color: "#F8FAFC", fontSize: "clamp(.92rem, 1.8vw, 1.08rem)", lineHeight: 1.45, fontWeight: 650 }}>
-                  {t("Uma plataforma premium de alojamento está a chegar a Cabo Verde.")}
-                </p>
-                <p style={{ margin: "0 0 .3rem", color: "#FDE047", fontSize: "clamp(1.12rem, 2.5vw, 1.55rem)", lineHeight: 1.2, fontWeight: 950, letterSpacing: "-.025em" }}>
-                  {t("Apenas 7% de comissão sobre o faturamento mensal do seu alojamento.")}
-                </p>
-                <p style={{ margin: 0, color: "#CBD5E1", fontSize: ".86rem", lineHeight: 1.5 }}>
-                  {t("Proprietários de alojamento: preparem-se para conhecer uma nova oportunidade.")}
-                </p>
-              </div>
             </section>
 
             <NationalDirectoryCore language={language} canAdmin={canAdmin} />
