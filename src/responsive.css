@@ -1624,3 +1624,21 @@ main .premium-showcase-card .premium-showcase-content .premium-price {
     overflow-wrap: anywhere !important;
   }
 }
+
+
+/* Final mobile brand sizing: visibly larger beside the logo, including narrow phones. */
+@media (max-width: 700px) {
+  header .site-brand-title {
+    font-size: clamp(1.42rem, 5.8vw, 1.72rem) !important;
+    line-height: 1 !important;
+    letter-spacing: -.052em !important;
+    font-weight: 950 !important;
+  }
+}
+@media (max-width: 390px) {
+  header .site-brand-title {
+    font-size: 1.32rem !important;
+    line-height: 1 !important;
+    letter-spacing: -.055em !important;
+  }
+}
