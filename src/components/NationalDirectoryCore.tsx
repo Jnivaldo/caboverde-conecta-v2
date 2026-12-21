@@ -158,7 +158,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
                 {entry.description && <p style={{ color: "#E2E8F0", fontSize: ".88rem", lineHeight: 1.55, margin: ".65rem 0" }}>{entry.description}</p>}
                 {entry.phone && <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: ".45rem", margin: ".65rem 0", padding: ".65rem .75rem", borderRadius: 11, background: "rgba(16,185,129,.13)", border: "1px solid rgba(52,211,153,.45)" }}>
                   <span style={{ color: "#A7F3D0", fontSize: ".72rem", fontWeight: 900, textTransform: "uppercase", letterSpacing: ".05em" }}>Contacto publicado</span>
-                  <a href={`tel:${entry.phone.replace(/[^+\\d]/g, "")}`} style={{ color: "#FFFFFF", fontSize: "1.08rem", fontWeight: 950, letterSpacing: ".015em", textDecoration: "none" }}>{entry.phone}</a>
+                  <a href={`tel:${entry.phone.replace(/[^+\d]/g, "")}`} style={{ color: "#FFFFFF", fontSize: "1.08rem", fontWeight: 950, letterSpacing: ".015em", textDecoration: "none" }}>{entry.phone}</a>
                 </div>}
                 <div style={{ marginTop: ".8rem", padding: ".7rem", borderRadius: 10, border: "1px solid rgba(56,214,160,.28)", background: "linear-gradient(135deg,rgba(56,214,160,.09),rgba(96,165,250,.08))" }}>
                   <strong style={{ display: "block", color: "#E2E8F0", fontSize: ".78rem", lineHeight: 1.4 }}>É o proprietário ou responsável por este negócio?</strong>
