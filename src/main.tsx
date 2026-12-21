@@ -6,7 +6,7 @@ import AdminErrorBoundary from "./components/AdminErrorBoundary";
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <AdminErrorBoundary title="O CaboVerde Conecta encontrou um erro ao abrir. A página foi protegida para evitar o ecrã preto.">
-      <style>{`h1,h2,h3,h4,h5,h6 { color:#FCD34D !important; }`}</style>
+      <style>{`h1,h2,h3,h5,h6 { color:#FCD34D !important; }`}</style>
       <React.Suspense fallback={
         <main role="status" style={{
           minHeight: "100vh", display: "grid", placeItems: "center",
