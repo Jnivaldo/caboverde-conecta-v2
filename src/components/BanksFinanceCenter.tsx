@@ -319,6 +319,18 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
         .finance-premium input:not([type="checkbox"]) { border:1px solid rgba(148,190,220,.42) !important; background:#09182B !important; box-shadow:inset 0 1px 2px rgba(0,0,0,.2); }
         .finance-premium input::placeholder { color:#91A7C0 !important; }
         .finance-premium table { border-collapse:separate !important; border-spacing:0; }
+        .finance-comparison-mobile { display:none; }
+        .finance-comparison-desktop { max-width:100%; }
+        .finance-bank-mobile-card { overflow:hidden; border:1px solid rgba(148,163,184,.22); border-radius:14px; background:linear-gradient(155deg,rgba(25,43,67,.98),rgba(13,27,46,.98)); }
+        .finance-bank-mobile-heading { display:flex; align-items:center; gap:.75rem; padding:.9rem 1rem; color:#6EE7B7; border-bottom:1px solid rgba(148,163,184,.2); }
+        .finance-bank-mobile-rows { display:grid; }
+        .finance-bank-mobile-row { display:grid; grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr); gap:.8rem; align-items:start; padding:.85rem 1rem; border-bottom:1px solid rgba(148,163,184,.14); }
+        .finance-bank-mobile-row:last-child { border-bottom:0; }
+        .finance-bank-mobile-row > span { color:#CBD5E1; font-weight:750; font-size:.84rem; }
+        .finance-bank-mobile-row > div { min-width:0; color:#D5E2EF; font-size:.86rem; line-height:1.55; overflow-wrap:anywhere; word-break:normal; }
+        .finance-bank-mobile-row a { color:#6EE7B7; font-weight:800; text-decoration:underline; text-underline-offset:3px; }
+        .finance-bank-mobile-row small { display:block; margin-top:.2rem; color:#94A3B8; font-size:.72rem; }
+        .finance-bank-no-offer { color:#94A3B8; }
         .finance-premium th,.finance-premium td { border-color:rgba(148,163,184,.22) !important; }
         .finance-premium tbody tr:nth-child(even) { background:rgba(148,163,184,.045); }
         .finance-premium tbody tr:hover { background:rgba(45,212,191,.055); }
@@ -332,7 +344,11 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
           .finance-premium > section:first-of-type { padding:1.15rem !important; }
           .finance-premium > section:first-of-type h1 { font-size:2.15rem !important; line-height:1.04 !important; }
           .finance-premium article { border-radius:15px !important; }
-          .finance-premium table { min-width:640px !important; }
+          .finance-comparison-desktop { display:none !important; }
+          .finance-comparison-mobile { display:grid; gap:.75rem; }
+          .finance-bank-mobile-row { grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); gap:.65rem; padding:.8rem .85rem; }
+          .finance-bank-mobile-row > span { font-size:.8rem; }
+          .finance-bank-mobile-row > div { font-size:.82rem; }
         }
         @media (prefers-reduced-motion:reduce) {
           .finance-premium article,.finance-premium button { transition:none !important; }
@@ -484,7 +500,7 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
         </div>
         <style>{'.bank-compare-picker{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:9px;margin:0 0 1.1rem;max-width:980px}.finance-premium .bank-compare-picker label{min-height:82px!important}@media(max-width:1100px){.bank-compare-picker{grid-template-columns:repeat(4,minmax(0,1fr));max-width:680px}}@media(max-width:640px){.bank-compare-picker{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.bank-compare-picker label{min-width:0!important;min-height:78px!important;padding:.4rem .25rem!important}}'}</style>
         <div style={{ marginBottom: ".75rem", color: "#94A3B8", fontSize: ".76rem" }}>Fontes oficiais consultadas em 19/12/2026. As condições podem mudar; confirme sempre a ficha e o preçário em vigor.</div>
-        <div style={{ overflowX: "auto", border: "1px solid rgba(148,163,184,.2)", borderRadius: 12 }}>
+        <div className="finance-comparison-desktop" style={{ overflowX: "auto", border: "1px solid rgba(148,163,184,.2)", borderRadius: 12 }}>
           <table style={{ width: "100%", minWidth: 680, borderCollapse: "collapse", fontSize: ".82rem" }}>
             <thead><tr style={{ background: "rgba(148,163,184,.1)" }}>
               <th style={{ textAlign: "left", padding: ".8rem", color: "#F8FAFC", borderBottom: "1px solid rgba(148,163,184,.22)" }}>Condição · {purposes.find((item) => item.id === purposeId)?.title}</th>
@@ -511,6 +527,30 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
               </tr>)}
             </tbody>
           </table>
+        </div>
+        <div className="finance-comparison-mobile">
+          {selectedBankRecords.map((bank) => {
+            const bankPurposeOffers = offers.filter((item) => item.bankId === bank.id && item.purposeId === purposeId);
+            const rows = [
+              { label: "Produto e fonte oficial", key: "title" },
+              { label: "TAN / TAEG", key: "rate" },
+              { label: "Montante", key: "amount" },
+              { label: "Prazo", key: "term" },
+              { label: "Condições e garantias", key: "conditions" },
+              { label: "Comissões e custos", key: "costs" },
+            ] as const;
+            return <article key={bank.id} className="finance-bank-mobile-card">
+              <header className="finance-bank-mobile-heading"><BankMark bank={bank} size={38} /><strong>{bank.name}</strong></header>
+              <div className="finance-bank-mobile-rows">
+                {rows.map((row) => <div className="finance-bank-mobile-row" key={row.key}>
+                  <span>{row.label}</span>
+                  <div>{bankPurposeOffers.length ? bankPurposeOffers.map((offer) => <div key={offer.title}>
+                    {row.key === "title" ? <><a href={offer.url} target="_blank" rel="noreferrer">{offer.title} ↗</a><small>Verificado em {offer.checkedAt}</small></> : offer[row.key]}
+                  </div>) : <span className="finance-bank-no-offer">Sem ficha de produto confirmada nesta finalidade</span>}</div>
+                </div>)}
+              </div>
+            </article>;
+          })}
         </div>
         <p style={{ margin: ".8rem 0 0", color: "#94A3B8", fontSize: ".76rem", lineHeight: 1.5 }}>A ausência de uma ficha nesta tabela não significa que o banco não conceda esse crédito. Significa apenas que ainda não encontrámos uma página oficial com condições publicadas para esta finalidade. Não compare taxas sem verificar se os montantes, prazos e encargos dos exemplos são equivalentes.</p>
       </section>
