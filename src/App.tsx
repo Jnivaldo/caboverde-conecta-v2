@@ -3113,6 +3113,14 @@ export default function App() {
                     </div>
 
                     <button type="button" onClick={() => openListingDetails(ad)} style={{ ...secondaryBtnStyle, width: "100%", marginTop: "0.15rem", borderColor: "rgba(96,165,250,0.4)", color: "#BFDBFE" }}>{t("Ver detalhes do anúncio")} <span aria-hidden="true">→</span></button>
+                    {(/hosped|aloj/i.test(`${ad.category} ${ad.subcategory ?? ""}`)) && (
+                      <section aria-label={t("Convite para proprietários de alojamentos")} style={{ marginTop: ".15rem", padding: ".85rem", borderRadius: 12, border: "1px solid rgba(250,204,21,.42)", background: "linear-gradient(135deg,rgba(250,204,21,.10),rgba(56,214,160,.07))" }}>
+                        <div style={{ color: "#FDE68A", fontSize: ".7rem", fontWeight: 900, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: ".3rem" }}>{t("BREVEMENTE · PLATAFORMA PROFISSIONAL DE HOSPEDAGEM")}</div>
+                        <strong style={{ display: "block", color: "#F8FAFC", fontSize: ".88rem", lineHeight: 1.4 }}>{t("É proprietário ou responsável por este alojamento?")}</strong>
+                        <p style={{ color: "#CBD5E1", fontSize: ".77rem", lineHeight: 1.5, margin: ".3rem 0 .65rem" }}>{t("Faça parte da nossa nova plataforma profissional de hospedagem em Cabo Verde. Em breve, poderá divulgar o seu espaço e receber pedidos de reserva, com apenas 7% de comissão.")}</p>
+                        <a href={`https://wa.me/2389823835?text=${encodeURIComponent(t("Olá! Sou responsável pelo alojamento ") + "\"" + ad.title + "\". Tenho interesse em aderir à nova plataforma profissional de hospedagem do CaboVerde Conecta e gostaria de receber informações sobre a comissão de 7%.")}`} target="_blank" rel="noopener noreferrer" style={{ display: "block", width: "100%", boxSizing: "border-box", textAlign: "center", textDecoration: "none", borderRadius: 9, padding: ".68rem .75rem", background: "linear-gradient(135deg,#D6A84B,#F3D58A)", color: "#172033", fontSize: ".78rem", fontWeight: 900 }}>{t("Quero aderir à plataforma")} <span aria-hidden="true">→</span></a>
+                      </section>
+                    )}
                     {(mediaByListing[ad.id] || []).some((media) => media.type === "video") && (
                       <div style={{ display: "flex", gap: 6, overflowX: "auto" }}>
                         {(mediaByListing[ad.id] || []).filter((media) => media.type === "video").map((media) => (
