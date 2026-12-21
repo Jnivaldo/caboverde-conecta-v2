@@ -1647,7 +1647,7 @@ main .premium-showcase-card .premium-showcase-content .premium-price {
 /* Force the main homepage tagline to render in vivid red across desktop and mobile. */
 .homepage-main-tagline,
 main .homepage-main-tagline {
-  color: #FF0000 !important;
-  -webkit-text-fill-color: #FF0000 !important;
-  text-shadow: 0 0 16px rgba(255, 0, 0, .22) !important;
+  color: #EF4444 !important;
+  -webkit-text-fill-color: #EF4444 !important;
+  text-shadow: 0 0 8px rgba(239, 68, 68, .10) !important;
 }
