@@ -1642,3 +1642,12 @@ main .premium-showcase-card .premium-showcase-content .premium-price {
     letter-spacing: -.055em !important;
   }
 }
+
+
+/* Force the main homepage tagline to render in vivid red across desktop and mobile. */
+.homepage-main-tagline,
+main .homepage-main-tagline {
+  color: #FF0000 !important;
+  -webkit-text-fill-color: #FF0000 !important;
+  text-shadow: 0 0 16px rgba(255, 0, 0, .22) !important;
+}
