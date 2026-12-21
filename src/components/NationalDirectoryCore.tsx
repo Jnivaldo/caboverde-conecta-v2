@@ -143,14 +143,23 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
         {entries.length > 0 ? (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,250px),1fr))", gap: ".65rem" }}>
             {entries.slice(0, visibleCount).map((entry, index) => (
-              <article key={entry.sourceRecordId} style={{ border: "2px solid #64748B", borderRadius: 14, padding: ".9rem", background: "rgba(15,23,42,.92)", boxShadow: "0 6px 18px rgba(0,0,0,.24), inset 0 0 0 1px rgba(226,232,240,.12)" }}>
-                <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: ".5rem" }}>
-                  <h4 style={{ color: "#F87171", fontSize: "clamp(1.02rem, 3.8vw, 1.12rem)", lineHeight: 1.35, margin: 0, fontWeight: 850, letterSpacing: "-.012em" }}>{entry.name}</h4>
-                  <span style={{ flex: "0 0 auto", color: entry.verificationStatus === "confirmed_directly" ? "#6EE7B7" : "#FCD34D", fontSize: ".64rem", fontWeight: 800, border: "1px solid currentColor", borderRadius: 999, padding: ".22rem .4rem" }}>{entry.verificationStatus === "confirmed_directly" ? "Confirmado" : entry.verificationStatus === "source_published" ? "Fonte pública" : "Por confirmar"}</span>
+              <article key={entry.sourceRecordId} style={{ border: "2px solid #94A3B8", borderRadius: 16, padding: "1rem", background: "linear-gradient(155deg,#17263D 0%,#0F1B2E 100%)", boxShadow: "0 9px 24px rgba(0,0,0,.3), inset 0 0 0 1px rgba(226,232,240,.16)" }}>
+                <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: ".55rem" }}>
+                  <h4 style={{ color: "#FF7777", fontSize: "clamp(1.22rem, 4.2vw, 1.48rem)", lineHeight: 1.2, margin: 0, fontWeight: 950, letterSpacing: "-.025em", overflowWrap: "anywhere" }}>{entry.name}</h4>
+                  <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: ".45rem" }}>
+                    <span style={{ color: "#F8FAFC", background: "rgba(148,163,184,.2)", border: "1px solid rgba(203,213,225,.48)", borderRadius: 999, padding: ".3rem .62rem", fontSize: ".78rem", fontWeight: 850 }}>{entry.category}</span>
+                    <span style={{ color: entry.verificationStatus === "confirmed_directly" ? "#A7F3D0" : "#FDE68A", background: entry.verificationStatus === "confirmed_directly" ? "rgba(16,185,129,.15)" : "rgba(245,158,11,.15)", border: "1px solid currentColor", borderRadius: 999, padding: ".3rem .62rem", fontSize: ".72rem", fontWeight: 900 }}>{entry.verificationStatus === "confirmed_directly" ? "✓ Confirmado" : entry.verificationStatus === "source_published" ? "Fonte pública" : "Por confirmar"}</span>
+                  </div>
                 </div>
-                <p style={{ color: "#94A3B8", fontSize: ".76rem", margin: ".35rem 0", lineHeight: 1.45 }}>{[entry.category, entry.municipality, entry.island].filter(Boolean).join(" · ")}</p>
-                {entry.description && <p style={{ color: "#CBD5E1", fontSize: ".78rem", lineHeight: 1.5, margin: ".35rem 0" }}>{entry.description}</p>}
-                {entry.phone && <p style={{ color: "#DCE7F5", fontSize: ".76rem", margin: ".4rem 0" }}>Contacto publicado: {entry.phone}</p>}
+                <div style={{ marginTop: ".7rem", padding: ".65rem .75rem", borderRadius: 11, border: "1px solid rgba(125,211,252,.32)", background: "rgba(14,116,144,.14)" }}>
+                  <div style={{ color: "#7DD3FC", fontSize: ".66rem", fontWeight: 900, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: ".18rem" }}>Localização</div>
+                  <p style={{ color: "#F1F5F9", fontSize: ".98rem", fontWeight: 850, lineHeight: 1.35, margin: 0 }}>{[entry.municipality, entry.island].filter(Boolean).join(" · ") || entry.location || "Cabo Verde"}</p>
+                </div>
+                {entry.description && <p style={{ color: "#E2E8F0", fontSize: ".88rem", lineHeight: 1.55, margin: ".65rem 0" }}>{entry.description}</p>}
+                {entry.phone && <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: ".45rem", margin: ".65rem 0", padding: ".65rem .75rem", borderRadius: 11, background: "rgba(16,185,129,.13)", border: "1px solid rgba(52,211,153,.45)" }}>
+                  <span style={{ color: "#A7F3D0", fontSize: ".72rem", fontWeight: 900, textTransform: "uppercase", letterSpacing: ".05em" }}>Contacto publicado</span>
+                  <a href={`tel:${entry.phone.replace(/[^+\d]/g, "")}`} style={{ color: "#FFFFFF", fontSize: "1.08rem", fontWeight: 950, letterSpacing: ".015em", textDecoration: "none" }}>{entry.phone}</a>
+                </div>}
                 <div style={{ marginTop: ".8rem", padding: ".7rem", borderRadius: 10, border: "1px solid rgba(56,214,160,.28)", background: "linear-gradient(135deg,rgba(56,214,160,.09),rgba(96,165,250,.08))" }}>
                   <strong style={{ display: "block", color: "#E2E8F0", fontSize: ".78rem", lineHeight: 1.4 }}>É o proprietário ou responsável por este negócio?</strong>
                   <p style={{ color: "#B5C3D8", fontSize: ".73rem", lineHeight: 1.45, margin: ".25rem 0 .55rem" }}>Dê mais visibilidade à sua empresa: destaque Premium ou tenha um site profissional.</p>
