@@ -969,7 +969,7 @@ main article.listing-card-featured .listing-featured-badge {
     margin-bottom: 1.1rem !important;
   }
   main > section[aria-label="Apresentação CaboVerde Conecta"] h1 {
-    font-size: clamp(2rem, 9vw, 3.2rem) !important;
+    font-size: clamp(2.45rem, 10vw, 4.1rem) !important;
     line-height: 1.02 !important;
     letter-spacing: -.055em !important;
     overflow-wrap: normal !important;
@@ -1089,7 +1089,7 @@ main article.listing-card-featured .listing-featured-badge {
   .site-brand-title { font-size: 1.02rem !important; }
   main { padding-left: .55rem !important; padding-right: .55rem !important; }
   main > section[aria-label="Apresentação CaboVerde Conecta"] h1 {
-    font-size: clamp(1.85rem, 8.5vw, 2.5rem) !important;
+    font-size: clamp(2.25rem, 10vw, 3rem) !important;
   }
   header nav.mobile-nav-marquee > .mobile-nav-marquee-track > button {
     padding-left: .65rem !important;
