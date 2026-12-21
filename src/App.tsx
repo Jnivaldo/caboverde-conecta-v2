@@ -2736,7 +2736,7 @@ export default function App() {
                 <span style={{ display: "inline-block", color: "#FFD43B" }}>CONECTA</span>
               </h1>
               <div style={{ width: 76, height: 4, margin: "1.05rem auto 0.95rem", borderRadius: 99, background: "#38D6A0" }} />
-              <h2 style={{ margin: "0 auto 0.65rem", maxWidth: 850, color: "#F8FAFC", fontSize: "clamp(1.05rem, 2.5vw, 1.65rem)", lineHeight: 1.25, letterSpacing: "0.035em", fontWeight: 800, textTransform: "uppercase" }}>
+              <h2 style={{ margin: "0 auto 0.65rem", maxWidth: 850, color: "#F87171", fontSize: "clamp(1.05rem, 2.5vw, 1.65rem)", lineHeight: 1.25, letterSpacing: "0.035em", fontWeight: 800, textTransform: "uppercase" }}>
                 {t("A plataforma de anúncios de Cabo Verde")}
               </h2>
               <p style={{ margin: "0 auto", maxWidth: 760, color: "#B5C3D8", fontSize: "clamp(0.9rem, 1.6vw, 1.02rem)", lineHeight: 1.65 }}>
@@ -2879,27 +2879,6 @@ export default function App() {
                   </p>
                 </div>
 
-                <div style={{ flex: "1 1 270px", minWidth: 0, maxWidth: 440, width: "100%", padding: "1rem", borderRadius: 14, border: "1px solid rgba(181,195,216,0.14)", background: "rgba(7,11,24,.34)" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "0.6rem", marginBottom: "0.7rem" }}>
-                    <span style={{ color: "#DCE7F5", fontSize: "0.84rem", fontWeight: 700 }}>{t("Vagas já utilizadas")}</span>
-                    <strong style={{ color: "#F8FAFC", fontSize: "1.05rem", fontWeight: 850, fontVariantNumeric: "tabular-nums" }}>{campaignStatusLoaded ? usedFreeSlots : "…"} <span style={{ color: "#8FA2BD", fontSize: "0.82rem", fontWeight: 600 }}>/ {totalFreeSlots}</span></strong>
-                  </div>
-                  <div
-                    role="progressbar"
-                    aria-label={t("Progresso das vagas gratuitas utilizadas")}
-                    aria-valuemin={0}
-                    aria-valuemax={totalFreeSlots}
-                    aria-valuenow={Math.min(totalFreeSlots, usedFreeSlots)}
-                    style={{ height: 11, borderRadius: 99, overflow: "hidden", background: "rgba(181,195,216,.15)", boxShadow: "inset 0 1px 3px rgba(0,0,0,.25)" }}
-                  >
-                    <div style={{ width: Math.min(100, (campaignStatusLoaded ? usedFreeSlots : 0) / totalFreeSlots * 100) + "%", height: "100%", borderRadius: 99, background: "linear-gradient(90deg, #38D6A0 0%, #60A5FA 100%)", transition: "width .55s ease" }} />
-                  </div>
-                  <div style={{ display: "flex", justifyContent: "space-between", gap: "0.5rem", marginTop: "0.55rem", color: "#8FA2BD", fontSize: "0.72rem" }}>
-                    <span>{t("0 vagas")}</span>
-                    <span>{campaignStatusLoaded ? Math.round(Math.min(100, (usedFreeSlots / totalFreeSlots) * 100)) + t("% preenchido") : "A verificar…"}</span>
-                    <span>{t("50 vagas")}</span>
-                  </div>
-                </div>
               </div>
 
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.65rem", flexWrap: "wrap", borderTop: "1px solid rgba(181,195,216,0.13)", marginTop: "1.05rem", paddingTop: "0.85rem" }}>
