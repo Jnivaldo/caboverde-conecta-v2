@@ -2643,6 +2643,55 @@ export default function App() {
               }
             }
             .site-brand-title > span:nth-child(2) { color: #38D6A0 !important; }
+            /* Consistent, visible selected states across the whole site */
+            [aria-current="page"],
+            [aria-pressed="true"],
+            [aria-selected="true"],
+            [data-selected="true"],
+            [data-state="active"] {
+              outline: none;
+              border-color: #38D6A0 !important;
+              box-shadow: 0 0 0 2px rgba(56,214,160,.2), 0 5px 18px rgba(16,185,129,.12) !important;
+            }
+            button[aria-current="page"],
+            a[aria-current="page"],
+            [role="tab"][aria-selected="true"],
+            button[aria-pressed="true"],
+            [role="radio"][aria-checked="true"],
+            [role="checkbox"][aria-checked="true"] {
+              background: linear-gradient(135deg, rgba(16,185,129,.24), rgba(56,214,160,.12)) !important;
+              color: #A7F3D0 !important;
+              border-color: rgba(56,214,160,.82) !important;
+              font-weight: 800 !important;
+              box-shadow: inset 0 0 0 1px rgba(56,214,160,.2), 0 0 0 2px rgba(56,214,160,.12) !important;
+            }
+            input[type="radio"]:checked,
+            input[type="checkbox"]:checked {
+              accent-color: #10B981;
+            }
+            label:has(input[type="radio"]:checked),
+            label:has(input[type="checkbox"]:checked),
+            [role="option"][aria-selected="true"] {
+              border-color: rgba(56,214,160,.82) !important;
+              background: rgba(16,185,129,.14) !important;
+              color: #A7F3D0 !important;
+              box-shadow: inset 0 0 0 1px rgba(56,214,160,.18) !important;
+            }
+            select:focus,
+            input:focus,
+            textarea:focus {
+              border-color: #38D6A0 !important;
+              box-shadow: 0 0 0 3px rgba(56,214,160,.16) !important;
+              outline: none;
+            }
+            button:focus-visible,
+            a:focus-visible,
+            [role="button"]:focus-visible,
+            [role="tab"]:focus-visible {
+              outline: 2px solid #6EE7B7 !important;
+              outline-offset: 3px !important;
+            }
+
           `}</style>
           <div className="header-utility-group" style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: ".5rem", flex: "0 0 auto", minWidth: 0, position: "relative", zIndex: 50 }}>
             <label style={{ display: "inline-flex", alignItems: "center", gap: ".25rem", color: "#B9C7D9", fontSize: ".72rem", fontWeight: 750, whiteSpace: "nowrap" }}>
