@@ -1,0 +1,4 @@
+project_id = "kozimeiwfioesvxyielu"
+
+[functions.create-conecta-store-order]
+verify_jwt = false
