@@ -175,7 +175,20 @@ export default function StoreOwnerPortal() {
   const statusLabel = (status: string) => status === "active" ? "Aprovada e pública" : status === "rejected" ? "Requer alterações" : status === "suspended" ? "Suspensa" : "Pendente de aprovação";
 
   return <section className="store-owner" aria-labelledby="store-owner-title">
-    <div className="store-owner-heading">
+    <div className="store-owner-promo" aria-label="Vantagens de aderir à Loja Conecta">
+      <div className="store-owner-promo-copy">
+        <span className="store-owner-promo-kicker">A SUA EMPRESA, MAIS PERTO DOS CLIENTES</span>
+        <h2>Leve a sua loja para o centro comercial digital de Cabo Verde.</h2>
+        <p>Apresente o seu negócio, mostre os seus produtos e receba pedidos de clientes através de um espaço próprio na Loja Conecta.</p>
+        <a href="#store-owner-account" className="store-owner-promo-cta">Quero apresentar a minha loja <span aria-hidden="true">→</span></a>
+      </div>
+      <div className="store-owner-promo-benefits">
+        <div><span aria-hidden="true">01</span><strong>Mais visibilidade</strong><small>Uma montra digital acessível a clientes de várias ilhas.</small></div>
+        <div><span aria-hidden="true">02</span><strong>Catálogo organizado</strong><small>Mostre fotografias, descrições e preços dos seus produtos.</small></div>
+        <div><span aria-hidden="true">03</span><strong>Contacto direto</strong><small>Receba pedidos e combine os detalhes diretamente com o cliente.</small></div>
+      </div>
+    </div>
+    <div className="store-owner-heading" id="store-owner-account">
       <div><span className="store-owner-kicker">ÁREA DO COMERCIANTE</span><h2 id="store-owner-title">Crie e gira a sua loja</h2><p>Apresente a sua empresa, publique o catálogo e receba encomendas diretamente pelo WhatsApp.</p></div>
       {store && <span className={"store-owner-status " + store.status}>{statusLabel(store.status)}</span>}
     </div>
