@@ -1340,12 +1340,6 @@ import AdminErrorBoundary from "./components/AdminErrorBoundary";
 
 import { getSearchMatch, getRelatedSearchReason } from "./lib/smartSearch";
 
-interface ChatMessage {
-  id: string;
-  sender: "user" | "assistant";
-  text: string;
-}
-
 const CATEGORIES: Record<string, string[]> = {
   Imóveis: [
     "Casas", "Moradias", "Prédios", "Edifícios completos", "Apartamentos", "Estúdios e Kitnets",
@@ -1931,23 +1925,6 @@ export default function App() {
   const [submissionSuccess, setSubmissionSuccess] = useState(false);
   const [publicationPreviewOpen, setPublicationPreviewOpen] = useState(false);
 
-  // Assistente flutuante
-  const [chatOpen, setChatOpen] = useState(false);
-  const [chatInput, setChatInput] = useState("");
-  const [chatLoading, setChatLoading] = useState(false);
-  const chatMessagesEndRef = useRef<HTMLDivElement | null>(null);
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      id: "welcome",
-      sender: "assistant",
-      text: "Olá! 👋 Bem-vindo ao CaboVerde Conecta. Sou o assistente virtual e estou aqui para ajudar a divulgar os seus anúncios e serviços, esclarecer dúvidas sobre a campanha de lançamento e explicar como encontrar ou contactar anunciantes. Como posso ajudar hoje?",
-    },
-  ]);
-
-  useEffect(() => {
-    if (chatOpen) chatMessagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [messages, chatLoading, chatOpen]);
-
   const totalFreeSlots = 50;
   // Ativar apenas depois de validar e publicar o fluxo de cobrança.
   const paidListingsEnabled = true;
@@ -2061,58 +2038,6 @@ export default function App() {
 
   function addAudit(entry: string) {
     setAuditLogs((prev) => [`[${new Date().toLocaleTimeString()}] ${entry}`, ...prev]);
-  }
-
-  async function sendChatMessage(customText?: string) {
-    const content = (customText ?? chatInput).trim();
-    if (!content || chatLoading) return;
-
-    const userMsg: ChatMessage = {
-      id: `u-${Date.now()}`,
-      sender: "user",
-      text: content,
-    };
-    const history = [...messages.filter((message) => message.id !== "welcome"), userMsg]
-      .slice(-8)
-      .map((message) => ({
-        role: message.sender === "user" ? "user" as const : "assistant" as const,
-        content: message.text,
-      }));
-
-    setMessages((previous) => [...previous, userMsg]);
-    setChatInput("");
-    setChatLoading(true);
-
-    try {
-      const response = await fetch("/api/assistant", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history }),
-        signal: AbortSignal.timeout(30_000),
-      });
-      const result = await response.json().catch(() => ({})) as { reply?: string; error?: string };
-      if (!response.ok || typeof result.reply !== "string" || !result.reply.trim()) {
-        throw new Error(result.error || "Não foi possível obter uma resposta neste momento.");
-      }
-      setMessages((previous) => [...previous, {
-        id: `a-${Date.now()}`,
-        sender: "assistant",
-        text: result.reply!.trim(),
-      }]);
-    } catch (error) {
-      const message = error instanceof Error && error.name === "TimeoutError"
-        ? "A resposta está a demorar mais do que o esperado. Verifique a ligação e tente novamente."
-        : error instanceof Error && error.message
-          ? error.message
-          : "O assistente está temporariamente indisponível. Verifique a ligação e tente novamente.";
-      setMessages((previous) => [...previous, {
-        id: `a-${Date.now()}`,
-        sender: "assistant",
-        text: message,
-      }]);
-    } finally {
-      setChatLoading(false);
-    }
   }
 
   async function handlePublishSubmit(e: React.FormEvent) {
@@ -2797,7 +2722,7 @@ export default function App() {
               <div>
                 <span style={{ color: "#6EE7B7", fontSize: ".7rem", fontWeight: 850, letterSpacing: ".12em" }}>✦ INTELIGÊNCIA ARTIFICIAL</span>
                 <h2 style={{ margin: ".2rem 0", color: "#F8FAFC", fontSize: "1.15rem" }}>Conecta IA</h2>
-                <p style={{ margin: 0, color: "#B5C3D8", fontSize: ".86rem" }}>Assistente digital, ideias para negócios e ferramentas práticas para Cabo Verde.</p>
+                <p style={{ margin: 0, color: "#B5C3D8", fontSize: ".86rem" }}>Ferramentas de IA, produtividade e ideias práticas para negócios em Cabo Verde.</p>
               </div>
               <button type="button" onClick={() => setTab("ai")} style={{ border: "1px solid #38D6A0", borderRadius: 10, background: "#38D6A0", color: "#08251D", padding: ".7rem 1rem", fontWeight: 850, cursor: "pointer" }}>Explorar Conecta IA →</button>
             </section>
