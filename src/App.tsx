@@ -16,7 +16,6 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.":"Properties, vehicles, products, services and opportunities — all in one place.",
     "BREVEMENTE":"COMING SOON",
     "Uma plataforma premium de alojamento está a chegar a Cabo Verde.":"A premium accommodation platform is coming to Cabo Verde.",
-    "Apenas 7% de comissão sobre o faturamento mensal do seu alojamento.":"Just 7% commission on your accommodation’s monthly revenue.",
     "Proprietários de alojamento: preparem-se para conhecer uma nova oportunidade.":"Accommodation owners: get ready to discover a new opportunity.",
     "Campanha de lançamento":"Launch campaign","50 anúncios gratuitos · 3 meses":"50 free listings · 3 months","vagas gratuitas restantes":"free spots remaining",
     "Garanta uma das 50 vagas de lançamento e publique o seu anúncio gratuitamente durante 3 meses.":"Claim one of the first 50 launch spots and publish your listing free for 3 months.",
@@ -482,7 +481,6 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "O mercado digital de Cabo Verde":"Le marché numérique du Cap-Vert",
     "BREVEMENTE":"BIENTÔT",
     "Uma plataforma premium de alojamento está a chegar a Cabo Verde.":"Une plateforme premium d’hébergement arrive bientôt au Cap-Vert.",
-    "Apenas 7% de comissão sobre o faturamento mensal do seu alojamento.":"Seulement 7 % de commission sur le chiffre d’affaires mensuel de votre hébergement.",
     "Proprietários de alojamento: preparem-se para conhecer uma nova oportunidade.":"Propriétaires d’hébergements : préparez-vous à découvrir une nouvelle opportunité.","A MAIOR PLATAFORMA DE ANÚNCIOS DE CABO VERDE":"La plus grande plateforme d’annonces du Cap-Vert",
     "Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.":"Immobilier, véhicules, produits, services et opportunités — tout au même endroit.",
     "Campanha de lançamento":"Campagne de lancement","50 anúncios gratuitos · 3 meses":"50 annonces gratuites · 3 mois","vagas gratuitas restantes":"places gratuites restantes",
@@ -900,7 +898,6 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "O mercado digital de Cabo Verde":"El mercado digital de Cabo Verde",
     "BREVEMENTE":"PRÓXIMAMENTE",
     "Uma plataforma premium de alojamento está a chegar a Cabo Verde.":"Una plataforma premium de alojamiento llega pronto a Cabo Verde.",
-    "Apenas 7% de comissão sobre o faturamento mensal do seu alojamento.":"Solo un 7 % de comisión sobre la facturación mensual de su alojamiento.",
     "Proprietários de alojamento: preparem-se para conhecer uma nova oportunidade.":"Propietarios de alojamientos: prepárense para descubrir una nueva oportunidad.","A MAIOR PLATAFORMA DE ANÚNCIOS DE CABO VERDE":"La mayor plataforma de anuncios de Cabo Verde",
     "Imóveis, viaturas, produtos, serviços e oportunidades — tudo num só lugar.":"Inmuebles, vehículos, productos, servicios y oportunidades — todo en un solo lugar.",
     "Campanha de lançamento":"Campaña de lanzamiento","50 anúncios gratuitos · 3 meses":"50 anuncios gratis · 3 meses","vagas gratuitas restantes":"plazas gratuitas restantes",
@@ -3088,14 +3085,6 @@ export default function App() {
                     </div>
 
                     <button type="button" onClick={() => openListingDetails(ad)} style={{ ...secondaryBtnStyle, width: "100%", marginTop: "0.15rem", borderColor: "rgba(96,165,250,0.4)", color: "#BFDBFE" }}>{t("Ver detalhes do anúncio")} <span aria-hidden="true">→</span></button>
-                    {(/hosped|aloj/i.test(`${ad.category} ${ad.subcategory ?? ""}`)) && (
-                      <section aria-label={t("Convite para proprietários de alojamentos")} style={{ marginTop: ".15rem", padding: ".85rem", borderRadius: 12, border: "1px solid rgba(250,204,21,.42)", background: "linear-gradient(135deg,rgba(250,204,21,.10),rgba(56,214,160,.07))" }}>
-                        <div style={{ color: "#FDE68A", fontSize: ".7rem", fontWeight: 900, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: ".3rem" }}>{t("BREVEMENTE · PLATAFORMA PROFISSIONAL DE HOSPEDAGEM")}</div>
-                        <strong style={{ display: "block", color: "#F8FAFC", fontSize: ".88rem", lineHeight: 1.4 }}>{t("É proprietário ou responsável por este alojamento?")}</strong>
-                        <p style={{ color: "#CBD5E1", fontSize: ".77rem", lineHeight: 1.5, margin: ".3rem 0 .65rem" }}>{t("Faça parte da nossa nova plataforma profissional de hospedagem em Cabo Verde. Em breve, poderá divulgar o seu espaço e receber pedidos de reserva, com apenas 7% de comissão.")}</p>
-                        <a href={`https://wa.me/2389823835?text=${encodeURIComponent(t("Olá! Sou responsável pelo alojamento ") + "\"" + ad.title + "\". Tenho interesse em aderir à nova plataforma profissional de hospedagem do CaboVerde Conecta e gostaria de receber informações sobre a comissão de 7%.")}`} target="_blank" rel="noopener noreferrer" style={{ display: "block", width: "100%", boxSizing: "border-box", textAlign: "center", textDecoration: "none", borderRadius: 9, padding: ".68rem .75rem", background: "linear-gradient(135deg,#D6A84B,#F3D58A)", color: "#172033", fontSize: ".78rem", fontWeight: 900 }}>{t("Quero aderir à plataforma")} <span aria-hidden="true">→</span></a>
-                      </section>
-                    )}
                     {(mediaByListing[ad.id] || []).some((media) => media.type === "video") && (
                       <div style={{ display: "flex", gap: 6, overflowX: "auto" }}>
                         {(mediaByListing[ad.id] || []).filter((media) => media.type === "video").map((media) => (
