@@ -3767,7 +3767,6 @@ export default function App() {
         </div>
       )}
 
-      {/* Assistente temporariamente oculto; a implementação será preservada para uma revisão posterior. */}
       {selectedListing && (
         <div role="dialog" aria-modal="true" aria-label={t("DETALHES DO ANÚNCIO") + ": " + selectedListing.title} onClick={closeListingDetails} style={{ position: "fixed", inset: 0, zIndex: 90, background: "rgba(3,6,15,.88)", backdropFilter: "blur(8px)", overflowY: "auto", padding: "1rem" }}>
           <section onClick={(e) => e.stopPropagation()} style={{ width: "min(920px,100%)", margin: "2rem auto", background: "#10182A", border: "1px solid rgba(181,195,216,.22)", borderRadius: 20, overflow: "hidden", boxShadow: "0 30px 80px rgba(0,0,0,.5)" }}>
