@@ -181,7 +181,7 @@ export const nationalDirectorySourceCounts = {
   restaurants: restaurantEntries.length,
   transport: transportEntries.length,
   construction: constructionEntries.length,
-  // Private property candidates are seeded into the protected Supabase review queue, not shipped to browsers.
+  // Property research references remain outside the public catalogue until editorial review.
   propertyResearch: 17,
   total: nationalDirectoryMaster.length,
 };
