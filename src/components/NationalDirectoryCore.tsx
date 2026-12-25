@@ -25,6 +25,7 @@ type Props = {
 const CORE_CATEGORIES = [
   {
     kind: "accommodation",
+    path: "/alojamentos",
     image: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=85",
     fallbackImage: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1000&q=85",
     title: "Alojamentos",
@@ -34,6 +35,7 @@ const CORE_CATEGORIES = [
   },
   {
     kind: "restaurant",
+    path: "/restaurantes",
     image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85",
     title: "Restaurantes",
     subtitle: "Restaurantes e espaços de restauração em Cabo Verde.",
@@ -42,6 +44,7 @@ const CORE_CATEGORIES = [
   },
   {
     kind: "transport",
+    path: "/transportes",
     image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1000&q=85",
     title: "Transportes",
     subtitle: "Táxis, transfers, transporte de passageiros e serviços especializados.",
@@ -50,6 +53,7 @@ const CORE_CATEGORIES = [
   },
   {
     kind: "construction",
+    path: "/construcao",
     image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=85",
     title: "Construção",
     subtitle: "Empreiteiros, empresas, materiais, fornecedores e equipamentos.",
@@ -58,6 +62,7 @@ const CORE_CATEGORIES = [
   },
   {
     kind: "property",
+    path: "/imoveis",
     image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85",
     title: "Imóveis",
     subtitle: "Moradias, apartamentos, terrenos, edifícios e oportunidades imobiliárias.",
@@ -2585,7 +2590,7 @@ const safeNationalDirectoryMaster: NationalDirectoryEntry[] = Array.isArray(nati
 
 export default function NationalDirectoryCore({ language = "pt", canAdmin = false, listings = [], onOpenListing }: Props) {
   const initialPath = typeof window !== "undefined" ? window.location.pathname.replace(/\/+$/, "") || "/" : "/";
-  const [selectedKind, setSelectedKind] = useState<string>(initialPath === "/imoveis" ? "property" : "accommodation");
+  const [selectedKind, setSelectedKind] = useState<string>(() => CORE_CATEGORIES.find((item) => item.path === initialPath)?.kind ?? "accommodation");
   const [search, setSearch] = useState("");
   const [island, setIsland] = useState("");
   const [municipality, setMunicipality] = useState("");
@@ -2595,16 +2600,23 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
   useEffect(() => {
     const syncDirectoryRoute = () => {
       const path = window.location.pathname.replace(/\/+$/, "") || "/";
-      if (path === "/imoveis") {
-        setSelectedKind("property");
-        document.getElementById("national-directory")?.scrollIntoView({ behavior: "auto", block: "start" });
+      const matchedCategory = CORE_CATEGORIES.find((item) => item.path === path);
+      if (matchedCategory) {
+        setSelectedKind(matchedCategory.kind);
+        setSearch("");
+        setIsland("");
+        setMunicipality("");
+        setPropertyType("");
+        setVisibleCount(12);
+        window.setTimeout(() => document.getElementById("national-directory-results")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
       } else if (path === "/") {
         setSelectedKind("accommodation");
       }
     };
     window.addEventListener("popstate", syncDirectoryRoute);
-    if ((window.location.pathname.replace(/\/+$/, "") || "/") === "/imoveis") {
-      document.getElementById("national-directory")?.scrollIntoView({ behavior: "auto", block: "start" });
+    const initialCategory = CORE_CATEGORIES.find((item) => item.path === (window.location.pathname.replace(/\/+$/, "") || "/"));
+    if (initialCategory) {
+      window.setTimeout(() => document.getElementById("national-directory-results")?.scrollIntoView({ behavior: "auto", block: "start" }), 50);
     }
     return () => window.removeEventListener("popstate", syncDirectoryRoute);
   }, []);
@@ -2685,7 +2697,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
         {CORE_CATEGORIES.map((item) => {
           const active = selectedKind === item.kind;
           return (
-            <button key={item.kind} type="button" aria-pressed={active} onClick={() => { setSelectedKind(item.kind); setSearch(""); setIsland(""); setMunicipality(""); setPropertyType(""); setVisibleCount(12); const nextPath = item.kind === "property" ? "/imoveis" : "/"; if (window.location.pathname !== nextPath) window.history.pushState({ directoryKind: item.kind }, "", nextPath); }} className="national-directory-category-card" style={{ position: "relative", overflow: "hidden", textAlign: "left", minHeight: 232, display: "flex", flexDirection: "column", alignItems: "stretch", justifyContent: "flex-start", padding: 0, borderRadius: 16, border: active ? "2px solid #38D6A0" : "1px solid rgba(203,213,225,.22)", background: "#142238", color: "#FFFFFF", cursor: "pointer", boxShadow: active ? "0 0 0 2px rgba(56,214,160,.12),0 12px 28px rgba(0,0,0,.24)" : "0 8px 22px rgba(0,0,0,.2)", transition: "border-color .18s ease,box-shadow .18s ease,transform .18s ease" }}>
+            <button key={item.kind} type="button" aria-pressed={active} onClick={() => { setSelectedKind(item.kind); setSearch(""); setIsland(""); setMunicipality(""); setPropertyType(""); setVisibleCount(12); if (window.location.pathname !== item.path) window.history.pushState({ directoryKind: item.kind }, "", item.path); window.setTimeout(() => document.getElementById("national-directory-results")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50); }} className="national-directory-category-card" style={{ position: "relative", overflow: "hidden", textAlign: "left", minHeight: 232, display: "flex", flexDirection: "column", alignItems: "stretch", justifyContent: "flex-start", padding: 0, borderRadius: 16, border: active ? "2px solid #38D6A0" : "1px solid rgba(203,213,225,.22)", background: "#142238", color: "#FFFFFF", cursor: "pointer", boxShadow: active ? "0 0 0 2px rgba(56,214,160,.12),0 12px 28px rgba(0,0,0,.24)" : "0 8px 22px rgba(0,0,0,.2)", transition: "border-color .18s ease,box-shadow .18s ease,transform .18s ease" }}>
               <span className="national-directory-category-image" style={{ position: "relative", display: "block", width: "100%", height: 116, overflow: "hidden", background: "linear-gradient(135deg,#263B56,#101B2D)" }}>
                 <img src={item.image} alt="" loading="lazy" onError={(event) => { const target = event.currentTarget; const fallback = "fallbackImage" in item ? item.fallbackImage : undefined; if (fallback && target.src !== fallback) target.src = fallback; else target.style.opacity = "0"; }} style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 52%" }} />
                 <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,rgba(5,12,24,.02),rgba(5,12,24,.16))", pointerEvents: "none" }} />
@@ -2704,7 +2716,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
         })}
       </div>
 
-      <div style={{ borderTop: "1px solid rgba(148,163,184,.17)", marginTop: "1.1rem", paddingTop: "1rem" }}>
+      <div id="national-directory-results" style={{ scrollMarginTop: "88px", borderTop: "1px solid rgba(148,163,184,.17)", marginTop: "1.1rem", paddingTop: "1rem" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".7rem", flexWrap: "wrap", marginBottom: ".75rem" }}>
           <div>
             <h3 style={{ color: "#F8FAFC", fontSize: "1.12rem", margin: 0, fontWeight: 800 }}>{selectedCategory.title}</h3>

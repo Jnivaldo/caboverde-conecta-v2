@@ -25,7 +25,7 @@ input, select, textarea, button {
 input, select, textarea { width: 100%; }
 img, video, iframe, canvas, svg { max-width: 100%; }
 p, h1, h2, h3, strong, span, a, li, label {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   word-break: normal;
 }
 @media (max-width: 700px) {
@@ -80,7 +80,7 @@ p, h1, h2, h3, strong, span, a, li, label {
   }
   main section pre, main section code {
     white-space: pre-wrap;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
   main section table {
     display: block;
@@ -143,7 +143,7 @@ p, h1, h2, h3, strong, span, a, li, label {
   main p { line-height: 1.55; }
   main section, main article, main [class*="card"] {
     min-width: 0;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
   main img, main video {
     display: block;
@@ -791,7 +791,7 @@ main article.listing-card-featured .listing-featured-badge {
     padding: .34rem .22rem !important;
     border-radius: 9px !important;
     white-space: normal !important;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     text-align: center !important;
     font-size: .69rem !important;
     line-height: 1.15 !important;
@@ -1002,7 +1002,7 @@ main article.listing-card-featured .listing-featured-badge {
   }
   main section button {
     max-width: 100%;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   /* Cards and listing media remain readable and fit the viewport. */
@@ -1046,7 +1046,7 @@ main article.listing-card-featured .listing-featured-badge {
   }
   main pre, main code {
     white-space: pre-wrap;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
   /* Dialogs, detail views and contact actions fit narrow screens. */
@@ -1566,7 +1566,7 @@ main .listing-card-grid > article.listing-card .listing-card-price {
     align-items: center;
     justify-content: center;
     white-space: normal;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 }
 @media (max-width: 420px) {
@@ -1650,4 +1650,16 @@ main .homepage-main-tagline {
   color: #D16A70 !important;
   -webkit-text-fill-color: #D16A70 !important;
   text-shadow: none !important;
+}
+
+
+/* Global typography safeguard: never split ordinary words across lines.
+   Break only unusually long unbroken tokens when absolutely necessary. */
+:where(p, h1, h2, h3, h4, h5, h6, a, button, label, li, span, strong, em, small, summary, figcaption, [role="button"]) {
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: none;
+}
+:where(h1, h2, h3, h4, .listing-card-title, .premium-showcase-title, .site-brand-title) {
+  text-wrap: pretty;
 }
