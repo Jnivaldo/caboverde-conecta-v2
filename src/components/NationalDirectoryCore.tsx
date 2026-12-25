@@ -1027,6 +1027,40 @@ const externalPropertyEntries: NationalDirectoryEntry[] = [
     verificationStatus: "source_published", suggestedPublicVisibility: true,
     sourceMetadata: { area: "66 m²", price: "70 000 €", external: true },
   },
+
+  {
+    sourceRecordId: "external:boavista2000:b1-residences-penthouse-al13v",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Penthouse T2 no empreendimento B1 Residences",
+    category: "Penthouse", island: "Boa Vista", municipality: "Boa Vista", location: "Sal Rei",
+    description: "Penthouse T2 com cerca de 174 m², terraço de 67 m² e duas casas de banho, num empreendimento residencial em Sal Rei. A ficha da agência indica disponibilidade. Referência AL13V. Confirme fase do projeto, características finais, preço e disponibilidade diretamente com a agência.",
+    phone: "+393387587220", whatsapp: "", email: "", website: "",
+    sourceUrl: "https://boavista2000.com/pt/immobili/penthouse-exclusiva-no-prestigiado-empreendimento-b1-residences/",
+    sourceLabel: "Anúncio externo · Boavista2000", verificationNote: "Página individual consultada em 25/12/2026; a fonte assinala o imóvel como disponível. Confirmar todos os detalhes diretamente com a agência.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "174 m² + terraço de 67 m²", price: "266 810 €", external: true },
+  },
+  {
+    sourceRecordId: "external:boavista2000:estrela-do-mar-t1-al071v",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Apartamento T1 mobilado no Estrela do Mar",
+    category: "Apartamento", island: "Boa Vista", municipality: "Boa Vista", location: "Estrela do Mar, Sal Rei",
+    description: "Apartamento T1 mobilado com cerca de 62 m², uma casa de banho e varanda, no complexo Estrela do Mar, perto da Praia do Estoril. A agência informa que as fotografias publicadas são ilustrativas e de uma unidade semelhante; pode fornecer imagens da unidade efetiva. Referência AL071V.",
+    phone: "+393387587220", whatsapp: "", email: "", website: "",
+    sourceUrl: "https://boavista2000.com/pt/immobili/apartamento-t1-no-estrela-do-mar-sal-rei/",
+    sourceLabel: "Anúncio externo · Boavista2000", verificationNote: "Página individual consultada em 25/12/2026; a fonte assinala o imóvel como disponível. Fotografias ilustrativas: solicitar imagens da unidade efetiva.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "62 m²", price: "73 000 €", external: true },
+  },
+  {
+    sourceRecordId: "external:boavista2000:sal-rei-penthouse-al033p",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Penthouse T2 no centro de Sal Rei",
+    category: "Penthouse", island: "Boa Vista", municipality: "Boa Vista", location: "Praça principal, Sal Rei",
+    description: "Penthouse T2 com cerca de 111 m², duas casas de banho, cozinha nova e vista parcial para o oceano, situada na praça principal de Sal Rei. A ficha da agência indica disponibilidade. Referência AL033P. Confirme preço e disponibilidade diretamente com a agência.",
+    phone: "+393387587220", whatsapp: "", email: "", website: "",
+    sourceUrl: "https://boavista2000.com/pt/immobili/um-penthouse-elegante-no-coracao-de-sal-rei/",
+    sourceLabel: "Anúncio externo · Boavista2000", verificationNote: "Página individual consultada em 25/12/2026; a fonte assinala o imóvel como disponível. Confirme preço e disponibilidade diretamente com a agência.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "111 m²", price: "170 000 €", external: true },
+  },
 ];
 
 const statusLabel = (entry: NationalDirectoryEntry) => {
