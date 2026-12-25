@@ -796,7 +796,7 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
       <p style={{color:"#D4DFEC",maxWidth:780,lineHeight:1.7,fontSize:"1.02rem",margin:"0 0 1.2rem"}}>{tr("Um guia para conhecer a história, as pessoas, a cultura e as paisagens do arquipélago — e encontrar alojamento, transporte e experiências anunciadas no nosso portal.")}</p>
       <div style={{display:"flex",gap:".65rem",flexWrap:"wrap"}}>
         <button style={{...btn,background:"#10B981",borderColor:"#6EE7B7",color:"#052E27"}} onClick={()=>action("Hospedagem")}>{tr("Encontrar alojamento")}</button>
-        <button style={btn} onClick={()=>action("Serviços")}>{tr("Transfers & passeios")}</button>
+        <button style={btn} onClick={()=>action("Turismo e Experiências")}>{tr("Transfers & passeios")}</button>
         <button style={btn} onClick={onPublish}>{tr("Divulgar um serviço turístico")}</button>
       </div>
     </section>
