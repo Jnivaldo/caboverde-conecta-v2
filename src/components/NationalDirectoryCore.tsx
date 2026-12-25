@@ -13,7 +13,7 @@ type PublicPropertyListing = {
 };
 
 const safeText = (value: unknown): string => typeof value === "string" ? value : "";
-const normalizePropertyCategory = (value: unknown): string => safeText(value).normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").trim().toLocaleLowerCase("pt-PT");
+const normalizePropertyCategory = (value: unknown): string => safeText(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLocaleLowerCase("pt-PT");
 
 type Props = {
   language?: "pt" | "en" | "fr" | "es";
@@ -2588,7 +2588,24 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
   const [propertyType, setPropertyType] = useState("");
   const [visibleCount, setVisibleCount] = useState(12);
 
-  useEffect(() => {\n    const syncDirectoryRoute = () => {\n      const path = window.location.pathname.replace(/\\/+$/, "") || "/";\n      if (path === "/imoveis") {\n        setSelectedKind("property");\n        document.getElementById("national-directory")?.scrollIntoView({ behavior: "auto", block: "start" });\n      } else if (path === "/") {\n        setSelectedKind("accommodation");\n      }\n    };\n    window.addEventListener("popstate", syncDirectoryRoute);\n    if ((window.location.pathname.replace(/\\/+$/, "") || "/") === "/imoveis") {\n      document.getElementById("national-directory")?.scrollIntoView({ behavior: "auto", block: "start" });\n    }\n    return () => window.removeEventListener("popstate", syncDirectoryRoute);\n  }, []);\n\n  const isPublicCatalogueEntry = (entry: NationalDirectoryEntry | null | undefined) =>
+  useEffect(() => {
+    const syncDirectoryRoute = () => {
+      const path = window.location.pathname.replace(/\/+$/, "") || "/";
+      if (path === "/imoveis") {
+        setSelectedKind("property");
+        document.getElementById("national-directory")?.scrollIntoView({ behavior: "auto", block: "start" });
+      } else if (path === "/") {
+        setSelectedKind("accommodation");
+      }
+    };
+    window.addEventListener("popstate", syncDirectoryRoute);
+    if ((window.location.pathname.replace(/\/+$/, "") || "/") === "/imoveis") {
+      document.getElementById("national-directory")?.scrollIntoView({ behavior: "auto", block: "start" });
+    }
+    return () => window.removeEventListener("popstate", syncDirectoryRoute);
+  }, []);
+
+  const isPublicCatalogueEntry = (entry: NationalDirectoryEntry | null | undefined) =>
     Boolean(entry) && (entry!.verificationStatus === "confirmed_directly" ||
     (entry!.verificationStatus === "source_published" && (entry!.kind !== "transport" || entry!.suggestedPublicVisibility)));
 
