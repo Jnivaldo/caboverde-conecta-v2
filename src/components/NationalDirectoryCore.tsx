@@ -239,7 +239,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
           </div>
         ) : (
           <div style={{ border: "1px dashed rgba(148,163,184,.28)", borderRadius: 12, padding: "1rem", background: "rgba(255,255,255,.025)" }}>
-            <strong style={{ display: "block", color: "#F8FAFC", fontSize: ".9rem" }}>{selectedKind === "property" ? "Os candidatos imobiliários estão na fila privada de revisão." : canAdmin ? "Não há registos públicos que correspondam aos filtros." : "Esta categoria está em preparação editorial."}</strong>
+            <strong style={{ display: "block", color: "#F8FAFC", fontSize: ".9rem" }}>{selectedKind === "property" ? "Estamos a reunir mais oportunidades imobiliárias em Cabo Verde." : canAdmin ? "Não há registos públicos que correspondam aos filtros." : "Esta categoria está em preparação editorial."}</strong>
             <p style={{ color: "#B5C3D8", fontSize: ".8rem", lineHeight: 1.55, margin: ".35rem 0 0" }}>{selectedKind === "property" ? `${publicPropertyEntries.length} anúncios imobiliários publicados no Marketplace estão disponíveis nesta categoria.` : canAdmin ? "Experimente outra pesquisa ou ilha." : `${hiddenCount} referências já foram pesquisadas. Estamos a confirmar a informação antes de as disponibilizar publicamente.`}</p>
           </div>
         )}
