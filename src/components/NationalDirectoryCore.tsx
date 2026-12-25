@@ -2041,6 +2041,32 @@ const externalPropertyEntries: NationalDirectoryEntry[] = [
     sourceMetadata: { area: "200 m² privativos; lote de 564 m²", price: "475 000 €", external: true },
   },
 
+
+  {
+    sourceRecordId: "external:agentiz:sal-santa-maria-branco-bay-t0-cvw",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Apartamento T0 no empreendimento Branco Bay",
+    category: "Apartamento", island: "Sal", municipality: "Sal", location: "Santa Maria, Sal",
+    description: "Estúdio novo de 35 m², a cerca de 20 metros da praia, no empreendimento Branco Bay. A ficha indica venda mobilada, piscina e ginásio no empreendimento e conclusão prevista para o quarto trimestre de 2027. A gestão de arrendamento é apresentada como opção e a rentabilidade estimada é uma projeção do anunciante, não uma garantia. Confirme condições, calendário e disponibilidade diretamente com o anunciante.",
+    phone: "", whatsapp: "", email: "", website: "",
+    sourceUrl: "https://cv.agentiz.com/pt/for-sale-housing-residential-property/id-cvw",
+    sourceLabel: "Anúncio externo · Agentiz",
+    verificationNote: "Ficha consultada em 25/12/2026. Projeto em fase inicial; prazo, preço e disponibilidade sujeitos a confirmação com o anunciante.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "35 m²", price: "12 118 124 CVE", external: true },
+  },
+  {
+    sourceRecordId: "external:agentiz:boa-vista-sal-rei-apartment-t2-cvc",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Apartamento T2 com vista mar na Avenida 4 de Julho",
+    category: "Apartamento", island: "Boa Vista", municipality: "Boa Vista", location: "Avenida 4 de Julho, Sal Rei, Boa Vista",
+    description: "Apartamento T2 com 93 m², varanda com vista para a cidade, o ilhéu de Djéu e o mar. Situado no terceiro piso de um edifício de quatro andares construído em 2023, com elevador, acessibilidade, ar condicionado e segurança. A ficha indica uma casa de banho e estado excelente. Confirme disponibilidade, documentação e condições diretamente com o anunciante.",
+    phone: "", whatsapp: "", email: "", website: "",
+    sourceUrl: "https://cv.agentiz.com/pt/for-sale-housing-residential-property/id-cvc",
+    sourceLabel: "Anúncio externo · Agentiz",
+    verificationNote: "Ficha consultada em 25/12/2026. Preço e características conforme a publicação; confirmar disponibilidade diretamente com o anunciante.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "93 m²", price: "10 780 000 CVE", external: true },
+  },
+
 ];
 
 const statusLabel = (entry: NationalDirectoryEntry) => {
