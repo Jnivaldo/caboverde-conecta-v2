@@ -52,7 +52,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "3. Tipo de anúncio e preço":"3. Listing type and price",
     "Os primeiros 50 anúncios Normais são gratuitos durante 3 meses a partir da publicação. Após esse período, a renovação custa 1.500 CVE por anúncio.":"The first 50 Standard listings are free for 3 months from publication. After that, renewal costs CVE 1,500 per listing.",
     "Durante a campanha, os destaques Premium são atribuídos gratuitamente pela administração a anúncios selecionados.":"During the campaign, Premium highlights are assigned free of charge by the administration to selected listings.",
-    "Depois de esgotadas as 50 vagas gratuitas, cada anúncio Normal custa 1.500 CVE por 30 dias. O anúncio Premium custa 2.500 CVE por 30 dias.":"Once the 50 free launch spots are filled, Standard listings cost CVE 1,500 per 30 days. Premium listings cost CVE 2,500 per 30 days.",
+    "Depois de esgotadas as 50 vagas gratuitas, cada anúncio custa 1.500 CVE por 30 dias. O destaque Premium pode ser solicitado depois, em Minha Conta.":"Once the 50 free launch spots are filled, each listing costs CVE 1,500 for 30 days. A Premium highlight can be requested later from My Account.",
     "Anúncio Normal — 1.500 CVE":"Standard Listing — 1,500 CVE",
     "Publicação durante 30 dias":"Published for 30 days",
     "Anúncio Premium — 2.500 CVE":"Premium Listing — 2,500 CVE",
@@ -519,7 +519,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "3. Tipo de anúncio e preço":"3. Type d’annonce et prix",
     "Os primeiros 50 anúncios Normais são gratuitos durante 3 meses a partir da publicação. Após esse período, a renovação custa 1.500 CVE por anúncio.":"Les 50 premières annonces Standard sont gratuites pendant 3 mois à compter de leur publication. Ensuite, le renouvellement coûte 1 500 CVE par annonce.",
     "Durante a campanha, os destaques Premium são atribuídos gratuitamente pela administração a anúncios selecionados.":"Pendant la campagne, les mises en avant Premium sont offertes par l’administration à certaines annonces.",
-    "Depois de esgotadas as 50 vagas gratuitas, cada anúncio Normal custa 1.500 CVE por 30 dias. O anúncio Premium custa 2.500 CVE por 30 dias.":"Une fois les 50 places gratuites épuisées, l’annonce Standard coûte 1 500 CVE pour 30 jours. L’annonce Premium coûte 2 500 CVE pour 30 jours.",
+    "Depois de esgotadas as 50 vagas gratuitas, cada anúncio custa 1.500 CVE por 30 dias. O destaque Premium pode ser solicitado depois, em Minha Conta.":"Une fois les 50 places gratuites épuisées, chaque annonce coûte 1 500 CVE pour 30 jours. La mise en avant Premium peut être demandée ensuite dans Mon compte.",
     "Anúncio Normal — 1.500 CVE":"Annonce Standard — 1 500 CVE",
     "Publicação durante 30 dias":"Publication pendant 30 jours",
     "Anúncio Premium — 2.500 CVE":"Annonce Premium — 2 500 CVE",
@@ -937,7 +937,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "3. Tipo de anúncio e preço":"3. Tipo de anuncio y precio",
     "Os primeiros 50 anúncios Normais são gratuitos durante 3 meses a partir da publicação. Após esse período, a renovação custa 1.500 CVE por anúncio.":"Los primeros 50 anuncios Estándar son gratis durante 3 meses desde su publicación. Después, la renovación cuesta 1.500 CVE por anuncio.",
     "Durante a campanha, os destaques Premium são atribuídos gratuitamente pela administração a anúncios selecionados.":"Durante la campaña, la administración ofrece destacados Premium gratuitos a anuncios seleccionados.",
-    "Depois de esgotadas as 50 vagas gratuitas, cada anúncio Normal custa 1.500 CVE por 30 dias. O anúncio Premium custa 2.500 CVE por 30 dias.":"Cuando se agoten las 50 plazas gratuitas, el anuncio Estándar costará 1.500 CVE por 30 días y el Premium 2.500 CVE por 30 días.",
+    "Depois de esgotadas as 50 vagas gratuitas, cada anúncio custa 1.500 CVE por 30 dias. O destaque Premium pode ser solicitado depois, em Minha Conta.":"Cuando se agoten las 50 plazas gratuitas, cada anuncio costará 1.500 CVE por 30 días. El destacado Premium podrá solicitarse después desde Mi cuenta.",
     "Anúncio Normal — 1.500 CVE":"Anuncio Estándar — 1.500 CVE",
     "Publicação durante 30 dias":"Publicado durante 30 días",
     "Anúncio Premium — 2.500 CVE":"Anuncio Premium — 2.500 CVE",
@@ -1951,7 +1951,6 @@ export default function App() {
   const [phone, setPhone] = useState("");
   const [imageUrl, setImageUrl] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("free_launch");
-  const [publicationPlan, setPublicationPlan] = useState<"normal" | "premium">("normal");
   const [proofRef, setProofRef] = useState("");
   const [feedback, setFeedback] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -2222,7 +2221,7 @@ export default function App() {
     };
     const { data, error } = paymentMethod === "free_launch"
       ? await supabase.rpc("submit_listing", submitArgs)
-      : await supabase.rpc("submit_paid_listing", { ...submitArgs, p_is_featured: publicationPlan === "premium" });
+      : await supabase.rpc("submit_paid_listing", submitArgs);
 
     if (error) {
       const message = error.message.includes("CAMPAIGN_FULL_PAYMENT_NOT_AVAILABLE")
@@ -2276,7 +2275,6 @@ export default function App() {
       addAudit(`Anúncio ${newAd.id} submetido com pagamento por transferência pendente de validação.`);
     }
     setTitle("");
-    setPublicationPlan("normal");
     setPrice("");
     setDescription("");
     setProofRef("");
@@ -3408,15 +3406,11 @@ export default function App() {
                   </>
                 ) : (
                   <>
-                    <p style={{ margin: 0, color: "#B5C3D8", fontSize: ".82rem" }}>{t("Depois de esgotadas as 50 vagas gratuitas, cada anúncio Normal custa 1.500 CVE por 30 dias. O anúncio Premium custa 2.500 CVE por 30 dias.")}</p>
-                    <label style={{ display: "flex", alignItems: "center", gap: ".7rem", border: publicationPlan === "normal" ? "2px solid #60A5FA" : "1px solid rgba(148,163,184,.3)", borderRadius: 11, padding: ".85rem", cursor: "pointer" }}>
-                      <input type="radio" name="publicationPlan" value="normal" checked={publicationPlan === "normal"} onChange={() => setPublicationPlan("normal")} />
-                      <span style={{ display: "grid", gap: ".15rem" }}><strong style={{ color: "#F8FAFC" }}>{t("Anúncio Normal — 1.500 CVE")}</strong><span style={{ color: "#AFC0D6", fontSize: ".78rem" }}>{t("Publicação durante 30 dias")}</span></span>
-                    </label>
-                    <label style={{ display: "flex", alignItems: "center", gap: ".7rem", border: publicationPlan === "premium" ? "2px solid #D6B45A" : "1px solid rgba(148,163,184,.3)", borderRadius: 11, padding: ".85rem", cursor: "pointer" }}>
-                      <input type="radio" name="publicationPlan" value="premium" checked={publicationPlan === "premium"} onChange={() => setPublicationPlan("premium")} />
-                      <span style={{ display: "grid", gap: ".15rem" }}><strong style={{ color: "#FDE68A" }}>{t("Anúncio Premium — 2.500 CVE")}</strong><span style={{ color: "#AFC0D6", fontSize: ".78rem" }}>{t("Mais visibilidade e destaque durante 30 dias")}</span></span>
-                    </label>
+                    <p style={{ margin: 0, color: "#B5C3D8", fontSize: ".82rem" }}>{t("Depois de esgotadas as 50 vagas gratuitas, cada anúncio custa 1.500 CVE por 30 dias. O destaque Premium pode ser solicitado depois, em Minha Conta.")}</p>
+                    <div style={{ display: "grid", gap: ".15rem", border: "1px solid rgba(96,165,250,.38)", borderRadius: 11, padding: ".85rem" }}>
+                      <strong style={{ color: "#F8FAFC" }}>{t("Anúncio Normal — 1.500 CVE")}</strong>
+                      <span style={{ color: "#AFC0D6", fontSize: ".78rem" }}>{t("Publicação durante 30 dias")}</span>
+                    </div>
                     <p style={{ margin: 0, color: "#FDE68A", fontSize: ".78rem" }}>{t("Depois de submeter, aceda a Minha Conta para gerar o código CVC e efetuar a transferência. A publicação fica pendente até à confirmação do pagamento e moderação.")}</p>
                   </>
                 )}
