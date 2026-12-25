@@ -87,7 +87,7 @@ function baseEntry(
   };
 }
 
-const accommodationEntries = (accommodationDirectory as AccommodationRecord[]).map((item, index) =>
+const accommodationEntries = (accommodationDirectory as AccommodationRecord[]).filter((item) => item && typeof item === "object").map((item, index) =>
   baseEntry("accommodationDirectory", index, "accommodation", {
     name: item.name,
     island: item.island,
@@ -103,7 +103,7 @@ const accommodationEntries = (accommodationDirectory as AccommodationRecord[]).m
   }),
 );
 
-const restaurantEntries = (restaurantDirectory as RestaurantRecord[]).map((item, index) =>
+const restaurantEntries = (restaurantDirectory as RestaurantRecord[]).filter((item) => item && typeof item === "object").map((item, index) =>
   baseEntry("restaurantDirectory", index, "restaurant", {
     name: item.name,
     island: item.island,
@@ -120,7 +120,7 @@ const restaurantEntries = (restaurantDirectory as RestaurantRecord[]).map((item,
   }),
 );
 
-const transportEntries = (transportDirectory as TransportRecord[]).map((item, index) =>
+const transportEntries = (transportDirectory as TransportRecord[]).filter((item) => item && typeof item === "object").map((item, index) =>
   baseEntry("transportDirectory", index, "transport", {
     name: item.name,
     island: item.island,
@@ -145,7 +145,7 @@ const constructionSources: Array<[string, ConstructionDirectoryRecord[]]> = [
 ];
 
 const constructionEntries = constructionSources.flatMap(([sourceSet, records]) =>
-  records.map((item, index) =>
+  records.filter((item) => item && typeof item === "object").map((item, index) =>
     baseEntry(sourceSet, index, "construction", {
       name: item.name,
       island: item.island,
