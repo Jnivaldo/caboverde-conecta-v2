@@ -2572,6 +2572,10 @@ const externalPropertyEntries: NationalDirectoryEntry[] = [
 
 ];
 
+const safeNationalDirectoryMaster: NationalDirectoryEntry[] = nationalDirectoryMaster.filter(
+  (entry): entry is NationalDirectoryEntry => Boolean(entry) && typeof entry === "object",
+);
+
 const statusLabel = (entry: NationalDirectoryEntry | null | undefined) => {
   if (!entry) return "Por confirmar";
   if (entry.verificationStatus === "confirmed_directly") return "Confirmado diretamente";
@@ -2636,8 +2640,8 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
   const entries = useMemo(() => {
     const normalized = search.trim().toLocaleLowerCase("pt-PT");
     const categoryEntries = selectedKind === "property"
-      ? [...nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind), ...publicPropertyEntries, ...externalPropertyEntries]
-      : nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind);
+      ? [...safeNationalDirectoryMaster.filter((entry) => entry.kind === selectedKind), ...publicPropertyEntries, ...externalPropertyEntries]
+      : safeNationalDirectoryMaster.filter((entry) => entry.kind === selectedKind);
     return categoryEntries
       .filter((entry): entry is NationalDirectoryEntry => Boolean(entry))
       .filter(isPublicCatalogueEntry)
@@ -2649,8 +2653,8 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
   }, [selectedKind, search, island, municipality, propertyType, canAdmin, publicPropertyEntries]);
 
   const allForKind = selectedKind === "property"
-    ? [...nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind), ...publicPropertyEntries, ...externalPropertyEntries]
-    : nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind);
+    ? [...safeNationalDirectoryMaster.filter((entry) => entry.kind === selectedKind), ...publicPropertyEntries, ...externalPropertyEntries]
+    : safeNationalDirectoryMaster.filter((entry) => entry.kind === selectedKind);
   // Ignore malformed/empty records before reading island or municipality.
   const safeAllForKind = allForKind.filter((entry): entry is NationalDirectoryEntry => Boolean(entry));
   const hiddenCount = selectedKind === "property" ? 0 : safeAllForKind.length - safeAllForKind.filter(isPublicCatalogueEntry).length;
