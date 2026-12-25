@@ -2893,6 +2893,7 @@ export default function App() {
                 onChange={(e) => {
                   setCategory(e.target.value);
                   setSubcategory("");
+                  window.setTimeout(() => document.getElementById("public-listings-results")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
                 }}
                 style={inputStyle}
               >
@@ -3033,6 +3034,7 @@ export default function App() {
                     onClick={() => {
                       setCategory(selected ? "" : cat);
                       setSubcategory("");
+                      window.setTimeout(() => document.getElementById("public-listings-results")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
                     }}
                     style={{
                       padding: "0.46rem 0.9rem",
