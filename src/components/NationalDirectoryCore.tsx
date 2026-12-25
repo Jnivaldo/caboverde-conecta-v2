@@ -13,6 +13,11 @@ type PublicPropertyListing = {
 };
 
 const safeText = (value: unknown): string => typeof value === "string" ? value : "";
+const isNationalDirectoryEntry = (entry: unknown): entry is NationalDirectoryEntry =>
+  typeof entry === "object" &&
+  entry !== null &&
+  typeof (entry as NationalDirectoryEntry).kind === "string" &&
+  typeof (entry as NationalDirectoryEntry).category === "string";
 const normalizePropertyCategory = (value: unknown): string => safeText(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLocaleLowerCase("pt-PT");
 
 type Props = {
@@ -2610,7 +2615,14 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
     (entry!.verificationStatus === "source_published" && (entry!.kind !== "transport" || entry!.suggestedPublicVisibility)));
 
   const selectedCategory = CORE_CATEGORIES.find((item) => item.kind === selectedKind) ?? CORE_CATEGORIES[0];
-  const publicPropertyEntries = useMemo<NationalDirectoryEntry[]>(() => listings
+  const sourceListings = Array.isArray(listings) ? listings : [];
+  const validMasterEntries = Array.isArray(nationalDirectoryMaster)
+    ? nationalDirectoryMaster.filter(isNationalDirectoryEntry)
+    : [];
+  const validExternalPropertyEntries = Array.isArray(externalPropertyEntries)
+    ? externalPropertyEntries.filter(isNationalDirectoryEntry)
+    : [];
+  const publicPropertyEntries = useMemo<NationalDirectoryEntry[]>(() => sourceListings
     .filter((item) => item && item.listingStatus === "published" && /^(imoveis?|imobiliaria)(?:\b|$)/.test(normalizePropertyCategory(item.category)))
     .map((item) => ({
       sourceRecordId: `marketplace:${item.id}`,
@@ -2636,8 +2648,8 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
   const entries = useMemo(() => {
     const normalized = search.trim().toLocaleLowerCase("pt-PT");
     const categoryEntries = selectedKind === "property"
-      ? [...nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind), ...publicPropertyEntries, ...externalPropertyEntries]
-      : nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind);
+      ? [...validMasterEntries.filter((entry) => entry.kind === selectedKind), ...publicPropertyEntries.filter(isNationalDirectoryEntry), ...validExternalPropertyEntries]
+      : validMasterEntries.filter((entry) => entry.kind === selectedKind);
     return categoryEntries
       .filter((entry): entry is NationalDirectoryEntry => Boolean(entry))
       .filter(isPublicCatalogueEntry)
@@ -2649,10 +2661,10 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
   }, [selectedKind, search, island, municipality, propertyType, canAdmin, publicPropertyEntries]);
 
   const allForKind = selectedKind === "property"
-    ? [...nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind), ...publicPropertyEntries, ...externalPropertyEntries]
-    : nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind);
-  // Ignore malformed/empty records before reading island or municipality.
-  const safeAllForKind = allForKind.filter((entry): entry is NationalDirectoryEntry => Boolean(entry));
+    ? [...validMasterEntries.filter((entry) => entry.kind === selectedKind), ...publicPropertyEntries.filter(isNationalDirectoryEntry), ...validExternalPropertyEntries]
+    : validMasterEntries.filter((entry) => entry.kind === selectedKind);
+  // Only validated records may reach filters, category selectors, or cards.
+  const safeAllForKind = allForKind.filter(isNationalDirectoryEntry);
   const hiddenCount = selectedKind === "property" ? 0 : safeAllForKind.length - safeAllForKind.filter(isPublicCatalogueEntry).length;
   const islands: string[] = Array.from(
     new Set<string>(
@@ -2721,7 +2733,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
           </select>
           {selectedKind === "property" && <select aria-label="Filtrar por tipo de imóvel" value={propertyType} onChange={(event) => { setPropertyType(event.target.value); setVisibleCount(12); }} style={{ width: "100%", minWidth: 0, border: "1px solid rgba(148,163,184,.28)", borderRadius: 10, background: "#0B1424", color: "#F8FAFC", padding: ".72rem .65rem" }}>
             <option value="">Todos os tipos de imóvel</option>
-            {Array.from(new Set(allForKind.map((entry) => entry.category).filter(Boolean))).sort((a, b) => a.localeCompare(b, "pt")).map((type) => <option key={type} value={type}>{type}</option>)}
+            {Array.from(new Set(safeAllForKind.map((entry) => entry.category).filter(Boolean))).sort((a, b) => a.localeCompare(b, "pt")).map((type) => <option key={type} value={type}>{type}</option>)}
           </select>}
         </div>
 
