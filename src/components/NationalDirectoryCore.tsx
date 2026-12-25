@@ -63,6 +63,63 @@ const CORE_CATEGORIES = [
   },
 ] as const;
 
+const externalPropertyEntries: NationalDirectoryEntry[] = [
+  {
+    sourceRecordId: "external:imoveis-cv:ribeira-juliao-sv",
+    sourceSet: "externalPropertyListings",
+    kind: "property",
+    name: "Terreno em Ribeira Julião",
+    category: "Terreno",
+    island: "São Vicente",
+    municipality: "Mindelo",
+    location: "Ribeira Julião",
+    description: "Terreno com cerca de 225 m². A página de origem descreve potencial para projeto residencial. Confirme documentação, condições de construção e disponibilidade diretamente com o anunciante.",
+    phone: "", whatsapp: "", email: "", website: "",
+    sourceUrl: "https://www.imoveis.cv/property/cmw8golfg000006le65wdcq4w",
+    sourceLabel: "Anúncio externo · imoveis.CV",
+    verificationNote: "Referência consultada em 25/12/2026. Disponibilidade e condições não verificadas pelo CaboVerde Conecta.",
+    verificationStatus: "source_published",
+    suggestedPublicVisibility: true,
+    sourceMetadata: { area: "225 m²", price: "30 000 € (valor apresentado pela fonte)", external: true },
+  },
+  {
+    sourceRecordId: "external:imoveis-cv:sao-domingos-santiago",
+    sourceSet: "externalPropertyListings",
+    kind: "property",
+    name: "Terreno à venda em São Domingos",
+    category: "Terreno",
+    island: "Santiago",
+    municipality: "São Domingos",
+    location: "São Domingos",
+    description: "Terreno com 2.000 m², apresentado para projeto residencial ou turístico. Confirme a situação legal, o uso permitido e a disponibilidade diretamente na fonte.",
+    phone: "", whatsapp: "", email: "", website: "",
+    sourceUrl: "https://www.imoveis.cv/property/5cxjfznh-terreno-sao-domingos-santiago",
+    sourceLabel: "Anúncio externo · imoveis.CV",
+    verificationNote: "Referência consultada em 25/12/2026. Disponibilidade e condições não verificadas pelo CaboVerde Conecta.",
+    verificationStatus: "source_published",
+    suggestedPublicVisibility: true,
+    sourceMetadata: { area: "2.000 m²", price: "9 000 000 CVE (valor apresentado pela fonte)", external: true },
+  },
+  {
+    sourceRecordId: "external:imoveis-cv:assomada-santiago",
+    sourceSet: "externalPropertyListings",
+    kind: "property",
+    name: "Lote de terreno em Assomada",
+    category: "Terreno",
+    island: "Santiago",
+    municipality: "Santa Catarina",
+    location: "Achada Riba, Assomada",
+    description: "Lote com 567 m², descrito pela fonte como próximo de lojas, mercado municipal e estrada principal. Confirme localização exata, documentação e disponibilidade.",
+    phone: "", whatsapp: "", email: "", website: "",
+    sourceUrl: "https://www.imoveis.cv/property/frnu884d-terreno-assomada-santiago",
+    sourceLabel: "Anúncio externo · imoveis.CV",
+    verificationNote: "Referência consultada em 25/12/2026. Disponibilidade e condições não verificadas pelo CaboVerde Conecta.",
+    verificationStatus: "source_published",
+    suggestedPublicVisibility: true,
+    sourceMetadata: { area: "567 m²", price: "9 000 000 CVE (valor apresentado pela fonte)", external: true },
+  },
+];
+
 const statusLabel = (entry: NationalDirectoryEntry) => {
   if (entry.verificationStatus === "confirmed_directly") return "Confirmado diretamente";
   if (entry.verificationStatus === "source_published") return "Fonte pública · confirmar atualidade";
@@ -108,7 +165,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
   const entries = useMemo(() => {
     const normalized = search.trim().toLocaleLowerCase("pt-PT");
     const categoryEntries = selectedKind === "property"
-      ? [...nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind), ...publicPropertyEntries]
+      ? [...nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind), ...publicPropertyEntries, ...externalPropertyEntries]
       : nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind);
     return categoryEntries
       .filter(isPublicCatalogueEntry)
@@ -120,7 +177,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
   }, [selectedKind, search, island, municipality, propertyType, canAdmin, publicPropertyEntries]);
 
   const allForKind = selectedKind === "property"
-    ? [...nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind), ...publicPropertyEntries]
+    ? [...nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind), ...publicPropertyEntries, ...externalPropertyEntries]
     : nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind);
   const hiddenCount = selectedKind === "property" ? 0 : allForKind.length - allForKind.filter(isPublicCatalogueEntry).length;
   const islands: string[] = Array.from(
@@ -162,7 +219,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
                   {item.title}
                 </span>
                 <span className="national-directory-category-subtitle" style={{ display: "block", color: "#B8C6D9", fontSize: ".76rem", lineHeight: 1.45, fontWeight: 500 }}>{item.subtitle}</span>
-                <span className="national-directory-category-count" style={{ display: "inline-flex", alignItems: "center", marginTop: ".12rem", color: "#DCE7F5", fontSize: ".68rem", lineHeight: 1.2, fontWeight: 750, padding: ".3rem .52rem", borderRadius: 999, background: "rgba(148,163,184,.12)", border: "1px solid rgba(203,213,225,.16)" }}>{item.kind === "property" ? publicPropertyEntries.length : item.count} {item.kind === "property" ? "anúncios publicados" : "referências pesquisadas"}</span>
+                <span className="national-directory-category-count" style={{ display: "inline-flex", alignItems: "center", marginTop: ".12rem", color: "#DCE7F5", fontSize: ".68rem", lineHeight: 1.2, fontWeight: 750, padding: ".3rem .52rem", borderRadius: 999, background: "rgba(148,163,184,.12)", border: "1px solid rgba(203,213,225,.16)" }}>{item.kind === "property" ? publicPropertyEntries.length + externalPropertyEntries.length : item.count} {item.kind === "property" ? "oportunidades encontradas" : "referências pesquisadas"}</span>
               </span>
             </button>
           );
@@ -173,7 +230,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".7rem", flexWrap: "wrap", marginBottom: ".75rem" }}>
           <div>
             <h3 style={{ color: "#F8FAFC", fontSize: "1.12rem", margin: 0, fontWeight: 800 }}>{selectedCategory.title}</h3>
-            <p style={{ color: "#94A3B8", fontSize: ".78rem", margin: ".2rem 0 0" }}>{selectedKind === "property" ? "Anúncios imobiliários publicados no CaboVerde Conecta" : "Referências públicas aprovadas para consulta"}</p>
+            <p style={{ color: "#94A3B8", fontSize: ".78rem", margin: ".2rem 0 0" }}>{selectedKind === "property" ? "Anúncios próprios e oportunidades de fontes externas" : "Referências públicas aprovadas para consulta"}</p>
           </div>
           <span style={{ color: "#DCE7F5", fontSize: ".78rem", fontWeight: 750 }}>{entries.length} {canAdmin ? "registos na lista" : "fichas disponíveis"}</span>
         </div>
@@ -203,16 +260,16 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
                   <h4 style={{ color: "#FF7777", fontSize: "clamp(1.22rem, 4.2vw, 1.48rem)", lineHeight: 1.2, margin: 0, fontWeight: 950, letterSpacing: "-.025em", overflowWrap: "anywhere" }}>{entry.name}</h4>
                   <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: ".45rem" }}>
                     <span style={{ color: "#F8FAFC", background: "rgba(148,163,184,.2)", border: "1px solid rgba(203,213,225,.48)", borderRadius: 999, padding: ".3rem .62rem", fontSize: ".78rem", fontWeight: 850 }}>{entry.category}</span>
-                    <span style={{ color: entry.verificationStatus === "confirmed_directly" ? "#A7F3D0" : "#FDE68A", background: entry.verificationStatus === "confirmed_directly" ? "rgba(16,185,129,.15)" : "rgba(245,158,11,.15)", border: "1px solid currentColor", borderRadius: 999, padding: ".3rem .62rem", fontSize: ".72rem", fontWeight: 900 }}>{entry.verificationStatus === "confirmed_directly" ? "✓ Confirmado" : entry.verificationStatus === "source_published" ? "Fonte pública" : "Por confirmar"}</span>
+                    <span style={{ color: entry.verificationStatus === "confirmed_directly" ? "#A7F3D0" : "#FDE68A", background: entry.verificationStatus === "confirmed_directly" ? "rgba(16,185,129,.15)" : "rgba(245,158,11,.15)", border: "1px solid currentColor", borderRadius: 999, padding: ".3rem .62rem", fontSize: ".72rem", fontWeight: 900 }}>{entry.verificationStatus === "confirmed_directly" ? "✓ Confirmado" : entry.sourceSet === "externalPropertyListings" ? "Anúncio externo · confirmar" : entry.verificationStatus === "source_published" ? "Fonte pública" : "Por confirmar"}</span>
                   </div>
                 </div>
                 <div style={{ marginTop: ".25rem", padding: ".3rem .5rem", borderRadius: 9, border: "1px solid rgba(125,211,252,.32)", background: "rgba(14,116,144,.14)" }}>
                   <div style={{ color: "#7DD3FC", fontSize: ".66rem", fontWeight: 900, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: ".05rem" }}>Localização</div>
                   <p style={{ color: "#F1F5F9", fontSize: ".98rem", fontWeight: 850, lineHeight: 1.18, margin: 0 }}>{[entry.municipality, entry.island].filter(Boolean).join(" · ") || entry.location || "Cabo Verde"}</p>{(entry.location || entry.municipality || entry.island) && <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([entry.location, entry.municipality, entry.island, "Cabo Verde"].filter(Boolean).join(", "))}`} target="_blank" rel="noopener noreferrer" aria-label={`Ver ${entry.name} no Google Maps`} style={{ display: "inline-flex", alignItems: "center", gap: 4, marginTop: ".08rem", color: "#93C5FD", fontSize: ".72rem", fontWeight: 750, textDecoration: "none", opacity: .9 }}>⌖ Ver no Google Maps ↗</a>}
                 </div>
-                {typeof entry.sourceMetadata.price === "string" && <p style={{ color: "#FDE68A", fontSize: ".92rem", fontWeight: 900, margin: ".45rem 0 0" }}>{entry.sourceMetadata.price}</p>}
+                {typeof entry.sourceMetadata.price === "string" && <p style={{ color: "#FDE68A", fontSize: ".92rem", fontWeight: 900, margin: ".45rem 0 0" }}>{entry.sourceMetadata.price}</p>}{typeof entry.sourceMetadata.area === "string" && <p style={{ color: "#CBD5E1", fontSize: ".76rem", fontWeight: 750, margin: ".25rem 0 0" }}>Área: {entry.sourceMetadata.area}</p>}
                 {entry.description && <p style={{ color: "#E2E8F0", fontSize: ".88rem", lineHeight: 1.55, margin: ".65rem 0" }}>{entry.description}</p>}
-                {typeof entry.sourceMetadata.listingId === "string" && <button type="button" onClick={() => onOpenListing?.(String(entry.sourceMetadata.listingId))} style={{ width: "100%", marginTop: ".35rem", border: "1px solid rgba(56,214,160,.5)", borderRadius: 9, padding: ".65rem .8rem", background: "rgba(56,214,160,.12)", color: "#A7F3D0", fontWeight: 850, cursor: "pointer" }}>Ver anúncio completo →</button>}
+                {typeof entry.sourceMetadata.listingId === "string" && <button type="button" onClick={() => onOpenListing?.(String(entry.sourceMetadata.listingId))} style={{ width: "100%", marginTop: ".35rem", border: "1px solid rgba(56,214,160,.5)", borderRadius: 9, padding: ".65rem .8rem", background: "rgba(56,214,160,.12)", color: "#A7F3D0", fontWeight: 850, cursor: "pointer" }}>Ver anúncio completo →</button>}{entry.sourceSet === "externalPropertyListings" && entry.sourceUrl && <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer" style={{ display: "block", width: "100%", boxSizing: "border-box", textAlign: "center", marginTop: ".35rem", border: "1px solid rgba(125,211,252,.45)", borderRadius: 9, padding: ".65rem .8rem", background: "rgba(14,116,144,.14)", color: "#BAE6FD", fontWeight: 850, textDecoration: "none" }}>Ver anúncio na fonte ↗</a>}
                 {entry.phone && <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: ".35rem", margin: ".4rem 0", padding: ".42rem .6rem", borderRadius: 10, background: "rgba(16,185,129,.13)", border: "1px solid rgba(52,211,153,.45)" }}>
                   <span style={{ color: "#A7F3D0", fontSize: ".72rem", fontWeight: 900, textTransform: "uppercase", letterSpacing: ".05em" }}>Contacto publicado</span>
                   <a href={`tel:${entry.phone.replace(/[^+\d]/g, "")}`} style={{ color: "#FFFFFF", fontSize: "1.08rem", fontWeight: 950, letterSpacing: ".015em", textDecoration: "none" }}>{entry.phone}</a>
@@ -243,12 +300,12 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
         ) : (
           <div style={{ border: "1px dashed rgba(148,163,184,.28)", borderRadius: 12, padding: "1rem", background: "rgba(255,255,255,.025)" }}>
             <strong style={{ display: "block", color: "#F8FAFC", fontSize: ".9rem" }}>{selectedKind === "property" ? "Estamos a reunir mais oportunidades imobiliárias em Cabo Verde." : canAdmin ? "Não há registos públicos que correspondam aos filtros." : "Esta categoria está em preparação editorial."}</strong>
-            <p style={{ color: "#B5C3D8", fontSize: ".8rem", lineHeight: 1.55, margin: ".35rem 0 0" }}>{selectedKind === "property" ? `${publicPropertyEntries.length} anúncios imobiliários publicados no Marketplace estão disponíveis nesta categoria.` : canAdmin ? "Experimente outra pesquisa ou ilha." : `${hiddenCount} referências já foram pesquisadas. Estamos a confirmar a informação antes de as disponibilizar publicamente.`}</p>
+            <p style={{ color: "#B5C3D8", fontSize: ".8rem", lineHeight: 1.55, margin: ".35rem 0 0" }}>{selectedKind === "property" ? `${publicPropertyEntries.length} anúncios do Marketplace e ${externalPropertyEntries.length} referências externas estão disponíveis nesta categoria.` : canAdmin ? "Experimente outra pesquisa ou ilha." : `${hiddenCount} referências já foram pesquisadas. Estamos a confirmar a informação antes de as disponibilizar publicamente.`}</p>
           </div>
         )}
 
         {entries.length > visibleCount && <button type="button" onClick={() => setVisibleCount((current) => Math.min(current + 12, entries.length))} style={{ display: "block", width: "100%", marginTop: ".85rem", padding: ".75rem 1rem", borderRadius: 10, border: "1px solid rgba(56,214,160,.45)", background: "rgba(56,214,160,.09)", color: "#A7F3D0", fontWeight: 800, cursor: "pointer" }}>Mostrar mais 12 referências ({visibleCount} de {entries.length})</button>}
-        {entries.length > 0 && <p style={{ color: "#94A3B8", fontSize: ".72rem", margin: ".55rem 0 0" }}>Catálogo nacional · {entries.length} anúncios nesta categoria. Confirme sempre a disponibilidade e as condições diretamente com o anunciante.</p>}
+        {entries.length > 0 && <p style={{ color: "#94A3B8", fontSize: ".72rem", margin: ".55rem 0 0" }}>Catálogo nacional · {entries.length} resultados nesta categoria. Confirme sempre a disponibilidade e as condições diretamente com o anunciante ou com a fonte original.</p>}
         {selectedKind === "property" && <div style={{ marginTop: "1rem", padding: ".9rem", border: "1px solid rgba(125,211,252,.22)", borderRadius: 13, background: "linear-gradient(145deg,rgba(14,116,144,.12),rgba(30,41,59,.24))" }}>
           <h4 style={{ color: "#F8FAFC", fontSize: ".95rem", fontWeight: 850, margin: "0 0 .3rem" }}>Mais oportunidades imobiliárias em Cabo Verde</h4>
           <p style={{ color: "#B8C6D9", fontSize: ".76rem", lineHeight: 1.5, margin: "0 0 .7rem" }}>Enquanto o catálogo próprio cresce, consulte também estes portais e agências independentes. Os anúncios externos não são publicados nem geridos pelo CaboVerde Conecta.</p>
