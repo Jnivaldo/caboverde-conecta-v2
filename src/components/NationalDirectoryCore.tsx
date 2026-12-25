@@ -1858,6 +1858,18 @@ const externalPropertyEntries: NationalDirectoryEntry[] = [
     sourceMetadata: { area: "225 m²", price: "Sob consulta", external: true },
   },
   {
+    sourceRecordId: "external:portaaberta:praia-palmarejo-grande-land-216m2-pa-2026-032",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Terreno em Palmarejo Grande – 216 m²",
+    category: "Terreno", island: "Santiago", municipality: "Praia", location: "Palmarejo Grande, Praia, Santiago",
+    description: "Terreno com 216 m² em Palmarejo Grande, numa zona em crescimento. A ficha da agência indica seis pisos aprovados para construção e apresenta o imóvel como adequado a investimento ou desenvolvimento de edifício residencial/comercial. Preço sob consulta. Confirme a validade das aprovações, os parâmetros urbanísticos, a documentação e a disponibilidade diretamente com a agência.",
+    phone: "+238 975 91 91", whatsapp: "+238 994 11 11", email: "", website: "https://imobiliariaportaaberta.cv",
+    sourceUrl: "https://imobiliariaportaaberta.cv/imovel-venda-terreno-6213753",
+    sourceLabel: "Anúncio externo · Porta Aberta",
+    verificationNote: "Referência PA 2026 032; ficha individual consultada em 25/12/2026. A fonte indica seis pisos aprovados; confirmar cópias, validade e condições junto da agência e das entidades competentes.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "216 m²", price: "Sob consulta", external: true },
+  },
+  {
     sourceRecordId: "external:ccore:maio-morro-land-475m2-rom-lote-maio",
     sourceSet: "externalPropertyListings", kind: "property", name: "Lote de 475 m² para habitação multifamiliar em Morro",
     category: "Terreno", island: "Maio", municipality: "Maio", location: "Morro, Ilha do Maio",
