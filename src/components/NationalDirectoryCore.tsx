@@ -2544,6 +2544,31 @@ const externalPropertyEntries: NationalDirectoryEntry[] = [
     sourceMetadata: { area: "3.000 m²", price: "180.000.000 CVE (valor apresentado pela fonte)", external: true },
   },
 
+  {
+    sourceRecordId: "external:sigma:praia-terra-branca-vivenda-t3-s116-2-230",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Moradia T3 em Terra Branca – em fase de acabamento",
+    category: "Moradia", island: "Santiago", municipality: "Praia", location: "Terra Branca, estrada de acesso à Várzea, Praia",
+    description: "Moradia T3 anunciada pela SIGMA, com 180 m², rés-do-chão em fase de acabamento. A ficha descreve sala comum, cozinha, estendal, suíte, dois quartos e casa de banho comum. Confirme o estado atual da obra, documentação e disponibilidade diretamente com a agência.",
+    phone: "", whatsapp: "", email: "", website: "",
+    sourceUrl: "https://www.sigma.cv/imovel/vivenda-t3-terra-branca-2/",
+    sourceLabel: "Anúncio externo · SIGMA",
+    verificationNote: "Ficha consultada em 25/12/2026; resultado atualizado nos últimos dias. Confirmar estado da obra, preço e disponibilidade com a agência.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "180 m²", price: "5.500.000 CVE (valor apresentado pela fonte)", external: true },
+  },
+  {
+    sourceRecordId: "external:sigma:praia-achada-santo-antonio-moradia-s116-2-451",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Moradia de uso misto em Achada Santo António",
+    category: "Moradia / Comercial", island: "Santiago", municipality: "Praia", location: "Achada Santo António, Praia",
+    description: "Imóvel de dois pisos anunciado pela SIGMA, com 108 m², cinco quartos e duas casas de banho. O rés-do-chão inclui espaço aberto para comércio, cozinha, dois quartos, dois quintais e varanda; o primeiro piso inclui sala, cozinha, dois quartos, suíte e varanda. Confirme a distribuição, documentação e disponibilidade diretamente com a agência.",
+    phone: "", whatsapp: "", email: "", website: "",
+    sourceUrl: "https://www.sigma.cv/imovel/moradia-em-achada-santo-antonio-4/",
+    sourceLabel: "Anúncio externo · SIGMA",
+    verificationNote: "Ficha consultada em 25/12/2026; página atualizada no último mês. Confirmar preço e disponibilidade com a agência.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "108 m²", price: "12.000.000 CVE (valor apresentado pela fonte)", external: true },
+  },
+
 ];
 
 const statusLabel = (entry: NationalDirectoryEntry | null | undefined) => {
