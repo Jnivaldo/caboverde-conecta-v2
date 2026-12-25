@@ -164,6 +164,15 @@ const offers: BankOffer[] = [
     url: "https://www.caixa.cv/emigrants/credits?l=cv", checkedAt: "19/12/2026",
   },
   {
+    bankId: "caixa", purposeId: "emigrantes", title: "Crédito Habitação Emigrante Caixa",
+    rate: "TAN e TAEG não apresentadas na página pública consultada; solicitar FIN e preçário atualizado.",
+    amount: "Possibilidade de financiamento até 100% do valor, condicionada à taxa de esforço e aprovação.",
+    term: "Até 30 anos.",
+    conditions: "Destinado a emigrantes. A página pede declaração de emigrante, comprovativos de emprego e rendimento no exterior, extratos e recibos dos últimos 3 meses e prova de transferência mensal para pagamento das prestações. O imóvel e o processo ficam sujeitos à análise documental e de risco.",
+    costs: "Confirmar taxa, comissões, seguros, impostos, garantias e condições finais diretamente com a Caixa antes de assumir qualquer compromisso.",
+    url: "https://www.caixa.cv/emigrants/credits?l=cv", checkedAt: "25/12/2026",
+  },
+  {
     bankId: "caixa", purposeId: "agricola", title: "Crédito Investimento Caixa — setor primário",
     rate: "Não indicada na página pública consultada.",
     amount: "Em regra, até 70% do investimento global do projeto.",
