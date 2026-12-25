@@ -34,9 +34,20 @@ export default function HomeSearchSpotlight({
   const t = (value: string) => language === "pt" ? value : translations[language]?.[value] ?? value;
   const popularCategories = QUICK_CATEGORIES.filter((item) => categories.includes(item));
 
+  function scrollToResults() {
+    window.setTimeout(() => {
+      document.getElementById("public-listings-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 50);
+  }
+
+  function chooseCategory(value: string) {
+    setCategory(value);
+    scrollToResults();
+  }
+
   function submitSearch(event: React.FormEvent) {
     event.preventDefault();
-    document.getElementById("public-listings-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollToResults();
   }
 
   return (
@@ -85,7 +96,7 @@ export default function HomeSearchSpotlight({
           onChange={(event) => setQuery(event.target.value)}
           placeholder={t("Ex.: apartamento na Praia, eletricista, Toyota...")}
         />
-        <select className="home-search-select" aria-label={t("Pesquisar por categoria")} value={category} onChange={(event) => setCategory(event.target.value)}>
+        <select className="home-search-select" aria-label={t("Pesquisar por categoria")} value={category} onChange={(event) => chooseCategory(event.target.value)}>
           <option value="">{t("Todas as categorias")}</option>
           {categories.map((item) => <option key={item} value={item}>{item}</option>)}
         </select>
@@ -98,7 +109,7 @@ export default function HomeSearchSpotlight({
       <div className="home-search-quick" aria-label={t("Categorias populares")}>
         <span className="home-search-quick-label">{t("Mais procurados:")}</span>
         {popularCategories.map((item) => (
-          <button key={item} type="button" className="home-search-chip" aria-pressed={category === item} onClick={() => setCategory(category === item ? "" : item)}>{t(item)}</button>
+          <button key={item} type="button" className="home-search-chip" aria-pressed={category === item} onClick={() => chooseCategory(category === item ? "" : item)}>{t(item)}</button>
         ))}
       </div>
     </section>
