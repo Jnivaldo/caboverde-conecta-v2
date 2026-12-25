@@ -5,17 +5,18 @@ type Props = {
   title?: string;
 };
 
-type State = { hasError: boolean };
+type State = { hasError: boolean; errorMessage: string; componentStack: string };
 
 export default class AdminErrorBoundary extends React.Component<Props, State> {
-  state: State = { hasError: false };
+  state: State = { hasError: false, errorMessage: "", componentStack: "" };
 
-  static getDerivedStateFromError(): State {
-    return { hasError: true };
+  static getDerivedStateFromError(error: Error): Partial<State> {
+    return { hasError: true, errorMessage: `${error.name}: ${error.message}` };
   }
 
   componentDidCatch(error: Error, info: React.ErrorInfo) {
-    console.error("Falha isolada no painel administrativo:", error, info.componentStack);
+    console.error("Erro capturado pelo limite global da aplicação:", error, info.componentStack);
+    this.setState({ componentStack: info.componentStack || "Pilha de componentes indisponível." });
   }
 
   render() {
@@ -35,6 +36,10 @@ export default class AdminErrorBoundary extends React.Component<Props, State> {
           <p style={{ margin: "0 0 .8rem", color: "#CBD5E1", lineHeight: 1.5 }}>
             O restante do site continua disponível. Atualize a página para tentar carregar novamente esta área.
           </p>
+          <details style={{ margin: "0 0 .9rem", color: "#FCA5A5", fontSize: ".78rem", textAlign: "left" }}>
+            <summary style={{ cursor: "pointer", fontWeight: 700 }}>Detalhes técnicos para diagnóstico</summary>
+            <pre style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", maxHeight: 220, overflow: "auto", padding: ".7rem", borderRadius: 8, background: "#0B1220", color: "#F8FAFC" }}>{this.state.errorMessage}\n{this.state.componentStack}</pre>
+          </details>
           <button type="button" onClick={() => window.location.reload()} style={{
             border: 0, borderRadius: 9, padding: ".65rem .9rem",
             background: "#2563EB", color: "#fff", fontWeight: 750, cursor: "pointer",
