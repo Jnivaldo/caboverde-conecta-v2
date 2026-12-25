@@ -2304,6 +2304,43 @@ const externalPropertyEntries: NationalDirectoryEntry[] = [
     verificationStatus: "source_published", suggestedPublicVisibility: true,
     sourceMetadata: { area: "200 m²", price: "3 000 000 CVE", external: true },
   },
+
+  {
+    sourceRecordId: "external:contina:maio-zona-shell-land-176m2",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Terreno na Zona Shell – 176 m²",
+    category: "Terreno", island: "Maio", municipality: "Porto Inglês", location: "Zona Shell, Porto Inglês, Maio",
+    description: "Terreno de 176 m² para construção residencial na Zona Shell, Ilha do Maio. A ficha individual da Contina apresenta preço de 15.000 €. Confirme localização exata, ligação às redes, documentação e disponibilidade diretamente com a agência.",
+    phone: "+238 910 02 21", whatsapp: "+238 910 02 21", email: "continacondominio@gmail.com", website: "https://continasilva.com",
+    sourceUrl: "https://continasilva.com/property/terreno-a-venda-perfeito-para-construcao-de-residencial-2/",
+    sourceLabel: "Anúncio externo · Contina Administração de Condomínios",
+    verificationNote: "Ficha individual consultada em 25/12/2026; publicada em 02/09/2025 e marcada como aberta na página. Confirmar disponibilidade e condições com a agência.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "176 m²", price: "15 000 €", external: true },
+  },
+  {
+    sourceRecordId: "external:imomaio:ponta-preta-building-plot-352sqm-12315",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Terreno para construção em Ponta Preta – 352 m²",
+    category: "Terreno", island: "Maio", municipality: "Porto Inglês", location: "Ponta Preta, Vila do Maio, Maio",
+    description: "Lote de 352 m² numa zona residencial de Ponta Preta, próximo do centro da Vila do Maio. A ficha indica possibilidade de construção de edifício com dois pisos. Preço anunciado: 40.000 €. Confirme orientação, parâmetros urbanísticos, documentação e disponibilidade diretamente com a Imo Maio.",
+    phone: "+33 6 72 83 56 28", whatsapp: "+33 6 72 83 56 28", email: "dg@imomaio.com", website: "https://imomaio.com",
+    sourceUrl: "https://imomaio.com/proprietes/ground/a-vendre-en/vila-do-maio-en/ponta-preta-en/building-plot-352sqm-ponta-preta/?lang=en",
+    sourceLabel: "Anúncio externo · Imo Maio",
+    verificationNote: "Ficha individual consultada em 25/12/2026. Área e preço conforme a publicação; disponibilidade não confirmada pelo CaboVerde Conecta.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "352 m²", price: "40 000 €", external: true },
+  },
+  {
+    sourceRecordId: "external:imomaio:ponta-preta-good-sized-plot-400sqm-8388",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Terreno de 400 m² em Ponta Preta",
+    category: "Terreno", island: "Maio", municipality: "Porto Inglês", location: "Ponta Preta, Vila do Maio, Maio",
+    description: "Terreno de 400 m² com dimensões indicadas de 20 × 20 metros, em frente à residência Ponta Preta Village. A ficha refere disponibilidade de água, eletricidade e internet e potencial de construção até dois pisos e terraço de cobertura. Preço anunciado: 22.500 €. Confirme parâmetros urbanísticos, documentação e disponibilidade diretamente com a Imo Maio.",
+    phone: "+33 6 72 83 56 28", whatsapp: "+33 6 72 83 56 28", email: "dg@imomaio.com", website: "https://imomaio.com",
+    sourceUrl: "https://imomaio.com/proprietes/terrain/avendre/vila-do-maio/ponta-preta/parcelle-de-bonne-taille/",
+    sourceLabel: "Anúncio externo · Imo Maio",
+    verificationNote: "Ficha individual consultada em 25/12/2026. Área e preço conforme a publicação; disponibilidade não confirmada pelo CaboVerde Conecta.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "400 m²", price: "22 500 €", external: true },
+  },
 ];
 
 const statusLabel = (entry: NationalDirectoryEntry) => {
