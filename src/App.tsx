@@ -1847,12 +1847,25 @@ export default function App() {
   // Filtros públicos (apenas anúncios publicados)
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
+  const [scrollToMarketplaceAfterGuide, setScrollToMarketplaceAfterGuide] = useState(false);
   const [subcategory, setSubcategory] = useState("");
   const [island, setIsland] = useState("");
   const [municipality, setMunicipality] = useState("");
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
   const [sortOrder, setSortOrder] = useState("newest");
+  useEffect(() => {
+    if (tab !== "home" || !scrollToMarketplaceAfterGuide) return;
+    const timer = window.setTimeout(() => {
+      const target = document.getElementById("public-listings-results");
+      if (target) {
+        const top = target.getBoundingClientRect().top + window.scrollY - 96;
+        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      }
+      setScrollToMarketplaceAfterGuide(false);
+    }, 450);
+    return () => window.clearTimeout(timer);
+  }, [tab, scrollToMarketplaceAfterGuide]);
   const [lightbox, setLightbox] = useState<{ src: string; title: string; images: { id: string; url: string }[]; index: number } | null>(null);
   const lightboxTouchStartRef = useRef<{ x: number; y: number } | null>(null);
   const [selectedListing, setSelectedListing] = useState<Listing | null>(null);
@@ -3165,10 +3178,8 @@ export default function App() {
               setMunicipality("");
               setMinPrice("");
               setMaxPrice("");
+              setScrollToMarketplaceAfterGuide(true);
               setTab("home");
-              window.setTimeout(() => {
-                document.getElementById("public-listings-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
-              }, 180);
             }}
             onPublish={() => { setCategory("Turismo e Experiências"); setSubcategory(""); setTab("publish"); }}
           />
