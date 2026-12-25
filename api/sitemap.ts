@@ -1,6 +1,6 @@
 declare const process: { env: Record<string, string | undefined> };
 
-type SitemapListing = { id: string; created_at?: string | null; updated_at?: string | null };
+type SitemapListing = { id: string; created_at?: string | null };
 
 const escapeXml = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
@@ -18,15 +18,15 @@ export default async function handler(req: any, res: any) {
   }
 
   const query = new URLSearchParams({
-    select: "id,created_at,updated_at",
+    select: "id,created_at",
     listing_status: "eq.published",
     or: `(expires_at.is.null,expires_at.gt.${new Date().toISOString()})`,
-    order: "updated_at.desc",
+    order: "created_at.desc",
     limit: "50000",
   });
 
   try {
-    const response = await fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/listings?${query.toString()}`, {
+    const response = await fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/public_listings?${query.toString()}`, {
       headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` },
     });
     if (!response.ok) {
@@ -38,7 +38,7 @@ export default async function handler(req: any, res: any) {
     const urls = [
       `  <url><loc>https://www.caboverdeconecta.com/</loc></url>`,
       ...listings.map((listing) => {
-        const lastmod = listing.updated_at || listing.created_at;
+        const lastmod = listing.created_at;
         return `  <url><loc>https://www.caboverdeconecta.com/anuncio/${encodeURIComponent(listing.id)}</loc>${lastmod ? `<lastmod>${escapeXml(new Date(lastmod).toISOString())}</lastmod>` : ""}</url>`;
       }),
     ];
