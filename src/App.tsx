@@ -1325,6 +1325,8 @@ const FinancePanel = React.lazy(() => import("./components/FinancePanel"));
 const BanksFinanceCenter = React.lazy(() => import("./components/BanksFinanceCenter"));
 const ConectaAIPage = React.lazy(() => import("./components/ConectaAIPage"));
 const ListingReportsPanel = React.lazy(() => import("./components/ListingReportsPanel"));
+const ProfessionalPagesPanel = React.lazy(() => import("./components/ProfessionalPagesPanel"));
+const ProfessionalDirectoryShowcase = React.lazy(() => import("./components/ProfessionalDirectoryShowcase"));
 const ConectaEncomendasRotas = React.lazy(() => import("./components/ConectaEncomendasRotas"));
 
 
@@ -1559,7 +1561,10 @@ function ListingDescription({ description, language = "pt" }: { description: str
 
 export default function App() {
   useEffect(() => { document.getElementById('homepage-seo-content')?.remove(); }, []);
-  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide" | "stores" | "ai" | "banks">(() => new URLSearchParams(window.location.search).has("cv") ? "careers" : "home");
+  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide" | "stores" | "ai" | "banks">(() => {
+    if (/^\/profissional(?:\/|$)/.test(window.location.pathname)) return "professional";
+    return new URLSearchParams(window.location.search).has("cv") ? "careers" : "home";
+  });
   const [language, setLanguage] = useState<SiteLanguage>(() => {
     try {
       const saved = window.localStorage.getItem("cv-conecta-language");
@@ -1878,6 +1883,15 @@ export default function App() {
     setSelectedListing(null);
     if (window.location.pathname.startsWith("/anuncio/")) window.history.pushState({}, "", "/");
   };
+
+  useEffect(() => {
+    const syncProfessionalRoute = () => {
+      if (/^\/profissional(?:\/|$)/.test(window.location.pathname)) setTab("professional");
+      else if (tab === "professional") setTab("home");
+    };
+    window.addEventListener("popstate", syncProfessionalRoute);
+    return () => window.removeEventListener("popstate", syncProfessionalRoute);
+  }, [tab]);
   useEffect(() => {
     const syncListingRoute = () => {
       const match = window.location.pathname.match(/^\/anuncio\/([^/]+)\/?$/);
@@ -2589,6 +2603,7 @@ export default function App() {
                 { key: "ai", label: "✦ Conecta IA" },
                 { key: "guide", label: t("INFO · Turismo & Guia") },
                 { key: "publish", label: t("Publicar Anúncio") },
+                { key: "professional", label: t("Página Profissional") },
                 { key: "requests", label: t("Procuro & Ofereço") },
                 { key: "careers", label: t("Talentos & Carreiras") },
                 { key: "employers", label: t("Empresas & Recrutadores") },
@@ -2608,7 +2623,11 @@ export default function App() {
                       } else if (item.key === "myListings") {
                         setTab("account");
                         window.setTimeout(() => document.getElementById("my-listings")?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+                      } else if (item.key === "professional") {
+                        if (!window.location.pathname.startsWith("/profissional")) window.history.pushState({}, "", "/profissional");
+                        setTab("professional");
                       } else {
+                        if (window.location.pathname.startsWith("/profissional")) window.history.pushState({}, "", "/");
                         setTab(item.key as typeof tab);
                       }
                     }}
@@ -2847,6 +2866,10 @@ export default function App() {
                   document.getElementById("public-listings-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
                 }}
               />
+            </React.Suspense>
+
+            <React.Suspense fallback={<div style={{ minHeight: 180 }} />}>
+              <ProfessionalDirectoryShowcase language={language} />
             </React.Suspense>
 
             <React.Suspense fallback={<div style={{ minHeight: 180 }} />}>
@@ -3149,6 +3172,22 @@ export default function App() {
         {tab === "stores" && <StoreDirectory language={language} />}
         {tab === "banks" && <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>A carregar Bancos & Financiamento…</div>}><BanksFinanceCenter /></React.Suspense>}
         {tab === "ai" && <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>A carregar o Conecta IA…</div>}><ConectaAIPage /></React.Suspense>}
+
+        {tab === "professional" && (
+          <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>A carregar páginas profissionais…</div>}>
+            <ProfessionalPagesPanel
+              language={language}
+              user={authUser}
+              isAdmin={canAdmin}
+              initialSlug={(() => {
+                const match = window.location.pathname.match(/^\/profissional\/([^/]+)\/?$/);
+                if (!match) return null;
+                try { return decodeURIComponent(match[1]); } catch { return match[1]; }
+              })()}
+              onAuthClick={() => setTab("account")}
+            />
+          </React.Suspense>
+        )}
 
         {tab === "requests" && (
           <React.Suspense fallback={<div role="status" style={{ color: "#AFC0D6", padding: "1rem" }}>{t("A carregar Procuro & Ofereço…")}</div>}><ProcuroOfereco language={language} user={authUser} canAdmin={canAdmin} onAuthClick={() => setTab("account")} focusTarget={procurementFocus} /></React.Suspense>
