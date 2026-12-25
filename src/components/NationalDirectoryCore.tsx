@@ -330,6 +330,40 @@ const externalPropertyEntries: NationalDirectoryEntry[] = [
     verificationStatus: "source_published", suggestedPublicVisibility: true,
     sourceMetadata: { area: "192 m²", price: "4 000 000 CVE", external: true },
   },
+
+  {
+    sourceRecordId: "external:agentiz:maio-morro-land-150",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Terreno na Praia do Morro – 150 m²",
+    category: "Terreno", island: "Maio", municipality: "Porto Inglês", location: "Morro, Porto Inglês, Maio",
+    description: "Terreno plano de 150 m², a cerca de 50 metros do mar. A ficha indica uma construção parcialmente destruída por incêndio e refere escritura pública. Confirme a documentação, o estado da construção e a disponibilidade diretamente com o anunciante.",
+    phone: "", whatsapp: "", email: "", website: "",
+    sourceUrl: "https://cv.agentiz.com/pt/for-sale-land-residential-property/id-cvh",
+    sourceLabel: "Anúncio externo · Agentiz", verificationNote: "Ficha consultada em 25/12/2026; confirmar disponibilidade e documentação diretamente com o anunciante.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "150 m²", price: "3 300 000 CVE", external: true },
+  },
+  {
+    sourceRecordId: "external:agentiz:maio-morro-villa-149",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Moradia T3 em Morro – Ilha do Maio",
+    category: "Moradia", island: "Maio", municipality: "Porto Inglês", location: "Morro, Porto Inglês, Maio",
+    description: "Moradia com 149 m², três quartos e uma casa de banho, situada a cerca de 50 metros de uma praia. A ficha refere sistema fotovoltaico, abastecimento de água privado, garagem e necessidade de reparações cosméticas. Confirme o estado real, a documentação e a disponibilidade diretamente com o anunciante.",
+    phone: "", whatsapp: "", email: "", website: "",
+    sourceUrl: "https://cv.agentiz.com/pt/for-sale-housing-residential-property/id-cv3",
+    sourceLabel: "Anúncio externo · Agentiz", verificationNote: "Ficha consultada em 25/12/2026; a fonte descreve o imóvel como necessitando de reparações. Confirmar disponibilidade e condições diretamente com o anunciante.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "149 m²", price: "4 400 000 CVE", external: true },
+  },
+  {
+    sourceRecordId: "external:casa-cabo-verde:sao-nicolau-faja-cima-land",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Terreno rural com casa tradicional em Fajã de Cima",
+    category: "Terreno / Casa rural", island: "São Nicolau", municipality: "Ribeira Brava", location: "Fajã de Cima, Ribeira Calhau, São Nicolau",
+    description: "Propriedade rural com cerca de 4 km², casa tradicional de pedra e betão com dois quartos e terraço, tanque de água e ligação à rede elétrica. A fonte refere autorização de planeamento para uma residência de 139 m² e necessidade de obras de renovação. Confirme os limites do terreno, a autorização, a documentação e a disponibilidade diretamente com a fonte.",
+    phone: "", whatsapp: "", email: "", website: "",
+    sourceUrl: "https://casacaboverde.com/listing/land-faja-de-cima-sao-nicolau/hcv_5963",
+    sourceLabel: "Anúncio externo · Casa Cabo Verde / Homes Casa Verde", verificationNote: "Fonte indexada em 12/11/2026 e ainda listada no catálogo consultado em 25/12/2026; confirmar atualidade, área e documentação antes de qualquer decisão.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "Cerca de 4 km²", price: "150 000 € (valor apresentado pela fonte)", external: true },
+  },
 ];
 
 const statusLabel = (entry: NationalDirectoryEntry) => {
