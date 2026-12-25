@@ -13,7 +13,8 @@ type Props = {
 const CORE_CATEGORIES = [
   {
     kind: "accommodation",
-    image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=85",
+    image: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=85",
+    fallbackImage: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1000&q=85",
     title: "Alojamentos",
     subtitle: "Hotéis, pensões, residenciais, pousadas e alojamento local.",
     icon: "⌂",
@@ -114,11 +115,20 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
         {CORE_CATEGORIES.map((item) => {
           const active = selectedKind === item.kind;
           return (
-            <button key={item.kind} type="button" aria-pressed={active} onClick={() => { setSelectedKind(item.kind); setSearch(""); setIsland(""); setMunicipality(""); setVisibleCount(12); }} style={{ position: "relative", isolation: "isolate", overflow: "hidden", textAlign: "left", minHeight: 178, display: "flex", flexDirection: "column", alignItems: "flex-start", justifyContent: "space-between", gap: ".55rem", padding: "1rem", borderRadius: 14, border: active ? "2px solid #38D6A0" : "1px solid rgba(226,232,240,.28)", backgroundColor: "#142238", backgroundImage: `linear-gradient(180deg,rgba(5,12,24,.12) 0%,rgba(5,12,24,.28) 35%,rgba(5,12,24,.82) 100%),url("${item.image}")`, backgroundSize: "cover", backgroundPosition: "center", color: "#FFFFFF", cursor: "pointer", boxShadow: active ? "0 0 0 1px rgba(56,214,160,.2),0 10px 26px rgba(0,0,0,.24)" : "0 8px 20px rgba(0,0,0,.18)", transition: "border-color .18s ease,box-shadow .18s ease,transform .18s ease" }}>
-              <span style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 38, height: 38, borderRadius: 11, background: "rgba(7,16,30,.62)", border: "1px solid rgba(255,255,255,.28)", backdropFilter: "blur(5px)", color: "#FFFFFF", fontSize: "1.45rem", fontWeight: 800 }}>{item.icon}</span>
-              <span style={{ display: "block", fontSize: "1.04rem", fontWeight: 900, letterSpacing: "-.015em", color: "#FFFFFF", textShadow: "0 2px 8px rgba(0,0,0,.8)" }}>{item.title}</span>
-              <span style={{ display: "block", color: "#F1F5F9", fontSize: ".76rem", lineHeight: 1.42, fontWeight: 650, textShadow: "0 1px 7px rgba(0,0,0,.95)" }}>{item.subtitle}</span>
-              <span style={{ color: "#FFFFFF", fontSize: ".73rem", fontWeight: 850, padding: ".3rem .52rem", borderRadius: 999, background: "rgba(5,14,27,.72)", border: "1px solid rgba(255,255,255,.22)" }}>{item.count} referências pesquisadas</span>
+            <button key={item.kind} type="button" aria-pressed={active} onClick={() => { setSelectedKind(item.kind); setSearch(""); setIsland(""); setMunicipality(""); setVisibleCount(12); }} style={{ position: "relative", overflow: "hidden", textAlign: "left", minHeight: 232, display: "flex", flexDirection: "column", alignItems: "stretch", justifyContent: "flex-start", padding: 0, borderRadius: 16, border: active ? "2px solid #38D6A0" : "1px solid rgba(203,213,225,.22)", background: "#142238", color: "#FFFFFF", cursor: "pointer", boxShadow: active ? "0 0 0 2px rgba(56,214,160,.12),0 12px 28px rgba(0,0,0,.24)" : "0 8px 22px rgba(0,0,0,.2)", transition: "border-color .18s ease,box-shadow .18s ease,transform .18s ease" }}>
+              <span style={{ position: "relative", display: "block", width: "100%", height: 116, overflow: "hidden", background: "linear-gradient(135deg,#263B56,#101B2D)" }}>
+                <img src={item.image} alt="" loading="lazy" onError={(event) => { const target = event.currentTarget; const fallback = "fallbackImage" in item ? item.fallbackImage : undefined; if (fallback && target.src !== fallback) target.src = fallback; else target.style.opacity = "0"; }} style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 52%" }} />
+                <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,rgba(5,12,24,.02),rgba(5,12,24,.16))", pointerEvents: "none" }} />
+                {active && <span style={{ position: "absolute", top: ".65rem", right: ".65rem", borderRadius: 999, padding: ".28rem .55rem", background: "#0B1728", border: "1px solid rgba(56,214,160,.75)", color: "#A7F3D0", fontSize: ".65rem", fontWeight: 850, letterSpacing: ".04em" }}>SELECIONADO</span>}
+              </span>
+              <span style={{ display: "flex", flex: 1, flexDirection: "column", alignItems: "flex-start", gap: ".38rem", padding: ".82rem .95rem .9rem", background: "linear-gradient(160deg,#1A2B43 0%,#132238 100%)" }}>
+                <span style={{ display: "flex", alignItems: "center", gap: ".55rem", color: "#F8FAFC", fontSize: "1.02rem", lineHeight: 1.2, fontWeight: 850, letterSpacing: "-.02em" }}>
+                  <span aria-hidden="true" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", flex: "0 0 27px", width: 27, height: 27, borderRadius: 8, background: "rgba(56,214,160,.12)", border: "1px solid rgba(56,214,160,.25)", color: "#6EE7B7", fontSize: "1rem" }}>{item.icon}</span>
+                  {item.title}
+                </span>
+                <span style={{ display: "block", color: "#B8C6D9", fontSize: ".76rem", lineHeight: 1.45, fontWeight: 500 }}>{item.subtitle}</span>
+                <span style={{ display: "inline-flex", alignItems: "center", marginTop: ".12rem", color: "#DCE7F5", fontSize: ".68rem", lineHeight: 1.2, fontWeight: 750, padding: ".3rem .52rem", borderRadius: 999, background: "rgba(148,163,184,.12)", border: "1px solid rgba(203,213,225,.16)" }}>{item.count} referências pesquisadas</span>
+              </span>
             </button>
           );
         })}
