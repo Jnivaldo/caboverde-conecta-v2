@@ -12,6 +12,8 @@ type PublicPropertyListing = {
   createdAt: string;
 };
 
+const safeText = (value: unknown): string => typeof value === "string" ? value : "";
+
 type Props = {
   language?: "pt" | "en" | "fr" | "es";
   canAdmin?: boolean;
@@ -2527,19 +2529,19 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
 
   const selectedCategory = CORE_CATEGORIES.find((item) => item.kind === selectedKind) ?? CORE_CATEGORIES[0];
   const publicPropertyEntries = useMemo<NationalDirectoryEntry[]>(() => listings
-    .filter((item) => item.listingStatus === "published" && item.category.trim().toLocaleLowerCase("pt-PT") === "imóveis")
+    .filter((item) => item && item.listingStatus === "published" && safeText(item.category).trim().toLocaleLowerCase("pt-PT") === "imóveis")
     .map((item) => ({
       sourceRecordId: `marketplace:${item.id}`,
       sourceSet: "public_marketplace",
       kind: "property",
-      name: item.title,
-      category: item.subcategory || item.category,
-      island: item.island,
-      municipality: item.municipality,
-      location: [item.municipality, item.island].filter(Boolean).join(" · "),
-      description: item.description,
-      phone: item.phone || item.whatsapp,
-      whatsapp: item.whatsapp,
+      name: safeText(item.title) || "Imóvel publicado",
+      category: safeText(item.subcategory) || safeText(item.category) || "Imóvel",
+      island: safeText(item.island),
+      municipality: safeText(item.municipality),
+      location: [safeText(item.municipality), safeText(item.island)].filter(Boolean).join(" · "),
+      description: safeText(item.description),
+      phone: safeText(item.phone) || safeText(item.whatsapp),
+      whatsapp: safeText(item.whatsapp),
       email: "",
       website: "",
       sourceUrl: "",
@@ -2547,7 +2549,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
       verificationNote: "",
       verificationStatus: "source_published",
       suggestedPublicVisibility: true,
-      sourceMetadata: { image: item.image, price: item.price, listingId: item.id },
+      sourceMetadata: { image: safeText(item.image), price: safeText(item.price), listingId: safeText(item.id) },
     })), [listings]);
   const entries = useMemo(() => {
     const normalized = search.trim().toLocaleLowerCase("pt-PT");
@@ -2559,8 +2561,8 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
       .filter((entry) => !island || entry.island === island)
       .filter((entry) => !municipality || entry.municipality === municipality)
       .filter((entry) => selectedKind !== "property" || !propertyType || entry.category === propertyType)
-      .filter((entry) => !normalized || [entry.name, entry.category, entry.island, entry.municipality, entry.location, entry.description].join(" ").toLocaleLowerCase("pt-PT").includes(normalized))
-      .sort((a, b) => a.name.localeCompare(b.name, "pt"));
+      .filter((entry) => !normalized || [entry.name, entry.category, entry.island, entry.municipality, entry.location, entry.description].map(safeText).join(" ").toLocaleLowerCase("pt-PT").includes(normalized))
+      .sort((a, b) => safeText(a.name).localeCompare(safeText(b.name), "pt"));
   }, [selectedKind, search, island, municipality, propertyType, canAdmin, publicPropertyEntries]);
 
   const allForKind = selectedKind === "property"
@@ -2571,12 +2573,12 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
     new Set<string>(
       allForKind
         .map((entry): string => entry.island)
-        .filter((value): value is string => value.length > 0),
+        .filter((value): value is string => safeText(value).length > 0),
     ),
   ).sort((a, b) => a.localeCompare(b, "pt"));
 
   const municipalities: string[] = Array.from(
-    new Set<string>(allForKind.filter((entry) => !island || entry.island === island).map((entry) => entry.municipality).filter((value) => value.length > 0)),
+    new Set<string>(allForKind.filter((entry) => !island || entry.island === island).map((entry) => entry.municipality).filter((value) => safeText(value).length > 0)),
   ).sort((a, b) => a.localeCompare(b, "pt"));
 
   return (
