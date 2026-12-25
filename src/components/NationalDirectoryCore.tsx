@@ -2067,6 +2067,44 @@ const externalPropertyEntries: NationalDirectoryEntry[] = [
     sourceMetadata: { area: "93 m²", price: "10 780 000 CVE", external: true },
   },
 
+
+  {
+    sourceRecordId: "external:porta-aberta:paiol-moradia-t2-recovery-pa2025065",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Moradia T2 para recuperar no Paiol",
+    category: "Moradia", island: "Santiago", municipality: "Praia", location: "Paiol, junto à Escola Primária, Praia",
+    description: "Moradia antiga T2 para recuperar, indicada como oportunidade para reconstrução ou investimento. A ficha da agência indica 131 m² de área bruta e terreno de 131 m². O imóvel necessita de obras; confirme o estado estrutural, documentação, preço e disponibilidade diretamente com a Porta Aberta.",
+    phone: "+238 994 11 11", whatsapp: "+238 994 11 11", email: "", website: "",
+    sourceUrl: "https://www.imobiliariaportaaberta.cv/imovel-venda-moradia-t2-6203659",
+    sourceLabel: "Anúncio externo · Porta Aberta",
+    verificationNote: "Ficha consultada em 25/12/2026. Preço sob consulta; imóvel anunciado como por recuperar. Confirmar condições e disponibilidade com a agência.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "131 m²", price: "Preço sob consulta", external: true },
+  },
+  {
+    sourceRecordId: "external:imor:maio-fontana-building-4-apartments-ref-11408",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Prédio com quatro apartamentos em Fontana",
+    category: "Prédio", island: "Maio", municipality: "Maio", location: "Fontana, Porto Inglês, Maio",
+    description: "Prédio urbano com dois pisos e quatro unidades independentes: um T2 e um T0 no rés-do-chão, mais dois T1 no primeiro andar. A descrição da agência refere ainda um jardim. A área bruta indicada é 303 m². Confirme a distribuição atual, documentação, ocupação e disponibilidade diretamente com a IMOR.",
+    phone: "+238 261 71 14", whatsapp: "+238 918 18 07", email: "imor@sapo.cv", website: "",
+    sourceUrl: "https://www.imor.cv/imovel/predio/venda/usado/maio-maio/?id=4301979",
+    sourceLabel: "Anúncio externo · IMOR",
+    verificationNote: "Ficha consultada em 25/12/2026. Preço indicado pela agência; confirmar disponibilidade e condições diretamente com a IMOR.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "303 m²", price: "34 735 050 CVE", external: true },
+  },
+  {
+    sourceRecordId: "external:imor:boa-vista-praia-cabral-land-19955-ref-0047",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Terreno próximo da Praia de Cabral",
+    category: "Terreno", island: "Boa Vista", municipality: "Boa Vista", location: "Próximo da Praia de Cabral, Boa Vista",
+    description: "Terreno anunciado para venda com 199,55 m², localizado nas proximidades da Praia de Cabral. A agência apresenta-o como oportunidade para investimento imobiliário. Confirme limites, documentação, acesso, preço e disponibilidade diretamente com a IMOR.",
+    phone: "+238 261 71 14", whatsapp: "+238 918 18 07", email: "imor@sapo.cv", website: "",
+    sourceUrl: "https://www.imor.cv/imovel/terreno-moradia/venda/novo/boa-vista-boa-vista/?id=4398824",
+    sourceLabel: "Anúncio externo · IMOR",
+    verificationNote: "Ficha consultada em 25/12/2026. Preço e área conforme a publicação; confirmar disponibilidade diretamente com a agência.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "199,55 m²", price: "2 700 000 CVE", external: true },
+  },
+
 ];
 
 const statusLabel = (entry: NationalDirectoryEntry) => {
