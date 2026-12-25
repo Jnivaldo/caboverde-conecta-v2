@@ -5,9 +5,18 @@ import {
   type NationalDirectoryEntry,
 } from "../data/national-directory-master";
 
+type PublicPropertyListing = {
+  id: string; title: string; category: string; subcategory: string;
+  island: string; municipality: string; price: string; description: string;
+  whatsapp: string; phone: string; image: string; listingStatus: string;
+  createdAt: string;
+};
+
 type Props = {
   language?: "pt" | "en" | "fr" | "es";
   canAdmin?: boolean;
+  listings?: PublicPropertyListing[];
+  onOpenListing?: (listingId: string) => void;
 };
 
 const CORE_CATEGORIES = [
@@ -63,7 +72,7 @@ const statusLabel = (entry: NationalDirectoryEntry) => {
   return "Por confirmar";
 };
 
-export default function NationalDirectoryCore({ language = "pt", canAdmin = false }: Props) {
+export default function NationalDirectoryCore({ language = "pt", canAdmin = false, listings = [], onOpenListing }: Props) {
   const [selectedKind, setSelectedKind] = useState<string>("accommodation");
   const [search, setSearch] = useState("");
   const [island, setIsland] = useState("");
@@ -75,19 +84,46 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
     (entry.verificationStatus === "source_published" && (entry.kind !== "transport" || entry.suggestedPublicVisibility));
 
   const selectedCategory = CORE_CATEGORIES.find((item) => item.kind === selectedKind) ?? CORE_CATEGORIES[0];
+  const publicPropertyEntries = useMemo<NationalDirectoryEntry[]>(() => listings
+    .filter((item) => item.listingStatus === "published" && item.category.trim().toLocaleLowerCase("pt-PT") === "imóveis")
+    .map((item) => ({
+      sourceRecordId: `marketplace:${item.id}`,
+      sourceSet: "public_marketplace",
+      kind: "property",
+      name: item.title,
+      category: item.subcategory || item.category,
+      island: item.island,
+      municipality: item.municipality,
+      location: [item.municipality, item.island].filter(Boolean).join(" · "),
+      description: item.description,
+      phone: item.phone || item.whatsapp,
+      whatsapp: item.whatsapp,
+      email: "",
+      website: "",
+      sourceUrl: "",
+      sourceLabel: "Anúncio publicado no marketplace",
+      verificationNote: "",
+      verificationStatus: "source_published",
+      suggestedPublicVisibility: true,
+      sourceMetadata: { image: item.image, price: item.price, listingId: item.id },
+    })), [listings]);
   const entries = useMemo(() => {
     const normalized = search.trim().toLocaleLowerCase("pt-PT");
-    return nationalDirectoryMaster
-      .filter((entry) => entry.kind === selectedKind)
+    const categoryEntries = selectedKind === "property"
+      ? [...nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind), ...publicPropertyEntries]
+      : nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind);
+    return categoryEntries
       .filter(isPublicCatalogueEntry)
       .filter((entry) => !island || entry.island === island)
       .filter((entry) => !municipality || entry.municipality === municipality)
       .filter((entry) => !normalized || [entry.name, entry.category, entry.island, entry.municipality, entry.location, entry.description].join(" ").toLocaleLowerCase("pt-PT").includes(normalized))
       .sort((a, b) => a.name.localeCompare(b.name, "pt"));
-  }, [selectedKind, search, island, municipality, canAdmin]);
+  }, [selectedKind, search, island, municipality, canAdmin, publicPropertyEntries]);
 
-  const allForKind = nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind);
-  const hiddenCount = allForKind.length - allForKind.filter(isPublicCatalogueEntry).length;
+  const allForKind = selectedKind === "property"
+    ? [...nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind), ...publicPropertyEntries]
+    : nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind);
+  const hiddenCount = selectedKind === "property" ? 0 : allForKind.length - allForKind.filter(isPublicCatalogueEntry).length;
   const islands: string[] = Array.from(
     new Set<string>(
       allForKind
@@ -127,7 +163,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
                   {item.title}
                 </span>
                 <span className="national-directory-category-subtitle" style={{ display: "block", color: "#B8C6D9", fontSize: ".76rem", lineHeight: 1.45, fontWeight: 500 }}>{item.subtitle}</span>
-                <span className="national-directory-category-count" style={{ display: "inline-flex", alignItems: "center", marginTop: ".12rem", color: "#DCE7F5", fontSize: ".68rem", lineHeight: 1.2, fontWeight: 750, padding: ".3rem .52rem", borderRadius: 999, background: "rgba(148,163,184,.12)", border: "1px solid rgba(203,213,225,.16)" }}>{item.count} referências pesquisadas</span>
+                <span className="national-directory-category-count" style={{ display: "inline-flex", alignItems: "center", marginTop: ".12rem", color: "#DCE7F5", fontSize: ".68rem", lineHeight: 1.2, fontWeight: 750, padding: ".3rem .52rem", borderRadius: 999, background: "rgba(148,163,184,.12)", border: "1px solid rgba(203,213,225,.16)" }}>{item.kind === "property" ? publicPropertyEntries.length : item.count} {item.kind === "property" ? "anúncios publicados" : "referências pesquisadas"}</span>
               </span>
             </button>
           );
@@ -159,6 +195,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,250px),1fr))", gap: ".65rem" }}>
             {entries.slice(0, visibleCount).map((entry, index) => (
               <article key={entry.sourceRecordId} style={{ border: "2px solid #94A3B8", borderRadius: 16, padding: ".78rem", background: "linear-gradient(155deg,#17263D 0%,#0F1B2E 100%)", boxShadow: "0 9px 24px rgba(0,0,0,.3), inset 0 0 0 1px rgba(226,232,240,.16)" }}>
+                {typeof entry.sourceMetadata.image === "string" && entry.sourceMetadata.image && <img src={entry.sourceMetadata.image} alt={entry.name} loading="lazy" style={{ display: "block", width: "100%", aspectRatio: "16 / 9", objectFit: "cover", borderRadius: 10, marginBottom: ".65rem" }} />}
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: ".55rem" }}>
                   <h4 style={{ color: "#FF7777", fontSize: "clamp(1.22rem, 4.2vw, 1.48rem)", lineHeight: 1.2, margin: 0, fontWeight: 950, letterSpacing: "-.025em", overflowWrap: "anywhere" }}>{entry.name}</h4>
                   <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: ".45rem" }}>
@@ -170,7 +207,9 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
                   <div style={{ color: "#7DD3FC", fontSize: ".66rem", fontWeight: 900, letterSpacing: ".08em", textTransform: "uppercase", marginBottom: ".05rem" }}>Localização</div>
                   <p style={{ color: "#F1F5F9", fontSize: ".98rem", fontWeight: 850, lineHeight: 1.18, margin: 0 }}>{[entry.municipality, entry.island].filter(Boolean).join(" · ") || entry.location || "Cabo Verde"}</p>{(entry.location || entry.municipality || entry.island) && <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([entry.location, entry.municipality, entry.island, "Cabo Verde"].filter(Boolean).join(", "))}`} target="_blank" rel="noopener noreferrer" aria-label={`Ver ${entry.name} no Google Maps`} style={{ display: "inline-flex", alignItems: "center", gap: 4, marginTop: ".08rem", color: "#93C5FD", fontSize: ".72rem", fontWeight: 750, textDecoration: "none", opacity: .9 }}>⌖ Ver no Google Maps ↗</a>}
                 </div>
+                {typeof entry.sourceMetadata.price === "string" && <p style={{ color: "#FDE68A", fontSize: ".92rem", fontWeight: 900, margin: ".45rem 0 0" }}>{entry.sourceMetadata.price}</p>}
                 {entry.description && <p style={{ color: "#E2E8F0", fontSize: ".88rem", lineHeight: 1.55, margin: ".65rem 0" }}>{entry.description}</p>}
+                {typeof entry.sourceMetadata.listingId === "string" && <button type="button" onClick={() => onOpenListing?.(String(entry.sourceMetadata.listingId))} style={{ width: "100%", marginTop: ".35rem", border: "1px solid rgba(56,214,160,.5)", borderRadius: 9, padding: ".65rem .8rem", background: "rgba(56,214,160,.12)", color: "#A7F3D0", fontWeight: 850, cursor: "pointer" }}>Ver anúncio completo →</button>}
                 {entry.phone && <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: ".35rem", margin: ".4rem 0", padding: ".42rem .6rem", borderRadius: 10, background: "rgba(16,185,129,.13)", border: "1px solid rgba(52,211,153,.45)" }}>
                   <span style={{ color: "#A7F3D0", fontSize: ".72rem", fontWeight: 900, textTransform: "uppercase", letterSpacing: ".05em" }}>Contacto publicado</span>
                   <a href={`tel:${entry.phone.replace(/[^+\d]/g, "")}`} style={{ color: "#FFFFFF", fontSize: "1.08rem", fontWeight: 950, letterSpacing: ".015em", textDecoration: "none" }}>{entry.phone}</a>
@@ -201,7 +240,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
         ) : (
           <div style={{ border: "1px dashed rgba(148,163,184,.28)", borderRadius: 12, padding: "1rem", background: "rgba(255,255,255,.025)" }}>
             <strong style={{ display: "block", color: "#F8FAFC", fontSize: ".9rem" }}>{selectedKind === "property" ? "Os candidatos imobiliários estão na fila privada de revisão." : canAdmin ? "Não há registos públicos que correspondam aos filtros." : "Esta categoria está em preparação editorial."}</strong>
-            <p style={{ color: "#B5C3D8", fontSize: ".8rem", lineHeight: 1.55, margin: ".35rem 0 0" }}>{selectedKind === "property" ? `${nationalDirectorySourceCounts.propertyResearch} referências imobiliárias foram transferidas para revisão administrativa privada. Nenhuma será publicada sem confirmação e decisão editorial.` : canAdmin ? "Experimente outra pesquisa ou ilha." : `${hiddenCount} referências já foram pesquisadas. Estamos a confirmar a informação antes de as disponibilizar publicamente.`}</p>
+            <p style={{ color: "#B5C3D8", fontSize: ".8rem", lineHeight: 1.55, margin: ".35rem 0 0" }}>{selectedKind === "property" ? `${publicPropertyEntries.length} anúncios imobiliários publicados no Marketplace estão disponíveis nesta categoria.` : canAdmin ? "Experimente outra pesquisa ou ilha." : `${hiddenCount} referências já foram pesquisadas. Estamos a confirmar a informação antes de as disponibilizar publicamente.`}</p>
           </div>
         )}
 
