@@ -2580,7 +2580,7 @@ const statusLabel = (entry: NationalDirectoryEntry | null | undefined) => {
 };
 
 export default function NationalDirectoryCore({ language = "pt", canAdmin = false, listings = [], onOpenListing }: Props) {
-  const initialPath = typeof window !== "undefined" ? window.location.pathname.replace(/\\/+$/, "") || "/" : "/";
+  const initialPath = typeof window !== "undefined" ? window.location.pathname.replace(/\/+$/, "") || "/" : "/";
   const [selectedKind, setSelectedKind] = useState<string>(initialPath === "/imoveis" ? "property" : "accommodation");
   const [search, setSearch] = useState("");
   const [island, setIsland] = useState("");
@@ -2611,7 +2611,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
 
   const selectedCategory = CORE_CATEGORIES.find((item) => item.kind === selectedKind) ?? CORE_CATEGORIES[0];
   const publicPropertyEntries = useMemo<NationalDirectoryEntry[]>(() => listings
-    .filter((item) => item && item.listingStatus === "published" && /^(imoveis?|imobiliaria)(?:\\b|$)/.test(normalizePropertyCategory(item.category)))
+    .filter((item) => item && item.listingStatus === "published" && /^(imoveis?|imobiliaria)(?:\b|$)/.test(normalizePropertyCategory(item.category)))
     .map((item) => ({
       sourceRecordId: `marketplace:${item.id}`,
       sourceSet: "public_marketplace",
