@@ -71,8 +71,8 @@ const externalPropertyEntries: NationalDirectoryEntry[] = [
     name: "Terreno em Ribeira Julião",
     category: "Terreno",
     island: "São Vicente",
-    municipality: "Mindelo",
-    location: "Ribeira Julião",
+    municipality: "São Vicente",
+    location: "Ribeira Julião, Mindelo",
     description: "Terreno com cerca de 225 m². A página de origem descreve potencial para projeto residencial. Confirme documentação, condições de construção e disponibilidade diretamente com o anunciante.",
     phone: "", whatsapp: "", email: "", website: "",
     sourceUrl: "https://www.imoveis.cv/property/cmw8golfg000006le65wdcq4w",
@@ -117,6 +117,24 @@ const externalPropertyEntries: NationalDirectoryEntry[] = [
     verificationStatus: "source_published",
     suggestedPublicVisibility: true,
     sourceMetadata: { area: "567 m²", price: "9 000 000 CVE (valor apresentado pela fonte)", external: true },
+  },
+  {
+    sourceRecordId: "external:terra-cabo-verde:praia-cabral-studio",
+    sourceSet: "externalPropertyListings",
+    kind: "property",
+    name: "Estúdio com terraço privado em Praia de Cabral",
+    category: "Apartamento",
+    island: "Boa Vista",
+    municipality: "Boa Vista",
+    location: "Praia de Cabral, Sal Rei",
+    description: "Estúdio T0/T1 com cerca de 33,25 m², um quarto e uma casa de banho, anunciado pela agência Terra Cabo Verde. A página indica que o imóvel necessita de renovação. Confirme o preço e a disponibilidade diretamente com a agência.",
+    phone: "", whatsapp: "", email: "", website: "",
+    sourceUrl: "https://www.terracaboverde.com/pt/imoveis/estudio-no-res-do-chao-elevado-com-terraco-privativo-a-venda-praia-de-cabral-sal-rei/",
+    sourceLabel: "Anúncio externo · Terra Cabo Verde",
+    verificationNote: "Página consultada em 25/12/2026; resultado de pesquisa indexado no mês anterior. Preço/disponibilidade sujeitos a confirmação pela agência.",
+    verificationStatus: "source_published",
+    suggestedPublicVisibility: true,
+    sourceMetadata: { area: "33,25 m²", price: "34 000 € (preço apresentado pela agência)", external: true },
   },
 ];
 
@@ -311,11 +329,16 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
           <p style={{ color: "#B8C6D9", fontSize: ".76rem", lineHeight: 1.5, margin: "0 0 .7rem" }}>Enquanto o catálogo próprio cresce, consulte também estes portais e agências independentes. Os anúncios externos não são publicados nem geridos pelo CaboVerde Conecta.</p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,190px),1fr))", gap: ".5rem" }}>
             {[
-              { name: "imoveis.CV", detail: "Agregador de anúncios de várias agências e portais.", url: "https://www.imoveis.cv/propriedades" },
-              { name: "Imobisol", detail: "Apartamentos, moradias, terrenos e espaços comerciais.", url: "https://imobisol.cv/pt/properties" },
-              { name: "Island Homes", detail: "Pesquisa por ilha, concelho e tipo de imóvel.", url: "https://www.islandhomes.cv/pt/imoveis" },
-              { name: "M Imobiliária", detail: "Compra, venda e arrendamento em várias ilhas.", url: "https://mimobiliaria.cv/imoveis" },
-              { name: "Casa SAPO Cabo Verde", detail: "Portal de apartamentos, moradias e outros imóveis.", url: "https://casasapo.cv/casas/" },
+              { name: "imoveis.CV", detail: "Agregador nacional com anúncios por ilha.", url: "https://www.imoveis.cv/propriedades" },
+              { name: "Imobisol", detail: "Carteira de imóveis em várias ilhas; venda e arrendamento.", url: "https://imobisol.cv/pt/properties" },
+              { name: "Island Homes", detail: "Pesquisa por ilha, concelho, freguesia e zona.", url: "https://www.islandhomes.cv/pt/imoveis" },
+              { name: "M Imobiliária", detail: "Imóveis, terrenos e espaços comerciais.", url: "https://mimobiliaria.cv/imoveis" },
+              { name: "Terra Cabo Verde", detail: "Agência com carteira sobretudo na Boa Vista e no Sal.", url: "https://www.terracaboverde.com/pt/" },
+              { name: "Urban Property", detail: "Compra e arrendamento em Santiago, São Vicente, Sal, Fogo e outras ilhas.", url: "https://urbanproperty.cv/" },
+              { name: "Realty Invest AF", detail: "Pesquisa imobiliária com oferta por ilha.", url: "https://realtyinvestaf.com/pt" },
+              { name: "IMOAUTO", detail: "Marketplace de imóveis e automóveis em Cabo Verde.", url: "https://www.imoauto.cv/" },
+              { name: "Marinvest", detail: "Carteira imobiliária e mediação em São Vicente.", url: "https://marinvest.cv/" },
+              { name: "Agentiz Cabo Verde", detail: "Anúncios residenciais e comerciais para venda e arrendamento.", url: "https://cv.agentiz.com/" },
             ].map((source) => <a key={source.name} href={source.url} target="_blank" rel="noopener noreferrer" style={{ display: "block", padding: ".68rem .72rem", borderRadius: 10, border: "1px solid rgba(148,163,184,.24)", background: "rgba(11,20,36,.55)", color: "#F8FAFC", textDecoration: "none" }}>
               <strong style={{ display: "block", fontSize: ".8rem", fontWeight: 850 }}>{source.name} ↗</strong>
               <span style={{ display: "block", color: "#B8C6D9", fontSize: ".7rem", lineHeight: 1.4, marginTop: ".2rem" }}>{source.detail}</span>
