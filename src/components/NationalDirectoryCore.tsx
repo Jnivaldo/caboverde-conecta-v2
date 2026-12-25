@@ -2615,7 +2615,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
     };
     window.addEventListener("popstate", syncDirectoryRoute);
     const initialCategory = CORE_CATEGORIES.find((item) => item.path === (window.location.pathname.replace(/\/+$/, "") || "/"));
-    if (initialCategory && initialCategory.path !== "/") {
+    if (initialCategory) {
       window.setTimeout(() => document.getElementById("national-directory-results")?.scrollIntoView({ behavior: "auto", block: "start" }), 50);
     }
     return () => window.removeEventListener("popstate", syncDirectoryRoute);
