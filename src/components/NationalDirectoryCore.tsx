@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   nationalDirectoryMaster,
   nationalDirectorySourceCounts,
@@ -13,6 +13,7 @@ type PublicPropertyListing = {
 };
 
 const safeText = (value: unknown): string => typeof value === "string" ? value : "";
+const normalizePropertyCategory = (value: unknown): string => safeText(value).normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").trim().toLocaleLowerCase("pt-PT");
 
 type Props = {
   language?: "pt" | "en" | "fr" | "es";
@@ -2579,20 +2580,21 @@ const statusLabel = (entry: NationalDirectoryEntry | null | undefined) => {
 };
 
 export default function NationalDirectoryCore({ language = "pt", canAdmin = false, listings = [], onOpenListing }: Props) {
-  const [selectedKind, setSelectedKind] = useState<string>("accommodation");
+  const initialPath = typeof window !== "undefined" ? window.location.pathname.replace(/\\/+$/, "") || "/" : "/";
+  const [selectedKind, setSelectedKind] = useState<string>(initialPath === "/imoveis" ? "property" : "accommodation");
   const [search, setSearch] = useState("");
   const [island, setIsland] = useState("");
   const [municipality, setMunicipality] = useState("");
   const [propertyType, setPropertyType] = useState("");
   const [visibleCount, setVisibleCount] = useState(12);
 
-  const isPublicCatalogueEntry = (entry: NationalDirectoryEntry | null | undefined) =>
+  useEffect(() => {\n    const syncDirectoryRoute = () => {\n      const path = window.location.pathname.replace(/\\/+$/, "") || "/";\n      if (path === "/imoveis") {\n        setSelectedKind("property");\n        document.getElementById("national-directory")?.scrollIntoView({ behavior: "auto", block: "start" });\n      } else if (path === "/") {\n        setSelectedKind("accommodation");\n      }\n    };\n    window.addEventListener("popstate", syncDirectoryRoute);\n    if ((window.location.pathname.replace(/\\/+$/, "") || "/") === "/imoveis") {\n      document.getElementById("national-directory")?.scrollIntoView({ behavior: "auto", block: "start" });\n    }\n    return () => window.removeEventListener("popstate", syncDirectoryRoute);\n  }, []);\n\n  const isPublicCatalogueEntry = (entry: NationalDirectoryEntry | null | undefined) =>
     Boolean(entry) && (entry!.verificationStatus === "confirmed_directly" ||
     (entry!.verificationStatus === "source_published" && (entry!.kind !== "transport" || entry!.suggestedPublicVisibility)));
 
   const selectedCategory = CORE_CATEGORIES.find((item) => item.kind === selectedKind) ?? CORE_CATEGORIES[0];
   const publicPropertyEntries = useMemo<NationalDirectoryEntry[]>(() => listings
-    .filter((item) => item && item.listingStatus === "published" && safeText(item.category).trim().toLocaleLowerCase("pt-PT") === "imóveis")
+    .filter((item) => item && item.listingStatus === "published" && /^(imoveis?|imobiliaria)(?:\\b|$)/.test(normalizePropertyCategory(item.category)))
     .map((item) => ({
       sourceRecordId: `marketplace:${item.id}`,
       sourceSet: "public_marketplace",
@@ -2659,7 +2661,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
         {CORE_CATEGORIES.map((item) => {
           const active = selectedKind === item.kind;
           return (
-            <button key={item.kind} type="button" aria-pressed={active} onClick={() => { setSelectedKind(item.kind); setSearch(""); setIsland(""); setMunicipality(""); setPropertyType(""); setVisibleCount(12); }} className="national-directory-category-card" style={{ position: "relative", overflow: "hidden", textAlign: "left", minHeight: 232, display: "flex", flexDirection: "column", alignItems: "stretch", justifyContent: "flex-start", padding: 0, borderRadius: 16, border: active ? "2px solid #38D6A0" : "1px solid rgba(203,213,225,.22)", background: "#142238", color: "#FFFFFF", cursor: "pointer", boxShadow: active ? "0 0 0 2px rgba(56,214,160,.12),0 12px 28px rgba(0,0,0,.24)" : "0 8px 22px rgba(0,0,0,.2)", transition: "border-color .18s ease,box-shadow .18s ease,transform .18s ease" }}>
+            <button key={item.kind} type="button" aria-pressed={active} onClick={() => { setSelectedKind(item.kind); setSearch(""); setIsland(""); setMunicipality(""); setPropertyType(""); setVisibleCount(12); const nextPath = item.kind === "property" ? "/imoveis" : "/"; if (window.location.pathname !== nextPath) window.history.pushState({ directoryKind: item.kind }, "", nextPath); }} className="national-directory-category-card" style={{ position: "relative", overflow: "hidden", textAlign: "left", minHeight: 232, display: "flex", flexDirection: "column", alignItems: "stretch", justifyContent: "flex-start", padding: 0, borderRadius: 16, border: active ? "2px solid #38D6A0" : "1px solid rgba(203,213,225,.22)", background: "#142238", color: "#FFFFFF", cursor: "pointer", boxShadow: active ? "0 0 0 2px rgba(56,214,160,.12),0 12px 28px rgba(0,0,0,.24)" : "0 8px 22px rgba(0,0,0,.2)", transition: "border-color .18s ease,box-shadow .18s ease,transform .18s ease" }}>
               <span className="national-directory-category-image" style={{ position: "relative", display: "block", width: "100%", height: 116, overflow: "hidden", background: "linear-gradient(135deg,#263B56,#101B2D)" }}>
                 <img src={item.image} alt="" loading="lazy" onError={(event) => { const target = event.currentTarget; const fallback = "fallbackImage" in item ? item.fallbackImage : undefined; if (fallback && target.src !== fallback) target.src = fallback; else target.style.opacity = "0"; }} style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 52%" }} />
                 <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,rgba(5,12,24,.02),rgba(5,12,24,.16))", pointerEvents: "none" }} />
