@@ -897,6 +897,20 @@ const externalPropertyEntries: NationalDirectoryEntry[] = [
     verificationStatus: "source_published", suggestedPublicVisibility: true,
     sourceMetadata: { area: "Terraço coberto com cerca de 80 m²; área total não indicada", price: "24 000 000 CVE (valor apresentado pela fonte)", external: true },
   },
+
+  {
+    sourceRecordId: "external:imobisol:praia-cidadela-t2-000375",
+    sourceSet: "externalPropertyListings", kind: "property",
+    name: "Apartamento T2 na Cidadela",
+    category: "Apartamento", island: "Santiago", municipality: "Praia", location: "Cidadela, Praia, Santiago",
+    description: "Apartamento T2 no segundo piso, com sala ampla, cozinha open space, dois quartos, casa de banho e varanda. Preço anunciado: 12.000.000 CVE. Confirme área total, disponibilidade, documentação e condições diretamente com a agência.",
+    phone: "+238 994 91 27", whatsapp: "+238 994 91 27", email: "", website: "",
+    sourceUrl: "https://imobisol.cv/pt/properties/vende-se-apartamento-t2-cidadela-det9c",
+    sourceLabel: "Anúncio externo · Imobisol",
+    verificationNote: "Página individual consultada em 25/12/2026. A fonte apresenta o imóvel como disponível para venda; confirmar situação atual com a agência.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "Não indicada na ficha consultada", price: "12 000 000 CVE (valor apresentado pela fonte)", external: true },
+  },
 ];
 
 const statusLabel = (entry: NationalDirectoryEntry) => {
