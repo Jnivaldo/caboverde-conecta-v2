@@ -161,12 +161,12 @@ export default async function handler(req: any, res: any) {
 
   try {
     const query = new URLSearchParams({
-      select: "id,title,description,category,subcategory,island,municipality,price,image_url,listing_status,expires_at,updated_at",
+      select: "id,title,description,category,subcategory,island,municipality,price,image_url,listing_status,created_at",
       id: `eq.${id}`,
       listing_status: "eq.published",
       limit: "1",
     });
-    const listingResponse = await fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/listings?${query.toString()}`, {
+    const listingResponse = await fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/public_listings?${query.toString()}`, {
       headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}`, Accept: "application/json" },
     });
     if (!listingResponse.ok) {
@@ -176,7 +176,7 @@ export default async function handler(req: any, res: any) {
 
     const rows = (await listingResponse.json()) as ListingSeoRow[];
     const listing = rows[0];
-    if (!listing || (listing.expires_at && new Date(listing.expires_at).getTime() <= Date.now())) {
+    if (!listing) {
       return res.status(404).setHeader("X-Robots-Tag", "noindex").end("Anúncio não encontrado ou indisponível");
     }
 
