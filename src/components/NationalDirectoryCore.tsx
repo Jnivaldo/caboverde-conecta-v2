@@ -2639,6 +2639,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
       ? [...nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind), ...publicPropertyEntries, ...externalPropertyEntries]
       : nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind);
     return categoryEntries
+      .filter((entry): entry is NationalDirectoryEntry => Boolean(entry))
       .filter(isPublicCatalogueEntry)
       .filter((entry) => !island || entry.island === island)
       .filter((entry) => !municipality || entry.municipality === municipality)
@@ -2650,17 +2651,19 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
   const allForKind = selectedKind === "property"
     ? [...nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind), ...publicPropertyEntries, ...externalPropertyEntries]
     : nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind);
-  const hiddenCount = selectedKind === "property" ? 0 : allForKind.length - allForKind.filter(isPublicCatalogueEntry).length;
+  // Ignore malformed/empty records before reading island or municipality.
+  const safeAllForKind = allForKind.filter((entry): entry is NationalDirectoryEntry => Boolean(entry));
+  const hiddenCount = selectedKind === "property" ? 0 : safeAllForKind.length - safeAllForKind.filter(isPublicCatalogueEntry).length;
   const islands: string[] = Array.from(
     new Set<string>(
-      allForKind
-        .map((entry): string => entry.island)
-        .filter((value): value is string => safeText(value).length > 0),
+      safeAllForKind
+        .map((entry): string => safeText(entry.island))
+        .filter((value): value is string => value.length > 0),
     ),
   ).sort((a, b) => a.localeCompare(b, "pt"));
 
   const municipalities: string[] = Array.from(
-    new Set<string>(allForKind.filter((entry) => !island || entry.island === island).map((entry) => entry.municipality).filter((value) => safeText(value).length > 0)),
+    new Set<string>(safeAllForKind.filter((entry) => !island || entry.island === island).map((entry) => safeText(entry.municipality)).filter((value) => value.length > 0)),
   ).sort((a, b) => a.localeCompare(b, "pt"));
 
   return (
