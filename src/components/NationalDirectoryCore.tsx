@@ -13,6 +13,7 @@ type Props = {
 const CORE_CATEGORIES = [
   {
     kind: "accommodation",
+    image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1000&q=85",
     title: "Alojamentos",
     subtitle: "Hotéis, pensões, residenciais, pousadas e alojamento local.",
     icon: "⌂",
@@ -20,6 +21,7 @@ const CORE_CATEGORIES = [
   },
   {
     kind: "restaurant",
+    image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85",
     title: "Restaurantes",
     subtitle: "Restaurantes e espaços de restauração em Cabo Verde.",
     icon: "♨",
@@ -27,6 +29,7 @@ const CORE_CATEGORIES = [
   },
   {
     kind: "transport",
+    image: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1000&q=85",
     title: "Transportes",
     subtitle: "Táxis, transfers, transporte de passageiros e serviços especializados.",
     icon: "↗",
@@ -34,6 +37,7 @@ const CORE_CATEGORIES = [
   },
   {
     kind: "construction",
+    image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=85",
     title: "Construção",
     subtitle: "Empreiteiros, empresas, materiais, fornecedores e equipamentos.",
     icon: "⌂",
@@ -41,6 +45,7 @@ const CORE_CATEGORIES = [
   },
   {
     kind: "property",
+    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85",
     title: "Imóveis",
     subtitle: "Moradias, apartamentos, terrenos, edifícios e oportunidades imobiliárias.",
     icon: "▦",
@@ -109,11 +114,11 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
         {CORE_CATEGORIES.map((item) => {
           const active = selectedKind === item.kind;
           return (
-            <button key={item.kind} type="button" aria-pressed={active} onClick={() => { setSelectedKind(item.kind); setSearch(""); setIsland(""); setMunicipality(""); setVisibleCount(12); }} style={{ textAlign: "left", minHeight: 142, display: "flex", flexDirection: "column", alignItems: "flex-start", justifyContent: "space-between", gap: ".55rem", padding: ".9rem", borderRadius: 14, border: active ? "1px solid #38D6A0" : "1px solid rgba(148,163,184,.22)", background: active ? "linear-gradient(145deg,rgba(56,214,160,.14),rgba(37,99,235,.12))" : "rgba(255,255,255,.035)", color: "#F8FAFC", cursor: "pointer", boxShadow: active ? "0 0 0 1px rgba(56,214,160,.12),0 8px 22px rgba(0,0,0,.16)" : "none", transition: "border-color .18s ease,background .18s ease" }}>
-              <span style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 38, height: 38, borderRadius: 11, background: active ? "rgba(56,214,160,.18)" : "rgba(148,163,184,.12)", color: active ? "#6EE7B7" : "#DCE7F5", fontSize: "1.45rem", fontWeight: 800 }}>{item.icon}</span>
-              <span style={{ display: "block", fontSize: "1rem", fontWeight: 850, letterSpacing: "-.015em" }}>{item.title}</span>
-              <span style={{ display: "block", color: "#B5C3D8", fontSize: ".76rem", lineHeight: 1.4 }}>{item.subtitle}</span>
-              <span style={{ color: active ? "#6EE7B7" : "#93C5FD", fontSize: ".74rem", fontWeight: 800 }}>{item.count} referências pesquisadas</span>
+            <button key={item.kind} type="button" aria-pressed={active} onClick={() => { setSelectedKind(item.kind); setSearch(""); setIsland(""); setMunicipality(""); setVisibleCount(12); }} style={{ position: "relative", isolation: "isolate", overflow: "hidden", textAlign: "left", minHeight: 178, display: "flex", flexDirection: "column", alignItems: "flex-start", justifyContent: "space-between", gap: ".55rem", padding: "1rem", borderRadius: 14, border: active ? "2px solid #38D6A0" : "1px solid rgba(226,232,240,.28)", backgroundColor: "#142238", backgroundImage: `linear-gradient(180deg,rgba(5,12,24,.12) 0%,rgba(5,12,24,.28) 35%,rgba(5,12,24,.82) 100%),url("${item.image}")`, backgroundSize: "cover", backgroundPosition: "center", color: "#FFFFFF", cursor: "pointer", boxShadow: active ? "0 0 0 1px rgba(56,214,160,.2),0 10px 26px rgba(0,0,0,.24)" : "0 8px 20px rgba(0,0,0,.18)", transition: "border-color .18s ease,box-shadow .18s ease,transform .18s ease" }}>
+              <span style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 38, height: 38, borderRadius: 11, background: "rgba(7,16,30,.62)", border: "1px solid rgba(255,255,255,.28)", backdropFilter: "blur(5px)", color: "#FFFFFF", fontSize: "1.45rem", fontWeight: 800 }}>{item.icon}</span>
+              <span style={{ display: "block", fontSize: "1.04rem", fontWeight: 900, letterSpacing: "-.015em", color: "#FFFFFF", textShadow: "0 2px 8px rgba(0,0,0,.8)" }}>{item.title}</span>
+              <span style={{ display: "block", color: "#F1F5F9", fontSize: ".76rem", lineHeight: 1.42, fontWeight: 650, textShadow: "0 1px 7px rgba(0,0,0,.95)" }}>{item.subtitle}</span>
+              <span style={{ color: "#FFFFFF", fontSize: ".73rem", fontWeight: 850, padding: ".3rem .52rem", borderRadius: 999, background: "rgba(5,14,27,.72)", border: "1px solid rgba(255,255,255,.22)" }}>{item.count} referências pesquisadas</span>
             </button>
           );
         })}
