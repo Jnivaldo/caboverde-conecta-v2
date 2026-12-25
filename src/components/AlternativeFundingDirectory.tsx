@@ -35,6 +35,43 @@ const routes: FundingRoute[] = [
     verifiedAt: "Pesquisa: 19/12/2026"
   },
   {
+    id: "morabi-agro",
+    title: "Microcrédito Agropecuário — MORABI",
+    kind: "Microcrédito agrícola",
+    audience: "Agricultores e criadores com atividade legal e viável, cabo-verdianos ou residentes estrangeiros autorizados.",
+    summary: "Financiamento para preparação de terrenos, reforço da produção, equipamentos, reservatórios e cercas de proteção.",
+    conditions: [
+      "Montante publicado: até 1.500.000 CVE; prazo máximo: 60 meses.",
+      "Taxa publicada: 1% a 1,5% ao mês. A página não esclarece se o método é flat ou efetivo; não comparar diretamente com TAN/TAEG bancárias.",
+      "Comissão de crédito: 5,5% do valor; seguro de crédito: 1%.",
+      "Carência entre 30 e 90 dias; pagamentos mensais, trimestrais ou semestrais, conforme o ciclo de produção.",
+      "Exige fiador e seguro de crédito; há critérios de capacidade de pagamento e histórico de crédito."
+    ],
+    status: "Condições publicadas no site da MORABI. Confirmar disponibilidade, cálculo efetivo do custo total, documentos e condições atualizadas antes da candidatura.",
+    statusTone: "check",
+    sourceLabel: "MORABI — Microcrédito Agropecuário",
+    sourceUrl: "https://morabicooperativa.cv/servico/microcredito/agropecuaria/",
+    verifiedAt: "Pesquisa: 25/12/2026"
+  },
+  {
+    id: "agrobusiness-progarante",
+    title: "Agro Business — Plano Retoma / Pró-Garante",
+    kind: "Linha de crédito com garantia",
+    audience: "Empresas e projetos do setor agrícola elegíveis, mediante instituição financeira participante.",
+    summary: "Linha específica para apoiar o desenvolvimento e a modernização agrícola. A Pró-Garante publica cobertura de garantia e comparticipação institucional, não um empréstimo direto ao agricultor.",
+    conditions: [
+      "Financiamento indicado até 10.000 contos (10.000.000 CVE).",
+      "Cobertura de garantia publicada: 80% pela Pró-Garante.",
+      "Comparticipação publicada: 10% do Ministério da Agricultura e Ambiente.",
+      "A taxa, prazo, garantias restantes, banco operador e forma de candidatura dependem da operacionalização da linha."
+    ],
+    status: "A linha consta da página institucional do Plano Retoma. A página consultada não confirma se há candidaturas abertas ou fundos disponíveis neste momento; confirmar com a Pró-Garante e o banco operador.",
+    statusTone: "check",
+    sourceLabel: "Pró-Garante — Plano Retoma",
+    sourceUrl: "https://progarante.cv/produtos/plano-retoma/",
+    verifiedAt: "Pesquisa: 25/12/2026"
+  },
+  {
     id: "microcredito-bi",
     title: "Linha Especial de Microcrédito — BI / Pró-Garante",
     kind: "Microcrédito bancário",

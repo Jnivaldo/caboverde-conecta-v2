@@ -18,6 +18,7 @@ type Bank = {
   phone?: string;
   email?: string;
   contactSource?: string;
+  swift?: string;
 };
 
 type BankOffer = {
@@ -43,13 +44,13 @@ const purposes: Purpose[] = [
 ];
 
 const banks: Bank[] = [
-  { id: "bai", name: "Banco BAI Cabo Verde", short: "BAI", website: "https://www.bancobai.cv/", address: "Edifício BAICENTER, Chã de Areia, Praia", phone: "+238 260 23 00", email: "bai@bancobai.cv", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
-  { id: "bcn", name: "Banco Caboverdiano de Negócios", short: "BCN", website: "https://www.bcn.cv/", address: "Avenida Amílcar Cabral n.º 97, Praia", phone: "+238 260 49 20 / 73", email: "bcn@bcn.cv", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
-  { id: "bca", name: "Banco Comercial do Atlântico", short: "BCA", website: "https://www.bca.cv/" },
-  { id: "bfi", name: "BFI Bank", short: "BFI", website: "https://www.bfibank.com/", address: "Avenida São Vicente n.º 3, Palmarejo, Praia", phone: "+238 260 40 90", email: "info@bfibank.com", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
-  { id: "caixa", name: "Caixa Económica de Cabo Verde", short: "CAIXA", website: "https://www.caixa.cv/", address: "Avenida Cidade de Lisboa, Praia", phone: "+238 260 36 00 / 261 55 61 / 261 46 39", email: "caixa@caixa.cv", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
-  { id: "bi", name: "Caixa Geral de Depósitos Cabo Verde", short: "CGD", website: "https://www.bi.cv/", note: "Anteriormente Banco Interatlântico; denominação alterada em setembro de 2026.", address: "Rotunda Homem de Pedra, Chã d’Areia, Praia", phone: "+238 261 40 08 / 38 29 / 44 25", email: "bi@bi.cv", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
-  { id: "ecobank", name: "Ecobank Cabo Verde", short: "ECO", website: "https://www.ecobank.com/cv/personal-banking", address: "Avenida Cidade de Lisboa, Várzea, Praia", phone: "+238 260 36 60", email: "ecobankcv@ecobank.com", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
+  { id: "bai", name: "Banco BAI Cabo Verde", short: "BAI", website: "https://www.bancobai.cv/", address: "Edifício BAICENTER, Chã de Areia, Praia", phone: "+238 260 23 00", email: "bai@bancobai.cv", swift: "BAIPCVCV", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
+  { id: "bcn", name: "Banco Caboverdiano de Negócios", short: "BCN", website: "https://www.bcn.cv/", address: "Avenida Amílcar Cabral n.º 97, Praia", phone: "+238 260 49 20 / 73", email: "bcn@bcn.cv", swift: "CANBCVCV", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
+  { id: "bca", name: "Banco Comercial do Atlântico", short: "BCA", website: "https://www.bca.cv/", address: "Praça Alexandre Albuquerque, CP 474, Praia", phone: "+238 260 09 00 / 261 30 93 / 261 55 27 / 261 24 00 / 260 85 23", email: "bca@bca.cv", swift: "BCATCVCV", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
+  { id: "bfi", name: "BFI Bank", short: "BFI", website: "https://www.bfibank.com/", address: "Avenida São Vicente n.º 3, Palmarejo, Praia", phone: "+238 260 40 90", email: "info@bfibank.com", swift: "BFIICVCV", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
+  { id: "caixa", name: "Caixa Económica de Cabo Verde", short: "CAIXA", website: "https://www.caixa.cv/", address: "Avenida Cidade de Lisboa, Praia", phone: "+238 260 36 00 / 261 55 61 / 261 46 39", email: "caixa@caixa.cv", swift: "CXECCVCV", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
+  { id: "bi", name: "Caixa Geral de Depósitos Cabo Verde", short: "CGD", website: "https://www.bi.cv/", note: "Anteriormente Banco Interatlântico; denominação alterada em 2 de setembro de 2026.", address: "Rotunda Homem de Pedra, Chã d’Areia, Praia", phone: "+238 261 40 08 / 38 29 / 44 25", email: "bi@bi.cv", swift: "CGDICVCP", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
+  { id: "ecobank", name: "Ecobank Cabo Verde", short: "ECO", website: "https://www.ecobank.com/cv/personal-banking", address: "Avenida Cidade de Lisboa, Várzea, Praia", phone: "+238 260 36 60", email: "ecobankcv@ecobank.com", swift: "ECOCCVCV", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
   { id: "iib", name: "Intercontinental Investment Bank", short: "iib", website: "https://www.iibanks.com/westafrica", address: "Avenida Cidade de Lisboa, Fazenda, Praia", phone: "+238 260 26 26", email: "geral@iibanks.com", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
 ];
 
@@ -118,13 +119,49 @@ const offers: BankOffer[] = [
     url: "https://ecobank.com/cv/personal-banking/products-services/loans", checkedAt: "19/12/2026",
   },
   {
+    bankId: "bai", purposeId: "pessoal", title: "Crédito Pessoal BAI",
+    rate: "TAN fixa 12%; TAEG 13,94% no exemplo representativo publicado.",
+    amount: "Exemplo representativo: 500.000 CVE; limite sujeito à análise da capacidade de reembolso.",
+    term: "Até 60 meses (5 anos).",
+    conditions: "Financiamento para projetos e despesas pessoais. Documentos indicados: identificação, NIF, declaração de vencimento líquido e autorização de consulta ao CRC.",
+    costs: "Juros de mora indicados: 2%. Consultar preçário e Ficha de Informação Normalizada em vigor.",
+    url: "https://www.bancobai.cv/Produtos/credito-pessoal", checkedAt: "25/12/2026",
+  },
+  {
+    bankId: "bai", purposeId: "automovel", title: "Crédito Automóvel BAI",
+    rate: "TAN fixa 7,50%; TAEG 8,49% no exemplo representativo publicado.",
+    amount: "Financiamento até 90% do valor da viatura; exemplo representativo de 2.000.000 CVE.",
+    term: "Até 96 meses (8 anos).",
+    conditions: "Pode exigir hipoteca da viatura, seguro até 110% do valor do crédito, reserva de propriedade, livrança e aval quando aplicável.",
+    costs: "Juros de mora indicados: 2%. Consultar preçário e Ficha de Informação Normalizada em vigor.",
+    url: "https://www.bancobai.cv/Produtos/credito-automovel", checkedAt: "25/12/2026",
+  },
+  {
+    bankId: "bai", purposeId: "pessoal", title: "Crédito Ordenado BAI",
+    rate: "TAN fixa 14%; TAEG 16,71% no exemplo representativo publicado.",
+    amount: "Exemplo representativo: 500.000 CVE.",
+    term: "24 meses no exemplo representativo.",
+    conditions: "Crédito associado ao salário. Exige identificação, NIF, comprovativo de rendimento e residência, finalidade do crédito e documentação/garantias adicionais sujeitas à análise.",
+    costs: "Juros de mora indicados: 2%. Confirmar comissão de abertura, impostos, seguros e FIN aplicável no preçário em vigor.",
+    url: "https://www.bancobai.cv/Produtos/credito-ordenado", checkedAt: "25/12/2026",
+  },
+  {
+    bankId: "bca", purposeId: "pessoal", title: "Crédito ao Consumo BCA",
+    rate: "Taxa de juro publicada entre 9,5% e 12%; confirmar a taxa individual e a TAEG no preçário em vigor.",
+    amount: "Depende da capacidade de reembolso e da análise do banco.",
+    term: "Até 5 anos.",
+    conditions: "A página do produto indica domiciliação do salário no BCA, comprovação de rendimentos, NIF, justificação da finalidade e eventual avalista ou depósito como garantia.",
+    costs: "A página consultada não apresenta exemplo TAEG completo. Confirmar comissões e encargos no preçário e na FIN atualizados.",
+    url: "https://www.bca.cv/particulares/creditos/30-credito-ao-consumo", checkedAt: "25/12/2026",
+  },
+  {
     bankId: "bai", purposeId: "emigrantes", title: "Soluções BAI Nha Terra para Emigrantes",
-    rate: "Taxas específicas do crédito habitação emigrante: confirmar com o BAI; a página pública não apresenta TAN/TAEG.",
-    amount: "A confirmar com o banco",
-    term: "A confirmar com o banco",
-    conditions: "A Conta BAI Nha Terra dá acesso a Crédito Habitação Emigrante. Para adesão à conta, o banco pede prova de vínculo laboral e residência no estrangeiro (ou declaração consular), passaporte e contactos atualizados.",
-    costs: "Consultar FIN e preçário em vigor; não confundir os benefícios da conta com condições aprovadas de crédito.",
-    url: "https://www.bancobai.cv/Produtos/conta-bai-nha-terra", checkedAt: "19/12/2026",
+    rate: "Preçário BAI 2026: Habitação Emigrante — clientes Prestige, TAN fixa 7,5% e TAEG 8,31%; clientes Geral, TAN fixa 9% e TAEG 9,87%. Taxa variável: indexante de cedência de liquidez + spread desde 1,5% (Prestige) ou 2,5% (Geral).",
+    amount: "Financiamento sujeito à avaliação do imóvel, capacidade financeira e aprovação do banco.",
+    term: "Taxa variável: entre 5 e 30 anos; taxa fixa: até 60 meses, conforme preçário.",
+    conditions: "A Conta BAI Nha Terra dá acesso a Crédito Habitação Emigrante. Para adesão à conta, o banco pede prova de vínculo laboral e residência no estrangeiro (ou declaração consular), passaporte e contactos atualizados. Confirmar elegibilidade para a categoria Prestige.",
+    costs: "Preçário BAI em vigor desde 27/07/2026: comissão de abertura de 1,5% (mínimo 12.000 CVE), acrescida de imposto do selo de 3,5%; imposto do selo sobre utilização de crédito de 0,5%, sujeito às isenções legais aplicáveis à primeira habitação própria permanente até 7.000.000 CVE. Pedir FIN personalizada.",
+    url: "https://www.bancobai.cv/Produtos/conta-bai-nha-terra", checkedAt: "25/12/2026",
   },
   {
     bankId: "caixa", purposeId: "emigrantes", title: "Empréstimo Poupança Emigrante Caixa",
@@ -134,6 +171,15 @@ const offers: BankOffer[] = [
     conditions: "Destina-se a titulares de Conta Poupança Emigrante há pelo menos 6 meses. Finalidades publicadas incluem habitação, terrenos e desenvolvimento de atividades industriais, transporte e turismo.",
     costs: "Confirmar taxas, comissões, garantias e documentação na FIN e no preçário atual.",
     url: "https://www.caixa.cv/emigrants/credits?l=cv", checkedAt: "19/12/2026",
+  },
+  {
+    bankId: "caixa", purposeId: "emigrantes", title: "Crédito Habitação Emigrante Caixa",
+    rate: "TAN e TAEG não apresentadas na página pública consultada; solicitar FIN e preçário atualizado.",
+    amount: "Possibilidade de financiamento até 100% do valor, condicionada à taxa de esforço e aprovação.",
+    term: "Até 30 anos.",
+    conditions: "Destinado a emigrantes. A página pede declaração de emigrante, comprovativos de emprego e rendimento no exterior, extratos e recibos dos últimos 3 meses e prova de transferência mensal para pagamento das prestações. O imóvel e o processo ficam sujeitos à análise documental e de risco.",
+    costs: "Confirmar taxa, comissões, seguros, impostos, garantias e condições finais diretamente com a Caixa antes de assumir qualquer compromisso.",
+    url: "https://www.caixa.cv/emigrants/credits?l=cv", checkedAt: "25/12/2026",
   },
   {
     bankId: "caixa", purposeId: "agricola", title: "Crédito Investimento Caixa — setor primário",
@@ -216,6 +262,107 @@ const offers: BankOffer[] = [
     costs: "Comissões, juros, garantias e documentos variam por instrumento; solicitar tarifário e proposta ao Ecobank.",
     url: "https://www.ecobank.com/cv/commercial-banking/small-medium-enterprise/trade-solutions", checkedAt: "19/12/2026",
   },
+
+  {
+    bankId: "bcn", purposeId: "pessoal", title: "BCN — Crédito Pessoal Consumo (referência de janeiro de 2025)",
+    rate: "TAN 12,50%; TAEG indicada de 14,86% no exemplo do preçário.",
+    amount: "Exemplo: 1.000.000 CVE.",
+    term: "Exemplo calculado a 7 anos.",
+    conditions: "O documento consultado é o preçário BCN de janeiro de 2025. Não foi possível confirmar que estas taxas continuam em vigor; solicitar a FIN e o preçário atual ao banco.",
+    costs: "O documento indica Imposto do Selo de 3,50%. Valores históricos de referência, não usar como proposta atual.",
+    url: "https://bcn.cv/pt_PT/wp-content/uploads/2025/01/Precario-BCN-Janeiro-2025-Taxas-de-Juro-Clientes-Particulares.pdf", checkedAt: "25/12/2026",
+  },
+  {
+    bankId: "bcn", purposeId: "pessoal", title: "BCN — Crédito Pessoal Investimento (referência de janeiro de 2025)",
+    rate: "TAN 13,00%; TAEG indicada de 15,08% no exemplo do preçário.",
+    amount: "Exemplo: 25.000.000 CVE.",
+    term: "Exemplo calculado a 10 anos.",
+    conditions: "Preçário BCN de janeiro de 2025. A atualidade destas condições não foi confirmada; pedir ao BCN a versão em vigor antes de comparar propostas.",
+    costs: "O documento indica Imposto do Selo de 3,50%. Valores históricos de referência.",
+    url: "https://bcn.cv/pt_PT/wp-content/uploads/2025/01/Precario-BCN-Janeiro-2025-Taxas-de-Juro-Clientes-Particulares.pdf", checkedAt: "25/12/2026",
+  },
+  {
+    bankId: "bcn", purposeId: "automovel", title: "BCN — Crédito Automóvel (referência de janeiro de 2025)",
+    rate: "TAN 8,50%; TAEG 9,55% no exemplo Auto. A modalidade Auto Rendimento indica TAN 9,50% e TAEG 10,70%.",
+    amount: "Exemplo: 2.500.000 CVE, com financiamento/garantia entre 90% e 100%.",
+    term: "Exemplo calculado a 7 anos.",
+    conditions: "Dados retirados do preçário BCN de janeiro de 2025. Confirmar se o produto e as taxas continuam disponíveis.",
+    costs: "O documento indica Imposto do Selo de 3,50%. Não constitui uma cotação atual.",
+    url: "https://bcn.cv/pt_PT/wp-content/uploads/2025/01/Precario-BCN-Janeiro-2025-Taxas-de-Juro-Clientes-Particulares.pdf", checkedAt: "25/12/2026",
+  },
+  {
+    bankId: "caixa", purposeId: "pessoal", title: "Caixa — Crédito Pessoal / Consumo",
+    rate: "A taxa e a TAEG não estão indicadas na página do produto; consultar o preçário.",
+    amount: "Até 15 meses do vencimento bruto, sujeito à taxa de esforço.",
+    term: "Curto/médio prazo; prazo exato a confirmar no preçário e na proposta.",
+    conditions: "Destina-se a clientes com salário domiciliado na Caixa há mais de 3 meses, rendimento fixo e contrato efetivo há mais de um ano. A página refere bom histórico e ausência de responsabilidades irregulares.",
+    costs: "Consultar preçário e FIN atuais para taxa, comissões, impostos e seguros.",
+    url: "https://www.caixa.cv/private/credits?l=cv", checkedAt: "25/12/2026",
+  },
+  {
+    bankId: "caixa", purposeId: "automovel", title: "Caixa — Crediviatura",
+    rate: "Taxa e TAEG não indicadas na página do produto; consultar o preçário.",
+    amount: "A página indica possibilidade de financiamento até 100%, sujeito à análise e taxa de esforço.",
+    term: "Até 6 anos.",
+    conditions: "Para clientes particulares, com rendimentos domiciliados na Caixa, bom histórico, vínculo laboral efetivo há mais de um ano e situação de crédito regular. A viatura pode ser aceite como garantia.",
+    costs: "Confirmar taxa, comissões, seguros e despesas de registo no preçário e na FIN.",
+    url: "https://www.caixa.cv/private/credits?l=cv", checkedAt: "25/12/2026",
+  },
+  {
+    bankId: "caixa", purposeId: "empresarial", title: "Caixa — Crédito a Empresas",
+    rate: "Taxa e TAEG dependem da operação; consultar preçário e proposta.",
+    amount: "Definido conforme a natureza do projeto e avaliação da empresa.",
+    term: "A definir conforme o investimento e plano de amortização.",
+    conditions: "A Caixa disponibiliza financiamento empresarial e soluções para importação, capital circulante e investimento. Pode exigir demonstrações financeiras, registo comercial, NIF e garantias.",
+    costs: "Taxas, comissões e garantias devem ser confirmadas no preçário em vigor.",
+    url: "https://www.caixa.cv/companies/credits", checkedAt: "25/12/2026",
+  },
+  {
+    bankId: "bi", purposeId: "habitacao", title: "BI — Crédito à Habitação",
+    rate: "TAN de referência 11%; TAEG 12,298% no exemplo publicado.",
+    amount: "Até 90% do valor do imóvel; pode chegar a 100% em protocolos e análise casuística.",
+    term: "Até 360 meses (30 anos).",
+    conditions: "Para compra, construção ou obras de beneficiação. A página oficial consultada continua publicada sob a marca BI; confirmar com o banco a designação institucional e as condições contratuais atuais.",
+    costs: "Exemplo TAEG para 10.000.000 CVE a 30 anos. Comissão de abertura 1,25%, mínimo 10.000 CVE, acrescido de Imposto do Selo. Reembolso antecipado conforme taxa fixa ou variável.",
+    url: "https://www.bi.cv/particulares/credito-pessoal/9-credito-a-habitacao", checkedAt: "25/12/2026",
+  },
+  {
+    bankId: "bca", purposeId: "automovel", title: "BCA — Crédito Automóvel Usado",
+    rate: "Taxa variável: BCAIndex 6M + spread de 1% a 3% (mínimo 7%); ou taxa fixa entre 8% e 10%.",
+    amount: "Até 100% do valor da viatura, sujeito à taxa de esforço e análise do banco.",
+    term: "Até 7 anos.",
+    conditions: "Exige documentação da viatura, comprovativo de rendimentos e domiciliação do ordenado; a viatura pode ser hipotecada e outras garantias podem ser aceites.",
+    costs: "A página não apresenta TAEG completa. Confirmar FIN, comissões, seguro e despesas de hipoteca junto do BCA.",
+    url: "https://bca.cv/particulares/creditos/27-automovel-usado", checkedAt: "25/12/2026",
+  },
+  {
+    bankId: "bca", purposeId: "pessoal", title: "BCA — Crédito ao Consumo (condições de acesso)",
+    rate: "Taxa e TAEG dependem da tabela em vigor; o BCA disponibiliza simulação nas agências.",
+    amount: "O banco indica que pode financiar até 100% das necessidades, após análise.",
+    term: "Normalmente até 36 meses.",
+    conditions: "Exige salário recebido formalmente no BCA, capacidade de reembolso, comprovativo de rendimentos e justificação da finalidade.",
+    costs: "A FAQ do BCA indica comissão de antecipação de 2% sobre o valor antecipado, mediante comunicação prévia. Confirmar FIN e preçário atual.",
+    url: "https://bca.cv/faqs", checkedAt: "25/12/2026",
+  },
+  {
+    bankId: "bfi", purposeId: "empresarial", title: "BFI — Financiamentos Sindicados e Trade Finance",
+    rate: "Taxas e TAEG não publicadas na página de produtos; dependem da estrutura e análise da operação.",
+    amount: "Definido caso a caso, em função do projeto, consórcio bancário e garantias.",
+    term: "A negociar com o BFI Bank.",
+    conditions: "O BFI identifica publicamente financiamentos sindicados e Trade Finance entre as suas soluções. Não foi encontrada uma ficha pública de crédito pessoal ou habitação com condições comparáveis.",
+    costs: "Solicitar proposta, preçário e condições contratuais diretamente ao BFI.",
+    url: "https://bfibank.com/", checkedAt: "25/12/2026",
+  },
+  {
+    bankId: "ecobank", purposeId: "pessoal", title: "Ecobank — Adiantamento de Salário",
+    rate: "Taxa e TAEG não indicadas na página pública; as tarifas aplicam-se ao montante utilizado.",
+    amount: "Até 40% do salário líquido mensal para funcionários de empresas aprovadas.",
+    term: "Facilidade de descoberto por 30 dias.",
+    conditions: "A página indica que o cliente deve ter conta Ecobank há pelo menos 3 meses e trabalhar numa empresa aprovada.",
+    costs: "Confirmar tarifas, limites e condições junto do Ecobank antes da contratação.",
+    url: "https://ecobank.com/cv/personal-banking/products-services/loans", checkedAt: "25/12/2026",
+  },
+
 ];
 
 const bankLogoDomains: Record<string, string> = { bai: "bancobai.cv", bcn: "bcn.cv", bca: "bca.cv", bfi: "bfibank.com", bi: "bi.cv", ecobank: "ecobank.com", iib: "iibanks.com" };
@@ -442,6 +589,7 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
                   <p style={{ margin: ".4rem 0 0", color: "#C3D0E0", fontSize: ".84rem", lineHeight: 1.55 }}>{activeBank.address || "Morada oficial ainda por confirmar nesta ficha."}</p>
                   {activeBank.phone && <p style={{ margin: ".35rem 0 0", fontSize: ".84rem" }}><a href={`tel:${activeBank.phone.replace(/[^+0-9]/g, "")}`} style={{ color: "#6EE7B7" }}>{activeBank.phone}</a></p>}
                   {activeBank.email && <p style={{ margin: ".35rem 0 0", fontSize: ".84rem", overflowWrap: "anywhere" }}><a href={`mailto:${activeBank.email}`} style={{ color: "#6EE7B7" }}>{activeBank.email}</a></p>}
+                  {activeBank.swift && <p style={{ margin: ".35rem 0 0", color: "#C3D0E0", fontSize: ".8rem" }}><strong style={{ color: "#F8FAFC" }}>SWIFT/BIC:</strong> {activeBank.swift}</p>}
                   {activeBank.contactSource && <a href={activeBank.contactSource} target="_blank" rel="noreferrer" style={{ display: "inline-block", marginTop: ".45rem", color: "#94A3B8", fontSize: ".72rem" }}>Confirmar contacto no BCV ↗</a>}
                 </div>
                 <div style={{ ...cardStyle, padding: ".85rem", boxShadow: "none" }}>
