@@ -1004,6 +1004,29 @@ const externalPropertyEntries: NationalDirectoryEntry[] = [
     verificationStatus: "source_published", suggestedPublicVisibility: true,
     sourceMetadata: { area: "550 m²", price: "55 000 € (valor apresentado pela agência)", external: true },
   },
+
+  {
+    sourceRecordId: "external:boavista2000:praia-cabral-t2-al034s",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Apartamento T2 mobilado em frente ao mar — Villa Cabral",
+    category: "Apartamento", island: "Boa Vista", municipality: "Boa Vista", location: "Praia de Cabral, Sal Rei",
+    description: "Apartamento T2 mobilado no rés-do-chão do complexo Chério do Mar, com entrada independente e terraço habitável de 20 m². A ficha da agência indica 2 quartos, 1 casa de banho e disponibilidade à data da consulta. Referência AL034S. Confirme preço e disponibilidade diretamente com a agência.",
+    phone: "+393387587220", whatsapp: "", email: "", website: "",
+    sourceUrl: "https://boavista2000.com/pt/immobili/espacoso-apartamento-t2-mobilado-com-entrada-independente-em-frente-ao-mar-2/",
+    sourceLabel: "Anúncio externo · Boavista2000", verificationNote: "Página individual consultada em 25/12/2026; a fonte assinala o imóvel como disponível. Confirme sempre preço e disponibilidade com a agência.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "86 m² + terraço de 20 m²", price: "155 000 €", external: true },
+  },
+  {
+    sourceRecordId: "external:boavista2000:sal-rei-t1-tg004b",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Apartamento T1 mobilado com varanda — Sal Rei",
+    category: "Apartamento", island: "Boa Vista", municipality: "Boa Vista", location: "Sal Rei",
+    description: "Apartamento T1 mobilado, com 66 m², uma casa de banho e varanda coberta. A descrição da agência destaca a vista para o mar a partir da cozinha. Referência TG004B. Confirme preço e disponibilidade diretamente com a agência.",
+    phone: "+393387587220", whatsapp: "", email: "", website: "",
+    sourceUrl: "https://boavista2000.com/pt/immobili/apartamento-t1-mobilado-com-vista-para-o-mar-a-partir-da-cozinha-e-ampla-varanda-coberta/",
+    sourceLabel: "Anúncio externo · Boavista2000", verificationNote: "Página individual consultada em 25/12/2026; a fonte assinala o imóvel como disponível. Confirme sempre preço e disponibilidade com a agência.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "66 m²", price: "70 000 €", external: true },
+  },
 ];
 
 const statusLabel = (entry: NationalDirectoryEntry) => {
