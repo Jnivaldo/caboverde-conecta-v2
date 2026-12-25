@@ -2507,6 +2507,43 @@ const externalPropertyEntries: NationalDirectoryEntry[] = [
     verificationStatus: "source_published", suggestedPublicVisibility: true,
     sourceMetadata: { area: "378 m²", price: "4 961 925 CVE", external: true },
   },
+  {
+    sourceRecordId: "external:sigma:praia-cidadela-land-600m2-s116-2-466",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Terreno para investimento na Cidadela – 600 m²",
+    category: "Terreno", island: "Santiago", municipality: "Praia", location: "Cidadela, Praia, Santiago",
+    description: "Terreno anunciado para venda pela SIGMA, com 600 m² de área total, 510 m² de área coberta e 90 m² descoberta. A ficha indica possibilidade de quatro pisos, com o último recuado conforme as condições descritas pela agência. Confirme o enquadramento urbanístico, documentação e disponibilidade diretamente com a SIGMA.",
+    phone: "", whatsapp: "", email: "", website: "",
+    sourceUrl: "https://www.sigma.cv/imovel/terreno-cidadela/",
+    sourceLabel: "Anúncio externo · SIGMA",
+    verificationNote: "Ficha consultada em 25/12/2026. Preço e disponibilidade sujeitos a confirmação pela agência.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "600 m²", price: "30.000.000 CVE (valor apresentado pela fonte)", external: true },
+  },
+  {
+    sourceRecordId: "external:nhakaza:calabaceira-land-1-hectare-1664",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Terreno rústico de 1 hectare em Calabaceira",
+    category: "Terreno", island: "Santiago", municipality: "Ribeira Grande de Santiago", location: "Calabaceira, Ribeira Grande de Santiago",
+    description: "Terreno rústico anunciado para investimento, loteamento, pecuária ou agricultura. A descrição da fonte indica vista para o mar e proximidade da Cidade Velha e da Praia. A área de 1 hectare é indicada no título/descrição do anúncio; confirme limites, classificação do solo, acessos, documentação e disponibilidade diretamente com o anunciante.",
+    phone: "", whatsapp: "", email: "", website: "",
+    sourceUrl: "https://www.nhakaza.cv/comprar-terreno/calabaceira-ribeira-grande-de-santiago-santiago/oportunidade-investidor-1-hectare-praia/?id=1664&view_page=show_ad",
+    sourceLabel: "Anúncio externo · NhaKaza",
+    verificationNote: "Ficha consultada em 25/12/2026; anúncio indexado há cerca de 3 meses. Confirmar preço, área e disponibilidade com o anunciante.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "1 hectare (indicado no título/descrição da fonte)", price: "6.500.000 CVE (valor apresentado pela fonte)", external: true },
+  },
+  {
+    sourceRecordId: "external:nhakaza:lazareto-pousada-monte-cara-1669",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Pousada Monte Cara – investimento hoteleiro em Lazareto",
+    category: "Hotel / Investimento turístico", island: "São Vicente", municipality: "Mindelo", location: "Lazareto, antes da estrada do Morro Branco, São Vicente",
+    description: "Unidade hoteleira anunciada para venda, com área indicada de 3.000 m². A descrição refere nove quartos, uma suíte presidencial, um apartamento T2, restaurante equipado, receção, piscina, garagem, cave, terraço, jardim e áreas de lazer. Confirme licenças, composição exata do imóvel, documentação, preço e disponibilidade diretamente com o anunciante.",
+    phone: "", whatsapp: "", email: "", website: "",
+    sourceUrl: "https://www.nhakaza.cv/comprar-moradia/lazareto-s-o-vicente/venda-pousada-monte-cara-oportunidade-de-investimento-hoteleiro-em-cabo-verde/?id=1669&view_page=show_ad",
+    sourceLabel: "Anúncio externo · NhaKaza",
+    verificationNote: "Ficha consultada em 25/12/2026; anúncio indexado há cerca de 3 semanas. Confirmar diretamente com o anunciante. Não confundir com outras propriedades anunciadas em Lazareto.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "3.000 m²", price: "180.000.000 CVE (valor apresentado pela fonte)", external: true },
+  },
+
 ];
 
 const statusLabel = (entry: NationalDirectoryEntry | null | undefined) => {
