@@ -18,6 +18,7 @@ type Bank = {
   phone?: string;
   email?: string;
   contactSource?: string;
+  swift?: string;
 };
 
 type BankOffer = {
@@ -43,13 +44,13 @@ const purposes: Purpose[] = [
 ];
 
 const banks: Bank[] = [
-  { id: "bai", name: "Banco BAI Cabo Verde", short: "BAI", website: "https://www.bancobai.cv/", address: "Edifício BAICENTER, Chã de Areia, Praia", phone: "+238 260 23 00", email: "bai@bancobai.cv", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
-  { id: "bcn", name: "Banco Caboverdiano de Negócios", short: "BCN", website: "https://www.bcn.cv/", address: "Avenida Amílcar Cabral n.º 97, Praia", phone: "+238 260 49 20 / 73", email: "bcn@bcn.cv", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
-  { id: "bca", name: "Banco Comercial do Atlântico", short: "BCA", website: "https://www.bca.cv/" },
-  { id: "bfi", name: "BFI Bank", short: "BFI", website: "https://www.bfibank.com/", address: "Avenida São Vicente n.º 3, Palmarejo, Praia", phone: "+238 260 40 90", email: "info@bfibank.com", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
-  { id: "caixa", name: "Caixa Económica de Cabo Verde", short: "CAIXA", website: "https://www.caixa.cv/", address: "Avenida Cidade de Lisboa, Praia", phone: "+238 260 36 00 / 261 55 61 / 261 46 39", email: "caixa@caixa.cv", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
-  { id: "bi", name: "Caixa Geral de Depósitos Cabo Verde", short: "CGD", website: "https://www.bi.cv/", note: "Anteriormente Banco Interatlântico; denominação alterada em setembro de 2026.", address: "Rotunda Homem de Pedra, Chã d’Areia, Praia", phone: "+238 261 40 08 / 38 29 / 44 25", email: "bi@bi.cv", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
-  { id: "ecobank", name: "Ecobank Cabo Verde", short: "ECO", website: "https://www.ecobank.com/cv/personal-banking", address: "Avenida Cidade de Lisboa, Várzea, Praia", phone: "+238 260 36 60", email: "ecobankcv@ecobank.com", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
+  { id: "bai", name: "Banco BAI Cabo Verde", short: "BAI", website: "https://www.bancobai.cv/", address: "Edifício BAICENTER, Chã de Areia, Praia", phone: "+238 260 23 00", email: "bai@bancobai.cv", swift: "BAIPCVCV", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
+  { id: "bcn", name: "Banco Caboverdiano de Negócios", short: "BCN", website: "https://www.bcn.cv/", address: "Avenida Amílcar Cabral n.º 97, Praia", phone: "+238 260 49 20 / 73", email: "bcn@bcn.cv", swift: "CANBCVCV", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
+  { id: "bca", name: "Banco Comercial do Atlântico", short: "BCA", website: "https://www.bca.cv/", address: "Praça Alexandre Albuquerque, CP 474, Praia", phone: "+238 260 09 00 / 261 30 93 / 261 55 27 / 261 24 00 / 260 85 23", email: "bca@bca.cv", swift: "BCATCVCV", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
+  { id: "bfi", name: "BFI Bank", short: "BFI", website: "https://www.bfibank.com/", address: "Avenida São Vicente n.º 3, Palmarejo, Praia", phone: "+238 260 40 90", email: "info@bfibank.com", swift: "BFIICVCV", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
+  { id: "caixa", name: "Caixa Económica de Cabo Verde", short: "CAIXA", website: "https://www.caixa.cv/", address: "Avenida Cidade de Lisboa, Praia", phone: "+238 260 36 00 / 261 55 61 / 261 46 39", email: "caixa@caixa.cv", swift: "CXECCVCV", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
+  { id: "bi", name: "Caixa Geral de Depósitos Cabo Verde", short: "CGD", website: "https://www.bi.cv/", note: "Anteriormente Banco Interatlântico; denominação alterada em 2 de setembro de 2026.", address: "Rotunda Homem de Pedra, Chã d’Areia, Praia", phone: "+238 261 40 08 / 38 29 / 44 25", email: "bi@bi.cv", swift: "CGDICVCP", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
+  { id: "ecobank", name: "Ecobank Cabo Verde", short: "ECO", website: "https://www.ecobank.com/cv/personal-banking", address: "Avenida Cidade de Lisboa, Várzea, Praia", phone: "+238 260 36 60", email: "ecobankcv@ecobank.com", swift: "ECOCCVCV", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
   { id: "iib", name: "Intercontinental Investment Bank", short: "iib", website: "https://www.iibanks.com/westafrica", address: "Avenida Cidade de Lisboa, Fazenda, Praia", phone: "+238 260 26 26", email: "geral@iibanks.com", contactSource: "https://www.bcv.cv/pt/Supervisao/Institui%C3%A7%C3%B5es%20Financeiras%20Supervisionadas/Enderecos%20dos%20Bancos/Paginas/EnderecosFAQs.aspx" },
 ];
 
@@ -116,6 +117,33 @@ const offers: BankOffer[] = [
     conditions: "A página refere viaturas ou geradores adquiridos a fornecedores aprovados pelo Ecobank.",
     costs: "Contactar uma agência para obter taxas, comissões e requisitos atuais.",
     url: "https://ecobank.com/cv/personal-banking/products-services/loans", checkedAt: "19/12/2026",
+  },
+  {
+    bankId: "bai", purposeId: "pessoal", title: "Crédito Pessoal BAI",
+    rate: "TAN fixa 12%; TAEG 13,94% no exemplo representativo publicado.",
+    amount: "Exemplo representativo: 500.000 CVE; limite sujeito à análise da capacidade de reembolso.",
+    term: "Até 60 meses (5 anos).",
+    conditions: "Financiamento para projetos e despesas pessoais. Documentos indicados: identificação, NIF, declaração de vencimento líquido e autorização de consulta ao CRC.",
+    costs: "Juros de mora indicados: 2%. Consultar preçário e Ficha de Informação Normalizada em vigor.",
+    url: "https://www.bancobai.cv/Produtos/credito-pessoal", checkedAt: "25/12/2026",
+  },
+  {
+    bankId: "bai", purposeId: "automovel", title: "Crédito Automóvel BAI",
+    rate: "TAN fixa 7,50%; TAEG 8,49% no exemplo representativo publicado.",
+    amount: "Financiamento até 90% do valor da viatura; exemplo representativo de 2.000.000 CVE.",
+    term: "Até 96 meses (8 anos).",
+    conditions: "Pode exigir hipoteca da viatura, seguro até 110% do valor do crédito, reserva de propriedade, livrança e aval quando aplicável.",
+    costs: "Juros de mora indicados: 2%. Consultar preçário e Ficha de Informação Normalizada em vigor.",
+    url: "https://www.bancobai.cv/Produtos/credito-automovel", checkedAt: "25/12/2026",
+  },
+  {
+    bankId: "bca", purposeId: "pessoal", title: "Crédito ao Consumo BCA",
+    rate: "Taxa de juro publicada entre 9,5% e 12%; confirmar a taxa individual e a TAEG no preçário em vigor.",
+    amount: "Depende da capacidade de reembolso e da análise do banco.",
+    term: "Até 5 anos.",
+    conditions: "A página do produto indica domiciliação do salário no BCA, comprovação de rendimentos, NIF, justificação da finalidade e eventual avalista ou depósito como garantia.",
+    costs: "A página consultada não apresenta exemplo TAEG completo. Confirmar comissões e encargos no preçário e na FIN atualizados.",
+    url: "https://www.bca.cv/particulares/creditos/30-credito-ao-consumo", checkedAt: "25/12/2026",
   },
   {
     bankId: "bai", purposeId: "emigrantes", title: "Soluções BAI Nha Terra para Emigrantes",
@@ -442,6 +470,7 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
                   <p style={{ margin: ".4rem 0 0", color: "#C3D0E0", fontSize: ".84rem", lineHeight: 1.55 }}>{activeBank.address || "Morada oficial ainda por confirmar nesta ficha."}</p>
                   {activeBank.phone && <p style={{ margin: ".35rem 0 0", fontSize: ".84rem" }}><a href={`tel:${activeBank.phone.replace(/[^+0-9]/g, "")}`} style={{ color: "#6EE7B7" }}>{activeBank.phone}</a></p>}
                   {activeBank.email && <p style={{ margin: ".35rem 0 0", fontSize: ".84rem", overflowWrap: "anywhere" }}><a href={`mailto:${activeBank.email}`} style={{ color: "#6EE7B7" }}>{activeBank.email}</a></p>}
+                  {activeBank.swift && <p style={{ margin: ".35rem 0 0", color: "#C3D0E0", fontSize: ".8rem" }}><strong style={{ color: "#F8FAFC" }}>SWIFT/BIC:</strong> {activeBank.swift}</p>}
                   {activeBank.contactSource && <a href={activeBank.contactSource} target="_blank" rel="noreferrer" style={{ display: "inline-block", marginTop: ".45rem", color: "#94A3B8", fontSize: ".72rem" }}>Confirmar contacto no BCV ↗</a>}
                 </div>
                 <div style={{ ...cardStyle, padding: ".85rem", boxShadow: "none" }}>
