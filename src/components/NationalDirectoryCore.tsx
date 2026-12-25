@@ -2509,7 +2509,8 @@ const externalPropertyEntries: NationalDirectoryEntry[] = [
   },
 ];
 
-const statusLabel = (entry: NationalDirectoryEntry) => {
+const statusLabel = (entry: NationalDirectoryEntry | null | undefined) => {
+  if (!entry) return "Por confirmar";
   if (entry.verificationStatus === "confirmed_directly") return "Confirmado diretamente";
   if (entry.verificationStatus === "source_published") return "Fonte pública · confirmar atualidade";
   return "Por confirmar";
@@ -2523,9 +2524,9 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
   const [propertyType, setPropertyType] = useState("");
   const [visibleCount, setVisibleCount] = useState(12);
 
-  const isPublicCatalogueEntry = (entry: NationalDirectoryEntry) =>
-    entry.verificationStatus === "confirmed_directly" ||
-    (entry.verificationStatus === "source_published" && (entry.kind !== "transport" || entry.suggestedPublicVisibility));
+  const isPublicCatalogueEntry = (entry: NationalDirectoryEntry | null | undefined) =>
+    Boolean(entry) && (entry!.verificationStatus === "confirmed_directly" ||
+    (entry!.verificationStatus === "source_published" && (entry!.kind !== "transport" || entry!.suggestedPublicVisibility)));
 
   const selectedCategory = CORE_CATEGORIES.find((item) => item.kind === selectedKind) ?? CORE_CATEGORIES[0];
   const publicPropertyEntries = useMemo<NationalDirectoryEntry[]>(() => listings
