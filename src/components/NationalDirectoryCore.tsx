@@ -1702,6 +1702,18 @@ const externalPropertyEntries: NationalDirectoryEntry[] = [
     sourceMetadata: { area: "4 822 m²", price: "236 370 €", external: true },
   },
   {
+    sourceRecordId: "external:sigma:maio-hotel-complexo-bela-vista-15000m2",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Complexo hoteleiro Bela Vista – Ilha do Maio",
+    category: "Hotel / investimento turístico", island: "Maio", municipality: "Maio", location: "Ilha do Maio, Cabo Verde",
+    description: "Complexo turístico anunciado com área indicada de 15.000 m², 22 bangalôs, 40 quartos e 40 casas de banho, área de restauração de 450 m², receção, cozinha, lavandaria, piscina, campo de ténis e estacionamento. A fonte menciona ainda um terreno adicional de 30.000 m², vendido separadamente a 50 €/m², e possibilidade de venda por partes. Confirme a composição exata do ativo, áreas, licenças, titularidade e condições diretamente com a agência.",
+    phone: "+238 987 3717", whatsapp: "", email: "", website: "https://www.sigma.cv",
+    sourceUrl: "https://www.sigma.cv/imovel/complexo-hotel-bela-vista/",
+    sourceLabel: "Anúncio externo · SIGMA",
+    verificationNote: "A página individual continua identificada como Venda, mas a indexação pública consultada é antiga (cerca de 9 meses). A oferta, preço, áreas e disponibilidade precisam de confirmação direta antes de qualquer decisão.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "15 000 m² (a fonte menciona ainda parcela adicional de 30 000 m²)", price: "144 000 000 CVE", external: true },
+  },
+  {
     sourceRecordId: "external:ccore:maio-morro-land-475m2-rom-lote-maio",
     sourceSet: "externalPropertyListings", kind: "property", name: "Lote de 475 m² para habitação multifamiliar em Morro",
     category: "Terreno", island: "Maio", municipality: "Maio", location: "Morro, Ilha do Maio",
