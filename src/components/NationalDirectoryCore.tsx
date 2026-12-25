@@ -2378,6 +2378,19 @@ const externalPropertyEntries: NationalDirectoryEntry[] = [
     verificationStatus: "source_published", suggestedPublicVisibility: true,
     sourceMetadata: { area: "134 m²", price: "16 539 750 CVE", external: true },
   },
+
+  {
+    sourceRecordId: "external:bca:sao-nicolau-cabeca-de-vaca-land-10000m2",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Terreno urbano em Cabeça de Vaca – 10.000 m²",
+    category: "Terreno", island: "São Nicolau", municipality: "Ribeira Brava", location: "Cabeça de Vaca, Chã Norte, São Nicolau",
+    description: "Terreno urbano para construção com 10.000 m² e uma área já construída. Localizado próximo do conjunto habitacional Casa para Todos da IFH, numa zona com infraestruturas de água, eletricidade e comunicações. Preço base indicado pelo BCA: 12.500.000 CVE. Contacte o banco para confirmar condições, documentação e se o processo de venda continua aberto.",
+    phone: "+238 436 30 54", whatsapp: "+238 436 30 54", email: "bcaimobiliario@bca.cv", website: "https://www.bca.cv",
+    sourceUrl: "https://www.bca.cv/imoveis/30-terreno-para-construcao-sao-nicolau",
+    sourceLabel: "Anúncio externo · BCA Imóveis",
+    verificationNote: "Ficha oficial do BCA consultada em 25/12/2026; página apresenta preço base. Confirmar diretamente com o banco se o imóvel permanece disponível.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "10 000 m²", price: "12 500 000 CVE", external: true },
+  },
 ];
 
 const statusLabel = (entry: NationalDirectoryEntry) => {
