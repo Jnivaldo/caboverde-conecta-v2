@@ -2341,6 +2341,43 @@ const externalPropertyEntries: NationalDirectoryEntry[] = [
     verificationStatus: "source_published", suggestedPublicVisibility: true,
     sourceMetadata: { area: "400 m²", price: "22 500 €", external: true },
   },
+
+  {
+    sourceRecordId: "external:amicv:sao-vicente-baia-das-gatas-land-600m2-trr0054",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Terreno em Baía das Gatas – 600 m²",
+    category: "Terreno", island: "São Vicente", municipality: "São Vicente", location: "Baía das Gatas, São Vicente",
+    description: "Lote de 600 m² em Baía das Gatas, numa zona tranquila próxima da praia e do centro da localidade. A AMICV apresenta-o como adequado para moradia, casa de férias ou investimento turístico. Preço anunciado: 3.307.950 CVE. Confirme limites, parâmetros de construção, documentação e disponibilidade diretamente com a agência.",
+    phone: "+238 986 46 19", whatsapp: "+238 986 46 19", email: "info@amicv.cv", website: "https://amicv.cv",
+    sourceUrl: "https://amicv.cv/property/terreno-baia-das-gatas-600m2/",
+    sourceLabel: "Anúncio externo · AMICV",
+    verificationNote: "Ficha individual consultada em 25/12/2026. Área e preço conforme a publicação; disponibilidade não confirmada pelo CaboVerde Conecta.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "600 m²", price: "3 307 950 CVE", external: true },
+  },
+  {
+    sourceRecordId: "external:amicv:sao-vicente-fonte-mestre-land-130m2-trr0047",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Terreno em Fonte Mestre – 130 m²",
+    category: "Terreno", island: "São Vicente", municipality: "São Vicente", location: "Fonte Mestre, Chã de Alecrim, Mindelo, São Vicente",
+    description: "Lote de 130 m² em Fonte Mestre, junto à Dinamor Confecções e em frente à estrada. A AMICV indica potencial para construção de moradia unifamiliar ou prédio. Preço anunciado: 2.400.000 CVE. Confirme limites, parâmetros urbanísticos, documentação e disponibilidade diretamente com a agência.",
+    phone: "+238 986 46 20", whatsapp: "+238 986 46 20", email: "info@amicv.cv", website: "https://amicv.cv",
+    sourceUrl: "https://amicv.cv/property/terreno-fonte-mestre-130m2/",
+    sourceLabel: "Anúncio externo · AMICV",
+    verificationNote: "Ficha individual consultada em 25/12/2026. Área e preço conforme a publicação; disponibilidade não confirmada pelo CaboVerde Conecta.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "130 m²", price: "2 400 000 CVE", external: true },
+  },
+  {
+    sourceRecordId: "external:amicv:santo-antao-cha-de-igreja-villa-t3-viv0043",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Vivenda T3 mobilada em Chã de Igreja",
+    category: "Moradia", island: "Santo Antão", municipality: "Ribeira Grande", location: "Chã de Igreja, Ribeira Grande, Santo Antão",
+    description: "Moradia T3 com 134 m², totalmente mobilada e equipada segundo a AMICV. Distribui-se por rés-do-chão e primeiro andar, com três suites, quatro casas de banho e varandas. A ficha indica preço de 16.539.750 CVE. Confirme estado, documentação, acessos e disponibilidade diretamente com a agência.",
+    phone: "+32 485 82 79 73", whatsapp: "+32 485 82 79 73", email: "info@amicv.cv", website: "https://amicv.cv",
+    sourceUrl: "https://amicv.cv/property/vivenda-t3-cha-de-igreja-santo-antao/",
+    sourceLabel: "Anúncio externo · AMICV",
+    verificationNote: "Ficha individual consultada em 25/12/2026. Área, tipologia e preço conforme a publicação; disponibilidade não confirmada pelo CaboVerde Conecta.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "134 m²", price: "16 539 750 CVE", external: true },
+  },
 ];
 
 const statusLabel = (entry: NationalDirectoryEntry) => {
