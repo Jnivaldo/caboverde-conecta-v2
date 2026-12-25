@@ -2027,6 +2027,20 @@ const externalPropertyEntries: NationalDirectoryEntry[] = [
     sourceMetadata: { area: "334,92 m² + terraço de 321,61 m²", price: "A partir de 652 100 €", external: true },
   },
 
+
+  {
+    sourceRecordId: "external:remax:121962091-9-calhau-vila-miseria",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Moradia T4 com duas frações em Calhau",
+    category: "Moradia", island: "São Vicente", municipality: "São Vicente", location: "Calhau, Vila Miséria, São Vicente",
+    description: "Moradia isolada com duas frações independentes: apartamento T3 no rés-do-chão e T1 no primeiro piso. A ficha indica 200 m² de área privativa, lote de 564 m², quatro casas de banho, estacionamento para três veículos e venda mobilada. A construção do T3 é indicada como concluída em 2024 e a do T1 em 2016. Confirme disponibilidade, documentação e condições diretamente com o agente.",
+    phone: "", whatsapp: "", email: "", website: "",
+    sourceUrl: "https://remax.pt/pt/imoveis/venda-moradia-t4-cabo-verde-ilha-de-sao-vicente/121962091-9",
+    sourceLabel: "Anúncio externo · RE/MAX",
+    verificationNote: "Ficha consultada em 25/12/2026; preço e características conforme a RE/MAX. Contactos completos e disponibilidade devem ser confirmados diretamente com o agente.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "200 m² privativos; lote de 564 m²", price: "475 000 €", external: true },
+  },
+
 ];
 
 const statusLabel = (entry: NationalDirectoryEntry) => {
