@@ -63,9 +63,6 @@ const CORE_CATEGORIES = [
   },
 ] as const;
 
-// Metadata only: keep the internal research-lead records out of the public client bundle.
-const RESEARCH_LEAD_COUNT = 104;
-
 const statusLabel = (entry: NationalDirectoryEntry) => {
   if (entry.verificationStatus === "confirmed_directly") return "Confirmado diretamente";
   if (entry.verificationStatus === "source_published") return "Fonte pública · confirmar atualidade";
@@ -77,6 +74,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
   const [search, setSearch] = useState("");
   const [island, setIsland] = useState("");
   const [municipality, setMunicipality] = useState("");
+  const [propertyType, setPropertyType] = useState("");
   const [visibleCount, setVisibleCount] = useState(12);
 
   const isPublicCatalogueEntry = (entry: NationalDirectoryEntry) =>
@@ -116,9 +114,10 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
       .filter(isPublicCatalogueEntry)
       .filter((entry) => !island || entry.island === island)
       .filter((entry) => !municipality || entry.municipality === municipality)
+      .filter((entry) => selectedKind !== "property" || !propertyType || entry.category === propertyType)
       .filter((entry) => !normalized || [entry.name, entry.category, entry.island, entry.municipality, entry.location, entry.description].join(" ").toLocaleLowerCase("pt-PT").includes(normalized))
       .sort((a, b) => a.name.localeCompare(b.name, "pt"));
-  }, [selectedKind, search, island, municipality, canAdmin, publicPropertyEntries]);
+  }, [selectedKind, search, island, municipality, propertyType, canAdmin, publicPropertyEntries]);
 
   const allForKind = selectedKind === "property"
     ? [...nationalDirectoryMaster.filter((entry) => entry.kind === selectedKind), ...publicPropertyEntries]
@@ -151,7 +150,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
         {CORE_CATEGORIES.map((item) => {
           const active = selectedKind === item.kind;
           return (
-            <button key={item.kind} type="button" aria-pressed={active} onClick={() => { setSelectedKind(item.kind); setSearch(""); setIsland(""); setMunicipality(""); setVisibleCount(12); }} className="national-directory-category-card" style={{ position: "relative", overflow: "hidden", textAlign: "left", minHeight: 232, display: "flex", flexDirection: "column", alignItems: "stretch", justifyContent: "flex-start", padding: 0, borderRadius: 16, border: active ? "2px solid #38D6A0" : "1px solid rgba(203,213,225,.22)", background: "#142238", color: "#FFFFFF", cursor: "pointer", boxShadow: active ? "0 0 0 2px rgba(56,214,160,.12),0 12px 28px rgba(0,0,0,.24)" : "0 8px 22px rgba(0,0,0,.2)", transition: "border-color .18s ease,box-shadow .18s ease,transform .18s ease" }}>
+            <button key={item.kind} type="button" aria-pressed={active} onClick={() => { setSelectedKind(item.kind); setSearch(""); setIsland(""); setMunicipality(""); setPropertyType(""); setVisibleCount(12); }} className="national-directory-category-card" style={{ position: "relative", overflow: "hidden", textAlign: "left", minHeight: 232, display: "flex", flexDirection: "column", alignItems: "stretch", justifyContent: "flex-start", padding: 0, borderRadius: 16, border: active ? "2px solid #38D6A0" : "1px solid rgba(203,213,225,.22)", background: "#142238", color: "#FFFFFF", cursor: "pointer", boxShadow: active ? "0 0 0 2px rgba(56,214,160,.12),0 12px 28px rgba(0,0,0,.24)" : "0 8px 22px rgba(0,0,0,.2)", transition: "border-color .18s ease,box-shadow .18s ease,transform .18s ease" }}>
               <span className="national-directory-category-image" style={{ position: "relative", display: "block", width: "100%", height: 116, overflow: "hidden", background: "linear-gradient(135deg,#263B56,#101B2D)" }}>
                 <img src={item.image} alt="" loading="lazy" onError={(event) => { const target = event.currentTarget; const fallback = "fallbackImage" in item ? item.fallbackImage : undefined; if (fallback && target.src !== fallback) target.src = fallback; else target.style.opacity = "0"; }} style={{ display: "block", width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 52%" }} />
                 <span aria-hidden="true" style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,rgba(5,12,24,.02),rgba(5,12,24,.16))", pointerEvents: "none" }} />
@@ -174,7 +173,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".7rem", flexWrap: "wrap", marginBottom: ".75rem" }}>
           <div>
             <h3 style={{ color: "#F8FAFC", fontSize: "1.12rem", margin: 0, fontWeight: 800 }}>{selectedCategory.title}</h3>
-            <p style={{ color: "#94A3B8", fontSize: ".78rem", margin: ".2rem 0 0" }}>"Referências públicas aprovadas para consulta"</p>
+            <p style={{ color: "#94A3B8", fontSize: ".78rem", margin: ".2rem 0 0" }}>{selectedKind === "property" ? "Anúncios imobiliários publicados no CaboVerde Conecta" : "Referências públicas aprovadas para consulta"}</p>
           </div>
           <span style={{ color: "#DCE7F5", fontSize: ".78rem", fontWeight: 750 }}>{entries.length} {canAdmin ? "registos na lista" : "fichas disponíveis"}</span>
         </div>
@@ -189,6 +188,10 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
             <option value="">Todos os concelhos</option>
             {municipalities.map((item) => <option key={item} value={item}>{item}</option>)}
           </select>
+          {selectedKind === "property" && <select aria-label="Filtrar por tipo de imóvel" value={propertyType} onChange={(event) => { setPropertyType(event.target.value); setVisibleCount(12); }} style={{ width: "100%", minWidth: 0, border: "1px solid rgba(148,163,184,.28)", borderRadius: 10, background: "#0B1424", color: "#F8FAFC", padding: ".72rem .65rem" }}>
+            <option value="">Todos os tipos de imóvel</option>
+            {Array.from(new Set(allForKind.map((entry) => entry.category).filter(Boolean))).sort((a, b) => a.localeCompare(b, "pt")).map((type) => <option key={type} value={type}>{type}</option>)}
+          </select>}
         </div>
 
         {entries.length > 0 ? (
@@ -245,8 +248,24 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
         )}
 
         {entries.length > visibleCount && <button type="button" onClick={() => setVisibleCount((current) => Math.min(current + 12, entries.length))} style={{ display: "block", width: "100%", marginTop: ".85rem", padding: ".75rem 1rem", borderRadius: 10, border: "1px solid rgba(56,214,160,.45)", background: "rgba(56,214,160,.09)", color: "#A7F3D0", fontWeight: 800, cursor: "pointer" }}>Mostrar mais 12 referências ({visibleCount} de {entries.length})</button>}
-        {entries.length > 0 && <p style={{ color: "#94A3B8", fontSize: ".72rem", margin: ".55rem 0 0" }}>Catálogo nacional · {entries.length} referências nesta categoria. As fichas com fonte pública estão identificadas para confirmação de atualidade.</p>}
-        {canAdmin && <p style={{ color: "#94A3B8", fontSize: ".72rem", lineHeight: 1.5, margin: ".8rem 0 0" }}>Pistas adicionais de pesquisa ainda sem fonte confirmada: {RESEARCH_LEAD_COUNT}. Não são apresentadas como empresas confirmadas nem entram nos resultados públicos.</p>}
+        {entries.length > 0 && <p style={{ color: "#94A3B8", fontSize: ".72rem", margin: ".55rem 0 0" }}>Catálogo nacional · {entries.length} anúncios nesta categoria. Confirme sempre a disponibilidade e as condições diretamente com o anunciante.</p>}
+        {selectedKind === "property" && <div style={{ marginTop: "1rem", padding: ".9rem", border: "1px solid rgba(125,211,252,.22)", borderRadius: 13, background: "linear-gradient(145deg,rgba(14,116,144,.12),rgba(30,41,59,.24))" }}>
+          <h4 style={{ color: "#F8FAFC", fontSize: ".95rem", fontWeight: 850, margin: "0 0 .3rem" }}>Mais oportunidades imobiliárias em Cabo Verde</h4>
+          <p style={{ color: "#B8C6D9", fontSize: ".76rem", lineHeight: 1.5, margin: "0 0 .7rem" }}>Enquanto o catálogo próprio cresce, consulte também estes portais e agências independentes. Os anúncios externos não são publicados nem geridos pelo CaboVerde Conecta.</p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,190px),1fr))", gap: ".5rem" }}>
+            {[
+              { name: "imoveis.CV", detail: "Agregador de anúncios de várias agências e portais.", url: "https://www.imoveis.cv/propriedades" },
+              { name: "Imobisol", detail: "Apartamentos, moradias, terrenos e espaços comerciais.", url: "https://imobisol.cv/pt/properties" },
+              { name: "Island Homes", detail: "Pesquisa por ilha, concelho e tipo de imóvel.", url: "https://www.islandhomes.cv/pt/imoveis" },
+              { name: "M Imobiliária", detail: "Compra, venda e arrendamento em várias ilhas.", url: "https://mimobiliaria.cv/imoveis" },
+              { name: "Casa SAPO Cabo Verde", detail: "Portal de apartamentos, moradias e outros imóveis.", url: "https://casasapo.cv/casas/" },
+            ].map((source) => <a key={source.name} href={source.url} target="_blank" rel="noopener noreferrer" style={{ display: "block", padding: ".68rem .72rem", borderRadius: 10, border: "1px solid rgba(148,163,184,.24)", background: "rgba(11,20,36,.55)", color: "#F8FAFC", textDecoration: "none" }}>
+              <strong style={{ display: "block", fontSize: ".8rem", fontWeight: 850 }}>{source.name} ↗</strong>
+              <span style={{ display: "block", color: "#B8C6D9", fontSize: ".7rem", lineHeight: 1.4, marginTop: ".2rem" }}>{source.detail}</span>
+            </a>)}
+          </div>
+          <p style={{ color: "#94A3B8", fontSize: ".68rem", lineHeight: 1.45, margin: ".65rem 0 0" }}>Estas ligações são referências externas. Para anunciar no CaboVerde Conecta, utilize a opção Publicar anúncio.</p>
+        </div>}
       </div>
     </section>
   );
