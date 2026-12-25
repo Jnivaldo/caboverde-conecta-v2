@@ -2105,6 +2105,32 @@ const externalPropertyEntries: NationalDirectoryEntry[] = [
     sourceMetadata: { area: "199,55 m²", price: "2 700 000 CVE", external: true },
   },
 
+
+  {
+    sourceRecordId: "external:imor:sal-santa-maria-land-1925m2-ref-13025",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Terreno de 1.925 m² em Santa Maria",
+    category: "Terreno", island: "Sal", municipality: "Sal", location: "Santa Maria, Sal",
+    description: "Lote de terreno novo com 1.925 m², situado na zona turística de Santa Maria. A IMOR apresenta-o como oportunidade de investimento. A ficha consultada não detalha parâmetros urbanísticos nem infraestruturas; confirme uso permitido, documentação, preço e disponibilidade diretamente com a agência.",
+    phone: "+238 261 71 14", whatsapp: "+238 918 18 07", email: "imor@sapo.cv", website: "",
+    sourceUrl: "https://www.imor.cv/imovel/terreno-moradia/venda/novo/sal-sal/?id=3853034",
+    sourceLabel: "Anúncio externo · IMOR",
+    verificationNote: "Ficha consultada em 25/12/2026. Área e preço conforme a publicação; confirmar condições e disponibilidade com a IMOR.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "1.925 m²", price: "37 500 000 CVE", external: true },
+  },
+  {
+    sourceRecordId: "external:porta-aberta:tarrafal-txobom-seafront-land-1000m2-pa2025060",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Terreno de primeira linha com vista mar em Txobom",
+    category: "Terreno", island: "Santiago", municipality: "Tarrafal", location: "Txobom, Tarrafal, Santiago",
+    description: "Terreno de 1.000 m² em primeira linha, em frente ao mar, na zona de Txobom. A publicação indica possibilidade de construção de rés-do-chão mais um piso. Confirme os parâmetros urbanísticos, limites, documentação e disponibilidade diretamente com a Porta Aberta.",
+    phone: "+238 994 11 11", whatsapp: "+238 994 11 11", email: "", website: "",
+    sourceUrl: "https://imobiliariaportaaberta.cv/imovel-venda-terreno--6151524",
+    sourceLabel: "Anúncio externo · Porta Aberta",
+    verificationNote: "Ficha consultada em 25/12/2026. Preço, área e possibilidade de construção conforme a publicação; confirmar licenças e disponibilidade com a agência.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "1.000 m²", price: "12 000 000 CVE", external: true },
+  },
+
 ];
 
 const statusLabel = (entry: NationalDirectoryEntry) => {
