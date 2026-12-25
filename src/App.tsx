@@ -1562,7 +1562,7 @@ function ListingDescription({ description, language = "pt" }: { description: str
 export default function App() {
   useEffect(() => { document.getElementById('homepage-seo-content')?.remove(); }, []);
   const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide" | "stores" | "ai" | "banks">(() => {
-    if (/^\\/profissional(?:\\/|$)/.test(window.location.pathname)) return "professional";
+    if (/^\/profissional(?:\/|$)/.test(window.location.pathname)) return "professional";
     return new URLSearchParams(window.location.search).has("cv") ? "careers" : "home";
   });
   const [language, setLanguage] = useState<SiteLanguage>(() => {
@@ -1883,6 +1883,15 @@ export default function App() {
     setSelectedListing(null);
     if (window.location.pathname.startsWith("/anuncio/")) window.history.pushState({}, "", "/");
   };
+
+  useEffect(() => {
+    const syncProfessionalRoute = () => {
+      if (/^\/profissional(?:\/|$)/.test(window.location.pathname)) setTab("professional");
+      else if (tab === "professional") setTab("home");
+    };
+    window.addEventListener("popstate", syncProfessionalRoute);
+    return () => window.removeEventListener("popstate", syncProfessionalRoute);
+  }, [tab]);
   useEffect(() => {
     const syncListingRoute = () => {
       const match = window.location.pathname.match(/^\/anuncio\/([^/]+)\/?$/);
@@ -2530,16 +2539,6 @@ export default function App() {
 
   if (window.location.pathname === "/encomendas-rotas") return <React.Suspense fallback={<div style={{padding:40}}>{t("A carregar…")}</div>}>{authLoading ? <div role="status" style={{padding:40,color:"#B5C3D8"}}>{t("A verificar a sua sessão…")}</div> : <ConectaEncomendasRotas language={language} user={authUser} isAdmin={canAdmin} onAuthClick={() => { window.history.pushState({}, "", "/"); setTab("account"); }} />}</React.Suspense>;
 
-  const professionalRouteMatch = window.location.pathname.match(/^\\/profissional(?:\\/|$)/);
-  useEffect(() => {
-    const syncProfessionalRoute = () => {
-      if (/^\\/profissional(?:\\/|$)/.test(window.location.pathname)) setTab("professional");
-      else if (tab === "professional") setTab("home");
-    };
-    window.addEventListener("popstate", syncProfessionalRoute);
-    return () => window.removeEventListener("popstate", syncProfessionalRoute);
-  }, [tab]);
-
   const previewCategory = useCustomCategory ? customCategory.trim() : pubCategory;
   const previewSubcategory = useCustomCategory || useCustomSubcategory ? customSubcategory.trim() : pubSubcategory;
   const previewTitle = title.trim() || "O título do seu anúncio aparecerá aqui";
@@ -3181,7 +3180,7 @@ export default function App() {
               user={authUser}
               isAdmin={canAdmin}
               initialSlug={(() => {
-                const match = window.location.pathname.match(/^\\/profissional\\/([^/]+)\\/?$/);
+                const match = window.location.pathname.match(/^\/profissional\/([^/]+)\/?$/);
                 if (!match) return null;
                 try { return decodeURIComponent(match[1]); } catch { return match[1]; }
               })()}
