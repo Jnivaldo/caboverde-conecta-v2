@@ -789,6 +789,40 @@ const externalPropertyEntries: NationalDirectoryEntry[] = [
     verificationStatus: "source_published", suggestedPublicVisibility: true,
     sourceMetadata: { price: "5 500 000 CVE (≈49 880 €)", area: "261 m²", external: true },
   },
+
+  {
+    sourceRecordId: "external:imoveis-cv:santiago-t2-praia-80m",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Apartamento T2 de 80 m² na Praia",
+    category: "Apartamento", island: "Santiago", municipality: "Praia", location: "Praia, Santiago",
+    description: "Apartamento T2 com 80 m², anunciado para venda na cidade da Praia. A ficha pública apresenta dois quartos e potencial para habitação própria ou investimento. Confirme a zona exata, estado do imóvel, documentação e disponibilidade diretamente com o anunciante.",
+    phone: "", whatsapp: "", email: "", website: "",
+    sourceUrl: "https://www.imoveis.cv/property/4brbj1va-apartamento-praia-santiago",
+    sourceLabel: "Anúncio externo · imoveis.CV", verificationNote: "Ficha pública indexada há cinco dias e consultada em 25/12/2026; confirmar disponibilidade e condições na fonte.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { price: "9 800 000 CVE (≈88 877 €)", area: "80 m²", external: true },
+  },
+  {
+    sourceRecordId: "external:imoveis-cv:santiago-t2-palmarejo-106m",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Apartamento T2 com varanda em Palmarejo",
+    category: "Apartamento", island: "Santiago", municipality: "Praia", location: "Palmarejo, Praia",
+    description: "Apartamento T2 com 106 m², sala ampla com varanda, cozinha equipada, suite e segundo quarto. A ficha refere edifício com elevador e pré-instalação de ar condicionado. Confirme localização, estado, documentação e disponibilidade diretamente com o anunciante.",
+    phone: "", whatsapp: "", email: "", website: "",
+    sourceUrl: "https://www.imoveis.cv/property/fawbpzcx-apartamento",
+    sourceLabel: "Anúncio externo · imoveis.CV", verificationNote: "Ficha pública consultada em 25/12/2026; anúncio indexado há cerca de dois meses, confirmar disponibilidade e preço na fonte.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { price: "12 500 000 CVE (≈113 363 €)", area: "106 m²", external: true },
+  },
+  {
+    sourceRecordId: "external:imoveis-cv:santiago-t3-prainha-190m",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Apartamento T3 em Prainha",
+    category: "Apartamento", island: "Santiago", municipality: "Praia", location: "Prainha, Praia",
+    description: "Apartamento T3 com 190 m², três quartos, duas casas de banho, arrecadação, área de serviço e duas varandas, segundo a ficha pública. Confirme o estado do imóvel, documentação, localização exata e disponibilidade diretamente com o anunciante.",
+    phone: "", whatsapp: "", email: "", website: "",
+    sourceUrl: "https://www.imoveis.cv/property/citnpsrj-apartamento-praia-santiago",
+    sourceLabel: "Anúncio externo · imoveis.CV", verificationNote: "Ficha pública indexada no mês anterior e consultada em 25/12/2026; confirmar disponibilidade e condições na fonte.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { price: "20 000 000 CVE (≈181 381 €)", area: "190 m²", external: true },
+  },
 ];
 
 const statusLabel = (entry: NationalDirectoryEntry) => {
