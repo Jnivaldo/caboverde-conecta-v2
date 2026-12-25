@@ -1870,6 +1870,18 @@ const externalPropertyEntries: NationalDirectoryEntry[] = [
     sourceMetadata: { area: "216 m²", price: "Sob consulta", external: true },
   },
   {
+    sourceRecordId: "external:imor:fogo-sao-filipe-house-land-3041m2-ref-1-3-030",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Terreno com moradia, piscina e churrasqueira em São Filipe – 3.041 m²",
+    category: "Moradia com terreno", island: "Fogo", municipality: "São Filipe", location: "Norte de São Filipe, Ilha do Fogo",
+    description: "Propriedade com terreno de 3.041 m² e moradia construída de 192 m², destinada a habitação ou uso comercial. A ficha da IMOR descreve sala, cozinha equipada, uma suíte, dois quartos, três casas de banho, varandas, quintal vedado, piscina, churrasqueira e estacionamento. Indica ainda licença de construção e ligações de água e eletricidade instaladas. Preço anunciado: 30.000.000 CVE. Confirme licenças, documentação, estado de conservação e disponibilidade diretamente com a agência.",
+    phone: "", whatsapp: "", email: "", website: "https://www.imor.cv",
+    sourceUrl: "https://www.imor.cv/imovel/terreno-agricola/venda/em-construcao/sao-filipe-fogo/?id=3922618",
+    sourceLabel: "Anúncio externo · IMOR",
+    verificationNote: "Referência 1.3.030; ficha individual consultada em 25/12/2026. A descrição anuncia licença de construção e infraestruturas, que devem ser verificadas documentalmente antes de qualquer compromisso.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "3 041 m² de terreno; moradia de 192 m²", price: "30 000 000 CVE", external: true },
+  },
+  {
     sourceRecordId: "external:ccore:maio-morro-land-475m2-rom-lote-maio",
     sourceSet: "externalPropertyListings", kind: "property", name: "Lote de 475 m² para habitação multifamiliar em Morro",
     category: "Terreno", island: "Maio", municipality: "Maio", location: "Morro, Ilha do Maio",
