@@ -20,7 +20,6 @@ export default async function handler(req: any, res: any) {
   const query = new URLSearchParams({
     select: "id,created_at",
     listing_status: "eq.published",
-    or: `(expires_at.is.null,expires_at.gt.${new Date().toISOString()})`,
     order: "created_at.desc",
     limit: "50000",
   });
