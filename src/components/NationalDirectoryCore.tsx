@@ -2131,6 +2131,44 @@ const externalPropertyEntries: NationalDirectoryEntry[] = [
     sourceMetadata: { area: "1.000 m²", price: "12 000 000 CVE", external: true },
   },
 
+
+  {
+    sourceRecordId: "external:imor:boa-vista-rabil-land-25575m2-ref-13055",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Terreno de 255,75 m² em Rabil",
+    category: "Terreno", island: "Boa Vista", municipality: "Boa Vista", location: "Rabil, Boa Vista",
+    description: "Lote de terreno novo com aproximadamente 255,75 m², localizado em Rabil. A IMOR apresenta-o como oportunidade para investimento. Confirme limites, uso permitido, documentação e disponibilidade diretamente com a agência.",
+    phone: "+238 261 71 14", whatsapp: "+238 918 18 07", email: "imor@sapo.cv", website: "",
+    sourceUrl: "https://www.imor.cv/imovel/terreno-moradia/venda/novo/boa-vista-boa-vista/?id=4118860",
+    sourceLabel: "Anúncio externo · IMOR",
+    verificationNote: "Ficha consultada em 25/12/2026. Área e preço conforme a publicação; confirmar disponibilidade diretamente com a IMOR.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "255,75 m²", price: "10 000 000 CVE", external: true },
+  },
+  {
+    sourceRecordId: "external:imor:cidade-velha-laranjinha-land-33239-ref-13065",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Terreno de 332,39 m² com duas vistas mar em Laranjinha",
+    category: "Terreno", island: "Santiago", municipality: "Praia", location: "Laranjinha, Cidade Velha, Santiago",
+    description: "Lote de terreno novo com 332,39 m², situado em Laranjinha, Cidade Velha. A publicação destaca duas vistas para o mar. Confirme limites, documentação, uso permitido e disponibilidade diretamente com a IMOR.",
+    phone: "+238 261 71 14", whatsapp: "+238 918 18 07", email: "imor@sapo.cv", website: "",
+    sourceUrl: "https://www.imor.cv/imovel/terreno-moradia/venda/novo/praia-santiago/?id=4164863",
+    sourceLabel: "Anúncio externo · IMOR",
+    verificationNote: "Ficha consultada em 25/12/2026. Área e preço conforme a publicação; confirmar disponibilidade diretamente com a agência.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "332,39 m²", price: "6 500 000 CVE", external: true },
+  },
+  {
+    sourceRecordId: "external:imor:cidade-velha-land-500m2-ref-13066",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Terreno de 500 m² em Cidade Velha",
+    category: "Terreno", island: "Santiago", municipality: "Praia", location: "Cidade Velha, Santiago",
+    description: "Lote de terreno novo com 500 m² em Cidade Velha, anunciado para venda pela IMOR. A ficha consultada não especifica parâmetros de construção nem infraestruturas. Confirme localização exata, documentação, uso permitido e disponibilidade diretamente com a agência.",
+    phone: "+238 261 71 14", whatsapp: "+238 918 18 07", email: "imor@sapo.cv", website: "",
+    sourceUrl: "https://www.imor.cv/imovel/terreno-moradia/venda/novo/praia-santiago/?id=4164949",
+    sourceLabel: "Anúncio externo · IMOR",
+    verificationNote: "Ficha consultada em 25/12/2026. Área e preço conforme a publicação; confirmar disponibilidade diretamente com a agência.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "500 m²", price: "5 000 000 CVE", external: true },
+  },
+
 ];
 
 const statusLabel = (entry: NationalDirectoryEntry) => {
