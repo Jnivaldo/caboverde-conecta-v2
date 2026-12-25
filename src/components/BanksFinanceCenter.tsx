@@ -633,7 +633,14 @@ export default function BanksFinanceCenter({ compact = false, onOpen }: { compac
 
       <section aria-labelledby="bank-compare-title" style={{ ...cardStyle, padding: "clamp(1rem,3vw,1.5rem)" }}>
         <h2 style={sectionTitle} id="bank-compare-title">Comparar bancos</h2>
-        <p style={{ margin: ".45rem 0 1rem", color: "#AFC0D6", lineHeight: 1.6 }}>Selecione até quatro instituições para comparar todos os produtos identificados na finalidade escolhida. Quando um banco publicar mais de uma solução, apresentaremos cada uma separadamente para não ocultar alternativas.</p>
+        <p style={{ margin: ".45rem 0 1rem", color: "#AFC0D6", lineHeight: 1.6 }}>Escolha primeiro o tipo de crédito e depois selecione até quatro bancos. A comparação apresenta apenas as ofertas da finalidade escolhida, sem misturar produtos diferentes.</p>
+        <div style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr)", gap: ".45rem", maxWidth: 520, marginBottom: "1rem" }}>
+          <label htmlFor="bank-compare-purpose" style={{ color: "#F8FAFC", fontSize: ".84rem", fontWeight: 800 }}>Tipo de crédito a comparar</label>
+          <select id="bank-compare-purpose" value={purposeId} onChange={(event) => setPurposeId(event.target.value)} style={{ ...fieldStyle, width: "100%", minHeight: 48, fontWeight: 750, cursor: "pointer" }}>
+            {purposes.map((purpose) => <option key={purpose.id} value={purpose.id}>{purpose.title}</option>)}
+          </select>
+          <span style={{ color: "#94A3B8", fontSize: ".76rem" }}>A seleção atualiza automaticamente os resultados no computador e no telemóvel.</span>
+        </div>
         <div className="bank-compare-picker" role="group" aria-label="Escolher bancos para comparar">
           {banks.map((bank) => {
             const checked = selectedBanks.includes(bank.id);
