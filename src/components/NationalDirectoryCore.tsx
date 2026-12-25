@@ -2218,6 +2218,43 @@ const externalPropertyEntries: NationalDirectoryEntry[] = [
     verificationStatus: "source_published", suggestedPublicVisibility: true,
     sourceMetadata: { area: "270 m²", price: "18 000 000 CVE", external: true },
   },
+
+  {
+    sourceRecordId: "external:casacaboverde:santo-antao-lombo-branco-villa-hcv-5781",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Moradia T2 com vista mar em Lombo Branco",
+    category: "Moradia", island: "Santo Antão", municipality: "Ribeira Grande", location: "Lombo Branco, Santo Antão",
+    description: "Moradia independente T2 com duas casas de banho e cerca de 380 m² de área interior, totalmente renovada segundo a ficha da fonte. Inclui terraço, jardim e vistas para o Atlântico. Preço anunciado: 215.000 €. A fonte indica acesso por estrada de montanha íngreme. Confirme áreas, condições de acesso, documentação e disponibilidade diretamente com o anunciante.",
+    phone: "", whatsapp: "", email: "", website: "https://www.homescasaverde.com",
+    sourceUrl: "https://casacaboverde.com/listing/2-bedroom-villa-lombo-branco-santo-antao/hcv_5781",
+    sourceLabel: "Ficha agregada · Casa Cabo Verde / Homes Casa Verde",
+    verificationNote: "Ficha individual consultada em 25/12/2026; a fonte indica última verificação em 21/12/2026. Confirmar preço, áreas e disponibilidade com o anunciante original.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "380 m² de área interior", price: "215 000 €", external: true },
+  },
+  {
+    sourceRecordId: "external:casacaboverde:boa-vista-sal-rei-land-hcv-6298",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Quatro lotes de terreno em Sal Rei",
+    category: "Terreno", island: "Boa Vista", municipality: "Boa Vista", location: "Sal Rei, Boa Vista",
+    description: "Quatro lotes de terreno com cerca de 419,77 m² cada, na zona nordeste de Sal Rei, a menos de 800 metros da Praia do Estoril. A ficha indica enquadramento residencial ou misto; três lotes terão tido projetos de edifícios aprovados anteriormente, sujeitos a novas aprovações. Preço anunciado: 85.000 € por lote ou 325.000 € pelos quatro. Confirme cada lote, licenças, documentação e disponibilidade diretamente com o anunciante.",
+    phone: "", whatsapp: "", email: "", website: "https://www.homescasaverde.com",
+    sourceUrl: "https://casacaboverde.com/listing/land-sal-rei-boa-vista/hcv_6298",
+    sourceLabel: "Ficha agregada · Casa Cabo Verde / Homes Casa Verde",
+    verificationNote: "Ficha individual consultada em 25/12/2026. A fonte indica quatro lotes disponíveis; confirmar preço, projetos e disponibilidade com o anunciante original.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "419,77 m² por lote", price: "85 000 € por lote; 325 000 € pelos quatro", external: true },
+  },
+  {
+    sourceRecordId: "external:remax:sal-palmeira-land-730061021-3",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Terreno em Palmeira – 574,84 m²",
+    category: "Terreno", island: "Sal", municipality: "Sal", location: "Jardim, Vila da Palmeira, Sal",
+    description: "Lote de terreno vazio com 574,84 m² na zona do Jardim, em Palmeira. A ficha apresenta preço de 62.400 € e descreve potencial para construção residencial com jardim ou piscina, sujeito a aprovação urbanística. Confirme parâmetros de construção, documentação e disponibilidade diretamente com a RE/MAX Cape Verde.",
+    phone: "", whatsapp: "", email: "", website: "https://www.remax.cv",
+    sourceUrl: "https://casacaboverde.com/listing/land-palmeira-sal/rmx_730061021-3",
+    sourceLabel: "Anúncio externo · RE/MAX Cape Verde (ficha Casa Cabo Verde)",
+    verificationNote: "Ficha individual consultada em 25/12/2026; a fonte indica primeira publicação em 09/12/2026 e última indexação em 20/12/2026. Confirmar preço e disponibilidade com a RE/MAX.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "574,84 m²", price: "62 400 €", external: true },
+  },
 ];
 
 const statusLabel = (entry: NationalDirectoryEntry) => {
