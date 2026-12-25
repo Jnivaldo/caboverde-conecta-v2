@@ -1084,6 +1084,29 @@ const externalPropertyEntries: NationalDirectoryEntry[] = [
     verificationStatus: "source_published", suggestedPublicVisibility: true,
     sourceMetadata: { area: "80 m² úteis · 88,5 m² brutos", price: "Preço sob consulta", external: true },
   },
+
+  {
+    sourceRecordId: "external:casasapo:azul-tower-t2-72m2",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Apartamento T2 no Azul Tower — 6.º piso",
+    category: "Apartamento", island: "Boa Vista", municipality: "Boa Vista", location: "Sal Rei",
+    description: "Apartamento T2 em construção no Azul Tower, no sexto piso, com dois quartos, duas casas de banho e varanda com vista aberta. Área útil de 72,9 m² e área bruta de cerca de 90 m². O empreendimento prevê piscina infinita no rooftop, elevadores e áreas comuns. Preço sob consulta junto da Marranas Imobiliária.",
+    phone: "", whatsapp: "", email: "", website: "http://marranasimobiliaria.pt",
+    sourceUrl: "https://casasapo.cv/comprar-apartamento-t2-boa-vista-santa-isabel-vila-de-sal-rei-%28us%29-271f8551-69a6-11f1-9a8d-060000000057.html",
+    sourceLabel: "Anúncio externo · Casa Sapo / Marranas Imobiliária", verificationNote: "Página individual consultada em 25/12/2026; anúncio publicado há mais de um mês e marcado em construção. Confirmar preço, prazo e disponibilidade com a agência.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "72,9 m² úteis · 90 m² brutos", price: "Preço sob consulta", external: true },
+  },
+  {
+    sourceRecordId: "external:casasapo:azul-tower-t1-57m2",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Apartamento T1 no Azul Tower — 3.º piso",
+    category: "Apartamento", island: "Boa Vista", municipality: "Boa Vista", location: "Sal Rei",
+    description: "Apartamento T1 em construção no Azul Tower, no terceiro piso, com um quarto, uma casa de banho e varanda com vista aberta. Área útil de 57,9 m² e área bruta de cerca de 69,7 m². O empreendimento prevê piscina infinita no rooftop, elevadores e jardins. Preço sob consulta junto da Marranas Imobiliária.",
+    phone: "", whatsapp: "", email: "", website: "http://marranasimobiliaria.pt",
+    sourceUrl: "https://casasapo.cv/comprar-apartamento-t1-boa-vista-santa-isabel-vila-de-sal-rei-%28us%29-c7e02418-698f-11f1-9a8d-060000000057.html",
+    sourceLabel: "Anúncio externo · Casa Sapo / Marranas Imobiliária", verificationNote: "Página individual consultada em 25/12/2026; anúncio publicado há mais de um mês e marcado em construção. Confirmar preço, prazo e disponibilidade com a agência.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "57,9 m² úteis · 69,7 m² brutos", price: "Preço sob consulta", external: true },
+  },
 ];
 
 const statusLabel = (entry: NationalDirectoryEntry) => {
