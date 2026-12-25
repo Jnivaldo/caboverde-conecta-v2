@@ -794,11 +794,6 @@ export default function TourismGuide({onExplore,onPublish,language,listings,onOp
       <div style={{color:"#6EE7B7",fontSize:".75rem",fontWeight:900,letterSpacing:".16em",textTransform:"uppercase"}}>{tr("CABOVERDE CONECTA · TURISMO & VIAGEM")}</div>
       <h1 style={{fontSize:"clamp(2rem,6vw,3.4rem)",lineHeight:1.05,letterSpacing:"-.045em",margin:".65rem 0",fontWeight:900}}>Descubra Cabo Verde. <span style={{color:"#6EE7B7"}}>{tr("Conecte-se às ilhas.")}</span></h1>
       <p style={{color:"#D4DFEC",maxWidth:780,lineHeight:1.7,fontSize:"1.02rem",margin:"0 0 1.2rem"}}>{tr("Um guia para conhecer a história, as pessoas, a cultura e as paisagens do arquipélago — e encontrar alojamento, transporte e experiências anunciadas no nosso portal.")}</p>
-      <div style={{display:"flex",gap:".65rem",flexWrap:"wrap"}}>
-        <button style={{...btn,background:"#10B981",borderColor:"#6EE7B7",color:"#052E27"}} onClick={()=>action("Hospedagem")}>{tr("Encontrar alojamento")}</button>
-        <button style={btn} onClick={()=>action("Turismo e Experiências")}>{tr("Transfers & passeios")}</button>
-        <button style={btn} onClick={onPublish}>{tr("Divulgar um serviço turístico")}</button>
-      </div>
     </section>
     <nav aria-label="Secções do guia de turismo" style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:".7rem",padding:".25rem 0 1.15rem",alignItems:"stretch"}}>
       {tabs.map(([key,label,icon])=><button key={key} onClick={()=>{setActive(key);document.getElementById("tourism-content")?.scrollIntoView({behavior:"smooth",block:"start"});}} aria-current={active===key?"page":undefined} style={{display:"flex",flexDirection:"column",alignItems:"stretch",justifyContent:"flex-start",gap:0,minWidth:0,minHeight:132,padding:".35rem",borderRadius:14,border:active===key?"2px solid #A7F3D0":"1px solid rgba(148,163,184,.38)",background:active===key?"linear-gradient(135deg,#164E43,#102D31)":"linear-gradient(145deg,#1B2B43,#142238)",color:"#F8FAFC",fontWeight:850,fontSize:".94rem",lineHeight:1.25,textAlign:"center",whiteSpace:"normal",overflow:"hidden",overflowWrap:"anywhere",cursor:"pointer",boxShadow:active===key?"0 7px 18px rgba(16,185,129,.2)":"0 2px 7px rgba(0,0,0,.12)",transition:"background .18s ease,border-color .18s ease,box-shadow .18s ease"}}>
