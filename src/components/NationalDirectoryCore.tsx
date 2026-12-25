@@ -2608,9 +2608,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
         setMunicipality("");
         setPropertyType("");
         setVisibleCount(12);
-        if (path !== "/") {
-          window.setTimeout(() => document.getElementById("national-directory-results")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
-        }
+        window.setTimeout(() => document.getElementById("national-directory-results")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
       } else if (path === "/") {
         setSelectedKind("accommodation");
       }
