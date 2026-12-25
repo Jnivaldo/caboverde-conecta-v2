@@ -3170,7 +3170,7 @@ export default function App() {
                 document.getElementById("public-listings-results")?.scrollIntoView({ behavior: "smooth", block: "start" });
               }, 180);
             }}
-            onPublish={() => setTab("publish")}
+            onPublish={() => { setCategory("Turismo e Experiências"); setSubcategory(""); setTab("publish"); }}
           />
         )}
 
