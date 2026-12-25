@@ -823,6 +823,40 @@ const externalPropertyEntries: NationalDirectoryEntry[] = [
     verificationStatus: "source_published", suggestedPublicVisibility: true,
     sourceMetadata: { price: "20 000 000 CVE (≈181 381 €)", area: "190 m²", external: true },
   },
+
+  {
+    sourceRecordId: "external:amicv:predio-espargos-sal",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Prédio Espargos – apartamentos T0, T1, T2 e T3",
+    category: "Apartamento", island: "Sal", municipality: "Sal", location: "Espargos, ilha do Sal",
+    description: "A AMICV apresenta quatro apartamentos disponíveis no mesmo edifício, perto do centro comercial Socol: T3 no rés-do-chão com quintal, T2 no primeiro andar com quintal, T1 no primeiro andar e T2 no segundo andar. Preços sob consulta. Contacte a agência através da página original para confirmar qual unidade continua disponível e respetivas condições.",
+    phone: "", whatsapp: "", email: "", website: "",
+    sourceUrl: "https://amicv.cv/property/predio-espargos-ilha-do-sal/",
+    sourceLabel: "Anúncio externo · AMICV", verificationNote: "Página individual consultada em 25/12/2026; a fonte declara quatro unidades disponíveis. Confirme disponibilidade, preço e documentação diretamente com a agência.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { price: "Sob consulta", external: true },
+  },
+  {
+    sourceRecordId: "external:imoveis-cv:sao-miguel-t3",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Apartamento T3 em São Miguel",
+    category: "Apartamento", island: "Santiago", municipality: "São Miguel", location: "São Miguel, Santiago",
+    description: "Apartamento T3 com 140 m² e varanda, anunciado para venda. A ficha da fonte apresenta o preço de 9.800.000 CVE. Confirme a localização exata, disponibilidade, documentação e condições diretamente no anúncio original.",
+    phone: "", whatsapp: "", email: "", website: "",
+    sourceUrl: "https://www.imoveis.cv/property/73u9kyvl-apartamento-sao-miguel-santiago-santiago",
+    sourceLabel: "Anúncio externo · imoveis.CV", verificationNote: "Anúncio individual consultado em 25/12/2026 e ainda apresentado no catálogo de venda de Santiago; confirmar disponibilidade diretamente com a fonte.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "140 m²", price: "9 800 000 CVE (valor apresentado pela fonte)", external: true },
+  },
+  {
+    sourceRecordId: "external:imoveis-cv:duplex-t5-praia",
+    sourceSet: "externalPropertyListings", kind: "property", name: "Moradia Duplex T5 na Praia",
+    category: "Moradia", island: "Santiago", municipality: "Praia", location: "Praia, Santiago",
+    description: "Moradia duplex T5 com 149 m², cinco quartos, varanda e terraço. A ficha da fonte apresenta o preço de 23.000.000 CVE. Confirme a localização exata, disponibilidade, documentação e condições diretamente no anúncio original.",
+    phone: "", whatsapp: "", email: "", website: "",
+    sourceUrl: "https://www.imoveis.cv/property/cs49pnt4-duplex-praia-santiago",
+    sourceLabel: "Anúncio externo · imoveis.CV", verificationNote: "Anúncio individual consultado em 25/12/2026 e ainda apresentado no catálogo de venda de Santiago; confirmar disponibilidade diretamente com a fonte.",
+    verificationStatus: "source_published", suggestedPublicVisibility: true,
+    sourceMetadata: { area: "149 m²", price: "23 000 000 CVE (valor apresentado pela fonte)", external: true },
+  },
 ];
 
 const statusLabel = (entry: NationalDirectoryEntry) => {
