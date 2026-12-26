@@ -1,8 +1,3 @@
-export type AppTab =
-  | "home" | "publish" | "account" | "admin" | "requests"
-  | "professional" | "careers" | "employers" | "guide"
-  | "stores" | "ai" | "banks";
-
 export function resolveInitialTab(pathname: string, search = ""): AppTab {
   if (/^\/profissional(?:\/|$)/.test(pathname)) return "professional";
   if (new URLSearchParams(search).has("cv")) return "careers";
