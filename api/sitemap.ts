@@ -17,7 +17,7 @@ export default async function handler(req: any, res: any) {
     return res.status(503).setHeader("Cache-Control", "no-store").end("Sitemap temporarily unavailable");
   }
 
-  const baseUrl = supabaseUrl.replace(/\\/$/, "");
+  const baseUrl = supabaseUrl.replace(/\/$/, "");
   const listingsQuery = new URLSearchParams({
     select: "id,created_at",
     listing_status: "eq.published",
