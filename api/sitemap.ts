@@ -1,9 +1,9 @@
+import { buildSitemapXml } from "../src/lib/sitemap.mjs";
+
 declare const process: { env: Record<string, string | undefined> };
 
 type SitemapListing = { id: string; created_at?: string | null };
-
-const escapeXml = (value: string) =>
-  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+type SitemapProfessionalPage = { slug: string; updated_at?: string | null };
 
 export default async function handler(req: any, res: any) {
   if (req.method !== "GET" && req.method !== "HEAD") {
@@ -17,31 +17,42 @@ export default async function handler(req: any, res: any) {
     return res.status(503).setHeader("Cache-Control", "no-store").end("Sitemap temporarily unavailable");
   }
 
-  const query = new URLSearchParams({
+  const baseUrl = supabaseUrl.replace(/\\/$/, "");
+  const listingsQuery = new URLSearchParams({
     select: "id,created_at",
     listing_status: "eq.published",
     order: "created_at.desc",
     limit: "50000",
   });
+  const professionalsQuery = new URLSearchParams({
+    select: "slug,updated_at",
+    status: "eq.active",
+    order: "updated_at.desc",
+    limit: "50000",
+  });
+  const headers = { apikey: anonKey, Authorization: `Bearer ${anonKey}` };
 
   try {
-    const response = await fetch(`${supabaseUrl.replace(/\/$/, "")}/rest/v1/public_listings?${query.toString()}`, {
-      headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` },
-    });
-    if (!response.ok) {
-      console.error("Sitemap Supabase query failed:", response.status, await response.text());
-      return res.status(502).setHeader("Cache-Control", "no-store").end("Could not load public listings");
+    const [listingsResponse, professionalsResponse] = await Promise.all([
+      fetch(`${baseUrl}/rest/v1/public_listings?${listingsQuery.toString()}`, { headers }),
+      fetch(`${baseUrl}/rest/v1/professional_pages?${professionalsQuery.toString()}`, { headers }),
+    ]);
+
+    if (!listingsResponse.ok || !professionalsResponse.ok) {
+      const failures = [
+        !listingsResponse.ok ? `public_listings: ${listingsResponse.status}` : "",
+        !professionalsResponse.ok ? `professional_pages: ${professionalsResponse.status}` : "",
+      ].filter(Boolean).join(", ");
+      console.error("Sitemap Supabase query failed:", failures);
+      return res.status(502).setHeader("Cache-Control", "no-store").end("Could not load public sitemap data");
     }
 
-    const listings = (await response.json()) as SitemapListing[];
-    const urls = [
-      `  <url><loc>https://www.caboverdeconecta.com/</loc></url>`,
-      ...listings.map((listing) => {
-        const lastmod = listing.created_at;
-        return `  <url><loc>https://www.caboverdeconecta.com/anuncio/${encodeURIComponent(listing.id)}</loc>${lastmod ? `<lastmod>${escapeXml(new Date(lastmod).toISOString())}</lastmod>` : ""}</url>`;
-      }),
-    ];
-    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>`;
+    const [listings, professionalPages] = await Promise.all([
+      listingsResponse.json() as Promise<SitemapListing[]>,
+      professionalsResponse.json() as Promise<SitemapProfessionalPage[]>,
+    ]);
+    const xml = buildSitemapXml({ listings, professionalPages });
+
     res.setHeader("Content-Type", "application/xml; charset=utf-8");
     res.setHeader("Cache-Control", "public, s-maxage=900, stale-while-revalidate=3600");
     return res.status(200).send(req.method === "HEAD" ? "" : xml);
