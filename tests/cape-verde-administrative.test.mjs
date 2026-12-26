@@ -1,6 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { MUNICIPALITIES_BY_ISLAND, NATIONAL_ISLANDS, NATIONAL_MUNICIPALITY_COUNT } from "../src/data/cape-verde-administrative.mjs";
+import {
+  MUNICIPALITIES_BY_ISLAND,
+  NATIONAL_ISLANDS,
+  NATIONAL_MUNICIPALITY_COUNT,
+} from "../src/data/cape-verde-administrative.mjs";
+import {
+  FREGUESIAS_BY_MUNICIPALITY,
+  NATIONAL_FREGUESIA_COUNT,
+} from "../src/data/cape-verde-freguesias.mjs";
 
 test("o diretório nacional contém as nove ilhas habitadas", () => {
   assert.equal(NATIONAL_ISLANDS.length, 9);
@@ -23,6 +31,27 @@ test("os filtros nacionais contêm os 22 concelhos oficiais", () => {
 
 test("Brava apresenta o concelho Brava; Nova Sintra é a sede, não o concelho", () => {
   assert.deepEqual(MUNICIPALITIES_BY_ISLAND.Brava, ["Brava"]);
+});
+
+test("as 32 freguesias estão associadas aos 22 concelhos corretos", () => {
+  assert.equal(NATIONAL_FREGUESIA_COUNT, 32);
+  assert.equal(
+    Object.values(FREGUESIAS_BY_MUNICIPALITY).flatMap((municipalities) => Object.values(municipalities)).flat().length,
+    32,
+  );
+  for (const [island, municipalities] of Object.entries(MUNICIPALITIES_BY_ISLAND)) {
+    assert.deepEqual(
+      Object.keys(FREGUESIAS_BY_MUNICIPALITY[island] ?? {}).sort(),
+      [...municipalities].sort(),
+      `A estrutura de freguesias deve cobrir todos os concelhos de ${island}`,
+    );
+  }
+  assert.deepEqual(FREGUESIAS_BY_MUNICIPALITY.Brava.Brava, [
+    "São João Baptista", "Nossa Senhora do Monte",
+  ]);
+  assert.deepEqual(FREGUESIAS_BY_MUNICIPALITY["São Nicolau"]["Tarrafal de São Nicolau"], [
+    "São Francisco de Assis",
+  ]);
 });
 
 test("nomes de cidades e localidades existentes continuam associados ao concelho correto", async () => {
