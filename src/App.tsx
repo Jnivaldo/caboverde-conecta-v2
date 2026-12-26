@@ -9,7 +9,6 @@ type SiteLanguage = "pt" | "en" | "fr" | "es";
 const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   pt: {},
   en: {
-    "Campanha de lançamento: até 50 anúncios gratuitos · 3 meses · Após campanha: 1.500 CVE":"Launch campaign: up to 50 free listings · 3 months · After campaign: CVE 1,500",
     "Minha Conta":"My Account","Loja Conecta":"Connect Shop","Os Meus Anúncios":"My Listings","Página Profissional":"Professional Page","Início":"Home","Publicar Anúncio":"Post a Listing","Procuro & Ofereço":"Requests & Offers","Encomendas & Rotas":"Deliveries & Routes","Administração":"Administration",
     "A verificar sessão...":"Checking session...","Sessão iniciada":"Signed in","Não autenticado":"Not signed in","A carregar notificações…":"Loading notifications…",
     "O mercado digital de Cabo Verde":"Cabo Verde's digital marketplace","A MAIOR PLATAFORMA DE ANÚNCIOS DE CABO VERDE":"Cabo Verde's largest advertising platform",
@@ -18,10 +17,6 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Uma plataforma premium de alojamento está a chegar a Cabo Verde.":"A premium accommodation platform is coming to Cabo Verde.",
     "Apenas 7% de comissão sobre o faturamento mensal do seu alojamento.":"Just 7% commission on your accommodation’s monthly revenue.",
     "Proprietários de alojamento: preparem-se para conhecer uma nova oportunidade.":"Accommodation owners: get ready to discover a new opportunity.",
-    "Campanha de lançamento":"Launch campaign","50 anúncios gratuitos · 3 meses":"50 free listings · 3 months","vagas gratuitas restantes":"free spots remaining",
-    "Garanta uma das 50 vagas de lançamento e publique o seu anúncio gratuitamente durante 3 meses.":"Claim one of the first 50 launch spots and publish your listing free for 3 months.",
-    "Vagas já utilizadas":"Spots already used","0 vagas":"0 spots","50 vagas":"50 spots","% preenchido":"% filled",
-    "anúncio(s) publicado(s) neste momento":"listing(s) currently published","Após os 3 meses gratuitos:":"After the 3 free months:","por anúncio":"per listing",
     "Todas as categorias":"All categories","Todas as subcategorias":"All subcategories","Todas as ilhas":"All islands","Todos os concelhos":"All municipalities",
     "Categoria":"Category","Subcategoria":"Subcategory","Ilha":"Island","Concelho":"Municipality","Preço mínimo":"Minimum price","Preço máximo":"Maximum price","Ordenar anúncios":"Sort listings",
     "Entre na sua conta para consultar os anúncios associados ao seu perfil em qualquer dispositivo.":"Sign in to view listings associated with your profile on any device.",
@@ -50,14 +45,6 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "É necessária pelo menos uma fotografia. Vídeos são opcionais.":"At least one photo is required. Videos are optional.",
     "A carregar gestor de fotografias…":"Loading photo manager…",
     "3. Tipo de anúncio e preço":"3. Listing type and price",
-    "Os primeiros 50 anúncios Normais são gratuitos durante 3 meses a partir da publicação. Após esse período, a renovação custa 1.500 CVE por anúncio.":"The first 50 Standard listings are free for 3 months from publication. After that, renewal costs CVE 1,500 per listing.",
-    "Durante a campanha, os destaques Premium são atribuídos gratuitamente pela administração a anúncios selecionados.":"During the campaign, Premium highlights are assigned free of charge by the administration to selected listings.",
-    "Depois de esgotadas as 50 vagas gratuitas, cada anúncio custa 1.500 CVE por 30 dias. O destaque Premium pode ser solicitado depois, em Minha Conta.":"Once the 50 free launch spots are filled, each listing costs CVE 1,500 for 30 days. A Premium highlight can be requested later from My Account.",
-    "Anúncio Normal — 1.500 CVE":"Standard Listing — 1,500 CVE",
-    "Publicação durante 30 dias":"Published for 30 days",
-    "Anúncio Premium — 2.500 CVE":"Premium Listing — 2,500 CVE",
-    "Mais visibilidade e destaque durante 30 dias":"More visibility and prominence for 30 days",
-    "Depois de submeter, aceda a Minha Conta para gerar o código CVC e efetuar a transferência. A publicação fica pendente até à confirmação do pagamento e moderação.":"After submitting, go to My Account to generate your CVC code and make the transfer. Publication remains pending until payment confirmation and moderation.",
     "Pré-visualização do anúncio":"Listing preview",
     "Veja como os dados principais ficarão antes de publicar.":"See how the main details will look before publishing.",
     "Ocultar pré-visualização":"Hide preview",
@@ -1334,7 +1321,6 @@ import {
   type Listing,
   type ListingStatus,
   type PaymentStatus,
-  type PaymentMethod,
 } from "./data/listingRepository";
 import { countListingsByStatus, getPreviewListingsByEmail } from "./data/listingManagement";
 import { applyListingEdit, validateListingEdit, type EditableListingFields } from "./data/listingEditPolicy";
@@ -1950,7 +1936,6 @@ export default function App() {
   const [whatsapp, setWhatsapp] = useState("");
   const [phone, setPhone] = useState("");
   const [imageUrl, setImageUrl] = useState("");
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("free_launch");
   const [proofRef, setProofRef] = useState("");
   const [feedback, setFeedback] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -1973,34 +1958,6 @@ export default function App() {
   useEffect(() => {
     if (chatOpen) chatMessagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, chatLoading, chatOpen]);
-
-  const totalFreeSlots = 50;
-  // Ativar apenas depois de validar e publicar o fluxo de cobrança.
-  const paidListingsEnabled = true;
-  const [usedFreeSlots, setUsedFreeSlots] = useState(0);
-  const [campaignStatusLoaded, setCampaignStatusLoaded] = useState(false);
-  const freeSlotsRemaining = Math.max(0, totalFreeSlots - usedFreeSlots);
-  const canClaimFreeSlot = campaignStatusLoaded && freeSlotsRemaining > 0;
-
-  useEffect(() => {
-    setPaymentMethod(canClaimFreeSlot ? "free_launch" : "bank_transfer");
-  }, [canClaimFreeSlot]);
-
-  useEffect(() => {
-    let active = true;
-    async function loadCampaignStatus() {
-      const { data, error } = await supabase.rpc("get_launch_campaign_status");
-      if (!active) return;
-      if (error) {
-        console.error("Falha ao consultar as vagas da campanha:", error.message);
-        return;
-      }
-      setUsedFreeSlots(Number(data?.used ?? 0));
-      setCampaignStatusLoaded(true);
-    }
-    loadCampaignStatus();
-    return () => { active = false; };
-  }, [listings]);
 
   const publicListings = useMemo(() => {
     const parsePrice = (value: string) => {
@@ -2061,7 +2018,7 @@ export default function App() {
     if (error) { setEditFeedback("Não foi possível solicitar o destaque: " + error.message); return; }
     const { data, error: reloadError } = await supabase.from("listing_featured_promotions").select("id, listing_id, owner_id, amount_cve, duration_days, status, bank, payment_code, payment_reference, admin_note, created_at, featured_until").order("created_at", { ascending: false });
     if (!reloadError) setFeaturedPromotions((data ?? []) as typeof featuredPromotions);
-    setEditFeedback("Pedido registado. Valor: 1.000 CVE para atualizar o anúncio para Premium durante 30 dias. O destaque só será ativado após confirmação manual do pagamento pela equipa.");
+    setEditFeedback("Pedido registado. Valor: 1.500 CVE para atualizar o anúncio para Premium durante 30 dias. O destaque só será ativado após confirmação manual do pagamento pela equipa.");
   }
 
   async function reviewFeaturedPromotion(promotionId: string, decision: "confirm" | "reject") {
@@ -2193,19 +2150,6 @@ export default function App() {
       return;
     }
 
-    if (paymentMethod === "bank_transfer" && !paidListingsEnabled) {
-      setFeedback("As 50 vagas gratuitas já foram preenchidas. Os pagamentos ainda não estão ativos; não faça transferências. Neste momento não é possível submeter novos anúncios pagos.");
-      return;
-    }
-    if (paymentMethod === "free_launch" && !canClaimFreeSlot) {
-      setFeedback("As 50 vagas gratuitas já foram preenchidas. Atualize a página para consultar a modalidade de pagamento.");
-      return;
-    }
-    if (paymentMethod === "bank_transfer" && canClaimFreeSlot) {
-      setFeedback("Ainda existem vagas gratuitas disponíveis. A publicação deve utilizar a campanha gratuita.");
-      return;
-    }
-
     setIsSubmitting(true);
     const submitArgs = {
       p_title: title.trim(),
@@ -2219,17 +2163,10 @@ export default function App() {
       p_phone: cleanPhone,
       p_image_url: imageUrl.trim(),
     };
-    const { data, error } = paymentMethod === "free_launch"
-      ? await supabase.rpc("submit_listing", submitArgs)
-      : await supabase.rpc("submit_paid_listing", submitArgs);
+    const { data, error } = await supabase.rpc("submit_listing", submitArgs);
 
     if (error) {
-      const message = error.message.includes("CAMPAIGN_FULL_PAYMENT_NOT_AVAILABLE")
-        ? "As 50 vagas gratuitas já foram preenchidas. Atualize a página para continuar com o pagamento."
-        : error.message.includes("FREE_CAMPAIGN_STILL_AVAILABLE")
-          ? "Ainda existem vagas gratuitas. A campanha deve ser aplicada automaticamente."
-          : "Não foi possível enviar o anúncio ao servidor: " + error.message;
-      setFeedback(message);
+      setFeedback("Não foi possível enviar o anúncio ao servidor: " + error.message);
       setIsSubmitting(false);
       return;
     }
@@ -2268,12 +2205,7 @@ export default function App() {
     const { data: refreshedListing } = await supabase.from("listings").select("*").eq("id", newAd.id).maybeSingle();
     const finalAd = refreshedListing ? mapDatabaseListing(refreshedListing as Record<string, unknown>) : newAd;
     setListings((prev) => [finalAd, ...prev]);
-    if (paymentMethod === "free_launch") {
-      setUsedFreeSlots((current) => Math.max(current, newAd.slotNumber ?? current));
-      addAudit(`Anúncio ${newAd.id} enviado ao servidor e recebeu a vaga gratuita #${newAd.slotNumber}.`);
-    } else {
-      addAudit(`Anúncio ${newAd.id} submetido com pagamento por transferência pendente de validação.`);
-    }
+    addAudit(`Anúncio ${newAd.id} submetido gratuitamente; a opção Premium é independente e opcional.`);
     setTitle("");
     setPrice("");
     setDescription("");
@@ -2283,7 +2215,7 @@ export default function App() {
     setUseCustomCategory(false);
     setUseCustomSubcategory(false);
     setMediaFiles([]);
-    setFeedback(finalAd.listingStatus === "published" ? "Anúncio publicado automaticamente! A equipa poderá analisá-lo e pedir melhorias, se necessário." : "Anúncio recebido. Será publicado assim que a fotografia estiver carregada e o pagamento confirmado.");
+    setFeedback(finalAd.listingStatus === "published" ? "Anúncio publicado gratuitamente! A equipa poderá analisá-lo e pedir melhorias, se necessário." : "Anúncio recebido. Será publicado assim que a fotografia estiver carregada.");
     setIsSubmitting(false);
     setSubmissionSuccess(true);
   }
@@ -3397,23 +3329,9 @@ export default function App() {
 
 
               <div style={subCardStyle}>
-                <strong style={{ fontSize: "0.92rem", color: "#F8FAFC" }}>{t("3. Tipo de anúncio e preço")}
-                <p style={{ margin: 0, color: "#38D6A0", fontSize: ".86rem", fontWeight: 750 }}>Campanha de lançamento: até 50 anúncios gratuitos · 3 meses · Após campanha: 1.500 CVE</p></strong>
-                {canClaimFreeSlot ? (
-                  <>
-                    <div style={{ color: "#86EFAC", fontSize: ".9rem", fontWeight: 750 }}>{t("Os primeiros 50 anúncios Normais são gratuitos durante 3 meses a partir da publicação. Após esse período, a renovação custa 1.500 CVE por anúncio.")}</div>
-                    <p style={{ margin: 0, color: "#B5C3D8", fontSize: ".82rem", lineHeight: 1.5 }}>{t("Durante a campanha, os destaques Premium são atribuídos gratuitamente pela administração a anúncios selecionados.")}</p>
-                  </>
-                ) : (
-                  <>
-                    <p style={{ margin: 0, color: "#B5C3D8", fontSize: ".82rem" }}>{t("Depois de esgotadas as 50 vagas gratuitas, cada anúncio custa 1.500 CVE por 30 dias. O destaque Premium pode ser solicitado depois, em Minha Conta.")}</p>
-                    <div style={{ display: "grid", gap: ".15rem", border: "1px solid rgba(96,165,250,.38)", borderRadius: 11, padding: ".85rem" }}>
-                      <strong style={{ color: "#F8FAFC" }}>{t("Anúncio Normal — 1.500 CVE")}</strong>
-                      <span style={{ color: "#AFC0D6", fontSize: ".78rem" }}>{t("Publicação durante 30 dias")}</span>
-                    </div>
-                    <p style={{ margin: 0, color: "#FDE68A", fontSize: ".78rem" }}>{t("Depois de submeter, aceda a Minha Conta para gerar o código CVC e efetuar a transferência. A publicação fica pendente até à confirmação do pagamento e moderação.")}</p>
-                  </>
-                )}
+                <strong style={{ fontSize: "0.92rem", color: "#F8FAFC" }}>{t("3. Tipo de anúncio e preço")}</strong>
+                <p style={{ margin: 0, color: "#86EFAC", fontSize: ".9rem", fontWeight: 750 }}>{t("Publicação Normal gratuita")}</p>
+                <p style={{ margin: 0, color: "#B5C3D8", fontSize: ".82rem", lineHeight: 1.5 }}>{t("Todos os anúncios Normais podem ser publicados gratuitamente, sem limite de vagas. Se quiser mais visibilidade, pode solicitar o Destaque Premium por 1.500 CVE durante 30 dias, depois da publicação.")}</p>
               </div>
 
               <div style={{ ...subCardStyle, border: "1px solid rgba(96,165,250,.38)" }}>
@@ -3546,18 +3464,18 @@ export default function App() {
                     </div>
 
                     {item.listingStatus === "suspended" && item.moderationNote && <div style={{ color: "#FDE68A", fontSize: ".82rem" }}>{t("Melhorias pedidas pela equipa:")} {item.moderationNote}</div>}
-                    {canClaimFreeSlot && item.isFeatured && item.listingStatus === "published" && authUser && item.ownerAccountId === authUser.id && (
+                    {item.isFeatured && item.listingStatus === "published" && authUser && item.ownerAccountId === authUser.id && (
                       <div style={{ ...subCardStyle, border: "1px solid rgba(212,175,55,.5)", gap: ".35rem" }}>
                         <strong style={{ color: "#FDE68A" }}>{t("✦ O seu anúncio foi selecionado para Destaque Premium")}</strong>
                         <span style={{ color: "#B5C3D8", fontSize: ".82rem" }}>{t("Este destaque foi oferecido gratuitamente pela equipa durante a campanha.")}</span>
                       </div>
                     )}
-                    {!canClaimFreeSlot && item.listingStatus === "published" && authUser && item.ownerAccountId === authUser.id && (() => {
+                    {item.listingStatus === "published" && authUser && item.ownerAccountId === authUser.id && (() => {
                       const promotion = featuredPromotions.find((entry) => entry.listing_id === item.id && (entry.status === "pending_payment" || (entry.status === "active" && Boolean(entry.featured_until) && new Date(entry.featured_until as string).getTime() > Date.now())));
                       return <div style={{ ...subCardStyle, border: "1px solid rgba(212,175,55,.45)", gap: ".45rem" }}>
-                        <strong style={{ color: "#FDE68A" }}>{t("✦ Atualizar para Destaque Premium · +1.000 CVE / 30 dias")}</strong>
+                        <strong style={{ color: "#FDE68A" }}>{t("✦ Atualizar para Destaque Premium · +1.500 CVE / 30 dias")}</strong>
                         <span style={{ color: "#B5C3D8", fontSize: ".82rem" }}>{t("Mais visibilidade na página inicial, etiqueta exclusiva e moldura dourada. O destaque só começa após confirmação do pagamento.")}</span>
-                        {promotion ? <><span style={{ color: promotion.status === "active" ? "#86EFAC" : "#FCD34D", fontWeight: 750, fontSize: ".82rem" }}>{promotion.status === "active" ? t("Destaque ativo até ") + new Date(promotion.featured_until || "").toLocaleDateString("pt-PT") : t("Pedido registado — ") + promotion.amount_cve.toLocaleString("pt-PT") + " CVE · " + (promotion.bank || "BCA") + t(" · aguarda pagamento e confirmação")}</span>{promotion.status === "pending_payment" && promotion.payment_code && <div style={{ display: "flex", alignItems: "center", gap: ".55rem", flexWrap: "wrap" }}><strong style={{ color: "#FDE68A", letterSpacing: ".08em", fontSize: "1.15rem" }}>{promotion.payment_code}</strong><button type="button" onClick={() => void navigator.clipboard?.writeText(promotion.payment_code || "")} style={secondaryBtnStyle}>{t("Copiar código")}</button></div>}</> : <><label style={{ color: "#CBD5E1", fontSize: ".8rem" }}>{t("Banco para transferência")} <select value={featuredBank} onChange={(event) => setFeaturedBank(event.target.value as "BCA" | "BCN")} style={inputStyle}><option value="BCA">BCA</option><option value="BCN">BCN</option></select></label><button type="button" disabled={featuredPromotionBusy === item.id || item.isFeatured} onClick={() => void requestFeaturedPromotion(item)} style={{ ...actionBtnStyle("#9A7416"), color: "#FFF7D6", border: "1px solid rgba(253,230,138,.55)" }}>{featuredPromotionBusy === item.id ? t("A registar pedido…") : t("Atualizar para Premium · 1.000 CVE")}</button></>}
+                        {promotion ? <><span style={{ color: promotion.status === "active" ? "#86EFAC" : "#FCD34D", fontWeight: 750, fontSize: ".82rem" }}>{promotion.status === "active" ? t("Destaque ativo até ") + new Date(promotion.featured_until || "").toLocaleDateString("pt-PT") : t("Pedido registado — ") + promotion.amount_cve.toLocaleString("pt-PT") + " CVE · " + (promotion.bank || "BCA") + t(" · aguarda pagamento e confirmação")}</span>{promotion.status === "pending_payment" && promotion.payment_code && <div style={{ display: "flex", alignItems: "center", gap: ".55rem", flexWrap: "wrap" }}><strong style={{ color: "#FDE68A", letterSpacing: ".08em", fontSize: "1.15rem" }}>{promotion.payment_code}</strong><button type="button" onClick={() => void navigator.clipboard?.writeText(promotion.payment_code || "")} style={secondaryBtnStyle}>{t("Copiar código")}</button></div>}</> : <><label style={{ color: "#CBD5E1", fontSize: ".8rem" }}>{t("Banco para transferência")} <select value={featuredBank} onChange={(event) => setFeaturedBank(event.target.value as "BCA" | "BCN")} style={inputStyle}><option value="BCA">BCA</option><option value="BCN">BCN</option></select></label><button type="button" disabled={featuredPromotionBusy === item.id || item.isFeatured} onClick={() => void requestFeaturedPromotion(item)} style={{ ...actionBtnStyle("#9A7416"), color: "#FFF7D6", border: "1px solid rgba(253,230,138,.55)" }}>{featuredPromotionBusy === item.id ? t("A registar pedido…") : t("Atualizar para Premium · 1.500 CVE")}</button></>}
                       </div>;
                     })()}
                     {item.listingStatus === "suspended" && <button type="button" onClick={() => void republishListing(item)} style={actionBtnStyle("#15803D")} >{t("Voltar a publicar")}</button>}
