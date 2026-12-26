@@ -20,7 +20,7 @@ type Props = {
   canAdmin?: boolean;
   listings?: PublicPropertyListing[];
   onOpenListing?: (listingId: string) => void;
-  locations?: Record<string, string[]>;
+  municipalities?: Record<string, string[]>;
 };
 
 const CORE_CATEGORIES = [
@@ -2589,7 +2589,7 @@ const safeNationalDirectoryMaster: NationalDirectoryEntry[] = Array.isArray(nati
   ? nationalDirectoryMaster.filter((entry): entry is NationalDirectoryEntry => Boolean(entry) && typeof entry === "object")
   : [];
 
-export default function NationalDirectoryCore({ language = "pt", canAdmin = false, listings = [], onOpenListing, locations = {} }: Props) {
+export default function NationalDirectoryCore({ language = "pt", canAdmin = false, listings = [], onOpenListing, municipalities = {} }: Props) {
   const initialPath = typeof window !== "undefined" ? window.location.pathname.replace(/\/+$/, "") || "/" : "/";
   const [selectedKind, setSelectedKind] = useState<string>(() => CORE_CATEGORIES.find((item) => item.path === initialPath)?.kind ?? "accommodation");
   const [search, setSearch] = useState("");
@@ -2682,7 +2682,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
 
   const municipalities: string[] = Array.from(
     new Set<string>([
-      ...(island ? locations[island] ?? [] : []),
+      ...(island ? municipalities[island] ?? [] : []),
       ...safeAllForKind.filter((entry) => !island || entry.island === island).map((entry) => safeText(entry.municipality)).filter((value) => value.length > 0),
     ]),
   ).sort((a, b) => a.localeCompare(b, "pt"));
