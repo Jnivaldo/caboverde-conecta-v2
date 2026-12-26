@@ -9,8 +9,8 @@ import {
 
 test("a fonte geográfica oficial identifica as camadas de zonas e lugares do RGPH 2021", () => {
   assert.equal(INE_RGPH2021_GEOGRAPHY_SOURCES.censusYear, 2021);
-  assert.match(INE_RGPH2021_GEOGRAPHY_SOURCES.zones.layerUrl, /MapServer\\/0$/);
-  assert.match(INE_RGPH2021_GEOGRAPHY_SOURCES.places.layerUrl, /MapServer\\/1$/);
+  assert.ok(INE_RGPH2021_GEOGRAPHY_SOURCES.zones.layerUrl.endsWith("MapServer/0"));
+  assert.ok(INE_RGPH2021_GEOGRAPHY_SOURCES.places.layerUrl.endsWith("MapServer/1"));
   assert.ok(INE_RGPH2021_GEOGRAPHY_SOURCES.places.fields.includes("NOME_LUGAR"));
 });
 
