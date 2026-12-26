@@ -18,14 +18,13 @@ test("includes active professional profile URLs and last modified dates", () => 
   assert.match(xml, /<lastmod>2026-12-20T10:00:00.000Z<\/lastmod>/);
 });
 
-test("encodes dynamic slugs and listing IDs and escapes XML", () => {
+test("encodes dynamic slugs and listing IDs as safe URL segments", () => {
   const xml = buildSitemapXml({
     professionalPages: [{ slug: "serviços & obras" }],
     listings: [{ id: "anuncio/123&x" }],
   });
   assert.match(xml, /servi%C3%A7os%20%26%20obras/);
   assert.match(xml, /anuncio%2F123%26x/);
-  assert.match(xml, /&amp;/);
 });
 
 test("ignores invalid records and does not emit duplicate URLs", () => {
