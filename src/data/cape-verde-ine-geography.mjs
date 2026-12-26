@@ -5,19 +5,21 @@ export const INE_RGPH2021_GEOGRAPHY_SOURCES = {
     name: "ZONAS",
     description: "Zonas, cidades ou vilas identificadas durante o RGPH 2021.",
     layerUrl: "https://webgis10.ine.cv/arcgisinecv/rest/services/INECV_GEODATA/RGPH2021_INDICADORES_GERAIS_CONCELHO/MapServer/0",
-    fields: ["COD_ZONA", "NOME_ZONA", "ILHA", "CONCELHO", "FREGUESIA"],
+    fields: ["COD_ZONA", "NOME_ZONA", "ILHA", "COD_ILHA", "CONCELHO", "COD_CONCELHO", "FREGUESIA", "COD_FREGUESIA"],
   },
   places: {
     name: "LUGARES",
     description: "Lugares, bairros ou povoados identificados durante o RGPH 2021.",
     layerUrl: "https://webgis10.ine.cv/arcgisinecv/rest/services/INECV_GEODATA/RGPH2021_INDICADORES_GERAIS_CONCELHO/MapServer/1",
-    fields: ["COD_ZONA", "NOME_ZONA", "COD_LUGAR", "NOME_LUGAR", "ILHA", "CONCELHO", "FREGUESIA"],
+    fields: ["COD_ZONA", "NOME_ZONA", "COD_LUGAR", "NOME_LUGAR", "ILHA", "COD_ILHA", "CONCELHO", "COD_CONCELHO", "FREGUESIA", "COD_FREGUESIA"],
   },
   copyright: "Divisão de Geoinformação / DMSI - INECV",
 };
 
-const clean = (value) => typeof value === "string" ? value.trim().replace(/\\s+/g, " ") : "";
-const code = (value) => Number.isInteger(Number(value)) && Number(value) > 0 ? Number(value) : null;
+const clean = (value) => typeof value === "string" ? value.trim().replace(/\s+/g, " ") : "";
+const code = (value) => value !== null && value !== undefined && value !== "" && Number.isInteger(Number(value)) && Number(value) > 0
+  ? Number(value)
+  : null;
 const attributesOf = (record) => record && typeof record === "object" && record.attributes && typeof record.attributes === "object"
   ? record.attributes
   : record;
@@ -31,7 +33,17 @@ export function normalizeIneZoneRecord(record) {
   const municipality = clean(attributes.CONCELHO);
   const parish = clean(attributes.FREGUESIA);
   if (!zoneCode || !name || !island || !municipality || !parish) return null;
-  return { zoneCode, name, island, municipality, parish, source: "INE RGPH 2021" };
+  return {
+    zoneCode,
+    name,
+    island,
+    islandCode: code(attributes.COD_ILHA),
+    municipality,
+    municipalityCode: code(attributes.COD_CONCELHO),
+    parish,
+    parishCode: code(attributes.COD_FREGUESIA),
+    source: "INE RGPH 2021",
+  };
 }
 
 export function normalizeInePlaceRecord(record) {
@@ -45,7 +57,19 @@ export function normalizeInePlaceRecord(record) {
   const municipality = clean(attributes.CONCELHO);
   const parish = clean(attributes.FREGUESIA);
   if (!placeCode || !zoneCode || !name || !zoneName || !island || !municipality || !parish) return null;
-  return { placeCode, zoneCode, name, zoneName, island, municipality, parish, source: "INE RGPH 2021" };
+  return {
+    placeCode,
+    zoneCode,
+    name,
+    zoneName,
+    island,
+    islandCode: code(attributes.COD_ILHA),
+    municipality,
+    municipalityCode: code(attributes.COD_CONCELHO),
+    parish,
+    parishCode: code(attributes.COD_FREGUESIA),
+    source: "INE RGPH 2021",
+  };
 }
 
 export function buildIneGeographyIndex({ zones = [], places = [] } = {}) {
@@ -63,23 +87,25 @@ export function buildIneGeographyIndex({ zones = [], places = [] } = {}) {
   const parishesByMunicipality = {};
   const zonesByParish = {};
   const placesByParish = {};
+  const addHierarchy = (item) => {
+    municipalitiesByIsland[item.island] ??= new Set();
+    municipalitiesByIsland[item.island].add(item.municipality);
+    const municipalityKey = [item.island, item.municipality].join("|");
+    parishesByMunicipality[municipalityKey] ??= new Set();
+    parishesByMunicipality[municipalityKey].add(item.parish);
+  };
   for (const zone of normalizedZones) {
-    municipalitiesByIsland[zone.island] ??= new Set();
-    municipalitiesByIsland[zone.island].add(zone.municipality);
+    addHierarchy(zone);
     const key = [zone.island, zone.municipality, zone.parish].join("|");
     zonesByParish[key] ??= new Set();
     zonesByParish[key].add(zone.name);
   }
   for (const place of uniquePlaces.values()) {
-    municipalitiesByIsland[place.island] ??= new Set();
-    municipalitiesByIsland[place.island].add(place.municipality);
-    const municipalityKey = [place.island, place.municipality].join("|");
-    parishesByMunicipality[municipalityKey] ??= new Set();
-    parishesByMunicipality[municipalityKey].add(place.parish);
+    addHierarchy(place);
     const parishKey = [place.island, place.municipality, place.parish].join("|");
     placesByParish[parishKey] ??= new Set();
     placesByParish[parishKey].add(place.name);
-    if (!zonesByParish[parishKey]) zonesByParish[parishKey] = new Set();
+    zonesByParish[parishKey] ??= new Set();
     zonesByParish[parishKey].add(place.zoneName);
   }
   const toSortedArrays = (source) => Object.fromEntries(
@@ -87,15 +113,13 @@ export function buildIneGeographyIndex({ zones = [], places = [] } = {}) {
   );
   return {
     islands,
-    municipalitiesByIsland: Object.fromEntries(
-      Object.entries(municipalitiesByIsland).map(([key, values]) => [key, sorted([...values])]),
-    ),
+    municipalitiesByIsland: toSortedArrays(municipalitiesByIsland),
     parishesByMunicipality: toSortedArrays(parishesByMunicipality),
     zonesByParish: toSortedArrays(zonesByParish),
     placesByParish: toSortedArrays(placesByParish),
     zones: normalizedZones,
     places: [...uniquePlaces.values()],
+    zonesByCode: Object.fromEntries(zoneByCode),
     source: INE_RGPH2021_GEOGRAPHY_SOURCES,
-    zoneCodes: [...zoneByCode.keys()].sort((a, b) => a - b),
   };
 }
