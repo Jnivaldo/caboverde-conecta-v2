@@ -1,12 +1,15 @@
 import React from "react";
+import { resolveCategorySelection, resolveIslandSelection } from "../lib/marketplace-navigation.mjs";
 
 type HomeSearchSpotlightProps = {
   query: string;
   setQuery: (value: string) => void;
   category: string;
   setCategory: (value: string) => void;
+  setSubcategory: (value: string) => void;
   island: string;
   setIsland: (value: string) => void;
+  setMunicipality: (value: string) => void;
   categories: string[];
   islands: string[];
   language?: "pt" | "en" | "fr" | "es";
@@ -19,8 +22,10 @@ export default function HomeSearchSpotlight({
   setQuery,
   category,
   setCategory,
+  setSubcategory,
   island,
   setIsland,
+  setMunicipality,
   categories,
   islands,
   language = "pt",
@@ -41,7 +46,16 @@ export default function HomeSearchSpotlight({
   }
 
   function chooseCategory(value: string) {
-    setCategory(value);
+    const selection = resolveCategorySelection(value);
+    setCategory(selection.category);
+    setSubcategory(selection.subcategory);
+    scrollToResults();
+  }
+
+  function chooseIsland(value: string) {
+    const selection = resolveIslandSelection(value);
+    setIsland(selection.island);
+    setMunicipality(selection.municipality);
     scrollToResults();
   }
 
@@ -100,7 +114,7 @@ export default function HomeSearchSpotlight({
           <option value="">{t("Todas as categorias")}</option>
           {categories.map((item) => <option key={item} value={item}>{item}</option>)}
         </select>
-        <select className="home-search-select" aria-label={t("Pesquisar por ilha")} value={island} onChange={(event) => setIsland(event.target.value)}>
+        <select className="home-search-select" aria-label={t("Pesquisar por ilha")} value={island} onChange={(event) => chooseIsland(event.target.value)}>
           <option value="">{t("Todas as ilhas")}</option>
           {islands.map((item) => <option key={item} value={item}>{item}</option>)}
         </select>
