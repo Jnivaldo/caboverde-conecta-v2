@@ -2741,7 +2741,7 @@ export default function App() {
               <button type="button" onClick={() => setTab("ai")} style={{ border: "1px solid #38D6A0", borderRadius: 10, background: "#38D6A0", color: "#08251D", padding: ".7rem 1rem", fontWeight: 850, cursor: "pointer" }}>Explorar Conecta IA →</button>
             </section>
 
-            <NationalDirectoryCore language={language} canAdmin={canAdmin} listings={listings} municipalities={MUNICIPALITIES_BY_ISLAND} onOpenListing={(listingId) => { const listing = listings.find((item) => item.id === listingId && item.listingStatus === "published"); if (listing) openListingDetails(listing); }} />
+            <NationalDirectoryCore language={language} canAdmin={canAdmin} listings={listings} municipalitiesByIsland={MUNICIPALITIES_BY_ISLAND} onOpenListing={(listingId) => { const listing = listings.find((item) => item.id === listingId && item.listingStatus === "published"); if (listing) openListingDetails(listing); }} />
 
             <React.Suspense fallback={<div style={{ minHeight: 260 }} />}>
               <HomeSearchSpotlight
