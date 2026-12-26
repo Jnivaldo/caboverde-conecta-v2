@@ -40,11 +40,11 @@ function describeFetchError(error) {
   return details.join(" <- ");
 }
 
-async function fetchWithRetry(url, { fetchImpl, layerName, attempts = 3 }) {
+async function fetchWithRetry(url, { fetchImpl, layerName, attempts = 3, timeoutMs = 25000 }) {
   let lastError;
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     try {
-      return await fetchImpl(url, { headers: { Accept: "application/json" } });
+      return await fetchImpl(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(timeoutMs) });
     } catch (error) {
       lastError = error;
       console.error(`Falha de ligação ao INE (${layerName}), tentativa ${attempt}/${attempts}: ${describeFetchError(error)}`);
