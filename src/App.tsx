@@ -6,6 +6,7 @@ import TourismGuide from "./components/TourismGuide";
 import StoreDirectory from "./components/StoreDirectory";
 import NationalDirectoryCore from "./components/NationalDirectoryCore";
 import { isDeliveryRoutesPath, isProfessionalPath, parseListingId, parseProfessionalSlug, resolveInitialTab } from "./lib/route-state.mjs";
+import { getSeoMetadata } from "./lib/seo-metadata.mjs";
 type SiteLanguage = "pt" | "en" | "fr" | "es";
 const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   pt: {},
@@ -1561,41 +1562,7 @@ export default function App() {
     try { window.localStorage.setItem("cv-conecta-language", language); } catch { /* storage may be unavailable */ }
     document.documentElement.lang = language;
   }, [language]);
-  useEffect(() => {
-    const seo = {
-      pt: {
-        title: "CaboVerde Conecta | O mercado digital de Cabo Verde",
-        description: "Encontre e divulgue imóveis, viaturas, produtos, profissionais, empresas, serviços e oportunidades em Cabo Verde. Tudo num só lugar.",
-        ogDescription: "Imóveis, viaturas, produtos, profissionais, empresas, serviços e oportunidades — tudo num só lugar.",
-        locale: "pt_CV"
-      },
-      en: {
-        title: "CaboVerde Conecta | Cabo Verde's digital marketplace",
-        description: "Find and promote properties, vehicles, products, professionals, businesses, services and opportunities in Cabo Verde. All in one place.",
-        ogDescription: "Properties, vehicles, products, professionals, businesses, services and opportunities — all in one place.",
-        locale: "en_GB"
-      },
-      fr: {
-        title: "CaboVerde Conecta | Le marché numérique du Cap-Vert",
-        description: "Trouvez et publiez des annonces immobilières, des véhicules, des produits, des professionnels, des entreprises, des services et des opportunités au Cap-Vert. Tout au même endroit.",
-        ogDescription: "Immobilier, véhicules, produits, professionnels, entreprises, services et opportunités — tout au même endroit.",
-        locale: "fr_FR"
-      },
-      es: {
-        title: "CaboVerde Conecta | El mercado digital de Cabo Verde",
-        description: "Encuentra y publica inmuebles, vehículos, productos, profesionales, empresas, servicios y oportunidades en Cabo Verde. Todo en un solo lugar.",
-        ogDescription: "Inmuebles, vehículos, productos, profesionales, empresas, servicios y oportunidades — todo en un solo lugar.",
-        locale: "es_ES"
-      }
-    }[language];
-    document.title = seo.title;
-    document.querySelector('meta[name="description"]')?.setAttribute("content", seo.description);
-    document.querySelector('meta[property="og:title"]')?.setAttribute("content", seo.title);
-    document.querySelector('meta[property="og:description"]')?.setAttribute("content", seo.ogDescription);
-    document.querySelector('meta[property="og:locale"]')?.setAttribute("content", seo.locale);
-    document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", seo.title);
-    document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", seo.description);
-  }, [language]);
+
   const mobileNavRef = useRef<HTMLElement | null>(null);
   const [procurementFocus, setProcurementFocus] = useState<{ requestId: string; offerId?: string } | null>(null);
   const [listings, setListings] = useState<Listing[]>(INITIAL_LISTINGS);
@@ -1839,6 +1806,16 @@ export default function App() {
   const [category, setCategory] = useState("");
   const [scrollToMarketplaceAfterGuide, setScrollToMarketplaceAfterGuide] = useState(false);
   const [subcategory, setSubcategory] = useState("");
+  useEffect(() => {
+    const seo = getSeoMetadata(language, tab, category, subcategory);
+    document.title = seo.title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", seo.description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", seo.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", seo.ogDescription);
+    document.querySelector('meta[property="og:locale"]')?.setAttribute("content", seo.locale);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", seo.title);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", seo.description);
+  }, [language, tab, category, subcategory]);
   const [island, setIsland] = useState("");
   const [municipality, setMunicipality] = useState("");
   const [minPrice, setMinPrice] = useState("");
