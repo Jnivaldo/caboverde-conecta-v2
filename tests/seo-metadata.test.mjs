@@ -9,7 +9,7 @@ test("returns localized homepage metadata", () => {
 test("maps property, vehicle and service categories to specific titles", () => {
   assert.match(getSeoMetadata("pt", "home", "Imóveis").title, /Imóveis em Cabo Verde/);
   assert.match(getSeoMetadata("pt", "home", "Viaturas").title, /Viaturas em Cabo Verde/);
-  assert.match(getSeoMetadata("pt", "home", "Serviços").title, /Profissionais e serviços/);
+  assert.match(getSeoMetadata("pt", "home", "Serviços").title, /Serviços em Cabo Verde/);
 });
 test("uses selected subcategory as descriptive context", () => {
   const seo = getSeoMetadata("pt", "home", "Imóveis", "Apartamentos");
