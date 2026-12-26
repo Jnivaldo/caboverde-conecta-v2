@@ -55,7 +55,7 @@ BEGIN
     RAISE EXCEPTION 'INVALID_IMAGE_URL';
   END IF;
 
-  IF coalesce(trim(p_whatsapp, ''), '') = '' AND coalesce(trim(p_phone, ''), '') = '' THEN
+  IF coalesce(trim(p_whatsapp), '') = '' AND coalesce(trim(p_phone), '') = '' THEN
     RAISE EXCEPTION 'CONTACT_REQUIRED';
   END IF;
 
