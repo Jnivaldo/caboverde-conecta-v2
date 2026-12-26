@@ -1,0 +1,48 @@
+name: Manual INE RGPH 2021 geography download
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Download official INE layers
+        run: npm run data:ine:download
+      - name: Audit downloaded record totals
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const file = 'data/ine-rgph-2021-geography.json';
+          const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+          for (const key of ['zones', 'places']) {
+            const layer = data.layers?.[key];
+            if (!layer || !Array.isArray(layer.features)) {
+              throw new Error('Camada INE ausente ou inválida: ' + key);
+            }
+            if (layer.count !== layer.features.length) {
+              throw new Error('Contagem divergente na camada: ' + key);
+            }
+            const islands = [...new Set(layer.features.map(({ attributes = {} }) => String(attributes.ILHA || '').trim()).filter(Boolean))].sort();
+            console.log(key.toUpperCase() + ': ' + layer.features.length + ' registos');
+            console.log('Ilhas encontradas (' + islands.length + '): ' + islands.join(', '));
+          }
+          console.log('Data de recolha: ' + data.retrievedAt);
+          console.log('Fonte: ' + data.source);
+          NODE
+      - name: Save raw dataset as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ine-rgph-2021-geography
+          path: data/ine-rgph-2021-geography.json
+          if-no-files-found: error
+          retention-days: 7
