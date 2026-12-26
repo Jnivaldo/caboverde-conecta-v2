@@ -5,6 +5,7 @@ import TranslatedListingContent from "./components/TranslatedListingContent";
 import TourismGuide from "./components/TourismGuide";
 import StoreDirectory from "./components/StoreDirectory";
 import NationalDirectoryCore from "./components/NationalDirectoryCore";
+import { isDeliveryRoutesPath, isProfessionalPath, parseListingId, parseProfessionalSlug, resolveInitialTab } from "./lib/route-state.mjs";
 type SiteLanguage = "pt" | "en" | "fr" | "es";
 const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
   pt: {},
@@ -1548,10 +1549,7 @@ function ListingDescription({ description, language = "pt" }: { description: str
 
 export default function App() {
   useEffect(() => { document.getElementById('homepage-seo-content')?.remove(); }, []);
-  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide" | "stores" | "ai" | "banks">(() => {
-    if (/^\/profissional(?:\/|$)/.test(window.location.pathname)) return "professional";
-    return new URLSearchParams(window.location.search).has("cv") ? "careers" : "home";
-  });
+  const [tab, setTab] = useState<"home" | "publish" | "account" | "admin" | "requests" | "professional" | "careers" | "employers" | "guide" | "stores" | "ai" | "banks">(() => resolveInitialTab(window.location.pathname, window.location.search));
   const [language, setLanguage] = useState<SiteLanguage>(() => {
     try {
       const saved = window.localStorage.getItem("cv-conecta-language");
@@ -1873,7 +1871,7 @@ export default function App() {
 
   useEffect(() => {
     const syncProfessionalRoute = () => {
-      if (/^\/profissional(?:\/|$)/.test(window.location.pathname)) setTab("professional");
+      if (isProfessionalPath(window.location.pathname)) setTab("professional");
       else if (tab === "professional") setTab("home");
     };
     window.addEventListener("popstate", syncProfessionalRoute);
@@ -2468,7 +2466,7 @@ export default function App() {
     if (auditError) console.error("Não foi possível gravar a auditoria da eliminação:", auditError.message);
   }
 
-  if (window.location.pathname === "/encomendas-rotas") return <React.Suspense fallback={<div style={{padding:40}}>{t("A carregar…")}</div>}>{authLoading ? <div role="status" style={{padding:40,color:"#B5C3D8"}}>{t("A verificar a sua sessão…")}</div> : <ConectaEncomendasRotas language={language} user={authUser} isAdmin={canAdmin} onAuthClick={() => { window.history.pushState({}, "", "/"); setTab("account"); }} />}</React.Suspense>;
+  if (isDeliveryRoutesPath(window.location.pathname)) return <React.Suspense fallback={<div style={{padding:40}}>{t("A carregar…")}</div>}>{authLoading ? <div role="status" style={{padding:40,color:"#B5C3D8"}}>{t("A verificar a sua sessão…")}</div> : <ConectaEncomendasRotas language={language} user={authUser} isAdmin={canAdmin} onAuthClick={() => { window.history.pushState({}, "", "/"); setTab("account"); }} />}</React.Suspense>;
 
   const previewCategory = useCustomCategory ? customCategory.trim() : pubCategory;
   const previewSubcategory = useCustomCategory || useCustomSubcategory ? customSubcategory.trim() : pubSubcategory;
@@ -3110,11 +3108,7 @@ export default function App() {
               language={language}
               user={authUser}
               isAdmin={canAdmin}
-              initialSlug={(() => {
-                const match = window.location.pathname.match(/^\/profissional\/([^/]+)\/?$/);
-                if (!match) return null;
-                try { return decodeURIComponent(match[1]); } catch { return match[1]; }
-              })()}
+              initialSlug={parseProfessionalSlug(window.location.pathname)}
               onAuthClick={() => setTab("account")}
             />
           </React.Suspense>
