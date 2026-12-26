@@ -59,7 +59,7 @@ export function getSeoMetadata(language = "pt", tab = "home", category = "", sub
   const section = tab === "professional" ? "professional" : tab === "careers" || tab === "employers" ? "careers" : tab === "stores" ? "stores" : tab === "home" ? categoryKey(category) : "home";
   const [baseTitle, baseDescription] = COPY[locale][section];
   const detail = String(subcategory || category || "").trim();
-  const title = detail && tab === "home" ? `${detail} em Cabo Verde | CaboVerde Conecta` : baseTitle;
-  const description = detail && tab === "home" ? `${baseDescription} Categoria: ${detail}.` : baseDescription;
+  const title = detail && tab === "home" && section !== "home" ? `${detail} em Cabo Verde | CaboVerde Conecta` : baseTitle;
+  const description = detail && tab === "home" && section !== "home" ? `${baseDescription} Categoria: ${detail}.` : baseDescription;
   return { title, description, ogDescription: description, locale: ({pt:"pt_CV",en:"en_GB",fr:"fr_FR",es:"es_ES"})[locale] };
 }
