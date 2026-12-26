@@ -1321,6 +1321,7 @@ import {
   type Listing,
   type ListingStatus,
   type PaymentStatus,
+  type PaymentMethod,
 } from "./data/listingRepository";
 import { countListingsByStatus, getPreviewListingsByEmail } from "./data/listingManagement";
 import { applyListingEdit, validateListingEdit, type EditableListingFields } from "./data/listingEditPolicy";
@@ -3363,7 +3364,7 @@ export default function App() {
                 )}
               </div>
 
-              <button type="submit" disabled={isSubmitting || !campaignStatusLoaded} style={{ ...primaryBtnStyle, opacity: isSubmitting || !campaignStatusLoaded ? 0.72 : 1, cursor: isSubmitting || !campaignStatusLoaded ? "wait" : "pointer", minHeight: 48 }}>
+              <button type="submit" disabled={isSubmitting} style={{ ...primaryBtnStyle, opacity: isSubmitting ? 0.72 : 1, cursor: isSubmitting ? "wait" : "pointer", minHeight: 48 }}>
                 {t(isSubmitting ? "A publicar anúncio… Não feche esta página" : "Publicar Anúncio")}
               </button>
             </form>
