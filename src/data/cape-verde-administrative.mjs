@@ -55,7 +55,7 @@ const MUNICIPALITY_ALIASES_BY_ISLAND = {
 
 const normalizePlace = (value) => String(value ?? "")
   .normalize("NFD")
-  .replace(/[\\u0300-\\u036f]/g, "")
+  .replace(/[\u0300-\u036f]/g, "")
   .trim()
   .toLocaleLowerCase("pt-PT");
 
