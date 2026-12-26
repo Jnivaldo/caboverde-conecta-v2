@@ -55,7 +55,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Depois de esgotadas as 50 vagas gratuitas, cada anúncio custa 1.500 CVE por 30 dias. O destaque Premium pode ser solicitado depois, em Minha Conta.":"Once the 50 free launch spots are filled, each listing costs CVE 1,500 for 30 days. A Premium highlight can be requested later from My Account.",
     "Anúncio Normal — 1.500 CVE":"Standard Listing — 1,500 CVE",
     "Publicação durante 30 dias":"Published for 30 days",
-    "Anúncio Premium — 2.500 CVE":"Premium Listing — 2,500 CVE",
+    "Anúncio Premium — 1.500 CVE":"Premium Listing — 1,500 CVE",
     "Mais visibilidade e destaque durante 30 dias":"More visibility and prominence for 30 days",
     "Depois de submeter, aceda a Minha Conta para gerar o código CVC e efetuar a transferência. A publicação fica pendente até à confirmação do pagamento e moderação.":"After submitting, go to My Account to generate your CVC code and make the transfer. Publication remains pending until payment confirmation and moderation.",
     "Pré-visualização do anúncio":"Listing preview",
@@ -109,14 +109,14 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Melhorias pedidas pela equipa:": "Changes requested by our team:",
     "✦ O seu anúncio foi selecionado para Destaque Premium": "✦ Your listing was selected for Premium Feature",
     "Este destaque foi oferecido gratuitamente pela equipa durante a campanha.": "This feature was provided free of charge by our team during the campaign.",
-    "✦ Atualizar para Destaque Premium · +1.000 CVE / 30 dias": "✦ Upgrade to Premium Feature · +1,000 CVE / 30 days",
+    "✦ Atualizar para Destaque Premium · 1.500 CVE / 30 dias": "✦ Upgrade to Premium Feature · 1,500 CVE / 30 days",
     "Mais visibilidade na página inicial, etiqueta exclusiva e moldura dourada. O destaque só começa após confirmação do pagamento.": "More visibility on the homepage, an exclusive label and a gold frame. The feature starts only after payment is confirmed.",
     "Pedido registado — ": "Request registered — ",
     "aguarda pagamento e confirmação": "awaiting payment and confirmation",
     "Copiar código": "Copy code",
     "Banco para transferência": "Bank for transfer",
     "A registar pedido…": "Registering request…",
-    "Atualizar para Premium · 1.000 CVE": "Upgrade to Premium · 1,000 CVE",
+    "Atualizar para Premium · 1.500 CVE": "Upgrade to Premium · 1,500 CVE",
     "Voltar a publicar": "Republish",
     "Cancelar edição": "Cancel editing",
     "Editar anúncio": "Edit listing",
@@ -477,7 +477,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "publicado no CaboVerde Conecta. Categoria:": "publiée sur CaboVerde Conecta. Catégorie :",
     "Localização:": "Lieu :",
     "Preço anunciado:": "Prix affiché :",
-    "Gostaria de saber se ainda está disponível e obter mais informações. Obrigado(a)!": "Je voudrais savoir si elle est toujours disponible et obtenir plus d’informations. Merci !","Imagem (URL HTTPS)":"Image (URL HTTPS)","Descrição":"Description","Guardar alterações":"Enregistrer les modifications","Cancelar":"Annuler","Pagamento:":"Paiement :","Anúncio:":"Annonce :","Melhorias pedidas pela equipa:":"Modifications demandées par l’équipe :","✦ O seu anúncio foi selecionado para Destaque Premium":"✦ Votre annonce a été sélectionnée pour la mise en avant Premium","Este destaque foi oferecido gratuitamente pela equipa durante a campanha.":"Cette mise en avant a été offerte gratuitement par l’équipe pendant la campagne.","✦ Atualizar para Destaque Premium · +1.000 CVE / 30 dias":"✦ Passer à la mise en avant Premium · +1 000 CVE / 30 jours","Mais visibilidade na página inicial, etiqueta exclusiva e moldura dourada. O destaque só começa após confirmação do pagamento.":"Plus de visibilité sur la page d’accueil, un badge exclusif et un cadre doré. La mise en avant commence après confirmation du paiement.","Destaque ativo até ":"Mise en avant active jusqu’au ","Pedido registado — ":"Demande enregistrée — "," · aguarda pagamento e confirmação":" · en attente du paiement et de sa confirmation","Copiar código":"Copier le code","Banco para transferência":"Banque pour le virement","A registar pedido…":"Enregistrement de la demande…","Atualizar para Premium · 1.000 CVE":"Passer à Premium · 1 000 CVE","A carregar fotografias…":"Chargement des photos…","Sem fotografia":"Aucune photo","A carregar…":"Chargement…","A verificar a sua sessão…":"Vérification de votre session…","A carregar Procuro & Ofereço…":"Chargement de Demandes & Offres…","SELEÇÃO EXCLUSIVA":"SÉLECTION EXCLUSIVE","Destaques Premium":"À la une Premium","Oportunidades selecionadas com visibilidade especial no CaboVerde Conecta":"Des opportunités sélectionnées avec une visibilité spéciale sur CaboVerde Conecta","Conhecer empresa / profissional →":"Découvrir l’entreprise / le professionnel →","VER ANÚNCIOS COMPLETOS":"VOIR L’ANNONCE COMPLÈTE","ENTRAR EM CONTACTO - WHATSAPP":"CONTACTER PAR WHATSAPP","Entrar em contacto com o anunciante pelo WhatsApp":"Contacter l’annonceur par WhatsApp","WhatsApp indisponível":"WhatsApp indisponible","Anunciante sem WhatsApp indicado":"L’annonceur n’a pas indiqué de WhatsApp","A carregar a página profissional…":"Chargement de la page professionnelle…","Navegação principal":"Navigation principale","Partilhar":"Partager",
+    "Gostaria de saber se ainda está disponível e obter mais informações. Obrigado(a)!": "Je voudrais savoir si elle est toujours disponible et obtenir plus d’informations. Merci !","Imagem (URL HTTPS)":"Image (URL HTTPS)","Descrição":"Description","Guardar alterações":"Enregistrer les modifications","Cancelar":"Annuler","Pagamento:":"Paiement :","Anúncio:":"Annonce :","Melhorias pedidas pela equipa:":"Modifications demandées par l’équipe :","✦ O seu anúncio foi selecionado para Destaque Premium":"✦ Votre annonce a été sélectionnée pour la mise en avant Premium","Este destaque foi oferecido gratuitamente pela equipa durante a campanha.":"Cette mise en avant a été offerte gratuitement par l’équipe pendant la campagne.","✦ Atualizar para Destaque Premium · 1.500 CVE / 30 dias":"✦ Passer à la mise en avant Premium · 1 500 CVE / 30 jours","Mais visibilidade na página inicial, etiqueta exclusiva e moldura dourada. O destaque só começa após confirmação do pagamento.":"Plus de visibilité sur la page d’accueil, un badge exclusif et un cadre doré. La mise en avant commence après confirmation du paiement.","Destaque ativo até ":"Mise en avant active jusqu’au ","Pedido registado — ":"Demande enregistrée — "," · aguarda pagamento e confirmação":" · en attente du paiement et de sa confirmation","Copiar código":"Copier le code","Banco para transferência":"Banque pour le virement","A registar pedido…":"Enregistrement de la demande…","Atualizar para Premium · 1.500 CVE":"Passer à Premium · 1 500 CVE","A carregar fotografias…":"Chargement des photos…","Sem fotografia":"Aucune photo","A carregar…":"Chargement…","A verificar a sua sessão…":"Vérification de votre session…","A carregar Procuro & Ofereço…":"Chargement de Demandes & Offres…","SELEÇÃO EXCLUSIVA":"SÉLECTION EXCLUSIVE","Destaques Premium":"À la une Premium","Oportunidades selecionadas com visibilidade especial no CaboVerde Conecta":"Des opportunités sélectionnées avec une visibilité spéciale sur CaboVerde Conecta","Conhecer empresa / profissional →":"Découvrir l’entreprise / le professionnel →","VER ANÚNCIOS COMPLETOS":"VOIR L’ANNONCE COMPLÈTE","ENTRAR EM CONTACTO - WHATSAPP":"CONTACTER PAR WHATSAPP","Entrar em contacto com o anunciante pelo WhatsApp":"Contacter l’annonceur par WhatsApp","WhatsApp indisponível":"WhatsApp indisponible","Anunciante sem WhatsApp indicado":"L’annonceur n’a pas indiqué de WhatsApp","A carregar a página profissional…":"Chargement de la page professionnelle…","Navegação principal":"Navigation principale","Partilhar":"Partager",
     "A verificar sessão...":"Vérification de la session...","Sessão iniciada":"Session ouverte","Não autenticado":"Non connecté","A carregar notificações…":"Chargement des notifications…",
     "O mercado digital de Cabo Verde":"Le marché numérique du Cap-Vert",
     "BREVEMENTE":"BIENTÔT",
@@ -522,7 +522,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Depois de esgotadas as 50 vagas gratuitas, cada anúncio custa 1.500 CVE por 30 dias. O destaque Premium pode ser solicitado depois, em Minha Conta.":"Une fois les 50 places gratuites épuisées, chaque annonce coûte 1 500 CVE pour 30 jours. La mise en avant Premium peut être demandée ensuite dans Mon compte.",
     "Anúncio Normal — 1.500 CVE":"Annonce Standard — 1 500 CVE",
     "Publicação durante 30 dias":"Publication pendant 30 jours",
-    "Anúncio Premium — 2.500 CVE":"Annonce Premium — 2 500 CVE",
+    "Anúncio Premium — 1.500 CVE":"Annonce Premium — 1 500 CVE",
     "Mais visibilidade e destaque durante 30 dias":"Plus de visibilité et de mise en avant pendant 30 jours",
     "Depois de submeter, aceda a Minha Conta para gerar o código CVC e efetuar a transferência. A publicação fica pendente até à confirmação do pagamento e moderação.":"Après l’envoi, accédez à Mon compte pour générer le code CVC et effectuer le virement. La publication reste en attente jusqu’à la confirmation du paiement et à la modération.",
     "Pré-visualização do anúncio":"Aperçu de l’annonce",
@@ -895,7 +895,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "publicado no CaboVerde Conecta. Categoria:": "publicado en CaboVerde Conecta. Categoría:",
     "Localização:": "Ubicación:",
     "Preço anunciado:": "Precio anunciado:",
-    "Gostaria de saber se ainda está disponível e obter mais informações. Obrigado(a)!": "Me gustaría saber si todavía está disponible y obtener más información. ¡Gracias!","Imagem (URL HTTPS)":"Imagen (URL HTTPS)","Descrição":"Descripción","Guardar alterações":"Guardar cambios","Cancelar":"Cancelar","Pagamento:":"Pago:","Anúncio:":"Anuncio:","Melhorias pedidas pela equipa:":"Mejoras solicitadas por el equipo:","✦ O seu anúncio foi selecionado para Destaque Premium":"✦ Tu anuncio ha sido seleccionado para Destacado Premium","Este destaque foi oferecido gratuitamente pela equipa durante a campanha.":"El equipo ofreció este destacado gratuitamente durante la campaña.","✦ Atualizar para Destaque Premium · +1.000 CVE / 30 dias":"✦ Mejorar a Destacado Premium · +1.000 CVE / 30 días","Mais visibilidade na página inicial, etiqueta exclusiva e moldura dourada. O destaque só começa após confirmação do pagamento.":"Más visibilidad en la página principal, una etiqueta exclusiva y un marco dorado. El destacado comienza tras confirmar el pago.","Destaque ativo até ":"Destacado activo hasta ","Pedido registado — ":"Solicitud registrada — "," · aguarda pagamento e confirmação":" · pendiente de pago y confirmación","Copiar código":"Copiar código","Banco para transferência":"Banco para transferencia","A registar pedido…":"Registrando solicitud…","Atualizar para Premium · 1.000 CVE":"Mejorar a Premium · 1.000 CVE","A carregar fotografias…":"Cargando fotografías…","Sem fotografia":"Sin fotografía","A carregar…":"Cargando…","A verificar a sua sessão…":"Verificando su sesión…","A carregar Procuro & Ofereço…":"Cargando Busco y Ofrezco…","SELEÇÃO EXCLUSIVA":"SELECCIÓN EXCLUSIVA","Destaques Premium":"Destacados Premium","Oportunidades selecionadas com visibilidade especial no CaboVerde Conecta":"Oportunidades seleccionadas con visibilidad especial en CaboVerde Conecta","Conhecer empresa / profissional →":"Conocer la empresa / el profesional →","VER ANÚNCIOS COMPLETOS":"VER ANUNCIO COMPLETO","ENTRAR EM CONTACTO - WHATSAPP":"CONTACTAR POR WHATSAPP","Entrar em contacto com o anunciante pelo WhatsApp":"Contactar con el anunciante por WhatsApp","WhatsApp indisponível":"WhatsApp no disponible","Anunciante sem WhatsApp indicado":"El anunciante no ha indicado WhatsApp","A carregar a página profissional…":"Cargando la página profesional…","Navegação principal":"Navegación principal","Partilhar":"Compartir",
+    "Gostaria de saber se ainda está disponível e obter mais informações. Obrigado(a)!": "Me gustaría saber si todavía está disponible y obtener más información. ¡Gracias!","Imagem (URL HTTPS)":"Imagen (URL HTTPS)","Descrição":"Descripción","Guardar alterações":"Guardar cambios","Cancelar":"Cancelar","Pagamento:":"Pago:","Anúncio:":"Anuncio:","Melhorias pedidas pela equipa:":"Mejoras solicitadas por el equipo:","✦ O seu anúncio foi selecionado para Destaque Premium":"✦ Tu anuncio ha sido seleccionado para Destacado Premium","Este destaque foi oferecido gratuitamente pela equipa durante a campanha.":"El equipo ofreció este destacado gratuitamente durante la campaña.","✦ Atualizar para Destaque Premium · 1.500 CVE / 30 dias":"✦ Mejorar a Destacado Premium · 1.500 CVE / 30 días","Mais visibilidade na página inicial, etiqueta exclusiva e moldura dourada. O destaque só começa após confirmação do pagamento.":"Más visibilidad en la página principal, una etiqueta exclusiva y un marco dorado. El destacado comienza tras confirmar el pago.","Destaque ativo até ":"Destacado activo hasta ","Pedido registado — ":"Solicitud registrada — "," · aguarda pagamento e confirmação":" · pendiente de pago y confirmación","Copiar código":"Copiar código","Banco para transferência":"Banco para transferencia","A registar pedido…":"Registrando solicitud…","Atualizar para Premium · 1.500 CVE":"Mejorar a Premium · 1.500 CVE","A carregar fotografias…":"Cargando fotografías…","Sem fotografia":"Sin fotografía","A carregar…":"Cargando…","A verificar a sua sessão…":"Verificando su sesión…","A carregar Procuro & Ofereço…":"Cargando Busco y Ofrezco…","SELEÇÃO EXCLUSIVA":"SELECCIÓN EXCLUSIVA","Destaques Premium":"Destacados Premium","Oportunidades selecionadas com visibilidade especial no CaboVerde Conecta":"Oportunidades seleccionadas con visibilidad especial en CaboVerde Conecta","Conhecer empresa / profissional →":"Conocer la empresa / el profesional →","VER ANÚNCIOS COMPLETOS":"VER ANUNCIO COMPLETO","ENTRAR EM CONTACTO - WHATSAPP":"CONTACTAR POR WHATSAPP","Entrar em contacto com o anunciante pelo WhatsApp":"Contactar con el anunciante por WhatsApp","WhatsApp indisponível":"WhatsApp no disponible","Anunciante sem WhatsApp indicado":"El anunciante no ha indicado WhatsApp","A carregar a página profissional…":"Cargando la página profesional…","Navegação principal":"Navegación principal","Partilhar":"Compartir",
     "A verificar sessão...":"Verificando sesión...","Sessão iniciada":"Sesión iniciada","Não autenticado":"No has iniciado sesión","A carregar notificações…":"Cargando notificaciones…",
     "O mercado digital de Cabo Verde":"El mercado digital de Cabo Verde",
     "BREVEMENTE":"PRÓXIMAMENTE",
@@ -940,7 +940,7 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Depois de esgotadas as 50 vagas gratuitas, cada anúncio custa 1.500 CVE por 30 dias. O destaque Premium pode ser solicitado depois, em Minha Conta.":"Cuando se agoten las 50 plazas gratuitas, cada anuncio costará 1.500 CVE por 30 días. El destacado Premium podrá solicitarse después desde Mi cuenta.",
     "Anúncio Normal — 1.500 CVE":"Anuncio Estándar — 1.500 CVE",
     "Publicação durante 30 dias":"Publicado durante 30 días",
-    "Anúncio Premium — 2.500 CVE":"Anuncio Premium — 2.500 CVE",
+    "Anúncio Premium — 1.500 CVE":"Anuncio Premium — 1.500 CVE",
     "Mais visibilidade e destaque durante 30 dias":"Más visibilidad y protagonismo durante 30 días",
     "Depois de submeter, aceda a Minha Conta para gerar o código CVC e efetuar a transferência. A publicação fica pendente até à confirmação do pagamento e moderação.":"Después de enviar, ve a Mi cuenta para generar el código CVC y realizar la transferencia. La publicación queda pendiente hasta confirmar el pago y la moderación.",
     "Pré-visualização do anúncio":"Vista previa del anuncio",
@@ -1950,7 +1950,6 @@ export default function App() {
   const [whatsapp, setWhatsapp] = useState("");
   const [phone, setPhone] = useState("");
   const [imageUrl, setImageUrl] = useState("");
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("free_launch");
   const [proofRef, setProofRef] = useState("");
   const [feedback, setFeedback] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -1966,7 +1965,7 @@ export default function App() {
     {
       id: "welcome",
       sender: "assistant",
-      text: "Olá! 👋 Bem-vindo ao CaboVerde Conecta. Sou o assistente virtual e estou aqui para ajudar a divulgar os seus anúncios e serviços, esclarecer dúvidas sobre a campanha de lançamento e explicar como encontrar ou contactar anunciantes. Como posso ajudar hoje?",
+      text: "Olá! 👋 Bem-vindo ao CaboVerde Conecta. Sou o assistente virtual e estou aqui para ajudar a divulgar os seus anúncios e serviços, explicar como funcionam os anúncios gratuitos e os destaques Premium, e ajudar a encontrar ou contactar anunciantes. Como posso ajudar hoje?",
     },
   ]);
 
@@ -1974,33 +1973,7 @@ export default function App() {
     if (chatOpen) chatMessagesEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, chatLoading, chatOpen]);
 
-  const totalFreeSlots = 50;
-  // Ativar apenas depois de validar e publicar o fluxo de cobrança.
-  const paidListingsEnabled = true;
-  const [usedFreeSlots, setUsedFreeSlots] = useState(0);
-  const [campaignStatusLoaded, setCampaignStatusLoaded] = useState(false);
-  const freeSlotsRemaining = Math.max(0, totalFreeSlots - usedFreeSlots);
-  const canClaimFreeSlot = campaignStatusLoaded && freeSlotsRemaining > 0;
-
-  useEffect(() => {
-    setPaymentMethod(canClaimFreeSlot ? "free_launch" : "bank_transfer");
-  }, [canClaimFreeSlot]);
-
-  useEffect(() => {
-    let active = true;
-    async function loadCampaignStatus() {
-      const { data, error } = await supabase.rpc("get_launch_campaign_status");
-      if (!active) return;
-      if (error) {
-        console.error("Falha ao consultar as vagas da campanha:", error.message);
-        return;
-      }
-      setUsedFreeSlots(Number(data?.used ?? 0));
-      setCampaignStatusLoaded(true);
-    }
-    loadCampaignStatus();
-    return () => { active = false; };
-  }, [listings]);
+  // Publicações normais são gratuitas e ilimitadas; o Premium é opcional.
 
   const publicListings = useMemo(() => {
     const parsePrice = (value: string) => {
@@ -2061,7 +2034,7 @@ export default function App() {
     if (error) { setEditFeedback("Não foi possível solicitar o destaque: " + error.message); return; }
     const { data, error: reloadError } = await supabase.from("listing_featured_promotions").select("id, listing_id, owner_id, amount_cve, duration_days, status, bank, payment_code, payment_reference, admin_note, created_at, featured_until").order("created_at", { ascending: false });
     if (!reloadError) setFeaturedPromotions((data ?? []) as typeof featuredPromotions);
-    setEditFeedback("Pedido registado. Valor: 1.000 CVE para atualizar o anúncio para Premium durante 30 dias. O destaque só será ativado após confirmação manual do pagamento pela equipa.");
+    setEditFeedback("Pedido registado. Valor: 1.500 CVE para atualizar o anúncio para Premium durante 30 dias. O destaque só será ativado após confirmação manual do pagamento pela equipa.");
   }
 
   async function reviewFeaturedPromotion(promotionId: string, decision: "confirm" | "reject") {
@@ -2193,19 +2166,6 @@ export default function App() {
       return;
     }
 
-    if (paymentMethod === "bank_transfer" && !paidListingsEnabled) {
-      setFeedback("As 50 vagas gratuitas já foram preenchidas. Os pagamentos ainda não estão ativos; não faça transferências. Neste momento não é possível submeter novos anúncios pagos.");
-      return;
-    }
-    if (paymentMethod === "free_launch" && !canClaimFreeSlot) {
-      setFeedback("As 50 vagas gratuitas já foram preenchidas. Atualize a página para consultar a modalidade de pagamento.");
-      return;
-    }
-    if (paymentMethod === "bank_transfer" && canClaimFreeSlot) {
-      setFeedback("Ainda existem vagas gratuitas disponíveis. A publicação deve utilizar a campanha gratuita.");
-      return;
-    }
-
     setIsSubmitting(true);
     const submitArgs = {
       p_title: title.trim(),
@@ -2219,16 +2179,10 @@ export default function App() {
       p_phone: cleanPhone,
       p_image_url: imageUrl.trim(),
     };
-    const { data, error } = paymentMethod === "free_launch"
-      ? await supabase.rpc("submit_listing", submitArgs)
-      : await supabase.rpc("submit_paid_listing", submitArgs);
+    const { data, error } = await supabase.rpc("submit_listing", submitArgs);
 
     if (error) {
-      const message = error.message.includes("CAMPAIGN_FULL_PAYMENT_NOT_AVAILABLE")
-        ? "As 50 vagas gratuitas já foram preenchidas. Atualize a página para continuar com o pagamento."
-        : error.message.includes("FREE_CAMPAIGN_STILL_AVAILABLE")
-          ? "Ainda existem vagas gratuitas. A campanha deve ser aplicada automaticamente."
-          : "Não foi possível enviar o anúncio ao servidor: " + error.message;
+      const message = "Não foi possível enviar o anúncio ao servidor: " + error.message;
       setFeedback(message);
       setIsSubmitting(false);
       return;
@@ -2268,12 +2222,7 @@ export default function App() {
     const { data: refreshedListing } = await supabase.from("listings").select("*").eq("id", newAd.id).maybeSingle();
     const finalAd = refreshedListing ? mapDatabaseListing(refreshedListing as Record<string, unknown>) : newAd;
     setListings((prev) => [finalAd, ...prev]);
-    if (paymentMethod === "free_launch") {
-      setUsedFreeSlots((current) => Math.max(current, newAd.slotNumber ?? current));
-      addAudit(`Anúncio ${newAd.id} enviado ao servidor e recebeu a vaga gratuita #${newAd.slotNumber}.`);
-    } else {
-      addAudit(`Anúncio ${newAd.id} submetido com pagamento por transferência pendente de validação.`);
-    }
+    addAudit(`Anúncio ${newAd.id} submetido como publicação normal gratuita.`);
     setTitle("");
     setPrice("");
     setDescription("");
@@ -2283,7 +2232,7 @@ export default function App() {
     setUseCustomCategory(false);
     setUseCustomSubcategory(false);
     setMediaFiles([]);
-    setFeedback(finalAd.listingStatus === "published" ? "Anúncio publicado automaticamente! A equipa poderá analisá-lo e pedir melhorias, se necessário." : "Anúncio recebido. Será publicado assim que a fotografia estiver carregada e o pagamento confirmado.");
+    setFeedback(finalAd.listingStatus === "published" ? "Anúncio publicado automaticamente! A equipa poderá analisá-lo e pedir melhorias, se necessário." : "Anúncio recebido. Será publicado assim que a fotografia estiver carregada.");
     setIsSubmitting(false);
     setSubmissionSuccess(true);
   }
@@ -3244,7 +3193,7 @@ export default function App() {
                 <div style={{ position: "relative", zIndex: 1, animation: "conecta-success-pop .45s ease-out both" }}>
                   <div style={{ fontSize: "2.5rem", marginBottom: 5 }}>🎉</div>
                   <strong style={{ display: "block", color: "#F8FAFC", fontSize: "1.18rem", marginBottom: 7 }}>{t("Anúncio submetido com sucesso!")}</strong>
-                  <p style={{ margin: "0 auto 0.9rem", maxWidth: 520, color: "#D7E6F4", lineHeight: 1.55, fontSize: "0.92rem" }}>{paymentMethod === "free_launch" ? t("O anúncio fica visível imediatamente e recebe a indicação «Novo anúncio» durante 24 horas. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário.") : t("O anúncio será publicado depois da confirmação do pagamento e da validação dos quatro elementos essenciais.")}</p>
+                  <p style={{ margin: "0 auto 0.9rem", maxWidth: 520, color: "#D7E6F4", lineHeight: 1.55, fontSize: "0.92rem" }}>{t("O anúncio fica visível imediatamente e recebe a indicação «Novo anúncio» durante 24 horas. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário.")}</p>
                   <button type="button" onClick={() => setSubmissionSuccess(false)} style={{ ...secondaryBtnStyle, borderColor: "rgba(56,214,160,0.55)" }}>{t("Continuar")}</button>
                 </div>
               </div>
@@ -3397,23 +3346,16 @@ export default function App() {
 
 
               <div style={subCardStyle}>
-                <strong style={{ fontSize: "0.92rem", color: "#F8FAFC" }}>{t("3. Tipo de anúncio e preço")}
-                <p style={{ margin: 0, color: "#38D6A0", fontSize: ".86rem", fontWeight: 750 }}>Campanha de lançamento: até 50 anúncios gratuitos · 3 meses · Após campanha: 1.500 CVE</p></strong>
-                {canClaimFreeSlot ? (
-                  <>
-                    <div style={{ color: "#86EFAC", fontSize: ".9rem", fontWeight: 750 }}>{t("Os primeiros 50 anúncios Normais são gratuitos durante 3 meses a partir da publicação. Após esse período, a renovação custa 1.500 CVE por anúncio.")}</div>
-                    <p style={{ margin: 0, color: "#B5C3D8", fontSize: ".82rem", lineHeight: 1.5 }}>{t("Durante a campanha, os destaques Premium são atribuídos gratuitamente pela administração a anúncios selecionados.")}</p>
-                  </>
-                ) : (
-                  <>
-                    <p style={{ margin: 0, color: "#B5C3D8", fontSize: ".82rem" }}>{t("Depois de esgotadas as 50 vagas gratuitas, cada anúncio custa 1.500 CVE por 30 dias. O destaque Premium pode ser solicitado depois, em Minha Conta.")}</p>
-                    <div style={{ display: "grid", gap: ".15rem", border: "1px solid rgba(96,165,250,.38)", borderRadius: 11, padding: ".85rem" }}>
-                      <strong style={{ color: "#F8FAFC" }}>{t("Anúncio Normal — 1.500 CVE")}</strong>
-                      <span style={{ color: "#AFC0D6", fontSize: ".78rem" }}>{t("Publicação durante 30 dias")}</span>
-                    </div>
-                    <p style={{ margin: 0, color: "#FDE68A", fontSize: ".78rem" }}>{t("Depois de submeter, aceda a Minha Conta para gerar o código CVC e efetuar a transferência. A publicação fica pendente até à confirmação do pagamento e moderação.")}</p>
-                  </>
-                )}
+                <strong style={{ fontSize: "0.92rem", color: "#F8FAFC" }}>{t("3. Tipo de anúncio e preço")}</strong>
+                <p style={{ margin: 0, color: "#86EFAC", fontSize: ".9rem", fontWeight: 750 }}>Anúncio Normal — gratuito, sem limite de vagas.</p>
+                <div style={{ display: "grid", gap: ".25rem", border: "1px solid rgba(96,165,250,.38)", borderRadius: 11, padding: ".85rem" }}>
+                  <strong style={{ color: "#F8FAFC" }}>Anúncio Normal — Gratuito</strong>
+                  <span style={{ color: "#AFC0D6", fontSize: ".8rem" }}>Publique os seus anúncios sem pagar.</span>
+                </div>
+                <div style={{ display: "grid", gap: ".25rem", border: "1px solid rgba(212,175,55,.45)", borderRadius: 11, padding: ".85rem" }}>
+                  <strong style={{ color: "#FDE68A" }}>Destaque Premium — 1.500 CVE</strong>
+                  <span style={{ color: "#B5C3D8", fontSize: ".8rem" }}>Opcional · 30 dias · Mais visibilidade na página inicial, etiqueta Premium e moldura dourada. Pode solicitar em Minha Conta depois de publicar.</span>
+                </div>
               </div>
 
               <div style={{ ...subCardStyle, border: "1px solid rgba(96,165,250,.38)" }}>
@@ -3546,18 +3488,12 @@ export default function App() {
                     </div>
 
                     {item.listingStatus === "suspended" && item.moderationNote && <div style={{ color: "#FDE68A", fontSize: ".82rem" }}>{t("Melhorias pedidas pela equipa:")} {item.moderationNote}</div>}
-                    {canClaimFreeSlot && item.isFeatured && item.listingStatus === "published" && authUser && item.ownerAccountId === authUser.id && (
-                      <div style={{ ...subCardStyle, border: "1px solid rgba(212,175,55,.5)", gap: ".35rem" }}>
-                        <strong style={{ color: "#FDE68A" }}>{t("✦ O seu anúncio foi selecionado para Destaque Premium")}</strong>
-                        <span style={{ color: "#B5C3D8", fontSize: ".82rem" }}>{t("Este destaque foi oferecido gratuitamente pela equipa durante a campanha.")}</span>
-                      </div>
-                    )}
-                    {!canClaimFreeSlot && item.listingStatus === "published" && authUser && item.ownerAccountId === authUser.id && (() => {
+                    {item.listingStatus === "published" && authUser && item.ownerAccountId === authUser.id && (() => {
                       const promotion = featuredPromotions.find((entry) => entry.listing_id === item.id && (entry.status === "pending_payment" || (entry.status === "active" && Boolean(entry.featured_until) && new Date(entry.featured_until as string).getTime() > Date.now())));
                       return <div style={{ ...subCardStyle, border: "1px solid rgba(212,175,55,.45)", gap: ".45rem" }}>
-                        <strong style={{ color: "#FDE68A" }}>{t("✦ Atualizar para Destaque Premium · +1.000 CVE / 30 dias")}</strong>
+                        <strong style={{ color: "#FDE68A" }}>{t("✦ Atualizar para Destaque Premium · 1.500 CVE / 30 dias")}</strong>
                         <span style={{ color: "#B5C3D8", fontSize: ".82rem" }}>{t("Mais visibilidade na página inicial, etiqueta exclusiva e moldura dourada. O destaque só começa após confirmação do pagamento.")}</span>
-                        {promotion ? <><span style={{ color: promotion.status === "active" ? "#86EFAC" : "#FCD34D", fontWeight: 750, fontSize: ".82rem" }}>{promotion.status === "active" ? t("Destaque ativo até ") + new Date(promotion.featured_until || "").toLocaleDateString("pt-PT") : t("Pedido registado — ") + promotion.amount_cve.toLocaleString("pt-PT") + " CVE · " + (promotion.bank || "BCA") + t(" · aguarda pagamento e confirmação")}</span>{promotion.status === "pending_payment" && promotion.payment_code && <div style={{ display: "flex", alignItems: "center", gap: ".55rem", flexWrap: "wrap" }}><strong style={{ color: "#FDE68A", letterSpacing: ".08em", fontSize: "1.15rem" }}>{promotion.payment_code}</strong><button type="button" onClick={() => void navigator.clipboard?.writeText(promotion.payment_code || "")} style={secondaryBtnStyle}>{t("Copiar código")}</button></div>}</> : <><label style={{ color: "#CBD5E1", fontSize: ".8rem" }}>{t("Banco para transferência")} <select value={featuredBank} onChange={(event) => setFeaturedBank(event.target.value as "BCA" | "BCN")} style={inputStyle}><option value="BCA">BCA</option><option value="BCN">BCN</option></select></label><button type="button" disabled={featuredPromotionBusy === item.id || item.isFeatured} onClick={() => void requestFeaturedPromotion(item)} style={{ ...actionBtnStyle("#9A7416"), color: "#FFF7D6", border: "1px solid rgba(253,230,138,.55)" }}>{featuredPromotionBusy === item.id ? t("A registar pedido…") : t("Atualizar para Premium · 1.000 CVE")}</button></>}
+                        {promotion ? <><span style={{ color: promotion.status === "active" ? "#86EFAC" : "#FCD34D", fontWeight: 750, fontSize: ".82rem" }}>{promotion.status === "active" ? t("Destaque ativo até ") + new Date(promotion.featured_until || "").toLocaleDateString("pt-PT") : t("Pedido registado — ") + promotion.amount_cve.toLocaleString("pt-PT") + " CVE · " + (promotion.bank || "BCA") + t(" · aguarda pagamento e confirmação")}</span>{promotion.status === "pending_payment" && promotion.payment_code && <div style={{ display: "flex", alignItems: "center", gap: ".55rem", flexWrap: "wrap" }}><strong style={{ color: "#FDE68A", letterSpacing: ".08em", fontSize: "1.15rem" }}>{promotion.payment_code}</strong><button type="button" onClick={() => void navigator.clipboard?.writeText(promotion.payment_code || "")} style={secondaryBtnStyle}>{t("Copiar código")}</button></div>}</> : <><label style={{ color: "#CBD5E1", fontSize: ".8rem" }}>{t("Banco para transferência")} <select value={featuredBank} onChange={(event) => setFeaturedBank(event.target.value as "BCA" | "BCN")} style={inputStyle}><option value="BCA">BCA</option><option value="BCN">BCN</option></select></label><button type="button" disabled={featuredPromotionBusy === item.id || item.isFeatured} onClick={() => void requestFeaturedPromotion(item)} style={{ ...actionBtnStyle("#9A7416"), color: "#FFF7D6", border: "1px solid rgba(253,230,138,.55)" }}>{featuredPromotionBusy === item.id ? t("A registar pedido…") : t("Atualizar para Premium · 1.500 CVE")}</button></>}
                       </div>;
                     })()}
                     {item.listingStatus === "suspended" && <button type="button" onClick={() => void republishListing(item)} style={actionBtnStyle("#15803D")} >{t("Voltar a publicar")}</button>}
@@ -3670,7 +3606,7 @@ export default function App() {
             <div style={{ display: "grid", gap: "0.9rem", marginBottom: "1.5rem" }}>
               <section style={{ ...subCardStyle, border: "1px solid rgba(212,175,55,.42)" }}>
                 <strong style={{ color: "#FDE68A", fontSize: "1.05rem" }}>Pedidos de Destaque Premium</strong>
-                <span style={{ color: "#B5C3D8", fontSize: ".82rem" }}>Atualização de anúncio Normal para Premium: 1.000 CVE adicionais por 30 dias. Durante a campanha, a administração pode oferecer Premium gratuitamente a anúncios selecionados. Confirme apenas pagamentos efetivamente recebidos e verificados.</span>
+                <span style={{ color: "#B5C3D8", fontSize: ".82rem" }}>Atualização de anúncio Normal para Premium: 1.500 CVE por 30 dias. Confirme apenas pagamentos efetivamente recebidos e verificados.</span>
                 {featuredPromotions.filter((promotion) => promotion.status === "pending_payment").length === 0 ? <span style={{ color: "#94A3B8", fontSize: ".85rem" }}>Não existem pedidos pendentes de pagamento.</span> : featuredPromotions.filter((promotion) => promotion.status === "pending_payment").map((promotion) => {
                   const promotedListing = listings.find((entry) => entry.id === promotion.listing_id);
                   return <div key={promotion.id} style={{ ...rowCardStyle, display: "grid", gap: ".55rem" }}>
