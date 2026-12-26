@@ -20,6 +20,7 @@ type Props = {
   canAdmin?: boolean;
   listings?: PublicPropertyListing[];
   onOpenListing?: (listingId: string) => void;
+  locations?: Record<string, string[]>;
 };
 
 const CORE_CATEGORIES = [
@@ -2588,7 +2589,7 @@ const safeNationalDirectoryMaster: NationalDirectoryEntry[] = Array.isArray(nati
   ? nationalDirectoryMaster.filter((entry): entry is NationalDirectoryEntry => Boolean(entry) && typeof entry === "object")
   : [];
 
-export default function NationalDirectoryCore({ language = "pt", canAdmin = false, listings = [], onOpenListing }: Props) {
+export default function NationalDirectoryCore({ language = "pt", canAdmin = false, listings = [], onOpenListing, locations = {} }: Props) {
   const initialPath = typeof window !== "undefined" ? window.location.pathname.replace(/\/+$/, "") || "/" : "/";
   const [selectedKind, setSelectedKind] = useState<string>(() => CORE_CATEGORIES.find((item) => item.path === initialPath)?.kind ?? "accommodation");
   const [search, setSearch] = useState("");
@@ -2670,16 +2671,20 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
   // Ignore malformed/empty records before reading island or municipality.
   const safeAllForKind = allForKind.filter((entry): entry is NationalDirectoryEntry => Boolean(entry) && typeof entry === "object");
   const hiddenCount = selectedKind === "property" ? 0 : safeAllForKind.length - safeAllForKind.filter(isPublicCatalogueEntry).length;
+  // Keep the complete national island list available even when a directory
+  // category has no published records for a particular island.
   const islands: string[] = Array.from(
-    new Set<string>(
-      safeAllForKind
-        .map((entry): string => safeText(entry.island))
-        .filter((value): value is string => value.length > 0),
-    ),
+    new Set<string>([
+      ...Object.keys(locations),
+      ...safeAllForKind.map((entry) => safeText(entry.island)).filter((value) => value.length > 0),
+    ]),
   ).sort((a, b) => a.localeCompare(b, "pt"));
 
   const municipalities: string[] = Array.from(
-    new Set<string>(safeAllForKind.filter((entry) => !island || entry.island === island).map((entry) => safeText(entry.municipality)).filter((value) => value.length > 0)),
+    new Set<string>([
+      ...(island ? locations[island] ?? [] : []),
+      ...safeAllForKind.filter((entry) => !island || entry.island === island).map((entry) => safeText(entry.municipality)).filter((value) => value.length > 0),
+    ]),
   ).sort((a, b) => a.localeCompare(b, "pt"));
 
   return (
