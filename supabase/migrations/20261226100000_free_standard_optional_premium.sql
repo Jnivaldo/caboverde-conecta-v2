@@ -26,7 +26,7 @@ begin
   if nullif(trim(coalesce(p_image_url, '')), '') is not null and lower(trim(p_image_url)) not like 'https://%' then
     raise exception 'INVALID_IMAGE_URL';
   end if;
-  if coalesce(trim(p_whatsapp), '') = '' and coalesce(trim(p_phone, '')) = '' then raise exception 'CONTACT_REQUIRED'; end if;
+  if coalesce(trim(p_whatsapp), '') = '' and coalesce(trim(p_phone), '') = '' then raise exception 'CONTACT_REQUIRED'; end if;
   if (nullif(trim(p_whatsapp), '') is not null and char_length(regexp_replace(p_whatsapp, '[^0-9]', '', 'g')) not between 7 and 15)
      or (nullif(trim(p_phone), '') is not null and char_length(regexp_replace(p_phone, '[^0-9]', '', 'g')) not between 7 and 15) then
     raise exception 'INVALID_CONTACT';
