@@ -18,8 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
+      - name: Install project dependencies
+        run: npm install
       - name: Download official INE layers
         run: npm run data:ine:download
       - name: Audit downloaded record totals
