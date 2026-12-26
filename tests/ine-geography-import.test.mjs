@@ -47,7 +47,7 @@ test("interrompe com erro claro quando o INE devolve erro ArcGIS", async () => {
 test("reúne as camadas ZONAS e LUGARES num único pacote com metadados", async () => {
   const fetchImpl = async (url) => {
     const layerUrl = new URL(url).pathname;
-    const objectId = layerUrl.endsWith("/0") ? 10 : 20;
+    const objectId = layerUrl.includes("/MapServer/0/query") ? 10 : 20;
     return response([{ attributes: { OBJECTID: objectId } }]);
   };
   const dataset = await fetchIneGeography({ fetchImpl, pageSize: 10 });
