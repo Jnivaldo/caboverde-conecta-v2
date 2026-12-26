@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";\nimport { municipalityMatches } from "../data/cape-verde-administrative.mjs";
 import {
   nationalDirectoryMaster,
   nationalDirectorySourceCounts,
@@ -2659,7 +2659,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
       .filter((entry): entry is NationalDirectoryEntry => Boolean(entry))
       .filter(isPublicCatalogueEntry)
       .filter((entry) => !island || entry.island === island)
-      .filter((entry) => !municipality || entry.municipality === municipality)
+      .filter((entry) => !municipality || municipalityMatches(island || entry.island, municipality, entry.municipality))
       .filter((entry) => selectedKind !== "property" || !propertyType || entry.category === propertyType)
       .filter((entry) => !normalized || [entry.name, entry.category, entry.island, entry.municipality, entry.location, entry.description].map(safeText).join(" ").toLocaleLowerCase("pt-PT").includes(normalized))
       .sort((a, b) => safeText(a.name).localeCompare(safeText(b.name), "pt"));
