@@ -48,7 +48,10 @@ test("reúne as camadas ZONAS e LUGARES num único pacote com metadados", async 
   const fetchImpl = async (url) => {
     const layerUrl = new URL(url).pathname;
     const objectId = layerUrl.includes("/MapServer/0/query") ? 10 : 20;
-    return response([{ attributes: { OBJECTID: objectId } }]);
+    return response([{ attributes: {
+      OBJECTID: objectId, ILHA: "Brava", COD_ILHA: 9, CONCELHO: "Brava",
+      COD_CONCELHO: 91, FREGUESIA: "Brava", COD_FREGUESIA: 911,
+    } }]);
   };
   const dataset = await fetchIneGeography({ fetchImpl, pageSize: 10 });
   assert.equal(dataset.censusYear, 2021);
