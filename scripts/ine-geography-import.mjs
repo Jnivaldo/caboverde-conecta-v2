@@ -3,17 +3,27 @@ import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 
+const GEO_FIELDS = {
+  zones: "OBJECTID,COD_ZONA,NOME_ZONA,ILHA,COD_ILHA,CONCELHO,COD_CONCELHO,FREGUESIA,COD_FREGUESIA",
+  places: "OBJECTID,COD_ZONA,NOME_ZONA,COD_LUGAR,NOME_LUGAR,ILHA,COD_ILHA,CONCELHO,COD_CONCELHO,FREGUESIA,COD_FREGUESIA",
+};
+
+export const INE_ARCGIS_SOURCES = [
+  {
+    name: "INECV_GEODATA por concelho",
+    zones: "https://webgis10.ine.cv/arcgisinecv/rest/services/INECV_GEODATA/RGPH2021_INDICADORES_GERAIS_CONCELHO/MapServer/0",
+    places: "https://webgis10.ine.cv/arcgisinecv/rest/services/INECV_GEODATA/RGPH2021_INDICADORES_GERAIS_CONCELHO/MapServer/1",
+  },
+  {
+    name: "BASE_LAYERS_RGPH2021 FeatureServer",
+    zones: "https://webgis10.ine.cv/arcgisinecv/rest/services/BASE_LAYERS_RGPH2021/INDICADORES_2010_2021_CONCELHO_RGPH2021/FeatureServer/0",
+    places: "https://webgis10.ine.cv/arcgisinecv/rest/services/BASE_LAYERS_RGPH2021/INDICADORES_2010_2021_CONCELHO_RGPH2021/FeatureServer/1",
+  },
+];
+
 export const INE_ARCGIS_LAYERS = {
-  zones: {
-    name: "ZONAS",
-    url: "https://webgis10.ine.cv/arcgisinecv/rest/services/INECV_GEODATA/RGPH2021_INDICADORES_GERAIS_CONCELHO/MapServer/0",
-    fields: "OBJECTID,COD_ZONA,NOME_ZONA,ILHA,COD_ILHA,CONCELHO,COD_CONCELHO,FREGUESIA,COD_FREGUESIA",
-  },
-  places: {
-    name: "LUGARES",
-    url: "https://webgis10.ine.cv/arcgisinecv/rest/services/INECV_GEODATA/RGPH2021_INDICADORES_GERAIS_CONCELHO/MapServer/1",
-    fields: "OBJECTID,COD_ZONA,NOME_ZONA,COD_LUGAR,NOME_LUGAR,ILHA,COD_ILHA,CONCELHO,COD_CONCELHO,FREGUESIA,COD_FREGUESIA",
-  },
+  zones: { name: "ZONAS", url: INE_ARCGIS_SOURCES[0].zones, fields: GEO_FIELDS.zones },
+  places: { name: "LUGARES", url: INE_ARCGIS_SOURCES[0].places, fields: GEO_FIELDS.places },
 };
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -83,20 +93,40 @@ export async function fetchArcGisLayer(layer, { fetchImpl = fetch, pageSize = 10
 }
 
 export async function fetchIneGeography({ fetchImpl = fetch, pageSize = 1000 } = {}) {
-  const [zones, places] = await Promise.all([
-    fetchArcGisLayer(INE_ARCGIS_LAYERS.zones, { fetchImpl, pageSize }),
-    fetchArcGisLayer(INE_ARCGIS_LAYERS.places, { fetchImpl, pageSize }),
-  ]);
-  return {
-    institution: "Instituto Nacional de Estatística de Cabo Verde",
-    censusYear: 2021,
-    retrievedAt: new Date().toISOString(),
-    source: "INE RGPH 2021 ArcGIS REST Feature Layers",
-    layers: {
-      zones: { name: "ZONAS", sourceUrl: INE_ARCGIS_LAYERS.zones.url, count: zones.length, features: zones },
-      places: { name: "LUGARES", sourceUrl: INE_ARCGIS_LAYERS.places.url, count: places.length, features: places },
-    },
-  };
+  const failures = [];
+  for (const source of INE_ARCGIS_SOURCES) {
+    const zonesLayer = { name: "ZONAS", url: source.zones, fields: GEO_FIELDS.zones };
+    const placesLayer = { name: "LUGARES", url: source.places, fields: GEO_FIELDS.places };
+    try {
+      const [zones, places] = await Promise.all([
+        fetchArcGisLayer(zonesLayer, { fetchImpl, pageSize }),
+        fetchArcGisLayer(placesLayer, { fetchImpl, pageSize }),
+      ]);
+      if (zones.length === 0 || places.length === 0) {
+        throw new Error("A fonte devolveu uma camada vazia; não será aceite como conjunto geográfico completo.");
+      }
+      const required = ["ILHA", "COD_ILHA", "CONCELHO", "COD_CONCELHO", "FREGUESIA", "COD_FREGUESIA"];
+      for (const [layerName, features] of [["ZONAS", zones], ["LUGARES", places]]) {
+        const sample = features[0]?.attributes || {};
+        const missing = required.filter((field) => !(field in sample));
+        if (missing.length) throw new Error(`A camada ${layerName} não contém os campos administrativos: ${missing.join(", ")}`);
+      }
+      return {
+        institution: "Instituto Nacional de Estatística de Cabo Verde",
+        censusYear: 2021,
+        retrievedAt: new Date().toISOString(),
+        source: `INE RGPH 2021 ArcGIS REST — ${source.name}`,
+        layers: {
+          zones: { name: "ZONAS", sourceUrl: source.zones, count: zones.length, features: zones },
+          places: { name: "LUGARES", sourceUrl: source.places, count: places.length, features: places },
+        },
+      };
+    } catch (error) {
+      failures.push(`${source.name}: ${error.message}`);
+      console.error(`Fonte INE indisponível ou incompleta: ${source.name}: ${error.message}`);
+    }
+  }
+  throw new Error(`Nenhuma fonte oficial INE RGPH 2021 passou a validação. ${failures.join(" | ")}`);
 }
 
 async function main() {
