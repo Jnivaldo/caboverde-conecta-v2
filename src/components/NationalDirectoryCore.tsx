@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo, useState } from "react";\nimport { municipalityMatches } from "../data/cape-verde-administrative.mjs";
+import React, { useEffect, useMemo, useState } from "react";
+import { municipalityMatches } from "../data/cape-verde-administrative.mjs";
 import {
   nationalDirectoryMaster,
   nationalDirectorySourceCounts,
