@@ -24,3 +24,13 @@ test("os filtros nacionais contêm os 22 concelhos oficiais", () => {
 test("Brava apresenta o concelho Brava; Nova Sintra é a sede, não o concelho", () => {
   assert.deepEqual(MUNICIPALITIES_BY_ISLAND.Brava, ["Brava"]);
 });
+
+test("nomes de cidades e localidades existentes continuam associados ao concelho correto", async () => {
+  const { municipalityMatches } = await import("../src/data/cape-verde-administrative.mjs");
+  assert.equal(municipalityMatches("São Vicente", "São Vicente", "Mindelo"), true);
+  assert.equal(municipalityMatches("Sal", "Sal", "Espargos"), true);
+  assert.equal(municipalityMatches("Boa Vista", "Boa Vista", "Sal Rei"), true);
+  assert.equal(municipalityMatches("Santiago", "Santa Catarina", "Assomada"), true);
+  assert.equal(municipalityMatches("Brava", "Brava", "Nova Sintra"), true);
+  assert.equal(municipalityMatches("Santiago", "Praia", "Mindelo"), false);
+});
