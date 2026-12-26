@@ -54,23 +54,74 @@ alter table public.listing_featured_promotions alter column amount_cve set defau
 alter table public.listing_featured_promotions drop constraint if exists listing_featured_promotions_amount_cve_check;
 alter table public.listing_featured_promotions add constraint listing_featured_promotions_amount_cve_check check (amount_cve in (1000, 1500, 2500));
 
-create or replace function public.request_listing_featured_promotion(p_listing_id uuid)
-returns uuid language plpgsql security definer set search_path = public, auth, pg_temp
-as $$
-declare v_user_id uuid := auth.uid(); v_request_id uuid;
+-- Premium remains an optional paid upgrade. Preserve the CVC payment-code
+-- workflow and BCA/BCN selection, but remove the launch-campaign gate.
+create or replace function public.request_listing_featured_promotion(
+  p_listing_id uuid,
+  p_bank text default 'BCA'
+)
+returns uuid
+language plpgsql
+security definer
+set search_path to ''
+as $function$
+declare
+  v_user_id uuid := auth.uid();
+  v_request_id uuid;
+  v_listing public.listings%rowtype;
+  v_code text;
 begin
-  if v_user_id is null then raise exception 'É necessário iniciar sessão.'; end if;
-  if not exists (select 1 from public.listings where id = p_listing_id and owner_id = v_user_id and listing_status = 'published') then
-    raise exception 'Só pode solicitar destaque para um anúncio seu que esteja publicado.';
+  if v_user_id is null then raise exception 'AUTHENTICATION_REQUIRED'; end if;
+  if p_bank not in ('BCA', 'BCN') then raise exception 'INVALID_BANK'; end if;
+
+  select * into v_listing
+  from public.listings
+  where id = p_listing_id and owner_id = v_user_id
+  for update;
+
+  if not found or v_listing.listing_status <> 'published' then
+    raise exception 'LISTING_NOT_ELIGIBLE_FOR_PREMIUM';
   end if;
-  if exists (select 1 from public.listings where id = p_listing_id and is_featured = true and featured_until > now()) then
-    raise exception 'Este anúncio já tem um destaque ativo.';
+
+  update public.listing_featured_promotions
+  set status = 'expired'
+  where listing_id = p_listing_id and status = 'active' and featured_until <= now();
+
+  if v_listing.is_featured and v_listing.featured_until > now() then
+    raise exception 'FEATURED_ALREADY_ACTIVE';
   end if;
-  insert into public.listing_featured_promotions (listing_id, owner_id, amount_cve, duration_days)
-  values (p_listing_id, v_user_id, 1500, 30) returning id into v_request_id;
+
+  if exists (
+    select 1 from public.listing_featured_promotions
+    where listing_id = p_listing_id and status in ('pending_payment', 'active')
+  ) then
+    raise exception 'FEATURED_REQUEST_ALREADY_OPEN';
+  end if;
+
+  loop
+    v_code := 'CVC' || lpad((floor(random() * 10000)::int)::text, 4, '0');
+    exit when not exists (
+      select 1 from public.listing_featured_promotions where payment_code = v_code
+    ) and not exists (
+      select 1 from public.listing_payment_submissions where payment_code = v_code
+    );
+  end loop;
+
+  insert into public.listing_featured_promotions (
+    listing_id, owner_id, amount_cve, duration_days, status, bank, payment_code, payment_reference
+  )
+  values (
+    p_listing_id, v_user_id, 1500, 30, 'pending_payment', p_bank, v_code, v_code
+  )
+  returning id into v_request_id;
+
   return v_request_id;
-exception when unique_violation then raise exception 'Já existe um pedido de destaque pendente ou ativo para este anúncio.';
 end;
-$$;
-revoke all on function public.request_listing_featured_promotion(uuid) from public, anon;
-grant execute on function public.request_listing_featured_promotion(uuid) to authenticated;
+$function$;
+
+revoke all on function public.request_listing_featured_promotion(uuid, text) from public, anon;
+grant execute on function public.request_listing_featured_promotion(uuid, text) to authenticated;
+
+-- No client can submit a paid standard listing anymore; keep the RPC inaccessible.
+revoke all on function public.submit_paid_listing(text,text,text,text,text,text,text,text,text,text,boolean)
+  from public, anon, authenticated;
