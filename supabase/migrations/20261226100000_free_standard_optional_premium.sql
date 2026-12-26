@@ -125,3 +125,6 @@ grant execute on function public.request_listing_featured_promotion(uuid, text) 
 -- No client can submit a paid standard listing anymore; keep the RPC inaccessible.
 revoke all on function public.submit_paid_listing(text,text,text,text,text,text,text,text,text,text,boolean)
   from public, anon, authenticated;
+
+-- The launch counter endpoint is no longer part of the public product.
+revoke all on function public.get_launch_campaign_status() from public, anon, authenticated;
