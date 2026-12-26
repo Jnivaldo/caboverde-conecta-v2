@@ -95,15 +95,15 @@ const SITE_TRANSLATIONS: Record<SiteLanguage, Record<string, string>> = {
     "Anúncio:": "Listing:",
     "Melhorias pedidas pela equipa:": "Changes requested by our team:",
     "✦ O seu anúncio foi selecionado para Destaque Premium": "✦ Your listing was selected for Premium Feature",
-    "Este destaque foi oferecido gratuitamente pela equipa durante a campanha.": "This feature was provided free of charge by our team during the campaign.",
-    "✦ Atualizar para Destaque Premium · +1.000 CVE / 30 dias": "✦ Upgrade to Premium Feature · +1,000 CVE / 30 days",
+    "Este destaque foi atribuído pela equipa.": "This feature was provided free of charge by our team during the campaign.",
+    "✦ Atualizar para Destaque Premium · +1.500 CVE / 30 dias": "✦ Upgrade to Premium Feature · +1,000 CVE / 30 days",
     "Mais visibilidade na página inicial, etiqueta exclusiva e moldura dourada. O destaque só começa após confirmação do pagamento.": "More visibility on the homepage, an exclusive label and a gold frame. The feature starts only after payment is confirmed.",
     "Pedido registado — ": "Request registered — ",
     "aguarda pagamento e confirmação": "awaiting payment and confirmation",
     "Copiar código": "Copy code",
     "Banco para transferência": "Bank for transfer",
     "A registar pedido…": "Registering request…",
-    "Atualizar para Premium · 1.000 CVE": "Upgrade to Premium · 1,000 CVE",
+    "Atualizar para Premium · 1.500 CVE": "Upgrade to Premium · 1,000 CVE",
     "Voltar a publicar": "Republish",
     "Cancelar edição": "Cancel editing",
     "Editar anúncio": "Edit listing",
@@ -1453,7 +1453,7 @@ function mapDatabaseListing(row: Record<string, unknown>): Listing {
     isFeatured: row.is_featured === true && (!row.featured_until || new Date(String(row.featured_until)).getTime() > Date.now()),
     isVerified: row.is_verified === true,
     paymentStatus: (row.payment_status ?? "pending") as PaymentStatus,
-    paymentMethod: (row.payment_method ?? "free_launch") as PaymentMethod,
+    paymentMethod: (row.payment_method === "other" ? "free_launch" : row.payment_method ?? "free_launch") as PaymentMethod,
     proofRef: row.proof_ref ? String(row.proof_ref) : undefined,
     slotNumber: typeof row.slot_number === "number" ? row.slot_number : undefined,
     moderationNote: row.moderation_note ? String(row.moderation_note) : "",
@@ -3176,7 +3176,7 @@ export default function App() {
                 <div style={{ position: "relative", zIndex: 1, animation: "conecta-success-pop .45s ease-out both" }}>
                   <div style={{ fontSize: "2.5rem", marginBottom: 5 }}>🎉</div>
                   <strong style={{ display: "block", color: "#F8FAFC", fontSize: "1.18rem", marginBottom: 7 }}>{t("Anúncio submetido com sucesso!")}</strong>
-                  <p style={{ margin: "0 auto 0.9rem", maxWidth: 520, color: "#D7E6F4", lineHeight: 1.55, fontSize: "0.92rem" }}>{paymentMethod === "free_launch" ? t("O anúncio fica visível imediatamente e recebe a indicação «Novo anúncio» durante 24 horas. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário.") : t("O anúncio será publicado depois da confirmação do pagamento e da validação dos quatro elementos essenciais.")}</p>
+                  <p style={{ margin: "0 auto 0.9rem", maxWidth: 520, color: "#D7E6F4", lineHeight: 1.55, fontSize: "0.92rem" }}>{t("O anúncio Normal é gratuito e fica visível assim que os dados e a fotografia forem validados. A equipa poderá analisá-lo depois e, se precisar de melhorias, notificará o proprietário.")}</p>
                   <button type="button" onClick={() => setSubmissionSuccess(false)} style={{ ...secondaryBtnStyle, borderColor: "rgba(56,214,160,0.55)" }}>{t("Continuar")}</button>
                 </div>
               </div>
@@ -3588,7 +3588,7 @@ export default function App() {
             <div style={{ display: "grid", gap: "0.9rem", marginBottom: "1.5rem" }}>
               <section style={{ ...subCardStyle, border: "1px solid rgba(212,175,55,.42)" }}>
                 <strong style={{ color: "#FDE68A", fontSize: "1.05rem" }}>Pedidos de Destaque Premium</strong>
-                <span style={{ color: "#B5C3D8", fontSize: ".82rem" }}>Atualização de anúncio Normal para Premium: 1.000 CVE adicionais por 30 dias. Durante a campanha, a administração pode oferecer Premium gratuitamente a anúncios selecionados. Confirme apenas pagamentos efetivamente recebidos e verificados.</span>
+                <span style={{ color: "#B5C3D8", fontSize: ".82rem" }}>Atualização de anúncio Normal para Premium: 1.000 CVE adicionais por 30 dias. O Destaque Premium é opcional e custa 1.500 CVE por 30 dias. Confirme apenas pagamentos efetivamente recebidos e verificados.</span>
                 {featuredPromotions.filter((promotion) => promotion.status === "pending_payment").length === 0 ? <span style={{ color: "#94A3B8", fontSize: ".85rem" }}>Não existem pedidos pendentes de pagamento.</span> : featuredPromotions.filter((promotion) => promotion.status === "pending_payment").map((promotion) => {
                   const promotedListing = listings.find((entry) => entry.id === promotion.listing_id);
                   return <div key={promotion.id} style={{ ...rowCardStyle, display: "grid", gap: ".55rem" }}>
