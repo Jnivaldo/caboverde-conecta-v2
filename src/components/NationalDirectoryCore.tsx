@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { municipalityMatches } from "../data/cape-verde-administrative.mjs";
 import {
   nationalDirectoryMaster,
   nationalDirectorySourceCounts,
@@ -20,7 +21,7 @@ type Props = {
   canAdmin?: boolean;
   listings?: PublicPropertyListing[];
   onOpenListing?: (listingId: string) => void;
-  locations?: Record<string, string[]>;
+  municipalitiesByIsland?: Record<string, string[]>;
 };
 
 const CORE_CATEGORIES = [
@@ -2589,7 +2590,7 @@ const safeNationalDirectoryMaster: NationalDirectoryEntry[] = Array.isArray(nati
   ? nationalDirectoryMaster.filter((entry): entry is NationalDirectoryEntry => Boolean(entry) && typeof entry === "object")
   : [];
 
-export default function NationalDirectoryCore({ language = "pt", canAdmin = false, listings = [], onOpenListing, locations = {} }: Props) {
+export default function NationalDirectoryCore({ language = "pt", canAdmin = false, listings = [], onOpenListing, municipalitiesByIsland = {} }: Props) {
   const initialPath = typeof window !== "undefined" ? window.location.pathname.replace(/\/+$/, "") || "/" : "/";
   const [selectedKind, setSelectedKind] = useState<string>(() => CORE_CATEGORIES.find((item) => item.path === initialPath)?.kind ?? "accommodation");
   const [search, setSearch] = useState("");
@@ -2659,7 +2660,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
       .filter((entry): entry is NationalDirectoryEntry => Boolean(entry))
       .filter(isPublicCatalogueEntry)
       .filter((entry) => !island || entry.island === island)
-      .filter((entry) => !municipality || entry.municipality === municipality)
+      .filter((entry) => !municipality || municipalityMatches(island || entry.island, municipality, entry.municipality))
       .filter((entry) => selectedKind !== "property" || !propertyType || entry.category === propertyType)
       .filter((entry) => !normalized || [entry.name, entry.category, entry.island, entry.municipality, entry.location, entry.description].map(safeText).join(" ").toLocaleLowerCase("pt-PT").includes(normalized))
       .sort((a, b) => safeText(a.name).localeCompare(safeText(b.name), "pt"));
@@ -2675,15 +2676,14 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
   // category has no published records for a particular island.
   const islands: string[] = Array.from(
     new Set<string>([
-      ...Object.keys(locations),
+      ...Object.keys(municipalitiesByIsland),
       ...safeAllForKind.map((entry) => safeText(entry.island)).filter((value) => value.length > 0),
     ]),
   ).sort((a, b) => a.localeCompare(b, "pt"));
 
   const municipalities: string[] = Array.from(
     new Set<string>([
-      ...(island ? locations[island] ?? [] : []),
-      ...safeAllForKind.filter((entry) => !island || entry.island === island).map((entry) => safeText(entry.municipality)).filter((value) => value.length > 0),
+      ...(island ? municipalitiesByIsland[island] ?? [] : Object.values(municipalitiesByIsland).flat()),
     ]),
   ).sort((a, b) => a.localeCompare(b, "pt"));
 

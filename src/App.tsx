@@ -5,6 +5,7 @@ import TranslatedListingContent from "./components/TranslatedListingContent";
 import TourismGuide from "./components/TourismGuide";
 import StoreDirectory from "./components/StoreDirectory";
 import NationalDirectoryCore from "./components/NationalDirectoryCore";
+import { MUNICIPALITIES_BY_ISLAND } from "./data/cape-verde-administrative.mjs";
 import { isDeliveryRoutesPath, isProfessionalPath, parseListingId, parseProfessionalSlug, resolveInitialTab } from "./lib/route-state.mjs";
 import { getSeoMetadata } from "./lib/seo-metadata.mjs";
 type SiteLanguage = "pt" | "en" | "fr" | "es";
@@ -2740,7 +2741,7 @@ export default function App() {
               <button type="button" onClick={() => setTab("ai")} style={{ border: "1px solid #38D6A0", borderRadius: 10, background: "#38D6A0", color: "#08251D", padding: ".7rem 1rem", fontWeight: 850, cursor: "pointer" }}>Explorar Conecta IA →</button>
             </section>
 
-            <NationalDirectoryCore language={language} canAdmin={canAdmin} listings={listings} locations={LOCATIONS} onOpenListing={(listingId) => { const listing = listings.find((item) => item.id === listingId && item.listingStatus === "published"); if (listing) openListingDetails(listing); }} />
+            <NationalDirectoryCore language={language} canAdmin={canAdmin} listings={listings} municipalitiesByIsland={MUNICIPALITIES_BY_ISLAND} onOpenListing={(listingId) => { const listing = listings.find((item) => item.id === listingId && item.listingStatus === "published"); if (listing) openListingDetails(listing); }} />
 
             <React.Suspense fallback={<div style={{ minHeight: 260 }} />}>
               <HomeSearchSpotlight
