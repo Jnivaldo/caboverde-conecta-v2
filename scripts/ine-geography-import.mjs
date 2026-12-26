@@ -16,6 +16,34 @@ export const INE_ARCGIS_LAYERS = {
   },
 };
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function describeFetchError(error) {
+  const details = [];
+  let current = error;
+  while (current && details.length < 4) {
+    const message = current.message || String(current);
+    const code = current.code ? ` [${current.code}]` : "";
+    details.push(message + code);
+    current = current.cause;
+  }
+  return details.join(" <- ");
+}
+
+async function fetchWithRetry(url, { fetchImpl, layerName, attempts = 3 }) {
+  let lastError;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      return await fetchImpl(url, { headers: { Accept: "application/json" } });
+    } catch (error) {
+      lastError = error;
+      console.error(`Falha de ligação ao INE (${layerName}), tentativa ${attempt}/${attempts}: ${describeFetchError(error)}`);
+      if (attempt < attempts) await sleep(attempt * 2000);
+    }
+  }
+  throw new Error(`Não foi possível ligar ao serviço ArcGIS do INE para ${layerName} após ${attempts} tentativas: ${describeFetchError(lastError)}`);
+}
+
 export async function fetchArcGisLayer(layer, { fetchImpl = fetch, pageSize = 1000 } = {}) {
   if (!layer?.url || !layer?.fields) throw new TypeError("A camada ArcGIS precisa de url e fields.");
   if (!Number.isInteger(pageSize) || pageSize < 1 || pageSize > 1000) {
@@ -36,8 +64,8 @@ export async function fetchArcGisLayer(layer, { fetchImpl = fetch, pageSize = 10
       f: "json",
     }).toString();
 
-    const response = await fetchImpl(url);
-    if (!response.ok) throw new Error(`INE ArcGIS HTTP ${response.status} na camada ${layer.name}.`);
+    const response = await fetchWithRetry(url, { fetchImpl, layerName: layer.name });
+    if (!response.ok) throw new Error(`INE ArcGIS HTTP ${response.status} na camada ${layer.name} (offset ${offset}).`);
     const payload = await response.json();
     if (payload?.error) {
       throw new Error(`INE ArcGIS ${layer.name}: ${payload.error.message || "erro desconhecido"}`);
@@ -49,12 +77,7 @@ export async function fetchArcGisLayer(layer, { fetchImpl = fetch, pageSize = 10
     features.push(...payload.features);
     const received = payload.features.length;
     if (received === 0 || (!payload.exceededTransferLimit && received < pageSize)) break;
-    if (received === 0) break;
     offset += received;
-    if (!payload.exceededTransferLimit && received === pageSize) {
-      // Continue once more to distinguish an exact page boundary from the end.
-      continue;
-    }
   }
   return features;
 }

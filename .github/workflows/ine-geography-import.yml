@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/ine-geography-import.yml
+      - scripts/ine-geography-import.mjs
 
 permissions:
   contents: read
@@ -20,6 +21,18 @@ jobs:
           node-version: 22
       - name: Install project dependencies
         run: npm install
+      - name: Check official INE ArcGIS endpoint connectivity
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://webgis10.ine.cv/arcgisinecv/rest/services/INECV_GEODATA/RGPH2021_INDICADORES_GERAIS_CONCELHO/MapServer"
+          for layer in 0 1; do
+            echo "A verificar camada ArcGIS $layer..."
+            curl --fail --show-error --silent --location \
+              --retry 2 --retry-all-errors --connect-timeout 15 --max-time 60 \
+              "$base/$layer?f=pjson" -o "/tmp/ine-layer-$layer.json"
+            node -e "const x=require('/tmp/ine-layer-$layer.json'); if(x.error) throw new Error(JSON.stringify(x.error)); console.log(x.name + ': endpoint acessível')"
+          done
       - name: Download official INE layers
         run: npm run data:ine:download
       - name: Audit downloaded record totals
