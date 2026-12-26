@@ -2682,8 +2682,7 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
 
   const municipalities: string[] = Array.from(
     new Set<string>([
-      ...(island ? municipalities[island] ?? [] : []),
-      ...safeAllForKind.filter((entry) => !island || entry.island === island).map((entry) => safeText(entry.municipality)).filter((value) => value.length > 0),
+      ...(island ? municipalitiesByIsland[island] ?? [] : Object.values(municipalitiesByIsland).flat()),
     ]),
   ).sort((a, b) => a.localeCompare(b, "pt"));
 
