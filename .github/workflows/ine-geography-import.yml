@@ -1,7 +1,11 @@
-name: Manual INE RGPH 2021 geography download
+name: INE RGPH 2021 geography download
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/ine-geography-import.yml
 
 permissions:
   contents: read
