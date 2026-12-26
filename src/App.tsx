@@ -2771,8 +2771,10 @@ export default function App() {
                 setQuery={setQuery}
                 category={category}
                 setCategory={setCategory}
+                setSubcategory={setSubcategory}
                 island={island}
                 setIsland={setIsland}
+                setMunicipality={setMunicipality}
                 categories={availableCategories}
                 islands={Object.keys(LOCATIONS)}
                 language={language}
