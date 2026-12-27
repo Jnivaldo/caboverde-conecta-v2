@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
     "audit:properties": "node scripts/property-catalog-audit.mjs",
-    "data:ine:download": "node scripts/ine-geography-import.mjs"
+    "data:ine:download": "node scripts/ine-geography-import.mjs",
+    "data:ingt:download": "node scripts/ingt-geography-import.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.86.0",
