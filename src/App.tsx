@@ -6,7 +6,7 @@ import TourismGuide from "./components/TourismGuide";
 import StoreDirectory from "./components/StoreDirectory";
 import NationalDirectoryCore from "./components/NationalDirectoryCore";
 import { MUNICIPALITIES_BY_ISLAND, MUNICIPALITY_ALIASES_BY_ISLAND } from "./data/cape-verde-administrative.mjs";
-import { LEGACY_SUBMISSION_LOCATION_OPTIONS_BY_ISLAND_BY_ISLAND } from "./data/cape-verde-location-options.mjs";
+import { LEGACY_SUBMISSION_LOCATIONS_BY_ISLAND } from "./data/cape-verde-location-options.mjs";
 import { isDeliveryRoutesPath, isProfessionalPath, parseListingId, parseProfessionalSlug, resolveInitialTab } from "./lib/route-state.mjs";
 import { getSeoMetadata } from "./lib/seo-metadata.mjs";
 type SiteLanguage = "pt" | "en" | "fr" | "es";
@@ -1431,7 +1431,7 @@ const LOCATION_OPTIONS_BY_ISLAND: Record<string, string[]> = Object.fromEntries(
     Array.from(new Set([
       ...municipalities,
       ...Object.values(MUNICIPALITY_ALIASES_BY_ISLAND[island] ?? {}).flat(),
-      ...(LEGACY_SUBMISSION_LOCATION_OPTIONS_BY_ISLAND_BY_ISLAND[island] ?? []),
+      ...(LEGACY_SUBMISSION_LOCATIONS_BY_ISLAND[island] ?? []),
     ])),
   ]),
 );
