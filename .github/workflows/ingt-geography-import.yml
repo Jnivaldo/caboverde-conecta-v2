@@ -1,0 +1,50 @@
+name: INGT national geography fallback download
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/ingt-geography-import.yml
+      - scripts/ingt-geography-import.mjs
+
+permissions:
+  contents: read
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install project dependencies
+        run: npm install
+      - name: Download INGT cartography layers
+        run: npm run data:ingt:download
+      - name: Audit national coverage
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const data = JSON.parse(fs.readFileSync('data/ingt-cartografia-2010-geography.json', 'utf8'));
+          const islands = data.coverage?.islands || [];
+          const municipalities = data.coverage?.municipalities || 0;
+          const places = data.layers?.places?.features || [];
+          if (islands.length !== 9) throw new Error('Cobertura de ilhas inesperada: ' + islands.length);
+          if (municipalities < 22) throw new Error('Concelhos em falta: ' + municipalities);
+          if (!places.length) throw new Error('Sem nomes de lugares/bairros');
+          console.log('Ilhas (' + islands.length + '): ' + islands.join(', '));
+          console.log('Concelhos: ' + municipalities);
+          console.log('Freguesias: ' + data.coverage.parishes);
+          console.log('Nomes de zonas/lugares/bairros: ' + places.length);
+          console.log('Referência: ' + data.dataVintage);
+          NODE
+      - name: Save INGT geography artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ingt-cartografia-2010-geography
+          path: data/ingt-cartografia-2010-geography.json
+          if-no-files-found: error
+          retention-days: 7
