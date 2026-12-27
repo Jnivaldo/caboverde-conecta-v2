@@ -5,7 +5,8 @@ import TranslatedListingContent from "./components/TranslatedListingContent";
 import TourismGuide from "./components/TourismGuide";
 import StoreDirectory from "./components/StoreDirectory";
 import NationalDirectoryCore from "./components/NationalDirectoryCore";
-import { MUNICIPALITIES_BY_ISLAND } from "./data/cape-verde-administrative.mjs";
+import { MUNICIPALITIES_BY_ISLAND, MUNICIPALITY_ALIASES_BY_ISLAND } from "./data/cape-verde-administrative.mjs";
+import { LEGACY_SUBMISSION_LOCATIONS_BY_ISLAND } from "./data/cape-verde-location-options.mjs";
 import { isDeliveryRoutesPath, isProfessionalPath, parseListingId, parseProfessionalSlug, resolveInitialTab } from "./lib/route-state.mjs";
 import { getSeoMetadata } from "./lib/seo-metadata.mjs";
 type SiteLanguage = "pt" | "en" | "fr" | "es";
@@ -1424,17 +1425,18 @@ const CATEGORIES: Record<string, string[]> = {
   ],
 };
 
-const LOCATIONS: Record<string, string[]> = {
-  Santiago: ["Praia", "Tarrafal", "Assomada", "São Domingos", "Calheta de São Miguel"],
-  "São Vicente": ["Mindelo", "Baía das Gatas", "São Pedro"],
-  Sal: ["Espargos", "Santa Maria"],
-  "Boa Vista": ["Sal Rei", "Rabil"],
-  "Santo Antão": ["Porto Novo", "Ribeira Grande", "Paul"],
-  "São Nicolau": ["Ribeira Brava", "Tarrafal de São Nicolau"],
-  Fogo: ["São Filipe", "Mosteiros", "Santa Catarina do Fogo"],
-  Maio: ["Vila do Maio"],
-  Brava: ["Nova Sintra"],
-};
+const LOCATION_OPTIONS_BY_ISLAND: Record<string, string[]> = Object.fromEntries(
+  Object.keys(MUNICIPALITIES_BY_ISLAND).map((island) => {
+    const municipalities = (MUNICIPALITIES_BY_ISLAND as Record<string, string[]>)[island] ?? [];
+    const aliases = (MUNICIPALITY_ALIASES_BY_ISLAND as Record<string, Record<string, string[]>>)[island] ?? {};
+    const legacyLocations = (LEGACY_SUBMISSION_LOCATIONS_BY_ISLAND as Record<string, string[]>)[island] ?? [];
+    return [island, Array.from(new Set([
+      ...municipalities,
+      ...Object.values(aliases).flat(),
+      ...legacyLocations,
+    ]))];
+  }),
+);
 
 const INITIAL_LISTINGS: Listing[] = [];
 
@@ -2094,7 +2096,7 @@ export default function App() {
       setFeedback("O preço ou valor não pode ultrapassar 60 caracteres.");
       return;
     }
-    if (!pubIsland || !LOCATIONS[pubIsland]?.includes(pubMunicipality)) {
+    if (!pubIsland || !LOCATION_OPTIONS_BY_ISLAND[pubIsland]?.includes(pubMunicipality)) {
       setFeedback("Selecione uma ilha e um concelho válidos.");
       return;
     }
@@ -2754,7 +2756,7 @@ export default function App() {
                 setIsland={setIsland}
                 setMunicipality={setMunicipality}
                 categories={availableCategories}
-                islands={Object.keys(LOCATIONS)}
+                islands={Object.keys(MUNICIPALITIES_BY_ISLAND)}
                 language={language}
               />
             </React.Suspense>
@@ -2762,7 +2764,7 @@ export default function App() {
             <React.Suspense fallback={<div style={{ minHeight: 180 }} />}>
               <IslandShowcase
                 language={language}
-                locations={LOCATIONS}
+                locations={MUNICIPALITIES_BY_ISLAND}
                 listings={listings}
                 activeIsland={island}
                 activeMunicipality={municipality}
@@ -2862,7 +2864,7 @@ export default function App() {
                 style={inputStyle}
               >
                 <option value="">{t("Todas as ilhas")}</option>
-                {Object.keys(LOCATIONS).map((isl) => (
+                {Object.keys(MUNICIPALITIES_BY_ISLAND).map((isl) => (
                   <option key={isl} value={isl}>
                     {isl}
                   </option>
@@ -2877,7 +2879,7 @@ export default function App() {
                 style={inputStyle}
               >
                 <option value="">{t("Todos os concelhos")}</option>
-                {(island ? LOCATIONS[island] || [] : []).map((mun) => (
+                {(island ? MUNICIPALITIES_BY_ISLAND[island] || [] : []).map((mun) => (
                   <option key={mun} value={mun}>
                     {mun}
                   </option>
@@ -3225,11 +3227,11 @@ export default function App() {
                     onChange={(e) => {
                       const nextIsl = e.target.value;
                       setPubIsland(nextIsl);
-                      setPubMunicipality(LOCATIONS[nextIsl]?.[0] || "");
+                      setPubMunicipality(MUNICIPALITIES_BY_ISLAND[nextIsl]?.[0] || "");
                     }}
                     style={inputStyle}
                   >
-                    {Object.keys(LOCATIONS).map((isl) => (
+                    {Object.keys(LOCATION_OPTIONS_BY_ISLAND).map((isl) => (
                       <option key={isl} value={isl}>
                         {isl}
                       </option>
@@ -3240,7 +3242,7 @@ export default function App() {
                     onChange={(e) => setPubMunicipality(e.target.value)}
                     style={inputStyle}
                   >
-                    {(LOCATIONS[pubIsland] || []).map((mun) => (
+                    {(LOCATION_OPTIONS_BY_ISLAND[pubIsland] || []).map((mun) => (
                       <option key={mun} value={mun}>
                         {mun}
                       </option>
@@ -3492,14 +3494,14 @@ export default function App() {
                           </label>
                           <label style={{ display: "grid", gap: "0.3rem", color: "#B5C3D8", fontSize: "0.82rem" }}>
                             Ilha
-                            <select value={editDraft.island} onChange={(e) => setEditDraft({ ...editDraft, island: e.target.value, municipality: LOCATIONS[e.target.value]?.[0] || "" })} style={inputStyle}>
-                              {Object.keys(LOCATIONS).map((value) => <option key={value} value={value}>{value}</option>)}
+                            <select value={editDraft.island} onChange={(e) => setEditDraft({ ...editDraft, island: e.target.value, municipality: MUNICIPALITIES_BY_ISLAND[e.target.value]?.[0] || "" })} style={inputStyle}>
+                              {Object.keys(LOCATION_OPTIONS_BY_ISLAND).map((value) => <option key={value} value={value}>{value}</option>)}
                             </select>
                           </label>
                           <label style={{ display: "grid", gap: "0.3rem", color: "#B5C3D8", fontSize: "0.82rem" }}>
                             Concelho / localidade
                             <select value={editDraft.municipality} onChange={(e) => setEditDraft({ ...editDraft, municipality: e.target.value })} style={inputStyle}>
-                              {(LOCATIONS[editDraft.island] || []).map((value) => <option key={value} value={value}>{value}</option>)}
+                              {(LOCATION_OPTIONS_BY_ISLAND[editDraft.island] || []).map((value) => <option key={value} value={value}>{value}</option>)}
                             </select>
                           </label>
                           <label style={{ display: "grid", gap: "0.3rem", color: "#B5C3D8", fontSize: "0.82rem" }}>
