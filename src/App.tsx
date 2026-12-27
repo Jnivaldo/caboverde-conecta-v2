@@ -1426,14 +1426,16 @@ const CATEGORIES: Record<string, string[]> = {
 };
 
 const LOCATION_OPTIONS_BY_ISLAND: Record<string, string[]> = Object.fromEntries(
-  Object.entries(MUNICIPALITIES_BY_ISLAND).map(([island, municipalities]) => [
-    island,
-    Array.from(new Set([
+  Object.keys(MUNICIPALITIES_BY_ISLAND).map((island) => {
+    const municipalities = (MUNICIPALITIES_BY_ISLAND as Record<string, string[]>)[island] ?? [];
+    const aliases = (MUNICIPALITY_ALIASES_BY_ISLAND as Record<string, Record<string, string[]>>)[island] ?? {};
+    const legacyLocations = (LEGACY_SUBMISSION_LOCATIONS_BY_ISLAND as Record<string, string[]>)[island] ?? [];
+    return [island, Array.from(new Set([
       ...municipalities,
-      ...Object.values(MUNICIPALITY_ALIASES_BY_ISLAND[island] ?? {}).flat(),
-      ...(LEGACY_SUBMISSION_LOCATIONS_BY_ISLAND[island] ?? []),
-    ])),
-  ]),
+      ...Object.values(aliases).flat(),
+      ...legacyLocations,
+    ]))];
+  }),
 );
 
 const INITIAL_LISTINGS: Listing[] = [];
