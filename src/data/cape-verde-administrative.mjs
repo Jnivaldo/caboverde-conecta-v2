@@ -20,7 +20,7 @@ export const NATIONAL_MUNICIPALITY_COUNT = Object.values(MUNICIPALITIES_BY_ISLAN
   0,
 );
 
-const MUNICIPALITY_ALIASES_BY_ISLAND = {
+export const MUNICIPALITY_ALIASES_BY_ISLAND = {
   "Santo Antão": {
     "Ribeira Grande": ["Ponta do Sol", "Povoação"],
     Paul: ["Pombas", "Cidade das Pombas"],
