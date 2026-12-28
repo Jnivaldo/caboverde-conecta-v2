@@ -59,7 +59,7 @@ const CATEGORY_KIND_BY_SLUG = {
 };
 
 export function getCategoryKindFromPath(pathname) {
-  const normalizedPath = String(pathname ?? "").replace(/\\/+$/, "") || "/";
+  const normalizedPath = String(pathname ?? "").replace(/\/+$/, "") || "/";
   const page = CATEGORY_PAGES.find((item) => item.path === normalizedPath);
   return page ? CATEGORY_KIND_BY_SLUG[page.slug] ?? null : null;
 }
