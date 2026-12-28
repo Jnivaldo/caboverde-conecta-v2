@@ -14,7 +14,7 @@ test("maps the five national directory categories to specific search titles", ()
   assert.match(getSeoMetadata("pt", "home", "Alojamentos").title, /Alojamentos em Cabo Verde/);
   assert.match(getSeoMetadata("pt", "home", "Restaurantes").title, /Restaurantes em Cabo Verde/);
   assert.match(getSeoMetadata("pt", "home", "Transportes").title, /Transportes em Cabo Verde/);
-  assert.match(getSeoMetadata("pt", "home", "Construção").title, /Construção e profissionais em Cabo Verde/);
+  assert.match(getSeoMetadata("pt", "home", "Construção").title, /Construção em Cabo Verde/);
   assert.match(getSeoMetadata("pt", "home", "Imóveis").title, /Imóveis em Cabo Verde/);
 });
 
