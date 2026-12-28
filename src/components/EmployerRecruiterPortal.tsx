@@ -215,11 +215,20 @@ export default function EmployerRecruiterPortal({ user, onAuthClick }: Props) {
     const term = normalizeSearch(search);
     const requestedMunicipality = normalizeSearch(municipality);
     const requestedLocality = normalizeSearch(locality);
-    const enriched = await Promise.all((data ?? []).map(async (candidate: any) => {
-      const { data: details } = await supabase.rpc("get_public_candidate_details", { p_profile_slug: candidate.profile_slug });
+    const detailResults = await Promise.all((data ?? []).map(async (candidate: any) => {
+      const { data: details, error: detailsError } = await supabase.rpc("get_public_candidate_details", { p_profile_slug: candidate.profile_slug });
+      return { candidate, details, detailsError };
+    }));
+    if ((requestedMunicipality || requestedLocality) && detailResults.some((result) => result.detailsError)) {
+      setCandidates([]);
+      setFeedback("Não foi possível confirmar os concelhos e localidades dos currículos. Os filtros de localização não foram aplicados para evitar resultados incompletos. Tente novamente mais tarde.");
+      setSaving(false);
+      return;
+    }
+    const enriched = detailResults.map(({ candidate, details }) => {
       const allowedDetails = Array.isArray(details) ? details[0] : details;
       return { ...candidate, municipality: allowedDetails?.municipality ?? null, locality: allowedDetails?.locality ?? null } as Candidate;
-    }));
+    });
     const filtered = enriched.filter((candidate) => {
       const matchesMunicipality = !requestedMunicipality || normalizeSearch(candidate.municipality ?? "").includes(requestedMunicipality);
       const matchesLocality = !requestedLocality || normalizeSearch(candidate.locality ?? "").includes(requestedLocality);
