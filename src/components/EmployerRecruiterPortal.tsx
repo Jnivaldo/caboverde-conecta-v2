@@ -85,8 +85,16 @@ export default function EmployerRecruiterPortal({ user, onAuthClick }: Props) {
     setLoading(true); setFeedback(""); setSchemaMissing(false);
     const { data: companyData, error: companyError } = await supabase.from("employer_companies").select("*").eq("owner_user_id", user.id).maybeSingle();
     if (companyError) {
-      setSchemaMissing(companyError.code === "42P01" || companyError.code === "PGRST205" || /does not exist|schema cache/i.test(companyError.message));
-      setFeedback("A estrutura da área de empresas ainda precisa de ser ativada na base de dados. O perfil e os anúncios existentes não foram alterados.");
+      const missingStructure = companyError.code === "42P01" || companyError.code === "PGRST205" || /relation .* does not exist|could not find the table|schema cache/i.test(companyError.message);
+      const permissionDenied = companyError.code === "42501" || /permission denied|row-level security|not authorized|JWT expired|invalid JWT/i.test(companyError.message);
+      setSchemaMissing(missingStructure);
+      setFeedback(
+        missingStructure
+          ? "A tabela necessária para o perfil da empresa não foi encontrada. Os dados existentes não foram alterados; é necessária uma revisão técnica da configuração."
+          : permissionDenied
+            ? "A sua sessão não tem autorização para carregar este perfil. Confirme que iniciou sessão com a conta da empresa e tente novamente."
+            : "Não foi possível carregar o perfil da empresa neste momento. Verifique a ligação e tente novamente. Detalhe técnico: " + companyError.message
+      );
       setCompany(emptyCompany(user)); setLoading(false); return;
     }
     const nextCompany = (companyData as Company | null) ?? emptyCompany(user);
@@ -94,8 +102,8 @@ export default function EmployerRecruiterPortal({ user, onAuthClick }: Props) {
     if (nextCompany.id) {
       const [vacancyResult, applicationResult] = await Promise.all([
         supabase.from("job_vacancies").select("*").eq("company_id", nextCompany.id).order("created_at", { ascending: false }),
-        // Keep the core application query independent from the optional document-vault
-        // tables so existing employer workspaces continue loading before its migration.
+        // Keep the core application query independent from optional document access:
+        // an attachment lookup failure must never hide the employer's applications.
         supabase.from("job_applications").select("id,vacancy_id,candidate_user_id,cover_note,status,created_at,job_vacancies(title,company_id)").order("created_at", { ascending: false }),
       ]);
       if (vacancyResult.error) setFeedback("Não foi possível carregar as ofertas: " + vacancyResult.error.message);
@@ -110,9 +118,9 @@ export default function EmployerRecruiterPortal({ user, onAuthClick }: Props) {
             .select("application_id,candidate_documents(id,display_name,category,file_path)")
             .in("application_id", companyApplications.map((application: any) => application.id));
           if (documentLinksError) {
-            // The migration is intentionally not active yet. Do not let this optional
-            // relationship prevent employers from seeing their existing applications.
-            setFeedback((current) => current || "As candidaturas foram carregadas. Os anexos de documentos ficarão disponíveis quando a estrutura de documentos for ativada na base de dados.");
+            // Keep applications visible, but never imply that a missing migration caused
+            // an access or relationship error. Do not expose attachments when lookup fails.
+            setFeedback((current) => current || "As candidaturas foram carregadas, mas não foi possível consultar os anexos. Por segurança, os ficheiros não foram apresentados. Detalhe técnico: " + documentLinksError.message);
           } else {
             (documentLinks ?? []).forEach((link: any) => {
               const current = linksByApplication.get(link.application_id) ?? [];
@@ -207,11 +215,20 @@ export default function EmployerRecruiterPortal({ user, onAuthClick }: Props) {
     const term = normalizeSearch(search);
     const requestedMunicipality = normalizeSearch(municipality);
     const requestedLocality = normalizeSearch(locality);
-    const enriched = await Promise.all((data ?? []).map(async (candidate: any) => {
-      const { data: details } = await supabase.rpc("get_public_candidate_details", { p_profile_slug: candidate.profile_slug });
+    const detailResults = await Promise.all((data ?? []).map(async (candidate: any) => {
+      const { data: details, error: detailsError } = await supabase.rpc("get_public_candidate_details", { p_profile_slug: candidate.profile_slug });
+      return { candidate, details, detailsError };
+    }));
+    if ((requestedMunicipality || requestedLocality) && detailResults.some((result) => result.detailsError)) {
+      setCandidates([]);
+      setFeedback("Não foi possível confirmar os concelhos e localidades dos currículos. Os filtros de localização não foram aplicados para evitar resultados incompletos. Tente novamente mais tarde.");
+      setSaving(false);
+      return;
+    }
+    const enriched = detailResults.map(({ candidate, details }) => {
       const allowedDetails = Array.isArray(details) ? details[0] : details;
       return { ...candidate, municipality: allowedDetails?.municipality ?? null, locality: allowedDetails?.locality ?? null } as Candidate;
-    }));
+    });
     const filtered = enriched.filter((candidate) => {
       const matchesMunicipality = !requestedMunicipality || normalizeSearch(candidate.municipality ?? "").includes(requestedMunicipality);
       const matchesLocality = !requestedLocality || normalizeSearch(candidate.locality ?? "").includes(requestedLocality);
