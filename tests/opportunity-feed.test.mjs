@@ -13,6 +13,14 @@ test("keeps only published vacancies that have not expired", () => {
   assert.deepEqual(result.map((item) => item.id), ["active", "no-expiry"]);
 });
 
+test("keeps a date-only expiry active through the end of the Cabo Verde date", () => {
+  const beforeLocalMidnight = Date.parse("2026-12-28T23:30:00.000Z");
+  const afterLocalMidnight = Date.parse("2026-12-29T01:00:00.000Z");
+  const vacancy = [{ id: "today", status: "published", expires_at: "2026-12-28", created_at: "2026-12-27T10:00:00.000Z" }];
+  assert.equal(getActiveVacancies(vacancy, beforeLocalMidnight).length, 1);
+  assert.equal(getActiveVacancies(vacancy, afterLocalMidnight).length, 0);
+});
+
 test("sorts newest first and caps the homepage feed", () => {
   const vacancies = Array.from({ length: 8 }, (_, index) => ({
     id: String(index),
