@@ -65,3 +65,19 @@ export function municipalityMatches(island, canonicalMunicipality, recordMunicip
   const aliases = MUNICIPALITY_ALIASES_BY_ISLAND[island]?.[canonicalMunicipality] ?? [];
   return [canonicalMunicipality, ...aliases].some((name) => normalizePlace(name) === target);
 }
+
+
+// Keep national filter options available even when a category has no listings on an island.
+export function getNationalIslandOptions(extraIslands = []) {
+  return Array.from(new Set([...NATIONAL_ISLANDS, ...extraIslands.filter((value) => typeof value === "string" && value.trim())]))
+    .sort((left, right) => left.localeCompare(right, "pt"));
+}
+
+export function getMunicipalityOptions(island, additionalMunicipalitiesByIsland = {}) {
+  const canonical = island ? MUNICIPALITIES_BY_ISLAND[island] ?? [] : Object.values(MUNICIPALITIES_BY_ISLAND).flat();
+  const additional = island
+    ? additionalMunicipalitiesByIsland[island] ?? []
+    : Object.values(additionalMunicipalitiesByIsland).flat();
+  return Array.from(new Set([...canonical, ...additional].filter((value) => typeof value === "string" && value.trim())))
+    .sort((left, right) => left.localeCompare(right, "pt"));
+}
