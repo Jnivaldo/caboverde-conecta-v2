@@ -23,7 +23,7 @@ function setMeta(html: string, attribute: "name" | "property", key: string, valu
 function setCanonical(html: string, url: string): string {
   const tag = `<link rel="canonical" href="${escapeHtml(url)}" />`;
   const pattern = /<link\s+rel=["']canonical["'][^>]*>/i;
-  return pattern.test(html) ? html.replace(pattern, tag) : html.replace("</head>", `  ${tag}\\n</head>`);
+  return pattern.test(html) ? html.replace(pattern, tag) : html.replace("</head>", `  ${tag}\n</head>`);
 }
 
 function renderCategoryIntro(page: { path: string; heading: string; intro: string; description: string }): string {
