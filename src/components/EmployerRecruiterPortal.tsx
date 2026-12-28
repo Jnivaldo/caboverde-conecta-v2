@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "../lib/supabase";
+import { getEmployerLoadError } from "../lib/employer-load-error.mjs";
 
 type Props = { user: User | null; onAuthClick: () => void };
 type Company = {
@@ -85,8 +86,9 @@ export default function EmployerRecruiterPortal({ user, onAuthClick }: Props) {
     setLoading(true); setFeedback(""); setSchemaMissing(false);
     const { data: companyData, error: companyError } = await supabase.from("employer_companies").select("*").eq("owner_user_id", user.id).maybeSingle();
     if (companyError) {
-      setSchemaMissing(companyError.code === "42P01" || companyError.code === "PGRST205" || /does not exist|schema cache/i.test(companyError.message));
-      setFeedback("A estrutura da área de empresas ainda precisa de ser ativada na base de dados. O perfil e os anúncios existentes não foram alterados.");
+      const loadError = getEmployerLoadError(companyError);
+      setSchemaMissing(loadError.kind === "schema");
+      setFeedback(loadError.message);
       setCompany(emptyCompany(user)); setLoading(false); return;
     }
     const nextCompany = (companyData as Company | null) ?? emptyCompany(user);
