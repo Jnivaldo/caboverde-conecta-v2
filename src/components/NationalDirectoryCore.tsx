@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { municipalityMatches } from "../data/cape-verde-administrative.mjs";
+import { getCategoryKindFromPath } from "../lib/category-pages.mjs";
 import {
   nationalDirectoryMaster,
   nationalDirectorySourceCounts,
@@ -2592,7 +2593,7 @@ const safeNationalDirectoryMaster: NationalDirectoryEntry[] = Array.isArray(nati
 
 export default function NationalDirectoryCore({ language = "pt", canAdmin = false, listings = [], onOpenListing, municipalitiesByIsland = {} }: Props) {
   const initialPath = typeof window !== "undefined" ? window.location.pathname.replace(/\/+$/, "") || "/" : "/";
-  const [selectedKind, setSelectedKind] = useState<string>(() => CORE_CATEGORIES.find((item) => item.path === initialPath)?.kind ?? "accommodation");
+  const [selectedKind, setSelectedKind] = useState<string>(() => getCategoryKindFromPath(initialPath) ?? "accommodation");
   const [search, setSearch] = useState("");
   const [island, setIsland] = useState("");
   const [municipality, setMunicipality] = useState("");
@@ -2602,9 +2603,9 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
   useEffect(() => {
     const syncDirectoryRoute = () => {
       const path = window.location.pathname.replace(/\/+$/, "") || "/";
-      const matchedCategory = CORE_CATEGORIES.find((item) => item.path === path);
-      if (matchedCategory) {
-        setSelectedKind(matchedCategory.kind);
+      const matchedKind = getCategoryKindFromPath(path);
+      if (matchedKind) {
+        setSelectedKind(matchedKind);
         setSearch("");
         setIsland("");
         setMunicipality("");
@@ -2616,8 +2617,8 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
       }
     };
     window.addEventListener("popstate", syncDirectoryRoute);
-    const initialCategory = CORE_CATEGORIES.find((item) => item.path === (window.location.pathname.replace(/\/+$/, "") || "/"));
-    if (initialCategory) {
+    const initialCategoryKind = getCategoryKindFromPath(window.location.pathname);
+    if (initialCategoryKind) {
       window.setTimeout(() => document.getElementById("national-directory-results")?.scrollIntoView({ behavior: "auto", block: "start" }), 50);
     }
     return () => window.removeEventListener("popstate", syncDirectoryRoute);
