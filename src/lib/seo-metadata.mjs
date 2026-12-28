@@ -1,6 +1,6 @@
 const COPY = {
   pt: {
-    home: ["CaboVerde Conecta | O mercado digital de Cabo Verde", "Encontre e divulgue imóveis, viaturas, produtos, profissionais, empresas, serviços e oportunidades em Cabo Verde. Tudo num só lugar."],
+    home: ["CaboVerde Conecta | Diretório e oportunidades em Cabo Verde", "Encontre alojamentos, restaurantes, transportes, construção, imóveis, empresas, profissionais e empregos em Cabo Verde. Pesquise por ilha e concelho."],
     properties: ["Imóveis em Cabo Verde | CaboVerde Conecta", "Explore casas, apartamentos, terrenos e oportunidades imobiliárias em Cabo Verde. Consulte anúncios e contacte diretamente os anunciantes."],
     vehicles: ["Viaturas em Cabo Verde | CaboVerde Conecta", "Descubra carros, motas e outras viaturas anunciadas em Cabo Verde. Compare opções e contacte diretamente os anunciantes."],
     products: ["Produtos e lojas em Cabo Verde | CaboVerde Conecta", "Descubra produtos, lojas e oportunidades de compra em Cabo Verde. Encontre o que procura e contacte os vendedores."],
@@ -11,7 +11,7 @@ const COPY = {
     stores: ["Lojas e produtos | CaboVerde Conecta", "Explore lojas e produtos de negócios em Cabo Verde."]
   },
   en: {
-    home: ["CaboVerde Conecta | Cabo Verde's digital marketplace", "Find properties, vehicles, products, professionals, businesses, services and opportunities across Cabo Verde."],
+    home: ["CaboVerde Conecta | Directory and opportunities", "Find accommodation, restaurants, transport, construction, property, businesses, professionals and jobs across Cabo Verde."],
     properties: ["Properties in Cabo Verde | CaboVerde Conecta", "Explore houses, apartments, land and property listings in Cabo Verde. Contact advertisers directly."],
     vehicles: ["Vehicles in Cabo Verde | CaboVerde Conecta", "Discover cars, motorcycles and other vehicles listed in Cabo Verde. Contact advertisers directly."],
     products: ["Products and shops in Cabo Verde | CaboVerde Conecta", "Discover products, shops and local buying opportunities across Cabo Verde."],
@@ -22,7 +22,7 @@ const COPY = {
     stores: ["Shops and products | CaboVerde Conecta", "Explore shops and business products across Cabo Verde."]
   },
   fr: {
-    home: ["CaboVerde Conecta | Le marché numérique du Cap-Vert", "Trouvez des biens, véhicules, produits, professionnels, entreprises, services et opportunités au Cap-Vert."],
+    home: ["CaboVerde Conecta | Annuaire et opportunités", "Trouvez des hébergements, restaurants, transports, construction, biens immobiliers, entreprises, professionnels et emplois au Cap-Vert."],
     properties: ["Immobilier au Cap-Vert | CaboVerde Conecta", "Explorez maisons, appartements, terrains et annonces immobilières au Cap-Vert. Contactez directement les annonceurs."],
     vehicles: ["Véhicules au Cap-Vert | CaboVerde Conecta", "Découvrez voitures, motos et autres véhicules proposés au Cap-Vert."],
     products: ["Produits et boutiques au Cap-Vert | CaboVerde Conecta", "Découvrez des produits, boutiques et opportunités d'achat au Cap-Vert."],
@@ -33,7 +33,7 @@ const COPY = {
     stores: ["Boutiques et produits | CaboVerde Conecta", "Explorez les boutiques et produits des entreprises au Cap-Vert."]
   },
   es: {
-    home: ["CaboVerde Conecta | El mercado digital de Cabo Verde", "Encuentra inmuebles, vehículos, productos, profesionales, empresas, servicios y oportunidades en Cabo Verde."],
+    home: ["CaboVerde Conecta | Directorio y oportunidades", "Encuentra alojamientos, restaurantes, transporte, construcción, inmuebles, empresas, profesionales y empleos en Cabo Verde."],
     properties: ["Inmuebles en Cabo Verde | CaboVerde Conecta", "Explora casas, apartamentos, terrenos y anuncios inmobiliarios en Cabo Verde. Contacta directamente con los anunciantes."],
     vehicles: ["Vehículos en Cabo Verde | CaboVerde Conecta", "Descubre coches, motos y otros vehículos anunciados en Cabo Verde."],
     products: ["Productos y tiendas en Cabo Verde | CaboVerde Conecta", "Descubre productos, tiendas y oportunidades de compra en Cabo Verde."],
