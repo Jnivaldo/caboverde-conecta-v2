@@ -1,3 +1,5 @@
+import { CATEGORY_PAGES } from "./category-pages.mjs";
+
 const SITE_ORIGIN = "https://www.caboverdeconecta.com";
 const SITEMAP_LIMIT = 50000;
 
@@ -35,6 +37,7 @@ export function buildSitemapXml({ listings = [], professionalPages = [] } = {}) 
 
   add("/");
   add("/profissional");
+  for (const page of CATEGORY_PAGES) add(page.path);
 
   for (const page of professionalPages) {
     if (typeof page?.slug !== "string" || !page.slug.trim()) continue;

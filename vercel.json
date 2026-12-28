@@ -38,6 +38,26 @@
       "destination": "/api/listing?id=:id"
     },
     {
+      "source": "/alojamentos",
+      "destination": "/api/category?slug=alojamentos"
+    },
+    {
+      "source": "/restaurantes",
+      "destination": "/api/category?slug=restaurantes"
+    },
+    {
+      "source": "/transportes",
+      "destination": "/api/category?slug=transportes"
+    },
+    {
+      "source": "/construcao",
+      "destination": "/api/category?slug=construcao"
+    },
+    {
+      "source": "/imoveis",
+      "destination": "/api/category?slug=imoveis"
+    },
+    {
       "source": "/:path*",
       "destination": "/index.html"
     }
