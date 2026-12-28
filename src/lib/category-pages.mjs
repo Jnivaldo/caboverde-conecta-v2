@@ -49,3 +49,17 @@ export const CATEGORY_PAGES = [
 export function getCategoryPage(slug) {
   return CATEGORY_PAGES.find((page) => page.slug === String(slug ?? "").trim().toLowerCase()) ?? null;
 }
+
+const CATEGORY_KIND_BY_SLUG = {
+  alojamentos: "accommodation",
+  restaurantes: "restaurant",
+  transportes: "transport",
+  construcao: "construction",
+  imoveis: "property",
+};
+
+export function getCategoryKindFromPath(pathname) {
+  const normalizedPath = String(pathname ?? "").replace(/\\/+$/, "") || "/";
+  const page = CATEGORY_PAGES.find((item) => item.path === normalizedPath);
+  return page ? CATEGORY_KIND_BY_SLUG[page.slug] ?? null : null;
+}
