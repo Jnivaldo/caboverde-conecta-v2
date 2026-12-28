@@ -25,3 +25,34 @@ test("the sitemap includes each of the five category landing pages", () => {
     assert.ok(xml.includes(`https://www.caboverdeconecta.com${page.path}`));
   }
 });
+
+test("category paths resolve to the same directory filters used by the UI", async () => {
+  const { getCategoryKindFromPath } = await import("../src/lib/category-pages.mjs");
+  const expected = {
+    alojamentos: "accommodation",
+    restaurantes: "restaurant",
+    transportes: "transport",
+    construcao: "construction",
+    imoveis: "property",
+  };
+  for (const [slug, kind] of Object.entries(expected)) {
+    assert.equal(getCategoryKindFromPath(`/${slug}`), kind);
+    assert.equal(getCategoryKindFromPath(`/${slug}/`), kind);
+  }
+  assert.equal(getCategoryKindFromPath("/"), null);
+  assert.equal(getCategoryKindFromPath("/categoria-inexistente"), null);
+});
+
+test("the national location filters retain every island and all 22 municipalities", async () => {
+  const { MUNICIPALITIES_BY_ISLAND, NATIONAL_ISLANDS, NATIONAL_MUNICIPALITY_COUNT, municipalityMatches } =
+    await import("../src/data/cape-verde-administrative.mjs");
+  assert.equal(NATIONAL_ISLANDS.length, 9);
+  assert.ok(NATIONAL_ISLANDS.includes("Brava"));
+  assert.equal(NATIONAL_MUNICIPALITY_COUNT, 22);
+  assert.deepEqual(MUNICIPALITIES_BY_ISLAND.Brava, ["Brava"]);
+  assert.ok(municipalityMatches("Santiago", "Praia", "Praia"));
+  assert.ok(municipalityMatches("Santiago", "Santa Catarina", "Assomada"));
+  assert.ok(municipalityMatches("Brava", "Brava", "Nova Sintra"));
+  assert.ok(municipalityMatches("São Vicente", "São Vicente", "Mindelo"));
+  assert.equal(municipalityMatches("Brava", "Brava", "Praia"), false);
+});
