@@ -56,3 +56,17 @@ test("the national location filters retain every island and all 22 municipalitie
   assert.ok(municipalityMatches("São Vicente", "São Vicente", "Mindelo"));
   assert.equal(municipalityMatches("Brava", "Brava", "Praia"), false);
 });
+
+
+test("directory location filters always offer all nine islands and the correct municipality options", async () => {
+  const { getNationalIslandOptions, getMunicipalityOptions } = await import("../src/data/cape-verde-administrative.mjs");
+  const islands = getNationalIslandOptions(["Ilha adicional"]);
+  assert.equal(islands.length, 10);
+  assert.ok(islands.includes("Brava"));
+  assert.ok(islands.includes("Ilha adicional"));
+  assert.deepEqual(getMunicipalityOptions("Brava"), ["Brava"]);
+  assert.ok(getMunicipalityOptions("Santiago").includes("Santa Catarina"));
+  assert.ok(getMunicipalityOptions("Santiago").includes("Praia"));
+  assert.ok(!getMunicipalityOptions("Brava").includes("Praia"));
+  assert.equal(getMunicipalityOptions("").length, 22);
+});
