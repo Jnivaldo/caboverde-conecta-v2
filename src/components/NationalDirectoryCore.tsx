@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { municipalityMatches } from "../data/cape-verde-administrative.mjs";
+import { getMunicipalityOptions, getNationalIslandOptions, municipalityMatches } from "../data/cape-verde-administrative.mjs";
 import { getCategoryKindFromPath } from "../lib/category-pages.mjs";
 import {
   nationalDirectoryMaster,
@@ -2675,18 +2675,13 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
   const hiddenCount = selectedKind === "property" ? 0 : safeAllForKind.length - safeAllForKind.filter(isPublicCatalogueEntry).length;
   // Keep the complete national island list available even when a directory
   // category has no published records for a particular island.
-  const islands: string[] = Array.from(
-    new Set<string>([
-      ...Object.keys(municipalitiesByIsland),
-      ...safeAllForKind.map((entry) => safeText(entry.island)).filter((value) => value.length > 0),
-    ]),
-  ).sort((a, b) => a.localeCompare(b, "pt"));
+  const islands: string[] = getNationalIslandOptions([
+    ...Object.keys(municipalitiesByIsland),
+    ...safeAllForKind.map((entry) => safeText(entry.island)),
+  ]);
 
-  const municipalities: string[] = Array.from(
-    new Set<string>([
-      ...(island ? municipalitiesByIsland[island] ?? [] : Object.values(municipalitiesByIsland).flat()),
-    ]),
-  ).sort((a, b) => a.localeCompare(b, "pt"));
+  const municipalities: string[] = getMunicipalityOptions(island, municipalitiesByIsland);
+  const hasActiveFilters = Boolean(search.trim() || island || municipality || propertyType);
 
   return (
     <section id="national-directory" aria-labelledby="national-directory-title" style={{ margin: "0 auto 1.6rem", padding: "clamp(1rem, 2.5vw, 1.45rem)", borderRadius: 18, border: "1px solid rgba(148,163,184,.2)", background: "linear-gradient(145deg,#111D31 0%,#0D1728 100%)", boxShadow: "0 16px 36px rgba(0,0,0,.18)" }}>
@@ -2746,6 +2741,15 @@ export default function NationalDirectoryCore({ language = "pt", canAdmin = fals
             {Array.from(new Set(safeAllForKind.map((entry) => safeText(entry.category)).filter(Boolean))).sort((a, b) => a.localeCompare(b, "pt")).map((type) => <option key={type} value={type}>{type}</option>)}
           </select>}
         </div>
+
+        {hasActiveFilters && (
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: ".55rem", margin: "-.25rem 0 .85rem", padding: ".62rem .72rem", borderRadius: 10, border: "1px solid rgba(56,214,160,.28)", background: "rgba(56,214,160,.07)" }}>
+            <span style={{ color: "#DCE7F5", fontSize: ".78rem", lineHeight: 1.45 }}>
+              Filtros ativos: {[island, municipality, propertyType, search.trim() ? `“${search.trim()}”` : ""].filter(Boolean).join(" · ")} · {entries.length} resultados
+            </span>
+            <button type="button" onClick={() => { setSearch(""); setIsland(""); setMunicipality(""); setPropertyType(""); setVisibleCount(12); }} style={{ border: "1px solid rgba(56,214,160,.48)", borderRadius: 8, padding: ".42rem .65rem", background: "rgba(56,214,160,.12)", color: "#A7F3D0", fontSize: ".74rem", fontWeight: 850, cursor: "pointer" }}>Limpar filtros</button>
+          </div>
+        )}
 
         {entries.length > 0 ? (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,250px),1fr))", gap: ".65rem" }}>
