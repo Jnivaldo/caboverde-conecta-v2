@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { supabase } from "../lib/supabase";
+import { getActiveVacancies } from "../lib/opportunity-feed.mjs";
 
 type OpportunityListing = {
   category: string;
@@ -8,11 +9,13 @@ type OpportunityListing = {
 };
 
 type ProcurementOpportunity = { id: string; title: string; island: string | null; municipality: string | null; description: string | null; expires_at: string | null };
+type PublicVacancy = { id: string; title: string; category: string; description: string; island: string; municipality: string; employment_type: string; salary_min: number | null; salary_max: number | null; expires_at: string | null; created_at: string };
 
 type OpportunityShowcaseProps = {
   listings: OpportunityListing[];
   onSelectOpportunity: (subcategory: string) => void;
   onSelectProcurement: (requestId: string) => void;
+  onSelectCareers: () => void;
   language?: "pt" | "en" | "fr" | "es";
 };
 
@@ -26,13 +29,14 @@ const OPPORTUNITY_TYPES = [
   { label: "Voluntariado", subcategory: "Voluntariado", icon: "♡", description: "Projetos e iniciativas para participar" },
 ];
 
-export default function OpportunityShowcase({ listings, onSelectOpportunity, onSelectProcurement, language = "pt" }: OpportunityShowcaseProps) {
+export default function OpportunityShowcase({ listings, onSelectOpportunity, onSelectProcurement, onSelectCareers, language = "pt" }: OpportunityShowcaseProps) {
   const [procurementOpportunities, setProcurementOpportunities] = useState<ProcurementOpportunity[]>([]);
+  const [publishedVacancies, setPublishedVacancies] = useState<PublicVacancy[]>([]);
 
   const translations: Record<string, Record<string, string>> = {
-    en: {"Oportunidades em Cabo Verde":"Opportunities in Cabo Verde","Emprego & Oportunidades":"Jobs & Opportunities","Encontre trabalho, divulgue vagas, descubra estágios e invista no seu futuro.":"Find work, publish vacancies, discover internships and invest in your future.","Ver todas as oportunidades →":"View all opportunities →","Emprego":"Jobs","Vagas e oportunidades profissionais":"Job openings and career opportunities","Ofertas de trabalho":"Job offers","Empresas à procura de colaboradores":"Companies looking for staff","Procura de emprego":"Looking for work","Pessoas disponíveis para trabalhar":"People available for work","Trabalho temporário":"Temporary work","Serviços pontuais e contratos temporários":"Short-term services and temporary contracts","Estágios":"Internships","Primeiras experiências profissionais":"First professional experiences","Formação e bolsas":"Training and scholarships","Cursos, capacitação e bolsas":"Courses, training and scholarships","Voluntariado":"Volunteering","Projetos e iniciativas para participar":"Projects and initiatives to join","oportunidade publicada":"opportunity published","oportunidades publicadas":"opportunities published","anúncio publicado":"listing published","anúncios publicados":"listings published","oportunidade ativa":"active opportunity","oportunidades ativas":"active opportunities","Vagas e pedidos publicados em Procuro & Ofereço":"Jobs and requests published in Requests & Offers","ALERTA":"ALERT","Alerta: existem oportunidades ativas":"Alert: active opportunities are available","Cabo Verde":"Cabo Verde","Ver oportunidade e contacto":"View opportunity and contact"},
-    fr: {"Oportunidades em Cabo Verde":"Opportunités au Cabo Verde","Emprego & Oportunidades":"Emploi & Opportunités","Encontre trabalho, divulgue vagas, descubra estágios e invista no seu futuro.":"Trouvez un emploi, publiez des offres, découvrez des stages et investissez dans votre avenir.","Ver todas as oportunidades →":"Voir toutes les opportunités →","Emprego":"Emploi","Vagas e oportunidades profissionais":"Offres d’emploi et opportunités professionnelles","Ofertas de trabalho":"Offres d’emploi","Empresas à procura de colaboradores":"Entreprises à la recherche de collaborateurs","Procura de emprego":"Recherche d’emploi","Pessoas disponíveis para trabalhar":"Personnes disponibles pour travailler","Trabalho temporário":"Travail temporaire","Serviços pontuais e contratos temporários":"Missions ponctuelles et contrats temporaires","Estágios":"Stages","Primeiras experiências profissionais":"Premières expériences professionnelles","Formação e bolsas":"Formation et bourses","Cursos, capacitação e bolsas":"Cours, formation et bourses","Voluntariado":"Bénévolat","Projetos e iniciativas para participar":"Projets et initiatives auxquels participer","oportunidade publicada":"opportunité publiée","oportunidades publicadas":"opportunités publiées","anúncio publicado":"annonce publiée","anúncios publicados":"annonces publiées","oportunidade ativa":"opportunité active","oportunidades ativas":"opportunités actives","Vagas e pedidos publicados em Procuro & Ofereço":"Offres et demandes publiées dans Demandes & Offres","ALERTA":"ALERTE","Alerta: existem oportunidades ativas":"Alerte : des opportunités sont disponibles","Cabo Verde":"Cabo Verde","Ver oportunidade e contacto":"Voir l’opportunité et le contact"},
-    es: {"Oportunidades em Cabo Verde":"Oportunidades en Cabo Verde","Emprego & Oportunidades":"Empleo y oportunidades","Encontre trabalho, divulgue vagas, descubra estágios e invista no seu futuro.":"Encuentra trabajo, publica vacantes, descubre prácticas e invierte en tu futuro.","Ver todas as oportunidades →":"Ver todas las oportunidades →","Emprego":"Empleo","Vagas e oportunidades profissionais":"Ofertas y oportunidades profesionales","Ofertas de trabalho":"Ofertas de trabajo","Empresas à procura de colaboradores":"Empresas que buscan empleados","Procura de emprego":"Busco empleo","Pessoas disponíveis para trabalhar":"Personas disponibles para trabajar","Trabalho temporário":"Trabajo temporal","Serviços pontuais e contratos temporários":"Servicios puntuales y contratos temporales","Estágios":"Prácticas","Primeiras experiências profissionais":"Primeras experiencias profesionales","Formação e bolsas":"Formación y becas","Cursos, capacitação e bolsas":"Cursos, capacitación y becas","Voluntariado":"Voluntariado","Projetos e iniciativas para participar":"Proyectos e iniciativas en los que participar","oportunidade publicada":"oportunidad publicada","oportunidades publicadas":"oportunidades publicadas","anúncio publicado":"anuncio publicado","anúncios publicados":"anuncios publicados","oportunidade ativa":"oportunidad activa","oportunidades ativas":"oportunidades activas","Vagas e pedidos publicados em Procuro & Ofereço":"Vacantes y solicitudes publicadas en Busco y Ofrezco","ALERTA":"ALERTA","Alerta: existem oportunidades ativas":"Alerta: hay oportunidades activas","Cabo Verde":"Cabo Verde","Ver oportunidade e contacto":"Ver oportunidad y contacto"}
+    en: {"Vagas de emprego recentes":"Recent job openings","Ver vagas e candidatar-se →":"View jobs and apply →","Ver vaga e candidatar-se":"View job and apply","Oportunidades em Cabo Verde":"Opportunities in Cabo Verde","Emprego & Oportunidades":"Jobs & Opportunities","Encontre trabalho, divulgue vagas, descubra estágios e invista no seu futuro.":"Find work, publish vacancies, discover internships and invest in your future.","Ver todas as oportunidades →":"View all opportunities →","Emprego":"Jobs","Vagas e oportunidades profissionais":"Job openings and career opportunities","Ofertas de trabalho":"Job offers","Empresas à procura de colaboradores":"Companies looking for staff","Procura de emprego":"Looking for work","Pessoas disponíveis para trabalhar":"People available for work","Trabalho temporário":"Temporary work","Serviços pontuais e contratos temporários":"Short-term services and temporary contracts","Estágios":"Internships","Primeiras experiências profissionais":"First professional experiences","Formação e bolsas":"Training and scholarships","Cursos, capacitação e bolsas":"Courses, training and scholarships","Voluntariado":"Volunteering","Projetos e iniciativas para participar":"Projects and initiatives to join","oportunidade publicada":"opportunity published","oportunidades publicadas":"opportunities published","anúncio publicado":"listing published","anúncios publicados":"listings published","oportunidade ativa":"active opportunity","oportunidades ativas":"active opportunities","Vagas e pedidos publicados em Procuro & Ofereço":"Jobs and requests published in Requests & Offers","ALERTA":"ALERT","Alerta: existem oportunidades ativas":"Alert: active opportunities are available","Cabo Verde":"Cabo Verde","Ver oportunidade e contacto":"View opportunity and contact"},
+    fr: {"Vagas de emprego recentes":"Offres d’emploi récentes","Ver vagas e candidatar-se →":"Voir les offres et postuler →","Ver vaga e candidatar-se":"Voir l’offre et postuler","Oportunidades em Cabo Verde":"Opportunités au Cabo Verde","Emprego & Oportunidades":"Emploi & Opportunités","Encontre trabalho, divulgue vagas, descubra estágios e invista no seu futuro.":"Trouvez un emploi, publiez des offres, découvrez des stages et investissez dans votre avenir.","Ver todas as oportunidades →":"Voir toutes les opportunités →","Emprego":"Emploi","Vagas e oportunidades profissionais":"Offres d’emploi et opportunités professionnelles","Ofertas de trabalho":"Offres d’emploi","Empresas à procura de colaboradores":"Entreprises à la recherche de collaborateurs","Procura de emprego":"Recherche d’emploi","Pessoas disponíveis para trabalhar":"Personnes disponibles pour travailler","Trabalho temporário":"Travail temporaire","Serviços pontuais e contratos temporários":"Missions ponctuelles et contrats temporaires","Estágios":"Stages","Primeiras experiências profissionais":"Premières expériences professionnelles","Formação e bolsas":"Formation et bourses","Cursos, capacitação e bolsas":"Cours, formation et bourses","Voluntariado":"Bénévolat","Projetos e iniciativas para participar":"Projets et initiatives auxquels participer","oportunidade publicada":"opportunité publiée","oportunidades publicadas":"opportunités publiées","anúncio publicado":"annonce publiée","anúncios publicados":"annonces publiées","oportunidade ativa":"opportunité active","oportunidades ativas":"opportunités actives","Vagas e pedidos publicados em Procuro & Ofereço":"Offres et demandes publiées dans Demandes & Offres","ALERTA":"ALERTE","Alerta: existem oportunidades ativas":"Alerte : des opportunités sont disponibles","Cabo Verde":"Cabo Verde","Ver oportunidade e contacto":"Voir l’opportunité et le contact"},
+    es: {"Vagas de emprego recentes":"Ofertas de empleo recientes","Ver vagas e candidatar-se →":"Ver ofertas y postularse →","Ver vaga e candidatar-se":"Ver oferta y postularse","Oportunidades em Cabo Verde":"Oportunidades en Cabo Verde","Emprego & Oportunidades":"Empleo y oportunidades","Encontre trabalho, divulgue vagas, descubra estágios e invista no seu futuro.":"Encuentra trabajo, publica vacantes, descubre prácticas e invierte en tu futuro.","Ver todas as oportunidades →":"Ver todas las oportunidades →","Emprego":"Empleo","Vagas e oportunidades profissionais":"Ofertas y oportunidades profesionales","Ofertas de trabalho":"Ofertas de trabajo","Empresas à procura de colaboradores":"Empresas que buscan empleados","Procura de emprego":"Busco empleo","Pessoas disponíveis para trabalhar":"Personas disponibles para trabajar","Trabalho temporário":"Trabajo temporal","Serviços pontuais e contratos temporários":"Servicios puntuales y contratos temporales","Estágios":"Prácticas","Primeiras experiências profissionais":"Primeras experiencias profesionales","Formação e bolsas":"Formación y becas","Cursos, capacitação e bolsas":"Cursos, capacitación y becas","Voluntariado":"Voluntariado","Projetos e iniciativas para participar":"Proyectos e iniciativas en los que participar","oportunidade publicada":"oportunidad publicada","oportunidades publicadas":"oportunidades publicadas","anúncio publicado":"anuncio publicado","anúncios publicados":"anuncios publicados","oportunidade ativa":"oportunidad activa","oportunidades ativas":"oportunidades activas","Vagas e pedidos publicados em Procuro & Ofereço":"Vacantes y solicitudes publicadas en Busco y Ofrezco","ALERTA":"ALERTA","Alerta: existem oportunidades ativas":"Alerta: hay oportunidades activas","Cabo Verde":"Cabo Verde","Ver oportunidade e contacto":"Ver oportunidad y contacto"}
   };
   const t = (value: string) => language === "pt" ? value : translations[language]?.[value] ?? value;
 
@@ -59,6 +63,26 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
     return () => { active = false; };
   }, []);
 
+  useEffect(() => {
+    let active = true;
+    async function loadPublishedVacancies() {
+      const { data, error } = await supabase
+        .from("job_vacancies")
+        .select("id,title,category,description,island,municipality,employment_type,salary_min,salary_max,expires_at,created_at")
+        .eq("status", "published")
+        .order("created_at", { ascending: false })
+        .limit(30);
+      if (!active) return;
+      if (error) {
+        console.error("Não foi possível carregar as vagas publicadas:", error.message);
+        return;
+      }
+      setPublishedVacancies(getActiveVacancies((data ?? []) as PublicVacancy[]));
+    }
+    void loadPublishedVacancies();
+    return () => { active = false; };
+  }, []);
+
   const normalizeOpportunityText = (value: string) =>
     value.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").trim().toLocaleLowerCase("pt-PT");
 
@@ -76,13 +100,14 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
 
   const countFor = (subcategory: string) => {
     const listingCount = published.filter((item) => normalizeOpportunityText(item.subcategory) === normalizeOpportunityText(subcategory)).length;
+    const vacancyCount = normalizeOpportunityText(subcategory) === normalizeOpportunityText("Emprego") ? publishedVacancies.length : 0;
     // Procuro & Ofereço stores active job requests separately from ordinary listings.
     // These two records have no subcategory column, so count them under job offers,
     // the category their titles/descriptions represent, without fabricating other types.
     const requestCount = normalizeOpportunityText(subcategory) === normalizeOpportunityText("Ofertas de trabalho")
       ? procurementOpportunities.length
       : 0;
-    return listingCount + requestCount;
+    return listingCount + requestCount + vacancyCount;
   };
 
   return (
@@ -186,6 +211,37 @@ export default function OpportunityShowcase({ listings, onSelectOpportunity, onS
           );
         })}
       </div>
+
+      {publishedVacancies.length > 0 && (
+        <div style={{ marginTop: "1rem", paddingTop: "1rem", borderTop: "1px solid rgba(181,195,216,.18)" }}>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: ".7rem", flexWrap: "wrap", marginBottom: ".7rem" }}>
+            <strong style={{ color: "#F8FAFC", fontSize: ".92rem" }}>{t("Vagas de emprego recentes")}</strong>
+            <button type="button" className="opportunity-showcase-all" onClick={onSelectCareers}>{t("Ver vagas e candidatar-se →")}</button>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,245px),1fr))", gap: ".6rem" }}>
+            {publishedVacancies.map((vacancy) => {
+              const salary = vacancy.salary_min != null || vacancy.salary_max != null
+                ? [vacancy.salary_min, vacancy.salary_max].filter((value) => value != null).map((value) => new Intl.NumberFormat("pt-CV", { maximumFractionDigits: 0 }).format(Number(value))).join(" – ") + " CVE"
+                : "";
+              return (
+                <button
+                  key={vacancy.id}
+                  type="button"
+                  onClick={onSelectCareers}
+                  style={{ display: "grid", gap: ".32rem", minWidth: 0, padding: ".85rem", border: "1px solid rgba(181,195,216,.2)", borderRadius: 12, background: "rgba(7,11,24,.42)", color: "#F8FAFC", textAlign: "left", cursor: "pointer" }}
+                  aria-label={t("Ver vaga e candidatar-se") + ": " + vacancy.title}
+                >
+                  <span style={{ color: "#FACC15", fontSize: ".68rem", fontWeight: 850, letterSpacing: ".08em", textTransform: "uppercase" }}>{vacancy.category || t("Emprego")}</span>
+                  <strong style={{ fontSize: ".88rem", lineHeight: 1.35 }}>{vacancy.title}</strong>
+                  <span style={{ color: "#AFC0D6", fontSize: ".74rem" }}>{[vacancy.municipality, vacancy.island].filter(Boolean).join(", ") || t("Cabo Verde")} · {vacancy.employment_type}</span>
+                  {salary && <span style={{ color: "#6EE7B7", fontSize: ".73rem", fontWeight: 800 }}>{salary}</span>}
+                  <span style={{ color: "#6EE7B7", fontSize: ".73rem", fontWeight: 800 }}>{t("Ver vaga e candidatar-se")} →</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {procurementOpportunities.length > 0 && (
         <div id="opportunity-procurement-list" style={{ marginTop: "1rem", paddingTop: "1rem", borderTop: "1px solid rgba(181,195,216,.18)" }}>
