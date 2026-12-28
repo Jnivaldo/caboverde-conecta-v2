@@ -2787,6 +2787,7 @@ export default function App() {
               <OpportunityShowcase
                 listings={listings}
                 language={language}
+                onSelectCareers={() => setTab("careers")}
                 onSelectProcurement={(requestId) => {
                   setProcurementFocus({ requestId });
                   setTab("requests");
