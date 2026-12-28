@@ -17,12 +17,12 @@ function setMeta(html: string, attribute: "name" | "property", key: string, valu
   const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const pattern = new RegExp(`<meta\\s+[^>]*${attribute}=["']${escapedKey}["'][^>]*>`, "i");
   const tag = `<meta ${attribute}="${key}" content="${escapeHtml(value)}" />`;
-  return pattern.test(html) ? html.replace(pattern, tag) : html.replace("</head>", `  ${tag}\\n</head>`);
+  return pattern.test(html) ? html.replace(pattern, tag) : html.replace("</head>", `  ${tag}\n</head>`);
 }
 
 function setCanonical(html: string, url: string): string {
   const tag = `<link rel="canonical" href="${escapeHtml(url)}" />`;
-  const pattern = /<link\\s+rel=["']canonical["'][^>]*>/i;
+  const pattern = /<link\s+rel=["']canonical["'][^>]*>/i;
   return pattern.test(html) ? html.replace(pattern, tag) : html.replace("</head>", `  ${tag}\\n</head>`);
 }
 
@@ -60,7 +60,7 @@ export default async function handler(req: any, res: any) {
 
     let html = await appResponse.text();
     const canonical = `${SITE}${page.path}`;
-    html = html.replace(/<title>[^<]*<\\/title>/i, `<title>${escapeHtml(page.title)}</title>`);
+    html = html.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(page.title)}</title>`);
     html = setMeta(html, "name", "description", page.description);
     html = setCanonical(html, canonical);
     html = setMeta(html, "property", "og:type", "website");
@@ -89,8 +89,8 @@ export default async function handler(req: any, res: any) {
       },
     };
     const jsonLd = JSON.stringify(structuredData).replace(/</g, "\\u003c");
-    html = html.replace("</head>", `  <script type="application/ld+json">${jsonLd}</script>\\n</head>`);
-    html = html.replace('<div id="root"></div>', `${renderCategoryIntro(page)}\\n    <div id="root"></div>`);
+    html = html.replace("</head>", `  <script type="application/ld+json">${jsonLd}</script>\n</head>`);
+    html = html.replace('<div id="root"></div>', `${renderCategoryIntro(page)}\n    <div id="root"></div>`);
 
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=1800");
