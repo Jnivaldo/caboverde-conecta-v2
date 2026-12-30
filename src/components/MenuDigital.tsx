@@ -26,6 +26,17 @@ const money = (value: number) => `${Number(value || 0).toLocaleString("pt-PT")} 
 
 export default function MenuDigital() {
   const slug = window.location.pathname.split("/").filter(Boolean)[0] || "";
+
+  useEffect(() => {
+    document.title = "Menus Digitais | CaboVerde Conecta";
+    let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    if (!robots) {
+      robots = document.createElement("meta");
+      robots.name = "robots";
+      document.head.appendChild(robots);
+    }
+    robots.content = "noindex,nofollow";
+  }, []);
   const [restaurants, setRestaurants] = useState<Restaurant[]>([]);
   const [restaurant, setRestaurant] = useState<Restaurant | null>(null);
   const [items, setItems] = useState<MenuItem[]>([]);
@@ -126,7 +137,7 @@ export default function MenuDigital() {
   if (error && !restaurant) return <main className="md-shell"><p className="md-status md-error">{error}</p><a className="md-back" href="/">Voltar aos restaurantes</a></main>;
 
   if (!restaurant) return <main className="md-shell">
-    <header className="md-top"><a className="md-brand" href="https://caboverdeconecta.com">CABOVERDE<span>CONECTA</span></a><span className="md-kicker">MENUS DIGITAIS</span></header>
+    <header className="md-top"><a className="md-brand" href="https://caboverdeconecta.com">CABOVERDE<span>CONECTA</span></a><span className="md-kicker">MENUS DIGITAIS</span></header>\n    <aside className="md-demo-notice">Ambiente em demonstração. Nenhum restaurante é apresentado como parceiro sem acordo e autorização.</aside>
     <section className="md-hero"><p className="md-kicker">MENU DIGITAL · CABO VERDE</p><h1>Descubra. Escolha. <em>Peça.</em></h1><p>Menus digitais dos restaurantes aderentes ao CaboVerde Conecta.</p></section>
     <h2 className="md-section-title">Restaurantes com menu digital</h2>
     <div className="md-restaurant-grid">{restaurants.filter(r => /restaurante|alimentação|alimentacao|café|cafe/i.test(r.category)).map(r =>
@@ -139,7 +150,7 @@ export default function MenuDigital() {
   </main>;
 
   return <main className="md-shell">
-    <header className="md-top"><a className="md-brand" href="https://caboverdeconecta.com">CABOVERDE<span>CONECTA</span></a><a className="md-back" href="/">Todos os restaurantes</a></header>
+    <header className="md-top"><a className="md-brand" href="https://caboverdeconecta.com">CABOVERDE<span>CONECTA</span></a><a className="md-back" href="/">Todos os restaurantes</a></header>\n    <aside className="md-demo-notice">Demonstração técnica. A publicação comercial e a receção de pedidos dependem de acordo e autorização do restaurante.</aside>
     <section className="md-restaurant-hero" style={restaurant.cover_path ? {backgroundImage:`linear-gradient(90deg,rgba(8,13,24,.94),rgba(8,13,24,.55)),url("${imageUrl(restaurant.cover_path)}")`} : undefined}>
       {restaurant.logo_path && <img className="md-logo" src={imageUrl(restaurant.logo_path)} alt={`Logótipo de ${restaurant.store_name}`} />}
       <p className="md-kicker">MENU DIGITAL</p><h1>{restaurant.store_name}</h1>
