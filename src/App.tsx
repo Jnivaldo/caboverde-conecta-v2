@@ -2545,6 +2545,14 @@ export default function App() {
                   </button>
                 );
               })}
+              <a
+                href="https://menus.caboverdeconecta.com/"
+                className="main-nav-button"
+                aria-label="Menus QR para Restaurantes"
+                style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", flex: "0 0 auto", width: "auto", whiteSpace: "nowrap", textDecoration: "none" }}
+              >
+                Menus QR para Restaurantes
+              </a>
             </div>
             </nav>
             <button type="button" className="mobile-nav-arrow" aria-label={t("Ver mais opções")} onClick={() => mobileNavRef.current?.scrollBy({ left: 190, behavior: "smooth" })}>›</button>
